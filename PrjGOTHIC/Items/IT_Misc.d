@@ -219,7 +219,7 @@ instance ItMiSwordBlade(C_Item)
 
 instance ItMi_Rake(C_Item)
 {
-	name = "Мотыга";
+	name = "Pick";
 	mainflag = ITEM_KAT_NONE;
 	flags = ITEM_MULTI;
 	value = Value_Rake;

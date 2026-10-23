@@ -1,7 +1,7 @@
 
 instance Itemhoshi(Npc_Default)
 {
-	name[0] = "Мистер Вещь Хоша";
+	name[0] = "Itemhoshi";
 	guild = GIL_MIL;
 	id = 1500;
 	voice = 3;

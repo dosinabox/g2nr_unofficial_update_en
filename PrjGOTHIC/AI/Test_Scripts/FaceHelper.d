@@ -1,7 +1,7 @@
 
 /*instance FH(Npc_Default)
 {
-	name[0] = "Помощник по лицам";
+	name[0] = "Face Helper";
 	npcType = NPCTYPE_FRIEND;
 	aivar[AIV_IgnoresArmor] = TRUE;
 	guild = GIL_NONE;
@@ -84,7 +84,7 @@ instance DIA_FH_NextFace(C_Info)
 	condition = DIA_FH_NextFace_Condition;
 	information = DIA_FH_NextFace_Info;
 	permanent = TRUE;
-	description = "Следующее лицо";
+	description = "Next Face";
 };
 
 
@@ -107,7 +107,7 @@ instance DIA_FH_NextFace10(C_Info)
 	condition = DIA_FH_NextFace10_Condition;
 	information = DIA_FH_NextFace10_Info;
 	permanent = TRUE;
-	description = "10 лиц вперед";
+	description = "Next Face 10 step";
 };
 
 
@@ -130,7 +130,7 @@ instance DIA_FH_PreviousFace(C_Info)
 	condition = DIA_FH_PreviousFace_Condition;
 	information = DIA_FH_PreviousFace_Info;
 	permanent = TRUE;
-	description = "Предыдущее лицо";
+	description = "Previous Face";
 };
 
 
@@ -153,7 +153,7 @@ instance DIA_FH_PreviousFace10(C_Info)
 	condition = DIA_FH_PreviousFace10_Condition;
 	information = DIA_FH_PreviousFace10_Info;
 	permanent = TRUE;
-	description = "10 лиц назад";
+	description = "Previous Face 10 step";
 };
 
 
@@ -176,7 +176,7 @@ instance DIA_FH_ResetFace(C_Info)
 	condition = DIA_FH_ResetFace_Condition;
 	information = DIA_FH_ResetFace_Info;
 	permanent = TRUE;
-	description = "Сброс";
+	description = "Reset Face";
 };
 
 
@@ -201,7 +201,7 @@ instance DIA_FH_WomanFace(C_Info)
 	condition = DIA_FH_WomanFace_Condition;
 	information = DIA_FH_WomanFace_Info;
 	permanent = TRUE;
-	description = "Перейти к женским лицам";
+	description = "Go to Women's Faces";
 };
 
 
@@ -224,7 +224,7 @@ instance DIA_FH_Repeat(C_Info)
 	condition = DIA_FH_Repeat_Condition;
 	information = DIA_FH_Repeat_Info;
 	permanent = TRUE;
-	description = "Повторить";
+	description = "Repeat Output";
 };
 
 
@@ -246,7 +246,7 @@ instance DIA_FH_Sex(C_Info)
 	condition = DIA_FH_Sex_Condition;
 	information = DIA_FH_Sex_Info;
 	permanent = TRUE;
-	description = "Изменить пол";
+	description = "Sex";
 };
 
 
@@ -276,7 +276,7 @@ instance DIA_FH_Choose_HeadMesh(C_Info)
 	condition = DIA_FH_Choose_HeadMesh_Condition;
 	information = DIA_FH_Choose_HeadMesh_Info;
 	permanent = TRUE;
-	description = "Выбор формы головы";
+	description = "Choose Head Mesh";
 };
 
 

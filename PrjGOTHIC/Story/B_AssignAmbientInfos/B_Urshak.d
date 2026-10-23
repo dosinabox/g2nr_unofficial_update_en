@@ -175,7 +175,7 @@ func void DIA_Urshak_WASHASTDUVOR_Info()
 	B_LogEntry(TOPIC_Urshak,"Ur-Shak has been accepted back into the council of the orc shamans. He is on the side of the enemy now and a little tense. I'd better keep out of his way until I've settled matters with the orcs. He should have calmed down by then.");
 	Info_ClearChoices(DIA_Urshak_WASHASTDUVOR);
 	Info_AddChoice(DIA_Urshak_WASHASTDUVOR,Dialog_Back,DIA_Urshak_WASHASTDUVOR_weiter);
-	Info_AddChoice(DIA_Urshak_WASHASTDUVOR,"Где я могу найти этого Хош-Пака?",DIA_Urshak_WASHASTDUVOR_Urshak);
+	Info_AddChoice(DIA_Urshak_WASHASTDUVOR,"Where can I find this Hosh-Pak?",DIA_Urshak_WASHASTDUVOR_Urshak);
 	Info_AddChoice(DIA_Urshak_WASHASTDUVOR,"Why don't you go to him, then?",DIA_Urshak_WASHASTDUVOR_hoshpak);
 };
 

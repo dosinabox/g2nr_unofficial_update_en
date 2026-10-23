@@ -1,7 +1,7 @@
 
 instance StatsBook(C_Item)
 {
-	name = "Книга статистики";
+	name = "Stats Book";
 	mainflag = ITEM_KAT_DOCS;
 	flags = ITEM_MISSION;
 	value = 0;
@@ -141,7 +141,7 @@ func void Use_StatsBook()
 
 instance AttBook(C_Item) //TODO перенести в StatsBook
 {
-	name = "Книга атрибутов";
+	name = "Book of attributes";
 	mainflag = ITEM_KAT_DOCS;
 	flags = ITEM_MISSION;
 	value = 0;
@@ -238,7 +238,7 @@ func void UsePickPocketSyncer()
 
 instance MobsiBrief(C_Item)
 {
-	name = "Руна MobsiBrief";
+	name = "Rune MobsiBrief";
 	mainflag = ITEM_KAT_DOCS;
 	flags = ITEM_MISSION;
 	value = 0;
@@ -246,7 +246,7 @@ instance MobsiBrief(C_Item)
 	material = MAT_STONE;
 	scemeName = "MAP";
 	description = name;
-	text[0] = "Исправить блокировку состояния.";
+	text[0] = "Fix player's state.";
 	on_state[0] = UseMobsiBrief;
 	inv_rotz = 180;
 	inv_rotx = 90;
@@ -273,7 +273,7 @@ instance Gold(C_Item)
 	material = MAT_LEATHER;
 	on_state[0] = UseGold;
 	description = name;
-	text[0] = "Целый мешок золота!";
+	text[0] = "Bag full of gold!!";
 };
 
 
@@ -295,8 +295,8 @@ instance Helmets(C_Item)
 	material = MAT_LEATHER;
 	on_state[0] = UseHelmets;
 	description = name;
-	text[0] = "Мешок наполнен экспериментальными";
-	text[1] = "доспехами и шлемами!";
+	text[0] = "Bag filled with experimental";
+	text[1] = "armors and helmets!";
 };
 
 

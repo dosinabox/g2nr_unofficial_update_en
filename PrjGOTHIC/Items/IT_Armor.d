@@ -1686,7 +1686,7 @@ instance ITAR_SLD_S(C_Item)
 
 instance ITAR_PAL_Skel(C_Item)
 {
-	name = "Старые доспехи паладина";
+	name = "Old Knight's Armor";
 	mainflag = ITEM_KAT_ARMOR;
 	flags = 0;
 	protection[PROT_EDGE] = 100;
