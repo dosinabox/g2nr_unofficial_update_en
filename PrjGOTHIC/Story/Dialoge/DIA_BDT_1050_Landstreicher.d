@@ -49,7 +49,7 @@ func void DIA_Landstreicher_HALLO_wer()
 	AI_Output(self,other,"DIA_Landstreicher_HALLO_wer_09_02");	//You can say what you like, but somehow those guys aren't quite right in the head.
 	if(other.guild == GIL_NOV)
 	{
-		Info_AddChoice(DIA_Landstreicher_HALLO,"Be careful what you say. I used to be a novice in the monastery myself.",DIA_Landstreicher_HALLO_wer_vorsicht);
+		Info_AddChoice(DIA_Landstreicher_HALLO,"Mind your language.",DIA_Landstreicher_HALLO_wer_vorsicht);
 	}
 	else if(other.guild == GIL_KDF)
 	{

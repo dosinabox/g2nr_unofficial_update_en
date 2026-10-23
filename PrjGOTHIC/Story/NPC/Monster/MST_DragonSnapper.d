@@ -1,7 +1,7 @@
 
 prototype Mst_Default_DragonSnapper(C_Npc)
 {
-	name[0] = "Драконий снеппер";
+	name[0] = "Dragon Snapper";
 	guild = GIL_SNAPPER;
 	aivar[AIV_MM_REAL_ID] = ID_DRAGONSNAPPER;
 	level = 40;

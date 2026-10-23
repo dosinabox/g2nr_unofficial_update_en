@@ -17,19 +17,19 @@ func void B_Build_Settings_Diag()
 	};
 	if(FullNPCRemoval == FALSE)
 	{
-		Info_AddChoice(StoryHelper_PatchSettings,"Disable full NPCs removal",StoryHelper_FullNPCRemoval);
+		Info_AddChoice(StoryHelper_PatchSettings,"Enable full NPCs removal",StoryHelper_FullNPCRemoval);
 	}
 	else
 	{
-		Info_AddChoice(StoryHelper_PatchSettings,"Disable full NPCs removal",StoryHelper_FullNPCRemoval);
+		Info_AddChoice(StoryHelper_PatchSettings,"Enable full NPCs removal",StoryHelper_FullNPCRemoval);
 	};
 	if(AlternativeSmithing == FALSE)
 	{
-		Info_AddChoice(StoryHelper_PatchSettings,"Disable Bennet's alternative smithing skills tree",StoryHelper_AlternativeSmithing);
+		Info_AddChoice(StoryHelper_PatchSettings,"Enable Bennet's alternative smithing skills tree",StoryHelper_AlternativeSmithing);
 	}
 	else
 	{
-		Info_AddChoice(StoryHelper_PatchSettings,"Disable Bennet's alternative smithing skills tree",StoryHelper_AlternativeSmithing);
+		Info_AddChoice(StoryHelper_PatchSettings,"Enable Bennet's alternative smithing skills tree",StoryHelper_AlternativeSmithing);
 	};
 	if(EasyLowDexPickpocketDisabled == FALSE)
 	{
@@ -41,81 +41,81 @@ func void B_Build_Settings_Diag()
 	};
 	if(HardModeXPModifier == 0)
 	{
-		Info_AddChoice(StoryHelper_PatchSettings,"Disable increased difficulty",StoryHelper_HardMode);
+		Info_AddChoice(StoryHelper_PatchSettings,"Enable increased difficulty",StoryHelper_HardMode);
 	}
 	else
 	{
-		Info_AddChoice(StoryHelper_PatchSettings,"Disable increased difficulty",StoryHelper_HardMode);
+		Info_AddChoice(StoryHelper_PatchSettings,"Enable increased difficulty",StoryHelper_HardMode);
 	};
 	if(ClassicAlchemy == FALSE)
 	{
-		Info_AddChoice(StoryHelper_PatchSettings,"Disable pre-addon G2 alchemy",StoryHelper_ClassicAlchemy);
+		Info_AddChoice(StoryHelper_PatchSettings,"Enable pre-addon G2 alchemy",StoryHelper_ClassicAlchemy);
 	}
 	else
 	{
-		Info_AddChoice(StoryHelper_PatchSettings,"Disable pre-addon G2 alchemy",StoryHelper_ClassicAlchemy);
+		Info_AddChoice(StoryHelper_PatchSettings,"Enable pre-addon G2 alchemy",StoryHelper_ClassicAlchemy);
 	};
 	if(Helmets_Enabled == FALSE)
 	{
-		Info_AddChoice(StoryHelper_PatchSettings,"Disable separate helmets and armors",StoryHelper_Helmets);
+		Info_AddChoice(StoryHelper_PatchSettings,"Enable separate helmets and armors",StoryHelper_Helmets);
 	}
 	else
 	{
-		Info_AddChoice(StoryHelper_PatchSettings,"Disable separate helmets and armors",StoryHelper_Helmets);
+		Info_AddChoice(StoryHelper_PatchSettings,"Enable separate helmets and armors",StoryHelper_Helmets);
 	};
 	if(RavenIsDead == FALSE)
 	{
 		if(AddonDisabled == FALSE)
 		{
-			Info_AddChoice(StoryHelper_PatchSettings,"Disable walkthrough without addon",StoryHelper_Addon);
+			Info_AddChoice(StoryHelper_PatchSettings,"Enable walkthrough without addon",StoryHelper_Addon);
 		}
 		else
 		{
-			Info_AddChoice(StoryHelper_PatchSettings,"Disable walkthrough without addon",StoryHelper_Addon);
+			Info_AddChoice(StoryHelper_PatchSettings,"Enable walkthrough without addon",StoryHelper_Addon);
 		};
 	};
 	if(GuildlessMode == FALSE)
 	{
-		Info_AddChoice(StoryHelper_PatchSettings,"Disable walkthrough without guild",StoryHelper_Guildless);
+		Info_AddChoice(StoryHelper_PatchSettings,"Enable walkthrough without guild",StoryHelper_Guildless);
 	}
 	else
 	{
-		Info_AddChoice(StoryHelper_PatchSettings,"Disable walkthrough without guild",StoryHelper_Guildless);
+		Info_AddChoice(StoryHelper_PatchSettings,"Enable walkthrough without guild",StoryHelper_Guildless);
 	};
 	if(!Npc_KnowsInfo(other,DIA_Coragon_GiveBook) && !Npc_KnowsInfo(other,DIA_Thorben_GiveBook))
 	{
 		if(ClassicLehmarBook == FALSE)
 		{
-			Info_AddChoice(StoryHelper_PatchSettings,"Disable Lehmar's book buyback from Thorben and Coragon",StoryHelper_LehmarBook);
+			Info_AddChoice(StoryHelper_PatchSettings,"Enable Lehmar's book buyback from Thorben and Coragon",StoryHelper_LehmarBook);
 		}
 		else
 		{
-			Info_AddChoice(StoryHelper_PatchSettings,"Disable Lehmar's book buyback from Thorben and Coragon",StoryHelper_LehmarBook);
+			Info_AddChoice(StoryHelper_PatchSettings,"Enable Lehmar's book buyback from Thorben and Coragon",StoryHelper_LehmarBook);
 		};
 	};
 	if(Dont_Fix_Unlim == FALSE)
 	{
-		Info_AddChoice(StoryHelper_PatchSettings,"Disable infinite steel and flasks from traders",StoryHelper_Unlimfix);
+		Info_AddChoice(StoryHelper_PatchSettings,"Enable infinite steel and flasks from traders",StoryHelper_Unlimfix);
 	}
 	else
 	{
-		Info_AddChoice(StoryHelper_PatchSettings,"Disable infinite steel and flasks from traders",StoryHelper_Unlimfix);
+		Info_AddChoice(StoryHelper_PatchSettings,"Enable infinite steel and flasks from traders",StoryHelper_Unlimfix);
 	};
 	if(NpcWantToFlee == FALSE)
 	{
-		Info_AddChoice(StoryHelper_PatchSettings,"Disable coward mode for humans and animals",StoryHelper_Flee);
+		Info_AddChoice(StoryHelper_PatchSettings,"Enable coward mode for humans and animals",StoryHelper_Flee);
 	}
 	else
 	{
-		Info_AddChoice(StoryHelper_PatchSettings,"Disable coward mode for humans and animals",StoryHelper_Flee);
+		Info_AddChoice(StoryHelper_PatchSettings,"Enable coward mode for humans and animals",StoryHelper_Flee);
 	};
 	if(RandomGoblinBerries == FALSE)
 	{
-		Info_AddChoice(StoryHelper_PatchSettings,"Disable random Goblin Berries from dead paladins",StoryHelper_GoblinBerries);
+		Info_AddChoice(StoryHelper_PatchSettings,"Enable random Goblin Berries from dead paladins",StoryHelper_GoblinBerries);
 	}
 	else
 	{
-		Info_AddChoice(StoryHelper_PatchSettings,"Disable random Goblin Berries from dead paladins",StoryHelper_GoblinBerries);
+		Info_AddChoice(StoryHelper_PatchSettings,"Enable random Goblin Berries from dead paladins",StoryHelper_GoblinBerries);
 	};
 	if(RandomPepper == FALSE)
 	{
@@ -127,19 +127,19 @@ func void B_Build_Settings_Diag()
 	};
 	if(InfiniteApples == FALSE)
 	{
-		Info_AddChoice(StoryHelper_PatchSettings,"Disable infinite apples from unconscious NPCs",StoryHelper_Apples);
+		Info_AddChoice(StoryHelper_PatchSettings,"Enable infinite apples from unconscious NPCs",StoryHelper_Apples);
 	}
 	else
 	{
-		Info_AddChoice(StoryHelper_PatchSettings,"Disable infinite apples from unconscious NPCs",StoryHelper_Apples);
+		Info_AddChoice(StoryHelper_PatchSettings,"Enable infinite apples from unconscious NPCs",StoryHelper_Apples);
 	};
 	if(XP_Static == FALSE)
 	{
-		Info_AddChoice(StoryHelper_PatchSettings,"Disable static XP",StoryHelper_XP);
+		Info_AddChoice(StoryHelper_PatchSettings,"Enable static XP",StoryHelper_XP);
 	}
 	else
 	{
-		Info_AddChoice(StoryHelper_PatchSettings,"Disable static XP",StoryHelper_XP);
+		Info_AddChoice(StoryHelper_PatchSettings,"Enable static XP",StoryHelper_XP);
 	};
 	if(LP_Static == 0)
 	{
@@ -151,29 +151,29 @@ func void B_Build_Settings_Diag()
 	};
 	if(NoXPFromSummonedSkeletons == FALSE)
 	{
-		Info_AddChoice(StoryHelper_PatchSettings,"Enable XP from infinite summoned skeletons",StoryHelper_Skeletons);
+		Info_AddChoice(StoryHelper_PatchSettings,"Disable XP from infinite summoned skeletons",StoryHelper_Skeletons);
 	}
 	else
 	{
-		Info_AddChoice(StoryHelper_PatchSettings,"Enable XP from infinite summoned skeletons",StoryHelper_Skeletons);
+		Info_AddChoice(StoryHelper_PatchSettings,"Disable XP from infinite summoned skeletons",StoryHelper_Skeletons);
 	};
 	if(NewLogDisabled == FALSE)
 	{
-		Info_AddChoice(StoryHelper_PatchSettings,"Disable quests titles when updating diary",StoryHelper_Log);
+		Info_AddChoice(StoryHelper_PatchSettings,"Enable quests titles when updating diary",StoryHelper_Log);
 	}
 	else
 	{
-		Info_AddChoice(StoryHelper_PatchSettings,"Disable quests titles when updating diary",StoryHelper_Log);
+		Info_AddChoice(StoryHelper_PatchSettings,"Enable quests titles when updating diary",StoryHelper_Log);
 	};
 	if(UnionActivated == FALSE)
 	{
 		if(IgnorePermBonuses == FALSE)
 		{
-			Info_AddChoice(StoryHelper_PatchSettings,"Disable ignore bonuses when learning attributes",StoryHelper_Bonuses);
+			Info_AddChoice(StoryHelper_PatchSettings,"Enable ignore bonuses when learning attributes",StoryHelper_Bonuses);
 		}
 		else
 		{
-			Info_AddChoice(StoryHelper_PatchSettings,"Disable ignore bonuses when learning attributes",StoryHelper_Bonuses);
+			Info_AddChoice(StoryHelper_PatchSettings,"Enable ignore bonuses when learning attributes",StoryHelper_Bonuses);
 		};
 		if(HonestLearnCostEnabled == FALSE)
 		{
@@ -185,11 +185,11 @@ func void B_Build_Settings_Diag()
 		};
 		if(TradersHaveLimitedAmmo == FALSE)
 		{
-			Info_AddChoice(StoryHelper_PatchSettings,"Disable arrows and bolts daily traders limit",StoryHelper_LimitedAmmo);
+			Info_AddChoice(StoryHelper_PatchSettings,"Enable arrows and bolts daily traders limit",StoryHelper_LimitedAmmo);
 		}
 		else
 		{
-			Info_AddChoice(StoryHelper_PatchSettings,"Disable arrows and bolts daily traders limit",StoryHelper_LimitedAmmo);
+			Info_AddChoice(StoryHelper_PatchSettings,"Enable arrows and bolts daily traders limit",StoryHelper_LimitedAmmo);
 		};
 		if(PremiumTeachersEnabled == FALSE)
 		{

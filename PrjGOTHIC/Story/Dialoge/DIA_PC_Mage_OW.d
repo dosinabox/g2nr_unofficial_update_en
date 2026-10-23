@@ -46,7 +46,7 @@ func void DIA_MiltenOW_Hello_YES()
 	AI_Output(self,other,"DIA_MiltenOW_Hello_YES_03_03");	//So they decided then and there to entrust me with the holy mission of providing magical support to this expedition.
 	B_Milten_GornDiegoLester();
 	Info_ClearChoices(DIA_MiltenOW_Hello);
-	Info_AddChoice(DIA_MiltenOW_Hello,"So what is there to report?",DIA_MiltenOW_Hello_Friends);
+	Info_AddChoice(DIA_MiltenOW_Hello,"Of course I remember the boys.",DIA_MiltenOW_Hello_Friends);
 	Info_AddChoice(DIA_MiltenOW_Hello,"Those names don't ring a bell at all.",DIA_MiltenOW_Hello_Forget);
 };
 
@@ -56,7 +56,7 @@ func void DIA_MiltenOW_Hello_NO()
 	AI_Output(self,other,"DIA_MiltenOW_Hello_NO_03_01");	//You've been through a lot, huh?
 	B_Milten_GornDiegoLester();
 	Info_ClearChoices(DIA_MiltenOW_Hello);
-	Info_AddChoice(DIA_MiltenOW_Hello,"So what is there to report?",DIA_MiltenOW_Hello_Friends);
+	Info_AddChoice(DIA_MiltenOW_Hello,"Of course I remember the boys.",DIA_MiltenOW_Hello_Friends);
 	Info_AddChoice(DIA_MiltenOW_Hello,"Those names don't ring a bell at all.",DIA_MiltenOW_Hello_Forget);
 };
 

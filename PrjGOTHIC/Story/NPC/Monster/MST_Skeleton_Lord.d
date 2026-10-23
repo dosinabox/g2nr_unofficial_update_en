@@ -1,7 +1,7 @@
 
 prototype Mst_Skeleton_Lord(C_Npc)
 {
-	name[0] = "Теневой воин";
+	name[0] = "Shadow Warrior";
 	guild = GIL_SKELETON;
 	aivar[AIV_MM_REAL_ID] = ID_SKELETON_LORD;
 	level = 40;

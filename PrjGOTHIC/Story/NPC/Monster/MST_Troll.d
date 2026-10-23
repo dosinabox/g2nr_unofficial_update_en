@@ -1,7 +1,7 @@
 
 prototype Mst_Default_Troll(C_Npc)
 {
-	name[0] = "Тролль";
+	name[0] = "Troll";
 	guild = GIL_TROLL;
 	aivar[AIV_MM_REAL_ID] = ID_TROLL;
 	level = 50;

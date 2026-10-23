@@ -101,7 +101,7 @@ func void DIA_Angar_WIEKOMMSTDUHIERHER_Info()
 	Info_AddChoice(DIA_Angar_WIEKOMMSTDUHIERHER,"Where exactly did you lose your amulet?",DIA_Angar_WIEKOMMSTDUHIERHER_amulett);
 	if(SC_KnowsMadPsi == TRUE)
 	{
-		Info_AddChoice(DIA_Angar_WIEKOMMSTDUHIERHER,"What happened to the others from the swamp camp?",DIA_Angar_WIEKOMMSTDUHIERHER_andere);
+		Info_AddChoice(DIA_Angar_WIEKOMMSTDUHIERHER,"The Brotherhood of the Sleeper has been enslaved by evil.",DIA_Angar_WIEKOMMSTDUHIERHER_andere);
 	}
 	else
 	{

@@ -1,7 +1,7 @@
 
 prototype Mst_Default_Gobbo_Skeleton(C_Npc)
 {
-	name[0] = "Скелет гоблина";
+	name[0] = "Goblin Skeleton";
 	guild = GIL_GOBBO_SKELETON;
 	aivar[AIV_MM_REAL_ID] = ID_GOBBO_SKELETON;
 	level = 15;

@@ -1,7 +1,7 @@
 
 prototype Mst_Default_Warg(C_Npc)
 {
-	name[0] = "Варг";
+	name[0] = "Warg";
 	guild = GIL_WOLF;
 	aivar[AIV_MM_REAL_ID] = ID_WARG;
 	level = 30;

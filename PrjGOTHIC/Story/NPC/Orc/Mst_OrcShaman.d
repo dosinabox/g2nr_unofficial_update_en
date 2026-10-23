@@ -1,7 +1,7 @@
 
 prototype Mst_Default_OrcShaman(C_Npc)
 {
-	name[0] = "Орк-шаман";
+	name[0] = "Orc Shaman";
 	guild = GIL_ORC;
 	aivar[AIV_MM_REAL_ID] = ID_ORCSHAMAN;
 	voice = 18;

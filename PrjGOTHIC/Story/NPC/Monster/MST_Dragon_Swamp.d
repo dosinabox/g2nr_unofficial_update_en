@@ -1,7 +1,7 @@
 
 prototype Mst_Default_Dragon_Swamp(C_Npc)
 {
-	name[0] = "Болотный дракон";
+	name[0] = "Swamp Dragon";
 	guild = GIL_DRAGON;
 	aivar[AIV_MM_REAL_ID] = ID_DRAGON_SWAMP;
 	level = 300;

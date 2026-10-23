@@ -1,7 +1,7 @@
 
 prototype Mst_Default_Skeleton(C_Npc)
 {
-	name[0] = "Скелет-воин";
+	name[0] = "Skeleton Warrior";
 	guild = GIL_SKELETON;
 	aivar[AIV_MM_REAL_ID] = ID_SKELETON;
 	level = 30;

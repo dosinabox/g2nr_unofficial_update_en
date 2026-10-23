@@ -1,7 +1,7 @@
 
 prototype Mst_Default_Dragon_Fire(C_Npc)
 {
-	name[0] = "Огненный дракон";
+	name[0] = "Fire Dragon";
 	guild = GIL_DRAGON;
 	aivar[AIV_MM_REAL_ID] = ID_DRAGON_FIRE;
 	level = 500;

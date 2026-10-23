@@ -56,7 +56,7 @@ func void DIA_Sentenza_Hello_JustLooking()
 	AI_Output(self,other,"DIA_Sentenza_Hello_JustLooking_09_03");	//So don't give me any of that bullshit and let me search you, and you can go on your way.
 	Info_ClearChoices(DIA_Sentenza_Hello);
 	Info_AddChoice(DIA_Sentenza_Hello,"Just keep your fingers to yourself!",DIA_Sentenza_Hello_HandsOff);
-	Info_AddChoice(DIA_Sentenza_Hello,"Or nothing. Search me, then!",DIA_Sentenza_Hello_SearchMe);
+	Info_AddChoice(DIA_Sentenza_Hello,"Suit yourself. Search me, then!",DIA_Sentenza_Hello_SearchMe);
 };
 
 func void DIA_Sentenza_Hello_NotYourBusiness()
@@ -108,7 +108,7 @@ func void DIA_Sentenza_Hello_HandsOff()
 	AI_Output(other,self,"DIA_Sentenza_Hello_HandsOff_15_00");	//Just keep your fingers to yourself!
 	AI_Output(self,other,"DIA_Sentenza_Hello_HandsOff_09_01");	//(threatening) Or what?
 	Info_ClearChoices(DIA_Sentenza_Hello);
-	Info_AddChoice(DIA_Sentenza_Hello,"Or nothing. Search me, then!",DIA_Sentenza_Hello_SearchMe);
+	Info_AddChoice(DIA_Sentenza_Hello,"Suit yourself. Search me, then!",DIA_Sentenza_Hello_SearchMe);
 	Info_AddChoice(DIA_Sentenza_Hello,"Or you won't be able to search anyone for quite a while!",DIA_Sentenza_Hello_OrElse);
 };
 

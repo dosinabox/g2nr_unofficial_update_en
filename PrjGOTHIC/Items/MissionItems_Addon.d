@@ -184,7 +184,7 @@ func void Use_Map_NewWorld_Dexter()
 
 prototype Rangerring_Prototype(C_Item)
 {
-	name = "Аквамариновое кольцо";
+	name = "Aquamarine ring";
 	mainflag = ITEM_KAT_MAGIC;
 	flags = ITEM_RING | ITEM_MISSION;
 	value = Value_Ri_HpMana;
@@ -192,7 +192,7 @@ prototype Rangerring_Prototype(C_Item)
 	visual_skin = 0;
 	material = MAT_METAL;
 	description = name;
-	text[0] = "Опознавательный знак членов Кольца Воды.";
+	text[0] = "Recognition sign of the 'Ring of Water'";
 	text[5] = NAME_Value;
 	count[5] = value;
 	inv_zbias = INVCAM_ENTF_RING_STANDARD;
@@ -491,7 +491,7 @@ func void Use_LuciasLoveLetter_Addon()
 
 prototype EffectItemPrototype_Addon(C_Item)
 {
-	name = "Камень";
+	name = "Stone";
 	mainflag = ITEM_KAT_LIGHT;
 	flags = ITEM_MULTI | ITEM_NFOCUS;
 	value = 15;

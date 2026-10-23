@@ -1,7 +1,7 @@
 
 prototype Mst_Default_Sheep(C_Npc)
 {
-	name[0] = "Œ‚ˆ‡";
+	name[0] = "Sheep";
 	guild = GIL_SHEEP;
 	aivar[AIV_MM_REAL_ID] = ID_SHEEP;
 	level = 1;

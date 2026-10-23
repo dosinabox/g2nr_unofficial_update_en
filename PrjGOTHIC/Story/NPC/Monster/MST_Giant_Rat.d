@@ -1,7 +1,7 @@
 
 prototype Mst_Default_Giant_Rat(C_Npc)
 {
-	name[0] = "Гигантская крыса";
+	name[0] = "Giant Rat";
 	guild = GIL_GIANT_RAT;
 	aivar[AIV_MM_REAL_ID] = ID_GIANT_RAT;
 	level = 3;

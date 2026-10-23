@@ -1,7 +1,7 @@
 
 prototype Mst_Default_OrcWarrior(C_Npc)
 {
-	name[0] = "ќрк-воин";
+	name[0] = "Orc Warrior";
 	guild = GIL_ORC;
 	aivar[AIV_MM_REAL_ID] = ID_ORCWARRIOR;
 	voice = 18;

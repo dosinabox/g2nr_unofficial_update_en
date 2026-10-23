@@ -96,9 +96,9 @@ func void DIA_RodDJG_WhyWait_Info()
 		AI_Output(self,other,"DIA_RodDJG_HALLO_warten_06_02");	//I had been thinking about having a closer look at that swampy area over there.
 		AI_Output(self,other,"DIA_RodDJG_HALLO_warten_06_03");	//What do you think? Should we go over there together and see what we can find?
 		Info_ClearChoices(DIA_RodDJG_WhyWait);
-		Info_AddChoice(DIA_RodDJG_WhyWait,"Я пойду один.",DIA_RodDJG_HALLO_warten_allein);
-		Info_AddChoice(DIA_RodDJG_WhyWait,"Что ты знаешь об этой болотистой местности?",DIA_RodDJG_HALLO_warten_wasweisstdu);
-		Info_AddChoice(DIA_RodDJG_WhyWait,"Пойдем вместе.",DIA_RodDJG_HALLO_warten_zusammen);
+		Info_AddChoice(DIA_RodDJG_WhyWait,"I'll go by myself.",DIA_RodDJG_HALLO_warten_allein);
+		Info_AddChoice(DIA_RodDJG_WhyWait,"What do you know about the swamp region?",DIA_RodDJG_HALLO_warten_wasweisstdu);
+		Info_AddChoice(DIA_RodDJG_WhyWait,"Let's go in together.",DIA_RodDJG_HALLO_warten_zusammen);
 	};
 };
 

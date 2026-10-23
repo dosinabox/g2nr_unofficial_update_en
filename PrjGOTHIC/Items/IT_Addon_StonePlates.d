@@ -143,7 +143,7 @@ func void Use_StonePlate(var int level,var int attribute,var int talent,var int 
 
 prototype Prototype_StonePlate(C_Item)
 {
-	name = "Каменная табличка";
+	name = "Stone Tablet";
 //	mainflag = ITEM_KAT_DOCS;
 	mainflag = ITEM_KAT_RUNE;
 	flags = ITEM_MISSION | ITEM_MULTI;

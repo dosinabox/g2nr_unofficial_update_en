@@ -1,7 +1,7 @@
 
 prototype Mst_Default_Dragon_Rock(C_Npc)
 {
-	name[0] = "Каменный дракон";
+	name[0] = "Rock Dragon";
 	guild = GIL_DRAGON;
 	aivar[AIV_MM_REAL_ID] = ID_DRAGON_ROCK;
 	level = 400;

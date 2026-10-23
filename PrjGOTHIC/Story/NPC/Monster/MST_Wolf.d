@@ -1,7 +1,7 @@
 
 prototype Mst_Default_Wolf(C_Npc)
 {
-	name[0] = "Волк";
+	name[0] = "Wolf";
 	guild = GIL_WOLF;
 	aivar[AIV_MM_REAL_ID] = ID_WOLF;
 	level = 6;

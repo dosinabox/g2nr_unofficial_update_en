@@ -1,7 +1,7 @@
 
 prototype Mst_Default_Snapper(C_Npc)
 {
-	name[0] = "Снеппер";
+	name[0] = "Snapper";
 	guild = GIL_SNAPPER;
 	aivar[AIV_MM_REAL_ID] = ID_SNAPPER;
 	level = 12;

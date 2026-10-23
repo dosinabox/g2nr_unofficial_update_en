@@ -1,7 +1,7 @@
 
 prototype Mst_Default_StoneGolem(C_Npc)
 {
-	name[0] = "Каменный голем";
+	name[0] = "Stone Golem";
 	guild = GIL_STONEGOLEM;
 	aivar[AIV_MM_REAL_ID] = ID_STONEGOLEM;
 	level = 25;

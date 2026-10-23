@@ -1,7 +1,7 @@
 
 prototype Mst_Default_Dragon_Ice(C_Npc)
 {
-	name[0] = "Ледяной дракон";
+	name[0] = "Ice Dragon";
 	guild = GIL_DRAGON;
 	aivar[AIV_MM_REAL_ID] = ID_DRAGON_ICE;
 	level = 600;
