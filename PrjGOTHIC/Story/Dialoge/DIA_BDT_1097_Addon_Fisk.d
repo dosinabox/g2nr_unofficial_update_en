@@ -531,7 +531,7 @@ instance DIA_Addon_Fisk_WhatsNew(C_Info)
 	nr = 9;
 	condition = DIA_Addon_Fisk_WhatsNew_Condition;
 	information = DIA_Addon_Fisk_WhatsNew_Info;
-	description = "Есть новости?";
+	description = "Any news?";
 };
 
 
@@ -545,7 +545,7 @@ func int DIA_Addon_Fisk_WhatsNew_Condition()
 
 func void DIA_Addon_Fisk_WhatsNew_Info()
 {
-	AI_Output(other,self,"DIA_Marduk_Kap4U5_PERM_15_00");	//Есть новости?
+	AI_Output(other,self,"DIA_Marduk_Kap4U5_PERM_15_00");	//Any news?
 	B_Fisk_LostLockpicks();
 };
 

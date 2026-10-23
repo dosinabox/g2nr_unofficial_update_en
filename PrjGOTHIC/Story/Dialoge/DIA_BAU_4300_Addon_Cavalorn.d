@@ -286,7 +286,7 @@ func void DIA_Addon_Cavalorn_Beutel_no()
 
 func void DIA_Addon_Cavalorn_Beutel_why()
 {
-	AI_Output(other,self,"DIA_Brahim_Kap3_First_EXIT_KeepIt_15_00");	//Почему ты не оставил ее себе?
+	AI_Output(other,self,"DIA_Brahim_Kap3_First_EXIT_KeepIt_15_00");	//Why don't you keep it for yourself?
 	AI_Output(self,other,"DIA_Addon_Cavalorn_Beutel_why_08_01");	//I had no idea that ore was so valuable here in Khorinis.
 	AI_Output(self,other,"DIA_Addon_Cavalorn_Beutel_why_08_02");	//For one measly piece of ore, you couldn't get so much as a place to sleep back in the penal colony.
 	AI_Output(self,other,"DIA_Addon_Cavalorn_Beutel_why_08_03");	//In the harbor city, they'll practically bash your skull in if they find out you have ore on you.

@@ -191,7 +191,7 @@ func void DIA_Common_WhyNot()
 
 func void DIA_Common_ImBack()
 {
-	AI_Output(other,self,"DIA_Garond_BACKINKAP4_15_00");	//Я вернулся.
+	AI_Output(other,self,"DIA_Garond_BACKINKAP4_15_00");	//I'm back.
 };
 
 func void DIA_Common_InnosEyeBroken()
@@ -241,7 +241,7 @@ func void DIA_Common_WhatCanYouTeachMe()
 
 func void DIA_Common_TeachMe()
 {
-	AI_Output(other,self,"DIA_Pyrokar_SPELLS_15_00");	//Обучи меня.
+	AI_Output(other,self,"DIA_Pyrokar_SPELLS_15_00");	//Teach me.
 };
 
 func void DIA_Common_INeedYou()
@@ -256,7 +256,7 @@ func void DIA_Common_INeedYourHelp()
 
 func void DIA_Common_WaitHere()
 {
-	AI_Output(other,self,"DIA_Liesel_WarteHier_15_00");	//Подожди здесь!
+	AI_Output(other,self,"DIA_Liesel_WarteHier_15_00");	//Wait here!
 };
 
 func void DIA_Common_WhatDoYouKnowAboutBandits()
@@ -266,87 +266,87 @@ func void DIA_Common_WhatDoYouKnowAboutBandits()
 
 func void DIA_Common_NovicePassedBy()
 {
-	AI_Output(other,self,"DIA_Jorgen_Novice_15_00");	//Мимо тебя не проходил послушник?
+	AI_Output(other,self,"DIA_Jorgen_Novice_15_00");	//Have you seen a novice walk past?
 };
 
 func void DIA_Common_YouAreWrong()
 {
-	AI_Output(other,self,"DIA_Hanna_AnyNews_Yes_15_00");	//Ты ошибаешься.
+	AI_Output(other,self,"DIA_Hanna_AnyNews_Yes_15_00");	//Yeah, sure I do.
 };
 
 func void DIA_Common_WhereBengarsFarm()
 {
-	AI_Output(other,self,"DIA_Rosi_BENGAR_15_00");	//Как мне попасть на ферму Бенгара?
+	AI_Output(other,self,"DIA_Rosi_BENGAR_15_00");	//How can I get to Bengar's farm?
 };
 
 func void DIA_Common_SoWhatNeedsToBeDone()
 {
-	AI_Output(other,self,"DIA_Engor_HELP_15_02");	//Так что нужно сделать?
+	AI_Output(other,self,"DIA_Engor_HELP_15_02");	//So, what needs to be done?
 };
 
 func void DIA_Common_SureWhatsNeeded()
 {
-	AI_Output(other,self,"DIA_Baltram_Trick_15_01");	//Конечно, а что нужно?
+	AI_Output(other,self,"DIA_Baltram_Trick_15_01");	//Sure, what's it about?
 };
 
 func void DIA_Common_Yeah()
 {
-	AI_Output(other,self,"DIA_MiltenNW_KAP3_Hello_15_06");	//Ну да.
+	AI_Output(other,self,"DIA_MiltenNW_KAP3_Hello_15_06");	//Oh well.
 };
 
 func void DIA_Common_EverythingWillBeAlright()
 {
-	AI_Output(other,self,"DIA_Bengar_PERM_15_00");	//Все будет в порядке.
+	AI_Output(other,self,"DIA_Bengar_PERM_15_00");	//It'll be all right.
 };
 
 func void DIA_Common_So()
 {
-	AI_Output(other,self,"DIA_Kardif_Diebeswerk2_15_04");	//И?
+	AI_Output(other,self,"DIA_Kardif_Diebeswerk2_15_04");	//And?
 };
 
 func void DIA_Common_Hello()
 {
-	AI_Output(other,self,"DIA_Addon_BDT_10004_Finn_Hi_15_00");	//Привет!
+	AI_Output(other,self,"DIA_Addon_BDT_10004_Finn_Hi_15_00");	//Hi!
 };
 
 func void DIA_Common_YouGottaHelpMe()
 {
-	AI_Output(other,self,"DIA_Addon_Skip_Anheuern_15_00");	//Ты должен мне помочь.
+	AI_Output(other,self,"DIA_Addon_Skip_Anheuern_15_00");	//You're supposed to help me.
 };
 
 func void DIA_Common_Maybe()
 {
-	AI_Output(other,self,"DIA_Brian_AboutLehrling_15_02");	//Может быть.
+	AI_Output(other,self,"DIA_Brian_AboutLehrling_15_02");	//Maybe.
 };
 
 func void DIA_Common_NotFoundYet()
 {
-	AI_Output(other,self,"DIA_Neoras_Rezept_15_04");	//Я еще не нашел его.
+	AI_Output(other,self,"DIA_Neoras_Rezept_15_04");	//I haven't found it yet.
 };
 
 func void DIA_Common_Sold()
 {
-	AI_Output(other,self,"DIA_Raoul_TROLLFELL_ja_15_00");	//Продано.
+	AI_Output(other,self,"DIA_Raoul_TROLLFELL_ja_15_00");	//Sold.
 };
 
 func void DIA_Common_HeresYourWine()
 {
-	AI_Output(other,self,"DIA_Vino_BringWine_15_00");	//Вот твое вино.
+	AI_Output(other,self,"DIA_Vino_BringWine_15_00");	//Here's your wine.
 };
 
 func void DIA_Common_IAmFireMage()
 {
-	AI_Output(other,self,"DIA_PAL_205_Torwache_PassAsMage_15_00");	//Я маг Огня.
+	AI_Output(other,self,"DIA_PAL_205_Torwache_PassAsMage_15_00");	//I am a Fire Magician.
 };
 
 func void DIA_Common_IHaveLetterForYou()
 {
-	AI_Output(other,self,"DIA_Addon_Vatras_Cavalorn_15_00");	//У меня для тебя письмо.
+	AI_Output(other,self,"DIA_Addon_Vatras_Cavalorn_15_00");	//Here, I've got a letter for you.
 };
 
 func void DIA_Common_ShutUp()
 {
-	AI_Output(other,self,"DIA_Babo_Kap3_HaveYourDocs_KeepThem_Partner_KeepCalm_15_00");	//Придержи язык.
+	AI_Output(other,self,"DIA_Babo_Kap3_HaveYourDocs_KeepThem_Partner_KeepCalm_15_00");	//Mind your language.
 };
 
 func void DIA_Common_01_AreYouTryingToPissMeOff()
@@ -366,7 +366,7 @@ func void DIA_Common_09_AllQuiet()
 
 func void DIA_Common_14_GoReadAboutIt()
 {
-	AI_Output(self,other,"DIA_Hyglas_FIREBOLT_14_01");	//Прочти об этом - ты найдешь эту информацию здесь, в книгах.
+	AI_Output(self,other,"DIA_Hyglas_FIREBOLT_14_01");	//Read up on it - it's right there in the books.
 };
 
 func void DIA_Common_17_Thanks()

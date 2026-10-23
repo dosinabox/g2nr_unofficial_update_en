@@ -85,12 +85,12 @@ func int DIA_BDT_1024_MalethsBandit_AMBUSH_Condition()
 
 func void DIA_BDT_1024_MalethsBandit_AMBUSH_Info()
 {
-	AI_Output(self,other,"DIA_Canthar_Hallo_09_00");	//Посмотрите, кто у нас здесь!
+	AI_Output(self,other,"DIA_Canthar_Hallo_09_00");	//Who do we have here then?
 	B_ReadFakeItem(self,other,FakeHeroFace,1);
 	B_Say(self,other,"$IGETYOUSTILL");
-	AI_Output(other,self,"DIA_Attila_Willkommen_15_01");	//Кто ты и что тебе нужно от меня?
-	AI_Output(self,other,"DIA_Addon_Dexter_Hallo_09_06");	//Мне? Абсолютно ничего. Но мой хозяин просто дьявольски жаждет твоей смерти.
-	AI_Output(other,self,"DIA_Attila_Hallo_Warum_15_00");	//Почему ты хочешь убить меня?
+	AI_Output(other,self,"DIA_Attila_Willkommen_15_01");	//Who are you, and what do you want from me?
+	AI_Output(self,other,"DIA_Addon_Dexter_Hallo_09_06");	//Me? Nothing whatsoever. But my boss is hell-bent on seeing you dead.
+	AI_Output(other,self,"DIA_Attila_Hallo_Warum_15_00");	//Why do you want to kill me?
 	AI_Output(self,other,"DIA_Dexter_Hallo_09_05");	//Когда я пытался выбраться из Долины Рудников, солдаты обнаружили меня и устроили мне ловушку.
 	AI_Output(self,other,"DIA_Dexter_Hallo_09_06");	//Я уже думал, что мне конец, но неожиданно эта... фигура... появилась во тьме.
 	AI_Output(self,other,"DIA_Dexter_Hallo_09_07");	//На нем была черная ряса с капюшоном, нависавшим над его лицом. И он заговорил голосом, лишь отдаленно напоминающим человеческий.

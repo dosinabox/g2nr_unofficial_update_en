@@ -301,7 +301,7 @@ func int DIA_GornDJG_DRAGONDEAD_Condition()
 func void DIA_GornDJG_DRAGONDEAD_Info()
 {
 	AI_Output(other,self,"DIA_GornDJG_DRAGONDEAD_15_00");	//The rock dragon is dead!
-	AI_Output(self,other,"INTRO_DiegoGorn_12_02");	//Ох! Ты чувствуешь это?
+	AI_Output(self,other,"INTRO_DiegoGorn_12_02");	//(ground shakes) Did you feel that?
 	AI_Output(self,other,"DIA_GornDJG_DRAGONDEAD_12_01");	//I don't hear any more screams! Were you up in the rock fortress?
 	AI_Output(other,self,"DIA_GornDJG_DRAGONDEAD_15_02");	//Yes!
 	AI_Output(self,other,"DIA_GornDJG_DRAGONDEAD_12_03");	//Ha ha! I thought as much. Wherever you show up, there won't be one stone left standing.

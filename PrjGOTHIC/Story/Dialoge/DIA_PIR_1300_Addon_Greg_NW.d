@@ -892,7 +892,7 @@ func void DIA_Addon_Greg_NW_DexterFound_together()
 
 func void DIA_Addon_Greg_NW_DexterFound_wo()
 {
-	AI_Output(other,self,"DIA_Addon_Greg_NW_DexterFound_wo_15_00");	//Думаю, я могу помочь тебе его найти.
+	AI_Output(other,self,"DIA_Addon_Greg_NW_DexterFound_wo_15_00");	//I know where you can find him.
 	AI_Output(self,other,"DIA_Addon_Greg_NW_DexterFound_wo_01_01");	//(surprised) Really? TELL ME!
 	if(GregLocation == Greg_Bigcross)
 	{
@@ -900,7 +900,7 @@ func void DIA_Addon_Greg_NW_DexterFound_wo()
 	}
 	else
 	{
-		AI_Output(other,self,"DIA_Rosi_HILFE_15_02");	//Я отведу тебя на ферму лендлорда.
+		AI_Output(other,self,"DIA_Rosi_HILFE_15_02");	//I'll bring you to the landowner's farm.
 		AI_Output(self,other,"DIA_Addon_Greg_NW_PERM_01_01");	//arrogantly) Listen, kid. I've got important things to do right now.
 	};
 	AI_Output(other,self,"DIA_Addon_Greg_NW_DexterFound_wo_15_03");	//He seems to be the leader of an evil gang of bandits.

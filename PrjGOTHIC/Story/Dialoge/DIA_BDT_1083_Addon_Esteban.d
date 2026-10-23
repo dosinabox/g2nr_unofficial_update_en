@@ -245,7 +245,7 @@ func void DIA_Addon_Esteban_Auftrag_Info()
 	{
 		if(Npc_IsDead(Fisk))
 		{
-			AI_Output(other,self,"DIA_Addon_BDT_1084_Senyan_Found_15_00");	//Я нашел предателя. Это Фиск.
+			AI_Output(other,self,"DIA_Addon_BDT_1084_Senyan_Found_15_00");	//I found the traitor. It's Fisk.
 		}
 		else
 		{

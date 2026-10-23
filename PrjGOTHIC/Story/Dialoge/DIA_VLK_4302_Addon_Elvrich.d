@@ -365,7 +365,6 @@ func void DIA_Addon_Elvrich_WasNun_Info()
 	AI_Output(other,self,"DIA_Addon_Elvrich_WasNun_15_03");	//Well, yes, I think so ...
 	AI_Output(self,other,"DIA_Addon_Elvrich_WasNun_04_04");	//If you find Lucia, get her safely back to town, will you?
 	AI_Output(other,self,"DIA_Addon_Elvrich_WasNun_15_05");	//I'll see what I can do.
-	AI_Output(self,other,"OUTRO_Xardas_04_00");	//До встречи!
 	CreateInvItem(self,ItMw_1H_VLK_Axe);
 	AI_EquipBestMeleeWeapon(self);
 	if(MissingPeopleReturnedHome == FALSE)

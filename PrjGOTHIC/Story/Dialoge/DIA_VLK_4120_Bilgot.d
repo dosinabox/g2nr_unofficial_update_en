@@ -86,7 +86,7 @@ func void DIA_Bilgot_Job_Info()
 	AI_Output(other,self,"DIA_Bilgot_Job_15_00");	//What are you doing here anyway?
 	AI_Output(self,other,"DIA_Bilgot_Job_05_01");	//I'm the general dogsbody here. Schlep stuff around, keep an eye on the snappers, Bilgot here, Bilgot there.
 	AI_Output(self,other,"DIA_Bilgot_Job_05_02");	//I should have just stayed home with my old lady. It wasn't any different there, but at least there was something decent to eat.
-	AI_Output(other,self,"DIA_Addon_Cavalorn_Beutel_why_15_00");	//А почему ты вообще оттуда ушел?
+	AI_Output(other,self,"DIA_Addon_Cavalorn_Beutel_why_15_00");	//Why did you leave it there in the first place?
 	AI_Output(self,other,"DIA_Bilgot_Job_05_04");	//How was I to know that this expedition wasn't going to make it back?
 	AI_Output(self,other,"DIA_Bilgot_Job_05_03");	//And now I'm all that remains of the men-at-arms that were assigned to Fajeth.
 	AI_Output(self,other,"DIA_Bilgot_Job_05_05");	//My pal Olav made himself scarce. Maybe HE pulled it off ...

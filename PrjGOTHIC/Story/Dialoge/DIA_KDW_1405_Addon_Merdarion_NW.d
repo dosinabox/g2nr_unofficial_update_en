@@ -76,7 +76,7 @@ func void DIA_Addon_Merdarion_Aufgabe_Info()
 			B_LogEntry(TOPIC_Addon_KDW,"The Water Mages have found a portal that is supposed to lead to an unexplored part of Khorinis.");
 		};
 	};
-	AI_Output(other,self,"DIA_Schwarzmagier_HELLO_hinterTor_15_00");	//ј что скрываетс€ за тем огромным порталом, вон там?
+	AI_Output(other,self,"DIA_Schwarzmagier_HELLO_hinterTor_15_00");	//What's hidden behind that huge portal over there?
 	AI_Output(self,other,"DIA_Addon_Merdarion_Aufgabe_06_03");	//It is certain that this portal leads to another part of the island that we do not yet know.
 	AI_Output(self,other,"DIA_Addon_Merdarion_Aufgabe_06_04");	//(considering) I can't remember ever having heard or read about that...
 	Npc_ExchangeRoutine(self,"START");

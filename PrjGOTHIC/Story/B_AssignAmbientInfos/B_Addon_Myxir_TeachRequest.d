@@ -3,8 +3,8 @@ var int DIA_Myxir_Teach_NoPerm;
 
 func void B_Myxir_WillYouTeachMe()
 {
-	AI_Output(other,self,"DIA_Addon_Myxir_WillYouTeachMe_15_00");	//Ты можешь научить меня языку зодчих?
-	AI_Output(self,other,"DIA_Addon_Myxir_WillYouTeachMe_12_01");	//Конечно, почему нет? Я с радостью поделюсь с тобой своими знаниями.
+	AI_Output(other,self,"DIA_Addon_Myxir_WillYouTeachMe_15_00");	//Can you teach me to read the language?
+	AI_Output(self,other,"DIA_Addon_Myxir_WillYouTeachMe_12_01");	//Well. Why not? I'll gladly pass on my knowledge to you.
 	Log_CreateTopic(TOPIC_Addon_Stoneplates,LOG_MISSION);
 	Log_SetTopicStatus(TOPIC_Addon_Stoneplates,LOG_RUNNING);
 	B_LogEntries(TOPIC_Addon_Stoneplates,LogText_Addon_MyxirTeach);
