@@ -30,7 +30,7 @@ func int DIA_Harad_Hallo_Condition()
 
 func void DIA_Harad_Hallo_Info()
 {
-	AI_Output(self,other,"DIA_Harad_Hallo_12_00");	//(раздраженно) Что ты хочешь?
+	AI_Output(self,other,"DIA_Harad_Hallo_12_00");	//(grumpy) What do you want?
 };
 
 
@@ -40,7 +40,7 @@ instance DIA_Harad_Arbeit(C_Info)
 	nr = 1;
 	condition = DIA_Harad_Arbeit_Condition;
 	information = DIA_Harad_Arbeit_Info;
-	description = "Я ищу работу!";
+	description = "I'm looking for work.";
 };
 
 
@@ -51,22 +51,22 @@ func int DIA_Harad_Arbeit_Condition()
 
 func void DIA_Harad_Arbeit_Info()
 {
-	AI_Output(other,self,"DIA_Harad_Arbeit_15_00");	//Я ищу работу!
-	AI_Output(self,other,"DIA_Harad_Arbeit_12_01");	//Хм, мне не помешал бы новый ученик.
-	AI_Output(self,other,"DIA_Harad_Arbeit_12_02");	//Брайан скоро закончит свое обучение, а затем покинет город.
-	AI_Output(self,other,"DIA_Harad_Arbeit_12_03");	//А ты на что-нибудь годишься?
-	AI_Output(other,self,"DIA_Harad_Arbeit_15_04");	//Ну, если ты имеешь в виду, знаю ли я работу кузнеца...
-	AI_Output(self,other,"DIA_Harad_Arbeit_12_05");	//Нет. Я о другом.
-	AI_Output(self,other,"DIA_Harad_Arbeit_12_06");	//Рано или поздно, придут орки и возьмут город в кольцо. И тогда в расчет будут приниматься только мужчины, способные защищать город.
+	AI_Output(other,self,"DIA_Harad_Arbeit_15_00");	//I'm looking for work!
+	AI_Output(self,other,"DIA_Harad_Arbeit_12_01");	//Hm - I could use a new apprentice.
+	AI_Output(self,other,"DIA_Harad_Arbeit_12_02");	//Brian will have finished his apprenticeship soon, and then he'll leave the city.
+	AI_Output(self,other,"DIA_Harad_Arbeit_12_03");	//Are you good for anything?
+	AI_Output(other,self,"DIA_Harad_Arbeit_15_04");	//If you mean, do I know blacksmith's work ...
+	AI_Output(self,other,"DIA_Harad_Arbeit_12_05");	//No. That's not what I meant.
+	AI_Output(self,other,"DIA_Harad_Arbeit_12_06");	//Sooner or later, the orcs are going to lay siege to the city, and then the only men who will count will be those who are in a position to defend our city.
 	if(other.guild == GIL_NONE)
 	{
-		AI_Output(self,other,"DIA_Harad_Arbeit_12_07");	//А я не хочу, чтобы мой ученик опозорил мое имя, сбежав из города вместе с женщинами и никчемными бездельниками, вместо того, чтобы держать оборону вместе с другими мужчинами.
+		AI_Output(self,other,"DIA_Harad_Arbeit_12_07");	//And I won't take on anyone as an apprentice who will disgrace me by fleeing the city with the women and the good-for-nothings, instead of holding the fort here with the men.
 	};
 	if(Player_IsApprentice == APP_NONE)
 	{
 		Log_CreateTopic(TOPIC_Lehrling,LOG_MISSION);
 		Log_SetTopicStatus(TOPIC_Lehrling,LOG_RUNNING);
-		B_LogEntry(TOPIC_Lehrling,"Если я смогу убедить Гарада, что я хоть на что-нибудь гожусь, он примет меня в ученики.");
+		B_LogEntry(TOPIC_Lehrling,"Harad will give his approval if I want to start as an apprentice somewhere.");
 	};
 };
 
@@ -77,7 +77,7 @@ instance DIA_Harad_Taugenichts(C_Info)
 	nr = 1;
 	condition = DIA_Harad_Taugenichts_Condition;
 	information = DIA_Harad_Taugenichts_Info;
-	description = "Я не никчемный!";
+	description = "I'm not a good-for-nothing!";
 };
 
 
@@ -91,17 +91,17 @@ func int DIA_Harad_Taugenichts_Condition()
 
 func void DIA_Harad_Taugenichts_Info()
 {
-	AI_Output(other,self,"DIA_Harad_Taugenichts_15_00");	//Я не никчемный!
-	AI_Output(self,other,"DIA_Harad_Taugenichts_12_01");	//Это громкие слова! А ты можешь подтвердить их такими же громкими делами?
-	AI_Output(other,self,"DIA_Harad_Taugenichts_15_02");	//На что ты намекаешь?
-	AI_Output(self,other,"DIA_Harad_Taugenichts_12_03");	//Принеси мне оружие орков.
-	AI_Output(self,other,"DIA_Harad_Taugenichts_12_04");	//Орков недавно видели около города. Я думаю, тебе не придется искать их слишком долго.
-	AI_Output(self,other,"DIA_Harad_Taugenichts_12_05");	//Если тебе удастся завалить одного из них, я возьму тебя в ученики.
-	AI_Output(self,other,"DIA_Harad_Taugenichts_12_06");	//Если, конечно, другие мастера будут согласны.
+	AI_Output(other,self,"DIA_Harad_Taugenichts_15_00");	//I'm not a good-for-nothing!
+	AI_Output(self,other,"DIA_Harad_Taugenichts_12_01");	//Those are big words! Can you back them up with big deeds?
+	AI_Output(other,self,"DIA_Harad_Taugenichts_15_02");	//What are you getting at?
+	AI_Output(self,other,"DIA_Harad_Taugenichts_12_03");	//Bring me an orc's weapon.
+	AI_Output(self,other,"DIA_Harad_Taugenichts_12_04");	//Orcs have been seen near the city. With a bit of luck, you won't have to search for long.
+	AI_Output(self,other,"DIA_Harad_Taugenichts_12_05");	//If you manage to bring one down, I'll take you on as an apprentice.
+	AI_Output(self,other,"DIA_Harad_Taugenichts_12_06");	//Provided the other masters agree.
 	MIS_Harad_Orc = LOG_RUNNING;
 	Log_CreateTopic(TOPIC_HaradOrk,LOG_MISSION);
 	Log_SetTopicStatus(TOPIC_HaradOrk,LOG_RUNNING);
-	B_LogEntry(TOPIC_HaradOrk,"Неподалеку от города видели орка. Кузнец Гарад хочет, чтобы я убил его. Оружие орка послужит достаточным доказательством.");
+	B_LogEntry(TOPIC_HaradOrk,"An orc has been sited outside the city. The smith Harad wants me to kill it. An orc weapon will be evidence enough.");
 };
 
 
@@ -111,7 +111,7 @@ instance DIA_Harad_OrcRunning(C_Info)
 	nr = 1;
 	condition = DIA_Harad_OrcRunning_Condition;
 	information = DIA_Harad_OrcRunning_Info;
-	description = "Давай еще поговорим об этих орках...";
+	description = "Let's talk again about that orc thing ...";
 };
 
 
@@ -125,23 +125,23 @@ func int DIA_Harad_OrcRunning_Condition()
 
 func void DIA_Harad_OrcRunning_Info()
 {
-	AI_Output(other,self,"DIA_Harad_OrcRunning_15_00");	//Давай еще поговорим об этих орках...
-	AI_Output(self,other,"DIA_Harad_OrcRunning_12_01");	//(отрывисто) Что?
+	AI_Output(other,self,"DIA_Harad_OrcRunning_15_00");	//Let's talk again about that orc thing...
+	AI_Output(self,other,"DIA_Harad_OrcRunning_12_01");	//(brusque) What?
 	Info_ClearChoices(DIA_Harad_OrcRunning);
-	Info_AddChoice(DIA_Harad_OrcRunning,"Можешь считать своего орка мертвым!",DIA_Harad_OrcRunning_Done);
-	Info_AddChoice(DIA_Harad_OrcRunning,"Но орк - это очень серьезный противник...",DIA_Harad_OrcRunning_TooHard);
+	Info_AddChoice(DIA_Harad_OrcRunning,"Your orc is as good as dead!",DIA_Harad_OrcRunning_Done);
+	Info_AddChoice(DIA_Harad_OrcRunning,"An orc is a damn tough opponent...",DIA_Harad_OrcRunning_TooHard);
 };
 
 func void DIA_Harad_OrcRunning_TooHard()
 {
-	AI_Output(other,self,"DIA_Harad_OrcRunning_TooHard_15_00");	//Но орк - это очень серьезный противник...
-	AI_Output(self,other,"DIA_Harad_OrcRunning_TooHard_12_01");	//Хм, судя по тому, как ты выглядишь, возможно, ты прав. У тебя слишком мало мяса на костях. Но это можно поправить.
-	AI_Output(self,other,"DIA_Harad_OrcRunning_TooHard_12_02");	//Тем не менее, ты должен доказать мне, что у тебя хватит мужества сражаться, если это будет необходимо.
-	AI_Output(other,self,"DIA_Harad_OrcRunning_TooHard_15_03");	//А нет ли для меня противника немного поменьше?
-	AI_Output(self,other,"DIA_Harad_OrcRunning_TooHard_12_04");	//Хм... (задумчиво) Хакон, торговец оружием на рыночной площади, сказал мне, что на него напали бандиты несколько дней назад.
-	AI_Output(self,other,"DIA_Harad_OrcRunning_TooHard_12_05");	//Эти ублюдки, по слухам, устроили себе логово где-то за восточными воротами.
-	AI_Output(self,other,"DIA_Harad_OrcRunning_TooHard_12_06");	//Эти трусливые шакалы не должны быть так уж сильны.
-	AI_Output(self,other,"DIA_Harad_OrcRunning_TooHard_12_07");	//Убей этих ублюдков! Всех! Тогда я пойму, что ты не опозоришь наш город.
+	AI_Output(other,self,"DIA_Harad_OrcRunning_TooHard_15_00");	//But an orc is a damn tough opponent ...
+	AI_Output(self,other,"DIA_Harad_OrcRunning_TooHard_12_01");	//Hm - looking at you, you might be right. You don't have much meat on your bones. But that can change.
+	AI_Output(self,other,"DIA_Harad_OrcRunning_TooHard_12_02");	//Nevertheless, you have to prove to me that you have the courage to fight.
+	AI_Output(other,self,"DIA_Harad_OrcRunning_TooHard_15_03");	//So couldn't it be something slightly smaller?
+	AI_Output(self,other,"DIA_Harad_OrcRunning_TooHard_12_04");	//Hm - (considering) Hakon, the weapons dealer in the marketplace, told me that he was attacked by bandits a few days ago.
+	AI_Output(self,other,"DIA_Harad_OrcRunning_TooHard_12_05");	//The bastards are said to be roaming around somewhere outside the east gate.
+	AI_Output(self,other,"DIA_Harad_OrcRunning_TooHard_12_06");	//Those cowardly rogues shouldn't be terribly bright.
+	AI_Output(self,other,"DIA_Harad_OrcRunning_TooHard_12_07");	//Hunt the bastards down! Every single one of them. Then I'll know that we can use you here in the city.
 	Harad_HakonMission = TRUE;
 	if(Player_IsApprentice == APP_NONE)
 	{
@@ -149,11 +149,11 @@ func void DIA_Harad_OrcRunning_TooHard()
 		Log_SetTopicStatus(TOPIC_Lehrling,LOG_RUNNING);
 		if(MIS_HakonBandits == FALSE)
 		{
-			B_LogEntry(TOPIC_Lehrling,"Гарад сказал мне, что бандиты ограбили торговца Хакона недалеко от города. Если я смогу убить их, это убедит его, что я хоть на что-то гожусь. Я должен поговорить с Хаконом. Возможно, он знает, где скрываются эти бандиты.");
+			B_LogEntry(TOPIC_Lehrling,"Harad will give his approval if I want to start as an apprentice somewhere.");
 		}
 		else
 		{
-			B_LogEntry(TOPIC_Lehrling,"Гарад сказал мне, что бандиты ограбили торговца Хакона недалеко от города. Если я смогу убить их, это убедит его, что я хоть на что-то гожусь.");
+			B_LogEntry(TOPIC_Lehrling,"Harad will give his approval if I want to start as an apprentice somewhere.");
 		};
 	};
 	Info_ClearChoices(DIA_Harad_OrcRunning);
@@ -161,8 +161,8 @@ func void DIA_Harad_OrcRunning_TooHard()
 
 func void DIA_Harad_OrcRunning_Done()
 {
-	AI_Output(other,self,"DIA_Harad_OrcRunning_Done_15_00");	//Можешь считать своего орка мертвым!
-	AI_Output(self,other,"DIA_Harad_OrcRunning_Done_12_01");	//Хорошо! Тогда не трать слова попусту. Пусть твои дела сами говорят за себя.
+	AI_Output(other,self,"DIA_Harad_OrcRunning_Done_15_00");	//Your orc is as good as dead!
+	AI_Output(self,other,"DIA_Harad_OrcRunning_Done_12_01");	//Good! Then stop wasting your breath and let your deeds speak for themselves.
 	Info_ClearChoices(DIA_Harad_OrcRunning);
 };
 
@@ -208,7 +208,7 @@ instance DIA_Harad_OrcSuccess(C_Info)
 	nr = 1;
 	condition = DIA_Harad_OrcSuccess_Condition;
 	information = DIA_Harad_OrcSuccess_Info;
-	description = "Я принес тебе оружие орков, как ты хотел.";
+	description = "I've got the orc weapon you wanted.";
 };
 
 
@@ -225,8 +225,8 @@ func int DIA_Harad_OrcSuccess_Condition()
 
 func void DIA_Harad_OrcSuccess_Info()
 {
-	AI_Output(other,self,"DIA_Harad_OrcSuccess_15_00");	//Я принес тебе оружие орков, как ты хотел.
-	AI_Output(self,other,"DIA_Harad_OrcSuccess_12_01");	//Покажи...
+	AI_Output(other,self,"DIA_Harad_OrcSuccess_15_00");	//I've got the orc weapon you wanted.
+	AI_Output(self,other,"DIA_Harad_OrcSuccess_12_01");	//Show me...
 	if(Npc_HasItems(other,ItMw_2H_OrcMace_01))
 	{
 		B_GiveWeapon(other,self,ItMw_2H_OrcMace_01,1);
@@ -261,23 +261,23 @@ func void DIA_Harad_OrcSuccess_Info()
 	B_InspectMeleeWeapon(self);
 	if(Harad_HakonMission == TRUE)
 	{
-		AI_Output(self,other,"DIA_Harad_OrcSuccess_12_02");	//Ты ВСЕ ЖЕ сделал это?! Ты настоящий мужчина!
+		AI_Output(self,other,"DIA_Harad_OrcSuccess_12_02");	//You did it AFTER ALL? Good man!
 	};
-	AI_Output(self,other,"DIA_Harad_OrcSuccess_12_03");	//Давно уже не держал я подобного оружия в своих руках - с тех пор, как был солдатом во время войны с орками.
-	AI_Output(self,other,"DIA_Harad_OrcSuccess_12_04");	//Да уж, суровые то были времена, скажу я тебе.
+	AI_Output(self,other,"DIA_Harad_OrcSuccess_12_03");	//It's been a while since I've had a weapon like this in my hands - I was a soldier back in the Orc War.
+	AI_Output(self,other,"DIA_Harad_OrcSuccess_12_04");	//Those were tough times, I can tell you.
 	if(Player_IsApprentice == APP_Harad)
 	{
-		AI_Output(self,other,"DIA_Harad_OrcSuccess_12_05");	//Я знал, что из тебя получится хороший ученик. Отличная работа!
+		AI_Output(self,other,"DIA_Harad_OrcSuccess_12_05");	//I knew there was a reason I took you on as an apprentice. Well done!
 	}
 	else if(Player_IsApprentice == APP_NONE)
 	{
-		AI_Output(self,other,"DIA_Harad_OrcSuccess_12_06");	//Я не думал, что тебе удастся это. Я поражен.
-		B_LogEntry(TOPIC_Lehrling,"Гарад примет меня в ученики, если я смогу получить одобрение других мастеров.");
+		AI_Output(self,other,"DIA_Harad_OrcSuccess_12_06");	//I didn't think you could do it. I'm impressed.
+		B_LogEntry(TOPIC_Lehrling,"Harad will give his approval if I want to start as an apprentice somewhere.");
 	}
 	else
 	{
-		AI_Output(self,other,"DIA_Harad_OrcSuccess_12_07");	//Жаль только, что ты выбрал другое ремесло.
-		AI_Output(self,other,"DIA_Harad_OrcSuccess_12_08");	//Ты бы очень пригодился мне.
+		AI_Output(self,other,"DIA_Harad_OrcSuccess_12_07");	//Too bad you've decided on another path.
+		AI_Output(self,other,"DIA_Harad_OrcSuccess_12_08");	//I could have really used you.
 	};
 	MIS_Harad_Orc = LOG_SUCCESS;
 	if(Harad_GotEliteOrcWeapon == TRUE)
@@ -300,7 +300,7 @@ instance DIA_Harad_LEHRLING(C_Info)
 	condition = DIA_Harad_LEHRLING_Condition;
 	information = DIA_Harad_LEHRLING_Info;
 	permanent = TRUE;
-	description = "Когда я могу стать твоим учеником?";
+	description = "When can I start as your apprentice?";
 };
 
 
@@ -316,24 +316,24 @@ func void DIA_Harad_LEHRLING_Info()
 {
 	var int stimmen;
 	stimmen = 0;
-	AI_Output(other,self,"DIA_Harad_LEHRLING_15_00");	//Когда я могу стать твоим учеником?
+	AI_Output(other,self,"DIA_Harad_LEHRLING_15_00");	//When can I start as your apprentice?
 	if((MIS_Harad_Orc == LOG_SUCCESS) || ((MIS_HakonBandits == LOG_SUCCESS) && (Harad_HakonMission == TRUE)))
 	{
 		if(MIS_Harad_Orc == LOG_SUCCESS)
 		{
-			AI_Output(self,other,"DIA_Harad_LEHRLING_12_01");	//Нам здесь совсем не помешал бы человек, способный прикончить орка.
+			AI_Output(self,other,"DIA_Harad_LEHRLING_12_01");	//We can really use a man around here who can beat an orc.
 			if(MIS_HakonBandits == LOG_SUCCESS)
 			{
-				AI_Output(self,other,"DIA_Harad_LEHRLING_12_02");	//Кроме того, Хакон рассказал мне, как ты решил проблему с бандитами. Ты настоящий мужчина!
+				AI_Output(self,other,"DIA_Harad_LEHRLING_12_02");	//Moreover, Hakon told me how you settled the business with the bandits. Good man!
 			};
 		}
 		else
 		{
-			AI_Output(self,other,"DIA_Harad_LEHRLING_12_03");	//Ты не убил орка, но Хакон рассказал мне, как ты решил проблему с бандитами. Это хорошо!
+			AI_Output(self,other,"DIA_Harad_LEHRLING_12_03");	//You didn't kill an orc, but Hakon told me how you settled the business with the bandits. Good man!
 		};
-		AI_Output(self,other,"DIA_Harad_LEHRLING_12_04");	//Что касается моего мнения, то ты можешь приступать к работе хоть сейчас.
+		AI_Output(self,other,"DIA_Harad_LEHRLING_12_04");	//As far as I am concerned, you can start here right away.
 		stimmen += 1;
-		AI_Output(self,other,"DIA_Harad_LEHRLING_12_05");	//А другие мастера...
+		AI_Output(self,other,"DIA_Harad_LEHRLING_12_05");	//As for the other masters...
 		if(Npc_IsDead(Thorben))
 		{
 		}
@@ -341,39 +341,39 @@ func void DIA_Harad_LEHRLING_Info()
 		{
 			if(MIS_Thorben_GetBlessings == LOG_SUCCESS)
 			{
-				AI_Output(self,other,"DIA_Harad_LEHRLING_12_06");	//Торбен дал тебе свое благословение.
+				AI_Output(self,other,"DIA_Harad_LEHRLING_12_06");	//Thorben has given you his blessing.
 				stimmen += 1;
 			}
 			else
 			{
-				AI_Output(self,other,"DIA_Harad_LEHRLING_12_07");	//Старый добрый Торбен хочет, чтобы ты получил благословение богов. Я думаю, это хорошая идея.
+				AI_Output(self,other,"DIA_Harad_LEHRLING_12_07");	//Good old Thorben just wants you to get the blessing of the gods. I think that's a good idea.
 			};
 		}
 		else
 		{
-			AI_Output(self,other,"DIA_Harad_LEHRLING_12_08");	//Торбен говорит, что никогда не видел тебя.
+			AI_Output(self,other,"DIA_Harad_LEHRLING_12_08");	//Thorben says he's never spoken to you.
 		};
 		if(Npc_IsDead(Bosper))
 		{
 		}
 		else if(Bosper.aivar[AIV_TalkedToPlayer] == TRUE)
 		{
-			AI_Output(self,other,"DIA_Harad_LEHRLING_12_09");	//Боспер пытался отговорить меня от идеи взять тебя в ученики. Он хочет, чтобы ты стал ЕГО учеником.
+			AI_Output(self,other,"DIA_Harad_LEHRLING_12_09");	//Bosper tried to talk me out of it. He wants you as an apprentice for himself.
 			if((MIS_Bosper_Bogen == LOG_SUCCESS) || (MIS_Bosper_WolfFurs == LOG_SUCCESS))
 			{
-				AI_Output(self,other,"DIA_Harad_LEHRLING_12_10");	//Я имел краткий, но напряженный разговор с ним по этому вопросу.
-				AI_Output(self,other,"DIA_Harad_LEHRLING_12_11");	//В конце концов, он согласился.
+				AI_Output(self,other,"DIA_Harad_LEHRLING_12_10");	//I had a brief, but intense, discussion with him on this matter.
+				AI_Output(self,other,"DIA_Harad_LEHRLING_12_11");	//In the end, he agreed.
 				stimmen += 1;
 			}
 			else
 			{
-				AI_Output(self,other,"DIA_Harad_LEHRLING_12_12");	//Он попросил меня, чтобы я дал тебе возможность хотя бы попробовать себя в его ремесле.
-				AI_Output(self,other,"DIA_Harad_LEHRLING_12_13");	//Попробуй - ты можешь принять решение чуть позже. Если, конечно, тебе нужен его голос.
+				AI_Output(self,other,"DIA_Harad_LEHRLING_12_12");	//He asked me to at least give him the opportunity to interest you in his profession.
+				AI_Output(self,other,"DIA_Harad_LEHRLING_12_13");	//Take a look at it - you can always decide afterwards. Unless you don't want his vote, that is.
 			};
 		}
 		else
 		{
-			AI_Output(self,other,"DIA_Harad_LEHRLING_12_14");	//Боспер пока не знает, кто ты такой.
+			AI_Output(self,other,"DIA_Harad_LEHRLING_12_14");	//And Bosper doesn't know you yet.
 		};
 		if(Npc_IsDead(Constantino))
 		{
@@ -382,18 +382,18 @@ func void DIA_Harad_LEHRLING_Info()
 		{
 			if(B_GetGreatestPetzCrime(self) == CRIME_NONE)
 			{
-				AI_Output(self,other,"DIA_Harad_LEHRLING_12_15");	//Как всегда, Константино ничего не волнует. Он сказал, что с его точки зрения, ты можешь стать моим учеником в любой момент.
+				AI_Output(self,other,"DIA_Harad_LEHRLING_12_15");	//As usual, Constantino doesn't care about anything. He said that as far as he's concerned, you can start wherever you like.
 				stimmen += 1;
 			}
 			else
 			{
-				AI_Output(self,other,"DIA_Harad_LEHRLING_12_16");	//Константино говорит, что ты обвиняешься в преступлении в городе - это правда?
-				AI_Output(self,other,"DIA_Harad_LEHRLING_12_17");	//Если это так, то тебе нужно уладить эту проблему как можно быстрее!
+				AI_Output(self,other,"DIA_Harad_LEHRLING_12_16");	//Constantino says you are accused of a crime here in the city - is that true?
+				AI_Output(self,other,"DIA_Harad_LEHRLING_12_17");	//If so, then you should get that straightened out immediately!
 			};
 		}
 		else
 		{
-			AI_Output(self,other,"DIA_Harad_LEHRLING_12_18");	//Константино никогда не слышал о тебе.
+			AI_Output(self,other,"DIA_Harad_LEHRLING_12_18");	//Constantino has never heard of you.
 		};
 		if(Npc_IsDead(Matteo))
 		{
@@ -402,61 +402,61 @@ func void DIA_Harad_LEHRLING_Info()
 		{
 			if(MIS_Matteo_Gold == LOG_SUCCESS)
 			{
-				AI_Output(self,other,"DIA_Harad_LEHRLING_12_19");	//Маттео говорит, что ты вернул ему его золото. Мне кажется, ты благородный молодой человек.
+				AI_Output(self,other,"DIA_Harad_LEHRLING_12_19");	//And Matteo says you brought him back his gold. Seems to me, you're an honorable young man.
 				stimmen += 1;
 			}
 			else if(MIS_Matteo_Gold == LOG_RUNNING)
 			{
-				AI_Output(self,other,"DIA_Harad_LEHRLING_12_20");	//Маттео говорит, что ты ему что-то должен. Я не знаю, что у вас там за дела, но ты должен урегулировать эту проблему.
+				AI_Output(self,other,"DIA_Harad_LEHRLING_12_20");	//And Matteo says you still owe him something. I don't know what there is between you, but you should get that straightened out.
 			}
 			else if(MIS_Matteo_Gold == LOG_FAILED)
 			{
-				AI_Output(self,other,"DIA_Harad_LEHRLING_12_22");	//Маттео говорит, что никогда не видел тебя в своей лавке.
+				AI_Output(self,other,"DIA_Harad_LEHRLING_12_22");	//And Matteo says he's never seen you in his shop.
 			}
 			else
 			{
-				AI_Output(self,other,"DIA_Harad_LEHRLING_12_21");	//Маттео говорит, что никогда не говорил об этом с тобой.
+				AI_Output(self,other,"DIA_Harad_LEHRLING_12_21");	//And Matteo says he's never talked about this with you.
 			};
 		}
 		else
 		{
-			AI_Output(self,other,"DIA_Harad_LEHRLING_12_22");	//Маттео говорит, что никогда не видел тебя в своей лавке.
+			AI_Output(self,other,"DIA_Harad_LEHRLING_12_22");	//And Matteo says he's never seen you in his shop.
 		};
 		if(stimmen >= 4)
 		{
 			if(stimmen == 5)
 			{
-				AI_Output(self,other,"DIA_Harad_LEHRLING_12_23");	//Это означает, что ты получил одобрение всех мастеров!
+				AI_Output(self,other,"DIA_Harad_LEHRLING_12_23");	//That means you have the approval of all the masters!
 			}
 			else
 			{
-				AI_Output(self,other,"DIA_Harad_LEHRLING_12_24");	//Это означает, что ты получил одобрение четырех мастеров. Этого достаточно, чтобы быть принятым в ученики.
+				AI_Output(self,other,"DIA_Harad_LEHRLING_12_24");	//That means you have the approval of four masters. That's enough to be accepted as an apprentice.
 			};
-			AI_Output(self,other,"DIA_Harad_LEHRLING_12_25");	//Ты готов стать моим учеником?
+			AI_Output(self,other,"DIA_Harad_LEHRLING_12_25");	//Are you ready to start your apprenticeship with me?
 			Info_ClearChoices(DIA_Harad_LEHRLING);
-			Info_AddChoice(DIA_Harad_LEHRLING,"Хорошо - я подумаю над этим.",DIA_Harad_LEHRLING_Later);
-			Info_AddChoice(DIA_Harad_LEHRLING,"Я готов!",DIA_Harad_LEHRLING_OK);
+			Info_AddChoice(DIA_Harad_LEHRLING,"Good - I'll think about it.",DIA_Harad_LEHRLING_Later);
+			Info_AddChoice(DIA_Harad_LEHRLING,"I'm in!",DIA_Harad_LEHRLING_OK);
 		}
 		else
 		{
-			AI_Output(self,other,"DIA_Harad_LEHRLING_12_26");	//Тебе нужно получить одобрение, по крайней мере, четырех мастеров. Иначе ты не сможешь стать учеником в нижней части города.
-			AI_Output(self,other,"DIA_Harad_LEHRLING_12_27");	//Поэтому ты должен поговорить со всеми мастерами, которые еще не уверены в тебе.
+			AI_Output(self,other,"DIA_Harad_LEHRLING_12_26");	//You need the approval of at least four masters in order to be accepted as an apprentice in the lower part of town.
+			AI_Output(self,other,"DIA_Harad_LEHRLING_12_27");	//So you should talk to all of them who still aren't convinced about you.
 		};
 	}
 	else
 	{
-		AI_Output(self,other,"DIA_Harad_LEHRLING_12_28");	//Не раньше, чем докажешь мне, что хоть на что-то годен.
+		AI_Output(self,other,"DIA_Harad_LEHRLING_12_28");	//Not before you've proven to me that you're good for something.
 	};
 };
 
 func void DIA_Harad_LEHRLING_OK()
 {
-	AI_Output(other,self,"DIA_Harad_LEHRLING_OK_15_00");	//Я готов!
-	AI_Output(self,other,"DIA_Harad_LEHRLING_OK_12_01");	//Отлично! Я научу тебя ковать хорошие мечи.
+	AI_Output(other,self,"DIA_Harad_LEHRLING_OK_15_00");	//Count me in!
+	AI_Output(self,other,"DIA_Harad_LEHRLING_OK_12_01");	//Good! I'll teach you how to forge a decent sword.
 	if(PLAYER_TALENT_SMITH[WEAPON_Common] == TRUE)
 	{
-		AI_Output(other,self,"DIA_Harad_LEHRLING_OK_15_02");	//Я уже умею это!
-		AI_Output(self,other,"DIA_Harad_LEHRLING_OK_12_03");	//Что ж. Тем лучше!
+		AI_Output(other,self,"DIA_Harad_LEHRLING_OK_15_02");	//I already know how to do that!
+		AI_Output(self,other,"DIA_Harad_LEHRLING_OK_12_03");	//Well, all the better!
 	};
 	Player_IsApprentice = APP_Harad;
 	ApprenticeGoldCounter = 0;
@@ -478,7 +478,7 @@ func void DIA_Harad_LEHRLING_OK()
 	Log_CreateTopic(TOPIC_CityTeacher,LOG_NOTE);
 	if(other.attribute[ATR_STRENGTH] < (T_MED - 30))
 	{
-		AI_Output(self,other,"DIA_Harad_LEHRLING_OK_12_04");	//Кроме того, пришло время стать немного сильнее. Ты чахнешь прямо у меня на глазах!
+		AI_Output(self,other,"DIA_Harad_LEHRLING_OK_12_04");	//Besides that, it's time you got a bit stronger. You're wasting away before my very eyes!
 		B_LogNextEntry(TOPIC_CityTeacher,"Гарад может обучить меня кузнечному делу. Также он может помочь мне стать сильнее.");
 	}
 	else
@@ -490,10 +490,10 @@ func void DIA_Harad_LEHRLING_OK()
 
 func void DIA_Harad_LEHRLING_Later()
 {
-	AI_Output(other,self,"DIA_Harad_LEHRLING_Later_15_00");	//Хорошо - я подумаю над этим.
+	AI_Output(other,self,"DIA_Harad_LEHRLING_Later_15_00");	//Good - I'll think about it.
 	if(!Npc_IsDead(Brian))
 	{
-		AI_Output(self,other,"DIA_Harad_LEHRLING_Later_12_01");	//Как знаешь. Брайан все равно еще поработает здесь некоторое время.
+		AI_Output(self,other,"DIA_Harad_LEHRLING_Later_12_01");	//Take your time. Brian will still be here for a while.
 	};
 	Info_ClearChoices(DIA_Harad_LEHRLING);
 };
@@ -508,7 +508,7 @@ instance DIA_Harad_Zustimmung(C_Info)
 	condition = DIA_Harad_Zustimmung_Condition;
 	information = DIA_Harad_Zustimmung_Info;
 	permanent = TRUE;
-	description = "Могу я стать учеником другого мастера?";
+	description = "Can I sign on as an apprentice with a different master?";
 };
 
 
@@ -522,29 +522,29 @@ func int DIA_Harad_Zustimmung_Condition()
 
 func void DIA_Harad_Zustimmung_Info()
 {
-	AI_Output(other,self,"DIA_Harad_Zustimmung_15_00");	//Могу я стать учеником другого мастера?
+	AI_Output(other,self,"DIA_Harad_Zustimmung_15_00");	//Can I sign on as an apprentice with a different master?
 	if((MIS_Harad_Orc == LOG_SUCCESS) || ((MIS_HakonBandits == LOG_SUCCESS) && (Harad_HakonMission == TRUE)))
 	{
-		AI_Output(self,other,"DIA_Harad_Zustimmung_12_01");	//Ты хороший человек.
+		AI_Output(self,other,"DIA_Harad_Zustimmung_12_01");	//You're a good man.
 		if(MIS_HakonBandits == LOG_SUCCESS)
 		{
-			AI_Output(self,other,"DIA_Harad_Zustimmung_12_02");	//Хакон рассказал мне, как ты разделался с бандитами.
+			AI_Output(self,other,"DIA_Harad_Zustimmung_12_02");	//Hakon told me how you handled the bandits.
 		};
-		AI_Output(self,other,"DIA_Harad_Zustimmung_12_03");	//Я дам тебе свое одобрение.
+		AI_Output(self,other,"DIA_Harad_Zustimmung_12_03");	//I'll give you my approval.
 		if(DIA_Harad_Zustimmung_Permanent == FALSE)
 		{
 			B_GivePlayerXP(XP_Zustimmung);
-			B_LogEntry(TOPIC_Lehrling,"Гарад даст мне свое одобрение, если я захочу стать учеником другого мастера.");
+			B_LogEntry(TOPIC_Lehrling,"Harad will give his approval if I want to start as an apprentice somewhere.");
 			DIA_Harad_Zustimmung_Permanent = TRUE;
 		};
 		if(!Npc_IsDead(Brian))
 		{
-			AI_Output(self,other,"DIA_Harad_Zustimmung_12_04");	//Брайан еще поработает здесь некоторое время. И я уверен, что рано или поздно найдется крепкий парень, способный заменить его.
+			AI_Output(self,other,"DIA_Harad_Zustimmung_12_04");	//Brian will still be here for a while. And a strong lad to take his place will turn up in time.
 		};
 	}
 	else
 	{
-		AI_Output(self,other,"DIA_Harad_Zustimmung_12_05");	//Другие мастера могут дать свое согласие на это. Но я дам свое одобрение только после того, как ты докажешь, что хоть на что-то годен!
+		AI_Output(self,other,"DIA_Harad_Zustimmung_12_05");	//The other masters may well approve. But I will only give you my approval when you first prove that you're good for something!
 	};
 };
 
@@ -553,11 +553,11 @@ func void B_HaradCommentAnvilUses()
 {
 	if(HaradsAnvilUsed < 5)
 	{
-		AI_Output(self,other,"DIA_Harad_AlsLehrling_12_04_02_add");	//Даже хотя ты и не проводил много времени за наковальней.
+		AI_Output(self,other,"DIA_Harad_AlsLehrling_12_04_02_add");	//Even if you didn't spend a lot of time behind the anvil.
 	}
 	else
 	{
-		AI_Output(self,other,"DIA_Harad_AlsLehrling_12_07");	//Если тебе будет что-нибудь нужно от меня, я всегда буду рад помочь.
+		AI_Output(self,other,"DIA_Harad_AlsLehrling_12_07");	//If you need anything from me, I'm here for you.
 	};
 };
 
@@ -591,32 +591,32 @@ func void DIA_Harad_AlsLehrling_Info()
 {
 	if((other.guild == GIL_MIL) && (Harad_StartGuild != GIL_MIL) && (Harad_MILKommentar == FALSE))
 	{
-		AI_Output(self,other,"DIA_Harad_AlsLehrling_12_00");	//Ты теперь служишь в ополчении? Я горжусь тобой!
-		AI_Output(self,other,"DIA_Harad_AlsLehrling_12_01");	//Пока ты служишь в армии, естественно, я не могу рассчитывать, что ты будешь выполнять еще и свои обязанности ученика.
-		AI_Output(self,other,"DIA_Harad_AlsLehrling_12_02");	//Но если тебе что-нибудь понадобится, можешь заходить ко мне, когда захочешь.
+		AI_Output(self,other,"DIA_Harad_AlsLehrling_12_00");	//You're with the militia now? I'm proud of you!
+		AI_Output(self,other,"DIA_Harad_AlsLehrling_12_01");	//As long as you're in the army, naturally I won't expect you to fulfill your duties as an apprentice as well.
+		AI_Output(self,other,"DIA_Harad_AlsLehrling_12_02");	//But if you need anything, you can come to me any time.
 		Harad_MILKommentar = TRUE;
 	}
 	else if((other.guild == GIL_PAL) && (Harad_StartGuild != GIL_PAL) && (Harad_PALKommentar == FALSE))
 	{
-		AI_Output(self,other,"DIA_Harad_AlsLehrling_12_03");	//Тебе удалось стать паладином!
-		AI_Output(self,other,"DIA_Harad_AlsLehrling_12_04_01_add");	//Я рад, что когда-то взял тебя в ученики.
+		AI_Output(self,other,"DIA_Harad_AlsLehrling_12_03");	//You managed to get accepted with the paladins!
+		AI_Output(self,other,"DIA_Harad_AlsLehrling_12_04_01_add");	//I'm glad I took you on as an apprentice.
 		B_HaradCommentAnvilUses();
 		Harad_PALKommentar = TRUE;
 	}
 	else if(((other.guild == GIL_NOV) || (other.guild == GIL_KDF)) && (Harad_StartGuild != GIL_NOV) && (Harad_StartGuild != GIL_KDF) && (Harad_INNOSKommentar == FALSE))
 	{
-		AI_Output(self,other,"DIA_Harad_AlsLehrling_12_05");	//Так ты постригся в монастырь. Я бы предпочел, чтобы ты оставался в городе. Нам нужны сильные люди.
-		AI_Output(self,other,"DIA_Harad_AlsLehrling_12_06");	//Но если ты решил следовать пути Инноса, то так тому и быть.
+		AI_Output(self,other,"DIA_Harad_AlsLehrling_12_05");	//So you've entered the monastery. I'd have preferred it if you'd stayed in the city. We need every good man.
+		AI_Output(self,other,"DIA_Harad_AlsLehrling_12_06");	//But if you had to follow the call of Innos, then that's the way it is.
 		B_HaradCommentAnvilUses();
 		Harad_INNOSKommentar = TRUE;
 	}
 	else if(C_DaysSinceEvent(Harad_Lehrling_Day,4) && (Harad_MILKommentar == FALSE) && (Harad_PALKommentar == FALSE) && (Harad_INNOSKommentar == FALSE))
 	{
-		AI_Output(self,other,"DIA_Harad_AlsLehrling_12_08");	//Давненько тебя не было видно здесь. Где ты был все это время, хм?
+		AI_Output(self,other,"DIA_Harad_AlsLehrling_12_08");	//It's been a while since the last time you were here. Where have you been hanging around, hm?
 	}
 	else
 	{
-		AI_Output(self,other,"DIA_Harad_AlsLehrling_12_09");	//Опять ты...
+		AI_Output(self,other,"DIA_Harad_AlsLehrling_12_09");	//There you are again ...
 	};
 	Harad_Lehrling_Day = Wld_GetDay();
 };
@@ -628,7 +628,7 @@ instance DIA_Harad_Waffen(C_Info)
 	nr = 3;
 	condition = DIA_Harad_Waffen_Condition;
 	information = DIA_Harad_Waffen_Info;
-	description = "Ты продаешь оружие?";
+	description = "Do you sell weapons, too?";
 };
 
 
@@ -639,11 +639,11 @@ func int DIA_Harad_Waffen_Condition()
 
 func void DIA_Harad_Waffen_Info()
 {
-	AI_Output(other,self,"DIA_Harad_Waffen_15_00");	//Ты продаешь оружие?
-	AI_Output(self,other,"DIA_Harad_Waffen_12_01");	//Забудь об этом. Все, что я делаю, уходит паладинам или ополчению.
+	AI_Output(other,self,"DIA_Harad_Waffen_15_00");	//Do you sell weapons, too?
+	AI_Output(self,other,"DIA_Harad_Waffen_12_01");	//Forget it. Everything I make goes to the paladins or the militia.
 	if(Kapitel == 1)
 	{
-		AI_Output(self,other,"DIA_Harad_Add_12_00");	//У меня заказ на 100 мечей от лорда Хагена. Он хочет вооружить городскую стражу.
+		AI_Output(self,other,"DIA_Harad_Add_12_00");	//I have a commission for 100 swords from Lord Hagen. He wants to equip the city guard.
 	};
 };
 
@@ -654,7 +654,7 @@ instance DIA_Harad_Aufgaben(C_Info)
 	nr = 1;
 	condition = DIA_Harad_Aufgaben_Condition;
 	information = DIA_Harad_Aufgaben_Info;
-	description = "Что должен делать ученик?";
+	description = "What are my tasks as an apprentice?";
 };
 
 
@@ -668,13 +668,13 @@ func int DIA_Harad_Aufgaben_Condition()
 
 func void DIA_Harad_Aufgaben_Info()
 {
-	AI_Output(other,self,"DIA_Harad_Aufgaben_15_00");	//Что должен делать ученик?
-	AI_Output(self,other,"DIA_Harad_Aufgaben_12_01");	//Три вещи. Попробуй угадать.
-	AI_Output(other,self,"DIA_Harad_Aufgaben_15_02");	//Ковать, ковать и ковать?
-	AI_Output(self,other,"DIA_Harad_Aufgaben_12_03");	//Ты не так уж и бестолков, как кажешься. Я плачу за каждый меч. Если ты не работаешь, то и денег не получаешь. Это просто.
-	AI_Output(self,other,"DIA_Harad_Aufgaben_12_05");	//Кроме того, я научу тебя всему, что нужно знать для изготовления обычных мечей.
-	AI_Output(self,other,"DIA_Harad_Aufgaben_12_06");	//Изготовление магических мечей - работа для опытного кузнеца. Тебе до этого еще далеко...
-	AI_Output(self,other,"DIA_Harad_Aufgaben_12_07");	//Если тебе нужно место для сна, ты можешь прилечь где-нибудь в моем доме. Все понятно?
+	AI_Output(other,self,"DIA_Harad_Aufgaben_15_00");	//What are my tasks as an apprentice?
+	AI_Output(self,other,"DIA_Harad_Aufgaben_12_01");	//Three guesses.
+	AI_Output(other,self,"DIA_Harad_Aufgaben_15_02");	//Forge, forge, and forge?
+	AI_Output(self,other,"DIA_Harad_Aufgaben_12_03");	//You aren't as dumb as you look. I pay per blade. If you don't work, there's no money. It's that simple.
+	AI_Output(self,other,"DIA_Harad_Aufgaben_12_05");	//Furthermore, I'll teach you everything you need to know to make a plain sword.
+	AI_Output(self,other,"DIA_Harad_Aufgaben_12_06");	//Making magic blades is only something for experienced smiths - and you're a long way from that ...
+	AI_Output(self,other,"DIA_Harad_Aufgaben_12_07");	//If you need a place to sleep, you can bunk down somewhere in my house. Everything clear so far?
 	B_LogEntry(TOPIC_Bonus,"Гарад будет покупать оружие, выкованное мной, по хорошей цене.");
 };
 
@@ -701,7 +701,7 @@ instance DIA_Harad_SellBlades(C_Info)
 	condition = DIA_Harad_SellBlades_Condition;
 	information = DIA_Harad_SellBlades_Info;
 	permanent = TRUE;
-	description = "Я хочу продать оружие, выкованное мной.";
+	description = "I want to sell the weapons I forged.";
 };
 
 
@@ -722,7 +722,7 @@ func void DIA_Harad_SellBlades_Info()
 	var int count_elbastardo;
 	var int count_total;
 	var int gold;
-	AI_Output(other,self,"DIA_Harad_SellBlades_15_00");	//Я хочу продать оружие, выкованное мной.
+	AI_Output(other,self,"DIA_Harad_SellBlades_15_00");	//I want to sell the weapons I forged.
 	if(Npc_HasReadiedWeapon(other))
 	{
 		B_Say(self,other,"$ISAIDWEAPONDOWN");
@@ -739,23 +739,23 @@ func void DIA_Harad_SellBlades_Info()
 	{
 		if(C_NpcHasEquippedMeleeWeapon(other,ItMw_1H_Common_01) || C_NpcHasEquippedMeleeWeapon(other,ItMw_Schwert1) || C_NpcHasEquippedMeleeWeapon(other,ItMw_Schwert4) || C_NpcHasEquippedMeleeWeapon(other,ItMw_Rubinklinge) || C_NpcHasEquippedMeleeWeapon(other,ItMw_ElBastardo))
 		{
-			AI_Output(self,other,"DIA_Harad_SellBlades_12_01");	//Все, что у тебя есть - это меч, висящий на поясе. Ты лучше оставь его себе.
+			AI_Output(self,other,"DIA_Harad_SellBlades_12_01");	//All you have is the one on your belt. You'd better keep it.
 		}
 		else
 		{
-			AI_Output(self,other,"DIA_Harad_SellBlades_12_04");	//Тогда сделай его! Я принимаю только обычные мечи.
+			AI_Output(self,other,"DIA_Harad_SellBlades_12_04");	//Then make some! I'll only accept plain swords.
 		};
 	}
 	else
 	{
-		AI_Output(self,other,"DIA_Harad_SellBlades_12_02");	//Хорошо - давай сюда.
+		AI_Output(self,other,"DIA_Harad_SellBlades_12_02");	//Good - give it here.
 		Npc_RemoveInvItems(other,ItMw_1H_Common_01,count_common);
 		Npc_RemoveInvItems(other,ItMw_Schwert1,count_schwert1);
 		Npc_RemoveInvItems(other,ItMw_Schwert4,count_schwert4);
 		Npc_RemoveInvItems(other,ItMw_Rubinklinge,count_rubinklinge);
 		Npc_RemoveInvItems(other,ItMw_ElBastardo,count_elbastardo);
 		AI_PrintScreen(ConcatStrings(IntToString(count_total),PRINT_ItemsGiven),-1,YPOS_ItemGiven,FONT_ScreenSmall,2);
-		AI_Output(self,other,"DIA_Harad_SellBlades_12_03");	//Отлично. Держи, что заработал.
+		AI_Output(self,other,"DIA_Harad_SellBlades_12_03");	//Fine, and here's your pay.
 		gold = ((count_common * Value_Common1) + (count_schwert1 * Value_Schwert1) + (count_schwert4 * Value_Schwert4) + (count_rubinklinge * Value_Rubinklinge) + (count_elbastardo * Value_ElBastardo)) / 3;
 		HaradSwordsCounter += count_total;
 		ApprenticeGoldCounter += gold;
@@ -765,8 +765,8 @@ func void DIA_Harad_SellBlades_Info()
 
 func void B_Harad_TeachSmith()
 {
-	AI_Output(self,other,"DIA_Harad_TeachCommon_12_01");	//Это довольно просто, парень. Берешь кусок сырой стали, и держишь его над огнем, пока он не раскалится.
-	AI_Output(self,other,"DIA_Harad_TeachCommon_12_02");	//Потом придаешь клинку форму на наковальне.
+	AI_Output(self,other,"DIA_Harad_TeachCommon_12_01");	//It's quite simple, boy. Get a piece of raw steel and hold it in the fire until it glows.
+	AI_Output(self,other,"DIA_Harad_TeachCommon_12_02");	//Then you pound the blade into shape on the anvil.
 };
 
 func void B_HaradSmithChoices()
@@ -803,7 +803,7 @@ instance DIA_Harad_TeachSmith(C_Info)
 	condition = DIA_Harad_TeachSmith_Condition;
 	information = DIA_Harad_TeachSmith_Info;
 	permanent = TRUE;
-	description = "Научи меня ковать хорошие мечи!";
+	description = "Teach me how to forge a decent sword!";
 };
 
 
@@ -820,7 +820,7 @@ func int DIA_Harad_TeachSmith_Condition()
 
 func void DIA_Harad_TeachSmith_Info()
 {
-	AI_Output(other,self,"DIA_Harad_TeachCommon_15_00");	//Научи меня ковать хорошие мечи!
+	AI_Output(other,self,"DIA_Harad_TeachCommon_15_00");	//Teach me how to forge a decent sword!
 	B_HaradSmithChoices();
 };
 
@@ -834,7 +834,7 @@ func void DIA_Harad_TeachSmith_Common()
 	if(B_TeachPlayerTalentSmith(self,other,WEAPON_Common))
 	{
 		B_Harad_TeachSmith();
-		AI_Output(self,other,"DIA_Harad_TeachCommon_12_03");	//Твой первый меч, конечно, не станет произведением искусства, но всему остальному ты научишься чуть позже.
+		AI_Output(self,other,"DIA_Harad_TeachCommon_12_03");	//Your first swords won't be masterpieces, but you can learn everything else later.
 	};
 	B_HaradSmithChoices();
 };
@@ -893,7 +893,7 @@ instance DIA_Harad_TeachSTR(C_Info)
 	condition = DIA_Harad_TeachSTR_Condition;
 	information = DIA_Harad_TeachSTR_Info;
 	permanent = TRUE;
-	description = "Я хочу стать сильнее!";
+	description = "I want to become stronger!";
 };
 
 
@@ -907,7 +907,7 @@ func int DIA_Harad_TeachSTR_Condition()
 
 func void DIA_Harad_TeachSTR_Info()
 {
-	AI_Output(other,self,"DIA_Harad_TeachSTR_15_00");	//Я хочу стать сильнее!
+	AI_Output(other,self,"DIA_Harad_TeachSTR_15_00");	//I want to become stronger!
 	Harad_Merke_STR = ATR_Training[ATR_STRENGTH];
 	B_BuildLearnDialog_Harad();
 };
@@ -916,11 +916,11 @@ func void DIA_Harad_TeachSTR_BACK()
 {
 	if(Harad_Merke_STR < ATR_Training[ATR_STRENGTH])
 	{
-		AI_Output(self,other,"DIA_Harad_TeachSTR_BACK_12_01");	//Ты уже нарастил немного мускулов.
+		AI_Output(self,other,"DIA_Harad_TeachSTR_BACK_12_01");	//You've already put on a bit of muscle.
 	};
 	if(RealAttributeValue(ATR_STRENGTH) < T_MED)
 	{
-		AI_Output(self,other,"DIA_Harad_TeachSTR_BACK_12_02");	//Возвращайся, если хочешь поучиться еще.
+		AI_Output(self,other,"DIA_Harad_TeachSTR_BACK_12_02");	//Come back if you want to learn more.
 	};
 	Info_ClearChoices(DIA_Harad_TeachSTR);
 };
@@ -947,7 +947,7 @@ instance DIA_Harad_ImmerNoch(C_Info)
 	nr = 3;
 	condition = DIA_Harad_ImmerNoch_Condition;
 	information = DIA_Harad_ImmerNoch_Info;
-	description = "Ты все еще работаешь на паладинов?";
+	description = "Are you still working for the paladins?";
 };
 
 
@@ -961,11 +961,11 @@ func int DIA_Harad_ImmerNoch_Condition()
 
 func void DIA_Harad_ImmerNoch_Info()
 {
-	AI_Output(other,self,"DIA_Harad_Add_15_01");	//Ты все еще работаешь на паладинов?
-	AI_Output(self,other,"DIA_Harad_Add_12_02");	//Я закончил заказ лорда Хагена.
-	AI_Output(self,other,"DIA_Harad_Add_12_03");	//Теперь я делаю для него мечи из магической руды - но на этот раз за деньги.
-	AI_Output(self,other,"DIA_Harad_Add_12_04");	//Но теперь у меня также есть время, чтобы делать оружие для торговцев на рыночной площади.
-	AI_Output(self,other,"DIA_Harad_Add_12_05");	//Так что если ты ищешь хороший меч, обратись к ним.
+	AI_Output(other,self,"DIA_Harad_Add_15_01");	//Are you still working for the paladins?
+	AI_Output(self,other,"DIA_Harad_Add_12_02");	//I finished the commission from Lord Hagen.
+	AI_Output(self,other,"DIA_Harad_Add_12_03");	//Now I'm making magic ore blades for him - but for pay this time.
+	AI_Output(self,other,"DIA_Harad_Add_12_04");	//But I also have the time again to make a few weapons on the side for the merchants in the marketplace.
+	AI_Output(self,other,"DIA_Harad_Add_12_05");	//So, if you're looking for a good blade, you should try with them.
 };
 
 
@@ -975,7 +975,7 @@ instance DIA_Harad_AboutErzklingen(C_Info)
 	nr = 3;
 	condition = DIA_Harad_AboutErzklingen_Condition;
 	information = DIA_Harad_AboutErzklingen_Info;
-	description = "Расскажи мне о мечах из магической руды!";
+	description = "Tell me more about magic ore blades!";
 };
 
 
@@ -989,10 +989,10 @@ func int DIA_Harad_AboutErzklingen_Condition()
 
 func void DIA_Harad_AboutErzklingen_Info()
 {
-	AI_Output(other,self,"DIA_Harad_Add_15_06");	//Расскажи мне о мечах из магической руды!
-	AI_Output(self,other,"DIA_Harad_Waffen_12_02");	//Создание магического меча - очень сложный и дорогой процесс, но в результате получается очень удобный и практически не тупящийся меч.
-	AI_Output(self,other,"DIA_Harad_Waffen_12_03");	//Это очень хороший меч, но все его достоинства раскрываются только в руках паладина.
-	AI_Output(self,other,"DIA_Harad_Waffen_12_04");	//Меч паладина освящается самим Инносом. В результате он становится зачарованным оружием, наносящим огромный урон врагу!
+	AI_Output(other,self,"DIA_Harad_Add_15_06");	//Tell me more about magic ore blades!
+	AI_Output(self,other,"DIA_Harad_Waffen_12_02");	//Creating a magic blade is a very complicated and expensive process, but the result is a blade that's easy to handle and practically indestructible.
+	AI_Output(self,other,"DIA_Harad_Waffen_12_03");	//The blade is certainly of good quality, but it will only show its true power in the hands of a paladin.
+	AI_Output(self,other,"DIA_Harad_Waffen_12_04");	//A paladin's sword is consecrated by Innos. As a result, the magic blade becomes an enchanted weapon that does incomparable damage!
 };
 
 
@@ -1011,7 +1011,7 @@ instance DIA_Harad_Erzklingen(C_Info)
 	condition = DIA_Harad_Erzklingen_Condition;
 	information = DIA_Harad_Erzklingen_Info;
 	permanent = TRUE;
-	description = "Я хочу купить меч из магической руды.";
+	description = "I want to buy a magic ore blade.";
 };
 
 
@@ -1025,16 +1025,16 @@ func int DIA_Harad_Erzklingen_Condition()
 
 func void DIA_Harad_Erzklingen_Info()
 {
-	AI_Output(other,self,"DIA_Harad_Erzklingen_15_00");	//Я хочу купить меч из магической руды.
+	AI_Output(other,self,"DIA_Harad_Erzklingen_15_00");	//I want to buy a magic ore blade.
 	if(other.guild != GIL_PAL)
 	{
-		AI_Output(self,other,"DIA_Harad_Erzklingen_12_01");	//Я продаю магические мечи только паладинам. И только по одному в одни руки.
+		AI_Output(self,other,"DIA_Harad_Erzklingen_12_01");	//I can only sell magic blades to the paladins. And even then only one each.
 	}
 	else
 	{
-		AI_Output(self,other,"DIA_Harad_Erzklingen_12_02");	//Вы, паладины, можете считать себя счастливчиками, что вам дозволено владеть такими превосходными мечами.
-		AI_Output(self,other,"DIA_Harad_Erzklingen_12_03");	//Согласно декрету лорда Хагена, я могу продать тебе только одно магическое оружие.
-		AI_Output(self,other,"DIA_Harad_Erzklingen_12_04");	//Так... Что я могу предложить тебе?
+		AI_Output(self,other,"DIA_Harad_Erzklingen_12_02");	//You paladins can count yourselves lucky to be allowed to wield such excellent blades.
+		AI_Output(self,other,"DIA_Harad_Erzklingen_12_03");	//By decree of Lord Hagen, I may only sell you a single magic weapon.
+		AI_Output(self,other,"DIA_Harad_Erzklingen_12_04");	//So, what can I offer you?
 		B_ChooseHaradOreBlade();
 	};
 };
@@ -1046,12 +1046,12 @@ func void DIA_Harad_Erzklingen_Back()
 
 func void B_Harad_NotEnoughGold()
 {
-	AI_Output(self,other,"B_Harad_NotEnoughGold_12_00");	//У тебя недостаточно золота.
+	AI_Output(self,other,"B_Harad_NotEnoughGold_12_00");	//You don't have enough gold.
 };
 
 func void B_Harad_HaveFunWithYourSword()
 {
-	AI_Output(self,other,"B_Harad_HaveGunWithYourSword_12_00");	//Береги свое новое оружие. Оно стоит целое состояние.
+	AI_Output(self,other,"B_Harad_HaveGunWithYourSword_12_00");	//Take good care of your new weapon. It's worth a fortune.
 	OreBladeBought = TRUE;
 	Info_ClearChoices(DIA_Harad_Erzklingen);
 };
@@ -1097,7 +1097,7 @@ instance DIA_Harad_RepairNecklace(C_Info)
 	nr = 8;
 	condition = DIA_Harad_RepairNecklace_Condition;
 	information = DIA_Harad_RepairNecklace_Info;
-	description = "Ты можешь чинить драгоценности?";
+	description = "Can you repair jewelry?";
 };
 
 
@@ -1119,9 +1119,9 @@ func int DIA_Harad_RepairNecklace_Condition()
 func void DIA_Harad_RepairNecklace_Info()
 {
 	DIA_Common_CanYouRepairJewelry();
-	AI_Output(self,other,"DIA_Harad_RepairNecklace_12_01");	//Я оружейник, а не ювелир. Пожалуй, здесь в городе ты не найдешь никого, кто мог бы помочь тебе.
-	AI_Output(self,other,"DIA_Harad_RepairNecklace_12_02");	//Сейчас мало у кого водятся деньги, и давно уже никому не удавалось разбогатеть здесь.
-	AI_Output(self,other,"DIA_Harad_RepairNecklace_12_03");	//Большинство радо хотя бы тому, что им хватает на хлеб.
+	AI_Output(self,other,"DIA_Harad_RepairNecklace_12_01");	//I'm a weapon smith, not a goldsmith. You probably won't find anyone here in the city who can help you.
+	AI_Output(self,other,"DIA_Harad_RepairNecklace_12_02");	//People don't have money in their pockets any more, and nobody's gotten rich here in quite a while.
+	AI_Output(self,other,"DIA_Harad_RepairNecklace_12_03");	//Most of them are just glad if they have enough to eat.
 	MIS_SCKnowsInnosEyeIsBroken = TRUE;
 };
 
@@ -1132,7 +1132,7 @@ instance DIA_Harad_Goldsmith(C_Info)
 	nr = 8;
 	condition = DIA_Harad_Goldsmith_Condition;
 	information = DIA_Harad_Goldsmith_Info;
-	description = "Где мне найти ювелира?";
+	description = "Where can I find a goldsmith?";
 };
 
 
@@ -1146,8 +1146,8 @@ func int DIA_Harad_Goldsmith_Condition()
 
 func void DIA_Harad_Goldsmith_Info()
 {
-	AI_Output(other,self,"DIA_Harad_Goldsmith_15_00");	//Где мне найти ювелира?
-	AI_Output(self,other,"DIA_Harad_Goldsmith_12_01");	//Я слышал, что у наемников на ферме Онара есть хороший кузнец.
-	AI_Output(self,other,"DIA_Harad_Goldsmith_12_02");	//Может, тебе стоит поспрашивать там.
+	AI_Output(other,self,"DIA_Harad_Goldsmith_15_00");	//Where can I find a goldsmith?
+	AI_Output(self,other,"DIA_Harad_Goldsmith_12_01");	//There's supposed to be a good smith with the mercenaries on Onar's farm.
+	AI_Output(self,other,"DIA_Harad_Goldsmith_12_02");	//Maybe you should look there.
 };
 

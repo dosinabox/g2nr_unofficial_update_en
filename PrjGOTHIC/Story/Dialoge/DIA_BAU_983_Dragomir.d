@@ -30,8 +30,8 @@ func int DIA_Dragomir_Hello_Condition()
 
 func void DIA_Dragomir_Hello_Info()
 {
-	AI_Output(self,other,"DIA_Dragomir_Hello_12_00");	//Путешествуешь так далеко от дома?
-	AI_Output(self,other,"DIA_Dragomir_Hello_12_01");	//Здесь тебе не помешает осторожность, особенно когда ты совсем один.
+	AI_Output(self,other,"DIA_Dragomir_Hello_12_00");	//Traveling so far from home?
+	AI_Output(self,other,"DIA_Dragomir_Hello_12_01");	//Out here you have to be careful, especially when you're all by yourself.
 };
 
 
@@ -41,7 +41,7 @@ instance DIA_Dragomir_OutHere(C_Info)
 	nr = 2;
 	condition = DIA_Dragomir_OutHere_Condition;
 	information = DIA_Dragomir_OutHere_Info;
-	description = "Что ты делаешь здесь?";
+	description = "What are you doing out here?";
 };
 
 
@@ -52,9 +52,9 @@ func int DIA_Dragomir_OutHere_Condition()
 
 func void DIA_Dragomir_OutHere_Info()
 {
-	AI_Output(other,self,"DIA_Dragomir_OutHere_15_00");	//Что ты делаешь здесь?
-	AI_Output(self,other,"DIA_Dragomir_OutHere_12_01");	//Ну, ночлег в таверне слишком дорог для меня, вот почему я и живу здесь.
-	AI_Output(self,other,"DIA_Dragomir_OutHere_12_02");	//Предыдущим хозяевам этого места, похоже, оно больше не понадобится.
+	AI_Output(other,self,"DIA_Dragomir_OutHere_15_00");	//What are you doing out here?
+	AI_Output(self,other,"DIA_Dragomir_OutHere_12_01");	//Well, the tavern is too expensive for me, that's why I settled here.
+	AI_Output(self,other,"DIA_Dragomir_OutHere_12_02");	//The previous inhabitants don't seem to need it any more.
 };
 
 
@@ -64,7 +64,7 @@ instance DIA_Dragomir_Settlers(C_Info)
 	nr = 2;
 	condition = DIA_Dragomir_Settlers_Condition;
 	information = DIA_Dragomir_Settlers_Info;
-	description = "А кто жил в этом лагере?";
+	description = "Who used to live in this camp?";
 };
 
 
@@ -78,8 +78,8 @@ func int DIA_Dragomir_Settlers_Condition()
 
 func void DIA_Dragomir_Settlers_Info()
 {
-	AI_Output(other,self,"DIA_Dragomir_Settlers_15_00");	//А кто жил в этом лагере?
-	AI_Output(self,other,"DIA_Dragomir_Settlers_12_01");	//Понятия не имею. Наверное, какие-нибудь охотники. Я полагаю, они решили, что здесь стало слишком опасно.
+	AI_Output(other,self,"DIA_Dragomir_Settlers_15_00");	//Who used to live in this camp?
+	AI_Output(self,other,"DIA_Dragomir_Settlers_12_01");	//No idea, probably some hunters. I suppose it got too dangerous for them out here.
 };
 
 
@@ -89,7 +89,7 @@ instance DIA_Dragomir_Dangerous(C_Info)
 	nr = 2;
 	condition = DIA_Dragomir_Dangerous_Condition;
 	information = DIA_Dragomir_Dangerous_Info;
-	description = "А разве здесь не опасно?";
+	description = "Isn't it too dangerous out here?";
 };
 
 
@@ -103,17 +103,17 @@ func int DIA_Dragomir_Dangerous_Condition()
 
 func void DIA_Dragomir_Dangerous_Info()
 {
-	AI_Output(other,self,"DIA_Dragomir_Dangerous_15_00");	//А разве здесь не опасно?
-	AI_Output(self,other,"DIA_Dragomir_Dangerous_12_01");	//Ну... Не очень, если ты можешь постоять за себя. Мой арбалет уже неоднократно спасал меня.
-	AI_Output(other,self,"DIA_Dragomir_Dangerous_15_02");	//Хм. Он не такой уж и большой.
-	AI_Output(self,other,"DIA_Dragomir_Dangerous_12_03");	//Но смертоносный, если ты знаешь, как обращаться с ним. Да, у меня был арбалет побольше. Но, к сожалению, я потерял его.
-	AI_Output(self,other,"DIA_Dragomir_Dangerous_12_04");	//Я забрел слишком далеко на север, в горы. Там находится большой каменный круг с жертвенным алтарем.
-	AI_Output(self,other,"DIA_Dragomir_Dangerous_12_05");	//Пока я охотился там на падальщиков, из леса выбежали эти чертовы скелеты и напали на меня.
-	AI_Output(self,other,"DIA_Dragomir_Dangerous_12_06");	//Мне пришлось бежать со всех ног.
-	AI_Output(self,other,"DIA_Dragomir_Dangerous_12_07");	//А когда я бежал, арбалет выскользнул из моей руки. Я думаю, что он все еще лежит там, у этого странного круга на севере.
+	AI_Output(other,self,"DIA_Dragomir_Dangerous_15_00");	//Isn't it too dangerous out here?
+	AI_Output(self,other,"DIA_Dragomir_Dangerous_12_01");	//Well, not if you can defend yourself. My crossbow has already proven to be of service many times.
+	AI_Output(other,self,"DIA_Dragomir_Dangerous_15_02");	//It's not all that big.
+	AI_Output(self,other,"DIA_Dragomir_Dangerous_12_03");	//But deadly, if you know how to handle it. I used to have a bigger one. Unfortunately, I lost it.
+	AI_Output(self,other,"DIA_Dragomir_Dangerous_12_04");	//I ventured too far north into the mountains. There's a big stone circle there with a sacrificial altar.
+	AI_Output(self,other,"DIA_Dragomir_Dangerous_12_05");	//While I was hunting scavengers up there, these vile undead beings came out of the woods and attacked me.
+	AI_Output(self,other,"DIA_Dragomir_Dangerous_12_06");	//All I could do was run for my life.
+	AI_Output(self,other,"DIA_Dragomir_Dangerous_12_07");	//While I was running, the crossbow slipped from my hand. I bet it's still lying up there by that strange stone circle in the north.
 	Log_CreateTopic(TOPIC_DragomirsArmbrust,LOG_MISSION);
 	Log_SetTopicStatus(TOPIC_DragomirsArmbrust,LOG_RUNNING);
-	B_LogEntry(TOPIC_DragomirsArmbrust,"Драгомир потерял свой арбалет в странном каменном круге, находящемся далеко в северных горах.");
+	B_LogEntry(TOPIC_DragomirsArmbrust,"Dragomir lost his crossbow at a strange stone circle in the high northern mountains.");
 	MIS_DragomirsArmbrust = LOG_RUNNING;
 };
 
@@ -124,7 +124,7 @@ instance DIA_Dragomir_Armbrust(C_Info)
 	nr = 2;
 	condition = DIA_Dragomir_Armbrust_Condition;
 	information = DIA_Dragomir_Armbrust_Info;
-	description = "Вот. Я нашел твой арбалет.";
+	description = "Here. I found your crossbow.";
 };
 
 
@@ -141,12 +141,12 @@ func int DIA_Dragomir_Armbrust_Condition()
 
 func void DIA_Dragomir_Armbrust_Info()
 {
-	AI_Output(other,self,"DIA_Dragomir_Armbrust_15_00");	//Вот. Я нашел твой арбалет.
+	AI_Output(other,self,"DIA_Dragomir_Armbrust_15_00");	//Here. I found your crossbow.
 	B_GiveWeapon(other,self,ItRw_DragomirsArmbrust_MIS,1);
-	AI_Output(self,other,"DIA_Dragomir_Armbrust_12_01");	//Точно, это мой арбалет. Только не говори мне, что ты ходил к этому каменному кругу?
-	AI_Output(other,self,"DIA_Dragomir_Armbrust_15_02");	//А что в этом такого?
-	AI_Output(self,other,"DIA_Dragomir_Armbrust_12_03");	//Это было очень безрассудно с твоей стороны. Но все равно, спасибо.
-	AI_Output(self,other,"DIA_Dragomir_Armbrust_12_04");	//Естественно, я готов заплатить за эту твою услугу. Надеюсь, этого будет достаточно.
+	AI_Output(self,other,"DIA_Dragomir_Armbrust_12_01");	//Indeed, this is mine. Don't tell me you were up by the stone circle?!
+	AI_Output(other,self,"DIA_Dragomir_Armbrust_15_02");	//Most certainly!
+	AI_Output(self,other,"DIA_Dragomir_Armbrust_12_03");	//That was pretty reckless of you. But thanks anyway.
+	AI_Output(self,other,"DIA_Dragomir_Armbrust_12_04");	//Naturally, I'll repay this deed. I hope this is enough.
 	CreateInvItems(self,ItMi_Gold,150);
 	B_GiveInvItems(self,other,ItMi_Gold,150);
 	MIS_DragomirsArmbrust = LOG_SUCCESS;
@@ -161,7 +161,7 @@ instance DIA_Dragomir_Learn(C_Info)
 	condition = DIA_Dragomir_Learn_Condition;
 	information = DIA_Dragomir_Learn_Info;
 	permanent = TRUE;
-	description = "Ты можешь научить меня чему-нибудь?";
+	description = "Can you teach me something?";
 };
 
 
@@ -175,38 +175,38 @@ func int DIA_Dragomir_Learn_Condition()
 
 func void DIA_Dragomir_Learn_Info()
 {
-	AI_Output(other,self,"DIA_Dragomir_Learn_15_00");	//Ты можешь научить меня чему-нибудь?
+	AI_Output(other,self,"DIA_Dragomir_Learn_15_00");	//Can you teach me something?
 	if(VisibleAttributeValue(ATR_DEXTERITY) < 30)
 	{
-		AI_Output(self,other,"DIA_Dragomir_Learn_12_01");	//Прежде, чем я смогу научить тебя чему-нибудь, ты должен повысить свою ловкость.
+		AI_Output(self,other,"DIA_Dragomir_Learn_12_01");	//Before I teach you anything, you'll have to improve your dexterity.
 	}
 	else
 	{
-		AI_Output(self,other,"DIA_Dragomir_Learn_12_02");	//Если ты можешь заплатить. Как я уже говорил, я сейчас немного стеснен в средствах.
-		AI_Output(other,self,"DIA_Dragomir_Learn_15_03");	//Сколько ты хочешь?
+		AI_Output(self,other,"DIA_Dragomir_Learn_12_02");	//If you can pay. Like I said, at the moment I'm a bit strapped for cash.
+		AI_Output(other,self,"DIA_Dragomir_Learn_15_03");	//How much do you ask?
 		B_Say_Gold(self,other,Dragomir_TeachingCost);
 		Info_ClearChoices(DIA_Dragomir_Learn);
-		Info_AddChoice(DIA_Dragomir_Learn,"Возможно, позже.",DIA_Dragomir_Learn_Later);
+		Info_AddChoice(DIA_Dragomir_Learn,"Maybe later.",DIA_Dragomir_Learn_Later);
 		if(Npc_HasItems(other,ItMi_Gold) >= Dragomir_TeachingCost)
 		{
-			Info_AddChoice(DIA_Dragomir_Learn,"Вот твое золото.",DIA_Dragomir_Learn_Here);
+			Info_AddChoice(DIA_Dragomir_Learn,"Here's your gold.",DIA_Dragomir_Learn_Here);
 		};
 	};
 };
 
 func void DIA_Dragomir_Learn_Later()
 {
-	AI_Output(other,self,"DIA_Dragomir_Learn_Later_15_00");	//Возможно, позже.
+	AI_Output(other,self,"DIA_Dragomir_Learn_Later_15_00");	//Maybe later.
 	Info_ClearChoices(DIA_Dragomir_Learn);
 };
 
 func void DIA_Dragomir_Learn_Here()
 {
-	AI_Output(other,self,"DIA_Dragomir_Learn_Here_15_00");	//Вот твое золото.
+	AI_Output(other,self,"DIA_Dragomir_Learn_Here_15_00");	//Here's your gold.
 	B_GiveInvItems(other,self,ItMi_Gold,Dragomir_TeachingCost);
-	AI_Output(self,other,"DIA_Dragomir_Learn_Here_12_01");	//Хорошо, мы можем начать хоть сейчас.
+	AI_Output(self,other,"DIA_Dragomir_Learn_Here_12_01");	//Good, as far as I'm concerned we can begin immediately.
 	Log_CreateTopic(TOPIC_OutTeacher,LOG_NOTE);
-	B_LogEntry(TOPIC_OutTeacher,"Драгомир может научить меня пользоваться арбалетом.");
+	B_LogEntry(TOPIC_OutTeacher,"Dragomir can show me how to shoot with crossbows.");
 	Dragomir_TeachPlayer = TRUE;
 	Info_ClearChoices(DIA_Dragomir_Learn);
 };
@@ -230,7 +230,7 @@ func void B_BuildLearnDialog_Dragomir()
 			DIA_Dragomir_Teach_permanent = TRUE;
 		};
 		PrintScreen(ConcatStrings(PRINT_NoLearnMAXReached,IntToString(TeachLimit_Crossbow_Dragomir)),-1,53,FONT_Screen,2);
-		AI_Output(self,other,"DIA_Dragomir_Teach_12_00");	//Я больше ничему не могу научить тебя. Тебе стоит поискать другого учителя.
+		AI_Output(self,other,"DIA_Dragomir_Teach_12_00");	//I can't teach you anything more. It's time you looked for another teacher.
 		AI_StopProcessInfos(self);
 	};
 };
@@ -242,7 +242,7 @@ instance DIA_Dragomir_Teach(C_Info)
 	condition = DIA_Dragomir_Teach_Condition;
 	information = DIA_Dragomir_Teach_Info;
 	permanent = TRUE;
-	description = "Научи меня чему-нибудь.";
+	description = "Teach me something.";
 };
 
 
@@ -256,7 +256,7 @@ func int DIA_Dragomir_Teach_Condition()
 
 func void DIA_Dragomir_Teach_Info()
 {
-	AI_Output(other,self,"DIA_Dragomir_Teach_15_00");	//Научи меня чему-нибудь.
+	AI_Output(other,self,"DIA_Dragomir_Teach_15_00");	//Teach me something.
 	if(self.aivar[AIV_RefuseService] == TRUE)
 	{
 		B_Say(self,other,"$NOTNOW");

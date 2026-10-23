@@ -16,7 +16,7 @@ instance DIA_Jergan_Hallo(C_Info)
 	nr = 2;
 	condition = DIA_Jergan_Hallo_Condition;
 	information = DIA_Jergan_Hallo_Info;
-	description = "Что ты здесь делаешь?";
+	description = "What are you standing around here for?";
 };
 
 
@@ -30,8 +30,8 @@ func int DIA_Jergan_Hallo_Condition()
 
 func void DIA_Jergan_Hallo_Info()
 {
-	AI_Output(other,self,"DIA_Jergan_Hallo_15_00");	//Что ты здесь делаешь?
-	AI_Output(self,other,"DIA_Jergan_Hallo_13_01");	//Я пришел из замка. Меня послали поискать пропавших и разведать эту местность.
+	AI_Output(other,self,"DIA_Jergan_Hallo_15_00");	//What are you standing around here for?
+	AI_Output(self,other,"DIA_Jergan_Hallo_13_01");	//I come from the castle. They've sent me to look for those missing, and to check out the area.
 };
 
 
@@ -41,7 +41,7 @@ instance DIA_Jergan_Vermisste(C_Info)
 	nr = 2;
 	condition = DIA_Jergan_Vermisste_Condition;
 	information = DIA_Jergan_Vermisste_Info;
-	description = "Пропавших?";
+	description = "Those missing?";
 };
 
 
@@ -55,15 +55,15 @@ func int DIA_Jergan_Vermisste_Condition()
 
 func void DIA_Jergan_Vermisste_Info()
 {
-	AI_Output(other,self,"DIA_Jergan_Vermisste_15_00");	//Пропавших?
-	AI_Output(self,other,"DIA_Jergan_Vermisste_13_01");	//Некоторые сбежали, когда на нас напали драконы. Большинству из них не удалось выжить - это и неудивительно!
-	AI_Output(self,other,"DIA_Jergan_Vermisste_13_02");	//Но все же, если кому-то удалось выжить, я должен привести их назад.
+	AI_Output(other,self,"DIA_Jergan_Vermisste_15_00");	//Those missing?
+	AI_Output(self,other,"DIA_Jergan_Vermisste_13_01");	//Some fled when the dragons attacked. Most of them didn't make it - no surprise there!
+	AI_Output(self,other,"DIA_Jergan_Vermisste_13_02");	//But if there are any survivors left, I'll bring them back.
 };
 
 
 func void B_Jergan_NewsForOric()
 {
-	AI_Output(self,other,"DIA_Jergan_Burg_13_02");	//Если тебе удастся добраться до замка, поговори с паладином Ориком. Скажи ему, что его брат погиб здесь, у Прохода.
+	AI_Output(self,other,"DIA_Jergan_Burg_13_02");	//If you can make it to the castle, talk to the paladin Oric. Tell him that his brother bought it up there at the pass.
 	if(!Npc_IsDead(Oric))
 	{
 		MIS_OricBruder = LOG_RUNNING;
@@ -79,7 +79,7 @@ instance DIA_Jergan_Burg(C_Info)
 	nr = 3;
 	condition = DIA_Jergan_Burg_Condition;
 	information = DIA_Jergan_Burg_Info;
-	description = "Ты можешь помочь мне пробраться в замок?";
+	description = "Can you help me get into the castle?";
 };
 
 
@@ -93,8 +93,8 @@ func int DIA_Jergan_Burg_Condition()
 
 func void DIA_Jergan_Burg_Info()
 {
-	AI_Output(other,self,"DIA_Jergan_Burg_15_00");	//Ты можешь помочь мне пробраться в замок?
-	AI_Output(self,other,"DIA_Jergan_Burg_13_01");	//Конечно, но ты должен оказать мне услугу.
+	AI_Output(other,self,"DIA_Jergan_Burg_15_00");	//Can you help me get into the castle?
+	AI_Output(self,other,"DIA_Jergan_Burg_13_01");	//Sure, but you have to do me a favor.
 	B_Jergan_NewsForOric();
 };
 
@@ -108,7 +108,7 @@ instance DIA_Jergan_Gegend(C_Info)
 	condition = DIA_Jergan_Gegend_Condition;
 	information = DIA_Jergan_Gegend_Info;
 	permanent = TRUE;
-	description = "Что мне нужно знать об этой местности?";
+	description = "What do I need to know about this area?";
 };
 
 
@@ -122,14 +122,14 @@ func int DIA_Jergan_Gegend_Condition()
 
 func void DIA_Jergan_Gegend_Info()
 {
-	AI_Output(other,self,"DIA_Jergan_Gegend_15_00");	//Что мне нужно знать об этой местности?
+	AI_Output(other,self,"DIA_Jergan_Gegend_15_00");	//What do I need to know about this area?
 	if(Jergan_Tell == FALSE)
 	{
-		AI_Output(self,other,"DIA_Jergan_Gegend_13_01");	//Если ты хочешь выжить, беги от всего, что тебе встретится.
-		AI_Output(self,other,"DIA_Jergan_Gegend_13_02");	//Эти зеленокожие твари взяли замок в кольцо уже несколько недель назад. К тому же, где-то здесь спрятались драконы.
+		AI_Output(self,other,"DIA_Jergan_Gegend_13_01");	//If you want to live, go back to wherever you came from.
+		AI_Output(self,other,"DIA_Jergan_Gegend_13_02");	//The greenhides have laid siege to the castle for weeks now - and those dragons are hiding out somewhere, too.
 		Jergan_Tell = TRUE;
 	};
-	AI_Output(self,other,"DIA_Jergan_Gegend_13_03");	//Вся Долина Рудников кишит орками. Куда бы ты ни направился, ты рискуешь нарваться на них.
+	AI_Output(self,other,"DIA_Jergan_Gegend_13_03");	//The entire Valley of Mines is teeming with orcs - no matter where you're headed, this won't be a picnic.
 };
 
 
@@ -139,7 +139,7 @@ instance DIA_Jergan_Hilfe(C_Info)
 	nr = 3;
 	condition = DIA_Jergan_Hilfe_Condition;
 	information = DIA_Jergan_Hilfe_Info;
-	description = "Как мне попасть в замок?";
+	description = "How can I get into the castle?";
 };
 
 
@@ -153,11 +153,11 @@ func int DIA_Jergan_Hilfe_Condition()
 
 func void DIA_Jergan_Hilfe_Info()
 {
-	AI_Output(other,self,"DIA_Jergan_Hilfe_15_00");	//Как мне попасть в замок?
-	AI_Output(self,other,"DIA_Jergan_Hilfe_13_01");	//Прежде всего, забудь о прямой дороге. Но если ты обойдешь замок с другой стороны, возможно, у тебя будет шанс.
-	AI_Output(self,other,"DIA_Jergan_Hilfe_13_02");	//Тебе лучше держаться подальше от дорог и использовать реку. Лучше всего, если ты будешь плыть вниз по течению.
-	AI_Output(self,other,"DIA_Jergan_Hilfe_13_03");	//Орки установили таран за замком. Ты можешь сделать так - подкрасться к оркам как можно ближе, а затем бежать со всех ног к тарану.
-	AI_Output(self,other,"DIA_Jergan_Hilfe_13_04");	//У тебя может получиться, если ты достаточно быстр.
+	AI_Output(other,self,"DIA_Jergan_Hilfe_15_00");	//How can I get into the castle?
+	AI_Output(self,other,"DIA_Jergan_Hilfe_13_01");	//First of all, you can forget the direct path. But if you walk around the castle, you might have a chance from the back.
+	AI_Output(self,other,"DIA_Jergan_Hilfe_13_02");	//You should stay away from the paths and use the river. It will be best if you swim downstream for a stretch. It should be easier from there.
+	AI_Output(self,other,"DIA_Jergan_Hilfe_13_03");	//The orcs have set up a ram behind the castle. You can get in that way - creep up on the orcs as closely as you can, and then run for it.
+	AI_Output(self,other,"DIA_Jergan_Hilfe_13_04");	//You might just make it if you're fast enough.
 };
 
 
@@ -167,7 +167,7 @@ instance DIA_Jergan_Mine(C_Info)
 	nr = 3;
 	condition = DIA_Jergan_Mine_Condition;
 	information = DIA_Jergan_Mine_Info;
-	description = "Что ты делаешь здесь?";
+	description = "What are you doing here?";
 };
 
 
@@ -181,17 +181,17 @@ func int DIA_Jergan_Mine_Condition()
 
 func void DIA_Jergan_Mine_Info()
 {
-	AI_Output(other,self,"DIA_Jergan_Mine_15_00");	//Что ты делаешь здесь?
+	AI_Output(other,self,"DIA_Jergan_Mine_15_00");	//What are you doing here?
 	if(!Npc_KnowsInfo(other,DIA_Jergan_Hallo))
 	{
-		AI_Output(self,other,"DIA_Jergan_Hallo_13_01");	//Я пришел из замка. Меня послали поискать пропавших и разведать эту местность.
+		AI_Output(self,other,"DIA_Jergan_Hallo_13_01");	//I come from the castle. They've sent me to look for those missing, and to check out the area.
 	};
 	if(!Npc_KnowsInfo(other,DIA_Jergan_Burg))
 	{
 		B_Jergan_NewsForOric();
 	};
-	AI_Output(self,other,"DIA_Jergan_Mine_13_01");	//Я разведчик. Моя работа - следить за врагом. Но все эти снепперы совсем не облегчают мне жизнь.
-	AI_Output(self,other,"DIA_Jergan_Mine_13_02");	//Хотя сейчас самое время насобирать трофеев - если, конечно, ты знаешь, что делаешь.
+	AI_Output(self,other,"DIA_Jergan_Mine_13_01");	//I'm a scout. I roam the country. But all those snappers haven't made it easy for me.
+	AI_Output(self,other,"DIA_Jergan_Mine_13_02");	//It's a good time to land a few trophies - provided you know what you're doing.
 };
 
 
@@ -201,7 +201,7 @@ instance DIA_Jergan_Claw(C_Info)
 	nr = 3;
 	condition = DIA_Jergan_Claw_Condition;
 	information = DIA_Jergan_Claw_Info;
-	description = "Ты можешь научить меня этому?";
+	description = "Can you teach me how to do that?";
 };
 
 
@@ -215,10 +215,10 @@ func int DIA_Jergan_Claw_Condition()
 
 func void DIA_Jergan_Claw_Info()
 {
-	AI_Output(other,self,"DIA_Jergan_Claw_15_00");	//Ты можешь научить меня этому?
-	AI_Output(self,other,"DIA_Jergan_Claw_13_01");	//Я могу показать тебе, как отделять когти этих тварей.
+	AI_Output(other,self,"DIA_Jergan_Claw_15_00");	//Can you teach me how to do that?
+	AI_Output(self,other,"DIA_Jergan_Claw_13_01");	//I can show you how to pull the claws off those things once they're dead.
 	Log_CreateTopic(TOPIC_OutTeacher,LOG_NOTE);
-	B_LogEntry(TOPIC_OutTeacher,"Разведчик Джерган может показать мне, как правильно вырезать когти у мертвых животных.");
+	B_LogEntry(TOPIC_OutTeacher,"Jergan the scout can show me how to remove claws from dead animals.");
 };
 
 
@@ -244,11 +244,11 @@ func int DIA_Jergan_Teach_Condition()
 
 func void DIA_Jergan_Teach_Info()
 {
-	AI_Output(other,self,"DIA_Jergan_Teach_15_00");	//Покажи мне, как отделять когти.
+	AI_Output(other,self,"DIA_Jergan_Teach_15_00");	//Show me how to pull claws.
 	if(B_TeachPlayerTalentTakeAnimalTrophy(self,other,TROPHY_Claws))
 	{
-		AI_Output(self,other,"DIA_Jergan_Teach_13_01");	//Когти нужно отрубить одним точным и резким ударом. Тут нельзя колебаться, иначе ты испортишь трофей.
-		AI_Output(self,other,"DIA_Jergan_Teach_13_02");	//Таким образом ты можешь отделять не только когти снепперов, но также ящеров и мракорисов.
+		AI_Output(self,other,"DIA_Jergan_Teach_13_01");	//The important thing is to remove the claws with a jerk. Don't be too hesitant, and don't go poking with a blade.
+		AI_Output(self,other,"DIA_Jergan_Teach_13_02");	//You don't only pull the claws from snappers that way, but also from lizards and shadowbeasts.
 	};
 };
 
@@ -259,7 +259,7 @@ instance DIA_Jergan_Diego(C_Info)
 	nr = 9;
 	condition = DIA_Jergan_Diego_Condition;
 	information = DIA_Jergan_Diego_Info;
-	description = "Ты знаешь, куда отправился Диего?";
+	description = "Do you know where Diego got to? ";
 };
 
 
@@ -273,11 +273,11 @@ func int DIA_Jergan_Diego_Condition()
 
 func void DIA_Jergan_Diego_Info()
 {
-	AI_Output(other,self,"DIA_Jergan_Diego_15_00");	//Ты знаешь, куда отправился Диего?
-	AI_Output(self,other,"DIA_Jergan_Diego_13_01");	//Диего? Он был одним из старателей Сильвестро. Но потом сбежал.
-	AI_Output(self,other,"DIA_Jergan_Diego_13_02");	//Я видел его с двумя рыцарями и ящиком, недалеко отсюда.
-	AI_Output(self,other,"DIA_Jergan_Diego_13_03");	//Видишь старую башню вон там справа? Иди туда, а затем по направлению к замку.
-	AI_Output(self,other,"DIA_Jergan_Diego_13_04");	//Дорога идет через скалы справа. Вот туда они и пошли.
+	AI_Output(other,self,"DIA_Jergan_Diego_15_00");	//Do you know where Diego got to?
+	AI_Output(self,other,"DIA_Jergan_Diego_13_01");	//Diego? He was one of Silvestro's scrapers. But he's made himself scarce.
+	AI_Output(self,other,"DIA_Jergan_Diego_13_02");	//I saw him with two knights and a box, not so far from here.
+	AI_Output(self,other,"DIA_Jergan_Diego_13_03");	//You can see the old watchtower from here, right? Go over there, and then towards the castle.
+	AI_Output(self,other,"DIA_Jergan_Diego_13_04");	//A path leads through the rocks to the right. That's where they went.
 	if((MIS_ScoutMine == LOG_RUNNING) && !Npc_KnowsInfo(other,DIA_Parcival_Diego) && (Silvestro_Ore == FALSE))
 	{
 		B_LogEntry(TOPIC_ScoutMine,"Диего был со старателями Сильвестро.");
@@ -308,12 +308,12 @@ func int DIA_Jergan_Leader_Condition()
 
 func void DIA_Jergan_Leader_Info()
 {
-	AI_Output(self,other,"DIA_Jergan_Leader_13_00");	//Ты убил вожака стаи. И как - ты забрал когти этого зверя?
+	AI_Output(self,other,"DIA_Jergan_Leader_13_00");	//So you killed the leader of the pack. And - did you get the claws off that beast?
 	if(Npc_HasItems(other,ItAt_ClawLeader) || (MIS_Lutero_Krallen == LOG_SUCCESS))
 	{
-		AI_Output(other,self,"DIA_Jergan_Leader_15_01");	//Да.
-		AI_Output(self,other,"DIA_Jergan_Leader_13_02");	//Они стоят целое состояние. Есть люди, которые коллекционируют такие вещи.
-		AI_Output(self,other,"DIA_Jergan_Leader_13_03");	//Если ты найдешь правильного покупателя, то получишь за них целую кучу золота.
+		AI_Output(other,self,"DIA_Jergan_Leader_15_01");	//Yes.
+		AI_Output(self,other,"DIA_Jergan_Leader_13_02");	//They're certainly worth a lot. There are some fellows who collect this stuff.
+		AI_Output(self,other,"DIA_Jergan_Leader_13_03");	//If you find the right buyer, you'll get a heap of gold for that.
 		if(MIS_Lutero_Krallen == LOG_SUCCESS)
 		{
 			DIA_Common_Sold();
@@ -321,8 +321,8 @@ func void DIA_Jergan_Leader_Info()
 	}
 	else
 	{
-		AI_Output(other,self,"DIA_Jergan_Leader_15_04");	//Нет.
-		AI_Output(self,other,"DIA_Jergan_Leader_13_05");	//Это ты зря. Я уверен, они стоят целое состояние.
+		AI_Output(other,self,"DIA_Jergan_Leader_15_04");	//No.
+		AI_Output(self,other,"DIA_Jergan_Leader_13_05");	//You should do that. I'm sure they're worth a fortune.
 	};
 };
 

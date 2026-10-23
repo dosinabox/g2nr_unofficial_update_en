@@ -70,22 +70,22 @@ func int DIA_Talbin_NW_Condition()
 
 func void DIA_Talbin_NW_Info()
 {
-	AI_Output(self,other,"DIA_Talbin_NW_07_01");	//Спасибо, что спас меня. Вот...
-	AI_Output(self,other,"DIA_Talbin_NW_07_02");	//... я нашел этот камень в Проходе. Я думаю, он пригодится тебе.
+	AI_Output(self,other,"DIA_Talbin_NW_07_01");	//Thanks for rescuing me.
+	AI_Output(self,other,"DIA_Talbin_NW_07_02");	//Here. I found this raw stone on the pass. I think it may be of use to you.
 	if(other.guild == GIL_KDF)
 	{
-		AI_Output(self,other,"DIA_Talbin_NW_07_03");	//Мне кажется, это рунный камень.
+		AI_Output(self,other,"DIA_Talbin_NW_07_03");	//I assume it's a runestone.
 		AI_WaitTillEnd(other,self);
 		B_GiveInvItems(self,other,ItMi_RuneBlank,1);
 	}
 	else
 	{
-		AI_Output(self,other,"DIA_Talbin_NW_07_04");	//Мне кажется, это кусок руды.
+		AI_Output(self,other,"DIA_Talbin_NW_07_04");	//I assume it's a piece of ore.
 		AI_WaitTillEnd(other,self);
 		B_GiveInvItems(self,other,ItMi_Nugget,1);
 	};
-	AI_Output(other,self,"DIA_Talbin_NW_15_00");	//Этот Проход был не таким уж и страшным, правда?
-	AI_Output(self,other,"DIA_Talbin_NW_07_05");	//Да защитит тебя Иннос.
+	AI_Output(other,self,"DIA_Talbin_NW_15_00");	//The pass wasn't all that bad, was it?
+	AI_Output(self,other,"DIA_Talbin_NW_07_05");	//May Innos protect you.
 	AI_StopProcessInfos(self);
 	Npc_ExchangeRoutine(self,"FARM");
 	MIS_Talbin_Runs = LOG_SUCCESS;
@@ -100,7 +100,7 @@ instance DIA_Talbin_NW_PERM(C_Info)
 	condition = DIA_Talbin_NW_PERM_Condition;
 	information = DIA_Talbin_NW_PERM_Info;
 	permanent = TRUE;
-	description = "Все в порядке?";
+	description = "Everything all right?";
 };
 
 
@@ -114,8 +114,8 @@ func int DIA_Talbin_NW_PERM_Condition()
 
 func void DIA_Talbin_NW_PERM_Info()
 {
-	AI_Output(other,self,"DIA_Talbin_NW_PERM_15_00");	//Все в порядке?
-	AI_Output(self,other,"DIA_Talbin_NW_PERM_07_01");	//Да, спасибо тебе. А теперь иди. Со мной будет все в порядке.
+	AI_Output(other,self,"DIA_Talbin_NW_PERM_15_00");	//Everything all right?
+	AI_Output(self,other,"DIA_Talbin_NW_PERM_07_01");	//Yes, thank you. Just go now. I'll be okay.
 	AI_StopProcessInfos(self);
 };
 
@@ -127,7 +127,7 @@ instance DIA_Talbin_TEACHHUNTING_NW(C_Info)
 	condition = DIA_Talbin_TEACHHUNTING_NW_Condition;
 	information = DIA_Talbin_TEACHHUNTING_NW_Info;
 	permanent = TRUE;
-	description = "Чему ты можешь обучить меня?";
+	description = "What can you teach me?";
 };
 
 
@@ -144,7 +144,7 @@ func void DIA_Talbin_TEACHHUNTING_NW_Info()
 	DIA_Common_WhatCanYouTeachMe();
 	if((PLAYER_TALENT_TAKEANIMALTROPHY[TROPHY_Claws] == FALSE) || (PLAYER_TALENT_TAKEANIMALTROPHY[TROPHY_Fur] == FALSE) || (PLAYER_TALENT_TAKEANIMALTROPHY[TROPHY_ShadowHorn] == FALSE) || (PLAYER_TALENT_TAKEANIMALTROPHY[TROPHY_Heart] == FALSE))
 	{
-		AI_Output(self,other,"DIA_Talbin_TEACHHUNTING_07_01");	//А что ты хочешь знать?
+		AI_Output(self,other,"DIA_Talbin_TEACHHUNTING_07_01");	//What do you want to know?
 		B_Talbin_TeachAnimalTrophy();
 		Info_AddChoice(DIA_Talbin_TEACHHUNTING_NW,Dialog_Back,DIA_Talbin_TEACHHUNTING_NW_BACK);
 		if(PLAYER_TALENT_TAKEANIMALTROPHY[TROPHY_Claws] == FALSE)

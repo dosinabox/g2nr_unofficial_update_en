@@ -33,10 +33,10 @@ func int DIA_Addon_Bill_Hello_Condition()
 
 func void DIA_Addon_Bill_Hello_Info()
 {
-	AI_Output(other,self,"DIA_Addon_Bill_Hello_15_00");	//Как у тебя дела?
-	AI_Output(self,other,"DIA_Addon_Bill_Hello_03_01");	//Тебя прислал сюда Генри?
-	AI_Output(self,other,"DIA_Addon_Bill_Hello_03_02");	//Скажи ему, что он получит свое дерево, как только я закончу.
-	AI_Output(self,other,"DIA_Addon_Bill_Hello_03_03");	//А если он не хочет ждать, может прийти сюда и помочь мне пилить.
+	AI_Output(other,self,"DIA_Addon_Bill_Hello_15_00");	//How are things going with you?
+	AI_Output(self,other,"DIA_Addon_Bill_Hello_03_01");	//What's up? Did Henry send you here?
+	AI_Output(self,other,"DIA_Addon_Bill_Hello_03_02");	//Tell him he'll get his planks as soon as I'm done.
+	AI_Output(self,other,"DIA_Addon_Bill_Hello_03_03");	//If he can't wait that long, he's welcome to saw them himself.
 	Npc_ExchangeRoutine(self,"START");
 };
 
@@ -47,7 +47,7 @@ instance DIA_Addon_Bill_Planks(C_Info)
 	nr = 2;
 	condition = DIA_Addon_Bill_Planks_Condition;
 	information = DIA_Addon_Bill_Planks_Info;
-	description = "Для чего нужно все это дерево?";
+	description = "What are all these planks for?";
 };
 
 
@@ -61,13 +61,13 @@ func int DIA_Addon_Bill_Planks_Condition()
 
 func void DIA_Addon_Bill_Planks_Info()
 {
-	AI_Output(other,self,"DIA_Addon_Bill_Planks_15_00");	//Для чего нужно все это дерево?
-	AI_Output(self,other,"DIA_Addon_Bill_Planks_03_01");	//Для частокола, глупец.
-	AI_Output(self,other,"DIA_Addon_Bill_Planks_03_02");	//Грег решил, что не мешало бы защитить наш лагерь стеной.
-	AI_Output(self,other,"DIA_Addon_Bill_Planks_03_03");	//Впрочем, я думаю, что мы могли бы особо не трудиться.
-	AI_Output(self,other,"DIA_Addon_Bill_Planks_03_04");	//Если бандиты всерьез решили на нас напасть, эта смехотворная ограда нас не защитит.
-	AI_Output(self,other,"DIA_Addon_Bill_Planks_03_05");	//Их с самого начала нужно было гнать отсюда.
-	AI_Output(self,other,"DIA_Addon_Bill_Planks_03_06");	//Если бы я знал, что дойдет до такого, я бы остался в Хоринисе.
+	AI_Output(other,self,"DIA_Addon_Bill_Planks_15_00");	//What are all these planks for?
+	AI_Output(self,other,"DIA_Addon_Bill_Planks_03_01");	//We use them for the palisade, you dimwit.
+	AI_Output(self,other,"DIA_Addon_Bill_Planks_03_02");	//Greg thought it would be a good idea to secure our camp this way.
+	AI_Output(self,other,"DIA_Addon_Bill_Planks_03_03");	//We can save ourselves the work, if you ask me.
+	AI_Output(self,other,"DIA_Addon_Bill_Planks_03_04");	//If the bandits are really planning to attack us, this ridiculous palisade isn't going to stop them.
+	AI_Output(self,other,"DIA_Addon_Bill_Planks_03_05");	//We should never have tolerated them in our valley in the first place.
+	AI_Output(self,other,"DIA_Addon_Bill_Planks_03_06");	//If I had known all this in advance, I'd have stayed in Khorinis.
 };
 
 
@@ -80,7 +80,7 @@ instance DIA_Addon_Bill_Perm(C_Info)
 	condition = DIA_Addon_Bill_Perm_Condition;
 	information = DIA_Addon_Bill_Perm_Info;
 	permanent = TRUE;
-	description = "Я могу помочь тебе?";
+	description = "Can I help you saw?";
 };
 
 
@@ -94,11 +94,11 @@ func int DIA_Addon_Bill_Perm_Condition()
 
 func void DIA_Addon_Bill_Perm_Info()
 {
-	AI_Output(other,self,"DIA_Addon_Bill_Perm_15_00");	//Я могу помочь тебе?
-	AI_Output(self,other,"DIA_Addon_Bill_Perm_03_01");	//Нет, спасибо, я сам справлюсь.
+	AI_Output(other,self,"DIA_Addon_Bill_Perm_15_00");	//Can I help you saw?
+	AI_Output(self,other,"DIA_Addon_Bill_Perm_03_01");	//Nah, I can handle this by myself.
 	if(Bill_Perm_Once == FALSE)
 	{
-		AI_Output(self,other,"DIA_Addon_Bill_Perm_03_02");	//Я не так давно присоединился к пиратам, и если я буду сваливать на других свою работу, то мне здесь многого не добиться.
+		AI_Output(self,other,"DIA_Addon_Bill_Perm_03_02");	//I joined up here not long ago, and letting others do my work won't get me anywhere, if you get my drift.
 		Bill_Perm_Once = TRUE;
 	};
 };
@@ -111,7 +111,7 @@ instance DIA_Addon_Bill_Perm2(C_Info)
 	condition = DIA_Addon_Bill_Perm2_Condition;
 	information = DIA_Addon_Bill_Perm2_Info;
 	permanent = TRUE;
-	description = "Что ты делаешь сейчас?";
+	description = "What are you doing now?";
 };
 
 
@@ -125,12 +125,12 @@ func int DIA_Addon_Bill_Perm2_Condition()
 
 func void DIA_Addon_Bill_Perm2_Info()
 {
-	AI_Output(other,self,"DIA_Addon_Bill_Perm2_15_00");	//Что ты делаешь сейчас?
-	AI_Output(self,other,"DIA_Addon_Bill_Perm2_03_01");	//Я? Я отдыхаю.
+	AI_Output(other,self,"DIA_Addon_Bill_Perm2_15_00");	//What are you doing now?
+	AI_Output(self,other,"DIA_Addon_Bill_Perm2_03_01");	//I'm taking a break.
 	if(!Npc_IsDead(Francis) && !Npc_KnowsInfo(other,DIA_Addon_Greg_GiveFrancisBook))
 	{
-		AI_Output(self,other,"DIA_Addon_Bill_Perm2_03_02");	//(усмехается) Моей работой занимается Фрэнсис.
-		AI_Output(self,other,"DIA_Addon_Bill_Perm2_03_03");	//И пилить он будет, пока у него руки не отвалятся.
+		AI_Output(self,other,"DIA_Addon_Bill_Perm2_03_02");	//(gloating) Francis got my old job.
+		AI_Output(self,other,"DIA_Addon_Bill_Perm2_03_03");	//Let him saw planks until his arms fall off.
 	};
 };
 
@@ -141,7 +141,7 @@ instance DIA_Addon_Bill_AngusnHank(C_Info)
 	nr = 11;
 	condition = DIA_Addon_Bill_AngusnHank_Condition;
 	information = DIA_Addon_Bill_AngusnHank_Info;
-	description = "Я ищу Ангуса и Хэнка.";
+	description = "I'm looking for Angus and Hank.";
 };
 
 
@@ -158,14 +158,14 @@ func int DIA_Addon_Bill_AngusnHank_Condition()
 
 func void DIA_Addon_Bill_AngusnHank_Info()
 {
-	AI_Output(other,self,"DIA_Addon_Bill_AngusnHank_15_00");	//Я ищу Ангуса и Хэнка.
-	AI_Output(self,other,"DIA_Addon_Bill_AngusnHank_03_01");	//(вздыхает) Я не знаю, где они. Должно быть, бандиты их убили.
-	AI_Output(other,self,"DIA_Addon_Bill_AngusnHank_15_02");	//Вы были друзьями, верно?
-	AI_Output(self,other,"DIA_Addon_Bill_AngusnHank_03_03");	//Все, что я знаю - это то, что они должны были встретиться с бандитами в какой-то пещере неподалеку отсюда.
-	AI_Output(self,other,"DIA_Addon_Bill_AngusnHank_03_04");	//Она должна быть где-то на востоке от лагеря.
-	AI_Output(self,other,"DIA_Addon_Bill_AngusnHank_03_05");	//Не знаю, где именно она находится. Сам я там ни разу не был.
-	AI_Output(self,other,"DIA_Addon_Bill_AngusnHank_03_06");	//Может, тебе стоит поговорить с Аллигатором Джеком. Он любит бродить вокруг лагеря.
-	B_LogEntry(TOPIC_Addon_SkipsGrog,"У Ангуса и Хэнка была пещера к востоку от лагеря. О ней должен знать Аллигатор Джек.");
+	AI_Output(other,self,"DIA_Addon_Bill_AngusnHank_15_00");	//I'm looking for Angus and Hank.
+	AI_Output(self,other,"DIA_Addon_Bill_AngusnHank_03_01");	//(sighs) I've no idea where they are - the bandits must have got them.
+	AI_Output(other,self,"DIA_Addon_Bill_AngusnHank_15_02");	//You were friends with them, weren't you?
+	AI_Output(self,other,"DIA_Addon_Bill_AngusnHank_03_03");	//All I know is that they were going to meet up with the bandits in a cave not far from here.
+	AI_Output(self,other,"DIA_Addon_Bill_AngusnHank_03_04");	//It must be somewhere outside of our camp, to the east.
+	AI_Output(self,other,"DIA_Addon_Bill_AngusnHank_03_05");	//I don't know where exactly. I've never been there myself.
+	AI_Output(self,other,"DIA_Addon_Bill_AngusnHank_03_06");	//Maybe you should ask Alligator Jack about this. He's always roaming around outside the camp.
+	B_LogEntry(TOPIC_Addon_SkipsGrog,"Angus and Hank had a cave east of the camp. Alligator Jack may know more about it.");
 };
 
 
@@ -175,7 +175,7 @@ instance DIA_Addon_Bill_FoundFriends(C_Info)
 	nr = 12;
 	condition = DIA_Addon_Bill_FoundFriends_Condition;
 	information = DIA_Addon_Bill_FoundFriends_Info;
-	description = "Я нашел твоих друзей.";
+	description = "I found your friends.";
 };
 
 
@@ -192,20 +192,20 @@ func int DIA_Addon_Bill_FoundFriends_Condition()
 
 func void DIA_Addon_Bill_FoundFriends_Info()
 {
-	AI_Output(other,self,"DIA_Addon_Bill_FoundFriends_15_00");	//Я нашел твоих друзей.
-	AI_Output(self,other,"DIA_Addon_Bill_FoundFriends_03_01");	//И? Где они?
-	AI_Output(other,self,"DIA_Addon_Bill_FoundFriends_15_02");	//Они мертвы.
-	AI_Output(self,other,"DIA_Addon_Bill_FoundFriends_03_03");	//(с ненавистью) Проклятые бандиты! Они убили их!
+	AI_Output(other,self,"DIA_Addon_Bill_FoundFriends_15_00");	//I found your friends.
+	AI_Output(self,other,"DIA_Addon_Bill_FoundFriends_03_01");	//And? Where are they?
+	AI_Output(other,self,"DIA_Addon_Bill_FoundFriends_15_02");	//They're dead.
+	AI_Output(self,other,"DIA_Addon_Bill_FoundFriends_03_03");	//(hatefully) Those damned bandits did this!
 	if(SC_Knows_JuanMurderedAngus == FALSE)
 	{
-		AI_Output(other,self,"DIA_Addon_Bill_FoundFriends_15_06");	//Возможно.
+		AI_Output(other,self,"DIA_Addon_Bill_FoundFriends_15_06");	//It's possible.
 	};
-	AI_Output(self,other,"DIA_Addon_Bill_FoundFriends_03_04");	//Чертовы свиньи! Вы будете гореть в аду.
-	AI_Output(self,other,"DIA_Addon_Bill_FoundFriends_03_05");	//Если бы я только знал имя тех подонков, кто это сделал...
+	AI_Output(self,other,"DIA_Addon_Bill_FoundFriends_03_04");	//Those cursed swine. May they roast in hell.
+	AI_Output(self,other,"DIA_Addon_Bill_FoundFriends_03_05");	//(to himself, hatefully) If only I knew the name of the lowlife who did this ...
 	MIS_Addon_Bill_SearchAngusMurder = LOG_RUNNING;
 	Log_CreateTopic(TOPIC_Addon_KillJuan,LOG_MISSION);
 	Log_SetTopicStatus(TOPIC_Addon_KillJuan,LOG_RUNNING);
-	B_LogEntry(TOPIC_Addon_KillJuan,"Билл был потрясен, когда я сказал ему о смерти Ангуса и Хэнка. Он хочет знать имена их убийц.");
+	B_LogEntry(TOPIC_Addon_KillJuan,"Juan is finished. Bill was very pleased.");
 	if(Npc_KnowsInfo(other,DIA_Addon_Fisk_Lieferung))
 	{
 		if(SC_Knows_JuanMurderedAngus == TRUE)
@@ -230,7 +230,7 @@ instance DIA_Addon_Bill_JuanMurder(C_Info)
 	nr = 13;
 	condition = DIA_Addon_Bill_JuanMurder_Condition;
 	information = DIA_Addon_Bill_JuanMurder_Info;
-	description = "Я знаю, кто убил Хэнка и Ангуса.";
+	description = "I know who murdered Angus and Hank.";
 };
 
 
@@ -244,12 +244,12 @@ func int DIA_Addon_Bill_JuanMurder_Condition()
 
 func void DIA_Addon_Bill_JuanMurder_Info()
 {
-	AI_Output(other,self,"DIA_Addon_Bill_JuanMurder_15_00");	//Я знаю, кто убил Хэнка и Ангуса.
-	AI_Output(self,other,"DIA_Addon_Bill_JuanMurder_03_01");	//Кто? Кто это сделал?
-	AI_Output(other,self,"DIA_Addon_Bill_JuanMurder_15_02");	//Один из бандитов. Его зовут Хуан.
-	AI_Output(self,other,"DIA_Addon_Bill_JuanMurder_03_03");	//Ты должен прирезать этого гада, ты слышишь меня?
-	AI_Output(self,other,"DIA_Addon_Bill_JuanMurder_03_04");	//Это не должно сойти ему с рук.
-	B_LogEntry(TOPIC_Addon_KillJuan,"Я должен отомстить за Ангуса и Хэнка и убить Хуана.");
+	AI_Output(other,self,"DIA_Addon_Bill_JuanMurder_15_00");	//I know who murdered Angus and Hank.
+	AI_Output(self,other,"DIA_Addon_Bill_JuanMurder_03_01");	//(excitedly) Who? Who did it?
+	AI_Output(other,self,"DIA_Addon_Bill_JuanMurder_15_02");	//His name is Juan, he's one of the bandits.
+	AI_Output(self,other,"DIA_Addon_Bill_JuanMurder_03_03");	//You've got to do that bastard in, do you hear me?
+	AI_Output(self,other,"DIA_Addon_Bill_JuanMurder_03_04");	//He must not get away with this.
+	B_LogEntry(TOPIC_Addon_KillJuan,"Juan is finished. Bill was very pleased.");
 };
 
 
@@ -259,7 +259,7 @@ instance DIA_Addon_Bill_KilledEsteban(C_Info)
 	nr = 14;
 	condition = DIA_Addon_Bill_KilledEsteban_Condition;
 	information = DIA_Addon_Bill_KilledEsteban_Info;
-	description = "Хуан убит.";
+	description = "Juan is history.";
 };
 
 
@@ -276,11 +276,11 @@ func int DIA_Addon_Bill_KilledEsteban_Condition()
 
 func void DIA_Addon_Bill_KilledEsteban_Info()
 {
-	AI_Output(other,self,"DIA_Addon_Bill_KilledEsteban_15_00");	//Хуан убит.
-	AI_Output(self,other,"DIA_Addon_Bill_KilledEsteban_03_01");	//Он страдал?
-	AI_Output(other,self,"DIA_Addon_Bill_KilledEsteban_15_02");	//Успокойся, сынок!
-	AI_Output(self,other,"DIA_Addon_Bill_KilledEsteban_03_03");	//(вздыхает) Ну ладно. По крайней мере, эта свинья мертва.
-	B_LogEntry(TOPIC_Addon_KillJuan,"Хуан мертв. Билл очень рад.");
+	AI_Output(other,self,"DIA_Addon_Bill_KilledEsteban_15_00");	//Juan is history.
+	AI_Output(self,other,"DIA_Addon_Bill_KilledEsteban_03_01");	//(eagerly) And? Did he suffer?
+	AI_Output(other,self,"DIA_Addon_Bill_KilledEsteban_15_02");	//Come off it, kid!
+	AI_Output(self,other,"DIA_Addon_Bill_KilledEsteban_03_03");	//(sighs) Oh well. Just as long as you killed the swine.
+	B_LogEntry(TOPIC_Addon_KillJuan,"Juan is finished. Bill was very pleased.");
 	MIS_Addon_Bill_SearchAngusMurder = LOG_SUCCESS;
 	B_GivePlayerXP(XP_Addon_Bill_KillAngusMurder);
 };
@@ -292,7 +292,7 @@ instance DIA_Addon_Bill_Khorinis(C_Info)
 	nr = 21;
 	condition = DIA_Addon_Bill_Khorinis_Condition;
 	information = DIA_Addon_Bill_Khorinis_Info;
-	description = "Ты из Хориниса?";
+	description = "You've been to Khorinis?";
 };
 
 
@@ -306,14 +306,14 @@ func int DIA_Addon_Bill_Khorinis_Condition()
 
 func void DIA_Addon_Bill_Khorinis_Info()
 {
-	AI_Output(other,self,"DIA_Addon_Bill_Khorinis_15_00");	//Ты из Хориниса?
-	AI_Output(self,other,"DIA_Addon_Bill_Khorinis_03_01");	//Да. Я зарабатывал на жизнь карманными кражами и мошенничеством.
-	AI_Output(self,other,"DIA_Addon_Bill_Khorinis_03_02");	//Но когда в порт перестали заходить корабли, дела начали становиться все хуже и хуже.
-	AI_Output(self,other,"DIA_Addon_Bill_Khorinis_03_03");	//В конце концов мне надоело бегать от ополчения из-за пары корок хлеба.
-	AI_Output(self,other,"DIA_Addon_Bill_Khorinis_03_04");	//Поэтому я присоединился к Грегу. И вот теперь я застрял здесь.
+	AI_Output(other,self,"DIA_Addon_Bill_Khorinis_15_00");	//You've been to Khorinis?
+	AI_Output(self,other,"DIA_Addon_Bill_Khorinis_03_01");	//Yes, I kept myself afloat there picking pockets and doing a little swindle or two.
+	AI_Output(self,other,"DIA_Addon_Bill_Khorinis_03_02");	//But when ever fewer ships came in, business got worse and worse.
+	AI_Output(self,other,"DIA_Addon_Bill_Khorinis_03_03");	//At some point, I got tired of being on the run from the militia for a few crusts of bread.
+	AI_Output(self,other,"DIA_Addon_Bill_Khorinis_03_04");	//That's when I joined Greg. Now I'm stuck here.
 	if(GregIsBack == FALSE)
 	{
-		AI_Output(self,other,"DIA_Addon_Bill_Khorinis_03_05");	//(вздыхает) Целый день пилю, чтобы построить никому не нужный частокол.
+		AI_Output(self,other,"DIA_Addon_Bill_Khorinis_03_05");	//(sighs) Sawing all day to build a palisade that's of no use to anyone.
 	};
 };
 
@@ -324,7 +324,7 @@ instance DIA_Addon_Bill_TeachPlayer(C_Info)
 	nr = 22;
 	condition = DIA_Addon_Bill_TeachPlayer_Condition;
 	information = DIA_Addon_Bill_TeachPlayer_Info;
-	description = "Ты можешь меня чему-нибудь научить?";
+	description = "Can you teach me something?";
 };
 
 
@@ -338,9 +338,9 @@ func int DIA_Addon_Bill_TeachPlayer_Condition()
 
 func void DIA_Addon_Bill_TeachPlayer_Info()
 {
-	AI_Output(other,self,"DIA_Addon_Bill_TeachPlayer_15_00");	//Ты можешь меня чему-нибудь научить?
-	AI_Output(self,other,"DIA_Addon_Bill_TeachPlayer_03_01");	//Ну, я бы мог показать тебе, как незамеченным воровать чужие кошельки.
-	AI_Output(self,other,"DIA_Addon_Bill_TeachPlayer_03_02");	//Но ты должен быть достаточно ловким, иначе ничего не получится.
+	AI_Output(other,self,"DIA_Addon_Bill_TeachPlayer_15_00");	//Can you teach me something?
+	AI_Output(self,other,"DIA_Addon_Bill_TeachPlayer_03_01");	//Well, I could show you how to pick other people's pockets unnoticed.
+	AI_Output(self,other,"DIA_Addon_Bill_TeachPlayer_03_02");	//But you should be fairly dexterous, or you can just forget it.
 	if(!Npc_GetTalentSkill(other,NPC_TALENT_PICKPOCKET))
 	{
 		Log_CreateTopic(TOPIC_Addon_PIR_Teacher,LOG_NOTE);
@@ -372,24 +372,24 @@ func int DIA_Addon_Bill_LearnTalent_Condition()
 
 func void DIA_Addon_Bill_LearnTalent_Info()
 {
-	AI_Output(other,self,"DIA_Addon_Bill_LearnTalent_15_00");	//Обучи меня карманным кражам.
+	AI_Output(other,self,"DIA_Addon_Bill_LearnTalent_15_00");	//Show me how to pick pockets.
 	if(VisibleAttributeValue(ATR_DEXTERITY) >= 40)
 	{
 		if(B_TeachThiefTalent(self,other,NPC_TALENT_PICKPOCKET))
 		{
-			AI_Output(self,other,"DIA_Addon_Bill_LearnTalent_03_01");	//Прежде всего, ты должен заставить жертву почувствовать себя в безопасности.
-			AI_Output(self,other,"DIA_Addon_Bill_LearnTalent_03_02");	//Я, например, подходил к человеку и заводил беседу. Действовало безотказно.
-			AI_Output(self,other,"DIA_Addon_Bill_LearnTalent_03_03");	//Когда человек отвлекся, вытаскивай добычу, но убедись, что жертва ничего не замечает.
-			AI_Output(other,self,"DIA_Addon_Bill_LearnTalent_15_05");	//Что-нибудь еще?
-			AI_Output(self,other,"DIA_Addon_Bill_LearnTalent_03_06");	//Продолжай тренировать ловкость. Чем ловчее ты будешь, тем больше ты будешь замечать.
-			AI_Output(self,other,"DIA_Addon_Bill_LearnTalent_03_07");	//И тем чаще у тебя будет получаться незаметно отнимать у людей вещи!
-			AI_Output(self,other,"DIA_Addon_Bill_LearnTalent_03_08");	//Это все. По крайней мере, в плане теории.
+			AI_Output(self,other,"DIA_Addon_Bill_LearnTalent_03_01");	//First, you need to make your intended victim feel completely safe.
+			AI_Output(self,other,"DIA_Addon_Bill_LearnTalent_03_02");	//I used to walk up to people and chat to them. That worked like a charm.
+			AI_Output(self,other,"DIA_Addon_Bill_LearnTalent_03_03");	//Then you can take a snatch, but make sure they don't notice a thing.
+			AI_Output(other,self,"DIA_Addon_Bill_LearnTalent_15_05");	//Anything else?
+			AI_Output(self,other,"DIA_Addon_Bill_LearnTalent_03_06");	//Yes, keep training your dexterity. The more dexterous you are, the more chances you'll recognize.
+			AI_Output(self,other,"DIA_Addon_Bill_LearnTalent_03_07");	//And the sooner you can relieve your victim of his stuff without getting CAUGHT!
+			AI_Output(self,other,"DIA_Addon_Bill_LearnTalent_03_08");	//That's all - in theory, at least.
 		};
 	}
 	else
 	{
-		AI_Output(self,other,"DIA_Addon_Bill_LearnTalent_03_09");	//Забудь об этом! Ты недостаточно проворен!
-		AI_Output(self,other,"DIA_Addon_Bill_LearnTalent_03_10");	//Ты должен либо стать более ловким, либо найти лучшего учителя.
+		AI_Output(self,other,"DIA_Addon_Bill_LearnTalent_03_09");	//Forget it! You're not nimble enough!
+		AI_Output(self,other,"DIA_Addon_Bill_LearnTalent_03_10");	//You'll have to become more dexterous first, or find a better teacher.
 	};
 };
 

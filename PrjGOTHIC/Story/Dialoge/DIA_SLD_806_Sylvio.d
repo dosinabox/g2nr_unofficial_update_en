@@ -17,7 +17,7 @@ instance DIA_Sylvio_Hallo(C_Info)
 	condition = DIA_Sylvio_Hallo_Condition;
 	information = DIA_Sylvio_Hallo_Info;
 	permanent = TRUE;
-	description = "Как дела?";
+	description = "What's up?";
 };
 
 
@@ -28,8 +28,8 @@ func int DIA_Sylvio_Hallo_Condition()
 
 func void DIA_Sylvio_Hallo_Info()
 {
-	AI_Output(other,self,"DIA_Sylvio_Hallo_15_00");	//Как дела?
-	AI_Output(self,other,"DIA_Sylvio_Hallo_09_01");	//Разве я давал тебе разрешение обратиться ко мне?
+	AI_Output(other,self,"DIA_Sylvio_Hallo_15_00");	//How's it going?
+	AI_Output(self,other,"DIA_Sylvio_Hallo_09_01");	//Have I given you permission to address me?
 	self.aivar[AIV_Nerver] += 1;
 	AI_StopProcessInfos(self);
 };
@@ -41,7 +41,7 @@ instance DIA_Sylvio_Thekla(C_Info)
 	nr = 2;
 	condition = DIA_Sylvio_Thekla_Condition;
 	information = DIA_Sylvio_Thekla_Info;
-	description = "Текла говорит, что у нее проблемы с тобой.";
+	description = "Thekla has a problem with you.";
 };
 
 
@@ -55,12 +55,12 @@ func int DIA_Sylvio_Thekla_Condition()
 
 func void DIA_Sylvio_Thekla_Info()
 {
-	AI_Output(other,self,"DIA_Sylvio_Thekla_15_00");	//Текла говорит, что у нее проблемы с тобой.
-	AI_Output(self,other,"DIA_Sylvio_Thekla_09_01");	//Да? И что за проблемы у этой милой леди? И почему она не пришла сама?
-	AI_Output(other,self,"DIA_Sylvio_Thekla_15_02");	//Ты прекрасно знаешь, черт побери...
+	AI_Output(other,self,"DIA_Sylvio_Thekla_15_00");	//Thekla has a problem with you.
+	AI_Output(self,other,"DIA_Sylvio_Thekla_09_01");	//So? What is the dear lady's problem? And why doesn't she come herself?
+	AI_Output(other,self,"DIA_Sylvio_Thekla_15_02");	//You know that damn well ...
 	if(!Npc_IsDead(Bullco) && (SLD_Bullco_Defeated == FALSE))
 	{
-		AI_Output(self,other,"DIA_Sylvio_Thekla_09_03");	//(цинично-дружелюбно) Почему бы тебе не обсудить этот вопрос с моим другом Буллко?
+		AI_Output(self,other,"DIA_Sylvio_Thekla_09_03");	//(cynically friendly) Why don't you go discuss that with my friend Bullco for a while?
 	}
 	else
 	{
@@ -77,7 +77,7 @@ instance DIA_Sylvio_Gossip(C_Info)
 	nr = 3;
 	condition = DIA_Sylvio_Gossip_Condition;
 	information = DIA_Sylvio_Gossip_Info;
-	description = "О тебе многие говорят...";
+	description = "A lot of people talk about you...";
 };
 
 
@@ -88,8 +88,8 @@ func int DIA_Sylvio_Gossip_Condition()
 
 func void DIA_Sylvio_Gossip_Info()
 {
-	AI_Output(other,self,"DIA_Sylvio_Gossip_15_00");	//О тебе многие говорят...
-	AI_Output(self,other,"DIA_Sylvio_Gossip_09_01");	//Эти многие говорят слишком много.
+	AI_Output(other,self,"DIA_Sylvio_Gossip_15_00");	//A lot of people talk about you...
+	AI_Output(self,other,"DIA_Sylvio_Gossip_09_01");	//A lot of people talk too much.
 	self.aivar[AIV_Nerver] += 1;
 	AI_StopProcessInfos(self);
 };
@@ -101,7 +101,7 @@ instance DIA_Sylvio_AboutLee(C_Info)
 	nr = 4;
 	condition = DIA_Sylvio_AboutLee_Condition;
 	information = DIA_Sylvio_AboutLee_Info;
-	description = "Что ты думаешь о Ли?";
+	description = "What do you think of Lee?";
 };
 
 
@@ -112,9 +112,9 @@ func int DIA_Sylvio_AboutLee_Condition()
 
 func void DIA_Sylvio_AboutLee_Info()
 {
-	AI_Output(other,self,"DIA_Sylvio_AboutLee_15_00");	//Что ты думаешь о Ли?
-	AI_Output(self,other,"DIA_Sylvio_AboutLee_09_01");	//(слегка иронично) Ох, он хороший боец. Я бы не стал вступать в схватку с ним.
-	AI_Output(self,other,"DIA_Sylvio_AboutLee_09_02");	//(холодно) Если конечно, ее можно было бы избежать.
+	AI_Output(other,self,"DIA_Sylvio_AboutLee_15_00");	//What do you think of Lee?
+	AI_Output(self,other,"DIA_Sylvio_AboutLee_09_01");	//(lightly ironic) Oh, he's a good fighter. I wouldn't ever want to pick a fight with him.
+	AI_Output(self,other,"DIA_Sylvio_AboutLee_09_02");	//(cold) Unless, of course, it couldn't be avoided.
 	self.aivar[AIV_Nerver] += 1;
 	AI_StopProcessInfos(self);
 };
@@ -140,15 +140,15 @@ func int DIA_Sylvio_MenDefeated_Condition()
 
 func void DIA_Sylvio_MenDefeated_Info()
 {
-	AI_Output(self,other,"DIA_Sylvio_MenDefeated_09_00");	//Мне кажется, ты имеешь зуб на моих парней!
+	AI_Output(self,other,"DIA_Sylvio_MenDefeated_09_00");	//It has come to my attention that you have it in for my boys!
 	if(!Npc_IsDead(Lee))
 	{
 		if(Lee.aivar[AIV_TalkedToPlayer] == TRUE)
 		{
-			AI_Output(self,other,"DIA_Sylvio_MenDefeated_09_01");	//Насколько я знаю, ты один из протеже Ли.
+			AI_Output(self,other,"DIA_Sylvio_MenDefeated_09_01");	//And as far as I know, you're one of Lee's proteges.
 		};
 	};
-	AI_Output(self,other,"DIA_Sylvio_MenDefeated_09_02");	//Я предупреждаю тебя! Скоро здесь многое переменится, и тогда мы вернемся к этому разговору!
+	AI_Output(self,other,"DIA_Sylvio_MenDefeated_09_02");	//I'm warning you! A few things are going to be different around here soon, and we'll talk about this again then!
 	Sylvio_MenDefeated = TRUE;
 	AI_StopProcessInfos(self);
 };
@@ -160,7 +160,7 @@ instance DIA_Sylvio_Asshole(C_Info)
 	nr = 2;
 	condition = DIA_Sylvio_Asshole_Condition;
 	information = DIA_Sylvio_Asshole_Info;
-	description = "Эй, дерьмо...";
+	description = "Hey, asshole...";
 };
 
 
@@ -174,9 +174,9 @@ func int DIA_Sylvio_Asshole_Condition()
 
 func void DIA_Sylvio_Asshole_Info()
 {
-	AI_Output(other,self,"DIA_Sylvio_Asshole_15_00");	//Эй, дерьмо...
-	AI_Output(self,other,"DIA_Sylvio_Asshole_09_01");	//Ты что, действительно думаешь, что я вызову тебя на дуэль?
-	AI_Output(self,other,"DIA_Sylvio_Asshole_09_02");	//Проваливай туда, откуда ты выполз.
+	AI_Output(other,self,"DIA_Sylvio_Asshole_15_00");	//Hey, asshole...
+	AI_Output(self,other,"DIA_Sylvio_Asshole_09_01");	//You don't actually think I'd get involved in a duel with you?
+	AI_Output(self,other,"DIA_Sylvio_Asshole_09_02");	//Go crawl back under your rock.
 	self.aivar[AIV_Nerver] += 1;
 	AI_StopProcessInfos(self);
 };

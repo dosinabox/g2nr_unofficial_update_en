@@ -29,7 +29,7 @@ instance DIA_Addon_Lennar_Hi(C_Info)
 	nr = 1;
 	condition = DIA_Addon_Lennar_Hi_Condition;
 	information = DIA_Addon_Lennar_Hi_Info;
-	description = "Привет.";
+	description = "Hi.";
 };
 
 
@@ -40,10 +40,10 @@ func int DIA_Addon_Lennar_Hi_Condition()
 
 func void DIA_Addon_Lennar_Hi_Info()
 {
-	AI_Output(other,self,"DIA_Addon_Lennar_Hi_15_00");	//Привет.
-	AI_Output(self,other,"DIA_Addon_Lennar_Hi_01_01");	//Привет. Меня зовут Леннар. Добро пожаловать в лагерь рудокопов.
-	AI_Output(other,self,"DIA_Addon_Lennar_Hi_15_02");	//Рудокопов? Я думал, это бандитский лагерь...
-	AI_Output(self,other,"DIA_Addon_Lennar_Hi_01_03");	//Верно, но бандиты здесь только для того, чтобы добывать руду. (пожимает плечами) Так что...
+	AI_Output(other,self,"DIA_Addon_Lennar_Hi_15_00");	//Hi.
+	AI_Output(self,other,"DIA_Addon_Lennar_Hi_01_01");	//Hi, I'm Lennar. Welcome to the digger's camp.
+	AI_Output(other,self,"DIA_Addon_Lennar_Hi_15_02");	//Diggers? I thought this was the bandit's camp...
+	AI_Output(self,other,"DIA_Addon_Lennar_Hi_01_03");	//Right, but the bandits are also only here to dig. (shrugging) So...
 };
 
 
@@ -68,14 +68,14 @@ func int DIA_Addon_Lennar_Attentat_Condition()
 func void DIA_Addon_Lennar_Attentat_Info()
 {
 	B_Say(other,self,"$ATTENTAT_ADDON_DESCRIPTION2");
-	AI_Output(self,other,"DIA_Addon_Lennar_ATTENTAT_01_00");	//Слушаю?
-	AI_Output(other,self,"DIA_Addon_Lennar_ATTENTAT_15_01");	//У тебя есть предположения насчет того, кто за этим стоит?
-	AI_Output(self,other,"DIA_Addon_Lennar_ATTENTAT_01_02");	//Конечно!
-	AI_Output(self,other,"DIA_Addon_Lennar_ATTENTAT_01_03");	//(возбужденно) Я уверен, что во всем виноват Эмилио!
-	AI_Output(self,other,"DIA_Addon_Lennar_ATTENTAT_01_04");	//(возбужденно) Он всегда рвался в шахту, как ужаленный, и копал до изнеможения.
-	AI_Output(self,other,"DIA_Addon_Lennar_ATTENTAT_01_05");	//Но с момента нападения он только и делает, что сидит на скамейке.
-	AI_Output(self,other,"DIA_Addon_Lennar_ATTENTAT_01_06");	//Это же очевидно! Чтобы попасть в шахту, он должен получить у Эстебана красную табличку.
-	AI_Output(self,other,"DIA_Addon_Lennar_ATTENTAT_01_07");	//(шепотом) Думаю, он просто не в силах посмотреть ему в глаза.
+	AI_Output(self,other,"DIA_Addon_Lennar_ATTENTAT_01_00");	//(naively) Yes?
+	AI_Output(other,self,"DIA_Addon_Lennar_ATTENTAT_15_01");	//Do you have any idea who was behind it?
+	AI_Output(self,other,"DIA_Addon_Lennar_ATTENTAT_01_02");	//(enthusiastically) Sure!
+	AI_Output(self,other,"DIA_Addon_Lennar_ATTENTAT_01_03");	//(hectically) Let me tell you: I bet that Emilio is behind this!
+	AI_Output(self,other,"DIA_Addon_Lennar_ATTENTAT_01_04");	//(hectically) He always ran to the mine like a crazy man. He dug as much as he could.
+	AI_Output(self,other,"DIA_Addon_Lennar_ATTENTAT_01_05");	//(slyly) But since the attack, he's been sitting on his bench, not budging an inch.
+	AI_Output(self,other,"DIA_Addon_Lennar_ATTENTAT_01_06");	//(realizing) It's obvious! To get into the mine, he has to have a red stone from Esteban.
+	AI_Output(self,other,"DIA_Addon_Lennar_ATTENTAT_01_07");	//(conspiratorially) I bet he doesn't dare look him in the eye.
 	B_LogEntry(TOPIC_Addon_Esteban,"Леннар подозревает Эмилио, потому что он больше не ходит к Эстебану.");
 };
 
@@ -86,7 +86,7 @@ instance DIA_Addon_Lennar_Inspektor(C_Info)
 	nr = 3;
 	condition = DIA_Addon_Lennar_Inspektor_Condition;
 	information = DIA_Addon_Lennar_Inspektor_Info;
-	description = "Но что получил бы Эмилио от смерти Эстебана?";
+	description = "What would Emilio get out of Esteban's death?";
 };
 
 
@@ -100,9 +100,9 @@ func int DIA_Addon_Lennar_Inspektor_Condition()
 
 func void DIA_Addon_Lennar_Inspektor_Info()
 {
-	AI_Output(other,self,"DIA_Addon_Lennar_Inspektor_15_00");	//Но что получил бы Эмилио от смерти Эстебана?
-	AI_Output(self,other,"DIA_Addon_Lennar_Inspektor_01_01");	//Откуда мне знать? Может, у него есть приятель, который бы занял место Эстебана.
-	AI_Output(self,other,"DIA_Addon_Lennar_Inspektor_01_02");	//Да, это звучит довольно логично...
+	AI_Output(other,self,"DIA_Addon_Lennar_Inspektor_15_00");	//What would Emilio get out of Esteban's death?
+	AI_Output(self,other,"DIA_Addon_Lennar_Inspektor_01_01");	//What do I know? Maybe he has a pal in the mine who would take over Esteban's place then.
+	AI_Output(self,other,"DIA_Addon_Lennar_Inspektor_01_02");	//(to himself) Yeah, that would make sense...
 };
 
 
@@ -131,9 +131,9 @@ func void DIA_Addon_Lennar_Mine_Info()
 {
 	B_Say(other,self,"$MINE_ADDON_DESCRIPTION");
 	B_GiveInvItems(other,self,ItMi_Addon_Stone_01,1);
-	AI_Output(self,other,"DIA_Addon_Lennar_Mine_01_00");	//У тебя действительно есть для меня красная табличка?
-	AI_Output(self,other,"DIA_Addon_Lennar_Mine_01_01");	//Отлично! Ну теперь-то я разнесу эту чертову скалу на кусочки! Я уже знаю, где именно буду работать!
-	AI_Output(self,other,"DIA_Addon_Lennar_Mine_01_02");	//Да, один совет: когда ты работаешь с породой, не бей киркой слишком сильно. Иначе она может застрять в золоте!
+	AI_Output(self,other,"DIA_Addon_Lennar_Mine_01_00");	//You really do have a red stone for me.
+	AI_Output(self,other,"DIA_Addon_Lennar_Mine_01_01");	//Excellent. Now I'll work that damned rock to crumbs - I already know exactly where I'll go!
+	AI_Output(self,other,"DIA_Addon_Lennar_Mine_01_02");	//One more thing - if you go mining, watch out that you don't strike too HARD. Otherwise your pickaxe will get wedged in the gold!
 	B_Upgrade_Hero_HackChance(10);
 	Player_SentBuddler += 1;
 	B_GivePlayerXP(XP_Addon_MINE);
@@ -148,7 +148,7 @@ instance DIA_Addon_Lennar_Gold(C_Info)
 	nr = 5;
 	condition = DIA_Addon_Lennar_Gold_Condition;
 	information = DIA_Addon_Lennar_Gold_Info;
-	description = "Ты мне можешь рассказать что-нибудь о добыче золота?";
+	description = "Can you teach me anything about gold mining?";
 };
 
 
@@ -162,13 +162,13 @@ func int DIA_Addon_Lennar_Gold_Condition()
 
 func void DIA_Addon_Lennar_Gold_Info()
 {
-	AI_Output(other,self,"DIA_Addon_Lennar_Gold_15_00");	//Ты мне можешь рассказать что-нибудь о добыче золота?
-	AI_Output(self,other,"DIA_Addon_Lennar_Gold_01_01");	//Конечно! Но если я обучу тебя, ты сможешь добывать больше золота.
-	AI_Output(other,self,"DIA_Addon_Lennar_Gold_15_02");	//Поэтому я тебя и спрашиваю.
-	AI_Output(self,other,"DIA_Addon_Lennar_Gold_01_03");	//Да. Но если ты сможешь добывать больше золота, то было бы честно, если бы ты поделился им со мной.
-	AI_Output(other,self,"DIA_Addon_Lennar_Gold_15_04");	//Ну...
-	AI_Output(self,other,"DIA_Addon_Lennar_Gold_01_05");	//Впрочем, ты можешь заплатить мне мою долю авансом. Скажем...
-	AI_Output(self,other,"DIA_Addon_Lennar_Gold_01_06");	//Пятьдесят золотых.
+	AI_Output(other,self,"DIA_Addon_Lennar_Gold_15_00");	//Can you teach me anything about gold mining?
+	AI_Output(self,other,"DIA_Addon_Lennar_Gold_01_01");	//Certainly, but if I teach you something, you'll be able to mine more gold.
+	AI_Output(other,self,"DIA_Addon_Lennar_Gold_15_02");	//That's why I'm asking.
+	AI_Output(self,other,"DIA_Addon_Lennar_Gold_01_03");	//Sure. But if you can mine more, it's only fair if I get a share of it.
+	AI_Output(other,self,"DIA_Addon_Lennar_Gold_15_04");	//Well...
+	AI_Output(self,other,"DIA_Addon_Lennar_Gold_01_05");	//You might as well give me my share in advance. Let's say...
+	AI_Output(self,other,"DIA_Addon_Lennar_Gold_01_06");	//Fifty gold pieces.
 };
 
 
@@ -195,18 +195,18 @@ func int DIA_Addon_Lennar_Train_Condition()
 
 func void DIA_Addon_Lennar_Train_Info()
 {
-	AI_Output(other,self,"DIA_Addon_Lennar_Train_15_00");	//Я готов учиться добыче золота!
+	AI_Output(other,self,"DIA_Addon_Lennar_Train_15_00");	//Teach me something about gold mining!
 	if(B_GiveInvItems(other,self,ItMi_Gold,50))
 	{
-		AI_Output(self,other,"DIA_Addon_Lennar_Train_01_01");	//Знай: основная работа производится размеренными ударами. Не перенапрягайся, но и не засыпай при работе.
-		AI_Output(self,other,"DIA_Addon_Lennar_Train_01_02");	//И не стоит бить все время в одно и то же место. Обрабатывай широкую зону породы - это увеличит твои шансы найти самородок большого размера.
-		AI_Output(self,other,"DIA_Addon_Lennar_Train_01_03");	//Запомни эти приемы: они помогут тебе стать мастером в рудокопном деле.
+		AI_Output(self,other,"DIA_Addon_Lennar_Train_01_01");	//Good. Regular swings will take you forward. Don't overdo it - but also don't fall asleep swinging.
+		AI_Output(self,other,"DIA_Addon_Lennar_Train_01_02");	//And don't always strike at the same spot - try to work around a good-sized nugget.
+		AI_Output(self,other,"DIA_Addon_Lennar_Train_01_03");	//Do that and you're on the way to becoming a master digger.
 		B_Upgrade_Hero_HackChance(10);
 		Lennar_TeachGold = TRUE;
 	}
 	else
 	{
-		AI_Output(self,other,"DIA_Addon_Lennar_Train_01_04");	//Сначала я хочу получить свою долю!
+		AI_Output(self,other,"DIA_Addon_Lennar_Train_01_04");	//First I want to see my share!
 	};
 };
 
@@ -218,7 +218,7 @@ instance DIA_Addon_Lennar_Hacker(C_Info)
 	condition = DIA_Addon_Lennar_Hacker_Condition;
 	information = DIA_Addon_Lennar_Hacker_Info;
 	permanent = TRUE;
-	description = "Как дела?";
+	description = "Everything all right?";
 };
 
 
@@ -232,7 +232,7 @@ func int DIA_Addon_Lennar_Hacker_Condition()
 
 func void DIA_Addon_Lennar_Hacker_Info()
 {
-	AI_Output(other,self,"DIA_Addon_BDT_10004_Lennar_Hacker_15_00");	//Как дела?
-	AI_Output(self,other,"DIA_Addon_BDT_10004_Lennar_Hacker_01_01");	//Все спокойно.
+	AI_Output(other,self,"DIA_Addon_BDT_10004_Lennar_Hacker_15_00");	//Everything all right?
+	AI_Output(self,other,"DIA_Addon_BDT_10004_Lennar_Hacker_01_01");	//Nice and regular - that's the way to get the fat nuggets!
 };
 

@@ -41,14 +41,14 @@ func int DIA_Addon_10023_Wache_Hi_Condition()
 
 func void DIA_Addon_10023_Wache_Hi_Info()
 {
-	AI_Output(self,other,"DIA_Addon_10023_Wache_Hi_11_00");	//Эй, куда ты идешь? Ты хочешь попасть в тот проход?
-	AI_Output(other,self,"DIA_Addon_10023_Wache_Hi_15_01");	//Ну да, а почему бы и нет?
-	AI_Output(self,other,"DIA_Addon_10023_Wache_Hi_11_02");	//Там еще группа рабов. Я не возражаю, чтобы ты туда шел, но не надо их избивать до такого состояния, чтобы они не могли работать.
-	AI_Output(self,other,"DIA_Addon_10023_Wache_Hi_11_03");	//В конце концов, мы не хотим, чтобы они просто так сидели. Они должны добывать золото.
-	AI_Output(other,self,"DIA_Addon_10023_Wache_Hi_15_04");	//Ясно. А кто это приказал?
-	AI_Output(self,other,"DIA_Addon_10023_Wache_Hi_11_05");	//Это прямой приказ Бладвина.
-	AI_Output(other,self,"DIA_Addon_10023_Wache_Hi_15_06");	//А я думал, здесь командует Ворон.
-	AI_Output(self,other,"DIA_Addon_10023_Wache_Hi_11_07");	//Верно - но рабы ему больше не нужны, он отдал их Бладвину.
+	AI_Output(self,other,"DIA_Addon_10023_Wache_Hi_11_00");	//Hey, where are you going? Do you want to go into this passage?
+	AI_Output(other,self,"DIA_Addon_10023_Wache_Hi_15_01");	//Well sure, why not?
+	AI_Output(self,other,"DIA_Addon_10023_Wache_Hi_11_02");	//There are even more slaves back there. As far as I'm concerned you can go in, but don't hit them so hard they can't work any more.
+	AI_Output(self,other,"DIA_Addon_10023_Wache_Hi_11_03");	//After all, we certainly don't want them just sitting around. They have to dig for gold.
+	AI_Output(other,self,"DIA_Addon_10023_Wache_Hi_15_04");	//I see. And who ordered that?
+	AI_Output(self,other,"DIA_Addon_10023_Wache_Hi_11_05");	//That is a direct order from Bloodwyn.
+	AI_Output(other,self,"DIA_Addon_10023_Wache_Hi_15_06");	//I thought Raven was the boss here.
+	AI_Output(self,other,"DIA_Addon_10023_Wache_Hi_11_07");	//Right - but he gave the slaves to Bloodwyn.
 	if(!Npc_IsDead(Pardos) && (Pardos_Geheilt == FALSE))
 	{
 		if(Pardos.attribute[ATR_HITPOINTS] > 70)
@@ -56,7 +56,7 @@ func void DIA_Addon_10023_Wache_Hi_Info()
 			Pardos.attribute[ATR_HITPOINTS] = 70;
 		};
 	};
-	B_LogEntry(TOPIC_Addon_Sklaven,"Ворону больше не нужны рабы. Теперь они принадлежат Бладвину.");
+	B_LogEntry(TOPIC_Addon_Sklaven,"Bloodwyn and Thorus have the sole right to set the slaves free.");
 };
 
 
@@ -65,7 +65,7 @@ var int BDT_10023_Einmal;
 
 func void B_YouBetterLetSlavesGo()
 {
-	AI_Output(other,self,"DIA_Addon_10023_Wache_go_Blood_15_02");	//Лучше бы тебе отпустить рабов СЕЙЧАС ЖЕ.
+	AI_Output(other,self,"DIA_Addon_10023_Wache_go_Blood_15_02");	//It would be better for you if you let the slaves go NOW.
 };
 
 instance DIA_Addon_10023_Wache_go(C_Info)
@@ -75,7 +75,7 @@ instance DIA_Addon_10023_Wache_go(C_Info)
 	condition = DIA_Addon_10023_Wache_go_Condition;
 	information = DIA_Addon_10023_Wache_go_Info;
 	permanent = TRUE;
-	description = "Отпусти их!";
+	description = "Let the slaves go!";
 };
 
 
@@ -89,24 +89,24 @@ func int DIA_Addon_10023_Wache_go_Condition()
 
 func void DIA_Addon_10023_Wache_go_Info()
 {
-	AI_Output(other,self,"DIA_Addon_10023_Wache_go_15_00");	//Отпусти их!
+	AI_Output(other,self,"DIA_Addon_10023_Wache_go_15_00");	//Let the slaves go!
 	if(PrisonGuard_Rules == FALSE)
 	{
-		AI_Output(self,other,"DIA_Addon_10023_Wache_go_11_01");	//Слушай. Здесь командует Бладвин. Рабы принадлежат ему, так что только у него есть право отпустить их.
-		AI_Output(self,other,"DIA_Addon_10023_Wache_go_11_02");	//Ну, еще у Торуса есть возможность замолвить словечко. А ты?
-		B_LogEntry(TOPIC_Addon_Sklaven,"Право освободить рабов есть только у Бладвина и Торуса.");
+		AI_Output(self,other,"DIA_Addon_10023_Wache_go_11_01");	//Listen. Bloodwyn is in command here. The slaves belong to him, so he has the right to set them free.
+		AI_Output(self,other,"DIA_Addon_10023_Wache_go_11_02");	//Besides, Thorus also has a say in that. And what about you?
+		B_LogEntry(TOPIC_Addon_Sklaven,"Bloodwyn and Thorus have the sole right to set the slaves free.");
 		PrisonGuard_Rules = TRUE;
 	};
-	AI_Output(self,other,"DIA_Addon_10023_Wache_go_11_03");	//У тебя есть какое-то право на это?
+	AI_Output(self,other,"DIA_Addon_10023_Wache_go_11_03");	//Do YOU have any say?
 	Info_ClearChoices(DIA_Addon_10023_Wache_go);
 	Info_AddChoice(DIA_Addon_10023_Wache_go,Dialog_Back,DIA_Addon_10023_Wache_go_BACK);
 	if(Npc_KnowsInfo(other,DIA_Addon_Thorus_Answer))
 	{
-		Info_AddChoice(DIA_Addon_10023_Wache_go,"Я поговорил с Торусом. Он приказал отпустить рабов.",DIA_Addon_10023_Wache_go_Thorus);
+		Info_AddChoice(DIA_Addon_10023_Wache_go,"I've had a talk with Thorus.",DIA_Addon_10023_Wache_go_Thorus);
 	}
 	else if(BDT_10023_Einmal == TRUE)
 	{
-		Info_AddChoice(DIA_Addon_10023_Wache_go,"Лучше бы тебе отпустить рабов СЕЙЧАС ЖЕ.",DIA_Addon_10023_Wache_go_Threat);
+		Info_AddChoice(DIA_Addon_10023_Wache_go,"It would be better for you if you let the slaves go NOW.",DIA_Addon_10023_Wache_go_Threat);
 	}
 	else if(Npc_IsDead(Bloodwyn) && Npc_HasItems(other,ItMi_Addon_Bloodwyn_Kopf))
 	{
@@ -114,7 +114,7 @@ func void DIA_Addon_10023_Wache_go_Info()
 	}
 	else
 	{
-		Info_AddChoice(DIA_Addon_10023_Wache_go,"Я решаю, КТО идет в шахту.",DIA_Addon_10023_Wache_go_WER);
+		Info_AddChoice(DIA_Addon_10023_Wache_go,"I decide WHO goes into the mine.",DIA_Addon_10023_Wache_go_WER);
 	};
 };
 
@@ -125,8 +125,8 @@ func void DIA_Addon_10023_Wache_go_BACK()
 
 func void DIA_Addon_10023_Wache_go_WER()
 {
-	AI_Output(other,self,"DIA_Addon_10023_Wache_go_WER_15_00");	//Я решаю, КТО идет в шахту.
-	AI_Output(self,other,"DIA_Addon_10023_Wache_go_WER_11_01");	//Ты делаешь работу Эстебана. Таким образом, у тебя нет НИКАКОГО права вмешиваться. Свободен.
+	AI_Output(other,self,"DIA_Addon_10023_Wache_go_WER_15_00");	//I decide WHO goes into the mine.
+	AI_Output(self,other,"DIA_Addon_10023_Wache_go_WER_11_01");	//You're doing Esteban's old job. Then you have ABSOLUTELY NO say here. Buzz off.
 	Info_ClearChoices(DIA_Addon_10023_Wache_go);
 };
 
@@ -135,11 +135,11 @@ func void DIA_Addon_10023_Wache_go_Blood()
 	CreateInvItem(other,ItMi_FakeBloodwynHead);
 	AI_UseItemToState(other,ItMi_FakeBloodwynHead,1);
 	B_LookAtNpc(other,self);
-	AI_Output(other,self,"DIA_Addon_10023_Wache_go_Blood_15_00");	//Вот. Этого достаточно?
+	AI_Output(other,self,"DIA_Addon_10023_Wache_go_Blood_15_00");	//Here, is that enough?
 	AI_UseItemToState(other,ItMi_FakeBloodwynHead,-1);
-	AI_Output(self,other,"DIA_Addon_10023_Wache_go_Blood_11_01");	//(резко) Убери. Я даже видеть этого не хочу.
+	AI_Output(self,other,"DIA_Addon_10023_Wache_go_Blood_11_01");	//(gags) Put that away. I don't want to see THAT.
 	B_YouBetterLetSlavesGo();
-	AI_Output(self,other,"DIA_Addon_10023_Wache_go_Blood_11_03");	//Погоди минутку. Бладвин - не единственный, кто здесь решает. Пока у меня не будет приказа от Торуса, я никого не отпущу.
+	AI_Output(self,other,"DIA_Addon_10023_Wache_go_Blood_11_03");	//Wait a minute. Bloodwyn isn't the only one who has a say here. So long as I don't have an order from Thorus, no one will be set free.
 	AI_Output(other,self,"DIA_Addon_10023_Wache_go_Blood_15_04");	//Но ты только что сказал, что рабы принадлежат Бладвину.
 	AI_Output(self,other,"DIA_Addon_10023_Wache_go_Blood_11_05");	//Да, но я также сказал, что никого не отпущу без приказа от Торуса.
 	AI_Output(other,self,"DIA_Addon_10023_Wache_go_Blood_15_06");	//Ты из тех ребят, кто не может даже помочиться без приказа?
@@ -150,18 +150,18 @@ func void DIA_Addon_10023_Wache_go_Blood()
 func void DIA_Addon_10023_Wache_go_Threat()
 {
 	B_YouBetterLetSlavesGo();
-	AI_Output(self,other,"DIA_Addon_10023_Wache_go_Blood_11_03_add");	//Пока у меня не будет приказа от Торуса, я никого не отпущу.
-	AI_Output(self,other,"DIA_Addon_10023_Wache_go_Blood_11_07");	//Я же тебе сказал...
-	AI_Output(other,self,"DIA_Addon_10023_Wache_go_Blood_15_08");	//... хватит, дальше я знаю.
+	AI_Output(self,other,"DIA_Addon_10023_Wache_go_Blood_11_03_add");	//Long as I don't have an order from Thorus, no one will be set free.
+	AI_Output(self,other,"DIA_Addon_10023_Wache_go_Blood_11_07");	//Yes, but I also said...
+	AI_Output(other,self,"DIA_Addon_10023_Wache_go_Blood_15_08");	//...all right, spare me the rest.
 	Info_ClearChoices(DIA_Addon_10023_Wache_go);
 };
 
 func void DIA_Addon_10023_Wache_go_Thorus()
 {
-	AI_Output(other,self,"DIA_Addon_10023_Wache_go_Thorus_15_00");	//Я поговорил с Торусом. Он приказал отпустить рабов.
-	AI_Output(self,other,"DIA_Addon_10023_Wache_go_Thorus_11_01");	//Ну, если Торус приказал... Но я спрашиваю себя, зачем ему это могло понадобиться...
-	AI_Output(other,self,"DIA_Addon_10023_Wache_go_Thorus_15_02");	//... кажется, тебе не платят за то, чтобы ты задавал вопросы.
-	AI_Output(self,other,"DIA_Addon_10023_Wache_go_Thorus_11_03");	//Ладно, ладно. Я теперь здесь, как понятно, не нужен, так что я пойду съем кусочек мяса.
+	AI_Output(other,self,"DIA_Addon_10023_Wache_go_Thorus_15_00");	//I talked with Thorus. He ordered the slaves to be set free.
+	AI_Output(self,other,"DIA_Addon_10023_Wache_go_Thorus_11_01");	//Okay, if Thorus ordered it. But I have to ask myself why he decided on something like that...
+	AI_Output(other,self,"DIA_Addon_10023_Wache_go_Thorus_15_02");	//...but you aren't being paid to ask questions.
+	AI_Output(self,other,"DIA_Addon_10023_Wache_go_Thorus_11_03");	//All right, all right. I'm obviously not needed here any more, so I'll go get me some stew.
 	Ready_Togo = TRUE;
 	AI_StopProcessInfos(self);
 	Npc_ExchangeRoutine(self,"SOUP");

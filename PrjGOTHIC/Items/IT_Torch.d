@@ -47,6 +47,6 @@ instance ItLsTorchFirespit(C_Item)
 	material = MAT_WOOD;
 	scemeName = "FIRESPIT";
 	description = name;
-	text[0] = "Факел In Extremo.";
+	text[0] = "Used for fire spitting.";
 };
 

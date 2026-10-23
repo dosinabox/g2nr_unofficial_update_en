@@ -17,7 +17,7 @@ instance DIA_Vatras_DI_HEAL(C_Info)
 	condition = DIA_Vatras_DI_HEAL_Condition;
 	information = DIA_Vatras_DI_HEAL_Info;
 	permanent = TRUE;
-	description = "Вылечи меня.";
+	description = "Heal me.";
 };
 
 
@@ -31,16 +31,16 @@ func int DIA_Vatras_DI_HEAL_Condition()
 
 func void DIA_Vatras_DI_HEAL_Info()
 {
-	AI_Output(other,self,"DIA_Vatras_DI_HEAL_15_00");	//Вылечи меня.
+	AI_Output(other,self,"DIA_Vatras_DI_HEAL_15_00");	//Heal me.
 	if(other.attribute[ATR_HITPOINTS] < other.attribute[ATR_HITPOINTS_MAX])
 	{
-		AI_Output(self,other,"DIA_Vatras_DI_HEAL_05_01");	//(благоговейно) Аданос, благослови это тело. Ему предназначено восстановить баланс мира.
+		AI_Output(self,other,"DIA_Vatras_DI_HEAL_05_01");	//(devout) Adanos bless this body. It is destined to restore the balance of the world.
 		other.attribute[ATR_HITPOINTS] = other.attribute[ATR_HITPOINTS_MAX];
 		AI_PrintScreen(PRINT_FullyHealed,-1,-1,FONT_Screen,2);
 	}
 	else
 	{
-		AI_Output(self,other,"DIA_Vatras_DI_HEAL_05_02");	//Твое тело сейчас не нуждается в лечении.
+		AI_Output(self,other,"DIA_Vatras_DI_HEAL_05_02");	//Your body is undamaged at the moment.
 	};
 };
 
@@ -53,7 +53,7 @@ instance DIA_Vatras_DI_TRADE(C_Info)
 	information = DIA_Vatras_DI_TRADE_Info;
 	permanent = TRUE;
 	trade = TRUE;
-	description = "Ты можешь продать мне что-нибудь?";
+	description = "Can you sell me something?";
 };
 
 
@@ -67,8 +67,8 @@ func int DIA_Vatras_DI_TRADE_Condition()
 
 func void DIA_Vatras_DI_TRADE_Info()
 {
-	AI_Output(other,self,"DIA_Vatras_DI_TRADE_15_00");	//Ты можешь продать мне что-нибудь?
-	AI_Output(self,other,"DIA_Vatras_DI_TRADE_05_01");	//В чем ты нуждаешься?
+	AI_Output(other,self,"DIA_Vatras_DI_TRADE_15_00");	//Can you sell me something?
+	AI_Output(self,other,"DIA_Vatras_DI_TRADE_05_01");	//What do you need, then?
 	B_GiveTradeInv(self);
 	Trade_IsActive = TRUE;
 };
@@ -84,7 +84,7 @@ instance DIA_Vatras_DI_OBSESSION(C_Info)
 	condition = DIA_Vatras_DI_OBSESSION_Condition;
 	information = DIA_Vatras_DI_OBSESSION_Info;
 	permanent = TRUE;
-	description = "Помоги мне. Я одержим!";
+	description = "Help me. I am possessed!";
 };
 
 
@@ -98,19 +98,19 @@ func int DIA_Vatras_DI_OBSESSION_Condition()
 
 func void DIA_Vatras_DI_OBSESSION_Info()
 {
-	AI_Output(other,self,"DIA_Vatras_DI_OBSESSION_15_00");	//Помоги мне. Я одержим!
+	AI_Output(other,self,"DIA_Vatras_DI_OBSESSION_15_00");	//Help me. I am possessed!
 	if(Vatras_DI_HealObsession_Count > 1)
 	{
-		AI_Output(self,other,"DIA_Vatras_DI_OBSESSION_05_03");	//Запасы Пирокара истощены. Мне очень жаль, друг мой. Я больше ничем не могу помочь тебе.
+		AI_Output(self,other,"DIA_Vatras_DI_OBSESSION_05_03");	//Pyrokar's supplies are exhausted. I am very sorry, my friend. I cannot help you any more.
 	}
 	else if(!C_DaysSinceEvent(Vatras_DI_HealObsession_Day,2))
 	{
-		AI_Output(self,other,"DIA_Vatras_DI_OBSESSION_05_04");	//Я не возьму на себя риск дать тебе еще одну бутылку в столь короткое время. Возвращайся позже, друг мой.
+		AI_Output(self,other,"DIA_Vatras_DI_OBSESSION_05_04");	//I shall not take the risk of giving you another phial after so short a time. Come back later, my friend.
 	}
 	else
 	{
-		AI_Output(self,other,"DIA_Vatras_DI_OBSESSION_05_01");	//Возьми это Зелье Освобождения. Пирокар дал мне несколько этих лечебных эликсиров по моей просьбе.
-		AI_Output(self,other,"DIA_Vatras_DI_OBSESSION_05_02");	//Однако помни: мои возможности по избавлению тебя от ночных кошмаров ограничены.
+		AI_Output(self,other,"DIA_Vatras_DI_OBSESSION_05_01");	//Take this Potion of Deliverance. Pyrokar has given me some of the healing elixirs at my request.
+		AI_Output(self,other,"DIA_Vatras_DI_OBSESSION_05_02");	//However, always remember: my means of ridding you of your nightmares are limited.
 		CreateInvItems(self,ItPo_HealObsession_MIS,1);
 		B_GiveInvItems(self,other,ItPo_HealObsession_MIS,1);
 		Vatras_DI_HealObsession_Count += 1;
@@ -125,7 +125,7 @@ instance DIA_Vatras_DI_RAT(C_Info)
 	nr = 13;
 	condition = DIA_Vatras_DI_RAT_Condition;
 	information = DIA_Vatras_DI_RAT_Info;
-	description = "Какой совет ты можешь дать мне?";
+	description = "What advice can you give me?";
 };
 
 
@@ -139,13 +139,13 @@ func int DIA_Vatras_DI_RAT_Condition()
 
 func void DIA_Vatras_DI_RAT_Info()
 {
-	AI_Output(other,self,"DIA_Vatras_DI_RAT_15_00");	//Какой совет ты можешь дать мне?
-	AI_Output(self,other,"DIA_Vatras_DI_RAT_05_01");	//Держись подальше от Ищущих. Помни, что их черный взгляд может нанести тебе серьезный урон здесь, вдали от монастыря.
+	AI_Output(other,self,"DIA_Vatras_DI_RAT_15_00");	//What advice can you give me?
+	AI_Output(self,other,"DIA_Vatras_DI_RAT_05_01");	//Stay away from the Seekers. Remember that their black look can do you great damage here, far away from the monastery.
 	if(Npc_HasItems(other,ItAm_Prot_BlackEye_MIS))
 	{
-		AI_Output(other,self,"DIA_Vatras_DI_RAT_15_02");	//Не волнуйся, у меня есть амулет вызова душ.
+		AI_Output(other,self,"DIA_Vatras_DI_RAT_15_02");	//Don't worry, I've got the soul summoning amulet.
 	};
-	AI_Output(self,other,"DIA_Vatras_DI_RAT_05_03");	//Если все же что-то произойдет с тобой, приходи ко мне. Я посмотрю, что можно сделать.
+	AI_Output(self,other,"DIA_Vatras_DI_RAT_05_03");	//Should something happen to you nevertheless, come to me. I shall see what I can do.
 };
 
 
@@ -157,7 +157,7 @@ instance DIA_Vatras_DI_PEDROTOT(C_Info)
 	nr = 3;
 	condition = DIA_Vatras_DI_PEDROTOT_Condition;
 	information = DIA_Vatras_DI_PEDROTOT_Info;
-	description = "Я нашел предателя Педро.";
+	description = "I have found the traitor Pedro.";
 };
 
 
@@ -175,26 +175,26 @@ func int DIA_Vatras_DI_PEDROTOT_Condition()
 
 func void DIA_Vatras_DI_PEDROTOT_Info()
 {
-	AI_Output(other,self,"DIA_Vatras_DI_PEDROTOT_15_00");	//Я нашел предателя Педро.
+	AI_Output(other,self,"DIA_Vatras_DI_PEDROTOT_15_00");	//I have found the traitor Pedro.
 	Vatras_PedroFound = TRUE;
 	B_GivePlayerXP(XP_AmbientKap6);
 	self.flags = 0;
 	if((MIS_Gorax_KillPedro == LOG_SUCCESS) && Npc_IsDead(Pedro_DI))
 	{
-		AI_Output(other,self,"DIA_Vatras_DI_PEDROTOT_15_01");	//Он мертв.
-		AI_Output(self,other,"DIA_Vatras_DI_PEDROTOT_05_02");	//Я крайне разочарован. Я не ожидал этого от тебя.
+		AI_Output(other,self,"DIA_Vatras_DI_PEDROTOT_15_01");	//He's dead.
+		AI_Output(self,other,"DIA_Vatras_DI_PEDROTOT_05_02");	//I am extremely disappointed. I had not thought it of you.
 		DIA_Common_WhatDoYouMean();
-		AI_Output(self,other,"DIA_Vatras_DI_PEDROTOT_05_04");	//Я знаю о твоем отвратительном соглашении с Серпентесом. Я глубоко потрясен тем, что так ошибался в тебе.
+		AI_Output(self,other,"DIA_Vatras_DI_PEDROTOT_05_04");	//I know about your repugnant agreement with Serpentes. I am deeply shaken that I should be proven wrong in the end after all.
 		DIA_Vatras_DI_PEDROTOT_VatrasSucked = TRUE;
 		AI_StopProcessInfos(self);
 	}
 	else
 	{
-		AI_Output(self,other,"DIA_Vatras_DI_PEDROTOT_05_05");	//Тогда приведи его сюда, на корабль. Мы передадим его властям Хориниса.
+		AI_Output(self,other,"DIA_Vatras_DI_PEDROTOT_05_05");	//Then bring him here to the ship. We shall hand him over to the legal authorities of Khorinis.
 		if(Npc_IsDead(Pedro_DI))
 		{
-			AI_Output(other,self,"DIA_Vatras_DI_PEDROTOT_15_06");	//Для этого немного поздно. Он мертв.
-			AI_Output(self,other,"DIA_Vatras_DI_PEDROTOT_05_07");	//(удивленно) Ох. Какая жалость. Я буду молиться за его бедную душу.
+			AI_Output(other,self,"DIA_Vatras_DI_PEDROTOT_15_06");	//It's kind of too late for that. He's dead.
+			AI_Output(self,other,"DIA_Vatras_DI_PEDROTOT_05_07");	//(surprised) Oh. That is very regrettable. I shall pray for his poor soul.
 		}
 		else
 		{
@@ -225,7 +225,7 @@ func int DIA_Vatras_DI_VatrasSucked_Condition()
 
 func void DIA_Vatras_DI_VatrasSucked_Info()
 {
-	AI_Output(self,other,"DIA_Vatras_DI_VatrasSucked_05_00");	//Убирайся с глаз моих, убийца. Ты больше можешь не рассчитывать на мою помощь.
+	AI_Output(self,other,"DIA_Vatras_DI_VatrasSucked_05_00");	//Get out of my sight, you murderer. You can expect no help from me whatsoever.
 	AI_StopProcessInfos(self);
 };
 
@@ -250,7 +250,7 @@ instance DIA_Vatras_DI_Talente(C_Info)
 	condition = DIA_Vatras_DI_Talente_Condition;
 	information = DIA_Vatras_DI_Talente_Info;
 	permanent = TRUE;
-	description = "Научи меня магии.";
+	description = "Teach me your abilities.";
 };
 
 
@@ -264,8 +264,8 @@ func int DIA_Vatras_DI_Talente_Condition()
 
 func void DIA_Vatras_DI_Talente_Info()
 {
-	AI_Output(other,self,"DIA_Vatras_DI_Talente_15_00");	//Научи меня магии.
-	AI_Output(self,other,"DIA_Vatras_DI_Talente_05_01");	//Я сделаю все, что в моих силах.
+	AI_Output(other,self,"DIA_Vatras_DI_Talente_15_00");	//Teach me your abilities.
+	AI_Output(self,other,"DIA_Vatras_DI_Talente_05_01");	//I shall do what is in my power.
 	B_BuildLearnDialog_Vatras_DI();
 };
 
@@ -393,7 +393,7 @@ func void DIA_Vatras_DI_Talente_Circle_5()
 {
 	if(B_TeachMagicCircle(self,other,5))
 	{
-		AI_Output(self,other,"DIA_Vatras_DI_Talente_Circle_5_05_00");	//Теперь ты маг пятого Круга. Используй заклинания, изученные тобой, во благо.
+		AI_Output(self,other,"DIA_Vatras_DI_Talente_Circle_5_05_00");	//You are now a magician of the fifth Circle. Use the magic spells you have learned prudently.
 	};
 	DIA_Vatras_DI_Talente_CIRCLES();
 };
@@ -402,8 +402,8 @@ func void DIA_Vatras_DI_Talente_Circle_6()
 {
 	if(B_TeachMagicCircle(self,other,6))
 	{
-		AI_Output(self,other,"DIA_Vatras_DI_Talente_Circle_6_05_00");	//Ты достиг самых высоких вершин в магии.
-		AI_Output(self,other,"DIA_Vatras_DI_Talente_Circle_6_05_01");	//Пусть руку твою направляет разум, а твои человеческие слабости будут под глубоким контролем. Они не смогут затмить твой взор.
+		AI_Output(self,other,"DIA_Vatras_DI_Talente_Circle_6_05_00");	//You now have access to the highest knowledge of magic.
+		AI_Output(self,other,"DIA_Vatras_DI_Talente_Circle_6_05_01");	//Be guided by reason and control your human weaknesses. They can cloud your sight.
 	};
 	B_BuildLearnDialog_Vatras_DI();
 };
@@ -495,7 +495,7 @@ instance DIA_Vatras_DI_DementorObsessionBook(C_Info)
 	condition = DIA_Vatras_DI_DementorObsessionBook_Condition;
 	information = DIA_Vatras_DI_DementorObsessionBook_Info;
 	permanent = TRUE;
-	description = "Я принес альманах Одержимых.";
+	description = "I've got an almanac of the Possessed here.";
 };
 
 
@@ -510,15 +510,15 @@ func int DIA_Vatras_DI_DementorObsessionBook_Condition()
 func void DIA_Vatras_DI_DementorObsessionBook_Info()
 {
 	VatrasBookCount = Npc_HasItems(other,ItWr_DementorObsessionBook_MIS);
-	AI_Output(other,self,"DIA_Vatras_DI_DementorObsessionBook_15_00");	//Я принес альманах Одержимых.
+	AI_Output(other,self,"DIA_Vatras_DI_DementorObsessionBook_15_00");	//I've got an Almanac of the Possessed here.
 	if(DIA_Vatras_DI_DementorObsessionBook_OneTime == FALSE)
 	{
-		AI_Output(self,other,"DIA_Vatras_DI_DementorObsessionBook_05_01");	//Хм. Я думаю, будет лучше всего, если я отнесу его в монастырь к Пирокару. Если, конечно, нам удастся выбраться отсюда.
+		AI_Output(self,other,"DIA_Vatras_DI_DementorObsessionBook_05_01");	//Hm. I think it would be best if I take it to Pyrokar in the monastery, if we get away from here again.
 		DIA_Vatras_DI_DementorObsessionBook_OneTime = TRUE;
 	}
 	else
 	{
-		AI_Output(self,other,"DIA_Vatras_DI_DementorObsessionBook_05_02");	//У тебя есть еще? Принеси мне все, что найдешь.
+		AI_Output(self,other,"DIA_Vatras_DI_DementorObsessionBook_05_02");	//Do you have more of them? Bring me all that you can find.
 	};
 	B_GiveInvItems(other,self,ItWr_DementorObsessionBook_MIS,VatrasBookCount);
 	Npc_RemoveInvItems(self,ItWr_DementorObsessionBook_MIS,VatrasBookCount);
@@ -535,7 +535,7 @@ instance DIA_Vatras_DI_UndeadDragonDead(C_Info)
 	condition = DIA_Vatras_DI_UndeadDragonDead_Condition;
 	information = DIA_Vatras_DI_UndeadDragonDead_Info;
 	permanent = TRUE;
-	description = "Я сделал это.";
+	description = "I did it.";
 };
 
 
@@ -549,27 +549,27 @@ func int DIA_Vatras_DI_UndeadDragonDead_Condition()
 
 func void DIA_Vatras_DI_UndeadDragonDead_Info()
 {
-	AI_Output(other,self,"DIA_Vatras_DI_UndeadDragonDead_15_00");	//Я сделал это.
+	AI_Output(other,self,"DIA_Vatras_DI_UndeadDragonDead_15_00");	//I did it.
 	if(DIA_Vatras_DI_UndeadDragonDead_OneTime == FALSE)
 	{
-		AI_Output(self,other,"DIA_Vatras_DI_UndeadDragonDead_05_01");	//Я знаю, я чувствую это.
-		AI_Output(self,other,"DIA_Vatras_DI_UndeadDragonDead_05_02");	//Ты нанес удар Белиару, от которого он скоро не оправится.
-		AI_Output(self,other,"DIA_Vatras_DI_UndeadDragonDead_05_04");	//Помни, что это был всего лишь эпизод в вечной битве Добра со Злом.
+		AI_Output(self,other,"DIA_Vatras_DI_UndeadDragonDead_05_01");	//I know, I can feel it.
+		AI_Output(self,other,"DIA_Vatras_DI_UndeadDragonDead_05_02");	//You have dealt a blow to Beliar which will keep him busy for some time.
+		AI_Output(self,other,"DIA_Vatras_DI_UndeadDragonDead_05_04");	//But bear in mind that this was only an episode in the eternal battle between Good and Evil.
 		if(other.guild == GIL_DJG)
 		{
-			AI_Output(other,self,"DIA_Vatras_DI_UndeadDragonDead_15_03");	//Могу я теперь успокоиться, или у вас, у магов, есть еще один скелет в шкафу, которого нужно изгнать из этого мира?
+			AI_Output(other,self,"DIA_Vatras_DI_UndeadDragonDead_15_03");	//Can I retire now, or do you magicians have another skeleton in the closet which needs to be driven from this world?
 		};
-		AI_Output(self,other,"DIA_Vatras_DI_UndeadDragonDead_05_05");	//Зло всегда находит способ проникнуть в этот мир. Эта война никогда не кончится.
+		AI_Output(self,other,"DIA_Vatras_DI_UndeadDragonDead_05_05");	//Evil always finds a way to enter this world. The war will never end.
 		if(other.guild == GIL_PAL)
 		{
-			AI_Output(self,other,"DIA_Vatras_DI_UndeadDragonDead_05_06");	//Как воин Добра ты должен понимать это.
+			AI_Output(self,other,"DIA_Vatras_DI_UndeadDragonDead_05_06");	//As a warrior for the good cause you should know that.
 		};
-		AI_Output(self,other,"DIA_Vatras_Add_05_15");	//Только один Аданос стоит между воюющими богами и хранит хрупкий баланс!
-		AI_Output(other,self,"DIA_Vatras_Add_15_16");	//Лучше бы он помог мне.
-		AI_Output(self,other,"DIA_Vatras_Add_05_17");	//(озорно) Он так и сделал - будь уверен.
+		AI_Output(self,other,"DIA_Vatras_Add_05_15");	//Only Adanos alone stands between the warring gods in order to preserve the balance!
+		AI_Output(other,self,"DIA_Vatras_Add_15_16");	//He should have helped me instead.
+		AI_Output(self,other,"DIA_Vatras_Add_05_17");	//(mischievously) But he did - of that you can be certain.
 		DIA_Vatras_DI_UndeadDragonDead_OneTime = TRUE;
 	};
-	AI_Output(self,other,"DIA_Vatras_DI_UndeadDragonDead_05_09");	//Скажи капитану, чтобы он поднимал якорь как можно быстрее. Кратковременный мир может быть обманом.
+	AI_Output(self,other,"DIA_Vatras_DI_UndeadDragonDead_05_09");	//Tell the captain that he should weigh anchor as soon as possible. The momentary peace may be deceptive.
 };
 
 
@@ -618,7 +618,7 @@ instance DIA_Addon_Vatras_DI_Stoneplate(C_Info)
 	nr = 16;
 	condition = DIA_Addon_Vatras_DI_Stoneplate_Condition;
 	information = DIA_Addon_Vatras_Stoneplate_Info;
-	description = "У меня с собой есть каменная табличка. Не мог бы ты мне рассказать о ней что-нибудь?";
+	description = "I've got this stone tablet. Can you tell me more about it?";
 };
 
 
@@ -644,6 +644,6 @@ instance DIA_Addon_Vatras_DI_SellStonplate(C_Info)
 	condition = DIA_Addon_Vatras_SellStonplate_Condition;
 	information = DIA_Addon_Vatras_SellStonplate_Info;
 	permanent = TRUE;
-	description = "Я принес тебе еще таблички...";
+	description = "I've got more stone tablets for you...";
 };
 

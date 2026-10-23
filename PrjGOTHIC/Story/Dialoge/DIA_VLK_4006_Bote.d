@@ -30,9 +30,9 @@ func int DIA_Bote_Hello_Condition()
 
 func void DIA_Bote_Hello_Info()
 {
-	AI_Output(self,other,"DIA_Canthar_SARAHERLEDIGT_09_00");	//У тебя нет работы для меня?
+	AI_Output(self,other,"DIA_Canthar_SARAHERLEDIGT_09_00");	//Don't you have a job to do?
 	DIA_Common_IThinkNo();
-	AI_Output(self,other,"DIA_Canthar_PersonalCRIMES_NotEnough_09_01");	//Тогда зачем ты попусту тратишь мое время?
+	AI_Output(self,other,"DIA_Canthar_PersonalCRIMES_NotEnough_09_01");	//Then why are you stealing my time?
 	AI_StopProcessInfos(self);
 };
 
@@ -44,7 +44,7 @@ instance DIA_Bote_Talk(C_Info)
 	condition = DIA_Bote_Talk_Condition;
 	information = DIA_Bote_Talk_Info;
 	permanent = TRUE;
-	description = "Что ты делаешь здесь?";
+	description = "What are you doing here?";
 };
 
 

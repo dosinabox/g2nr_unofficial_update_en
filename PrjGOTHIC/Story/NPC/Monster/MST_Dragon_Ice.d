@@ -41,7 +41,7 @@ func void B_SetVisuals_Dragon_Ice()
 
 instance Dragon_Ice(Mst_Default_Dragon_Ice)
 {
-	name[0] = "Финкрег";
+	name[0] = "Finkregh";
 	flags = NPC_FLAG_IMMORTAL;
 	B_SetVisuals_Dragon_Ice();
 	Npc_SetToFistMode(self);

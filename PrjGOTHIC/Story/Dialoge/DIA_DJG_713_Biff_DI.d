@@ -30,14 +30,14 @@ func int DIA_Biff_DI_HALLO_Condition()
 
 func void DIA_Biff_DI_HALLO_Info()
 {
-	AI_Output(self,other,"DIA_Biff_DI_HALLO_07_00");	//И? Где все те сокровища, что ты мне обещал?
+	AI_Output(self,other,"DIA_Biff_DI_HALLO_07_00");	//And? Where are the riches you promised me?
 	if(!Npc_KnowsInfo(other,DIA_Biff_DI_ORKS))
 	{
-		AI_Output(other,self,"DIA_Biff_DI_HALLO_15_01");	//Что я там говорил тебе раньше, в море?
+		AI_Output(other,self,"DIA_Biff_DI_HALLO_15_01");	//So what did I tell you earlier, at sea?
 	};
-	AI_Output(other,self,"DIA_Biff_DI_HALLO_15_02");	//Сейчас твоя задача - охранять корабль.
-	AI_Output(other,self,"DIA_Biff_DI_HALLO_15_03");	//Мне не улыбается плыть назад.
-	AI_Output(self,other,"DIA_Biff_DI_HALLO_07_04");	//Черт. Если бы я знал это заранее, я бы лучше остался в Хоринисе.
+	AI_Output(other,self,"DIA_Biff_DI_HALLO_15_02");	//For now, your task is to guard this ship.
+	AI_Output(other,self,"DIA_Biff_DI_HALLO_15_03");	//I don't fancy swimming all the way back.
+	AI_Output(self,other,"DIA_Biff_DI_HALLO_07_04");	//Crap. If I had known that, I'd have stayed in Khorinis.
 	AI_StopProcessInfos(self);
 };
 
@@ -49,7 +49,7 @@ instance DIA_Biff_DI_perm(C_Info)
 	condition = DIA_Biff_DI_perm_Condition;
 	information = DIA_Biff_DI_perm_Info;
 	permanent = TRUE;
-	description = "На борту все спокойно?";
+	description = "All ship-shape aboard?";
 };
 
 
@@ -63,8 +63,8 @@ func int DIA_Biff_DI_perm_Condition()
 
 func void DIA_Biff_DI_perm_Info()
 {
-	AI_Output(other,self,"DIA_Biff_DI_perm_15_00");	//На борту все спокойно?
-	AI_Output(self,other,"DIA_Biff_DI_perm_07_01");	//(сердито) Да, да. Все тихо.
+	AI_Output(other,self,"DIA_Biff_DI_perm_15_00");	//All ship-shape aboard?
+	AI_Output(self,other,"DIA_Biff_DI_perm_07_01");	//(irritated) Yeah, yeah. All is quiet.
 	AI_StopProcessInfos(self);
 };
 
@@ -92,9 +92,9 @@ func int DIA_Biff_DI_ORKS_Condition()
 
 func void DIA_Biff_DI_ORKS_Info()
 {
-	AI_Output(self,other,"DIA_Biff_DI_ORKS_07_00");	//Эти мерзкие твари!
-	AI_Output(other,self,"DIA_Biff_DI_ORKS_15_01");	//Черт, что ты делаешь здесь? Ты должен был охранять корабль.
-	AI_Output(self,other,"DIA_Biff_DI_ORKS_07_02");	//Да никуда он не денется.
+	AI_Output(self,other,"DIA_Biff_DI_ORKS_07_00");	//Those dirty beasts!
+	AI_Output(other,self,"DIA_Biff_DI_ORKS_15_01");	//Damnit, what are you doing up here? You're supposed to guard the ship.
+	AI_Output(self,other,"DIA_Biff_DI_ORKS_07_02");	//It's not going to sink any time soon, man.
 	B_GivePlayerXP(XP_AmbientKap6);
 	AI_StopProcessInfos(self);
 	Npc_ExchangeRoutine(self,"START");
@@ -121,11 +121,11 @@ func int DIA_Biff_DI_UNDEADDRGDEAD_Condition()
 
 func void DIA_Biff_DI_UNDEADDRGDEAD_Info()
 {
-	AI_Output(self,other,"DIA_Biff_DI_UNDEADDRGDEAD_07_00");	//Что, все кончено?
-	AI_Output(other,self,"DIA_Biff_DI_UNDEADDRGDEAD_15_01");	//Вроде бы да.
-	AI_Output(self,other,"DIA_Biff_DI_UNDEADDRGDEAD_07_02");	//И теперь, могу я...
-	AI_Output(other,self,"DIA_Biff_DI_UNDEADDRGDEAD_15_03");	//Ты можешь перевернуть весь остров, если хочешь.
-	AI_Output(self,other,"DIA_Biff_DI_UNDEADDRGDEAD_07_04");	//Отлично.
+	AI_Output(self,other,"DIA_Biff_DI_UNDEADDRGDEAD_07_00");	//Was that it, then?
+	AI_Output(other,self,"DIA_Biff_DI_UNDEADDRGDEAD_15_01");	//That was it for now.
+	AI_Output(self,other,"DIA_Biff_DI_UNDEADDRGDEAD_07_02");	//Now, can I...
+	AI_Output(other,self,"DIA_Biff_DI_UNDEADDRGDEAD_15_03");	//You can raid the entire island for all I care.
+	AI_Output(self,other,"DIA_Biff_DI_UNDEADDRGDEAD_07_04");	//Great.
 	AI_StopProcessInfos(self);
 	Npc_ExchangeRoutine(self,"PLUNDERTEMPEL");
 };
@@ -152,7 +152,7 @@ func int DIA_Biff_DI_plunder_Condition()
 
 func void DIA_Biff_DI_plunder_Info()
 {
-	AI_Output(self,other,"DIA_Biff_DI_plunder_07_00");	//Черт. Не сейчас.
+	AI_Output(self,other,"DIA_Biff_DI_plunder_07_00");	//Damn. Not now.
 	AI_StopProcessInfos(self);
 };
 

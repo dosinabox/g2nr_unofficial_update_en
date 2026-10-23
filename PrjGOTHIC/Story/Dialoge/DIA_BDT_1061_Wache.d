@@ -38,25 +38,25 @@ func int DIA_1061_Wache_Hallo_Condition()
 
 func void DIA_1061_Wache_Hallo_Info()
 {
-	AI_Output(self,other,"DIA_1061_Wache_Hallo_01_00");	//Стой! Тебе сюда нельзя.
-	AI_Output(other,self,"DIA_1061_Wache_Hallo_15_01");	//Я хочу поговорить с вашим главарем.
-	AI_Output(self,other,"DIA_1061_Wache_Hallo_01_02");	//(иронично) Ох, понимаю, ты хочешь поговорить с моим боссом. Что ж, тогда КОНЕЧНО ЖЕ, я позволю тебе пройти.
-	AI_Output(self,other,"DIA_1061_Wache_Hallo_01_03");	//(смертельно серьезно) Но только если ты назовешь его имя. А если нет, мне придется убить тебя! Хорошо?
+	AI_Output(self,other,"DIA_1061_Wache_Hallo_01_00");	//Halt - you can't go through here.
+	AI_Output(other,self,"DIA_1061_Wache_Hallo_15_01");	//I want to talk to your leader.
+	AI_Output(self,other,"DIA_1061_Wache_Hallo_01_02");	//(ironic) Oh, I see, you want to talk to my boss. Well, then OF COURSE I will let you through.
+	AI_Output(self,other,"DIA_1061_Wache_Hallo_01_03");	//(deadly serious) But only if you know his name - because if you don't, I'll be obliged to kill you! Well?
 	BDT_1061_FirstContact = TRUE;
 	Info_ClearChoices(DIA_1061_Wache_Hallo);
-	Info_AddChoice(DIA_1061_Wache_Hallo,"Ли.",DIA_1061_Wache_Hallo_Lee);
+	Info_AddChoice(DIA_1061_Wache_Hallo,"Lee",DIA_1061_Wache_Hallo_Lee);
 	if(Ranger_SCKnowsDexter == TRUE)
 	{
-		Info_AddChoice(DIA_1061_Wache_Hallo,"Декстер.",DIA_1061_Wache_Hallo_Dexter);
+		Info_AddChoice(DIA_1061_Wache_Hallo,"Dexter",DIA_1061_Wache_Hallo_Dexter);
 	};
-	Info_AddChoice(DIA_1061_Wache_Hallo,"Диего.",DIA_1061_Wache_Hallo_Diego);
-	Info_AddChoice(DIA_1061_Wache_Hallo,"Понятия не имею.",DIA_1061_Wache_Hallo_Ahnung);
+	Info_AddChoice(DIA_1061_Wache_Hallo,"Diego",DIA_1061_Wache_Hallo_Diego);
+	Info_AddChoice(DIA_1061_Wache_Hallo,"No idea.",DIA_1061_Wache_Hallo_Ahnung);
 };
 
 func void DIA_1061_Wache_Hallo_Lee()
 {
-	AI_Output(other,self,"DIA_1061_Wache_Hallo_Lee_15_00");	//Ли.
-	AI_Output(self,other,"DIA_1061_Wache_Hallo_Lee_01_01");	//Ну, что тут сказать? Ты только что подписал себе приговор, парень!
+	AI_Output(other,self,"DIA_1061_Wache_Hallo_Lee_15_00");	//Lee.
+	AI_Output(self,other,"DIA_1061_Wache_Hallo_Lee_01_01");	//Well, what can I say? You just forfeited your life, man!
 	Info_ClearChoices(DIA_1061_Wache_Hallo);
 	AI_StopProcessInfos(self);
 	B_Attack(self,other,AR_SuddenEnemyInferno,0);
@@ -64,10 +64,10 @@ func void DIA_1061_Wache_Hallo_Lee()
 
 func void DIA_1061_Wache_Hallo_Dexter()
 {
-	AI_Output(other,self,"DIA_1061_Wache_Hallo_Dexter_15_00");	//Декстер.
-	AI_Output(self,other,"DIA_1061_Wache_Hallo_Dexter_01_01");	//Ну... похоже, ты действительно знаешь нашего босса. Хорошо, я позволю тебе пройти. Но предупреждаю тебя.
-	AI_Output(self,other,"DIA_1061_Wache_Hallo_Dexter_01_02");	//Если ты подойдешь к кому-нибудь слишком близко, ты не выйдешь оттуда живьем!
-	AI_Output(self,other,"DIA_1061_Wache_Hallo_Dexter_01_03");	//Так что вдохни поглубже и держи свой меч в ножнах. Ты найдешь Декстера в доме.
+	AI_Output(other,self,"DIA_1061_Wache_Hallo_Dexter_15_00");	//Dexter.
+	AI_Output(self,other,"DIA_1061_Wache_Hallo_Dexter_01_01");	//Well... I guess you know the boss. Okay, I'll let you through. But I'm warning you.
+	AI_Output(self,other,"DIA_1061_Wache_Hallo_Dexter_01_02");	//You get too close to anybody, you won't get out of here alive!
+	AI_Output(self,other,"DIA_1061_Wache_Hallo_Dexter_01_03");	//So take a deep breath and leave your weapons where they are. You'll find Dexter in the house.
 	Knows_Dexter = TRUE;
 	if(!Npc_IsDead(BanditGuard))
 	{
@@ -79,10 +79,10 @@ func void DIA_1061_Wache_Hallo_Dexter()
 
 func void DIA_1061_Wache_Hallo_Diego()
 {
-	AI_Output(other,self,"DIA_1061_Wache_Hallo_Diego_15_00");	//Диего.
-	AI_Output(self,other,"DIA_1061_Wache_Hallo_Diego_01_01");	//Правильно!
-	AI_Output(self,other,"DIA_1061_Wache_Hallo_Diego_01_02");	//Нет, это была шутка. Ты понятия не имеешь, кто наш босс.
-	AI_Output(self,other,"DIA_1061_Wache_Hallo_Diego_01_03");	//Так что не вижу причин оставлять тебя в живых.
+	AI_Output(other,self,"DIA_1061_Wache_Hallo_Diego_15_00");	//Diego.
+	AI_Output(self,other,"DIA_1061_Wache_Hallo_Diego_01_01");	//Right!
+	AI_Output(self,other,"DIA_1061_Wache_Hallo_Diego_01_02");	//No, that was just a joke. You don't have any idea who my boss is.
+	AI_Output(self,other,"DIA_1061_Wache_Hallo_Diego_01_03");	//So there's no reason why I shouldn't kill you.
 	Info_ClearChoices(DIA_1061_Wache_Hallo);
 	AI_StopProcessInfos(self);
 	B_Attack(self,other,AR_SuddenEnemyInferno,0);
@@ -90,8 +90,8 @@ func void DIA_1061_Wache_Hallo_Diego()
 
 func void DIA_1061_Wache_Hallo_Ahnung()
 {
-	AI_Output(other,self,"DIA_1061_Wache_Hallo_Ahnung_15_00");	//Понятия не имею.
-	AI_Output(self,other,"DIA_1061_Wache_Hallo_Ahnung_01_01");	//Тогда ты умрешь в неведении.
+	AI_Output(other,self,"DIA_1061_Wache_Hallo_Ahnung_15_00");	//No idea.
+	AI_Output(self,other,"DIA_1061_Wache_Hallo_Ahnung_01_01");	//Then you'll die ignorant.
 	Info_ClearChoices(DIA_1061_Wache_Hallo);
 	AI_StopProcessInfos(self);
 	B_Attack(self,other,AR_SuddenEnemyInferno,0);
@@ -119,7 +119,7 @@ func int DIA_1061_Wache_Perm_Condition()
 
 func void DIA_1061_Wache_Perm_Info()
 {
-	AI_Output(self,other,"DIA_1061_Wache_Perm_01_00");	//Помни: держи себя в руках, и, может быть, ты уйдешь оттуда живым.
+	AI_Output(self,other,"DIA_1061_Wache_Perm_01_00");	//Remember, stay cool and you'll get out of here alive.
 	AI_StopProcessInfos(self);
 };
 

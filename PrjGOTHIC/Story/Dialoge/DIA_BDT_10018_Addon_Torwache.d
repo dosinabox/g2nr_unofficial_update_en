@@ -6,7 +6,7 @@ instance DIA_Addon_BDT_10018_Torwache_EXIT(C_Info)
 	condition = DIA_Addon_BDT_10018_Torwache_EXIT_Condition;
 	information = DIA_Addon_BDT_10018_Torwache_EXIT_Info;
 	permanent = TRUE;
-	description = "Мы еще поговорим.";
+	description = "We'll talk again.";
 };
 
 
@@ -17,15 +17,15 @@ func int DIA_Addon_BDT_10018_Torwache_EXIT_Condition()
 
 func void DIA_Addon_BDT_10018_Torwache_EXIT_Info()
 {
-	AI_Output(other,self,"DIA_Addon_BDT_10018_Torwache_EXIT_15_00");	//Мы еще поговорим.
+	AI_Output(other,self,"DIA_Addon_BDT_10018_Torwache_EXIT_15_00");	//We'll talk again.
 	if(self.aivar[AIV_Nerver] == 0)
 	{
-		AI_Output(self,other,"DIA_Addon_BDT_10018_Torwache_EXIT_04_01");	//Ты знаешь, что я тебе скажу...
+		AI_Output(self,other,"DIA_Addon_BDT_10018_Torwache_EXIT_04_01");	//You already know what I'll tell you then...
 		self.aivar[AIV_Nerver] += 1;
 	}
 	else
 	{
-		AI_Output(self,other,"DIA_Addon_BDT_10018_Torwache_EXIT_04_02");	//Отвали.
+		AI_Output(self,other,"DIA_Addon_BDT_10018_Torwache_EXIT_04_02");	//Beat it.
 	};
 	AI_StopProcessInfos(self);
 };
@@ -64,9 +64,9 @@ func void DIA_Addon_BDT_10018_Torwache_FirstWarn_Info()
 	}
 	else if(MIS_BloodwynRaus == FALSE)
 	{
-		AI_Output(self,other,"DIA_Addon_BDT_10018_Torwache_FirstWarn_04_00");	//Эй, притормози! Ты туда не попадешь, так что отвали!
-		AI_Output(other,self,"DIA_Addon_BDT_10018_Torwache_FirstWarn_15_01");	//Уйди с дороги - мне нужно поговорить с Вороном.
-		AI_Output(self,other,"DIA_Addon_BDT_10018_Torwache_FirstWarn_04_02");	//Никто не должен входить сюда. Прямой приказ Ворона.
+		AI_Output(self,other,"DIA_Addon_BDT_10018_Torwache_FirstWarn_04_00");	//Hey, slow down! You aren't getting in there - so beat it!
+		AI_Output(other,self,"DIA_Addon_BDT_10018_Torwache_FirstWarn_15_01");	//Get out of my way - I have to see Raven.
+		AI_Output(self,other,"DIA_Addon_BDT_10018_Torwache_FirstWarn_04_02");	//No one enters these quarters. Direct orders from Raven himself.
 		MIS_BloodwynRaus = LOG_RUNNING;
 		Log_CreateTopic(TOPIC_Addon_Tempel,LOG_MISSION);
 		Log_SetTopicStatus(TOPIC_Addon_Tempel,LOG_RUNNING);
@@ -74,7 +74,7 @@ func void DIA_Addon_BDT_10018_Torwache_FirstWarn_Info()
 	}
 	else
 	{
-		AI_Output(self,other,"DIA_Addon_BDT_10018_Torwache_FirstWarn_04_03");	//Снова ты? Ты начинаешь меня доставать!
+		AI_Output(self,other,"DIA_Addon_BDT_10018_Torwache_FirstWarn_04_03");	//You again? You're getting on my nerves!
 	};
 	other.aivar[AIV_LastDistToWP] = Npc_GetDistToWP(other,BDT_10018_Checkpoint);
 	self.aivar[AIV_Guardpassage_Status] = GP_FirstWarnGiven;
@@ -112,7 +112,7 @@ func void DIA_Addon_BDT_10018_Torwache_SecondWarn_Info()
 	}
 	else
 	{
-		AI_Output(self,other,"DIA_Addon_BDT_10018_Torwache_SecondWarn_04_00");	//Следующий шаг станет для тебя последним!
+		AI_Output(self,other,"DIA_Addon_BDT_10018_Torwache_SecondWarn_04_00");	//One more step and it'll be your last!
 		other.aivar[AIV_LastDistToWP] = Npc_GetDistToWP(other,BDT_10018_Checkpoint);
 		self.aivar[AIV_Guardpassage_Status] = GP_SecondWarnGiven;
 		AI_StopProcessInfos(self);
@@ -153,7 +153,7 @@ func void DIA_Addon_BDT_10018_Torwache_Attack_Info()
 	{
 		other.aivar[AIV_LastDistToWP] = 0;
 		self.aivar[AIV_Guardpassage_Status] = GP_NONE;
-		AI_Output(self,other,"DIA_Addon_BDT_10018_Torwache_Attack_04_00");	//За Ворона!
+		AI_Output(self,other,"DIA_Addon_BDT_10018_Torwache_Attack_04_00");	//For Raven!
 		AI_StopProcessInfos(self);
 		B_Attack(self,other,AR_GuardStopsIntruder,0);
 	};
@@ -166,7 +166,7 @@ instance DIA_Addon_BDT_10018_Torwache_Hi(C_Info)
 	nr = 2;
 	condition = DIA_Addon_10018_Torwache_Hi_Condition;
 	information = DIA_Addon_10018_Torwache_Hi_Info;
-	description = "Это чертовски важно, я просто должен попасть к нему.";
+	description = "It is damned important that I get to him.";
 };
 
 
@@ -180,8 +180,8 @@ func int DIA_Addon_10018_Torwache_Hi_Condition()
 
 func void DIA_Addon_10018_Torwache_Hi_Info()
 {
-	AI_Output(other,self,"DIA_Addon_BDT_10018_Torwache_Hi_15_00");	//Это чертовски важно, я просто должен попасть к нему.
-	AI_Output(self,other,"DIA_Addon_BDT_10018_Torwache_Hi_04_01");	//Нет. Это НЕ важно. Только Бладвин может находиться здесь.
+	AI_Output(other,self,"DIA_Addon_BDT_10018_Torwache_Hi_15_00");	//It is damned important that I get to him.
+	AI_Output(self,other,"DIA_Addon_BDT_10018_Torwache_Hi_04_01");	//No. It isn't. Only Bloodwyn has permission to stay in there.
 	B_LogEntry(TOPIC_Addon_Tempel,"В храм позволено заходить только Бладвину. Возможно, я смогу попасть туда через него.");
 };
 
@@ -192,7 +192,7 @@ instance DIA_Addon_BDT_10018_Torwache_Bloodwyn(C_Info)
 	nr = 2;
 	condition = DIA_Addon_10018_Torwache_Bloodwyn_Condition;
 	information = DIA_Addon_10018_Torwache_Bloodwyn_Info;
-	description = "Бладвин? А разве он не погиб?";
+	description = "Bloodwyn? Isn't he supposed to be dead?";
 };
 
 
@@ -209,8 +209,8 @@ func int DIA_Addon_10018_Torwache_Bloodwyn_Condition()
 
 func void DIA_Addon_10018_Torwache_Bloodwyn_Info()
 {
-	AI_Output(other,self,"DIA_Addon_BDT_10018_Torwache_Bloodwyn_15_00");	//Бладвин? А разве он не погиб?
-	AI_Output(self,other,"DIA_Addon_BDT_10018_Torwache_Bloodwyn_04_01");	//Он сильнее, чем когда-либо. И если он выяснит, что кто-то создает проблемы, он порубит тебя в фарш.
+	AI_Output(other,self,"DIA_Addon_BDT_10018_Torwache_Bloodwyn_15_00");	//Bloodwyn? Isn't he supposed to be dead?
+	AI_Output(self,other,"DIA_Addon_BDT_10018_Torwache_Bloodwyn_04_01");	//He's stronger than ever before. And if he finds out that someone is causing trouble out here, he'll make mincemeat out of you.
 };
 
 
@@ -220,7 +220,7 @@ instance DIA_Addon_BDT_10018_Torwache_Bribe(C_Info)
 	nr = 9;
 	condition = DIA_Addon_10018_Torwache_Bribe_Condition;
 	information = DIA_Addon_10018_Torwache_Bribe_Info;
-	description = "Я дам тебе тысячу золотых, если ты впустишь меня.";
+	description = "I'll give you a thousand gold pieces if you let me in.";
 };
 
 
@@ -237,8 +237,8 @@ func int DIA_Addon_10018_Torwache_Bribe_Condition()
 
 func void DIA_Addon_10018_Torwache_Bribe_Info()
 {
-	AI_Output(other,self,"DIA_Addon_BDT_10018_Torwache_Bribe_15_00");	//Я дам тебе тысячу золотых, если ты впустишь меня.
-	AI_Output(self,other,"DIA_Addon_BDT_10018_Torwache_Bribe_04_01");	//Теряешь свое время, приятель.
+	AI_Output(other,self,"DIA_Addon_BDT_10018_Torwache_Bribe_15_00");	//I'll give you a thousand gold pieces if you let me in.
+	AI_Output(self,other,"DIA_Addon_BDT_10018_Torwache_Bribe_04_01");	//You're wasting your time, bum.
 };
 
 
@@ -248,7 +248,7 @@ instance DIA_Addon_BDT_10018_Torwache_Drin(C_Info)
 	nr = 90;
 	condition = DIA_Addon_10018_Torwache_Drin_Condition;
 	information = DIA_Addon_10018_Torwache_Drin_Info;
-	description = "Бладвин там, внутри? Тогда позови его.";
+	description = "Bloodwyn is in there? Then get him out.";
 };
 
 
@@ -265,10 +265,10 @@ func int DIA_Addon_10018_Torwache_Drin_Condition()
 
 func void DIA_Addon_10018_Torwache_Drin_Info()
 {
-	AI_Output(other,self,"DIA_Addon_BDT_10018_Torwache_Drin_15_00");	//Бладвин там, внутри? Тогда позови его.
-	AI_Output(self,other,"DIA_Addon_BDT_10018_Torwache_Drin_04_01");	//Ха! Ты действительно думаешь, что я это сделаю?
-	AI_Output(self,other,"DIA_Addon_BDT_10018_Torwache_Drin_04_02");	//Может быть, в лагере ты теперь и важная персона. Но твоя власть заканчивается ПРЯМО ЗДЕСЬ. Теперь понял?
-	AI_Output(self,other,"DIA_Addon_BDT_10018_Torwache_Drin_04_03");	//Так что пойди поработай в шахте или займись чем-нибудь еще - но не загораживай здесь проход!
+	AI_Output(other,self,"DIA_Addon_BDT_10018_Torwache_Drin_15_00");	//Bloodwyn is in there? Then get him out.
+	AI_Output(self,other,"DIA_Addon_BDT_10018_Torwache_Drin_04_01");	//Ha! Do you seriously believe I'd do that?
+	AI_Output(self,other,"DIA_Addon_BDT_10018_Torwache_Drin_04_02");	//Maybe you're an important man in the camp now. But your power ends RIGHT HERE. Got it?
+	AI_Output(self,other,"DIA_Addon_BDT_10018_Torwache_Drin_04_03");	//So go to the mine and dig for gold or do something else - but don't stand in the way here!
 	B_LogEntry(TOPIC_Addon_Tempel,"Бладвин находится в храме. Но это мне ничего не дает. Возможно, мне стоит наведаться в шахту.");
 };
 

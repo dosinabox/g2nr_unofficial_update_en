@@ -30,8 +30,8 @@ func int DIA_Addon_Samuel_Hello_Condition()
 
 func void DIA_Addon_Samuel_Hello_Info()
 {
-	AI_Output(self,other,"DIA_Addon_Samuel_Hello_14_00");	//А, новичок!
-	AI_Output(self,other,"DIA_Addon_Samuel_Hello_14_01");	//Итак, чего ты хочешь? Рому или чего-нибудь покрепче?
+	AI_Output(self,other,"DIA_Addon_Samuel_Hello_14_00");	//Ah, a new face!
+	AI_Output(self,other,"DIA_Addon_Samuel_Hello_14_01");	//What do you want - rum, or something stronger?
 	if(!Npc_KnowsInfo(other,DIA_Addon_Garett_Samuel))
 	{
 		Log_CreateTopic(TOPIC_Addon_PIR_Trader,LOG_NOTE);
@@ -46,7 +46,7 @@ instance DIA_Addon_Samuel_Francis(C_Info)
 	nr = 2;
 	condition = DIA_Addon_Samuel_Francis_Condition;
 	information = DIA_Addon_Samuel_Francis_Info;
-	description = "Я хочу поговорить с тобой о Фрэнсисе.";
+	description = "I want to talk to you about Francis.";
 };
 
 
@@ -60,13 +60,13 @@ func int DIA_Addon_Samuel_Francis_Condition()
 
 func void DIA_Addon_Samuel_Francis_Info()
 {
-	AI_Output(other,self,"DIA_Addon_Samuel_Francis_15_00");	//Я хочу поговорить с тобой о Фрэнсисе.
-	AI_Output(self,other,"DIA_Addon_Samuel_Francis_14_01");	//Не упоминай при мне эту жалкую пародию на капитана!
+	AI_Output(other,self,"DIA_Addon_Samuel_Francis_15_00");	//I want to talk to you about Francis.
+	AI_Output(self,other,"DIA_Addon_Samuel_Francis_14_01");	//Just don't mention that wannabe Captain!
 	if(GregIsBack == FALSE)
 	{
-		AI_Output(self,other,"DIA_Addon_Samuel_Francis_14_02");	//Он целыми днями сидит на своей жирной заднице с важным видом.
-		AI_Output(self,other,"DIA_Addon_Samuel_Francis_14_03");	//И никто из нас не может понять, о чем, черт возьми, думал капитан, когда оставлял ЕГО за главного!
-		AI_Output(self,other,"DIA_Addon_Samuel_Francis_14_04");	//Что тебе нужно от этого идиота?
+		AI_Output(self,other,"DIA_Addon_Samuel_Francis_14_02");	//He sits on his fat ass all day, acting important.
+		AI_Output(self,other,"DIA_Addon_Samuel_Francis_14_03");	//We'd all like to know what the hell the Captain was thinking when he put HIM in command here!
+		AI_Output(self,other,"DIA_Addon_Samuel_Francis_14_04");	//What do you want from that prig?
 	};
 };
 
@@ -77,7 +77,7 @@ instance DIA_Addon_Samuel_Versteck(C_Info)
 	nr = 3;
 	condition = DIA_Addon_Samuel_Versteck_Condition;
 	information = DIA_Addon_Samuel_Versteck_Info;
-	description = "Я должен попасть в хижину Грега.";
+	description = "I must get into Greg's hut.";
 };
 
 
@@ -94,25 +94,25 @@ func int DIA_Addon_Samuel_Versteck_Condition()
 
 func void DIA_Addon_Samuel_Versteck_Info()
 {
-	AI_Output(other,self,"DIA_Addon_Samuel_Francis_15_02");	//Я должен попасть в хижину Грега.
-	AI_Output(self,other,"DIA_Addon_Samuel_Francis_14_05");	//Неужели? А зачем, интересно?
+	AI_Output(other,self,"DIA_Addon_Samuel_Francis_15_02");	//I must get into Greg's hut.
+	AI_Output(self,other,"DIA_Addon_Samuel_Francis_14_05");	//(slyly) Really? To do what?
 	if(!C_SCHasBDTArmor())
 	{
-		AI_Output(other,self,"DIA_Addon_Samuel_Francis_15_01");	//Мне нужны бандитские доспехи.
-		B_LogEntry(TOPIC_Addon_BDTRuestung,"Самогонщик Сэмюэль упомянул тайник Фрэнсиса, который находится в одной из пещер каньона. Возможно, я найду там что-либо, что поможет мне попасть в хижину.");
+		AI_Output(other,self,"DIA_Addon_Samuel_Francis_15_01");	//I need a bandit's armor.
+		B_LogEntry(TOPIC_Addon_BDTRuestung,"Samuel the moonshiner mentioned a secret hiding place of Francis' in one of the mines in the canyon. Maybe I can find something there that will help me get into the hut.");
 	}
 	else
 	{
 		DIA_Common_Well();
 	};
-	AI_Output(self,other,"DIA_Addon_Samuel_Francis_14_06");	//(смеется) Фрэнсис ни за что не пустит тебя в хижину, чтоб ты мог покопаться в вещах Грега.
-	AI_Output(self,other,"DIA_Addon_Samuel_Francis_14_07");	//Если только...
-	AI_Output(other,self,"DIA_Addon_Samuel_Francis_15_03");	//Что?
-	AI_Output(self,other,"DIA_Addon_Samuel_Francis_14_08");	//Если только у тебя не будет что-то, что действительно нужно Фрэнсису.
-	AI_Output(self,other,"DIA_Addon_Samuel_Francis_14_09");	//Я знаю, что Фрэнсис что-то спрятал в заброшенной шахте в каньоне.
-	AI_Output(self,other,"DIA_Addon_Samuel_Francis_14_10");	//Однажды мы вместе стояли в карауле, и он как всегда заснул. Я услышал, как он бормочет об этом во сне.
-	AI_Output(self,other,"DIA_Addon_Samuel_Francis_14_11");	//Не знаю, что он там зарыл, но возможно, что это настолько для него важно, что за этот предмет он пропустит тебя в хижину...
-	AI_Output(self,other,"DIA_Addon_Samuel_Francis_14_12");	//(радостно) Когда капитан вернется и увидит, что что-то из его вещей пропало, он спустит с Фрэнсиса шкуру!
+	AI_Output(self,other,"DIA_Addon_Samuel_Francis_14_06");	//(laughs) Francis will NEVER agree to let you into the hut so you can nab a few of Greg's things.
+	AI_Output(self,other,"DIA_Addon_Samuel_Francis_14_07");	//Unless ...
+	AI_Output(other,self,"DIA_Addon_Samuel_Francis_15_03");	//Yes?
+	AI_Output(self,other,"DIA_Addon_Samuel_Francis_14_08");	//... you've got something he really wants.
+	AI_Output(self,other,"DIA_Addon_Samuel_Francis_14_09");	//I know that Francis has hidden something in an abandoned mine in the canyon.
+	AI_Output(self,other,"DIA_Addon_Samuel_Francis_14_10");	//Once, when we were on guard duty together and he dozed off as always, he went on about it in his sleep.
+	AI_Output(self,other,"DIA_Addon_Samuel_Francis_14_11");	//I've no clue what he buried there, but maybe it's so important to him that he'll let you into the hut to get it back ...
+	AI_Output(self,other,"DIA_Addon_Samuel_Francis_14_12");	//(happily) When the Captain comes back and finds some of his things missing, he'll have Francis' hide for it.
 };
 
 
@@ -126,7 +126,7 @@ instance DIA_Addon_Samuel_Recipe(C_Info)
 	condition = DIA_Addon_Samuel_Recipe_Condition;
 	information = DIA_Addon_Samuel_Recipe_Info;
 	permanent = TRUE;
-	description = "У меня есть для тебя рецепт!";
+	description = "I've got a recipe for you!";
 };
 
 
@@ -150,17 +150,17 @@ func int DIA_Addon_Samuel_Recipe_Condition()
 
 func void DIA_Addon_Samuel_Recipe_Info()
 {
-	AI_Output(other,self,"DIA_Addon_Samuel_Recipe_15_00");	//У меня есть для тебя рецепт!
-	AI_Output(self,other,"DIA_Addon_Samuel_Recipe_14_01");	//Отлично, показывай. Что это за рецепт?
+	AI_Output(other,self,"DIA_Addon_Samuel_Recipe_15_00");	//I've got a recipe for you!
+	AI_Output(self,other,"DIA_Addon_Samuel_Recipe_14_01");	//Great, let me see. What kind of recipe?
 	Info_ClearChoices(DIA_Addon_Samuel_Recipe);
 	Info_AddChoice(DIA_Addon_Samuel_Recipe,Dialog_Back,DIA_Addon_Samuel_Recipe_Back);
 	if((Samuel_Knows_LousHammer == FALSE) && Npc_HasItems(other,ItWr_Addon_Lou_Rezept))
 	{
-		Info_AddChoice(DIA_Addon_Samuel_Recipe,"(отдать рецепт 'Молота Лу')",DIA_Addon_Samuel_Recipe_LousHammer);
+		Info_AddChoice(DIA_Addon_Samuel_Recipe,"(Give: 'Lou's Hammer' recipe)",DIA_Addon_Samuel_Recipe_LousHammer);
 	};
 	if((Samuel_Knows_SchlafHammer == FALSE) && Npc_HasItems(other,ItWr_Addon_Lou_Rezept2))
 	{
-		Info_AddChoice(DIA_Addon_Samuel_Recipe,"(отдать рецепт двойного 'Молота Лу')",DIA_Addon_Samuel_Recipe_LousDoubleHammer);
+		Info_AddChoice(DIA_Addon_Samuel_Recipe,"(Give: 'Lou's Double Hammer' recipe)",DIA_Addon_Samuel_Recipe_LousDoubleHammer);
 	};
 };
 
@@ -171,22 +171,22 @@ func void DIA_Addon_Samuel_Recipe_Back()
 
 func void DIA_Addon_Samuel_Recipe_LousHammer()
 {
-	AI_Output(other,self,"DIA_Addon_Samuel_Recipe_LousHammer_15_00");	//Это от Снафа.
+	AI_Output(other,self,"DIA_Addon_Samuel_Recipe_LousHammer_15_00");	//It's from Snaf.
 	AI_WaitTillEnd(self,other);
 	B_GiveInvItems(other,self,ItWr_Addon_Lou_Rezept,1);
 	B_ReadFakeItem(self,other,FakeScroll,1);
-	AI_Output(self,other,"DIA_Addon_Samuel_Recipe_LousHammer_14_04");	//Но это же ужасно! Я должен немедленно попробовать...
+	AI_Output(self,other,"DIA_Addon_Samuel_Recipe_LousHammer_14_04");	//But that sounds terrible - I must try it at once!
 	B_GivePlayerXP(XP_Ambient);
 	Samuel_Knows_LousHammer = TRUE;
 };
 
 func void DIA_Addon_Samuel_Recipe_LousDoubleHammer()
 {
-	AI_Output(other,self,"DIA_Addon_Samuel_Recipe_LousDoubleHammer_15_00");	//Будь осторожен. Это опасная штука!
+	AI_Output(other,self,"DIA_Addon_Samuel_Recipe_LousDoubleHammer_15_00");	//Be careful - that's absolutely deadly stuff!
 	AI_WaitTillEnd(self,other);
 	B_GiveInvItems(other,self,ItWr_Addon_Lou_Rezept2,1);
 	B_ReadFakeItem(self,other,FakeScroll,1);
-	AI_Output(self,other,"DIA_Addon_Samuel_Recipe_LousDoubleHammer_14_04");	//Ты меня пугаешь. Но я все равно попробую.
+	AI_Output(self,other,"DIA_Addon_Samuel_Recipe_LousDoubleHammer_14_04");	//You're scaring me. But I'll give it a try anyway.
 	B_GivePlayerXP(XP_Ambient);
 	Samuel_Knows_SchlafHammer = TRUE;
 };
@@ -215,28 +215,28 @@ func int DIA_Addon_Samuel_Grog_Condition()
 
 func void DIA_Addon_Samuel_Grog_Info()
 {
-	AI_Output(other,self,"DIA_Addon_Samuel_Grog_15_00");	//Я пришел за своей порцией грога.
+	AI_Output(other,self,"DIA_Addon_Samuel_Grog_15_00");	//I've come to get my ration of grog.
 	if(B_GiveInvItems(other,self,ItMi_Gold,Value_Grog))
 	{
 		if(Samuel_Grog_Varianz == 0)
 		{
-			AI_Output(self,other,"DIA_Addon_Samuel_Grog_14_01");	//Да, без грога вы палец о палец ударить не можете. Вот, забирай.
+			AI_Output(self,other,"DIA_Addon_Samuel_Grog_14_01");	//You guys don't do anything without your grog, huh? Right, here you go.
 			Samuel_Grog_Varianz = 1;
 		}
 		else if(Samuel_Grog_Varianz == 1)
 		{
-			AI_Output(self,other,"DIA_Addon_Samuel_Grog_14_02");	//Надеюсь, пить его можно. У меня кончилась пресная вода. Но немного морской воды еще никому не повредило, верно?
+			AI_Output(self,other,"DIA_Addon_Samuel_Grog_14_02");	//I hope it's drinkable. I ran out of fresh water. But a little brackish water never killed anyone, right?
 			Samuel_Grog_Varianz = 2;
 		}
 		else
 		{
-			AI_Output(self,other,"DIA_Addon_Samuel_Grog_14_03");	//Ты можешь получить столько грога, сколько захочешь!
+			AI_Output(self,other,"DIA_Addon_Samuel_Grog_14_03");	//You can have as much grog as you like!
 		};
 		B_GiveInvItems(self,other,ItFo_Addon_Grog,1);
 	}
 	else
 	{
-		AI_Output(self,other,"DIA_Addon_Samuel_Grog_14_04");	//Продаю я грог дешево, но не бесплатно! Раздобудь немного золота, приятель.
+		AI_Output(self,other,"DIA_Addon_Samuel_Grog_14_04");	//I sell it cheap, but I'm not giving it away! Get yourself some gold first, boy.
 	};
 };
 
@@ -264,28 +264,28 @@ func int DIA_Addon_Samuel_Rum_Condition()
 
 func void DIA_Addon_Samuel_Rum_Info()
 {
-	AI_Output(other,self,"DIA_Addon_Samuel_Rum_15_00");	//Дай мне рома!
+	AI_Output(other,self,"DIA_Addon_Samuel_Rum_15_00");	//Give me rum!
 	if(B_GiveInvItems(other,self,ItMi_Gold,Value_Rum))
 	{
 		if(Samuel_Rum_Varianz == 0)
 		{
-			AI_Output(self,other,"DIA_Addon_Samuel_Rum_14_01");	//А-а, ром для моряка - все равно что молоко матери! Вот, бери!
+			AI_Output(self,other,"DIA_Addon_Samuel_Rum_14_01");	//Ah! This is mother's milk to a sailor! Here!
 			Samuel_Rum_Varianz = 1;
 		}
 		else if(Samuel_Rum_Varianz == 1)
 		{
-			AI_Output(self,other,"DIA_Addon_Samuel_Rum_14_02");	//У рома может быть небольшой привкус рыбы. У меня остались только бочки из-под селедки. Но ром остается ромом. Твое здоровье!
+			AI_Output(self,other,"DIA_Addon_Samuel_Rum_14_02");	//The rum might just taste a bit fishy. All we've got here is old herring barrels. But rum is rum. To your health!
 			Samuel_Rum_Varianz = 2;
 		}
 		else
 		{
-			AI_Output(self,other,"DIA_Addon_Samuel_Rum_14_03");	//Вот, бери.
+			AI_Output(self,other,"DIA_Addon_Samuel_Rum_14_03");	//Here you are.
 		};
 		B_GiveInvItems(self,other,ItFo_Addon_Rum,1);
 	}
 	else
 	{
-		AI_Output(self,other,"DIA_Addon_Samuel_Rum_14_04");	//У тебя недостаточно золота, приятель! Как насчет грога?
+		AI_Output(self,other,"DIA_Addon_Samuel_Rum_14_04");	//You haven't got enough gold, lad! What about some grog?
 	};
 };
 
@@ -314,7 +314,7 @@ instance DIA_Addon_Samuel_Stronger(C_Info)
 	condition = DIA_Addon_Samuel_Stronger_Condition;
 	information = DIA_Addon_Samuel_Stronger_Info;
 	permanent = TRUE;
-	description = "Я хочу чего-нибудь покрепче!";
+	description = "I want something stronger!";
 };
 
 
@@ -328,31 +328,31 @@ func int DIA_Addon_Samuel_Stronger_Condition()
 
 func void DIA_Addon_Samuel_Stronger_Info()
 {
-	AI_Output(other,self,"DIA_Addon_Samuel_Stronger_15_00");	//Я хочу чего-нибудь покрепче!
+	AI_Output(other,self,"DIA_Addon_Samuel_Stronger_15_00");	//I want something stronger!
 	if(Samuel_Stronger_Varianz == FALSE)
 	{
-		AI_Output(self,other,"DIA_Addon_Samuel_Stronger_14_01");	//А, вижу родственную душу! Я и сам люблю экспериментировать.
-		AI_Output(self,other,"DIA_Addon_Samuel_Stronger_14_02");	//Хорошая выпивка должна быть чистой, крепкой, а глотку продирать, как жидкий огонь.
-		AI_Output(self,other,"DIA_Addon_Samuel_Stronger_14_03");	//Такое нечасто встречается. Но я слишком много болтаю, а ты хочешь выпить.
-		AI_Output(self,other,"DIA_Addon_Samuel_Stronger_14_04");	//Вот. Мой собственный рецепт. Тебе понравится. Я называю этот напиток 'Быстрая селедка'.
+		AI_Output(self,other,"DIA_Addon_Samuel_Stronger_14_01");	//Ah, a seeker! I'm always after new recipes myself.
+		AI_Output(self,other,"DIA_Addon_Samuel_Stronger_14_02");	//Decent booze should be clear and strong, and burn down your throat like liquid fire.
+		AI_Output(self,other,"DIA_Addon_Samuel_Stronger_14_03");	//You don't find that very often. But I'm talking too much. You want a drink!
+		AI_Output(self,other,"DIA_Addon_Samuel_Stronger_14_04");	//Here! My own recipe! How do you like it? I call it 'Hasty Herring'.
 		B_GiveInvItems(self,other,ItFo_Addon_SchnellerHering,1);
 		B_UseItem(other,ItFo_Addon_SchnellerHering);
-		AI_Output(other,self,"DIA_Addon_Samuel_Stronger_15_05");	//Впечатляет!
-		AI_Output(self,other,"DIA_Addon_Samuel_Stronger_14_06");	//(смеется) Это точно!
-		AI_Output(self,other,"DIA_Addon_Samuel_Stronger_14_07");	//А тебе не встречались рецепты напитков? Если встретятся, обязательно расскажи мне.
-		AI_Output(self,other,"DIA_Addon_Samuel_Stronger_14_08");	//Хочешь еще?
+		AI_Output(other,self,"DIA_Addon_Samuel_Stronger_15_05");	//Impressive!
+		AI_Output(self,other,"DIA_Addon_Samuel_Stronger_14_06");	//(laughs) You can say that again!
+		AI_Output(self,other,"DIA_Addon_Samuel_Stronger_14_07");	//You wouldn't happen to know a good recipe for booze yourself? If you do, you must tell me.
+		AI_Output(self,other,"DIA_Addon_Samuel_Stronger_14_08");	//Want another?
 		Samuel_Stronger_Varianz = TRUE;
 	}
 	else
 	{
-		AI_Output(self,other,"DIA_Addon_Samuel_Stronger_14_09");	//Что тебе приготовить?
+		AI_Output(self,other,"DIA_Addon_Samuel_Stronger_14_09");	//Name your poison.
 	};
 	B_BuildSamuelDrinksDialog();
 };
 
 func void B_Addon_Samuel_NoGold()
 {
-	AI_Output(self,other,"DIA_Addon_Samuel_NoGold_14_00");	//Нет золота - нет выпивки!
+	AI_Output(self,other,"DIA_Addon_Samuel_NoGold_14_00");	//No gold, no drink!
 };
 
 func void DIA_Addon_Samuel_Stronger_Back()
@@ -362,10 +362,10 @@ func void DIA_Addon_Samuel_Stronger_Back()
 
 func void DIA_Addon_Samuel_Stronger_SchnellerHering()
 {
-	AI_Output(other,self,"DIA_Addon_Samuel_Stronger_SchnellerHering_15_00");	//Дай мне 'Быструю селедку'.
+	AI_Output(other,self,"DIA_Addon_Samuel_Stronger_SchnellerHering_15_00");	//Give me some of your Hasty Herring.
 	if(B_GiveInvItems(other,self,ItMi_Gold,Value_SchnellerHering))
 	{
-		AI_Output(self,other,"DIa_Addon_Samuel_Stronger_SchnellerHering_14_01");	//Злой напиток. Но эффективный!
+		AI_Output(self,other,"DIa_Addon_Samuel_Stronger_SchnellerHering_14_01");	//Rather vile muck, but effective!
 		B_GiveInvItems(self,other,ItFo_Addon_SchnellerHering,1);
 	}
 	else
@@ -377,10 +377,10 @@ func void DIA_Addon_Samuel_Stronger_SchnellerHering()
 
 func void DIA_Addon_Samuel_Stronger_LousHammer()
 {
-	AI_Output(other,self,"DIA_Addon_Samuel_Stronger_LousHammer_15_00");	//Я хочу 'Молот Лу'!
+	AI_Output(other,self,"DIA_Addon_Samuel_Stronger_LousHammer_15_00");	//I want Lou's Hammer!
 	if(B_GiveInvItems(other,self,ItMi_Gold,Value_LousHammer))
 	{
-		AI_Output(self,other,"DIA_Addon_Samuel_Stronger_LousHammer_14_01");	//Отличное пойло! Наслаждайся!
+		AI_Output(self,other,"DIA_Addon_Samuel_Stronger_LousHammer_14_01");	//Great stuff! Put it down the hatch!
 		B_GiveInvItems(self,other,ItFo_Addon_LousHammer,1);
 	}
 	else
@@ -392,17 +392,17 @@ func void DIA_Addon_Samuel_Stronger_LousHammer()
 
 func void DIA_Addon_Samuel_Stronger_LousDoubleHammer()
 {
-	AI_Output(other,self,"DIA_Addon_Samuel_Stronger_LousDoubleHammer_15_00");	//(спокойно) Сделай мне двойной 'Молот'.
+	AI_Output(other,self,"DIA_Addon_Samuel_Stronger_LousDoubleHammer_15_00");	//(casually) Give me a double. A double Hammer.
 	if(B_GiveInvItems(other,self,ItMi_Gold,Value_SchlafHammer))
 	{
 		if(Samuel_DoppelHammer_Varianz == FALSE)
 		{
-			AI_Output(self,other,"DIA_Addon_Samuel_Stronger_LousDoubleHammer_14_01");	//Не делай глупостей, сынок. Очень надеюсь, что ты берешь это не для себя.
+			AI_Output(self,other,"DIA_Addon_Samuel_Stronger_LousDoubleHammer_14_01");	//Don't do anything you might regret, kid. I hope you don't want this for yourself.
 			Samuel_DoppelHammer_Varianz = TRUE;
 		}
 		else
 		{
-			AI_Output(self,other,"DIA_Addon_Samuel_Stronger_LousDoubleHammer_14_02");	//Да! Ничто так не укрепляет дух!
+			AI_Output(self,other,"DIA_Addon_Samuel_Stronger_LousDoubleHammer_14_02");	//(wildly) Yes! Nothing like it to restore your spirits!
 		};
 		B_GiveInvItems(self,other,ItFo_Addon_SchlafHammer,1);
 	}
@@ -421,7 +421,7 @@ instance DIA_Addon_Samuel_Trade(C_Info)
 	condition = DIA_Addon_Samuel_Trade_Condition;
 	information = DIA_Addon_Samuel_Trade_Info;
 	permanent = TRUE;
-	description = "Что у тебя еще есть?";
+	description = "What else have you got?";
 	trade = TRUE;
 };
 
@@ -436,8 +436,8 @@ func int DIA_Addon_Samuel_Trade_Condition()
 
 func void DIA_Addon_Samuel_Trade_Info()
 {
-	AI_Output(other,self,"DIA_Addon_Samuel_Trade_15_00");	//Что у тебя еще есть?
-	AI_Output(self,other,"DIA_Addon_Samuel_Trade_14_01");	//Я могу продать тебе все, что нужно пирату для жизни.
+	AI_Output(other,self,"DIA_Addon_Samuel_Trade_15_00");	//What else have you got?
+	AI_Output(self,other,"DIA_Addon_Samuel_Trade_14_01");	//I can get you anything a pirate needs in order to survive.
 	B_GiveTradeInv(self);
 	Trade_IsActive = TRUE;
 	B_RefreshInvItemToAmount(self,ItFo_Addon_Grog,15);
@@ -457,7 +457,7 @@ instance DIA_Addon_Samuel_News(C_Info)
 	condition = DIA_Addon_Samuel_News_Condition;
 	information = DIA_Addon_Samuel_News_Info;
 	permanent = TRUE;
-	description = "Что нового в лагере?";
+	description = "What's new in the camp?";
 };
 
 
@@ -468,32 +468,32 @@ func int DIA_Addon_Samuel_News_Condition()
 
 func void DIA_Addon_Samuel_News_Info()
 {
-	AI_Output(other,self,"DIA_Addon_Samuel_News_15_00");	//Что нового в лагере?
+	AI_Output(other,self,"DIA_Addon_Samuel_News_15_00");	//What's new in the camp?
 	if(Npc_IsDead(Francis) || (Francis_ausgeschissen == TRUE))
 	{
-		AI_Output(self,other,"DIA_Addon_Samuel_News_14_01");	//Фрэнсис получил по заслугам! Не могу даже описать, как это меня радует.
+		AI_Output(self,other,"DIA_Addon_Samuel_News_14_01");	//Francis got what was coming to him! I can't begin to tell you how that pleases me.
 		if(News_Francis_GotSome == FALSE)
 		{
-			AI_Output(self,other,"DIA_Addon_Samuel_News_14_02");	//А ты нормальный парень. Давай выпьем - я угощаю!
+			AI_Output(self,other,"DIA_Addon_Samuel_News_14_02");	//You're all right. Come on, let's have a drink - it's on me!
 			B_GiveInvItems(self,other,ItFo_Addon_Rum,1);
 			News_Francis_GotSome = TRUE;
 		};
 		if((GregIsBack == TRUE) && !Npc_IsDead(Greg))
 		{
-			AI_Output(self,other,"DIA_Addon_Samuel_News_14_03");	//И Грег наконец-то вернулся. Он потерял корабль, но, по крайней мере, восстановил порядок в лагере.
+			AI_Output(self,other,"DIA_Addon_Samuel_News_14_03");	//And Greg is finally back. He lost the ship, but at least he'll restore order to the camp.
 		};
 	}
 	else
 	{
 		if(!Npc_IsDead(Morgan))
 		{
-			AI_Output(self,other,"DIA_Addon_Samuel_News_14_04");	//С тех пор, как Грег уехал, ничего интересного не происходило. Морган и большинство парней целыми днями пьянствуют.
+			AI_Output(self,other,"DIA_Addon_Samuel_News_14_04");	//Nothing much has been happening here since Greg left. Morgan and most of his boys are just hanging around and boozing all day.
 		};
 		if(!Npc_IsDead(Henry))
 		{
-			AI_Output(self,other,"DIA_Addon_Samuel_News_14_05");	//Только Генри занимается делом. Он со своими людьми строит частокол.
+			AI_Output(self,other,"DIA_Addon_Samuel_News_14_05");	//The only one who does anything at all is Henry. He and his boys are building the palisade.
 		};
-		AI_Output(self,other,"DIA_Addon_Samuel_News_14_06");	//Пора бы уже капитану вернуться и дать Фрэнсису хорошего пинка под зад!
+		AI_Output(self,other,"DIA_Addon_Samuel_News_14_06");	//It's high time for Cap'n Greg to come back and give that Francis a good swift kick in the ass!
 	};
 };
 

@@ -1,7 +1,7 @@
 
 func void B_Isgaroth_BlessYou()
 {
-	AI_Output(self,other,"DIA_Isgaroth_EXIT_01_00");	//Пусть Иннос всегда освещает твой путь.
+	AI_Output(self,other,"DIA_Isgaroth_EXIT_01_00");	//May Innos watch over you always.
 };
 
 instance DIA_Isgaroth_EXIT(C_Info)
@@ -48,7 +48,7 @@ func int DIA_Isgaroth_Hello_Condition()
 
 func void DIA_Isgaroth_Hello_Info()
 {
-	AI_Output(self,other,"DIA_Isgaroth_Hello_01_00");	//Да пребудет с тобой Иннос. Что я могу сделать для тебя, странник?
+	AI_Output(self,other,"DIA_Isgaroth_Hello_01_00");	//Innos be with you. What can I do for you, wanderer?
 };
 
 
@@ -59,7 +59,7 @@ instance DIA_Isgaroth_Segen(C_Info)
 	condition = DIA_Isgaroth_Segen_Condition;
 	information = DIA_Isgaroth_Segen_Info;
 	permanent = TRUE;
-	description = "Благослови меня!";
+	description = "Bless me!";
 };
 
 
@@ -73,11 +73,11 @@ func int DIA_Isgaroth_Segen_Condition()
 
 func void DIA_Isgaroth_Segen_Info()
 {
-	AI_Output(other,self,"DIA_Isgaroth_Segen_15_00");	//Благослови меня!
-	AI_Output(self,other,"DIA_Isgaroth_Segen_01_01");	//Благословляю тебя во имя Инноса. Пусть огонь Всевышнего горит в твоем сердце и дает тебе силы жить согласно его заветам.
+	AI_Output(other,self,"DIA_Isgaroth_Segen_15_00");	//Bless me!
+	AI_Output(self,other,"DIA_Isgaroth_Segen_01_01");	//I bless you in the name of Innos. May the Lord's fire burn in your heart and give you the strength to act according to his justice.
 	if((MIS_Thorben_GetBlessings == LOG_RUNNING) && !C_GotAnyInnosBlessing())
 	{
-		B_LogEntry(TOPIC_Thorben,"Маг Огня Исгарот благословил меня.");
+		B_LogEntry(TOPIC_Thorben,"Isgaroth the Fire Magician has given me his blessing.");
 	};
 	Isgaroth_Blessing = TRUE;
 };
@@ -89,7 +89,7 @@ instance DIA_Isgaroth_Wolf(C_Info)
 	nr = 2;
 	condition = DIA_Isgaroth_Wolf_Condition;
 	information = DIA_Isgaroth_Wolf_Info;
-	description = "Меня послал Сержио. Он поручил мне свои обязанности. Что нужно сделать?";
+	description = "Sergio sent me ...";
 };
 
 
@@ -103,8 +103,8 @@ func int DIA_Isgaroth_Wolf_Condition()
 
 func void DIA_Isgaroth_Wolf_Info()
 {
-	AI_Output(other,self,"DIA_Isgaroth_Wolf_15_00");	//Меня послал Сержио. Он поручил мне свои обязанности. Что нужно сделать?
-	AI_Output(self,other,"DIA_Isgaroth_Wolf_01_01");	//Здесь недавно появился черный волк. Найди его и убей.
+	AI_Output(other,self,"DIA_Isgaroth_Wolf_15_00");	//Sergio sent me. I have taken over his task. So, what is it?
+	AI_Output(self,other,"DIA_Isgaroth_Wolf_01_01");	//A dark wolf has been roaming the area recently. Track it down and kill it.
 	B_LogEntry(TOPIC_IsgarothWolf,"Около алтаря бродит черный волк. Я должен найти его и убить.");
 };
 
@@ -115,7 +115,7 @@ instance DIA_Isgaroth_tot(C_Info)
 	nr = 2;
 	condition = DIA_Isgaroth_tot_Condition;
 	information = DIA_Isgaroth_tot_Info;
-	description = "Я убил волка.";
+	description = "I have killed the wolf.";
 };
 
 
@@ -132,10 +132,10 @@ func int DIA_Isgaroth_tot_Condition()
 
 func void DIA_Isgaroth_tot_Info()
 {
-	AI_Output(other,self,"DIA_Isgaroth_tot_15_00");	//Я убил волка.
+	AI_Output(other,self,"DIA_Isgaroth_tot_15_00");	//I have killed the wolf.
 	if(other.guild == GIL_NOV)
 	{
-		AI_Output(self,other,"DIA_Isgaroth_tot_01_01");	//Хорошая работа, послушник. Ты мужественный человек. А теперь возвращайся в монастырь и принимайся за свои обязанности.
+		AI_Output(self,other,"DIA_Isgaroth_tot_01_01");	//Good work, novice. You are a brave man. But now return to the monastery and go about your duties.
 	}
 	else
 	{
@@ -154,7 +154,7 @@ instance DIA_Isgaroth_Job(C_Info)
 	nr = 4;
 	condition = DIA_Isgaroth_Job_Condition;
 	information = DIA_Isgaroth_Job_Info;
-	description = "Что ты делаешь здесь?";
+	description = "What are you doing here?";
 };
 
 
@@ -165,14 +165,14 @@ func int DIA_Isgaroth_Job_Condition()
 
 func void DIA_Isgaroth_Job_Info()
 {
-	AI_Output(other,self,"DIA_Isgaroth_Job_15_00");	//Что ты делаешь здесь?
+	AI_Output(other,self,"DIA_Isgaroth_Job_15_00");	//What are you doing here?
 	if((other.guild != GIL_KDF) && (other.guild != GIL_NOV))
 	{
-		AI_Output(self,other,"DIA_Isgaroth_Job_01_01");	//Я маг Огня. Жрец нашего бога Инноса.
-		AI_Output(self,other,"DIA_Isgaroth_Job_01_02");	//Этот алтарь посвящен ЕМУ, высшему богу, создателю огня и верховному судье.
+		AI_Output(self,other,"DIA_Isgaroth_Job_01_01");	//I am a Magician of Fire. A priest of our god Innos.
+		AI_Output(self,other,"DIA_Isgaroth_Job_01_02");	//This shrine is consecrated to HIM, the highest god, the creator of the fire and lord of justice.
 	};
-	AI_Output(self,other,"DIA_Isgaroth_Job_01_03");	//Ко мне приходят люди, чтобы помолиться Инносу и получить благословение.
-	AI_Output(self,other,"DIA_Isgaroth_Job_01_04");	//А за небольшое пожертвование ты можешь получить от меня много полезного.
+	AI_Output(self,other,"DIA_Isgaroth_Job_01_03");	//People come to me in order to pray to Innos and be blessed.
+	AI_Output(self,other,"DIA_Isgaroth_Job_01_04");	//And for a small donation, you can get many useful things from me.
 	Log_CreateTopic(TOPIC_KlosterTrader,LOG_NOTE);
 	B_LogEntry(TOPIC_KlosterTrader,"Мастер Исгарот продает полезные магические предметы в часовне неподалеку от монастыря.");
 };
@@ -200,7 +200,7 @@ func int DIA_Isgaroth_Trade_Condition()
 
 func void DIA_Isgaroth_Trade_Info()
 {
-	AI_Output(other,self,"DIA_Isgaroth_Trade_15_00");	//Покажи мне свои товары.
+	AI_Output(other,self,"DIA_Isgaroth_Trade_15_00");	//Show me your wares.
 	B_GiveTradeInv(self);
 	Trade_IsActive = TRUE;
 };
@@ -223,7 +223,7 @@ instance DIA_Isgaroth_Kloster(C_Info)
 	nr = 3;
 	condition = DIA_Isgaroth_Kloster_Condition;
 	information = DIA_Isgaroth_Kloster_Info;
-	description = "Куда ведет эта дорога?";
+	description = "Where will this path take me?";
 };
 
 
@@ -237,17 +237,17 @@ func int DIA_Isgaroth_Kloster_Condition()
 
 func void DIA_Isgaroth_Kloster_Info()
 {
-	AI_Output(other,self,"DIA_Isgaroth_Kloster_15_00");	//Куда ведет эта дорога?
-	AI_Output(self,other,"DIA_Isgaroth_Kloster_01_01");	//Эта дорога ведет в монастырь Магов Огня. Однако вход в него разрешен только слугам Инноса.
+	AI_Output(other,self,"DIA_Isgaroth_Kloster_15_00");	//Where will this path take me?
+	AI_Output(self,other,"DIA_Isgaroth_Kloster_01_01");	//The path leads to the monastery of the Magicians of Fire. However, access is permitted only to the servants of Innos.
 	if(other.guild == GIL_NONE)
 	{
-		AI_Output(self,other,"DIA_Isgaroth_Kloster_01_02");	//Если ты хочешь стать послушником монастыря, ты должен принести овцу и...
+		AI_Output(self,other,"DIA_Isgaroth_Kloster_01_02");	//And if you want to be accepted as a novice in the monastery, you must bring a sheep and...
 		B_Say_Gold(self,other,Summe_Kloster);
 		B_KlosterTributInfo();
 	}
 	else
 	{
-		AI_Output(self,other,"DIA_Isgaroth_Kloster_01_03");	//Так как ты уже решил присоединиться к другой группе, вход для тебя закрыт.
+		AI_Output(self,other,"DIA_Isgaroth_Kloster_01_03");	//Since you have already chosen to join another group, entrance will be denied you.
 	};
 };
 
@@ -259,7 +259,7 @@ instance DIA_Isgaroth_Vatras(C_Info)
 	condition = DIA_Isgaroth_Vatras_Condition;
 	information = DIA_Isgaroth_Vatras_Info;
 	permanent = TRUE;
-	description = "Я несу сообщение от Ватраса.";
+	description = "I carry a message from Vatras.";
 };
 
 
@@ -280,16 +280,16 @@ func int DIA_Isgaroth_Vatras_Condition()
 
 func void DIA_Isgaroth_Vatras_Info()
 {
-	AI_Output(other,self,"DIA_ISgaroth_Vatras_15_00");	//Я несу сообщение от Ватраса.
-	AI_Output(self,other,"DIA_Isgaroth_Vatras_01_01");	//Что это за сообщение?
-	AI_Output(other,self,"DIA_Isgaroth_Vatras_15_02");	//Это письмо, вот.
+	AI_Output(other,self,"DIA_ISgaroth_Vatras_15_00");	//I carry a message from Vatras.
+	AI_Output(self,other,"DIA_Isgaroth_Vatras_01_01");	//What is this message?
+	AI_Output(other,self,"DIA_Isgaroth_Vatras_15_02");	//It's a letter. Here.
 	if(Npc_HasItems(other,ItWr_VatrasMessage))
 	{
 		B_GiveInvItems(other,self,ItWr_VatrasMessage,1);
 		Npc_RemoveInvItem(self,ItWr_VatrasMessage);
 		B_ReadFakeItem(self,other,FakeScroll,1);
-		AI_Output(self,other,"DIA_Isgaroth_Vatras_01_03");	//Хорошо, ты можешь сказать Ватрасу, что я получил его сообщение.
-		AI_Output(self,other,"DIA_Isgaroth_Vatras_01_04");	//Возьми эти зелья в качестве награды за свое служение, они наверняка пригодятся тебе.
+		AI_Output(self,other,"DIA_Isgaroth_Vatras_01_03");	//Good, you can tell Vatras that I have received the message.
+		AI_Output(self,other,"DIA_Isgaroth_Vatras_01_04");	//Take these potions as a reward for your service, they will surely be of use to you.
 		CreateInvItems(self,ItPo_Health_02,2);
 		B_GiveInvItems(self,other,ItPo_Health_02,2);
 		B_GivePlayerXP(XP_Ambient * 2);
@@ -299,8 +299,8 @@ func void DIA_Isgaroth_Vatras_Info()
 		B_GiveInvItems(other,self,ItWr_VatrasMessage_Open,1);
 		Npc_RemoveInvItem(self,ItWr_VatrasMessage_Open);
 		B_ReadFakeItem(self,other,FakeScroll,1);
-		AI_Output(self,other,"DIA_Isgaroth_Vatras_01_05");	//Печать сломана. О чем ты думал, идиот!
-		AI_Output(self,other,"DIA_Isgaroth_Vatras_01_06");	//Иди и скажи Ватрасу, что я получил его сообщение.
+		AI_Output(self,other,"DIA_Isgaroth_Vatras_01_05");	//The seal is broken. What were you thinking, you fool!
+		AI_Output(self,other,"DIA_Isgaroth_Vatras_01_06");	//Go and tell Vatras that I have received his message.
 		B_EquipTrader(self);
 		AI_StopProcessInfos(self);
 	};

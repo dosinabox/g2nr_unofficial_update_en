@@ -28,7 +28,7 @@ instance DIA_Addon_Wache_01_Hi(C_Info)
 	condition = DIA_Addon_Wache_01_Hi_Condition;
 	information = DIA_Addon_Wache_01_Hi_Info;
 	permanent = TRUE;
-	description = "Все в порядке?";
+	description = "Everything all right?";
 };
 
 
@@ -39,8 +39,8 @@ func int DIA_Addon_Wache_01_Hi_Condition()
 
 func void DIA_Addon_Wache_01_Hi_Info()
 {
-	AI_Output(other,self,"DIA_Addon_Wache_01_Hi_15_00");	//Все в порядке?
-	AI_Output(self,other,"DIA_Addon_Wache_01_Hi_04_01");	//Только коснись Эстебана - и я порублю тебя на кусочки.
+	AI_Output(other,self,"DIA_Addon_Wache_01_Hi_15_00");	//Everything all right?
+	AI_Output(self,other,"DIA_Addon_Wache_01_Hi_04_01");	//Touch Esteban and I'll chop you to pieces.
 	AI_StopProcessInfos(self);
 };
 

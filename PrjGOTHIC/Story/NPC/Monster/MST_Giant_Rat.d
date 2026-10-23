@@ -45,7 +45,7 @@ instance Giant_Rat(Mst_Default_Giant_Rat)
 
 instance YGiant_Rat(Mst_Default_Giant_Rat)
 {
-	name[0] = "Молодая гигантская крыса";
+	name[0] = "Young Giant Rat";
 	level = 2;
 	attribute[ATR_STRENGTH] = 5;
 	attribute[ATR_DEXTERITY] = 5;

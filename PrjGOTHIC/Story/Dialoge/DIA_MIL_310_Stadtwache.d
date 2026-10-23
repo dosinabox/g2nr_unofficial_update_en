@@ -92,7 +92,7 @@ func void DIA_MIL_310_Stadtwache_FirstWarn_Info()
 			{
 				Log_CreateTopic(TOPIC_City,LOG_MISSION);
 				Log_SetTopicStatus(TOPIC_City,LOG_RUNNING);
-				B_LogEntry(TOPIC_City,"Чтобы стражники позволили мне войти в город, я должен выглядеть так, как будто у меня есть деньги. Ну, или я должен найти какой-нибудь другой способ.");
+				B_LogEntry(TOPIC_City,"For the gate guards to let me into the city, I have to look like I've got money. Either that, or I must find another way.");
 			};
 		}
 		else if(VisibleGuild(other) == GIL_BAU)

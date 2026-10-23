@@ -43,15 +43,15 @@ func void DIA_Gunnar_GuildComment_Info()
 {
 	if((other.guild == GIL_SLD) || (other.guild == GIL_DJG))
 	{
-		AI_Output(self,other,"DIA_Gunnar_Hallo_10_04");	//Так ты теперь тоже наемник, хм?
+		AI_Output(self,other,"DIA_Gunnar_Hallo_10_04");	//So you're a mercenary now too, hm?
 	}
 	else if((other.guild == GIL_NOV) || (other.guild == GIL_KDF))
 	{
-		AI_Output(self,other,"DIA_Gunnar_Hallo_10_05");	//Да пребудет с тобой Иннос!
+		AI_Output(self,other,"DIA_Gunnar_Hallo_10_05");	//Innos be with you!
 	}
 	else if((other.guild == GIL_MIL) || (other.guild == GIL_PAL))
 	{
-		AI_Output(self,other,"DIA_Gunnar_Hallo_10_06");	//Людей из города здесь не жалуют.
+		AI_Output(self,other,"DIA_Gunnar_Hallo_10_06");	//People from the city aren't welcome here.
 	};
 };
 
@@ -66,7 +66,7 @@ instance DIA_Gunnar_Hallo(C_Info)
 	condition = DIA_Gunnar_Hallo_Condition;
 	information = DIA_Gunnar_Hallo_Info;
 	permanent = TRUE;
-	description = "Как дела?";
+	description = "What's up?";
 };
 
 
@@ -77,17 +77,17 @@ func int DIA_Gunnar_Hallo_Condition()
 
 func void DIA_Gunnar_Hallo_Info()
 {
-	AI_Output(other,self,"DIA_Gunnar_Hallo_15_00");	//Как дела?
+	AI_Output(other,self,"DIA_Gunnar_Hallo_15_00");	//What's up?
 	if((other.guild != GIL_SLD) && (other.guild != GIL_DJG) && (Gunnar_ToldAboutSLD == FALSE))
 	{
-		AI_Output(self,other,"DIA_Gunnar_Hallo_10_01");	//С тех пор, как Онар объявил, что набирает наемников, здесь все кишит бандитами.
-		AI_Output(self,other,"DIA_Gunnar_Hallo_10_02");	//Весь сброд, у которого раньше не хватало мужества выйти из леса, теперь собрался здесь.
-		AI_Output(self,other,"DIA_Gunnar_Hallo_10_03");	//Эти ублюдки приходят отовсюду...
+		AI_Output(self,other,"DIA_Gunnar_Hallo_10_01");	//Since Onar announced he was hiring mercenaries, the court has been overflowing with nothing but rogues.
+		AI_Output(self,other,"DIA_Gunnar_Hallo_10_02");	//All the rabble who didn't have the guts to come out of the woods before are here now.
+		AI_Output(self,other,"DIA_Gunnar_Hallo_10_03");	//The bastards really came from everywhere...
 		Gunnar_ToldAboutSLD = TRUE;
 	}
 	else
 	{
-		AI_Output(self,other,"DIA_Gunnar_Hallo_10_03_add");	//Времена настали суровые...
+		AI_Output(self,other,"DIA_Gunnar_Hallo_10_03_add");	//Times are tough...
 	};
 	Gunnar_HalloGesagt = TRUE;
 };
@@ -99,7 +99,7 @@ instance DIA_Gunnar_Everywhere(C_Info)
 	nr = 2;
 	condition = DIA_Gunnar_Everywhere_Condition;
 	information = DIA_Gunnar_Everywhere_Info;
-	description = "Наемники приходят отовсюду?";
+	description = "The mercenaries came from everywhere?";
 };
 
 
@@ -123,15 +123,15 @@ func void DIA_Gunnar_Everywhere_Info()
 {
 	if(Gunnar_ToldAboutSLD == TRUE)
 	{
-		AI_Output(other,self,"DIA_Gunnar_Everywhere_15_00");	//Наемники приходят отовсюду?
+		AI_Output(other,self,"DIA_Gunnar_Everywhere_15_00");	//The mercenaries came from everywhere?
 	}
 	else
 	{
 		DIA_Common_TellMeAboutSLD();
 	};
-	AI_Output(self,other,"DIA_Gunnar_Everywhere_10_01");	//Большинство из них пришло из колонии.
-	AI_Output(self,other,"DIA_Gunnar_Everywhere_10_02");	//И еще одна группа наемников пришла с юга. Там они, вероятно, охотились на орков.
-	AI_Output(self,other,"DIA_Gunnar_Everywhere_10_03");	//И я готов поклясться, что несколько бандитов с гор тоже пришли сюда, чтобы получить бесплатную еду!
+	AI_Output(self,other,"DIA_Gunnar_Everywhere_10_01");	//Most of them came from the penal colony.
+	AI_Output(self,other,"DIA_Gunnar_Everywhere_10_02");	//Another group of mercenaries came from the south, where they were probably hunting orcs.
+	AI_Output(self,other,"DIA_Gunnar_Everywhere_10_03");	//And I bet that a few bandits from the mountains have shown up as well by now to get a free meal!
 };
 
 
@@ -141,7 +141,7 @@ instance DIA_Gunnar_South(C_Info)
 	nr = 3;
 	condition = DIA_Gunnar_South_Condition;
 	information = DIA_Gunnar_South_Info;
-	description = "Что ты знаешь о наемниках с юга?";
+	description = "What do you know about the mercenaries from the south?";
 };
 
 
@@ -155,9 +155,9 @@ func int DIA_Gunnar_South_Condition()
 
 func void DIA_Gunnar_South_Info()
 {
-	AI_Output(other,self,"DIA_Gunnar_South_15_00");	//Что ты знаешь о наемниках с юга?
-	AI_Output(self,other,"DIA_Gunnar_South_10_01");	//Немногое. Насколько мне известно, они охотились там на орков.
-	AI_Output(self,other,"DIA_Gunnar_South_10_02");	//Их босс - Сильвио. Буллко, Сентенза, Рауль и еще несколько парней работают на него...
+	AI_Output(other,self,"DIA_Gunnar_South_15_00");	//What do you know about the mercenaries from the south?
+	AI_Output(self,other,"DIA_Gunnar_South_10_01");	//Not much. So far as I know, they were hunting orcs there.
+	AI_Output(self,other,"DIA_Gunnar_South_10_02");	//Sylvio is their boss. Bullco, Sentenza, Raoul and a few others work for him...
 };
 
 
@@ -167,7 +167,7 @@ instance DIA_Gunnar_Colony(C_Info)
 	nr = 4;
 	condition = DIA_Gunnar_Colony_Condition;
 	information = DIA_Gunnar_Colony_Info;
-	description = "А кто пришел из колонии?";
+	description = "Which one of them came from the colony?";
 };
 
 
@@ -181,8 +181,8 @@ func int DIA_Gunnar_Colony_Condition()
 
 func void DIA_Gunnar_Colony_Info()
 {
-	AI_Output(other,self,"DIA_Gunnar_Colony_15_00");	//А кто пришел из колонии?
-	AI_Output(self,other,"DIA_Gunnar_Colony_10_01");	//Ли и его люди. Торлоф, Корд, Джарвис, Вольф и кое-кто еще.
+	AI_Output(other,self,"DIA_Gunnar_Colony_15_00");	//Which one of them came from the colony?
+	AI_Output(self,other,"DIA_Gunnar_Colony_10_01");	//Lee and his people. Torlof, Cord, Jarvis, Wolf and whoever else.
 };
 
 
@@ -192,7 +192,7 @@ instance DIA_Gunnar_Bandits(C_Info)
 	nr = 5;
 	condition = DIA_Gunnar_Bandits_Condition;
 	information = DIA_Gunnar_Bandits_Info;
-	description = "А что это за бандиты, о которых ты говоришь?";
+	description = "What bandits were you talking about?";
 };
 
 
@@ -206,10 +206,10 @@ func int DIA_Gunnar_Bandits_Condition()
 
 func void DIA_Gunnar_Bandits_Info()
 {
-	AI_Output(other,self,"DIA_Gunnar_Bandits_15_00");	//А что это за бандиты, о которых ты говоришь?
-	AI_Output(self,other,"DIA_Gunnar_Bandits_10_01");	//А, это я просто так. Если честно, я не совсем уверен в этом.
-	AI_Output(self,other,"DIA_Gunnar_Bandits_10_02");	//К югу от этой долины находятся горы с заброшенными шахтами. Там прячутся какие-то бандиты.
-	AI_Output(self,other,"DIA_Gunnar_Bandits_10_03");	//Они тоже каторжники из колонии, как и большинство наемников здесь.
-	AI_Output(self,other,"DIA_Gunnar_Bandits_10_04");	//Единственная разница - что там совсем отъявленные головорезы. Они убивают всех, кто подходит слишком близко.
+	AI_Output(other,self,"DIA_Gunnar_Bandits_15_00");	//What bandits were you talking about?
+	AI_Output(self,other,"DIA_Gunnar_Bandits_10_01");	//Ah, I'm just blabbering. I'm not really sure about it.
+	AI_Output(self,other,"DIA_Gunnar_Bandits_10_02");	//There are mountains with abandoned mines south of the valley. Some bandits are hiding up there.
+	AI_Output(self,other,"DIA_Gunnar_Bandits_10_03");	//They are also convicts from the colony, just like most of the mercenaries in this court.
+	AI_Output(self,other,"DIA_Gunnar_Bandits_10_04");	//The only difference is that they're even worse scum. They kill anyone who gets too close.
 };
 

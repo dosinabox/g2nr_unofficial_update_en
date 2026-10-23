@@ -38,10 +38,10 @@ func int DIA_Addon_10031_Wache_Scatty_Condition()
 
 func void DIA_Addon_10031_Wache_Scatty_Info()
 {
-	AI_Output(self,other,"DIA_Addon_BDT_10031_Wache_Scatty_06_00");	//Эй, хочешь пойти поработать? Тогда не забудь закупиться у Скатти.
-	AI_Output(other,self,"DIA_Addon_BDT_10031_Wache_Scatty_15_01");	//А что мне нужно?
-	AI_Output(self,other,"DIA_Addon_BDT_10031_Wache_Scatty_06_02");	//Ну, по крайней мере, кирка. И немного еды тоже не помешает.
-	AI_Output(self,other,"DIA_Addon_BDT_10031_Wache_Scatty_06_03");	//Или, скажем, лечебные зелья. Внизу встречаются краулеры.
+	AI_Output(self,other,"DIA_Addon_BDT_10031_Wache_Scatty_06_00");	//Hey, do you want to go digging? Then don't forget to stock up with Scatty.
+	AI_Output(other,self,"DIA_Addon_BDT_10031_Wache_Scatty_15_01");	//What do I need then?
+	AI_Output(self,other,"DIA_Addon_BDT_10031_Wache_Scatty_06_02");	//Well, at the very least a pickaxe. And some provisions can't hurt.
+	AI_Output(self,other,"DIA_Addon_BDT_10031_Wache_Scatty_06_03");	//Or how 'bout some healing potions? There are minecrawlers down there.
 	AI_StopProcessInfos(self);
 };
 
@@ -55,7 +55,7 @@ instance DIA_Addon_BDT_10031_Wache_Hi(C_Info)
 	condition = DIA_Addon_10031_Wache_Hi_Condition;
 	information = DIA_Addon_10031_Wache_Hi_Info;
 	permanent = TRUE;
-	description = "Все в порядке?";
+	description = "Everything all right?";
 };
 
 
@@ -66,16 +66,16 @@ func int DIA_Addon_10031_Wache_Hi_Condition()
 
 func void DIA_Addon_10031_Wache_Hi_Info()
 {
-	AI_Output(other,self,"DIA_Addon_BDT_10031_Wache_Hi_15_00");	//Все в порядке?
+	AI_Output(other,self,"DIA_Addon_BDT_10031_Wache_Hi_15_00");	//Everything all right?
 	if((Sklaven_Flucht == TRUE) && (BDT_10031_Joker == FALSE))
 	{
-		AI_Output(self,other,"DIA_Addon_BDT_10031_Wache_Hi_06_01");	//О, приятель. Рабы, видно, очень спешили.
-		AI_Output(self,other,"DIA_Addon_BDT_10031_Wache_Hi_06_02");	//Когда они услышали, что они свободны, они побежали, как кролики!
+		AI_Output(self,other,"DIA_Addon_BDT_10031_Wache_Hi_06_01");	//Boy, oh boy. The slaves sure were in a hurry.
+		AI_Output(self,other,"DIA_Addon_BDT_10031_Wache_Hi_06_02");	//When they heard they were free, they ran like rabbits!
 		BDT_10031_Joker = TRUE;
 	}
 	else
 	{
-		AI_Output(self,other,"DIA_Addon_BDT_10031_Wache_Hi_06_03");	//Да. Так что не создавай никому проблем, и все у тебя будет в порядке.
+		AI_Output(self,other,"DIA_Addon_BDT_10031_Wache_Hi_06_03");	//Yeah. So, don't make any trouble and everything will be all right.
 	};
 };
 

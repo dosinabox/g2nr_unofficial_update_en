@@ -20,8 +20,8 @@ instance MENU_MAIN(C_MENU_DEF)
 instance MENUITEM_MAIN_NEWGAME(C_MENU_ITEM_DEF)
 {
 	backpic = MENU_ITEM_BACK_PIC;
-	text[0] = "Новая игра";
-	text[1] = "Начать новое приключение";
+	text[0] = "New Game";
+	text[1] = "Start a new adventure";
 	posx = 0;
 	posy = MENU_MAIN_START_Y;
 	dimx = MENU_MAIN_DX;
@@ -34,8 +34,8 @@ instance MENUITEM_MAIN_NEWGAME(C_MENU_ITEM_DEF)
 instance MENUITEM_MAIN_SAVEGAME_LOAD(C_MENU_ITEM_DEF)
 {
 	backpic = MENU_ITEM_BACK_PIC;
-	text[0] = "Загрузка игры";
-	text[1] = "Продолжить сохраненную игру";
+	text[0] = "Load Game";
+	text[1] = "Continue a saved game";
 	posx = 0;
 	posy = MENU_MAIN_START_Y + MENU_MAIN_STEP_Y;
 	dimx = MENU_MAIN_DX;
@@ -48,8 +48,8 @@ instance MENUITEM_MAIN_SAVEGAME_LOAD(C_MENU_ITEM_DEF)
 instance MENUITEM_MAIN_SAVEGAME_SAVE(C_MENU_ITEM_DEF)
 {
 	backpic = MENU_ITEM_BACK_PIC;
-	text[0] = "Сохранение игры";
-	text[1] = "Сохранение текущей игры";
+	text[0] = "Save Game";
+	text[1] = "Save the current game";
 	posx = 0;
 	posy = MENU_MAIN_START_Y + (MENU_MAIN_STEP_Y * 2);
 	dimx = MENU_MAIN_DX;
@@ -62,8 +62,8 @@ instance MENUITEM_MAIN_SAVEGAME_SAVE(C_MENU_ITEM_DEF)
 instance MENUITEM_MAIN_RESUME(C_MENU_ITEM_DEF)
 {
 	backpic = MENU_ITEM_BACK_PIC;
-	text[0] = "Продолжить";
-	text[1] = "Продолжить текущую игру";
+	text[0] = "Resume";
+	text[1] = "Resume the current game";
 	posx = 0;
 	posy = MENU_MAIN_START_Y + (MENU_MAIN_STEP_Y * 3);
 	dimx = MENU_MAIN_DX;
@@ -75,8 +75,8 @@ instance MENUITEM_MAIN_RESUME(C_MENU_ITEM_DEF)
 instance MENUITEM_MAIN_OPTIONS(C_MENU_ITEM_DEF)
 {
 	backpic = MENU_ITEM_BACK_PIC;
-	text[0] = "Опции";
-	text[1] = "Опции графики, звука и игры";
+	text[0] = "Options";
+	text[1] = "Game, video, audio settings";
 	posx = 0;
 	posy = MENU_MAIN_START_Y + (MENU_MAIN_STEP_Y * 4);
 	dimx = MENU_MAIN_DX;
@@ -89,8 +89,8 @@ instance MENUITEM_MAIN_OPTIONS(C_MENU_ITEM_DEF)
 instance MENUITEM_MAIN_INTRO(C_MENU_ITEM_DEF)
 {
 	backpic = MENU_ITEM_BACK_PIC;
-	text[0] = "Заставка";
-	text[1] = "Проиграть начальный ролик";
+	text[0] = "Play Intro";
+	text[1] = "Play introduction sequence";
 	posx = 0;
 	posy = MENU_MAIN_START_Y + (MENU_MAIN_STEP_Y * 5);
 	dimx = MENU_MAIN_DX;
@@ -103,8 +103,8 @@ instance MENUITEM_MAIN_INTRO(C_MENU_ITEM_DEF)
 instance MENUITEM_MAIN_CREDITS(C_MENU_ITEM_DEF)
 {
 	backpic = MENU_ITEM_BACK_PIC;
-	text[0] = "Титры";
-	text[1] = "Разработчики игры";
+	text[0] = "Credits";
+	text[1] = "Credits";
 	posx = 0;
 	posy = MENU_MAIN_START_Y + (MENU_MAIN_STEP_Y * 6);
 	dimx = MENU_MAIN_DX;
@@ -117,8 +117,8 @@ instance MENUITEM_MAIN_CREDITS(C_MENU_ITEM_DEF)
 instance MENUITEM_MAIN_EXIT(C_MENU_ITEM_DEF)
 {
 	backpic = MENU_ITEM_BACK_PIC;
-	text[0] = "Выйти из игры";
-	text[1] = "Выйти из Gothic II";
+	text[0] = "Quit Game";
+	text[1] = "Leave the world of Gothic II";
 	posx = 0;
 	posy = MENU_MAIN_START_Y + (MENU_MAIN_STEP_Y * 7);
 	dimx = MENU_MAIN_DX;

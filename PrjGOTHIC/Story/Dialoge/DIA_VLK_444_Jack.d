@@ -30,9 +30,9 @@ func int DIA_Jack_GREET_Condition()
 
 func void DIA_Jack_GREET_Info()
 {
-	AI_Output(self,other,"DIA_Jack_GREET_14_00");	//Привет, сухопутная крыса, похоже, ты сейчас на мели.
-	AI_Output(self,other,"DIA_Jack_GREET_14_01");	//У тебя жабры какие-то бледные.
-	AI_Output(self,other,"DIA_Jack_GREET_14_02");	//Не бери в голову, парень. Все, что тебе нужно - это крепкий морской бриз.
+	AI_Output(self,other,"DIA_Jack_GREET_14_00");	//Ahoy, you landlubber, looks like you're stranded here.
+	AI_Output(self,other,"DIA_Jack_GREET_14_01");	//You look a bit pale around the gills.
+	AI_Output(self,other,"DIA_Jack_GREET_14_02");	//Never mind, my lad. All you need is a good stiff sea breeze.
 };
 
 
@@ -42,7 +42,7 @@ instance DIA_Jack_Job(C_Info)
 	nr = 5;
 	condition = DIA_Jack_Job_Condition;
 	information = DIA_Jack_Job_Info;
-	description = "Что ты делаешь здесь?";
+	description = "What are you doing here?";
 };
 
 
@@ -56,20 +56,20 @@ func int DIA_Jack_Job_Condition()
 
 func void DIA_Jack_Job_Info()
 {
-	AI_Output(other,self,"DIA_Jack_Job_15_00");	//Что ты делаешь здесь?
-	AI_Output(self,other,"DIA_Jack_Job_14_01");	//Когда я был еще юношей, я отправился странствовать по морям, и пережил много сильных штормов.
-	AI_Output(self,other,"DIA_Jack_Job_14_02");	//Но много лет назад я осел здесь, и с тех пор работал смотрителем маяка Хориниса.
-	AI_Output(self,other,"DIA_Jack_Job_14_03");	//В этом нет ничего сложного. Совсем. Но этот старый маяк стал мне родным домом.
-	AI_Output(self,other,"DIA_Jack_Job_14_04");	//Но я так давно уже не был в нем.
-	AI_Output(other,self,"DIA_Jack_Job_15_05");	//Почему?
-	AI_Output(self,other,"DIA_Jack_Job_14_06");	//С тех пор, как эти подонки захватили мой маяк, я не осмеливаюсь подойти к нему ближе, чем на двадцать футов. Это очень плохие люди.
-	AI_Output(self,other,"DIA_Jack_Job_14_07");	//Они преступники из Долины Рудников, понимаешь?
-	AI_Output(self,other,"DIA_Jack_Job_14_08");	//По другую сторону гор раздался оглушительный взрыв, а затем они налетели на эту землю как мухи на дерьмо. Теперь они скрываются здесь повсюду - даже на моем маяке.
-	AI_Output(self,other,"DIA_Jack_Job_14_09");	//Я думаю, они поджидают корабль, на котором могли бы уплыть.
-	AI_Output(self,other,"DIA_Jack_Job_14_10");	//Ха! Пусть плывут куда хотят. Тогда, по крайней мере, они уберутся с моего маяка.
+	AI_Output(other,self,"DIA_Jack_Job_15_00");	//What are you doing here?
+	AI_Output(self,other,"DIA_Jack_Job_14_01");	//Back when I was a young man, I went to sea and rode through many a big storm.
+	AI_Output(self,other,"DIA_Jack_Job_14_02");	//Many years ago, I settled here and took care of the Khorinis lighthouse for a long time.
+	AI_Output(self,other,"DIA_Jack_Job_14_03");	//No big deal. Not at all. But that old tower came closest to what I would call a home.
+	AI_Output(self,other,"DIA_Jack_Job_14_04");	//I haven't been up there in ages.
+	AI_Output(other,self,"DIA_Jack_Job_15_05");	//Why not?
+	AI_Output(self,other,"DIA_Jack_Job_14_06");	//Ever since those scallywags took over my lighthouse, I haven't dared get closer to it than twenty feet. Really bad rabble, that.
+	AI_Output(self,other,"DIA_Jack_Job_14_07");	//They're criminals from the Valley of Mines, you know.
+	AI_Output(self,other,"DIA_Jack_Job_14_08");	//There was this big bang on the other side of the mountains, and then they swarmed all over the land like flies. Now they're hiding out everywhere - even in my lighthouse.
+	AI_Output(self,other,"DIA_Jack_Job_14_09");	//I think they're on the lookout for a ship they can raid.
+	AI_Output(self,other,"DIA_Jack_Job_14_10");	//Ha! Let them. Then at least they'd be out of my tower.
 	Log_CreateTopic(TOPIC_KillLighthouseBandits,LOG_MISSION);
 	Log_SetTopicStatus(TOPIC_KillLighthouseBandits,LOG_RUNNING);
-	B_LogEntry(TOPIC_KillLighthouseBandits,"Старый морской волк Джек не может вернуться на свой маяк, так как там засели бандиты.");
+	B_LogEntry(TOPIC_KillLighthouseBandits,"The old seadog Jack can't get back in his lighthouse while the bandits are settled in there.");
 	MIS_Jack_KillLighthouseBandits = LOG_RUNNING;
 };
 
@@ -80,7 +80,7 @@ instance DIA_Jack_City(C_Info)
 	nr = 6;
 	condition = DIA_Jack_City_Condition;
 	information = DIA_Jack_City_Info;
-	description = "Ты часто бываешь в городе?";
+	description = "Do you come to town often?";
 };
 
 
@@ -94,10 +94,10 @@ func int DIA_Jack_City_Condition()
 
 func void DIA_Jack_City_Info()
 {
-	AI_Output(other,self,"DIA_Jack_City_15_00");	//Ты часто бываешь в городе?
-	AI_Output(self,other,"DIA_Jack_City_14_01");	//Я всегда говорю: город настолько хорош, насколько хорош его порт.
-	AI_Output(self,other,"DIA_Jack_City_14_02");	//Порт - это ворота в мир. Здесь все встречаются, и все начинается здесь.
-	AI_Output(self,other,"DIA_Jack_City_14_03");	//А когда в порту царит запустение, город неминуемо ждет та же участь.
+	AI_Output(other,self,"DIA_Jack_City_15_00");	//Do you come to town often?
+	AI_Output(self,other,"DIA_Jack_City_14_01");	//I always say, a town is only as good as its harbor.
+	AI_Output(self,other,"DIA_Jack_City_14_02");	//A harbor is a gate to the world. That's where everyone meets, and where everything starts.
+	AI_Output(self,other,"DIA_Jack_City_14_03");	//Once the harbor goes to the dogs, the rest of the city will follow soon.
 };
 
 
@@ -108,7 +108,7 @@ instance DIA_Jack_Harbor(C_Info)
 	condition = DIA_Jack_Harbor_Condition;
 	information = DIA_Jack_Harbor_Info;
 	permanent = TRUE;
-	description = "Расскажи мне об этом порте.";
+	description = "Tell me about the harbor.";
 };
 
 
@@ -125,14 +125,14 @@ func int DIA_Jack_Harbor_Condition()
 
 func void DIA_Jack_Harbor_Info()
 {
-	AI_Output(other,self,"DIA_Jack_Harbor_15_00");	//Расскажи мне об этом порте.
-	AI_Output(self,other,"DIA_Jack_Harbor_14_01");	//Порт Хориниса сейчас не тот, что был раньше.
-	AI_Output(self,other,"DIA_Jack_Harbor_14_02");	//Здесь никого не осталось, кроме праздношатающегося сброда, корабли сюда больше не заходят, и торговля пришла в упадок. Этому порту, похоже, скоро придет конец.
+	AI_Output(other,self,"DIA_Jack_Harbor_15_00");	//Tell me about the harbor.
+	AI_Output(self,other,"DIA_Jack_Harbor_14_01");	//The harbor of Khorinis isn't what it used to be.
+	AI_Output(self,other,"DIA_Jack_Harbor_14_02");	//There's nothing but riffraff hanging about, the ship's don't come in any more, and trade is dead. This harbor's about to go under.
 	Info_ClearChoices(DIA_Jack_Harbor);
 	Info_AddChoice(DIA_Jack_Harbor,Dialog_Back,DIA_Jack_Harbor_Back);
-	Info_AddChoice(DIA_Jack_Harbor,"Почему корабли больше не приходят сюда?",DIA_Jack_Harbor_Ships);
-	Info_AddChoice(DIA_Jack_Harbor,"Что ты имеешь в виду под сбродом?",DIA_Jack_Harbor_Rogue);
-	Info_AddChoice(DIA_Jack_Harbor,"Так почему ты не уедешь отсюда?",DIA_Jack_Harbor_Leave);
+	Info_AddChoice(DIA_Jack_Harbor,"Why are the ships no longer coming?",DIA_Jack_Harbor_Ships);
+	Info_AddChoice(DIA_Jack_Harbor,"What do you mean by riffraff?",DIA_Jack_Harbor_Rogue);
+	Info_AddChoice(DIA_Jack_Harbor,"So why don't you leave?",DIA_Jack_Harbor_Leave);
 };
 
 func void DIA_Jack_Harbor_Back()
@@ -142,26 +142,26 @@ func void DIA_Jack_Harbor_Back()
 
 func void DIA_Jack_Harbor_Ships()
 {
-	AI_Output(other,self,"DIA_Jack_Harbor_Ships_15_00");	//Почему корабли больше не приходят сюда?
-	AI_Output(self,other,"DIA_Jack_Harbor_Ships_14_01");	//Здесь говорят, что когда война будет окончена, все вернется на круги своя. Это все чушь собачья.
-	AI_Output(self,other,"DIA_Jack_Harbor_Ships_14_02");	//Уверяю тебя, настоящий матрос всегда первым понимает, что город приходит в упадок.
-	AI_Output(self,other,"DIA_Jack_Harbor_Ships_14_03");	//Матрос чувствует это своим нутром. И я говорю тебе, забудь об этом порте, его лучшие дни давно позади.
+	AI_Output(other,self,"DIA_Jack_Harbor_Ships_15_00");	//Why are the ships no longer coming?
+	AI_Output(self,other,"DIA_Jack_Harbor_Ships_14_01");	//They all say that, once the war is over, everything will be like it used to. That's a load of bilge water.
+	AI_Output(self,other,"DIA_Jack_Harbor_Ships_14_02");	//I tell you, a sailor can see when a town's going downhill.
+	AI_Output(self,other,"DIA_Jack_Harbor_Ships_14_03");	//A sailor feels that in his blood. And I tell you, forget about this harbor, its heyday's over.
 };
 
 func void DIA_Jack_Harbor_Rogue()
 {
-	AI_Output(other,self,"DIA_Jack_Harbor_Rogue_15_00");	//Что ты имеешь в виду под сбродом?
-	AI_Output(self,other,"DIA_Jack_Harbor_Rogue_14_01");	//Посмотри на них, это же сборище лодырей. Большинство из них даже не знает, что такое работа. Они только и делают, что пьют все дни напролет и относят свои последние гроши в бордель.
-	AI_Output(self,other,"DIA_Jack_Harbor_Rogue_14_02");	//Говорю тебе, держись от них подальше.
+	AI_Output(other,self,"DIA_Jack_Harbor_Rogue_15_00");	//What do you mean by riffraff?
+	AI_Output(self,other,"DIA_Jack_Harbor_Rogue_14_01");	//Look at them, the lazy rabble. Most of them don't even know what work is. All they do is drink all day and spend their last pay at the brothel.
+	AI_Output(self,other,"DIA_Jack_Harbor_Rogue_14_02");	//I tell you, stay away from them.
 };
 
 func void DIA_Jack_Harbor_Leave()
 {
-	AI_Output(other,self,"DIA_Jack_Harbor_Leave_15_00");	//Так почему ты не уедешь отсюда?
-	AI_Output(self,other,"DIA_Jack_Harbor_Leave_14_01");	//Сегодня никто не возьмет на корабль старого морского волка вроде меня.
-	AI_Output(self,other,"DIA_Jack_Harbor_Leave_14_02");	//Большинство полагает, что старый Джек ни на что не годен, и что его старые кости разъедает подагра.
-	AI_Output(other,self,"DIA_Jack_Harbor_Leave_15_03");	//И? Они правы?
-	AI_Output(self,other,"DIA_Jack_Harbor_Leave_14_04");	//Вздор. Как только я опять почувствую под своими ногами палубу, я дам фору любому из этих нахальных юнцов.
+	AI_Output(other,self,"DIA_Jack_Harbor_Leave_15_00");	//So why don't you leave?
+	AI_Output(self,other,"DIA_Jack_Harbor_Leave_14_01");	//Nobody would take an old sea dog like me on his ship these days.
+	AI_Output(self,other,"DIA_Jack_Harbor_Leave_14_02");	//Most people think that Old Jack's got the gout in his rotten old bones.
+	AI_Output(other,self,"DIA_Jack_Harbor_Leave_15_03");	//And? Are they right?
+	AI_Output(self,other,"DIA_Jack_Harbor_Leave_14_04");	//Balderdash. Once I've got those planks below my feet again, I'll feel like a young whippersnapper.
 };
 
 
@@ -171,7 +171,7 @@ instance DIA_Jack_BANDITENWEG(C_Info)
 	nr = 7;
 	condition = DIA_Jack_BANDITENWEG_Condition;
 	information = DIA_Jack_BANDITENWEG_Info;
-	description = "Бандитов, которые захватили твой маяк, больше нет.";
+	description = "The bandits that were occupying your lighthouse are gone.";
 };
 
 
@@ -188,9 +188,9 @@ func int DIA_Jack_BANDITENWEG_Condition()
 
 func void DIA_Jack_BANDITENWEG_Info()
 {
-	AI_Output(other,self,"DIA_Jack_BANDITENWEG_15_00");	//Бандитов, которые захватили твой маяк, больше нет.
-	AI_Output(self,other,"DIA_Jack_BANDITENWEG_14_01");	//Это правда? Наконец-то я смогу опять вернуться к своей работе.
-	AI_Output(self,other,"DIA_Jack_BANDITENWEG_14_02");	//Пойдем со мной к маяку. Оттуда ты сможешь насладиться потрясающим видом на море.
+	AI_Output(other,self,"DIA_Jack_BANDITENWEG_15_00");	//The bandits that were occupying your lighthouse are gone.
+	AI_Output(self,other,"DIA_Jack_BANDITENWEG_14_01");	//Is that really true? Finally I can get back to my work.
+	AI_Output(self,other,"DIA_Jack_BANDITENWEG_14_02");	//Come with me to the lighthouse. You get an incredible view of the sea up there.
 	if(C_BodyStateContains(self,BS_SIT))
 	{
 		AI_Standup(self);
@@ -212,7 +212,7 @@ instance DIA_Jack_LIGHTHOUSEFREE(C_Info)
 	condition = DIA_Jack_LIGHTHOUSEFREE_Condition;
 	information = DIA_Jack_LIGHTHOUSEFREE_Info;
 	permanent = TRUE;
-	description = "Мне нравится твой маяк.";
+	description = "Nice lighthouse you've got here.";
 };
 
 
@@ -229,8 +229,8 @@ func int DIA_Jack_LIGHTHOUSEFREE_Condition()
 
 func void DIA_Jack_LIGHTHOUSEFREE_Info()
 {
-	AI_Output(other,self,"DIA_Jack_LIGHTHOUSEFREE_15_00");	//Мне нравится твой маяк.
-	AI_Output(self,other,"DIA_Jack_LIGHTHOUSEFREE_14_01");	//Спасибо. Поднимись по лестнице наверх, оттуда открывается такой потрясающий вид. Чувствуй себя здесь как дома.
+	AI_Output(other,self,"DIA_Jack_LIGHTHOUSEFREE_15_00");	//Nice lighthouse you've got here.
+	AI_Output(self,other,"DIA_Jack_LIGHTHOUSEFREE_14_01");	//Thank you. Just walk on all the way upstairs and take in the beautiful view, my lad. Make yourself at home.
 };
 
 
@@ -241,7 +241,7 @@ instance DIA_Jack_BEMYCAPTAIN(C_Info)
 	condition = DIA_Jack_BEMYCAPTAIN_Condition;
 	information = DIA_Jack_BEMYCAPTAIN_Info;
 	permanent = TRUE;
-	description = "Ты бы не хотел опять выйти в море?";
+	description = "Wouldn't you like to go back to sea?";
 };
 
 
@@ -255,40 +255,40 @@ func int DIA_Jack_BEMYCAPTAIN_Condition()
 
 func void DIA_Jack_BEMYCAPTAIN_Info()
 {
-	AI_Output(other,self,"DIA_Jack_BEMYCAPTAIN_15_00");	//Ты бы не хотел опять выйти в море?
-	AI_Output(self,other,"DIA_Jack_BEMYCAPTAIN_14_01");	//Я бы с радостью отдал свою правую руку только за то, чтобы кто-нибудь нанял меня на большую шхуну, хотя бы ненадолго.
-	AI_Output(self,other,"DIA_Jack_BEMYCAPTAIN_14_02");	//Но для старого морского волка вроде меня это не так-то легко, приятель. Да и к тому же, кто тогда будет присматривать за маяком?
+	AI_Output(other,self,"DIA_Jack_BEMYCAPTAIN_15_00");	//Wouldn't you like going back to sea?
+	AI_Output(self,other,"DIA_Jack_BEMYCAPTAIN_14_01");	//I'd give my right arm if only they'd hire me on a big schooner just one more time.
+	AI_Output(self,other,"DIA_Jack_BEMYCAPTAIN_14_02");	//But for an old sea dog like me, that's not so easy, my lad. Anyway, who would take care of the lighthouse then?
 	Info_ClearChoices(DIA_Jack_BEMYCAPTAIN);
-	Info_AddChoice(DIA_Jack_BEMYCAPTAIN,"Забудь. Это я просто так сказал.",DIA_Jack_BEMYCAPTAIN_no);
-	Info_AddChoice(DIA_Jack_BEMYCAPTAIN,"Я нуждаюсь в твоем опыте моряка.",DIA_Jack_BEMYCAPTAIN_seaman);
+	Info_AddChoice(DIA_Jack_BEMYCAPTAIN,"Never mind. It was just an idea.",DIA_Jack_BEMYCAPTAIN_no);
+	Info_AddChoice(DIA_Jack_BEMYCAPTAIN,"I need your experience as a sailor.",DIA_Jack_BEMYCAPTAIN_seaman);
 };
 
 func void DIA_Jack_BEMYCAPTAIN_seaman()
 {
-	AI_Output(other,self,"DIA_Jack_BEMYCAPTAIN_seaman_15_00");	//Я нуждаюсь в твоем опыте моряка.
-	AI_Output(self,other,"DIA_Jack_BEMYCAPTAIN_seaman_14_01");	//Черт меня побери! Что ты задумал, приятель? Ты же не собираешься захватить королевскую военную галеру, а?
-	AI_Output(other,self,"DIA_Jack_BEMYCAPTAIN_seaman_15_02");	//Кто знает...
-	AI_Output(self,other,"DIA_Jack_BEMYCAPTAIN_seaman_14_03");	//(смеется) Это будет что-то! Ох, черт. Но я не могу вот так взять и бросить свой маяк. Хм-м... Что же нам с этим делать?
+	AI_Output(other,self,"DIA_Jack_BEMYCAPTAIN_seaman_15_00");	//I need your experience as a sailor.
+	AI_Output(self,other,"DIA_Jack_BEMYCAPTAIN_seaman_14_01");	//Shiver me timbers. What are you planning to do, matey? You're not fixing to board the King's war galley, are you?
+	AI_Output(other,self,"DIA_Jack_BEMYCAPTAIN_seaman_15_02");	//Who knows?
+	AI_Output(self,other,"DIA_Jack_BEMYCAPTAIN_seaman_14_03");	//(laughs) That would be something. Oh well. But I can't give up my lighthouse just like that. Mmh. What shall we do about that?
 	B_LogEntry(TOPIC_Captain,"Джек, старый морской волк из гавани, мог бы стать хорошим капитаном. Но сначала я должен найти кого-нибудь, кто посторожит его маяк.");
 	Info_ClearChoices(DIA_Jack_BEMYCAPTAIN);
-	Info_AddChoice(DIA_Jack_BEMYCAPTAIN,"Забудь. Это я просто так сказал.",DIA_Jack_BEMYCAPTAIN_no);
-	Info_AddChoice(DIA_Jack_BEMYCAPTAIN,"А что, если я приведу к тебе кого-нибудь, кто позаботился бы о маяке в твое отсутствие?",DIA_Jack_BEMYCAPTAIN_seaman_NewOfficer);
+	Info_AddChoice(DIA_Jack_BEMYCAPTAIN,"Never mind. It was just an idea.",DIA_Jack_BEMYCAPTAIN_no);
+	Info_AddChoice(DIA_Jack_BEMYCAPTAIN,"What if I brought you someone...?",DIA_Jack_BEMYCAPTAIN_seaman_NewOfficer);
 };
 
 func void DIA_Jack_BEMYCAPTAIN_seaman_NewOfficer()
 {
-	AI_Output(other,self,"DIA_Jack_BEMYCAPTAIN_seaman_NewOfficer_15_00");	//А что, если я приведу к тебе кого-нибудь, кто позаботился бы о маяке в твое отсутствие?
-	AI_Output(self,other,"DIA_Jack_BEMYCAPTAIN_seaman_NewOfficer_14_01");	//Неплохая идея, приятель. И у меня есть подходящая кандидатура.
-	AI_Output(self,other,"DIA_Jack_BEMYCAPTAIN_seaman_NewOfficer_14_02");	//У Гарада, кузнеца, есть подмастерье по имени Брайан. Я много раз беседовал с ним.
-	AI_Output(self,other,"DIA_Jack_BEMYCAPTAIN_seaman_NewOfficer_14_03");	//Я бы хотел доверить свой маяк ему. Я думаю, он лучше всего подходит для этого.
-	AI_Output(self,other,"DIA_Jack_BEMYCAPTAIN_seaman_NewOfficer_14_04");	//Иди, поговори с ним. Возможно, нам повезет, и этот парень согласится помочь нам.
+	AI_Output(other,self,"DIA_Jack_BEMYCAPTAIN_seaman_NewOfficer_15_00");	//What if I brought you someone to take care of your lighthouse in the meantime?
+	AI_Output(self,other,"DIA_Jack_BEMYCAPTAIN_seaman_NewOfficer_14_01");	//Not a bad idea, matey. And I know just the person.
+	AI_Output(self,other,"DIA_Jack_BEMYCAPTAIN_seaman_NewOfficer_14_02");	//Harad the blacksmith has an apprentice called Brian. I've talked to him many times before.
+	AI_Output(self,other,"DIA_Jack_BEMYCAPTAIN_seaman_NewOfficer_14_03");	//I'd like to entrust my lighthouse to him. I think he'd be just the person for that.
+	AI_Output(self,other,"DIA_Jack_BEMYCAPTAIN_seaman_NewOfficer_14_04");	//Go talk to him. Maybe we're lucky and the lad will help us out.
 	MIS_Jack_NewLighthouseOfficer = LOG_RUNNING;
 	Info_ClearChoices(DIA_Jack_BEMYCAPTAIN);
 };
 
 func void DIA_Jack_BEMYCAPTAIN_no()
 {
-	AI_Output(other,self,"DIA_Jack_BEMYCAPTAIN_no_15_00");	//Забудь. Это я просто так сказал.
+	AI_Output(other,self,"DIA_Jack_BEMYCAPTAIN_no_15_00");	//Never mind. It was just an idea.
 	Info_ClearChoices(DIA_Jack_BEMYCAPTAIN);
 };
 
@@ -299,7 +299,7 @@ instance DIA_Jack_BEMYCAPTAIN2(C_Info)
 	nr = 52;
 	condition = DIA_Jack_BEMYCAPTAIN2_Condition;
 	information = DIA_Jack_BEMYCAPTAIN2_Info;
-	description = "Брайан позаботится о твоем маяке.";
+	description = "Brian will take care of your lighthouse from now on.";
 };
 
 
@@ -313,16 +313,16 @@ func int DIA_Jack_BEMYCAPTAIN2_Condition()
 
 func void DIA_Jack_BEMYCAPTAIN2_Info()
 {
-	AI_Output(other,self,"DIA_Jack_BEMYCAPTAIN2_15_02");	//Брайан позаботится о твоем маяке.
-	AI_Output(self,other,"DIA_Jack_BEMYCAPTAIN2_14_03");	//Я надеялся, что ты скажешь это.
+	AI_Output(other,self,"DIA_Jack_BEMYCAPTAIN2_15_02");	//Brian will take care of your lighthouse from now on.
+	AI_Output(self,other,"DIA_Jack_BEMYCAPTAIN2_14_03");	//I had hoped you would say that.
 	B_GivePlayerXP(XP_Jack_NewLighthouseOfficer);
 	if(SCGotCaptain == FALSE)
 	{
-		AI_Output(self,other,"DIA_Jack_BEMYCAPTAIN2_14_04");	//Я тебе все еще нужен?
+		AI_Output(self,other,"DIA_Jack_BEMYCAPTAIN2_14_04");	//Do you still need me?
 	}
 	else
 	{
-		AI_Output(self,other,"DIA_Jack_BEMYCAPTAIN2_14_05");	//Посмотрим, выйдет ли из этого парня толк.
+		AI_Output(self,other,"DIA_Jack_BEMYCAPTAIN2_14_05");	//Let's see whether the boy is any good.
 		AI_StopProcessInfos(self);
 	};
 };
@@ -334,7 +334,7 @@ instance DIA_Jack_BrianIsDead(C_Info)
 	nr = 52;
 	condition = DIA_Jack_BrianIsDead_Condition;
 	information = DIA_Jack_BrianIsDead_Info;
-	description = "Брайан мертв.";
+	description = "Brian is dead.";
 };
 
 
@@ -351,8 +351,8 @@ func int DIA_Jack_BrianIsDead_Condition()
 
 func void DIA_Jack_BrianIsDead_Info()
 {
-	AI_Output(other,self,"DIA_Jack_BEMYCAPTAIN2_15_00");	//Брайан мертв.
-	AI_Output(self,other,"DIA_Jack_BEMYCAPTAIN2_14_01");	//Ох. Ужасные времена. Он был таким хорошим парнем.
+	AI_Output(other,self,"DIA_Jack_BEMYCAPTAIN2_15_00");	//Brian is dead.
+	AI_Output(self,other,"DIA_Jack_BEMYCAPTAIN2_14_01");	//Oh. These are terrible times. And such a nice fellow he was.
 	MIS_Jack_NewLighthouseOfficer = LOG_OBSOLETE;
 };
 
@@ -363,7 +363,7 @@ instance DIA_Jack_BEMYCAPTAIN3(C_Info)
 	nr = 53;
 	condition = DIA_Jack_BEMYCAPTAIN3_Condition;
 	information = DIA_Jack_BEMYCAPTAIN3_Info;
-	description = "Будь моим капитаном.";
+	description = "Be my captain.";
 };
 
 
@@ -377,13 +377,13 @@ func int DIA_Jack_BEMYCAPTAIN3_Condition()
 
 func void DIA_Jack_BEMYCAPTAIN3_Info()
 {
-	AI_Output(other,self,"DIA_Jack_BEMYCAPTAIN3_15_00");	//Будь моим капитаном.
-	AI_Output(self,other,"DIA_Jack_BEMYCAPTAIN3_14_01");	//Я переплыл семь морей, приятель, но еще никогда я не был капитаном корабля.
-	AI_Output(other,self,"DIA_Jack_BEMYCAPTAIN3_15_02");	//Я ничего не знаю о навигации. Ты должен взять на себя эти обязанности.
-	AI_Output(self,other,"DIA_Jack_BEMYCAPTAIN3_14_03");	//Я сделаю все, что будет в моих силах.
-	AI_Output(self,other,"DIA_Jack_BEMYCAPTAIN3_14_04");	//А теперь, покажи мне мой корабль и твою команду. А ты, вообще, знаешь, куда направляешься? Я имею в виду, у тебя есть морская карта?
-	AI_Output(other,self,"DIA_Jack_BEMYCAPTAIN3_15_05");	//Подожди меня в порту. А об остальном не волнуйся.
-	AI_Output(self,other,"DIA_Jack_BEMYCAPTAIN3_14_06");	//Ну, как скажешь.
+	AI_Output(other,self,"DIA_Jack_BEMYCAPTAIN3_15_00");	//Be my captain.
+	AI_Output(self,other,"DIA_Jack_BEMYCAPTAIN3_14_01");	//I've sailed the seven seas, my lad, but never before have I been captain of a ship.
+	AI_Output(other,self,"DIA_Jack_BEMYCAPTAIN3_15_02");	//I know nothing about navigation. You're going to have to do that.
+	AI_Output(self,other,"DIA_Jack_BEMYCAPTAIN3_14_03");	//I shall give it my best.
+	AI_Output(self,other,"DIA_Jack_BEMYCAPTAIN3_14_04");	//So, show me your ship and your crew. Do you know, then, where you're headed? I mean, d'you have a nautical chart?
+	AI_Output(other,self,"DIA_Jack_BEMYCAPTAIN3_15_05");	//Wait for me at the harbor. Don't worry about the rest.
+	AI_Output(self,other,"DIA_Jack_BEMYCAPTAIN3_14_06");	//If you say so.
 	if(C_BodyStateContains(self,BS_SIT))
 	{
 		AI_Standup(self);
@@ -405,7 +405,7 @@ instance DIA_Jack_LOSFAHREN(C_Info)
 	condition = DIA_Jack_LOSFAHREN_Condition;
 	information = DIA_Jack_LOSFAHREN_Info;
 	permanent = TRUE;
-	description = "Отлично, старик. Поднять паруса!";
+	description = "Right, old man. Let us set sail.";
 };
 
 
@@ -419,14 +419,14 @@ func int DIA_Jack_LOSFAHREN_Condition()
 
 func void DIA_Jack_LOSFAHREN_Info()
 {
-	AI_Output(other,self,"DIA_Jack_LOSFAHREN_15_00");	//Отлично, старик. Поднять паруса!
+	AI_Output(other,self,"DIA_Jack_LOSFAHREN_15_00");	//Right, old man. Let us set sail.
 	if(B_CaptainConditions(self))
 	{
-		AI_Output(self,other,"DIA_Jack_LOSFAHREN_14_01");	//Все в полном порядке. А теперь покажи мне свою морскую карту.
+		AI_Output(self,other,"DIA_Jack_LOSFAHREN_14_01");	//Everything's ship-shape. Show me your nautical chart then.
 		B_GiveInvItems(other,self,ItWr_Seamap_Irdorath,1);
-		AI_Output(self,other,"DIA_Jack_LOSFAHREN_14_02");	//Это будет нелегкое плавание. Но я все же надеюсь, что мы доберемся туда целыми и невредимыми.
-		AI_Output(self,other,"DIA_Jack_LOSFAHREN_14_03");	//У тебя действительно есть все, что тебе нужно? Мы не станем возвращаться назад только потому, что ты что-то забыл.
-		AI_Output(self,other,"DIA_Jack_LOSFAHREN_14_04");	//Если ты уверен, что у тебя есть все необходимое, иди в капитанскую каюту и вздремни немного. Силы тебе скоро понадобятся.
+		AI_Output(self,other,"DIA_Jack_LOSFAHREN_14_02");	//Some trip this is turning out to be. I hope we'll get there in one piece.
+		AI_Output(self,other,"DIA_Jack_LOSFAHREN_14_03");	//D'you really have everything you need? We're not going to sail back just because you're still missing something.
+		AI_Output(self,other,"DIA_Jack_LOSFAHREN_14_04");	//If you're sure that you've got everything, go to the captain's quarters and hit the sack. You're going to need it.
 		if(C_BodyStateContains(self,BS_SIT))
 		{
 			AI_Standup(self);
@@ -439,9 +439,9 @@ func void DIA_Jack_LOSFAHREN_Info()
 	{
 		if(Npc_GetDistToWP(self,"NW_WAITFOR_SHIP_CAPTAIN") > 3000)
 		{
-			AI_Output(self,other,"DIA_Jack_LOSFAHREN_14_05");	//Полегче, приятель. Я еще даже не видел это корыто. Так не пойдет.
+			AI_Output(self,other,"DIA_Jack_LOSFAHREN_14_05");	//Easy does it, my lad. I haven't even seen the tub yet. It doesn't work this way.
 		};
-		AI_Output(self,other,"DIA_Jack_LOSFAHREN_14_06");	//Сначала ты должен укомплектовать команду не менее чем из 5 человек, получить доступ на корабль и достать морскую карту. В противном случае, забудь об этом.
+		AI_Output(self,other,"DIA_Jack_LOSFAHREN_14_06");	//First, you need a complete crew with at least 5 men, free access to the ship, and a nautical chart. Otherwise, forget it.
 		AI_StopProcessInfos(self);
 	};
 };
@@ -454,7 +454,7 @@ instance DIA_Jack_PERM5_NOTCAPTAIN(C_Info)
 	condition = DIA_Jack_PERM5_NOTCAPTAIN_Condition;
 	information = DIA_Jack_PERM5_NOTCAPTAIN_Info;
 	permanent = TRUE;
-	description = "И что дальше?";
+	description = "So what happens next?";
 };
 
 
@@ -472,8 +472,8 @@ func int DIA_Jack_PERM5_NOTCAPTAIN_Condition()
 
 func void DIA_Jack_PERM5_NOTCAPTAIN_Info()
 {
-	AI_Output(other,self,"DIA_Jack_PERM5_NOTCAPTAIN_15_00");	//И что дальше?
-	AI_Output(self,other,"DIA_Jack_PERM5_NOTCAPTAIN_14_01");	//Я передумал. Я все же решил остаться здесь и охранять свой маяк.
+	AI_Output(other,self,"DIA_Jack_PERM5_NOTCAPTAIN_15_00");	//So what happens next?
+	AI_Output(self,other,"DIA_Jack_PERM5_NOTCAPTAIN_14_01");	//I've thought matters over. I'm going to stay here and guard my lighthouse after all.
 	AI_StopProcessInfos(self);
 };
 

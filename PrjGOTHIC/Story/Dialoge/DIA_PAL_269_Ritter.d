@@ -32,11 +32,11 @@ func int DIA_PAL_269_HERO_Condition()
 
 func void DIA_PAL_269_HERO_Info()
 {
-	AI_Output(self,other,"DIA_Ritter_HERO_04_00");	//“вое по€вление здесь - хороший знак дл€ нас всех. ћы все воспр€ли духом.
+	AI_Output(self,other,"DIA_Ritter_HERO_04_00");	//Your appearance here is a sign for all of us. We all draw new courage from it.
 	if(DIA_PAL_269_HERO_NoPerm == FALSE)
 	{
-		AI_Output(self,other,"DIA_Ritter_HERO_04_01");	//ћы знаем, что наши товарищи в городе не забыли о нас. √лаз »нноса наблюдает за всеми нами.
-		AI_Output(self,other,"DIA_Ritter_HERO_04_02");	//» если орки и драконы будут ломитьс€ в ворота, мы встретим их с подн€тым забралом и будем сражатьс€ до победы или смерти.
+		AI_Output(self,other,"DIA_Ritter_HERO_04_01");	//We know that our lads in the city have not forgotten us. The Eye of Innos watches over us.
+		AI_Output(self,other,"DIA_Ritter_HERO_04_02");	//And if the orcs and dragons storm the gates, we shall meet them upright, to victory or death.
 		DIA_PAL_269_HERO_NoPerm = TRUE;
 	};
 	AI_StopProcessInfos(self);

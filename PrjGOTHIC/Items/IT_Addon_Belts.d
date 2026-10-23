@@ -345,7 +345,7 @@ instance ItBe_Addon_STR_5(C_Item)
 	material = MAT_LEATHER;
 	on_equip = Equip_ItBe_Addon_STR_5;
 	on_unequip = UnEquip_ItBe_Addon_STR_5;
-	description = "Пояс могущества";
+	description = "Belt of Force";
 	text[2] = NAME_Bonus_Str;
 	count[2] = BeltBonus_STR01;
 	text[5] = NAME_Value;
@@ -377,7 +377,7 @@ instance ItBe_Addon_STR_10(C_Item)
 	material = MAT_LEATHER;
 	on_equip = Equip_ItBe_Addon_STR_10;
 	on_unequip = UnEquip_ItBe_Addon_STR_10;
-	description = "Пояс силы";
+	description = "Belt of Strength";
 	text[2] = NAME_Bonus_Str;
 	count[2] = BeltBonus_STR02;
 	text[5] = NAME_Value;
@@ -409,7 +409,7 @@ instance ItBe_Addon_DEX_5(C_Item)
 	material = MAT_LEATHER;
 	on_equip = Equip_ItBe_Addon_DEX_5;
 	on_unequip = UnEquip_ItBe_Addon_DEX_5;
-	description = "Пояс мастерства";
+	description = "Belt of Skill";
 	text[2] = NAME_Bonus_Dex;
 	count[2] = BeltBonus_DEX01;
 	text[5] = NAME_Value;
@@ -441,7 +441,7 @@ instance ItBe_Addon_DEX_10(C_Item)
 	material = MAT_LEATHER;
 	on_equip = Equip_ItBe_Addon_DEX_10;
 	on_unequip = UnEquip_ItBe_Addon_DEX_10;
-	description = "Пояс ловкости";
+	description = "Belt of Dexterity";
 	text[2] = NAME_Bonus_Dex;
 	count[2] = BeltBonus_DEX02;
 	text[5] = NAME_Value;
@@ -473,7 +473,7 @@ instance ItBe_Addon_Prot_EDGE(C_Item)
 	material = MAT_METAL;
 	on_equip = Equip_ItBe_Addon_Prot_EDGE;
 	on_unequip = UnEquip_ItBe_Addon_Prot_EDGE;
-	description = "Пояс брони";
+	description = "Belt of Protection";
 	text[2] = NAME_Prot_Edge;
 	count[2] = BeltBonus_ProtEdge;
 	text[5] = NAME_Value;
@@ -507,7 +507,7 @@ instance ItBe_Addon_Prot_Point(C_Item)
 	material = MAT_LEATHER;
 	on_equip = Equip_ItBe_Addon_Prot_Point;
 	on_unequip = UnEquip_ItBe_Addon_Prot_Point;
-	description = "Пояс обороны";
+	description = "Belt of Defense";
 	text[2] = NAME_Prot_Point;
 	count[2] = BeltBonus_ProtPoint;
 	text[5] = NAME_Value;
@@ -539,7 +539,7 @@ instance ItBe_Addon_Prot_MAGIC(C_Item)
 	material = MAT_LEATHER;
 	on_equip = Equip_ItBe_Addon_Prot_MAGIC;
 	on_unequip = UnEquip_ItBe_Addon_Prot_MAGIC;
-	description = "Пояс магической защиты";
+	description = "Belt of Magic Defense";
 	text[2] = NAME_Prot_Magic;
 	count[2] = BeltBonus_ProtMagic;
 	text[5] = NAME_Value;
@@ -571,7 +571,7 @@ instance ItBe_Addon_Prot_FIRE(C_Item)
 	material = MAT_LEATHER;
 	on_equip = Equip_ItBe_Addon_Prot_FIRE;
 	on_unequip = UnEquip_ItBe_Addon_Prot_FIRE;
-	description = "Пояс огненного человека";
+	description = "Belt of the Firewalker";
 	text[2] = NAME_Prot_Fire;
 	count[2] = BeltBonus_ProtFire;
 	text[5] = NAME_Value;
@@ -603,7 +603,7 @@ instance ItBe_Addon_Prot_EdgPoi(C_Item)
 	material = MAT_LEATHER;
 	on_equip = Equip_ItBe_Addon_Prot_EdgPoi;
 	on_unequip = UnEquip_ItBe_Addon_Prot_EdgPoi;
-	description = "Пояс защиты";
+	description = "Belt of Protection";
 	text[1] = NAME_Prot_Edge;
 	count[1] = BeltBonus_ProtEdgPoi;
 	text[2] = NAME_Prot_Point;
@@ -641,7 +641,7 @@ instance ItBe_Addon_Prot_TOTAL(C_Item)
 	material = MAT_LEATHER;
 	on_equip = Equip_ItBe_Addon_Prot_TOTAL;
 	on_unequip = UnEquip_ItBe_Addon_Prot_TOTAL;
-	description = "Пояс защитника";
+	description = "Protector's Belt";
 	text[1] = NAME_Prot_Edge;
 	count[1] = BeltBonus_ProtTotal;
 	text[2] = NAME_Prot_Point;

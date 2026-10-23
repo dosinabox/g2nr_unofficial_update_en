@@ -30,7 +30,7 @@ func int DIA_Dobar_HALLO_Condition()
 
 func void DIA_Dobar_HALLO_Info()
 {
-	AI_Output(self,other,"DIA_Dobar_HALLO_08_00");	//(раздражительно) Что тебе нужно?
+	AI_Output(self,other,"DIA_Dobar_HALLO_08_00");	//(grumpily) What do you want?
 };
 
 
@@ -40,7 +40,7 @@ instance DIA_Dobar_Talent(C_Info)
 	nr = 3;
 	condition = DIA_Dobar_Talent_Condition;
 	information = DIA_Dobar_Talent_Info;
-	description = "Я немного знаю кузнечное дело.";
+	description = "I know a thing or two about forging.";
 };
 
 
@@ -54,8 +54,8 @@ func int DIA_Dobar_Talent_Condition()
 
 func void DIA_Dobar_Talent_Info()
 {
-	AI_Output(other,self,"DIA_Dobar_Talent_15_00");	//Я немного знаю кузнечное дело.
-	AI_Output(self,other,"DIA_Dobar_Talent_08_01");	//Хорошо... и что?
+	AI_Output(other,self,"DIA_Dobar_Talent_15_00");	//I know a thing or two about forging.
+	AI_Output(self,other,"DIA_Dobar_Talent_08_01");	//Fine ... so what?
 };
 
 
@@ -65,7 +65,7 @@ instance DIA_Dobar_Schmiede(C_Info)
 	nr = 3;
 	condition = DIA_Dobar_Schmiede_Condition;
 	information = DIA_Dobar_Schmiede_Info;
-	description = "Могу я воспользоваться твоей кузницей?";
+	description = "Can I use your smithy?";
 };
 
 
@@ -79,9 +79,9 @@ func int DIA_Dobar_Schmiede_Condition()
 
 func void DIA_Dobar_Schmiede_Info()
 {
-	AI_Output(other,self,"DIA_Dobar_Schmiede_15_00");	//Могу я воспользоваться твоей кузницей?
-	AI_Output(self,other,"DIA_Dobar_Schmiede_08_01");	//У меня много работы. Мы будем только мешать друг другу. Лучше дождись темноты.
-	AI_Output(self,other,"DIA_Dobar_Schmiede_08_02");	//Тогда Парлаф и я пойдем спать, и ты сможешь спокойно поработать.
+	AI_Output(other,self,"DIA_Dobar_Schmiede_15_00");	//Can I use your smithy?
+	AI_Output(self,other,"DIA_Dobar_Schmiede_08_01");	//I've got a lot to do. We'd only be in each other's way. Just wait until it gets dark.
+	AI_Output(self,other,"DIA_Dobar_Schmiede_08_02");	//Then Parlaf and I will hit the sack and you can work undisturbed.
 };
 
 
@@ -91,7 +91,7 @@ instance DIA_Dobar_beibringen(C_Info)
 	nr = 4;
 	condition = DIA_Dobar_beibringen_Condition;
 	information = DIA_Dobar_beibringen_Info;
-	description = "Ты можешь научить меня чему-нибудь?";
+	description = "Can you teach me something?";
 };
 
 
@@ -105,12 +105,12 @@ func int DIA_Dobar_beibringen_Condition()
 
 func void DIA_Dobar_beibringen_Info()
 {
-	AI_Output(other,self,"DIA_Dobar_beibringen_15_00");	//Ты можешь научить меня чему-нибудь?
-	AI_Output(self,other,"DIA_Dobar_beibringen_08_01");	//Ты уже знаешь основы. Я могу показать тебе, как улучшить твою работу.
-	AI_Output(self,other,"DIA_Dobar_beibringen_08_02");	//И ты сможешь ковать более совершенное оружие.
+	AI_Output(other,self,"DIA_Dobar_beibringen_15_00");	//Can you teach me something?
+	AI_Output(self,other,"DIA_Dobar_beibringen_08_01");	//So you already know the basics. I can show you how to improve your work.
+	AI_Output(self,other,"DIA_Dobar_beibringen_08_02");	//Then you'll be in a position to make better weapons.
 	Dobar_Learnsmith = TRUE;
 	Log_CreateTopic(TOPIC_Teacher_OC,LOG_NOTE);
-	B_LogEntry(TOPIC_Teacher_OC,"Добар может обучить меня ковать хорошее оружие.");
+	B_LogEntry(TOPIC_Teacher_OC,"Dobar can teach me to forge better weapons.");
 };
 
 
@@ -135,14 +135,14 @@ func int DIA_Dobar_Teach_Condition()
 
 func void DIA_Dobar_Teach_Info()
 {
-	AI_Output(other,self,"DIA_Dobar_Teach_15_00");	//Покажи мне, как выковать хороший меч.
+	AI_Output(other,self,"DIA_Dobar_Teach_15_00");	//Show me how I can forge a good sword!
 	if(B_TeachPlayerTalentSmith(self,other,WEAPON_1H_Special_01))
 	{
-		AI_Output(self,other,"DIA_Dobar_Teach_08_01");	//Разогрей сталь, чтобы она равномерно светилась по всей длине, без этого хороший меч не выковать.
-		AI_Output(self,other,"DIA_Dobar_Teach_08_02");	//Если ты будешь помнить это, сделанные тобой клинки будут прочнее и острее.
+		AI_Output(self,other,"DIA_Dobar_Teach_08_01");	//Make sure that the steel glows evenly all around, so that you get an even blade afterwards.
+		AI_Output(self,other,"DIA_Dobar_Teach_08_02");	//If you keep that in mind, the blades you forge will be harder and sharper.
 		if(!Npc_IsDead(Engor))
 		{
-			AI_Output(self,other,"DIA_Dobar_Teach_08_03");	//Это все, что тебе нужно знать. Если тебе нужна сырая сталь, поговори с Энгором.
+			AI_Output(self,other,"DIA_Dobar_Teach_08_03");	//That is all you need to know. If you're looking for steel here in the castle, talk to Engor.
 			B_EngorTradeLog();
 		};
 	};
@@ -155,7 +155,7 @@ instance DIA_Dobar_Waffe(C_Info)
 	nr = 6;
 	condition = DIA_Dobar_Waffe_Condition;
 	information = DIA_Dobar_Waffe_Info;
-	description = "Ты можешь сделать оружие для меня?";
+	description = "Could you make a weapon for me?";
 };
 
 
@@ -166,12 +166,12 @@ func int DIA_Dobar_Waffe_Condition()
 
 func void DIA_Dobar_Waffe_Info()
 {
-	AI_Output(other,self,"DIA_Dobar_Waffe_15_00");	//Ты можешь сделать оружие для меня?
-	AI_Output(self,other,"DIA_Dobar_Waffe_08_01");	//У меня нет времени на это. Тандор распоряжается всем оружием - я только кую его, а Парлаф затачивает.
+	AI_Output(other,self,"DIA_Dobar_Waffe_15_00");	//Could you make a weapon for me?
+	AI_Output(self,other,"DIA_Dobar_Waffe_08_01");	//I don't have time for that. Tandor hands out the weapons - I just make them, and Parlaf sharpens them.
 	if(!Npc_KnowsInfo(other,DIA_Keroloth_WantTeach) && !Npc_KnowsInfo(other,DIA_Tandor_Hallo) && !Npc_KnowsInfo(other,DIA_Garond_Equipment))
 	{
 		Log_CreateTopic(TOPIC_Trader_OC,LOG_NOTE);
-		B_LogEntry(TOPIC_Trader_OC,"Тандор продает оружие в замке.");
+		B_LogEntry(TOPIC_Trader_OC,"Tandor trades in weapons at the castle.");
 	};
 };
 
@@ -183,7 +183,7 @@ instance DIA_Dobar_NEWS(C_Info)
 	condition = DIA_Dobar_NEWS_Condition;
 	information = DIA_Dobar_NEWS_Info;
 	permanent = TRUE;
-	description = "Как работа?";
+	description = "How's work?";
 };
 
 
@@ -194,17 +194,17 @@ func int DIA_Dobar_NEWS_Condition()
 
 func void DIA_Dobar_NEWS_Info()
 {
-	AI_Output(other,self,"DIA_Dobar_NEWS_15_00");	//Как работа?
+	AI_Output(other,self,"DIA_Dobar_NEWS_15_00");	//How's work?
 	if(Dobar_einmalig == FALSE)
 	{
-		AI_Output(self,other,"DIA_Dobar_NEWS_08_01");	//Я кую оружие для рыцарей замка. С тех пор, как мы прибыли сюда, я не отхожу от кузницы.
-		AI_Output(self,other,"DIA_Dobar_NEWS_08_02");	//Это оружие нам очень пригодится. Мы еще покажем этим проклятым оркам!
+		AI_Output(self,other,"DIA_Dobar_NEWS_08_01");	//I forge the weapons for the castle's knights. Since we've been here, I've been fully occupied making new weapons.
+		AI_Output(self,other,"DIA_Dobar_NEWS_08_02");	//And we'll need them, too. We'll show these damned orcs how sharp our blades are.
 		if(!Npc_IsDead(Parlaf))
 		{
 			if(Npc_GetDistToWP(Parlaf,"OC_SMITH_SHARP") < 500)
 			{
 				B_TurnToNpc(self,Parlaf);
-				AI_Output(self,other,"DIA_Dobar_NEWS_08_03");	//(зовет) Эй, Парлаф - затачивай эти мечи получше - орки чертовски сильные противники!
+				AI_Output(self,other,"DIA_Dobar_NEWS_08_03");	//(calls) Hey, Parlaf - make those blades nice and sharp - orcs are damn tough creatures!
 				B_TurnToNpc(self,other);
 			};
 		};
@@ -212,7 +212,7 @@ func void DIA_Dobar_NEWS_Info()
 	}
 	else
 	{
-		AI_Output(self,other,"DIA_Dobar_NEWS_08_04");	//Могло бы быть и лучше. Если бы ты постоянно не отвлекал меня, работа продвигалась бы быстрее.
+		AI_Output(self,other,"DIA_Dobar_NEWS_08_04");	//It could be better. If you didn't constantly interrupt me, I might actually get something done.
 	};
 };
 
@@ -223,7 +223,7 @@ instance DIA_Dobar_RepairNecklace(C_Info)
 	nr = 8;
 	condition = DIA_Dobar_RepairNecklace_Condition;
 	information = DIA_Dobar_RepairNecklace_Info;
-	description = "Ты можешь чинить драгоценности?";
+	description = "Can you repair jewelry?";
 };
 
 
@@ -245,7 +245,7 @@ func int DIA_Dobar_RepairNecklace_Condition()
 func void DIA_Dobar_RepairNecklace_Info()
 {
 	DIA_Common_CanYouRepairJewelry();
-	AI_Output(self,other,"DIA_Dobar_NEWS_08_01");	//Я кую оружие для рыцарей замка. С тех пор, как мы прибыли сюда, я не отхожу от кузницы.
+	AI_Output(self,other,"DIA_Dobar_NEWS_08_01");	//I forge the weapons for the castle's knights. Since we've been here, I've been fully occupied making new weapons.
 	MIS_SCKnowsInnosEyeIsBroken = TRUE;
 };
 

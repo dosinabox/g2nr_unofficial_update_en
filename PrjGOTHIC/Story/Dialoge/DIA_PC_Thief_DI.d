@@ -16,7 +16,7 @@ instance DIA_PC_Thief_DI_Hallo(C_Info)
 	nr = 5;
 	condition = DIA_PC_Thief_DI_Hallo_Condition;
 	information = DIA_PC_Thief_DI_Hallo_Info;
-	description = "Мы прибыли.";
+	description = "Here we are.";
 };
 
 
@@ -30,13 +30,13 @@ func int DIA_PC_Thief_DI_Hallo_Condition()
 
 func void DIA_PC_Thief_DI_Hallo_Info()
 {
-	AI_Output(other,self,"DIA_PC_Thief_DI_Hallo_15_00");	//Мы прибыли.
-	AI_Output(self,other,"DIA_PC_Thief_DI_Hallo_11_01");	//Этот остров, похоже, находится совсем недалеко от Хориниса.
-	AI_Output(self,other,"DIA_PC_Thief_DI_Hallo_11_02");	//Я не знал об этом. Но теперь многие вещи стали для меня очевидными.
-	AI_Output(self,other,"DIA_PC_Thief_DI_Hallo_11_03");	//Я все время задавал себе вопрос - как оркам так быстро удавалось доставлять провизию и подкрепление.
-	AI_Output(self,other,"DIA_PC_Thief_DI_Hallo_11_04");	//Имея такой аванпост, это было для них легче легкого.
-	AI_Output(self,other,"DIA_PC_Thief_DI_Hallo_11_05");	//На пути вглубь острова, ты, вероятно, наткнешься на ловушку-другую.
-	AI_Output(self,other,"DIA_PC_Thief_DI_Hallo_11_06");	//Если тебе покажется, что ты не знаешь, что делать дальше, вернись ко мне. Возможно, мой опыт сможет тебе помочь.
+	AI_Output(other,self,"DIA_PC_Thief_DI_Hallo_15_00");	//Here we are.
+	AI_Output(self,other,"DIA_PC_Thief_DI_Hallo_11_01");	//This island is not as far away from Khorinis as I thought.
+	AI_Output(self,other,"DIA_PC_Thief_DI_Hallo_11_02");	//I didn't know about it. But now, of course, a few things are becoming clear to me.
+	AI_Output(self,other,"DIA_PC_Thief_DI_Hallo_11_03");	//I had always asked myself how the orcs could keep their supplies coming so fast.
+	AI_Output(self,other,"DIA_PC_Thief_DI_Hallo_11_04");	//With this outpost, that's a piece of cake.
+	AI_Output(self,other,"DIA_PC_Thief_DI_Hallo_11_05");	//On your way to the interior of the island, you are probably going to encounter a trap or two.
+	AI_Output(self,other,"DIA_PC_Thief_DI_Hallo_11_06");	//If you think you are stuck at some point, come to me. Maybe my experience can help you.
 };
 
 
@@ -49,7 +49,7 @@ instance DIA_PC_Thief_DI_RAT(C_Info)
 	condition = DIA_PC_Thief_DI_RAT_Condition;
 	information = DIA_PC_Thief_DI_RAT_Info;
 	permanent = TRUE;
-	description = "Мне нужен твой совет.";
+	description = "I need your advice.";
 };
 
 
@@ -63,30 +63,30 @@ func int DIA_PC_Thief_DI_RAT_Condition()
 
 func void DIA_PC_Thief_DI_RAT_Info()
 {
-	AI_Output(other,self,"DIA_PC_Thief_DI_RAT_15_00");	//Мне нужен твой совет.
+	AI_Output(other,self,"DIA_PC_Thief_DI_RAT_15_00");	//I need your advice.
 	if(Npc_IsDead(AntiPaladin_DI) && (EVT_OrkOberst_Switch_Found == FALSE))
 	{
-		AI_Output(other,self,"DIA_PC_Thief_DI_RAT_15_01");	//У полковника орков здесь есть штаб-квартира. Я не могу продвинуться вглубь острова дальше этой точки.
-		AI_Output(self,other,"DIA_PC_Thief_DI_RAT_11_02");	//Орки - хитрые создания. Зачастую их недооценивают. Я полагаю, у них там что-то вроде секретного прохода. Осмотри стены на предмет скрытых выключателей.
-		AI_Output(self,other,"DIA_PC_Thief_DI_RAT_11_03");	//Помни, впрочем - эти выключатели обычно нужно нажимать в определенном порядке, чтобы механизм сработал.
+		AI_Output(other,self,"DIA_PC_Thief_DI_RAT_15_01");	//An orcish colonel has his headquarters up there. I can't get any further to the interior of the island from there.
+		AI_Output(self,other,"DIA_PC_Thief_DI_RAT_11_02");	//Orcs are smart creatures. They are often underestimated. I assume they have a secret passage of some sort. Search the walls for secret switches.
+		AI_Output(self,other,"DIA_PC_Thief_DI_RAT_11_03");	//Remember, however, that switches must often be used in a certain order before they have any effect.
 	}
 	else if((FireDragonIslandIsDead == TRUE) && (EVT_DIBridge_Opened == FALSE))
 	{
-		AI_Output(other,self,"DIA_PC_Thief_DI_RAT_15_04");	//Я сражался с драконом и теперь застрял перед пропастью с подъемным мостом. Этот мост поднят, и я не знаю, как опустить его.
-		AI_Output(self,other,"DIA_PC_Thief_DI_RAT_11_05");	//Ммм. А ты не пробовал дальнобойное оружие? Может быть, механизм можно активировать при помощи выстрела.
+		AI_Output(other,self,"DIA_PC_Thief_DI_RAT_15_04");	//I have fought with a dragon, and now I'm facing an abyss with a drawbridge. The bridge has been hauled up, and I cannot get across.
+		AI_Output(self,other,"DIA_PC_Thief_DI_RAT_11_05");	//Mmh. Have you already tried a ranged weapon? Maybe the mechanism could be activated with a shot.
 	}
 	else if(Npc_IsDead(Archol) && (EnteredFinalDIHall == FALSE))
 	{
-		AI_Output(other,self,"DIA_PC_Thief_DI_RAT_15_06");	//Я встречаю на своем пути полчища нежити и их изощренные ловушки.
-		AI_Output(self,other,"DIA_PC_Thief_DI_RAT_11_07");	//Извини, но я никогда не имел дела с нежитью. Здесь тебе придется изобретать что-то самому.
+		AI_Output(other,self,"DIA_PC_Thief_DI_RAT_15_06");	//I'm facing a host of undead and their complicated traps.
+		AI_Output(self,other,"DIA_PC_Thief_DI_RAT_11_07");	//I'm sorry, I have no experience with the undead. You're on your own with this one.
 	}
 	else
 	{
-		AI_Output(self,other,"DIA_PC_Thief_DI_RAT_11_08");	//Приходи ко мне, если у тебя возникает проблема, которую мой опыт может помочь разрешить.
+		AI_Output(self,other,"DIA_PC_Thief_DI_RAT_11_08");	//Come see me again when you have a problem which my experience can solve.
 	};
 	if((OrkSturmDI == TRUE) && (DIA_PC_Thief_DI_RAT_OneTime == FALSE))
 	{
-		AI_Output(self,other,"DIA_PC_Thief_DI_RAT_11_09");	//Еще одно. Я бы предпочел, чтобы ты не приводил всех этих тварей, что бродят здесь, к кораблю. Я надеюсь, этот рейд орков был последней атакой, которую нам пришлось отражать здесь!
+		AI_Output(self,other,"DIA_PC_Thief_DI_RAT_11_09");	//One more thing. I'd rather that you didn't draw all the creatures that crawl around here to the ship. I hope this orc raid was the last attack I had to fend off here!
 		B_GivePlayerXP(XP_AmbientKap6);
 		DIA_PC_Thief_DI_RAT_OneTime = TRUE;
 	};
@@ -101,7 +101,7 @@ instance DIA_Diego_DI_TRADE(C_Info)
 	information = DIA_Diego_DI_TRADE_Info;
 	permanent = TRUE;
 	trade = TRUE;
-	description = "Мне нужна амуниция.";
+	description = "I need ammunition.";
 };
 
 
@@ -115,11 +115,11 @@ func int DIA_Diego_DI_TRADE_Condition()
 
 func void DIA_Diego_DI_TRADE_Info()
 {
-	AI_Output(other,self,"DIA_Diego_DI_TRADE_15_00");	//Мне нужна амуниция.
+	AI_Output(other,self,"DIA_Diego_DI_TRADE_15_00");	//I need ammunition.
 	B_GiveTradeInv(self);
 	Trade_IsActive = TRUE;
 	B_RefreshTraderAmmo(self,50);
-	AI_Output(self,other,"DIA_Diego_DI_TRADE_11_01");	//Возможно, я смогу помочь тебе.
+	AI_Output(self,other,"DIA_Diego_DI_TRADE_11_01");	//Maybe I can help you.
 };
 
 
@@ -147,7 +147,7 @@ instance DIA_PC_Thief_DI_Training_Talente(C_Info)
 	condition = DIA_PC_Thief_DI_Training_Talente_Condition;
 	information = DIA_PC_Thief_DI_Training_Talente_Info;
 	permanent = TRUE;
-	description = "Обучи меня.";
+	description = "Train me.";
 };
 
 
@@ -161,14 +161,14 @@ func int DIA_PC_Thief_DI_Training_Talente_Condition()
 
 func void DIA_PC_Thief_DI_Training_Talente_Info()
 {
-	AI_Output(other,self,"DIA_PC_Thief_DI_Training_15_00");	//Обучи меня.
+	AI_Output(other,self,"DIA_PC_Thief_DI_Training_15_00");	//Train me.
 	if(Npc_GetTalentSkill(other,NPC_TALENT_PICKLOCK))
 	{
-		AI_Output(self,other,"DIA_DiegoNW_Teach_11_01");	//Я могу научить тебя, как стать более ловким.
+		AI_Output(self,other,"DIA_DiegoNW_Teach_11_01");	//I can teach you to become more dexterous.
 	}
 	else
 	{
-		AI_Output(self,other,"DIA_PC_Thief_DI_Training_11_01");	//Что тебе нужно?
+		AI_Output(self,other,"DIA_PC_Thief_DI_Training_11_01");	//What is it you need?
 	};
 	B_BuildLearnDialog_Diego_DI();
 };
@@ -177,7 +177,7 @@ func void DIA_PC_Thief_DI_Training_DEX_1()
 {
 	if(B_TeachAttributePoints(self,other,ATR_DEXTERITY,1,T_MAX))
 	{
-		AI_Output(self,other,"DIA_PC_Thief_DI_Training_DEX_1_11_00");	//Тебе будет значительно легче, если ты будешь держаться подальше от линии огня.
+		AI_Output(self,other,"DIA_PC_Thief_DI_Training_DEX_1_11_00");	//Life will be much easier for you if you always try to stay out of the line of fire.
 		B_BuildLearnDialog_Diego_DI();
 	};
 };
@@ -186,7 +186,7 @@ func void DIA_PC_Thief_DI_Training_DEX_5()
 {
 	if(B_TeachAttributePoints(self,other,ATR_DEXTERITY,5,T_MAX))
 	{
-		AI_Output(self,other,"DIA_PC_Thief_DI_Training_DEX_5_11_00");	//Когда ты двигаешься, всегда помни о том, как легко передвигаются коты. Остальное придет само собой.
+		AI_Output(self,other,"DIA_PC_Thief_DI_Training_DEX_5_11_00");	//When you move, always have the litheness of a cat in mind. The rest will follow automatically.
 		B_BuildLearnDialog_Diego_DI();
 	};
 };
@@ -195,7 +195,7 @@ func void DIA_PC_Thief_DI_Training_Combat_BOW_1()
 {
 	if(B_TeachFightTalentPercent(self,other,NPC_TALENT_BOW,1,100))
 	{
-		AI_Output(self,other,"DIA_PC_Thief_DI_Training_Combat_BOW_1_11_00");	//Для достижения лучшего результата побольше тренируйся.
+		AI_Output(self,other,"DIA_PC_Thief_DI_Training_Combat_BOW_1_11_00");	//For best results, put in a lot of dry practice.
 		B_BuildLearnDialog_Diego_DI();
 	};
 };
@@ -204,7 +204,7 @@ func void DIA_PC_Thief_DI_Training_Combat_BOW_5()
 {
 	if(B_TeachFightTalentPercent(self,other,NPC_TALENT_BOW,5,100))
 	{
-		AI_Output(self,other,"DIA_PC_Thief_DI_Training_Combat_BOW_5_11_00");	//Чтобы твоя рука не дрожала, во время прицеливания старайся дышать пореже.
+		AI_Output(self,other,"DIA_PC_Thief_DI_Training_Combat_BOW_5_11_00");	//To steady your hand, breathe out slowly while you aim.
 		B_BuildLearnDialog_Diego_DI();
 	};
 };
@@ -213,7 +213,7 @@ func void DIA_PC_Thief_DI_Training_Talente_PICKLOCK()
 {
 	if(B_TeachThiefTalent(self,other,NPC_TALENT_PICKLOCK))
 	{
-		AI_Output(self,other,"DIA_PC_Thief_DI_Training_PICKLOCK_11_00");	//Лучше поздно, чем никогда. Странно, что ты не изучил эту способность раньше.
+		AI_Output(self,other,"DIA_PC_Thief_DI_Training_PICKLOCK_11_00");	//It was high time. It's strange you've never learned this ability before.
 		B_BuildLearnDialog_Diego_DI();
 	};
 };
@@ -225,8 +225,8 @@ func void DIA_PC_Thief_DI_Training_Talente_BACK()
 
 func void B_PC_Thief_JustLucky()
 {
-	AI_Output(other,self,"DIA_PC_Thief_DI_UndeadDragonDead_15_03");	//Мне просто повезло, я думаю.
-	AI_Output(self,other,"DIA_PC_Thief_DI_UndeadDragonDead_11_04");	//(смеется) Ну, если ты так думаешь...
+	AI_Output(other,self,"DIA_PC_Thief_DI_UndeadDragonDead_15_03");	//I was lucky, I suppose.
+	AI_Output(self,other,"DIA_PC_Thief_DI_UndeadDragonDead_11_04");	//(laughs) If you say so.
 };
 
 var int DIA_PC_Thief_DI_UndeadDragonDead_OneTime;
@@ -238,7 +238,7 @@ instance DIA_PC_Thief_DI_UndeadDragonDead(C_Info)
 	condition = DIA_PC_Thief_DI_UndeadDragonDead_Condition;
 	information = DIA_PC_Thief_DI_UndeadDragonDead_Info;
 	permanent = TRUE;
-	description = "Все кончено. Теперь мы можем убираться отсюда.";
+	description = "It's all over. Now we can get out of here.";
 };
 
 
@@ -252,35 +252,35 @@ func int DIA_PC_Thief_DI_UndeadDragonDead_Condition()
 
 func void DIA_PC_Thief_DI_UndeadDragonDead_Info()
 {
-	AI_Output(other,self,"DIA_PC_Thief_DI_UndeadDragonDead_15_00");	//Все кончено. Теперь мы можем убираться отсюда.
+	AI_Output(other,self,"DIA_PC_Thief_DI_UndeadDragonDead_15_00");	//It's all over. Now we can get out of here.
 	if((Npc_GetDistToWP(self,"WP_UNDEAD_MIDDLE_01") < 4000) && (DIA_PC_Thief_DI_UndeadDragonDead_OneTime == FALSE))
 	{
-		AI_Output(self,other,"DIA_PC_Thief_DI_UndeadDragonDead_11_01");	//Ты только посмотри на это. В жизни не видел такого сооружения.
-		AI_Output(self,other,"DIA_PC_Thief_DI_UndeadDragonDead_11_02");	//Как тебе, черт возьми, удалось пройти там?
+		AI_Output(self,other,"DIA_PC_Thief_DI_UndeadDragonDead_11_01");	//Now will you look at this. I've never seen such a construction all my life.
+		AI_Output(self,other,"DIA_PC_Thief_DI_UndeadDragonDead_11_02");	//How in earth did you manage to get past that thing?
 		B_PC_Thief_JustLucky();
 	}
 	else
 	{
-		AI_Output(self,other,"DIA_PC_Thief_DI_UndeadDragonDead_11_05");	//Отлично.
+		AI_Output(self,other,"DIA_PC_Thief_DI_UndeadDragonDead_11_05");	//Fine.
 	};
 	if(DIA_PC_Thief_DI_UndeadDragonDead_OneTime == FALSE)
 	{
-		AI_Output(other,self,"DIA_PC_Thief_DI_UndeadDragonDead_15_06");	//Что ты собираешься делать дальше?
+		AI_Output(other,self,"DIA_PC_Thief_DI_UndeadDragonDead_15_06");	//What are you going to do now?
 		if(MIS_HelpDiegoNW != LOG_SUCCESS)
 		{
 			AI_Output(self,other,"DIA_DiegoNW_NeedHelp_Problem_WillHelpYou_11_01");	//Я спрятал небольшое состояние в Долине Рудников...
 		}
 		else
 		{
-			AI_Output(self,other,"DIA_PC_Thief_DI_UndeadDragonDead_11_07");	//Хороший вопрос. Я думаю, сначала нужно вернуться в Хоринис.
+			AI_Output(self,other,"DIA_PC_Thief_DI_UndeadDragonDead_11_07");	//That's a good question. I think I'll go back to Khorinis first.
 			if((Andre_FoundThieves_Reported == TRUE) || (MIS_Andre_GuildOfThieves == LOG_SUCCESS))
 			{
-				AI_Output(self,other,"DIA_DiegoDI_Add_11_00");	//Там больше нет гильдии воров. Это открывает новые интересные возможности.
+				AI_Output(self,other,"DIA_DiegoDI_Add_11_00");	//There's no more thieves' guild there. That opens up some interesting possibilities.
 			};
 		};
-		AI_Output(self,other,"DIA_PC_Thief_DI_UndeadDragonDead_11_09");	//Ммм. Ну, или, может быть, я просто продолжу бизнес Бромора. Это очень неплохие деньги. Честные деньги.
+		AI_Output(self,other,"DIA_PC_Thief_DI_UndeadDragonDead_11_09");	//Mmh. Or maybe I'll simply take over Bromor's business. There's always money in that. Honest money.
 	};
-	AI_Output(self,other,"DIA_PC_Thief_DI_UndeadDragonDead_11_10");	//Иди к капитану. Пусть он поднимает якорь.
+	AI_Output(self,other,"DIA_PC_Thief_DI_UndeadDragonDead_11_10");	//Go to the captain now and let's get out of here.
 	AI_StopProcessInfos(self);
 	if(DIA_PC_Thief_DI_UndeadDragonDead_OneTime == FALSE)
 	{

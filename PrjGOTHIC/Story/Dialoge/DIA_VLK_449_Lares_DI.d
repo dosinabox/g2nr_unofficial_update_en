@@ -17,7 +17,7 @@ instance DIA_Lares_DI_Hallo(C_Info)
 	condition = DIA_Lares_DI_Hallo_Condition;
 	information = DIA_Lares_DI_Hallo_Info;
 	permanent = TRUE;
-	description = "Как дела?";
+	description = "What's up?";
 };
 
 
@@ -31,14 +31,14 @@ func int DIA_Lares_DI_Hallo_Condition()
 
 func void DIA_Lares_DI_Hallo_Info()
 {
-	AI_Output(other,self,"DIA_Lares_DI_Hallo_15_00");	//Как дела?
+	AI_Output(other,self,"DIA_Lares_DI_Hallo_15_00");	//How's it going?
 	if(OrkSturmDI == TRUE)
 	{
-		AI_Output(self,other,"DIA_Lares_DI_Hallo_09_01");	//Поторопись. Орки, наверняка, вернутся опять.
+		AI_Output(self,other,"DIA_Lares_DI_Hallo_09_01");	//Hurry up. The orcs will certainly come back.
 	}
 	else
 	{
-		AI_Output(self,other,"DIA_Lares_DI_Hallo_09_02");	//Хорошо. Хотя этот грот немного пугает меня.
+		AI_Output(self,other,"DIA_Lares_DI_Hallo_09_02");	//Well. This grotto sure is spooky.
 	};
 };
 
@@ -80,22 +80,22 @@ func void B_Lares_DI_TeachComment()
 {
 	if(Lares_DI_TeachComment == 0)
 	{
-		AI_Output(self,other,"DIA_Lares_DI_Training_1H_1_09_00");	//Тебе нужно согнуть немного переднюю ногу и выпрямить спину - так ты займешь правильную стойку.
+		AI_Output(self,other,"DIA_Lares_DI_Training_1H_1_09_00");	//You have to bend your front leg a bit and keep the back one straight - then you have a firmer stance.
 		Lares_DI_TeachComment = 1;
 	}
 	else if(Lares_DI_TeachComment == 1)
 	{
-		AI_Output(self,other,"DIA_Lares_DI_Training_1H_5_09_00");	//Не напрягай бедра, это позволит тебе вовремя уклониться от контратаки.
+		AI_Output(self,other,"DIA_Lares_DI_Training_1H_5_09_00");	//Keep your hips flexible, that'll help you dodge a counterattack.
 		Lares_DI_TeachComment = 2;
 	}
 	else if(Lares_DI_TeachComment == 2)
 	{
-		AI_Output(self,other,"DIA_Lares_DI_Training_DEX_1_09_00");	//Верхняя часть твоего туловища должна действовать согласованно с нижней.
+		AI_Output(self,other,"DIA_Lares_DI_Training_DEX_1_09_00");	//The upper half of your body has to act in harmony with the rest.
 		Lares_DI_TeachComment = 3;
 	}
 	else if(Lares_DI_TeachComment == 3)
 	{
-		AI_Output(self,other,"DIA_Lares_DI_Training_DEX_5_09_00");	//Всегда следи за своими ногами.
+		AI_Output(self,other,"DIA_Lares_DI_Training_DEX_5_09_00");	//You always have to watch your footing.
 		Lares_DI_TeachComment = 0;
 	};
 };
@@ -107,7 +107,7 @@ instance DIA_Lares_DI_Training(C_Info)
 	condition = DIA_Lares_DI_Training_Condition;
 	information = DIA_Lares_DI_Training_Info;
 	permanent = TRUE;
-	description = "Научи меня тому, что знаешь сам.";
+	description = "Teach me your abilities.";
 };
 
 
@@ -121,14 +121,14 @@ func int DIA_Lares_DI_Training_Condition()
 
 func void DIA_Lares_DI_Training_Info()
 {
-	AI_Output(other,self,"DIA_Lares_DI_Training_15_00");	//Научи меня тому, что знаешь сам.
+	AI_Output(other,self,"DIA_Lares_DI_Training_15_00");	//Teach me your abilities.
 	if(!Npc_GetTalentSkill(other,NPC_TALENT_SNEAK) && (VisibleTalentValue(NPC_TALENT_1H) < TeachLimit_1H_Lares))
 	{
-		AI_Output(self,other,"DIA_Lares_DI_Training_09_01");	//Нет проблем.
+		AI_Output(self,other,"DIA_Lares_DI_Training_09_01");	//No problem.
 	}
 	else if(VisibleAttributeValue(ATR_DEXTERITY) < T_MED)
 	{
-		AI_Output(self,other,"DIA_Lares_Dex_09_01");	//Конечно. Если хочешь, я помогу тебе стать более ловким.
+		AI_Output(self,other,"DIA_Lares_Dex_09_01");	//Sure. If you want, I'll help you become more dexterous.
 	};
 	B_BuildLearnDialog_Lares_DI();
 };
@@ -173,7 +173,7 @@ func void DIA_Lares_DI_Training_SNEAK()
 {
 	if(B_TeachThiefTalent(self,other,NPC_TALENT_SNEAK))
 	{
-		AI_Output(self,other,"DIA_Lares_DI_Training_SNEAK_09_00");	//Всегда используй всю площадь подошвы, когда крадешься.
+		AI_Output(self,other,"DIA_Lares_DI_Training_SNEAK_09_00");	//Always use the entire sole of your foot when sneaking.
 		B_BuildLearnDialog_Lares_DI();
 	};
 };
@@ -192,7 +192,7 @@ instance DIA_Lares_DI_UndeadDragonDead(C_Info)
 	condition = DIA_Lares_DI_UndeadDragonDead_Condition;
 	information = DIA_Lares_DI_UndeadDragonDead_Info;
 	permanent = TRUE;
-	description = "Похоже, все это тебя не особенно волнует.";
+	description = "You don't really seem to care about all this.";
 };
 
 
@@ -206,12 +206,12 @@ func int DIA_Lares_DI_UndeadDragonDead_Condition()
 
 func void DIA_Lares_DI_UndeadDragonDead_Info()
 {
-	AI_Output(other,self,"DIA_Lares_DI_UndeadDragonDead_15_00");	//Похоже, все это тебя не особенно волнует.
-	AI_Output(self,other,"DIA_Lares_DI_UndeadDragonDead_09_01");	//Ха, знаешь, я был уверен, что ты справишься.
+	AI_Output(other,self,"DIA_Lares_DI_UndeadDragonDead_15_00");	//You don't really seem to care about all this.
+	AI_Output(self,other,"DIA_Lares_DI_UndeadDragonDead_09_01");	//Ah, you know, I thought you'd make it.
 	if(DIA_Lares_DI_UndeadDragonDead_OneTime == FALSE)
 	{
-		AI_Output(other,self,"DIA_Lares_DI_UndeadDragonDead_15_02");	//Что ты собираешься делать дальше?
-		AI_Output(self,other,"DIA_Lares_DI_UndeadDragonDead_09_03");	//Пока не знаю. Пожалуй, я пока побуду с тобой.
+		AI_Output(other,self,"DIA_Lares_DI_UndeadDragonDead_15_02");	//What are you going to do now?
+		AI_Output(self,other,"DIA_Lares_DI_UndeadDragonDead_09_03");	//No idea. I guess I'll follow you for now.
 		DIA_Lares_DI_UndeadDragonDead_OneTime = TRUE;
 	};
 	AI_StopProcessInfos(self);
@@ -223,6 +223,6 @@ instance DIA_Addon_Lares_DI_RingBack(C_Info)
 	nr = 6;
 	condition = DIA_Addon_Lares_RingBack2_Condition;
 	information = DIA_Addon_Lares_RingBack2_Info;
-	description = "Вот твое кольцо.";
+	description = "Here's your ring.";
 };
 

@@ -17,7 +17,7 @@ instance DIA_Addon_BDT_10028_Buddler_Hi(C_Info)
 	condition = DIA_Addon_10028_Buddler_Hi_Condition;
 	information = DIA_Addon_10028_Buddler_Hi_Info;
 	permanent = TRUE;
-	description = "Как дела?";
+	description = "How's it going?";
 };
 
 
@@ -28,15 +28,15 @@ func int DIA_Addon_10028_Buddler_Hi_Condition()
 
 func void DIA_Addon_10028_Buddler_Hi_Info()
 {
-	AI_Output(other,self,"DIA_Addon_BDT_10028_Buddler_Hi_15_00");	//Как дела?
+	AI_Output(other,self,"DIA_Addon_BDT_10028_Buddler_Hi_15_00");	//How's it going?
 	if(Sklaven_Flucht == FALSE)
 	{
-		AI_Output(self,other,"DIA_Addon_BDT_10028_Buddler_Hi_12_01");	//Я не собираюсь идти в шахту сам. У нас для этого достаточно рабов.
-		AI_Output(self,other,"DIA_Addon_BDT_10028_Buddler_Hi_12_02");	//(смеется) Мы еще никогда не получали золото так легко.
+		AI_Output(self,other,"DIA_Addon_BDT_10028_Buddler_Hi_12_01");	//I'm not going to the trouble of mining myself. We have enough slaves to do that for us.
+		AI_Output(self,other,"DIA_Addon_BDT_10028_Buddler_Hi_12_02");	//(laughs) We never came by our gold so easily.
 	}
 	else
 	{
-		AI_Output(self,other,"DIA_Addon_BDT_10028_Buddler_Hi_12_03");	//Пфф. Какой идиот освободил рабов?
+		AI_Output(self,other,"DIA_Addon_BDT_10028_Buddler_Hi_12_03");	//Grmpf. What idiot freed the slaves?
 		AI_StopProcessInfos(self);
 	};
 };
@@ -60,8 +60,8 @@ func int DIA_Addon_10028_Buddler_Hacken_Condition()
 func void DIA_Addon_10028_Buddler_Hacken_Info()
 {
 	B_Say(other,self,"$ADDON_GOLD_DESCRIPTION");
-	AI_Output(self,other,"DIA_Addon_10028_Buddler_Hacken_12_00");	//Всегда копай снизу вверх.
-	AI_Output(self,other,"DIA_Addon_10028_Buddler_Hacken_12_01");	//Это, может быть, и сложнее, но так ты получишь больше золота.
+	AI_Output(self,other,"DIA_Addon_10028_Buddler_Hacken_12_00");	//Always dig from bottom to top.
+	AI_Output(self,other,"DIA_Addon_10028_Buddler_Hacken_12_01");	//That may be difficult, but that way you get more gold out of the rock.
 	B_Upgrade_Hero_HackChance(5);
 };
 

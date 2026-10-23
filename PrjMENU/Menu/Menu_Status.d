@@ -89,7 +89,7 @@ const int STAT_DY = 300;
 
 instance MENU_ITEM_STATUS_HEADING(C_MENU_ITEM_DEF)
 {
-	text[0] = "ПЕРСОНАЖ";
+	text[0] = "CHARACTER";
 	posx = STAT_A_X1;
 	posy = STAT_PLYHEAD_Y;
 	dimx = STAT_A_X4 - STAT_A_X1;
@@ -110,7 +110,7 @@ instance MENU_ITEM_LEVEL_TITLE(C_MENU_ITEM_DEF)
 {
 	posx = STAT_A_X1;
 	posy = STAT_PLY_Y + (STAT_DY * 1);
-	text[0] = "Уровень";
+	text[0] = "Level";
 	fontname = STAT_FONT_DEFAULT;
 	flags = flags & ~IT_SELECTABLE;
 };
@@ -143,7 +143,7 @@ instance MENU_ITEM_EXP_TITLE(C_MENU_ITEM_DEF)
 {
 	posx = STAT_A_X1;
 	posy = STAT_PLY_Y + (STAT_DY * 2);
-	text[0] = "Опыт";
+	text[0] = "Experience";
 	fontname = STAT_FONT_DEFAULT;
 	flags = flags & ~IT_SELECTABLE;
 };
@@ -160,7 +160,7 @@ instance MENU_ITEM_LEVEL_NEXT_TITLE(C_MENU_ITEM_DEF)
 {
 	posx = STAT_A_X1;
 	posy = STAT_PLY_Y + (STAT_DY * 3);
-	text[0] = "След. уровень";
+	text[0] = "Next Level";
 	fontname = STAT_FONT_DEFAULT;
 	flags = flags & ~IT_SELECTABLE;
 };
@@ -177,7 +177,7 @@ instance MENU_ITEM_LEARN_TITLE(C_MENU_ITEM_DEF)
 {
 	posx = STAT_A_X1;
 	posy = STAT_PLY_Y + (STAT_DY * 4);
-	text[0] = "Очки обучения";
+	text[0] = "Learning Pts.";
 	fontname = STAT_FONT_DEFAULT;
 	flags = flags & ~IT_SELECTABLE;
 };
@@ -196,7 +196,7 @@ instance MENU_ITEM_ATTRIBUTE_HEADING(C_MENU_ITEM_DEF)
 	posy = STAT_ATRHEAD_Y;
 	dimx = STAT_A_X4 - STAT_A_X1;
 	dimy = STAT_DY;
-	text[0] = "ХАРАКТЕРИСТИКИ";
+	text[0] = "ATTRIBUTES";
 	fontname = STAT_FONT_DEFAULT;
 	flags = (flags & ~IT_SELECTABLE) | IT_TXT_CENTER;
 };
@@ -205,7 +205,7 @@ instance MENU_ITEM_ATTRIBUTE_1_TITLE(C_MENU_ITEM_DEF)
 {
 	posx = STAT_A_X1;
 	posy = STAT_ATR_Y + (STAT_DY * 0);
-	text[0] = "Сила";
+	text[0] = "Strength";
 	fontname = STAT_FONT_DEFAULT;
 	flags = flags & ~IT_SELECTABLE;
 };
@@ -222,7 +222,7 @@ instance MENU_ITEM_ATTRIBUTE_2_TITLE(C_MENU_ITEM_DEF)
 {
 	posx = STAT_A_X1;
 	posy = STAT_ATR_Y + (STAT_DY * 1);
-	text[0] = "Ловкость";
+	text[0] = "Dexterity";
 	fontname = STAT_FONT_DEFAULT;
 	flags = flags & ~IT_SELECTABLE;
 };
@@ -239,7 +239,7 @@ instance MENU_ITEM_ATTRIBUTE_3_TITLE(C_MENU_ITEM_DEF)
 {
 	posx = STAT_A_X1;
 	posy = STAT_ATR_Y + (STAT_DY * 2);
-	text[0] = "Мана";
+	text[0] = "Mana";
 	fontname = STAT_FONT_DEFAULT;
 	flags = flags & ~IT_SELECTABLE;
 };
@@ -256,7 +256,7 @@ instance MENU_ITEM_ATTRIBUTE_4_TITLE(C_MENU_ITEM_DEF)
 {
 	posx = STAT_A_X1;
 	posy = STAT_ATR_Y + (STAT_DY * 3);
-	text[0] = "Здоровье";
+	text[0] = "Hitpoints";
 	fontname = STAT_FONT_DEFAULT;
 	flags = flags & ~IT_SELECTABLE;
 };
@@ -275,7 +275,7 @@ instance MENU_ITEM_ARMOR_HEADING(C_MENU_ITEM_DEF)
 	posy = STAT_ARMHEAD_Y;
 	dimx = STAT_A_X4 - STAT_A_X1;
 	dimy = STAT_DY;
-	text[0] = "ЗАЩИТА";
+	text[0] = "PROTECTION";
 	fontname = STAT_FONT_DEFAULT;
 	flags = (flags & ~IT_SELECTABLE) | IT_TXT_CENTER;
 };
@@ -284,7 +284,7 @@ instance MENU_ITEM_ARMOR_1_TITLE(C_MENU_ITEM_DEF)
 {
 	posx = STAT_A_X1;
 	posy = STAT_ARM_Y + (STAT_DY * 0);
-	text[0] = "Оружие";
+	text[0] = "Weapons";
 	fontname = STAT_FONT_DEFAULT;
 	flags = flags & ~IT_SELECTABLE;
 };
@@ -301,7 +301,7 @@ instance MENU_ITEM_ARMOR_2_TITLE(C_MENU_ITEM_DEF)
 {
 	posx = STAT_A_X1;
 	posy = STAT_ARM_Y + (STAT_DY * 1);
-	text[0] = "Стрелы";
+	text[0] = "Projectiles";
 	fontname = STAT_FONT_DEFAULT;
 	flags = flags & ~IT_SELECTABLE;
 };
@@ -318,7 +318,7 @@ instance MENU_ITEM_ARMOR_3_TITLE(C_MENU_ITEM_DEF)
 {
 	posx = STAT_A_X1;
 	posy = STAT_ARM_Y + (STAT_DY * 2);
-	text[0] = "Огонь";
+	text[0] = "Fire";
 	fontname = STAT_FONT_DEFAULT;
 	flags = flags & ~IT_SELECTABLE;
 };
@@ -335,7 +335,7 @@ instance MENU_ITEM_ARMOR_4_TITLE(C_MENU_ITEM_DEF)
 {
 	posx = STAT_A_X1;
 	posy = STAT_ARM_Y + (STAT_DY * 3);
-	text[0] = "Магия";
+	text[0] = "Magic";
 	fontname = STAT_FONT_DEFAULT;
 	flags = flags & ~IT_SELECTABLE;
 };
@@ -354,7 +354,7 @@ instance MENU_ITEM_TALENTS_HEADING(C_MENU_ITEM_DEF)
 	posy = STAT_TALHEAD_Y;
 	dimx = STAT_B_X4 - STAT_B_X1;
 	dimy = STAT_DY;
-	text[0] = "НАВЫКИ";
+	text[0] = "SKILLS";
 	fontname = STAT_FONT_DEFAULT;
 	flags = (flags & ~IT_SELECTABLE) | IT_TXT_CENTER;
 };

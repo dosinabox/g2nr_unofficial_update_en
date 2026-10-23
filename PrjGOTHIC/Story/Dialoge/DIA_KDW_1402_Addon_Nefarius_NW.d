@@ -27,10 +27,10 @@ func int DIA_Addon_Nefarius_Hallo_Condition()
 
 func void DIA_Addon_Nefarius_Hallo_Info()
 {
-	AI_Output(self,other,"DIA_Addon_Nefarius_Hallo_05_01");	//А что ТЫ здесь делаешь? Вот это сюрприз!
-	AI_Output(self,other,"DIA_Addon_Nefarius_Hallo_05_02");	//Я думал, ты погиб.
-	AI_Output(other,self,"DIA_Addon_Nefarius_Hallo_15_03");	//Почти.
-	AI_Output(self,other,"DIA_Addon_Nefarius_Hallo_05_04");	//Из-за тебя поднялся большой шум, ты знаешь об этом? Сатураса было не узнать - те события полностью вывели его из себя.
+	AI_Output(self,other,"DIA_Addon_Nefarius_Hallo_05_01");	//What are YOU doing here? This is certainly a surprise.
+	AI_Output(self,other,"DIA_Addon_Nefarius_Hallo_05_02");	//I thought you had been killed.
+	AI_Output(other,self,"DIA_Addon_Nefarius_Hallo_15_03");	//Almost.
+	AI_Output(self,other,"DIA_Addon_Nefarius_Hallo_05_04");	//There was quite a fuss about you, you know that? I hardly recognized Saturas, he was so beside himself about that business back then.
 };
 
 
@@ -40,7 +40,7 @@ instance DIA_Addon_Nefarius_keineahnung(C_Info)
 	nr = 5;
 	condition = DIA_Addon_Nefarius_keineahnung_Condition;
 	information = DIA_Addon_Nefarius_keineahnung_Info;
-	description = "Что это за портал?";
+	description = "What sort of portal is that?";
 };
 
 
@@ -54,18 +54,18 @@ func int DIA_Addon_Nefarius_keineahnung_Condition()
 
 func void DIA_Addon_Nefarius_keineahnung_Info()
 {
-	AI_Output(other,self,"DIA_Addon_Nefarius_keineahnung_15_00");	//Что это за портал?
-	AI_Output(self,other,"DIA_Addon_Nefarius_keineahnung_05_01");	//Мы считаем, что он ведет в затерянную долину, в которой находится город древней цивилизации.
+	AI_Output(other,self,"DIA_Addon_Nefarius_keineahnung_15_00");	//What sort of portal is that?
+	AI_Output(self,other,"DIA_Addon_Nefarius_keineahnung_05_01");	//We suspect that it leads to the lost valley where the ancient culture must have had their city.
 	if(Portal_Activated == FALSE)
 	{
-		AI_Output(self,other,"DIA_Addon_Nefarius_keineahnung_05_02");	//Но пока за порталом находится лишь многометровая толща камня.
-		AI_Output(self,other,"DIA_Addon_Nefarius_keineahnung_05_03");	//Никаких следов магии телепортации нам обнаружить не удалось. Очень загадочно...
+		AI_Output(self,other,"DIA_Addon_Nefarius_keineahnung_05_02");	//But the stone behind the portal is made of massive rock, yards thick.
+		AI_Output(self,other,"DIA_Addon_Nefarius_keineahnung_05_03");	//Also, there are no signs of teleportation magic. Very mysterious...
 	};
 	if(SC_KnowsPortal == FALSE)
 	{
 		Log_CreateTopic(TOPIC_Addon_KDW,LOG_MISSION);
 		Log_SetTopicStatus(TOPIC_Addon_KDW,LOG_RUNNING);
-		B_LogEntry(TOPIC_Addon_KDW,"Маги Воды считают, что за порталом находится древний затерянный город.");
+		B_LogEntry(TOPIC_Addon_KDW,"The Water Mages suspect that an ancient lost city lies behind the portal.");
 		SC_KnowsPortal = TRUE;
 	};
 };
@@ -73,7 +73,7 @@ func void DIA_Addon_Nefarius_keineahnung_Info()
 
 func void B_Nefarius_PortalKeyTip()
 {
-	AI_Output(self,other,"DIA_Addon_Nefarius_WieMechanik_05_02");	//Ключ должен точно войти в кольцевидное углубление рядом с порталом.
+	AI_Output(self,other,"DIA_Addon_Nefarius_WieMechanik_05_02");	//It has to fit exactly into the ring-shaped hollow next to the portal.
 };
 
 instance DIA_Addon_Nefarius_WieMechanik(C_Info)
@@ -82,7 +82,7 @@ instance DIA_Addon_Nefarius_WieMechanik(C_Info)
 	nr = 5;
 	condition = DIA_Addon_Nefarius_WieMechanik_Condition;
 	information = DIA_Addon_Nefarius_WieMechanik_Info;
-	description = "Ты знаешь, как активировать портал?";
+	description = "Do you know how to activate it?";
 };
 
 
@@ -96,11 +96,11 @@ func int DIA_Addon_Nefarius_WieMechanik_Condition()
 
 func void DIA_Addon_Nefarius_WieMechanik_Info()
 {
-	AI_Output(other,self,"DIA_Addon_Nefarius_WieMechanik_15_00");	//Ты знаешь, как активировать портал?
+	AI_Output(other,self,"DIA_Addon_Nefarius_WieMechanik_15_00");	//Do you know how to activate it?
 	if(RitualRingRuns != LOG_SUCCESS)
 	{
-		AI_Output(self,other,"DIA_Addon_Nefarius_WieMechanik_05_01");	//Похоже, что пропавшие части орнамента складываются в ключ.
-		AI_Output(self,other,"DIA_Addon_Nefarius_WieMechanik_05_03");	//Он-то и нужен нам, чтобы открыть портал.
+		AI_Output(self,other,"DIA_Addon_Nefarius_WieMechanik_05_01");	//One of the missing ornaments seems to be a sort of magical KEY.
+		AI_Output(self,other,"DIA_Addon_Nefarius_WieMechanik_05_03");	//We'll need it to get any farther.
 	};
 	B_Nefarius_PortalKeyTip();
 };
@@ -112,7 +112,7 @@ instance DIA_Addon_Nefarius_SCbringOrnaments(C_Info)
 	nr = 5;
 	condition = DIA_Addon_Nefarius_SCbringOrnaments_Condition;
 	information = DIA_Addon_Nefarius_SCbringOrnaments_Info;
-	description = "Я принес часть орнамента.";
+	description = "I brought a part of the ornament.";
 };
 
 
@@ -126,20 +126,20 @@ func int DIA_Addon_Nefarius_SCbringOrnaments_Condition()
 
 func void DIA_Addon_Nefarius_SCbringOrnaments_Info()
 {
-	AI_Output(other,self,"DIA_Addon_Nefarius_SCbringOrnaments_15_00");	//Я принес часть орнамента.
-	AI_Output(self,other,"DIA_Addon_Nefarius_SCbringOrnaments_05_01");	//Правда? Это замечательно.
-	AI_Output(other,self,"DIA_Addon_Nefarius_SCbringOrnaments_15_02");	//Ты знаешь, где остальные части?
-	AI_Output(self,other,"DIA_Addon_Nefarius_SCbringOrnaments_05_03");	//Если верить древним письменам, ключ был разделен на четыре части.
-	AI_Output(self,other,"DIA_Addon_Nefarius_SCbringOrnaments_05_04");	//Эти части все еще находятся на острове...
-	AI_Output(self,other,"DIA_Addon_Nefarius_SCbringOrnaments_05_05");	//С помощью Мердариона мне удалось расшифровать некоторые надписи.
-	AI_Output(self,other,"DIA_Addon_Nefarius_SCbringOrnaments_05_06");	//Они указывают на места, где были спрятаны части орнамента.
-	AI_Output(self,other,"DIA_Addon_Nefarius_SCbringOrnaments_05_07");	//Эти места я отметил вот на этой карте.
+	AI_Output(other,self,"DIA_Addon_Nefarius_SCbringOrnaments_15_00");	//I brought a part of the ornament.
+	AI_Output(self,other,"DIA_Addon_Nefarius_SCbringOrnaments_05_01");	//(excited) Really? That's terrific.
+	AI_Output(other,self,"DIA_Addon_Nefarius_SCbringOrnaments_15_02");	//Do you have any idea where the other parts are?
+	AI_Output(self,other,"DIA_Addon_Nefarius_SCbringOrnaments_05_03");	//According to the ancient inscriptions, it was broken into four pieces.
+	AI_Output(self,other,"DIA_Addon_Nefarius_SCbringOrnaments_05_04");	//And it looks as though the parts are still to be found on the island...
+	AI_Output(self,other,"DIA_Addon_Nefarius_SCbringOrnaments_05_05");	//With Merdarion's help, I have translated some of the inscriptions.
+	AI_Output(self,other,"DIA_Addon_Nefarius_SCbringOrnaments_05_06");	//There are hints as to where the remaining pieces are.
+	AI_Output(self,other,"DIA_Addon_Nefarius_SCbringOrnaments_05_07");	//Here. I've marked some of the places on this map.
 	CreateInvItems(self,ItWr_Map_NewWorld_Ornaments_Addon,1);
 	B_GiveInvItems(self,other,ItWr_Map_NewWorld_Ornaments_Addon,1);
 	MIS_Addon_Nefarius_BringMissingOrnaments = LOG_RUNNING;
 	Log_CreateTopic(TOPIC_Addon_Ornament,LOG_MISSION);
 	Log_SetTopicStatus(TOPIC_Addon_Ornament,LOG_RUNNING);
-	B_LogEntry(TOPIC_Addon_Ornament,"Маги Воды нашли портал, который ведет в неизвестную часть Хориниса.");
+	B_LogEntry(TOPIC_Addon_Ornament,"The ornamental ring has been put back together. I am to get it from Saturas.");
 	Log_AddEntry(TOPIC_Addon_Ornament,"Нефариус хочет активировать портал при помощи украшенного кольца. Ему все еще не хватает трех частей этого кольца. Я должен найти их. Он дал мне карту, на которой отмечены места, где я должен искать фрагменты.");
 	SC_KnowsPortal = TRUE;
 	if((Kapitel >= 3) && (other.guild == GIL_KDF) && (Vino_isAlive_Kap3 == TRUE) && !C_VinoDementorsDead())
@@ -155,10 +155,10 @@ func void DIA_Addon_Nefarius_SCbringOrnaments_Info()
 		Npc_ExchangeRoutine(Ambusher_1013,"AWAY");
 		BDT_1013_ToCavalorn = TRUE;
 	};
-	AI_Output(self,other,"DIA_Addon_Nefarius_SCbringOrnaments_05_08");	//Ты должен искать части ключа именно там.
-	AI_Output(self,other,"DIA_Addon_Nefarius_SCbringOrnaments_05_09");	//Обращай внимание на древние постройки. Они могут быть полуразрушенными, но все же легко узнаваемыми.
-	AI_Output(self,other,"DIA_Addon_Nefarius_SCbringOrnaments_05_10");	//Это может быть что угодно: валун, круг камней, мавзолей или что-нибудь подобное.
-	AI_Output(self,other,"DIA_Addon_Nefarius_SCbringOrnaments_05_11");	//Но к чему эта болтовня? Ты сам все увидишь. Удачи!
+	AI_Output(self,other,"DIA_Addon_Nefarius_SCbringOrnaments_05_08");	//Look around there.
+	AI_Output(self,other,"DIA_Addon_Nefarius_SCbringOrnaments_05_09");	//You should pay attention to old structures. They might be somewhat deteriorated and no longer clearly recognizable.
+	AI_Output(self,other,"DIA_Addon_Nefarius_SCbringOrnaments_05_10");	//It could be almost anything. A large rock, a stone circle, a mausoleum or something similar.
+	AI_Output(self,other,"DIA_Addon_Nefarius_SCbringOrnaments_05_11");	//But, what am I saying? You'll find it. Good luck.
 };
 
 
@@ -168,7 +168,7 @@ instance DIA_Addon_Nefarius_WhyPortalClosed(C_Info)
 	nr = 5;
 	condition = DIA_Addon_Nefarius_WhyPortalClosed_Condition;
 	information = DIA_Addon_Nefarius_WhyPortalClosed_Info;
-	description = "Для чего орнамент был разбит?";
+	description = "Why was the ornament broken?";
 };
 
 
@@ -182,11 +182,11 @@ func int DIA_Addon_Nefarius_WhyPortalClosed_Condition()
 
 func void DIA_Addon_Nefarius_WhyPortalClosed_Info()
 {
-	AI_Output(other,self,"DIA_Addon_Nefarius_WhyPortalClosed_15_00");	//Для чего орнамент был разбит?
-	AI_Output(self,other,"DIA_Addon_Nefarius_WhyPortalClosed_05_01");	//Тот, кто сделал это, не хотел, чтобы портал открыли снова.
-	AI_Output(self,other,"DIA_Addon_Nefarius_WhyPortalClosed_05_02");	//Чем больше я изучаю эти надписи, тем больше убеждаюсь, что жрецы этой цивилизации не были дураками.
-	AI_Output(self,other,"DIA_Addon_Nefarius_WhyPortalClosed_05_03");	//У них были веские причины закрыть доступ в свою долину.
-	AI_Output(self,other,"DIA_Addon_Nefarius_WhyPortalClosed_05_04");	//Мы не знаем, что нас там ждет, но ничем хорошим это точно не окажется...
+	AI_Output(other,self,"DIA_Addon_Nefarius_WhyPortalClosed_15_00");	//Why was the ornament broken?
+	AI_Output(self,other,"DIA_Addon_Nefarius_WhyPortalClosed_05_01");	//Whoever did it wanted to prevent the portal from ever being opened again.
+	AI_Output(self,other,"DIA_Addon_Nefarius_WhyPortalClosed_05_02");	//The longer I stare at the inscriptions, the more I realize that the priests of the ancient culture really were no fools.
+	AI_Output(self,other,"DIA_Addon_Nefarius_WhyPortalClosed_05_03");	//There was a good reason that they made the region back there inaccessible.
+	AI_Output(self,other,"DIA_Addon_Nefarius_WhyPortalClosed_05_04");	//We don't know what awaits us there. But it certainly isn't anything good...
 };
 
 
@@ -199,7 +199,7 @@ instance DIA_Addon_Nefarius_MissingOrnaments(C_Info)
 	condition = DIA_Addon_Nefarius_MissingOrnaments_Condition;
 	information = DIA_Addon_Nefarius_MissingOrnaments_Info;
 	permanent = TRUE;
-	description = "Насчет пропавших фрагментов...";
+	description = "About the missing ornaments...";
 };
 
 
@@ -215,39 +215,39 @@ func void DIA_Addon_Nefarius_MissingOrnaments_Info()
 {
 	var int amount;
 	amount = Npc_HasItems(other,ItMi_Ornament_Addon);
-	AI_Output(other,self,"DIA_Addon_Nefarius_MissingOrnaments_15_00");	//Насчет пропавших фрагментов...
-	AI_Output(self,other,"DIA_Addon_Nefarius_MissingOrnaments_05_01");	//Да?
+	AI_Output(other,self,"DIA_Addon_Nefarius_MissingOrnaments_15_00");	//About the missing ornaments...
+	AI_Output(self,other,"DIA_Addon_Nefarius_MissingOrnaments_05_01");	//(expectant) Yes?
 	if(amount > 0)
 	{
 		if(amount == 1)
 		{
-			AI_Output(other,self,"DIA_Addon_Nefarius_MissingOrnaments_15_02");	//Я нашел еще один.
+			AI_Output(other,self,"DIA_Addon_Nefarius_MissingOrnaments_15_02");	//Here. I have another.
 		}
 		else
 		{
-			AI_Output(other,self,"DIA_Addon_Nefarius_MissingOrnaments_15_03");	//Я нашел их.
+			AI_Output(other,self,"DIA_Addon_Nefarius_MissingOrnaments_15_03");	//I found them.
 		};
 		B_GiveInvItems(other,self,ItMi_Ornament_Addon,amount);
 		B_RemoveEveryInvItem(self,ItMi_Ornament_Addon);
 		MissingOrnamentsCounter += amount;
-		AI_Output(self,other,"DIA_Addon_Nefarius_MissingOrnaments_05_04");	//Отлично!
-		AI_Output(self,other,"DIA_Addon_Nefarius_MissingOrnaments_05_09");	//Вот, возьми в награду это золото.
+		AI_Output(self,other,"DIA_Addon_Nefarius_MissingOrnaments_05_04");	//That's terrific.
+		AI_Output(self,other,"DIA_Addon_Nefarius_MissingOrnaments_05_09");	//Here. I can give you some gold coins for your trouble.
 		B_GiveInvItems(self,other,ItMi_Gold,NefariusMissingOrnamentsOffer * amount);
 		B_GivePlayerXP(XP_Addon_BringMissingOrnament * amount);
 		if(MissingOrnamentsCounter == 1)
 		{
-			AI_Output(self,other,"DIA_Addon_Nefarius_MissingOrnaments_05_05");	//Осталось найти еще два. Думаю, ты справишься.
+			AI_Output(self,other,"DIA_Addon_Nefarius_MissingOrnaments_05_05");	//Now only two more are missing. Maybe you can find them, too.
 		}
 		else if(MissingOrnamentsCounter == 2)
 		{
-			AI_Output(self,other,"DIA_Addon_Nefarius_MissingOrnaments_05_06");	//Найди еще один, и они будут у нас все.
+			AI_Output(self,other,"DIA_Addon_Nefarius_MissingOrnaments_05_06");	//Now only one is missing, then we'll have them all together.
 		}
 		else
 		{
-			AI_Output(self,other,"DIA_Addon_Nefarius_MissingOrnaments_05_07");	//Теперь у нас есть все части. Осталось их собрать.
-			AI_Output(self,other,"DIA_Addon_Nefarius_MissingOrnaments_05_08");	//Мы используем наши объединенные силы, чтобы сделать из фрагментов кольцо.
-			AI_Output(self,other,"DIA_Addon_Nefarius_MissingOrnaments_05_10");	//Следуй за мной!
-			B_LogEntry(TOPIC_Addon_Ornament,"Я принес все части кольца Нефариусу. Теперь маги Воды смогут собрать кольцо.");
+			AI_Output(self,other,"DIA_Addon_Nefarius_MissingOrnaments_05_07");	//Now I have them all. Now all we have to do is put them together.
+			AI_Output(self,other,"DIA_Addon_Nefarius_MissingOrnaments_05_08");	//We will have to use our combined powers to fit the ornament back into a ring.
+			AI_Output(self,other,"DIA_Addon_Nefarius_MissingOrnaments_05_10");	//Follow me!
+			B_LogEntry(TOPIC_Addon_Ornament,"The ornamental ring has been put back together. I am to get it from Saturas.");
 			MIS_Addon_Nefarius_BringMissingOrnaments = LOG_SUCCESS;
 			AI_StopProcessInfos(self);
 			Npc_ExchangeRoutine(self,"PRERINGRITUAL");
@@ -260,9 +260,9 @@ func void DIA_Addon_Nefarius_MissingOrnaments_Info()
 	}
 	else
 	{
-		AI_Output(other,self,"DIA_Addon_Nefarius_MissingOrnaments_15_11");	//Напомни, сколько всего фрагментов?
-		AI_Output(self,other,"DIA_Addon_Nefarius_MissingOrnaments_05_12");	//Четыре...
-		AI_Output(self,other,"DIA_Addon_Nefarius_MissingOrnaments_05_13");	//Ты найдешь оставшиеся фрагменты в местах, которые я отметил на карте.
+		AI_Output(other,self,"DIA_Addon_Nefarius_MissingOrnaments_15_11");	//How many were there again?
+		AI_Output(self,other,"DIA_Addon_Nefarius_MissingOrnaments_05_12");	//There are four in all...
+		AI_Output(self,other,"DIA_Addon_Nefarius_MissingOrnaments_05_13");	//You should find the others where I have marked the map.
 	};
 };
 
@@ -290,7 +290,7 @@ func int DIA_Addon_Nefarius_Ringritual_Condition()
 
 func void DIA_Addon_Nefarius_Ringritual_Info()
 {
-	AI_Output(self,other,"DIA_Addon_Nefarius_Ringritual_05_00");	//А теперь отойди назад.
+	AI_Output(self,other,"DIA_Addon_Nefarius_Ringritual_05_00");	//There. And now step aside.
 	Wld_InsertItem(ItMi_AmbossEffekt_Addon,"FP_ITEM_TROLLAREA_PORTALRITUAL_01");
 	Npc_SetRefuseTalk(self,60);
 	RitualRingRuns = LOG_RUNNING;
@@ -324,11 +324,11 @@ func int DIA_Addon_Nefarius_RingRitualEnds_Condition()
 
 func void DIA_Addon_Nefarius_RingRitualEnds_Info()
 {
-	AI_Output(self,other,"DIA_Addon_Nefarius_RingRitualEnds_05_00");	//Орнамент снова собран.
-	AI_Output(self,other,"DIA_Addon_Nefarius_RingRitualEnds_05_01");	//Ты принес нам недостающие фрагменты, поэтому мы удостаиваем тебя чести вставить ключ в портал.
-	AI_Output(self,other,"DIA_Addon_Nefarius_RingRitualEnds_05_02");	//Иди к Сатурасу и забери у него кольцо.
-	AI_Output(self,other,"DIA_Addon_Nefarius_RingRitualEnds_05_03");	//Надеюсь, портал откроется.
-	B_LogEntry(TOPIC_Addon_Ornament,"Украшенное кольцо восстановлено. Я должен забрать его у Сатураса.");
+	AI_Output(self,other,"DIA_Addon_Nefarius_RingRitualEnds_05_00");	//The ornament has been put back together.
+	AI_Output(self,other,"DIA_Addon_Nefarius_RingRitualEnds_05_01");	//Since you brought us the necessary fragments, you should also set them into the portal.
+	AI_Output(self,other,"DIA_Addon_Nefarius_RingRitualEnds_05_02");	//Go to Saturas and let him give you the reassembled ring.
+	AI_Output(self,other,"DIA_Addon_Nefarius_RingRitualEnds_05_03");	//Hopefully, the portal will then open.
+	B_LogEntry(TOPIC_Addon_Ornament,"The ornamental ring has been put back together. I am to get it from Saturas.");
 	RitualRingRuns = LOG_SUCCESS;
 	AI_StopProcessInfos(self);
 	Npc_ExchangeRoutine(self,"START");
@@ -346,7 +346,7 @@ instance DIA_Addon_Nefarius_OpenedPortal(C_Info)
 	nr = 5;
 	condition = DIA_Addon_Nefarius_OpenedPortal_Condition;
 	information = DIA_Addon_Nefarius_OpenedPortal_Info;
-	description = "Что теперь?";
+	description = "What now?";
 };
 
 
@@ -360,14 +360,14 @@ func int DIA_Addon_Nefarius_OpenedPortal_Condition()
 
 func void DIA_Addon_Nefarius_OpenedPortal_Info()
 {
-	AI_Output(other,self,"DIA_Addon_Nefarius_OpenedPortal_15_00");	//Что теперь?
+	AI_Output(other,self,"DIA_Addon_Nefarius_OpenedPortal_15_00");	//What now?
 	if(Portal_Activated == FALSE)
 	{
 		B_Nefarius_PortalKeyTip();
 	}
 	else
 	{
-		AI_Output(self,other,"DIA_Addon_Nefarius_OpenedPortal_05_01");	//Чего ты ждешь? Отойди с дороги.
+		AI_Output(self,other,"DIA_Addon_Nefarius_OpenedPortal_05_01");	//What are you waiting for? Go and get out of our way.
 	};
 };
 

@@ -3,7 +3,7 @@ func void B_Build_Settings_Diag()
 {
 	Info_ClearChoices(StoryHelper_PatchSettings);
 	Info_AddChoice(StoryHelper_PatchSettings,Dialog_Back,StoryHelper_PatchSettings_BACK);
-	Info_AddChoice(StoryHelper_PatchSettings,"Изменить магию ледяного дракона",StoryHelper_IceDragonSpell);
+	Info_AddChoice(StoryHelper_PatchSettings,"Change ice dragon magic",StoryHelper_IceDragonSpell);
 	if(!C_MeleeWeaponsGivenToTraders())
 	{
 		if(ClassicMeleeWeaponsTraders == FALSE)
@@ -17,19 +17,19 @@ func void B_Build_Settings_Diag()
 	};
 	if(FullNPCRemoval == FALSE)
 	{
-		Info_AddChoice(StoryHelper_PatchSettings,"Включить полное удаление NPC из мира",StoryHelper_FullNPCRemoval);
+		Info_AddChoice(StoryHelper_PatchSettings,"Disable full NPCs removal",StoryHelper_FullNPCRemoval);
 	}
 	else
 	{
-		Info_AddChoice(StoryHelper_PatchSettings,"Выключить полное удаление NPC из мира",StoryHelper_FullNPCRemoval);
+		Info_AddChoice(StoryHelper_PatchSettings,"Disable full NPCs removal",StoryHelper_FullNPCRemoval);
 	};
 	if(AlternativeSmithing == FALSE)
 	{
-		Info_AddChoice(StoryHelper_PatchSettings,"Включить альтернативное обучение у Беннета",StoryHelper_AlternativeSmithing);
+		Info_AddChoice(StoryHelper_PatchSettings,"Disable Bennet's alternative smithing skills tree",StoryHelper_AlternativeSmithing);
 	}
 	else
 	{
-		Info_AddChoice(StoryHelper_PatchSettings,"Выключить альтернативное обучение у Беннета",StoryHelper_AlternativeSmithing);
+		Info_AddChoice(StoryHelper_PatchSettings,"Disable Bennet's alternative smithing skills tree",StoryHelper_AlternativeSmithing);
 	};
 	if(EasyLowDexPickpocketDisabled == FALSE)
 	{
@@ -41,81 +41,81 @@ func void B_Build_Settings_Diag()
 	};
 	if(HardModeXPModifier == 0)
 	{
-		Info_AddChoice(StoryHelper_PatchSettings,"Включить повышенный уровень сложности",StoryHelper_HardMode);
+		Info_AddChoice(StoryHelper_PatchSettings,"Disable increased difficulty",StoryHelper_HardMode);
 	}
 	else
 	{
-		Info_AddChoice(StoryHelper_PatchSettings,"Выключить повышенный уровень сложности",StoryHelper_HardMode);
+		Info_AddChoice(StoryHelper_PatchSettings,"Disable increased difficulty",StoryHelper_HardMode);
 	};
 	if(ClassicAlchemy == FALSE)
 	{
-		Info_AddChoice(StoryHelper_PatchSettings,"Включить алхимию из Готики 2 без аддона",StoryHelper_ClassicAlchemy);
+		Info_AddChoice(StoryHelper_PatchSettings,"Disable pre-addon G2 alchemy",StoryHelper_ClassicAlchemy);
 	}
 	else
 	{
-		Info_AddChoice(StoryHelper_PatchSettings,"Выключить алхимию из Готики 2 без аддона",StoryHelper_ClassicAlchemy);
+		Info_AddChoice(StoryHelper_PatchSettings,"Disable pre-addon G2 alchemy",StoryHelper_ClassicAlchemy);
 	};
 	if(Helmets_Enabled == FALSE)
 	{
-		Info_AddChoice(StoryHelper_PatchSettings,"Отделить шлемы от доспехов",StoryHelper_Helmets);
+		Info_AddChoice(StoryHelper_PatchSettings,"Disable separate helmets and armors",StoryHelper_Helmets);
 	}
 	else
 	{
-		Info_AddChoice(StoryHelper_PatchSettings,"Соединить шлемы и доспехи",StoryHelper_Helmets);
+		Info_AddChoice(StoryHelper_PatchSettings,"Disable separate helmets and armors",StoryHelper_Helmets);
 	};
 	if(RavenIsDead == FALSE)
 	{
 		if(AddonDisabled == FALSE)
 		{
-			Info_AddChoice(StoryHelper_PatchSettings,"Включить возможность прохождения без аддона",StoryHelper_Addon);
+			Info_AddChoice(StoryHelper_PatchSettings,"Disable walkthrough without addon",StoryHelper_Addon);
 		}
 		else
 		{
-			Info_AddChoice(StoryHelper_PatchSettings,"Выключить возможность прохождения без аддона",StoryHelper_Addon);
+			Info_AddChoice(StoryHelper_PatchSettings,"Disable walkthrough without addon",StoryHelper_Addon);
 		};
 	};
 	if(GuildlessMode == FALSE)
 	{
-		Info_AddChoice(StoryHelper_PatchSettings,"Включить возможность прохождения без гильдии",StoryHelper_Guildless);
+		Info_AddChoice(StoryHelper_PatchSettings,"Disable walkthrough without guild",StoryHelper_Guildless);
 	}
 	else
 	{
-		Info_AddChoice(StoryHelper_PatchSettings,"Выключить возможность прохождения без гильдии",StoryHelper_Guildless);
+		Info_AddChoice(StoryHelper_PatchSettings,"Disable walkthrough without guild",StoryHelper_Guildless);
 	};
 	if(!Npc_KnowsInfo(other,DIA_Coragon_GiveBook) && !Npc_KnowsInfo(other,DIA_Thorben_GiveBook))
 	{
 		if(ClassicLehmarBook == FALSE)
 		{
-			Info_AddChoice(StoryHelper_PatchSettings,"Включить выкуп гроссбуха у Торбена и Корагона",StoryHelper_LehmarBook);
+			Info_AddChoice(StoryHelper_PatchSettings,"Disable Lehmar's book buyback from Thorben and Coragon",StoryHelper_LehmarBook);
 		}
 		else
 		{
-			Info_AddChoice(StoryHelper_PatchSettings,"Выключить выкуп гроссбуха у Торбена и Корагона",StoryHelper_LehmarBook);
+			Info_AddChoice(StoryHelper_PatchSettings,"Disable Lehmar's book buyback from Thorben and Coragon",StoryHelper_LehmarBook);
 		};
 	};
 	if(Dont_Fix_Unlim == FALSE)
 	{
-		Info_AddChoice(StoryHelper_PatchSettings,"Включить бесконечную сталь и мензурки у торговцев",StoryHelper_Unlimfix);
+		Info_AddChoice(StoryHelper_PatchSettings,"Disable infinite steel and flasks from traders",StoryHelper_Unlimfix);
 	}
 	else
 	{
-		Info_AddChoice(StoryHelper_PatchSettings,"Выключить бесконечную сталь и мензурки у торговцев",StoryHelper_Unlimfix);
+		Info_AddChoice(StoryHelper_PatchSettings,"Disable infinite steel and flasks from traders",StoryHelper_Unlimfix);
 	};
 	if(NpcWantToFlee == FALSE)
 	{
-		Info_AddChoice(StoryHelper_PatchSettings,"Включить режим трусости у людей и животных",StoryHelper_Flee);
+		Info_AddChoice(StoryHelper_PatchSettings,"Disable coward mode for humans and animals",StoryHelper_Flee);
 	}
 	else
 	{
-		Info_AddChoice(StoryHelper_PatchSettings,"Выключить режим трусости у людей и животных",StoryHelper_Flee);
+		Info_AddChoice(StoryHelper_PatchSettings,"Disable coward mode for humans and animals",StoryHelper_Flee);
 	};
 	if(RandomGoblinBerries == FALSE)
 	{
-		Info_AddChoice(StoryHelper_PatchSettings,"Включить рандомные гоблинские ягоды у паладинов",StoryHelper_GoblinBerries);
+		Info_AddChoice(StoryHelper_PatchSettings,"Disable random Goblin Berries from dead paladins",StoryHelper_GoblinBerries);
 	}
 	else
 	{
-		Info_AddChoice(StoryHelper_PatchSettings,"Выключить рандомные гоблинские ягоды у паладинов",StoryHelper_GoblinBerries);
+		Info_AddChoice(StoryHelper_PatchSettings,"Disable random Goblin Berries from dead paladins",StoryHelper_GoblinBerries);
 	};
 	if(RandomPepper == FALSE)
 	{
@@ -127,19 +127,19 @@ func void B_Build_Settings_Diag()
 	};
 	if(InfiniteApples == FALSE)
 	{
-		Info_AddChoice(StoryHelper_PatchSettings,"Включить выбивание бесконечных яблок",StoryHelper_Apples);
+		Info_AddChoice(StoryHelper_PatchSettings,"Disable infinite apples from unconscious NPCs",StoryHelper_Apples);
 	}
 	else
 	{
-		Info_AddChoice(StoryHelper_PatchSettings,"Выключить выбивание бесконечных яблок",StoryHelper_Apples);
+		Info_AddChoice(StoryHelper_PatchSettings,"Disable infinite apples from unconscious NPCs",StoryHelper_Apples);
 	};
 	if(XP_Static == FALSE)
 	{
-		Info_AddChoice(StoryHelper_PatchSettings,"Включить фиксированный опыт по главам",StoryHelper_XP);
+		Info_AddChoice(StoryHelper_PatchSettings,"Disable static XP",StoryHelper_XP);
 	}
 	else
 	{
-		Info_AddChoice(StoryHelper_PatchSettings,"Выключить фиксированный опыт по главам",StoryHelper_XP);
+		Info_AddChoice(StoryHelper_PatchSettings,"Disable static XP",StoryHelper_XP);
 	};
 	if(LP_Static == 0)
 	{
@@ -151,29 +151,29 @@ func void B_Build_Settings_Diag()
 	};
 	if(NoXPFromSummonedSkeletons == FALSE)
 	{
-		Info_AddChoice(StoryHelper_PatchSettings,"Выключить опыт с бесконечно призываемых скелетов",StoryHelper_Skeletons);
+		Info_AddChoice(StoryHelper_PatchSettings,"Enable XP from infinite summoned skeletons",StoryHelper_Skeletons);
 	}
 	else
 	{
-		Info_AddChoice(StoryHelper_PatchSettings,"Включить опыт с бесконечно призываемых скелетов",StoryHelper_Skeletons);
+		Info_AddChoice(StoryHelper_PatchSettings,"Enable XP from infinite summoned skeletons",StoryHelper_Skeletons);
 	};
 	if(NewLogDisabled == FALSE)
 	{
-		Info_AddChoice(StoryHelper_PatchSettings,"Выключить показ заголовков при обновлении дневника",StoryHelper_Log);
+		Info_AddChoice(StoryHelper_PatchSettings,"Disable quests titles when updating diary",StoryHelper_Log);
 	}
 	else
 	{
-		Info_AddChoice(StoryHelper_PatchSettings,"Включить показ заголовков при обновлении дневника",StoryHelper_Log);
+		Info_AddChoice(StoryHelper_PatchSettings,"Disable quests titles when updating diary",StoryHelper_Log);
 	};
 	if(UnionActivated == FALSE)
 	{
 		if(IgnorePermBonuses == FALSE)
 		{
-			Info_AddChoice(StoryHelper_PatchSettings,"Включить игнорирование постоянных бонусов при обучении",StoryHelper_Bonuses);
+			Info_AddChoice(StoryHelper_PatchSettings,"Disable ignore bonuses when learning attributes",StoryHelper_Bonuses);
 		}
 		else
 		{
-			Info_AddChoice(StoryHelper_PatchSettings,"Выключить игнорирование постоянных бонусов при обучении",StoryHelper_Bonuses);
+			Info_AddChoice(StoryHelper_PatchSettings,"Disable ignore bonuses when learning attributes",StoryHelper_Bonuses);
 		};
 		if(HonestLearnCostEnabled == FALSE)
 		{
@@ -185,11 +185,11 @@ func void B_Build_Settings_Diag()
 		};
 		if(TradersHaveLimitedAmmo == FALSE)
 		{
-			Info_AddChoice(StoryHelper_PatchSettings,"Включить лимит запаса стрел и болтов у торговцев",StoryHelper_LimitedAmmo);
+			Info_AddChoice(StoryHelper_PatchSettings,"Disable arrows and bolts daily traders limit",StoryHelper_LimitedAmmo);
 		}
 		else
 		{
-			Info_AddChoice(StoryHelper_PatchSettings,"Выключить лимит запаса стрел и болтов у торговцев",StoryHelper_LimitedAmmo);
+			Info_AddChoice(StoryHelper_PatchSettings,"Disable arrows and bolts daily traders limit",StoryHelper_LimitedAmmo);
 		};
 		if(PremiumTeachersEnabled == FALSE)
 		{
@@ -424,11 +424,11 @@ func void StoryHelper_HardMode()
 	{
 		Info_ClearChoices(StoryHelper_PatchSettings);
 		Info_AddChoice(StoryHelper_PatchSettings,Dialog_Back,StoryHelper_HardMode_Back);
-		Info_AddChoice(StoryHelper_PatchSettings,"-50% опыта",StoryHelper_HardMode_50);
-		Info_AddChoice(StoryHelper_PatchSettings,"-40% опыта",StoryHelper_HardMode_40);
-		Info_AddChoice(StoryHelper_PatchSettings,"-30% опыта",StoryHelper_HardMode_30);
-		Info_AddChoice(StoryHelper_PatchSettings,"-20% опыта",StoryHelper_HardMode_20);
-		Info_AddChoice(StoryHelper_PatchSettings,"-10% опыта",StoryHelper_HardMode_10);
+		Info_AddChoice(StoryHelper_PatchSettings,"XP -50%",StoryHelper_HardMode_50);
+		Info_AddChoice(StoryHelper_PatchSettings,"XP -40%",StoryHelper_HardMode_40);
+		Info_AddChoice(StoryHelper_PatchSettings,"XP -30%",StoryHelper_HardMode_30);
+		Info_AddChoice(StoryHelper_PatchSettings,"XP -20%",StoryHelper_HardMode_20);
+		Info_AddChoice(StoryHelper_PatchSettings,"XP -10%",StoryHelper_HardMode_10);
 	};
 };
 
@@ -528,12 +528,12 @@ func void StoryHelper_XP()
 	{
 		Info_ClearChoices(StoryHelper_PatchSettings);
 		Info_AddChoice(StoryHelper_PatchSettings,Dialog_Back,StoryHelper_XP_Back);
-		Info_AddChoice(StoryHelper_PatchSettings,"XP_Ambient = 300 (глава 6)",StoryHelper_XP_6);
-		Info_AddChoice(StoryHelper_PatchSettings,"XP_Ambient = 250 (глава 5)",StoryHelper_XP_5);
-		Info_AddChoice(StoryHelper_PatchSettings,"XP_Ambient = 200 (глава 4)",StoryHelper_XP_4);
-		Info_AddChoice(StoryHelper_PatchSettings,"XP_Ambient = 150 (глава 3)",StoryHelper_XP_3);
-		Info_AddChoice(StoryHelper_PatchSettings,"XP_Ambient = 100 (глава 2)",StoryHelper_XP_2);
-		Info_AddChoice(StoryHelper_PatchSettings,"XP_Ambient = 50  (глава 1)",StoryHelper_XP_1);
+		Info_AddChoice(StoryHelper_PatchSettings,"XP_Ambient = 300 (chapter 6)",StoryHelper_XP_6);
+		Info_AddChoice(StoryHelper_PatchSettings,"XP_Ambient = 250 (chapter 5)",StoryHelper_XP_5);
+		Info_AddChoice(StoryHelper_PatchSettings,"XP_Ambient = 200 (chapter 4)",StoryHelper_XP_4);
+		Info_AddChoice(StoryHelper_PatchSettings,"XP_Ambient = 150 (chapter 3)",StoryHelper_XP_3);
+		Info_AddChoice(StoryHelper_PatchSettings,"XP_Ambient = 100 (chapter 2)",StoryHelper_XP_2);
+		Info_AddChoice(StoryHelper_PatchSettings,"XP_Ambient = 50  (chapter 1)",StoryHelper_XP_1);
 	};
 };
 

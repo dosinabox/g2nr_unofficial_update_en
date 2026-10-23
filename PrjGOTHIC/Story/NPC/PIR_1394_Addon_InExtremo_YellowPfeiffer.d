@@ -1,7 +1,7 @@
 
 instance PIR_1394_Addon_InExtremo_YellowPfeiffer(Npc_Default)
 {
-	name[0] = "Æוכעûי Ïפאיפונ";
+	name[0] = "Yellow Pfeiffer";
 	guild = GIL_NONE;
 	id = 1394;
 	voice = 9;

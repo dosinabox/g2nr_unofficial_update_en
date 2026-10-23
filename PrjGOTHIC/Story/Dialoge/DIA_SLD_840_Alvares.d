@@ -41,12 +41,12 @@ func int DIA_Alvares_HAUAB_Condition()
 
 func void DIA_Alvares_HAUAB_Info()
 {
-	AI_Output(self,other,"DIA_Alvares_HAUAB_11_00");	//„то бы ни привело теб€ сюда - тебе лучше забыть об этом и убратьс€ подальше.
+	AI_Output(self,other,"DIA_Alvares_HAUAB_11_00");	//Whatever it is that brought you here - you had better forget it and hit the road.
 	if(Akils_SLDStillthere == FALSE)
 	{
 		Log_CreateTopic(TOPIC_AkilsSLDStillthere,LOG_MISSION);
 		Log_SetTopicStatus(TOPIC_AkilsSLDStillthere,LOG_RUNNING);
-		B_LogEntry(TOPIC_AkilsSLDStillthere,"‘ермеру јкилу угрожают наемники.");
+		B_LogEntry(TOPIC_AkilsSLDStillthere,"Akil's farm is threatened by mercenaries.");
 		Akils_SLDStillthere = TRUE;
 	};
 	AI_StopProcessInfos_Pickpocket();
@@ -73,18 +73,18 @@ func int DIA_Alvares_ATTACK_Condition()
 
 func void DIA_Alvares_ATTACK_Info()
 {
-	AI_Output(self,other,"DIA_Alvares_ATTACK_11_00");	//Ёй, ты все еще здесь. я дам тебе выбор, чужак: проваливай или умри!
+	AI_Output(self,other,"DIA_Alvares_ATTACK_11_00");	//Hey, you're still here. I'll give you a choice, stranger: piss off, or die.
 	Info_ClearChoices(DIA_Alvares_ATTACK);
-	Info_AddChoice(DIA_Alvares_ATTACK," то вы такие, парни - пара клоунов?",DIA_Alvares_ATTACK_Kerle);
+	Info_AddChoice(DIA_Alvares_ATTACK,"Who are you guys - a pair of jokers?",DIA_Alvares_ATTACK_Kerle);
 	if(other.guild == GIL_NONE)
 	{
-		Info_AddChoice(DIA_Alvares_ATTACK,"я хочу присоединитьс€ к вам, наемникам.",DIA_Alvares_ATTACK_Soeldner);
+		Info_AddChoice(DIA_Alvares_ATTACK,"I want to join you mercenaries.",DIA_Alvares_ATTACK_Soeldner);
 	};
-	Info_AddChoice(DIA_Alvares_ATTACK,"¬ы, парни, сейчас исчезнете отсюда. ¬се пон€тно?",DIA_Alvares_ATTACK_Witz);
-	Info_AddChoice(DIA_Alvares_ATTACK,"ћне не нужны проблемы.",DIA_Alvares_ATTACK_Aerger);
+	Info_AddChoice(DIA_Alvares_ATTACK,"You guys get out of here now...",DIA_Alvares_ATTACK_Witz);
+	Info_AddChoice(DIA_Alvares_ATTACK,"I don't want any trouble.",DIA_Alvares_ATTACK_Aerger);
 	if(MIS_Baltram_ScoutAkil == LOG_RUNNING)
 	{
-		Info_AddChoice(DIA_Alvares_ATTACK,"я просто пришел сюда за товаром.",DIA_Alvares_ATTACK_Lieferung);
+		Info_AddChoice(DIA_Alvares_ATTACK,"I've only come to fetch something.",DIA_Alvares_ATTACK_Lieferung);
 	};
 };
 
@@ -101,22 +101,22 @@ func void DIA_Alvares_ATTACK_End()
 
 func void DIA_Alvares_ATTACK_Witz()
 {
-	AI_Output(other,self,"DIA_Alvares_ATTACK_Witz_15_00");	//¬ы, парни, сейчас исчезнете отсюда. ¬се пон€тно?
-	AI_Output(self,other,"DIA_Alvares_ATTACK_Witz_11_01");	//—мотри-ка, новый герой нарисовалс€ - и очень глупый герой.
-	AI_Output(self,other,"DIA_Alvares_ATTACK_Witz_11_02");	//“ы знаешь, о чем € думаю?
-	AI_Output(other,self,"DIA_Alvares_ATTACK_Witz_15_03");	//ƒа кому какое дело, о чем ты думаешь?
-	AI_Output(self,other,"DIA_Alvares_ATTACK_Witz_11_04");	//я думаю, что хороший герой - это мертвый герой. “ак что сделай мне одолжение - умри поскорее!
+	AI_Output(other,self,"DIA_Alvares_ATTACK_Witz_15_00");	//You guys get out of here now, got it?
+	AI_Output(self,other,"DIA_Alvares_ATTACK_Witz_11_01");	//Looky here, we've got a hero at our hands - a truly stupid hero.
+	AI_Output(self,other,"DIA_Alvares_ATTACK_Witz_11_02");	//Do you know what I think?
+	AI_Output(other,self,"DIA_Alvares_ATTACK_Witz_15_03");	//Who cares what you think?
+	AI_Output(self,other,"DIA_Alvares_ATTACK_Witz_11_04");	//I think that the only good hero is a dead hero. So do me a favor - hurry up and die!
 	Info_ClearChoices(DIA_Alvares_ATTACK);
 	Info_AddChoice(DIA_Alvares_ATTACK,Dialog_Ende,DIA_Alvares_ATTACK_End);
 };
 
 func void DIA_Alvares_ATTACK_Kerle()
 {
-	AI_Output(other,self,"DIA_Alvares_ATTACK_Kerle_15_00");	// то вы такие, парни - пара клоунов?
-	AI_Output(self,other,"DIA_Alvares_ATTACK_Kerle_11_01");	//“ы правильно пон€л. » € буду продолжать сме€тьс€, когда твой труп будет лежать в дорожной пыли.
+	AI_Output(other,self,"DIA_Alvares_ATTACK_Kerle_15_00");	//Who are you guys - a pair of jokers?
+	AI_Output(self,other,"DIA_Alvares_ATTACK_Kerle_11_01");	//You got it. I'm still going to laugh when you're lying face down in the mud.
 	if(!C_NpcIsDown(Engardo))
 	{
-		AI_Output(self,other,"DIA_Alvares_ATTACK_Kerle_11_02");	//(зовет) Ёнгардо, давай начинать! “ы берешь на себ€ фермера - а € разберусь с этим клоуном!
+		AI_Output(self,other,"DIA_Alvares_ATTACK_Kerle_11_02");	//(calls) Engardo, let's get started! You grab the farmer - I'm going to take care of this clown!
 	};
 	Info_ClearChoices(DIA_Alvares_ATTACK);
 	Info_AddChoice(DIA_Alvares_ATTACK,Dialog_Ende,DIA_Alvares_ATTACK_End);
@@ -124,23 +124,23 @@ func void DIA_Alvares_ATTACK_Kerle()
 
 func void DIA_Alvares_ATTACK_Aerger()
 {
-	AI_Output(other,self,"DIA_Alvares_ATTACK_Aerger_15_00");	//ћне не нужны проблемы.
-	AI_Output(self,other,"DIA_Alvares_ATTACK_Aerger_11_01");	//ј мы как раз ищем проблемы. ћы проделали долгий путь, чтобы найти их.
-	AI_Output(self,other,"DIA_Alvares_ATTACK_Aerger_11_02");	//ƒа, мы собираемс€ создать целую кучу проблем. » начну € с теб€, если ты сейчас же не свалишь отсюда.
+	AI_Output(other,self,"DIA_Alvares_ATTACK_Aerger_15_00");	//I don't want any trouble.
+	AI_Output(self,other,"DIA_Alvares_ATTACK_Aerger_11_01");	//But trouble is what we're seeking. We've come a long way just to start a little trouble.
+	AI_Output(self,other,"DIA_Alvares_ATTACK_Aerger_11_02");	//Yes, we are going to cause a lot of trouble. And I shall start with you if you don't beat it right now.
 	AI_StopProcessInfos(self);
 };
 
 func void DIA_Alvares_ATTACK_Lieferung()
 {
-	AI_Output(other,self,"DIA_Alvares_ATTACK_Lieferung_15_00");	//я просто пришел сюда за товаром.
-	AI_Output(self,other,"DIA_Alvares_ATTACK_Lieferung_11_01");	//» мы тоже. Ќо мы были здесь первыми. “ак что проваливай, пока € не сделал тебе больно.
+	AI_Output(other,self,"DIA_Alvares_ATTACK_Lieferung_15_00");	//I've only come to fetch something.
+	AI_Output(self,other,"DIA_Alvares_ATTACK_Lieferung_11_01");	//So are we. And we were here first. So piss off, or I may have to hurt you.
 	AI_StopProcessInfos(self);
 };
 
 func void DIA_Alvares_ATTACK_Soeldner()
 {
-	AI_Output(other,self,"DIA_Alvares_ATTACK_Soeldner_15_00");	//я хочу присоединитьс€ к вам, наемникам.
-	AI_Output(self,other,"DIA_Alvares_ATTACK_Soeldner_11_01");	//ќх, правда? “огда проваливай - или ты уже никогда не сможешь ни к кому присоединитьс€.
+	AI_Output(other,self,"DIA_Alvares_ATTACK_Soeldner_15_00");	//I want to join you mercenaries.
+	AI_Output(self,other,"DIA_Alvares_ATTACK_Soeldner_11_01");	//Oh, really? Piss off, then - or you're not going to join anyone ever again.
 	AI_StopProcessInfos(self);
 };
 
@@ -165,10 +165,10 @@ func int DIA_Alvares_Schluss_Condition()
 
 func void DIA_Alvares_Schluss_Info()
 {
-	AI_Output(self,other,"DIA_Alvares_Schluss_11_00");	//я дал тебе шанс. Ќо, похоже, ты не прислушиваешьс€ к здравому смыслу.
+	AI_Output(self,other,"DIA_Alvares_Schluss_11_00");	//You had your chance. But you don't seem to want to listen to reason.
 	if(!C_NpcIsDown(Engardo))
 	{
-		AI_Output(self,other,"DIA_Alvares_Schluss_11_01");	//’орошо - значит, мне придетс€ убить теб€. (зовет) Ёнгардо, давай, прикончим их!
+		AI_Output(self,other,"DIA_Alvares_Schluss_11_01");	//All right - so I'm going to kill you now. (calls) Engardo, let's do them in!
 	};
 	Info_ClearChoices(DIA_Alvares_Schluss);
 	Info_AddChoice(DIA_Alvares_Schluss,Dialog_Ende,DIA_Alvares_ATTACK_End);

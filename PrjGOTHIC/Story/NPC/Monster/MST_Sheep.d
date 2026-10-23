@@ -58,7 +58,7 @@ instance Hammel(Mst_Default_Sheep)
 
 instance Follow_Sheep(Mst_Default_Sheep)
 {
-	name[0] = "Бетси";
+	name[0] = "Betsy";
 	level = 0;
 	id = 167;
 	aivar[AIV_ToughGuy] = TRUE;

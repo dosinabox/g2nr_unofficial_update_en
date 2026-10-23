@@ -16,7 +16,7 @@ instance DIA_Addon_Erol_Hallo(C_Info)
 	nr = 5;
 	condition = DIA_Addon_Erol_Hallo_Condition;
 	information = DIA_Addon_Erol_Hallo_Info;
-	description = "В чем дело?";
+	description = "What's the matter?";
 };
 
 
@@ -27,9 +27,9 @@ func int DIA_Addon_Erol_Hallo_Condition()
 
 func void DIA_Addon_Erol_Hallo_Info()
 {
-	AI_Output(other,self,"DIA_Addon_Erol_Hallo_15_00");	//В чем дело?
-	AI_Output(self,other,"DIA_Addon_Erol_Hallo_10_01");	//(в ярости) В чем дело? Ты только посмотри на этот бардак под мостом!
-	AI_Output(self,other,"DIA_Addon_Erol_Hallo_10_02");	//Я такого за всю свою жизнь не встречал! Этих тварей нужно перебить всех до единой.
+	AI_Output(other,self,"DIA_Addon_Erol_Hallo_15_00");	//What's the matter?
+	AI_Output(self,other,"DIA_Addon_Erol_Hallo_10_01");	//(angrily) What's the matter? Just look at that mess under the bridge over there.
+	AI_Output(self,other,"DIA_Addon_Erol_Hallo_10_02");	//(angrily) I haven't seen anything like it in my entire life. Those swine should be exterminated, I tell you.
 };
 
 
@@ -41,7 +41,7 @@ instance DIA_Addon_Erol_what(C_Info)
 	nr = 5;
 	condition = DIA_Addon_Erol_what_Condition;
 	information = DIA_Addon_Erol_what_Info;
-	description = "Что случилось?";
+	description = "What happened?";
 };
 
 
@@ -55,19 +55,19 @@ func int DIA_Addon_Erol_what_Condition()
 
 func void DIA_Addon_Erol_what_Info()
 {
-	AI_Output(other,self,"DIA_Addon_Erol_what_15_00");	//Что случилось?
-	AI_Output(self,other,"DIA_Addon_Erol_what_10_01");	//Я со своими помощниками спокойно ехал по дороге, и вдруг эти подонки выскочили из засады и убили всех моих людей.
-	AI_Output(self,other,"DIA_Addon_Erol_what_10_02");	//Хорошо, что я еще не забыл свой коронный хук справа, иначе я тоже был бы мертв.
+	AI_Output(other,self,"DIA_Addon_Erol_what_15_00");	//What happened?
+	AI_Output(self,other,"DIA_Addon_Erol_what_10_01");	//I was traveling with my helpers when those horrible brutes came jumping on my cart from out of the blue and butchered everybody.
+	AI_Output(self,other,"DIA_Addon_Erol_what_10_02");	//I'm lucky that I still know how to dish out a decent right hook, or they would have killed me, too.
 	if(TotalStoneplatesForVatras <= 25)
 	{
 		Log_CreateTopic(TOPIC_Addon_Erol,LOG_MISSION);
 		Log_SetTopicStatus(TOPIC_Addon_Erol,LOG_RUNNING);
-		B_LogEntry(TOPIC_Addon_Erol,"На торговца Эрола напали бандиты. Они забрали все его товары. Эрол хочет, чтобы я вернул похищенные каменные таблички. Бандиты расположились на мосту неподалеку от таверны 'Мертвая гарпия'.");
+		B_LogEntry(TOPIC_Addon_Erol,"The trader Erol was attacked by several bandits. They stole all his goods. The bandits on the bridge near the 'Dead Harpy' tavern still have his valuable stone tablets. Erol wants them back..");
 		MIS_Addon_Erol_BanditStuff = LOG_RUNNING;
 	};
 	Info_ClearChoices(DIA_Addon_Erol_what);
-	Info_AddChoice(DIA_Addon_Erol_what,"Так это твои вещи лежат под мостом?",DIA_Addon_Erol_what_dein);
-	Info_AddChoice(DIA_Addon_Erol_what,"Что за люди на тебя напали?",DIA_Addon_Erol_what_wer);
+	Info_AddChoice(DIA_Addon_Erol_what,"That stuff there under the bridge is yours?",DIA_Addon_Erol_what_dein);
+	Info_AddChoice(DIA_Addon_Erol_what,"Who were those people?",DIA_Addon_Erol_what_wer);
 };
 
 func void DIA_Addon_Erol_what_back()
@@ -77,89 +77,89 @@ func void DIA_Addon_Erol_what_back()
 
 func void DIA_Addon_Erol_what_dein()
 {
-	AI_Output(other,self,"DIA_Addon_Erol_what_dein_15_00");	//Так это твои вещи лежат под мостом?
-	AI_Output(self,other,"DIA_Addon_Erol_what_dein_10_01");	//Да. Тележка, товары, все остальное.
+	AI_Output(other,self,"DIA_Addon_Erol_what_dein_15_00");	//That stuff there under the bridge is yours?
+	AI_Output(self,other,"DIA_Addon_Erol_what_dein_10_01");	//The cart, the goods, everything.
 	if(Npc_HasItems(other,ItMi_ErolsKelch))
 	{
-		AI_Output(other,self,"DIA_Addon_Erol_what_dein_Add_15_00");	//Я кое-что оттуда забрал...
-		AI_Output(self,other,"DIA_Addon_Erol_what_dein_Add_10_01");	//Можешь оставить эти вещи себе, ценности они не представляют.
+		AI_Output(other,self,"DIA_Addon_Erol_what_dein_Add_15_00");	//Look, I collected some of your stuff for you ...
+		AI_Output(self,other,"DIA_Addon_Erol_what_dein_Add_10_01");	//You can keep it. None of it is really of any value to me.
 	}
 	else
 	{
-		AI_Output(self,other,"DIA_Addon_Erol_what_dein_Add_10_02");	//Хотя все это особой ценности не представляет.
+		AI_Output(self,other,"DIA_Addon_Erol_what_dein_Add_10_02");	//But none of it is really of any value to me.
 	};
-	AI_Output(self,other,"DIA_Addon_Erol_what_dein_10_02");	//Но бандиты украли у меня нечто действительно ценное. Три каменные таблички.
+	AI_Output(self,other,"DIA_Addon_Erol_what_dein_10_02");	//The only thing that's irreplaceable are the three stone tablets they stole from me.
 	Info_ClearChoices(DIA_Addon_Erol_what);
 	Info_AddChoice(DIA_Addon_Erol_what,Dialog_Back,DIA_Addon_Erol_what_back);
-	Info_AddChoice(DIA_Addon_Erol_what,"Каменные таблички?",DIA_Addon_Erol_what_Was);
+	Info_AddChoice(DIA_Addon_Erol_what,"Stone tablets?",DIA_Addon_Erol_what_Was);
 	if(Erol_AskedAttack == FALSE)
 	{
-		Info_AddChoice(DIA_Addon_Erol_what,"Что за люди на тебя напали?",DIA_Addon_Erol_what_wer);
+		Info_AddChoice(DIA_Addon_Erol_what,"Who were those people?",DIA_Addon_Erol_what_wer);
 	};
 };
 
 func void DIA_Addon_Erol_what_Was()
 {
-	AI_Output(other,self,"DIA_Addon_Erol_what_Was_15_00");	//Каменные таблички?
-	AI_Output(self,other,"DIA_Addon_Erol_what_Was_10_01");	//Да. Их хотел купить у меня городской маг Воды. Я обещал ему, что достану их.
-	AI_Output(self,other,"DIA_Addon_Erol_what_Was_10_02");	//Я должен любой ценой вернуть их, иначе пострадает моя репутация.
+	AI_Output(other,self,"DIA_Addon_Erol_what_Was_15_00");	//Stone tablets?
+	AI_Output(self,other,"DIA_Addon_Erol_what_Was_10_01");	//The Water Mage in town wants to buy them from me, and I promised he'd get them.
+	AI_Output(self,other,"DIA_Addon_Erol_what_Was_10_02");	//I must have them back at any cost, or my reputation will be tarnished.
 	Info_ClearChoices(DIA_Addon_Erol_what);
 	Info_AddChoice(DIA_Addon_Erol_what,Dialog_Back,DIA_Addon_Erol_what_back);
-	Info_AddChoice(DIA_Addon_Erol_what,"Где ты берешь эти таблички?",DIA_Addon_Erol_what_woher);
-	Info_AddChoice(DIA_Addon_Erol_what,"Зачем таблички нужны магу Воды?",DIA_Addon_Erol_what_KDW);
+	Info_AddChoice(DIA_Addon_Erol_what,"Where did you get those stone tablets?",DIA_Addon_Erol_what_woher);
+	Info_AddChoice(DIA_Addon_Erol_what,"What would a Water Mage want with them?",DIA_Addon_Erol_what_KDW);
 	if(Erol_AskedAttack == FALSE)
 	{
-		Info_AddChoice(DIA_Addon_Erol_what,"Что за люди на тебя напали?",DIA_Addon_Erol_what_wer);
+		Info_AddChoice(DIA_Addon_Erol_what,"Who were those people?",DIA_Addon_Erol_what_wer);
 	};
 };
 
 func void DIA_Addon_Erol_what_KDW()
 {
-	AI_Output(other,self,"DIA_Addon_Erol_what_KDW_15_00");	//Зачем таблички нужны магу Воды?
-	AI_Output(self,other,"DIA_Addon_Erol_what_KDW_10_01");	//Он сказал, что изучает их, и просил привезти как можно больше.
+	AI_Output(other,self,"DIA_Addon_Erol_what_KDW_15_00");	//What would a Water Mage want with them?
+	AI_Output(self,other,"DIA_Addon_Erol_what_KDW_10_01");	//He said he was going to study them and asked me to bring him more.
 	if(!Npc_KnowsInfo(other,DIA_Addon_Vatras_Stoneplate))
 	{
 		Log_CreateTopic(TOPIC_CityTrader,LOG_NOTE);
-		B_LogEntry(TOPIC_CityTrader,"Мага Воды Ватраса интересуют странные каменные таблички.");
+		B_LogEntry(TOPIC_CityTrader,"Vatras the Water Mage is interested in the old stone tablets.");
 	};
 	Erol_AskedKDW = TRUE;
 };
 
 func void DIA_Addon_Erol_what_woher()
 {
-	AI_Output(other,self,"DIA_Addon_Erol_what_woher_15_00");	//Где ты берешь эти таблички?
-	AI_Output(self,other,"DIA_Addon_Erol_what_woher_10_01");	//Нахожу их в древних строениях, например, мавзолеях. А иногда их можно найти в пещерах.
-	AI_Output(self,other,"DIA_Addon_Erol_what_woher_10_02");	//Я продал магу Воды уже целую кучу табличек.
-	AI_Output(self,other,"DIA_Addon_Erol_what_woher_10_03");	//Впрочем, здесь они встречаются довольно редко. Чаще всего я нахожу их на северо-востоке Хориниса.
+	AI_Output(other,self,"DIA_Addon_Erol_what_woher_15_00");	//Where did you get those stone tablets?
+	AI_Output(self,other,"DIA_Addon_Erol_what_woher_10_01");	//I found them near old buildings such as mausoleums, or sometimes in caves.
+	AI_Output(self,other,"DIA_Addon_Erol_what_woher_10_02");	//I've already sold a whole bunch of them to the Water Mage in town.
+	AI_Output(self,other,"DIA_Addon_Erol_what_woher_10_03");	//They're pretty rare down here, though. I found most of them north-east of Khorinis.
 	Info_ClearChoices(DIA_Addon_Erol_what);
 	Info_AddChoice(DIA_Addon_Erol_what,Dialog_Back,DIA_Addon_Erol_what_back);
-	Info_AddChoice(DIA_Addon_Erol_what,"Почему бы тебе просто не поискать новые таблички?",DIA_Addon_Erol_what_neue);
+	Info_AddChoice(DIA_Addon_Erol_what,"Why don't you simply go looking for new ones?",DIA_Addon_Erol_what_neue);
 	if(Erol_AskedKDW == FALSE)
 	{
-		Info_AddChoice(DIA_Addon_Erol_what,"Зачем таблички нужны магу Воды?",DIA_Addon_Erol_what_KDW);
+		Info_AddChoice(DIA_Addon_Erol_what,"What would a Water Mage want with them?",DIA_Addon_Erol_what_KDW);
 	};
 	if(Erol_AskedAttack == FALSE)
 	{
-		Info_AddChoice(DIA_Addon_Erol_what,"Что за люди на тебя напали?",DIA_Addon_Erol_what_wer);
+		Info_AddChoice(DIA_Addon_Erol_what,"Who were those people?",DIA_Addon_Erol_what_wer);
 	};
 };
 
 func void DIA_Addon_Erol_what_neue()
 {
-	AI_Output(other,self,"DIA_Addon_Erol_what_neue_15_00");	//Почему бы тебе просто не поискать новые таблички?
-	AI_Output(self,other,"DIA_Addon_Erol_what_neue_10_01");	//Во время схватки с бандитами я вывихнул лодыжку.
-	AI_Output(self,other,"DIA_Addon_Erol_what_neue_10_02");	//С хромой ногой я далеко не уйду.
+	AI_Output(other,self,"DIA_Addon_Erol_what_neue_15_00");	//Why don't you simply go looking for new ones?
+	AI_Output(self,other,"DIA_Addon_Erol_what_neue_10_01");	//During that melee with the bandits, I sprained my ankle.
+	AI_Output(self,other,"DIA_Addon_Erol_what_neue_10_02");	//I can still hobble along, but I don't want to walk very far on this foot.
 };
 
 func void DIA_Addon_Erol_what_wer()
 {
-	AI_Output(other,self,"DIA_Addon_Erol_what_wer_15_00");	//Что за люди на тебя напали?
-	AI_Output(self,other,"DIA_Addon_Erol_what_wer_10_01");	//Бандиты, кто еще? Они обосновались на мосту.
-	AI_Output(self,other,"DIA_Addon_Erol_what_wer_10_02");	//Грабят каждого, кто пытается пройти.
-	AI_Output(self,other,"DIA_Addon_Erol_what_wer_10_03");	//Я знал, что у них там засада, так что решил проехать под мостом.
-	AI_Output(self,other,"DIA_Addon_Erol_what_wer_10_04");	//Но похоже, моя тележка показалась им слишком соблазнительной.
-	AI_Output(self,other,"DIA_Addon_Erol_what_wer_10_05");	//Эти негодяи просто спрыгнули с моста прямо на нас.
-	AI_Output(self,other,"DIA_Addon_Erol_what_wer_10_06");	//Надо было попробовать незаметно проехать ночью...
+	AI_Output(other,self,"DIA_Addon_Erol_what_wer_15_00");	//Who were those people?
+	AI_Output(self,other,"DIA_Addon_Erol_what_wer_10_01");	//The bandits. Who else? They took over the bridge up there.
+	AI_Output(self,other,"DIA_Addon_Erol_what_wer_10_02");	//They rob everybody who tries to pass the bridge.
+	AI_Output(self,other,"DIA_Addon_Erol_what_wer_10_03");	//I knew they were lurking up there, so I passed under the bridge instead.
+	AI_Output(self,other,"DIA_Addon_Erol_what_wer_10_04");	//But my cart and my goods must have been too tempting for them.
+	AI_Output(self,other,"DIA_Addon_Erol_what_wer_10_05");	//Those scumbags simply jumped from the bridge - directly onto my cart.
+	AI_Output(self,other,"DIA_Addon_Erol_what_wer_10_06");	//I should have tried to steal past in the night ...
 	Erol_AskedAttack = TRUE;
 };
 
@@ -170,7 +170,7 @@ instance DIA_Addon_Erol_FernandosWeapons(C_Info)
 	nr = 5;
 	condition = DIA_Addon_Erol_FernandosWeapons_Condition;
 	information = DIA_Addon_Erol_FernandosWeapons_Info;
-	description = "Ты что-нибудь знаешь о поставках оружия бандитам?";
+	description = "I need information about a weapons delivery for the bandits.";
 };
 
 
@@ -184,21 +184,21 @@ func int DIA_Addon_Erol_FernandosWeapons_Condition()
 
 func void DIA_Addon_Erol_FernandosWeapons_Info()
 {
-	AI_Output(other,self,"DIA_Addon_Erol_FernandosWeapons_15_00");	//Ты что-нибудь знаешь о поставках оружия бандитам?
-	AI_Output(self,other,"DIA_Addon_Erol_FernandosWeapons_10_01");	//Поставках оружия? Да, кое-что знаю. Какая-то свинья из города продала им столько оружия, что они еле его увезли.
-	AI_Output(self,other,"DIA_Addon_Erol_FernandosWeapons_10_02");	//Часть его хранится на мосту у напавших на меня бандитов.
-	AI_Output(self,other,"DIA_Addon_Erol_FernandosWeapons_10_03");	//Часть увезли куда-то в сторону фермы Бенгара на верхних пастбищах.
-	AI_Output(self,other,"DIA_Addon_Erol_FernandosWeapons_10_04");	//Возможно, бандиты хотели переправить оружие через Проход.
+	AI_Output(other,self,"DIA_Addon_Erol_FernandosWeapons_15_00");	//I need information about a weapons delivery for the bandits.
+	AI_Output(self,other,"DIA_Addon_Erol_FernandosWeapons_10_01");	//Weapons delivery? Yes, I know about that. Some swine from the city sold them so many weapons that they could barely carry them all.
+	AI_Output(self,other,"DIA_Addon_Erol_FernandosWeapons_10_02");	//Some of them are kept on the bridge where those bastards attacked me.
+	AI_Output(self,other,"DIA_Addon_Erol_FernandosWeapons_10_03");	//The rest of them were probably hauled past Bengar's farm on the high pastures.
+	AI_Output(self,other,"DIA_Addon_Erol_FernandosWeapons_10_04");	//Maybe the bandits wanted to take them across the pass.
 	Info_ClearChoices(DIA_Addon_Erol_FernandosWeapons);
 	Info_AddChoice(DIA_Addon_Erol_FernandosWeapons,Dialog_Back,DIA_Addon_Erol_FernandosWeapons_back);
-	Info_AddChoice(DIA_Addon_Erol_FernandosWeapons,"Где находятся эти верхние пастбища?",DIA_Addon_Erol_FernandosWeapons_bengar);
+	Info_AddChoice(DIA_Addon_Erol_FernandosWeapons,"Where are those high pastures?",DIA_Addon_Erol_FernandosWeapons_bengar);
 };
 
 func void DIA_Addon_Erol_FernandosWeapons_bengar()
 {
-	AI_Output(other,self,"DIA_Addon_Erol_FernandosWeapons_bengar_15_00");	//Где находятся эти верхние пастбища?
-	AI_Output(self,other,"DIA_Addon_Erol_FernandosWeapons_bengar_10_01");	//В центральной части Хориниса находится 'Мертвая гарпия', таверна Орлана.
-	AI_Output(self,other,"DIA_Addon_Erol_FernandosWeapons_bengar_10_02");	//От нее на юг ведет дорога. Она проходит через верхние пастбища к проходу в Долину Рудников.
+	AI_Output(other,self,"DIA_Addon_Erol_FernandosWeapons_bengar_15_00");	//Where are those high pastures?
+	AI_Output(self,other,"DIA_Addon_Erol_FernandosWeapons_bengar_10_01");	//Orlan's tavern is located just about in the center of the island of Khorinis. It's called 'The Dead Harpy'.
+	AI_Output(self,other,"DIA_Addon_Erol_FernandosWeapons_bengar_10_02");	//There's a way south from there. It leads to the high pastures and the entrance to the pass to the Valley of Mines.
 	Info_ClearChoices(DIA_Addon_Erol_FernandosWeapons);
 };
 
@@ -216,7 +216,7 @@ instance DIA_Addon_Erol_Stoneplates(C_Info)
 	condition = DIA_Addon_Erol_Stoneplates_Condition;
 	information = DIA_Addon_Erol_Stoneplates_Info;
 	permanent = TRUE;
-	description = "Насчет этих каменных табличек...";
+	description = "About those stone tablets ...";
 };
 
 
@@ -233,20 +233,20 @@ func void DIA_Addon_Erol_Stoneplates_Info()
 	var int StoneplatesCount;
 	var int XP_Addon_BringStoneplates;
 	var int StoneplatesGeld;
-	AI_Output(other,self,"DIA_Addon_Erol_Stoneplates_15_00");	//Насчет этих каменных табличек...
+	AI_Output(other,self,"DIA_Addon_Erol_Stoneplates_15_00");	//About those stone tablets...
 	if(Npc_HasItems(other,ItWr_StonePlateCommon_Addon))
 	{
 		StoneplatesCount = Npc_HasItems(other,ItWr_StonePlateCommon_Addon);
 		if(StoneplatesCount == 1)
 		{
-			AI_Output(other,self,"DIA_Addon_Erol_Stoneplates_15_01");	//У меня есть одна такая.
+			AI_Output(other,self,"DIA_Addon_Erol_Stoneplates_15_01");	//I've got one here.
 			B_GivePlayerXP(XP_Addon_BringStoneplate);
 			B_GiveInvItems(other,self,ItWr_StonePlateCommon_Addon,1);
 			StoneplatesCounter += 1;
 		}
 		else
 		{
-			AI_Output(other,self,"DIA_Addon_Erol_Stoneplates_15_02");	//У меня есть несколько штук.
+			AI_Output(other,self,"DIA_Addon_Erol_Stoneplates_15_02");	//I've got some.
 			if((StoneplatesCount + StoneplatesCounter) >= 3)
 			{
 				B_GiveInvItems(other,self,ItWr_StonePlateCommon_Addon,3 - StoneplatesCounter);
@@ -261,30 +261,30 @@ func void DIA_Addon_Erol_Stoneplates_Info()
 			};
 			B_GivePlayerXP(XP_Addon_BringStoneplates);
 		};
-		AI_Output(self,other,"DIA_Addon_Erol_Stoneplates_10_03");	//Спасибо тебе.
+		AI_Output(self,other,"DIA_Addon_Erol_Stoneplates_10_03");	//Thank you.
 		if(StoneplatesCounter == 1)
 		{
-			AI_Output(self,other,"DIA_Addon_Erol_Stoneplates_10_04");	//Теперь мне не хватает только двух.
+			AI_Output(self,other,"DIA_Addon_Erol_Stoneplates_10_04");	//Now I'm still missing two.
 		}
 		else if(StoneplatesCounter == 2)
 		{
-			AI_Output(self,other,"DIA_Addon_Erol_Stoneplates_10_05");	//Теперь мне не хватает только одной.
+			AI_Output(self,other,"DIA_Addon_Erol_Stoneplates_10_05");	//I'm missing only one now.
 		}
 		else
 		{
-			AI_Output(self,other,"DIA_Addon_Erol_Stoneplates_10_06");	//Этого достаточно. Маг Воды получит то, что я обещал, и я смогу, наконец, вернуться домой.
+			AI_Output(self,other,"DIA_Addon_Erol_Stoneplates_10_06");	//That's enough. Now I can keep my promise to the Water Mage in town, and then go home at last.
 			MIS_Addon_Erol_BanditStuff = LOG_SUCCESS;
 			B_CheckLog();
 		};
-		AI_Output(self,other,"DIA_Addon_Erol_Stoneplates_10_07");	//Конечно же, я тебе заплачу.
+		AI_Output(self,other,"DIA_Addon_Erol_Stoneplates_10_07");	//I'll pay you for them, of course.
 		StoneplatesGeld = Addon_ErolsStoneplatesOffer * Npc_HasItems(self,ItWr_StonePlateCommon_Addon);
 		CreateInvItems(self,ItMi_Gold,StoneplatesGeld);
 		B_GiveInvItems(self,other,ItMi_Gold,StoneplatesGeld);
 		B_RemoveEveryInvItem(self,ItWr_StonePlateCommon_Addon);
 		if(MIS_Addon_Erol_BanditStuff == LOG_SUCCESS)
 		{
-			AI_Output(self,other,"DIA_Addon_Erol_Stoneplates_10_08");	//Я иду домой. Если хочешь, можешь пойти со мной.
-			AI_Output(self,other,"DIA_Addon_Erol_Stoneplates_10_09");	//Когда мы доберемся до моего дома, я смогу продать тебе некоторые вещи.
+			AI_Output(self,other,"DIA_Addon_Erol_Stoneplates_10_08");	//I'm going home now. Come with me if you like.
+			AI_Output(self,other,"DIA_Addon_Erol_Stoneplates_10_09");	//Maybe I can sell you a few things that might interest you when we get there.
 			AI_StopProcessInfos(self);
 			if(C_BodyStateContains(self,BS_SIT))
 			{
@@ -296,17 +296,17 @@ func void DIA_Addon_Erol_Stoneplates_Info()
 	}
 	else if(C_ScHasMagicStonePlate() || C_ScHasColoredStonePlate() || Npc_HasItems(other,ItMi_TempelTorKey))
 	{
-		AI_Output(other,self,"DIA_Addon_Erol_Stoneplates_15_10");	//Эта табличка подойдет?
+		AI_Output(other,self,"DIA_Addon_Erol_Stoneplates_15_10");	//What about this one, then?
 		if(C_ScHasMagicStonePlate())
 		{
-			AI_Output(self,other,"DIA_Addon_Erol_Stoneplates_10_11");	//Нет. Она обладает магической силой.
+			AI_Output(self,other,"DIA_Addon_Erol_Stoneplates_10_11");	//No. This kind of stone tablet is magically charged.
 		};
-		AI_Output(self,other,"DIA_Addon_Erol_Stoneplates_10_12");	//Такие таблички маг Воды не покупает.
+		AI_Output(self,other,"DIA_Addon_Erol_Stoneplates_10_12");	//Alas, the Water Mage won't buy this kind of tablet.
 	}
 	else
 	{
-		AI_Output(other,self,"DIA_Addon_Erol_Stoneplates_15_13");	//Сколько тебе нужно табличек?
-		AI_Output(self,other,"DIA_Addon_Erol_Stoneplates_10_14");	//Чтобы спасти мою репутацию, мне нужно передать магу Воды три таблички.
+		AI_Output(other,self,"DIA_Addon_Erol_Stoneplates_15_13");	//How many were there?
+		AI_Output(self,other,"DIA_Addon_Erol_Stoneplates_10_14");	//To save my reputation with the Water Mage in town, I need 3 tablets.
 	};
 };
 
@@ -317,7 +317,7 @@ instance DIA_Addon_Erol_Buerger(C_Info)
 	nr = 5;
 	condition = DIA_Addon_Erol_Buerger_Condition;
 	information = DIA_Addon_Erol_Buerger_Info;
-	description = "Ты живешь в городе?";
+	description = "Are you a citizen of the town?";
 };
 
 
@@ -331,9 +331,9 @@ func int DIA_Addon_Erol_Buerger_Condition()
 
 func void DIA_Addon_Erol_Buerger_Info()
 {
-	AI_Output(other,self,"DIA_Addon_Erol_Buerger_15_00");	//Ты живешь в городе?
-	AI_Output(self,other,"DIA_Addon_Erol_Buerger_10_01");	//Я не был там уже много лет, приятель. Меня ничего не удерживает среди этих глупых и жадных свиней, живущих в верхнем квартале.
-	AI_Output(self,other,"DIA_Addon_Erol_Buerger_10_02");	//В свое время я был довольно влиятельным горожанином. Но это было давно.
+	AI_Output(other,self,"DIA_Addon_Erol_Buerger_15_00");	//Are you a citizen of the town?
+	AI_Output(self,other,"DIA_Addon_Erol_Buerger_10_01");	//Haven't been in ages, boy. There's no love lost between me and the corrupt swine in the upper quarter of Khorinis.
+	AI_Output(self,other,"DIA_Addon_Erol_Buerger_10_02");	//I used to have quite a bit of influence there, you know. But that was months ago.
 };
 
 
@@ -343,7 +343,7 @@ instance DIA_Addon_Erol_PreTeach(C_Info)
 	nr = 5;
 	condition = DIA_Addon_Erol_PreTeach_Condition;
 	information = DIA_Addon_Erol_PreTeach_Info;
-	description = "Ты смог отбиться от бандитов?";
+	description = "You managed to drive back the bandits?";
 };
 
 
@@ -357,17 +357,17 @@ func int DIA_Addon_Erol_PreTeach_Condition()
 
 func void DIA_Addon_Erol_PreTeach_Info()
 {
-	AI_Output(other,self,"DIA_Addon_Erol_PreTeach_15_00");	//Ты смог отбиться от бандитов?
+	AI_Output(other,self,"DIA_Addon_Erol_PreTeach_15_00");	//You managed to drive back the bandits?
 	if(C_ErolBanditsDead())
 	{
-		AI_Output(self,other,"DIA_Addon_Erol_SLD_10_01");	//Да. А что? Что-нибудь не так?
+		AI_Output(self,other,"DIA_Addon_Erol_SLD_10_01");	//Yes. Why? Anything wrong with it?
 	}
 	else
 	{
-		AI_Output(self,other,"DIA_Addon_Erol_PreTeach_10_01");	//Да. Но они все еще сидят на мосту.
+		AI_Output(self,other,"DIA_Addon_Erol_PreTeach_10_01");	//Yes. But I'm sure they're still up there on the bridge.
 	};
-	AI_Output(other,self,"DIA_Addon_Erol_PreTeach_15_02");	//Ты можешь научить меня такому удару?
-	AI_Output(self,other,"DIA_Addon_Erol_PreTeach_10_03");	//Конечно.
+	AI_Output(other,self,"DIA_Addon_Erol_PreTeach_15_02");	//Can you teach me how to hit hard like that?
+	AI_Output(self,other,"DIA_Addon_Erol_PreTeach_10_03");	//Of course I can.
 	Erol_Addon_TeachPlayer = TRUE;
 	Log_CreateTopic(TOPIC_OutTeacher,LOG_NOTE);
 	B_LogEntry(TOPIC_OutTeacher,LogText_Addon_Erol_Teach);
@@ -401,12 +401,12 @@ func void DIA_Addon_Erol_PreTrade_Info()
 	B_Say(other,self,"$TRADE_2");
 	if(MIS_Addon_Erol_BanditStuff != LOG_SUCCESS)
 	{
-		AI_Output(self,other,"DIA_Addon_Erol_PreTrade_10_00");	//Я ничего не могу тебе продать. Все мои вещи остались под мостом.
+		AI_Output(self,other,"DIA_Addon_Erol_PreTrade_10_00");	//I can't sell you anything. All my stuff lies over there, under the bridge, lad.
 	};
-	AI_Output(self,other,"DIA_Addon_Erol_PreTrade_10_01");	//Что-то у меня купить ты сможешь только тогда, когда я доберусь до дома.
+	AI_Output(self,other,"DIA_Addon_Erol_PreTrade_10_01");	//I can only sell you something once I get home.
 	if(MIS_Addon_Erol_BanditStuff != LOG_SUCCESS)
 	{
-		AI_Output(self,other,"DIA_Addon_Erol_PreTrade_10_02");	//Но я не могу вернуться, пока не достану таблички для мага.
+		AI_Output(self,other,"DIA_Addon_Erol_PreTrade_10_02");	//But I won't leave here until I have my stone tablets back.
 	};
 };
 
@@ -430,7 +430,7 @@ instance DIA_Addon_Erol_SLD(C_Info)
 	nr = 5;
 	condition = DIA_Addon_Erol_SLD_Condition;
 	information = DIA_Addon_Erol_SLD_Info;
-	description = "Это и есть твой дом?";
+	description = "This here is YOUR hut?";
 };
 
 
@@ -447,11 +447,11 @@ func int DIA_Addon_Erol_SLD_Condition()
 
 func void DIA_Addon_Erol_SLD_Info()
 {
-	AI_Output(other,self,"DIA_Addon_Erol_SLD_15_00");	//(удивленно) Это и есть твой дом?
-	AI_Output(self,other,"DIA_Addon_Erol_SLD_10_01");	//Да. А что? Что-нибудь не так?
-	AI_Output(other,self,"DIA_Addon_Erol_SLD_15_02");	//У тебя нет проблем с наемниками?
-	AI_Output(self,other,"DIA_Addon_Erol_SLD_10_03");	//Пока я не сую нос в их дела, они меня не трогают.
-	AI_Output(self,other,"DIA_Addon_Erol_SLD_10_04");	//К тому же, они неплохие покупатели. И я плачу им, чтобы они охраняли мой дом, пока я в отъезде.
+	AI_Output(other,self,"DIA_Addon_Erol_SLD_15_00");	//(surprised) This here is YOUR hut?
+	AI_Output(self,other,"DIA_Addon_Erol_SLD_10_01");	//Yes. Why? Anything wrong with it?
+	AI_Output(other,self,"DIA_Addon_Erol_SLD_15_02");	//Don't you have any problems with the mercenaries?
+	AI_Output(self,other,"DIA_Addon_Erol_SLD_10_03");	//As long as I don't interfere with their business, they'll leave me alone, too.
+	AI_Output(self,other,"DIA_Addon_Erol_SLD_10_04");	//Moreover, they're good customers, and I pay them to keep an eye on my house when I'm not home.
 	B_GivePlayerXP(XP_Ambient);
 	B_Erol_IsAtHome();
 };
@@ -483,7 +483,7 @@ func int DIA_Addon_Erol_Trade_Condition()
 func void DIA_Addon_Erol_Trade_Info()
 {
 	B_Say(other,self,"$TRADE_2");
-	AI_Output(self,other,"DIA_Addon_Erol_Trade_10_00");	//Впрочем, выбора у меня нет.
+	AI_Output(self,other,"DIA_Addon_Erol_Trade_10_00");	//There isn't much choice, I'm afraid.
 	B_Erol_IsAtHome();
 	B_GiveTradeInv(self);
 	Trade_IsActive = TRUE;
@@ -505,7 +505,7 @@ instance DIA_Addon_Erol_Teach(C_Info)
 	condition = DIA_Addon_Erol_Teach_Condition;
 	information = DIA_Addon_Erol_Teach_Info;
 	permanent = TRUE;
-	description = "Покажи мне, как сделать удар сильнее.";
+	description = "Show me how I can hit harder.";
 };
 
 
@@ -519,25 +519,25 @@ func int DIA_Addon_Erol_Teach_Condition()
 
 func void DIA_Addon_Erol_Teach_Info()
 {
-	AI_Output(other,self,"DIA_Addon_Erol_Teach_15_00");	//Покажи мне, как сделать удар сильнее.
+	AI_Output(other,self,"DIA_Addon_Erol_Teach_15_00");	//Show me how I can hit harder.
 	if(MIS_Addon_Erol_BanditStuff != LOG_SUCCESS)
 	{
-		AI_Output(self,other,"DIA_Addon_Erol_Teach_10_01");	//Хорошо, но ты окажешь мне одну услугу.
-		AI_Output(self,other,"DIA_Addon_Erol_Teach_10_02");	//Помоги мне спасти мою репутацию. Принеси мне каменные таблички для мага Воды.
-		AI_Output(self,other,"DIA_Addon_Erol_Teach_10_03");	//Тогда я покажу тебе, как увеличить твою силу в бою.
+		AI_Output(self,other,"DIA_Addon_Erol_Teach_10_01");	//All right, but you'll owe me for that.
+		AI_Output(self,other,"DIA_Addon_Erol_Teach_10_02");	//Help me save my reputation, and bring me back my stone tablets.
+		AI_Output(self,other,"DIA_Addon_Erol_Teach_10_03");	//Then I can show you how to make better use of your strength in combat.
 	}
 	else if(Erol_Bonus == FALSE)
 	{
-		AI_Output(self,other,"DIA_Addon_Erol_Teach_Add_10_00");	//Хорошо. Смотри внимательно. Есть один простой прием.
-		AI_Output(self,other,"DIA_Addon_Erol_Teach_Add_10_01");	//Когда ты наносишь удар, используй не силу руки, а силу всего тела.
-		AI_Output(self,other,"DIA_Addon_Erol_Teach_Add_10_02");	//В одно и то же время ты должен развернуть бедро, вынести вперед плечо и распрямить руку.
-		AI_Output(self,other,"DIA_Addon_Erol_Teach_Add_10_03");	//(смеется) Если ты нанесешь удар правильно, то ты это поймешь!
+		AI_Output(self,other,"DIA_Addon_Erol_Teach_Add_10_00");	//Right. Pay attention. There's a simple trick.
+		AI_Output(self,other,"DIA_Addon_Erol_Teach_Add_10_01");	//When you hit, you don't take the strength from your arm, but from your entire body.
+		AI_Output(self,other,"DIA_Addon_Erol_Teach_Add_10_02");	//Turn your hip, bring your shoulder to the front, and stretch out your arm at the same time.
+		AI_Output(self,other,"DIA_Addon_Erol_Teach_Add_10_03");	//(laughs) If you hit right, you'll notice the difference!
 		B_RaiseAttributeByPermBonus(other,ATR_STRENGTH,1);
 		Erol_Bonus = TRUE;
 	}
 	else
 	{
-		AI_Output(self,other,"DIA_Addon_Erol_Teach_Add_10_04");	//Если ты хочешь добиться большего, ты должен упорно тренироваться...
+		AI_Output(self,other,"DIA_Addon_Erol_Teach_Add_10_04");	//If you want to learn more, you'll need to train hard...
 		B_BuildLearnDialog_Erol();
 	};
 };

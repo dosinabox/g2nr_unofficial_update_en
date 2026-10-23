@@ -16,7 +16,7 @@ instance DIA_Elena_HALLO(C_Info)
 	nr = 1;
 	condition = DIA_Elena_HALLO_Condition;
 	information = DIA_Elena_HALLO_Info;
-	description = "Привет, красавица.";
+	description = "Hello, pretty girl.";
 };
 
 
@@ -27,14 +27,14 @@ func int DIA_Elena_HALLO_Condition()
 
 func void DIA_Elena_HALLO_Info()
 {
-	AI_Output(other,self,"DIA_Elena_HALLO_15_00");	//Привет, красавица.
+	AI_Output(other,self,"DIA_Elena_HALLO_15_00");	//Hello, pretty girl.
 	if(other.guild == GIL_NONE)
 	{
-		AI_Output(self,other,"DIA_Elena_HALLO_16_01");	//Хм. Откуда это ты сбежал?
+		AI_Output(self,other,"DIA_Elena_HALLO_16_01");	//Hm. Just where did you escape from?
 	}
 	else
 	{
-		AI_Output(self,other,"DIA_Elena_HALLO_16_02");	//Что тебе нужно?
+		AI_Output(self,other,"DIA_Elena_HALLO_16_02");	//What did you want?
 	};
 };
 
@@ -45,7 +45,7 @@ instance DIA_Elena_Aufstand(C_Info)
 	nr = 2;
 	condition = DIA_Elena_Aufstand_Condition;
 	information = DIA_Elena_Aufstand_Info;
-	description = "Говорят, что вы восстали против короля?";
+	description = "They say you are revolting against the King?";
 };
 
 
@@ -59,11 +59,11 @@ func int DIA_Elena_Aufstand_Condition()
 
 func void DIA_Elena_Aufstand_Info()
 {
-	AI_Output(other,self,"DIA_Elena_Aufstand_15_00");	//Говорят, что вы восстали против короля?
-	AI_Output(self,other,"DIA_Elena_Aufstand_16_01");	//Мой отец решил, что пришло время защищать себя самим.
+	AI_Output(other,self,"DIA_Elena_Aufstand_15_00");	//They say you are revolting against the King?
+	AI_Output(self,other,"DIA_Elena_Aufstand_16_01");	//My father has decided that it's time we defended ourselves.
 	if(VisibleGuild(other) != GIL_MIL)
 	{
-		AI_Output(self,other,"DIA_Elena_Aufstand_16_02");	//Ополчение никогда не помогало нам. Они приходили сюда только, чтобы забрать провизию.
+		AI_Output(self,other,"DIA_Elena_Aufstand_16_02");	//The militia never helped us anyway. They only came here to drag off our provisions.
 	};
 };
 
@@ -74,7 +74,7 @@ instance DIA_Elena_Arbeit(C_Info)
 	nr = 3;
 	condition = DIA_Elena_Arbeit_Condition;
 	information = DIA_Elena_Arbeit_Info;
-	description = "Здесь, на ферме, есть какая-нибудь работа?";
+	description = "What kind of work is to be had here on the farm?";
 };
 
 
@@ -88,12 +88,12 @@ func int DIA_Elena_Arbeit_Condition()
 
 func void DIA_Elena_Arbeit_Info()
 {
-	AI_Output(other,self,"DIA_Elena_Arbeit_15_00");	//Здесь, на ферме, есть какая-нибудь работа?
-	AI_Output(self,other,"DIA_Elena_Arbeit_16_01");	//Мой отец хорошо платит всем, кто помогает защищать ферму.
-	AI_Output(self,other,"DIA_Elena_Arbeit_16_02");	//Тебе это интересно? Ты не похож на человека, привычного к работе в поле.
-	AI_Output(other,self,"DIA_Elena_Arbeit_15_03");	//Сколько платит твой отец?
-	AI_Output(self,other,"DIA_Elena_Arbeit_16_04");	//Тебе лучше обсудить этот вопрос с ним.
-	AI_Output(self,other,"DIA_Elena_Arbeit_16_05");	//Я знаю только, что наемникам платят ежедневно.
+	AI_Output(other,self,"DIA_Elena_Arbeit_15_00");	//What kind of work is to be had here on the farm?
+	AI_Output(self,other,"DIA_Elena_Arbeit_16_01");	//My father pays money to all the men who help defend the farm.
+	AI_Output(self,other,"DIA_Elena_Arbeit_16_02");	//Are you interested? You don't look like someone who has a passion for field labor.
+	AI_Output(other,self,"DIA_Elena_Arbeit_15_03");	//How much does your father pay?
+	AI_Output(self,other,"DIA_Elena_Arbeit_16_04");	//You'd have to negotiate that with him.
+	AI_Output(self,other,"DIA_Elena_Arbeit_16_05");	//All I know is that each mercenary here gets paid every day.
 };
 
 
@@ -103,7 +103,7 @@ instance DIA_Elena_Regeln(C_Info)
 	nr = 4;
 	condition = DIA_Elena_Regeln_Condition;
 	information = DIA_Elena_Regeln_Info;
-	description = "Здесь есть какие-нибудь правила, которых мне нужно придерживаться?";
+	description = "Are there any rules here that I should stick to?";
 };
 
 
@@ -117,11 +117,11 @@ func int DIA_Elena_Regeln_Condition()
 
 func void DIA_Elena_Regeln_Info()
 {
-	AI_Output(other,self,"DIA_Elena_Regeln_15_00");	//Здесь есть какие-нибудь правила, которых мне нужно придерживаться?
-	AI_Output(self,other,"DIA_Elena_Regeln_16_01");	//Не трогай того, что тебе не принадлежит.
-	AI_Output(self,other,"DIA_Elena_Regeln_16_02");	//Не суй свой нос в чужие дела.
-	AI_Output(self,other,"DIA_Elena_Regeln_16_03");	//Если тебе хочется подраться, дерись с наемниками.
-	AI_Output(self,other,"DIA_Elena_Regeln_16_04");	//Если ты начнешь драку с фермером, все здесь будут против тебя.
+	AI_Output(other,self,"DIA_Elena_Regeln_15_00");	//Are there any rules here that I should stick to?
+	AI_Output(self,other,"DIA_Elena_Regeln_16_01");	//You don't touch anything here that isn't yours.
+	AI_Output(self,other,"DIA_Elena_Regeln_16_02");	//You stay away from areas that are none of your business.
+	AI_Output(self,other,"DIA_Elena_Regeln_16_03");	//And if you must pick a fight, stick to the mercenaries.
+	AI_Output(self,other,"DIA_Elena_Regeln_16_04");	//If you start a brawl with the farmers, everybody here will be against you.
 };
 
 
@@ -143,7 +143,7 @@ instance DIA_Elena_AUFGABE(C_Info)
 	nr = 5;
 	condition = DIA_Elena_AUFGABE_Condition;
 	information = DIA_Elena_AUFGABE_Info;
-	description = "А чем ты занимаешься?";
+	description = "What's your job here?";
 };
 
 
@@ -157,9 +157,9 @@ func int DIA_Elena_AUFGABE_Condition()
 
 func void DIA_Elena_AUFGABE_Info()
 {
-	AI_Output(other,self,"DIA_Elena_AUFGABE_15_00");	//А чем ты занимаешься?
-	AI_Output(self,other,"DIA_Elena_AUFGABE_16_01");	//Я продаю то, что мы выращиваем на ферме. Если захочешь купить что-нибудь, дай мне знать.
-	AI_Output(self,other,"DIA_Elena_AUFGABE_16_02");	//Но я хочу предупредить тебя. Я не люблю торговаться и не потерплю воровства. Понятно?
+	AI_Output(other,self,"DIA_Elena_AUFGABE_15_00");	//What's your job here?
+	AI_Output(self,other,"DIA_Elena_AUFGABE_16_01");	//I sell the goods that we produce. If you want to buy something, just let me know.
+	AI_Output(self,other,"DIA_Elena_AUFGABE_16_02");	//But let me warn you. I won't stand for either haggling or stealing, understood?
 	B_Elena_Trade();
 };
 
@@ -186,8 +186,8 @@ func int DIA_Elena_TRADE_Condition()
 
 func void DIA_Elena_TRADE_Info()
 {
-	AI_Output(other,self,"DIA_Elena_TRADE_15_00");	//Покажи мне свои товары.
-	AI_Output(self,other,"DIA_Elena_TRADE_16_01");	//Выбирай.
+	AI_Output(other,self,"DIA_Elena_TRADE_15_00");	//Show me your wares!
+	AI_Output(self,other,"DIA_Elena_TRADE_16_01");	//What can I offer you?
 	if(MIS_Serpentes_MinenAnteil_KDF == LOG_RUNNING)
 	{
 		ElenaMinenAnteil = TRUE;
@@ -204,7 +204,7 @@ instance DIA_Elena_PERM(C_Info)
 	condition = DIA_Elena_PERM_Condition;
 	information = DIA_Elena_PERM_Info;
 	permanent = TRUE;
-	description = "Ничего интересного последнее время не было?";
+	description = "Has anything significant happened lately?";
 };
 
 
@@ -218,28 +218,28 @@ func int DIA_Elena_PERM_Condition()
 
 func void DIA_Elena_PERM_Info()
 {
-	AI_Output(other,self,"DIA_Elena_PERM_15_00");	//Ничего интересного последнее время не было?
+	AI_Output(other,self,"DIA_Elena_PERM_15_00");	//Has anything significant happened lately?
 	if(Kapitel <= 1)
 	{
-		AI_Output(self,other,"DIA_Elena_PERM_16_01");	//Несколько дней назад мой отец объявил, что нам больше нельзя ничего продавать городу.
-		AI_Output(self,other,"DIA_Elena_PERM_16_02");	//Поэтому я теперь все время на ферме и продаю товары только здесь.
+		AI_Output(self,other,"DIA_Elena_PERM_16_01");	//A few days ago, my father decreed that we're no longer allowed to sell anything in town.
+		AI_Output(self,other,"DIA_Elena_PERM_16_02");	//So now I'm staying here on the farm and selling my wares to visitors only.
 		B_Elena_Trade();
 	}
 	else if(Kapitel == 2)
 	{
-		AI_Output(self,other,"DIA_Elena_PERM_16_03");	//Нападения ополчения на соседние фермы происходят все чаще и чаще. Это только вопрос времени, когда мой отец вмешается.
+		AI_Output(self,other,"DIA_Elena_PERM_16_03");	//The militia attacks on the neighboring farms are getting more frequent. Only a question of time until my father will intervene.
 	}
 	else if(Kapitel == 3)
 	{
-		AI_Output(self,other,"DIA_Elena_PERM_16_04");	//Жизнь здесь стала такой опасной. Никто не осмеливается далеко отходить от своего поля. Уже давно никто из нас не был в городе.
+		AI_Output(self,other,"DIA_Elena_PERM_16_04");	//The land has become quite unsafe. Now no one ventures beyond his own fields. It's been a long time since any of us has been to town.
 	}
 	else if(Kapitel == 4)
 	{
-		AI_Output(self,other,"DIA_Elena_PERM_16_05");	//Наемники становятся все более и более нервными. Но с тех пор, как ушел Сильвио со своими парнями, они вроде немного успокоились.
+		AI_Output(self,other,"DIA_Elena_PERM_16_05");	//The mercenaries have become more and more restless. But since Sylvio and his boys have left, they seem to relax a little.
 	}
 	else
 	{
-		AI_Output(self,other,"DIA_Elena_PERM_16_06");	//Все только и говорят о скором нападении орков. Но я не очень-то верю в это. Я думаю, что здесь, на ферме, мы в безопасности.
+		AI_Output(self,other,"DIA_Elena_PERM_16_06");	//Everybody keeps talking about the impending orc attack. But I don't really believe in that. I think we're safe from them here on the farm.
 	};
 };
 
@@ -250,7 +250,7 @@ instance DIA_Elena_MINENANTEIL(C_Info)
 	nr = 2;
 	condition = DIA_Elena_MINENANTEIL_Condition;
 	information = DIA_Elena_MINENANTEIL_Info;
-	description = "Ты продаешь акции шахт?";
+	description = "You're selling mine shares?";
 };
 
 
@@ -264,8 +264,8 @@ func int DIA_Elena_MINENANTEIL_Condition()
 
 func void DIA_Elena_MINENANTEIL_Info()
 {
-	AI_Output(other,self,"DIA_Elena_MINENANTEIL_15_00");	//Ты продаешь акции шахт?
-	AI_Output(self,other,"DIA_Elena_MINENANTEIL_16_01");	//Ну и что? Я сама их купила у другого торговца.
+	AI_Output(other,self,"DIA_Elena_MINENANTEIL_15_00");	//You're selling mine shares?
+	AI_Output(self,other,"DIA_Elena_MINENANTEIL_16_01");	//So what. I paid an arm and a leg for them myself.
 	B_GivePlayerXP(XP_Ambient);
 };
 

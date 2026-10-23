@@ -60,7 +60,7 @@ instance Maya_Troll(Mst_Default_Troll)
 
 instance Troll_DI(Mst_Default_Troll)
 {
-	name[0] = "Пещерный тролль";
+	name[0] = "Cave Troll";
 	aivar[AIV_MaxDistToWp] = 300;
 	aivar[AIV_OriginalFightTactic] = FAI_TROLL;
 	B_SetVisuals_Troll();

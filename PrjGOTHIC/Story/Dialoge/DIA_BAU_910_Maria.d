@@ -16,7 +16,7 @@ instance DIA_Maria_Hallo(C_Info)
 	nr = 1;
 	condition = DIA_Maria_Hallo_Condition;
 	information = DIA_Maria_Hallo_Info;
-	description = "Кто ты?";
+	description = "Who are you?";
 };
 
 
@@ -27,9 +27,9 @@ func int DIA_Maria_Hallo_Condition()
 
 func void DIA_Maria_Hallo_Info()
 {
-	AI_Output(other,self,"DIA_Maria_Hallo_15_00");	//Кто ты?
-	AI_Output(self,other,"DIA_Maria_Hallo_17_01");	//Я жена Онара, Мария.
-	AI_Output(self,other,"DIA_Maria_Hallo_17_02");	//Что тебе здесь нужно?
+	AI_Output(other,self,"DIA_Maria_Hallo_15_00");	//Who are you?
+	AI_Output(self,other,"DIA_Maria_Hallo_17_01");	//I am Onar's wife, Maria.
+	AI_Output(self,other,"DIA_Maria_Hallo_17_02");	//What do you want here?
 };
 
 
@@ -39,7 +39,7 @@ instance DIA_Maria_Umsehen(C_Info)
 	nr = 2;
 	condition = DIA_Maria_Umsehen_Condition;
 	information = DIA_Maria_Umsehen_Info;
-	description = "Я просто хотел посмотреть, как вы живете...";
+	description = "I just wanted to have a look around here ...";
 };
 
 
@@ -53,9 +53,9 @@ func int DIA_Maria_Umsehen_Condition()
 
 func void DIA_Maria_Umsehen_Info()
 {
-	AI_Output(other,self,"DIA_Maria_Umsehen_15_00");	//Я просто хотел посмотреть, как вы живете...
-	AI_Output(self,other,"DIA_Maria_Umsehen_17_01");	//Когда столько людей живет на ферме, даже в доме покоя не найдешь!
-	AI_Output(self,other,"DIA_Maria_Umsehen_17_02");	//Они так и лезут сюда.
+	AI_Output(other,self,"DIA_Maria_Umsehen_15_00");	//I just wanted to have a look around here...
+	AI_Output(self,other,"DIA_Maria_Umsehen_17_01");	//With all these men on the farm now, there's no peace to be had inside the house.
+	AI_Output(self,other,"DIA_Maria_Umsehen_17_02");	//They just keep barging in here.
 };
 
 
@@ -65,7 +65,7 @@ instance DIA_Maria_Soeldner(C_Info)
 	nr = 3;
 	condition = DIA_Maria_Soeldner_Condition;
 	information = DIA_Maria_Soeldner_Info;
-	description = "Тебя беспокоят наемники?";
+	description = "Do the mercenaries bother you?";
 };
 
 
@@ -79,21 +79,21 @@ func int DIA_Maria_Soeldner_Condition()
 
 func void DIA_Maria_Soeldner_Info()
 {
-	AI_Output(other,self,"DIA_Maria_Soeldner_15_00");	//Тебя беспокоят наемники?
+	AI_Output(other,self,"DIA_Maria_Soeldner_15_00");	//Do the mercenaries bother you?
 	if((other.guild == GIL_SLD) || (other.guild == GIL_DJG))
 	{
-		AI_Output(self,other,"DIA_Maria_Soeldner_17_01");	//Ох, забудь о том, что я только что сказала - с тех пор, как вы здесь, жить здесь стало значительно безопаснее.
+		AI_Output(self,other,"DIA_Maria_Soeldner_17_01");	//Oh well, forget what I just said - it's been a lot safer here since you guys showed up.
 	}
 	else
 	{
-		AI_Output(self,other,"DIA_Maria_Soeldner_17_02");	//Ох. Ну, зато с тех пор, как пришли наемники, хотя бы на ферме стало безопаснее.
+		AI_Output(self,other,"DIA_Maria_Soeldner_17_02");	//Oh well, at least the farm has been a lot safer since the mercenaries came.
 	};
-	AI_Output(self,other,"DIA_Maria_Soeldner_17_03");	//Когда мы были еще сами по себе, сюда постоянно приходили стражники из города и грабили нас.
-	AI_Output(self,other,"DIA_Maria_Soeldner_17_04");	//Они забирали большую часть урожая. И овец тоже. И ничего не давали нам взамен.
-	AI_Output(self,other,"DIA_Maria_Soeldner_17_05");	//Некоторые из них даже воровали, что плохо лежит.
+	AI_Output(self,other,"DIA_Maria_Soeldner_17_03");	//Back when we were still on our own, the militia came from town all the time to plunder our provisions.
+	AI_Output(self,other,"DIA_Maria_Soeldner_17_04");	//They dragged off the better part of the harvest. And they took some sheep, too. They did nothing for us in return.
+	AI_Output(self,other,"DIA_Maria_Soeldner_17_05");	//A few of those scoundrels even stole from us.
 	if(VisibleGuild(other) == GIL_MIL)
 	{
-		AI_Output(self,other,"DIA_Maria_Soeldner_17_06");	//Только не пойми меня неверно, солдат. Я знаю, что не все вы такие.
+		AI_Output(self,other,"DIA_Maria_Soeldner_17_06");	//Don't get me wrong now, soldier. I know that not all of you are like that.
 	};
 };
 
@@ -104,7 +104,7 @@ instance DIA_Maria_Mission(C_Info)
 	nr = 4;
 	condition = DIA_Maria_Mission_Condition;
 	information = DIA_Maria_Mission_Info;
-	description = "А что они украли у тебя?";
+	description = "So what did they steal from you?";
 };
 
 
@@ -118,11 +118,11 @@ func int DIA_Maria_Mission_Condition()
 
 func void DIA_Maria_Mission_Info()
 {
-	AI_Output(other,self,"DIA_Maria_Mission_15_00");	//А что они украли у тебя?
-	AI_Output(self,other,"DIA_Maria_Mission_17_01");	//В основном золото и серебро. Они даже забрали мой свадебный подарок. Золотую тарелку.
+	AI_Output(other,self,"DIA_Maria_Mission_15_00");	//So what did they steal from you?
+	AI_Output(self,other,"DIA_Maria_Mission_17_01");	//Mostly gold and silver. They even took my wedding present. A golden plate.
 	if(VisibleGuild(other) != GIL_MIL)
 	{
-		AI_Output(self,other,"DIA_Maria_Mission_17_02");	//Ручаюсь, она сейчас пылится в сундуке у какого-нибудь городского стражника.
+		AI_Output(self,other,"DIA_Maria_Mission_17_02");	//I bet it's now gathering dust in the chest of some filthy city guard.
 	};
 	MIS_Maria_BringPlate = LOG_RUNNING;
 };
@@ -134,7 +134,7 @@ instance DIA_Maria_BringPlate(C_Info)
 	nr = 5;
 	condition = DIA_Maria_BringPlate_Condition;
 	information = DIA_Maria_BringPlate_Info;
-	description = "Я принес золотую тарелку. Это не твоя?";
+	description = "I have a golden plate here. Would this be yours?";
 };
 
 
@@ -151,9 +151,9 @@ func int DIA_Maria_BringPlate_Condition()
 
 func void DIA_Maria_BringPlate_Info()
 {
-	AI_Output(other,self,"DIA_Maria_BringPlate_15_00");	//Я принес золотую тарелку. Это не твоя?
+	AI_Output(other,self,"DIA_Maria_BringPlate_15_00");	//I have a golden plate here. Would this be yours?
 	B_GiveInvItems(other,self,ItMi_MariasGoldPlate,1);
-	AI_Output(self,other,"DIA_Maria_BringPlate_17_01");	//Да! Это она! Огромное тебе спасибо!
+	AI_Output(self,other,"DIA_Maria_BringPlate_17_01");	//Yes! That is it! Thanks a million!
 	MIS_Maria_BringPlate = LOG_SUCCESS;
 	B_GivePlayerXP(XP_Maria_Teller);
 };
@@ -168,7 +168,7 @@ instance DIA_Maria_Belohnung(C_Info)
 	condition = DIA_Maria_Belohnung_Condition;
 	information = DIA_Maria_Belohnung_Info;
 	permanent = TRUE;
-	description = "А как насчет моего вознаграждения?";
+	description = "So what about my reward?";
 };
 
 
@@ -182,25 +182,25 @@ func int DIA_Maria_Belohnung_Condition()
 
 func void DIA_Maria_Belohnung_Info()
 {
-	AI_Output(other,self,"DIA_Maria_Belohnung_15_00");	//А как насчет моего вознаграждения?
+	AI_Output(other,self,"DIA_Maria_Belohnung_15_00");	//So what about my reward?
 	if(other.guild == GIL_SLD)
 	{
-		AI_Output(self,other,"DIA_Maria_Belohnung_17_01");	//Ты работаешь наемником на моего мужа, да?
-		AI_Output(other,self,"DIA_Maria_Belohnung_15_02");	//Точно.
-		AI_Output(self,other,"DIA_Maria_Belohnung_17_03");	//Сколько мой муж платит тебе?
+		AI_Output(self,other,"DIA_Maria_Belohnung_17_01");	//You're working for my husband as a mercenary, aren't you?
+		AI_Output(other,self,"DIA_Maria_Belohnung_15_02");	//Right.
+		AI_Output(self,other,"DIA_Maria_Belohnung_17_03");	//How much is my husband paying you?
 		if(Npc_KnowsInfo(other,DIA_Onar_HowMuch))
 		{
 			if(Onar_SOLD_Gold == 50)
 			{
-				AI_Output(other,self,"DIA_Lehmar_GELDLEIHEN_50_15_00");	//50 золотых.
+				AI_Output(other,self,"DIA_Lehmar_GELDLEIHEN_50_15_00");	//50 gold coins.
 			}
 			else if(Onar_SOLD_Gold == 40)
 			{
-				AI_Output(other,self,"DIA_Maria_Belohnung_15_03_40_add");	//40 монет.
+				AI_Output(other,self,"DIA_Maria_Belohnung_15_03_40_add");	//40 gold coins.
 			}
 			else if(Onar_SOLD_Gold == 30)
 			{
-				AI_Output(other,self,"DIA_Maria_Belohnung_15_03_30_add");	//30 золотых.
+				AI_Output(other,self,"DIA_Maria_Belohnung_15_03_30_add");	//30 gold pieces.
 			}
 			else if(Onar_SOLD_Gold == 20)
 			{
@@ -208,34 +208,34 @@ func void DIA_Maria_Belohnung_Info()
 			}
 			else if(Onar_SOLD_Gold == 10)
 			{
-				AI_Output(other,self,"DIA_Rukhar_RANDOLPHWILL_10_15_00");	//10 золотых.
+				AI_Output(other,self,"DIA_Rukhar_RANDOLPHWILL_10_15_00");	//10 gold coins
 			}
 			else if(Onar_SOLD_Gold < 10)
 			{
-				AI_Output(other,self,"DIA_Moe_Hallo_Zahlen_15_04");	//... но у меня нет даже и 10 монет.
+				AI_Output(other,self,"DIA_Moe_Hallo_Zahlen_15_04");	//... but I don't even have 10 gold pieces.
 			};
-			AI_Output(self,other,"DIA_Maria_Belohnung_17_04");	//Этого недостаточно. Иди к нему и скажи, чтобы он платил тебе больше.
-			AI_Output(other,self,"DIA_Maria_Belohnung_15_05");	//Ты думаешь, он послушает?
-			AI_Output(self,other,"DIA_Maria_Belohnung_17_06");	//Он знает, что будет, если не послушает. Поверь мне.
+			AI_Output(self,other,"DIA_Maria_Belohnung_17_04");	//That's not enough. Go to him and tell him to pay you more.
+			AI_Output(other,self,"DIA_Maria_Belohnung_15_05");	//And you think he'll do that?
+			AI_Output(self,other,"DIA_Maria_Belohnung_17_06");	//He knows what happens if he doesn't. Believe me.
 			Maria_MehrGold = TRUE;
 			Maria_Belohnung = TRUE;
 		}
 		else
 		{
 			DIA_Common_Well();
-			AI_Output(self,other,"DIA_Maria_Belohnung_SOLD_17_02");	//Зайди ко мне, когда обсудишь размер жалования с моим мужем.
+			AI_Output(self,other,"DIA_Maria_Belohnung_SOLD_17_02");	//Come back when you have discussed your pay with my husband.
 		};
 	}
 	else if(other.guild == GIL_NONE)
 	{
-		AI_Output(self,other,"DIA_Maria_Belohnung_17_07");	//Ты хочешь стать наемником на этой ферме?
+		AI_Output(self,other,"DIA_Maria_Belohnung_17_07");	//Do you want to hire on as a mercenary here on the farm?
 		Info_ClearChoices(DIA_Maria_Belohnung);
-		Info_AddChoice(DIA_Maria_Belohnung,"Вообще-то нет.",DIA_Maria_Belohnung_Gold);
-		Info_AddChoice(DIA_Maria_Belohnung,"Да.",DIA_Maria_Belohnung_SOLD);
+		Info_AddChoice(DIA_Maria_Belohnung,"No - not really.",DIA_Maria_Belohnung_Gold);
+		Info_AddChoice(DIA_Maria_Belohnung,"Yes.",DIA_Maria_Belohnung_SOLD);
 	}
 	else
 	{
-		AI_Output(self,other,"DIA_Maria_Belohnung_17_08");	//Вот, возьми это. Ты заслужил.
+		AI_Output(self,other,"DIA_Maria_Belohnung_17_08");	//Here, take this. You deserve it.
 		B_GiveInvItems(self,other,ItMi_Gold,50);
 		Maria_Belohnung = TRUE;
 	};
@@ -243,8 +243,8 @@ func void DIA_Maria_Belohnung_Info()
 
 func void DIA_Maria_Belohnung_Gold()
 {
-	AI_Output(other,self,"DIA_Maria_Belohnung_Gold_15_00");	//Вообще-то нет.
-	AI_Output(self,other,"DIA_Maria_Belohnung_Gold_17_01");	//Тогда возьми это золото в качестве награды. Ты заслужил его.
+	AI_Output(other,self,"DIA_Maria_Belohnung_Gold_15_00");	//No - not really.
+	AI_Output(self,other,"DIA_Maria_Belohnung_Gold_17_01");	//Then take this gold as a reward. You've earned it.
 	B_GiveInvItems(self,other,ItMi_Gold,50);
 	Maria_Belohnung = TRUE;
 	Info_ClearChoices(DIA_Maria_Belohnung);
@@ -252,11 +252,11 @@ func void DIA_Maria_Belohnung_Gold()
 
 func void DIA_Maria_Belohnung_SOLD()
 {
-	AI_Output(other,self,"DIA_Maria_Belohnung_SOLD_15_00");	//Да.
-	AI_Output(self,other,"DIA_Maria_Belohnung_SOLD_17_01");	//Хорошо, если ты будешь работать здесь, я прослежу, чтобы ты получал хорошее жалование.
+	AI_Output(other,self,"DIA_Maria_Belohnung_SOLD_15_00");	//Yes.
+	AI_Output(self,other,"DIA_Maria_Belohnung_SOLD_17_01");	//All right, if you work here, then I shall see to it that you're getting a decent pay.
 	if(!Npc_KnowsInfo(other,DIA_Onar_HowMuch))
 	{
-		AI_Output(self,other,"DIA_Maria_Belohnung_SOLD_17_02");	//Зайди ко мне, когда обсудишь размер жалования с моим мужем.
+		AI_Output(self,other,"DIA_Maria_Belohnung_SOLD_17_02");	//Come back when you have discussed your pay with my husband.
 	};
 	Info_ClearChoices(DIA_Maria_Belohnung);
 };
@@ -268,7 +268,7 @@ instance DIA_Maria_AboutOnar(C_Info)
 	nr = 7;
 	condition = DIA_Maria_AboutOnar_Condition;
 	information = DIA_Maria_AboutOnar_Info;
-	description = "Расскажи мне об Онаре.";
+	description = "Tell me about Onar.";
 };
 
 
@@ -282,12 +282,12 @@ func int DIA_Maria_AboutOnar_Condition()
 
 func void DIA_Maria_AboutOnar_Info()
 {
-	AI_Output(other,self,"DIA_Maria_AboutOnar_15_00");	//Расскажи мне об Онаре.
-	AI_Output(self,other,"DIA_Maria_AboutOnar_17_01");	//Он хороший человек. Немного сварливый и очень раздражительный, но у нас у всех есть свои недостатки.
-	AI_Output(self,other,"DIA_Maria_AboutOnar_17_02");	//Я спросила своего мужа: 'Почему ты позволяешь солдатам из города так обращаться с собой'?
-	AI_Output(self,other,"DIA_Maria_AboutOnar_17_03");	//'Сделай же что-нибудь', - сказала я.
-	AI_Output(self,other,"DIA_Maria_AboutOnar_17_04");	//И он нанял наемников. И теперь мне кажется, что мы ведем войну.
-	AI_Output(self,other,"DIA_Maria_AboutOnar_17_05");	//Но, если подумать, мы ведь действительно воюем, разве нет?
+	AI_Output(other,self,"DIA_Maria_AboutOnar_15_00");	//Tell me about Onar.
+	AI_Output(self,other,"DIA_Maria_AboutOnar_17_01");	//He's a good man. A little grumpy and very impatient, but we've all got our faults.
+	AI_Output(self,other,"DIA_Maria_AboutOnar_17_02");	//I told my husband, why do you let the soldiers from the city treat you like that?
+	AI_Output(self,other,"DIA_Maria_AboutOnar_17_03");	//Do something, I said.
+	AI_Output(self,other,"DIA_Maria_AboutOnar_17_04");	//So he hired the mercenaries. Now I feel like I'm in the middle of a war.
+	AI_Output(self,other,"DIA_Maria_AboutOnar_17_05");	//But then, we ARE at war, aren't we?
 };
 
 
@@ -297,7 +297,7 @@ instance DIA_Maria_PERM(C_Info)
 	nr = 8;
 	condition = DIA_Maria_PERM_Condition;
 	information = DIA_Maria_PERM_Info;
-	description = "Что интересного было в последнее время?";
+	description = "Has anything exciting happened here lately?";
 };
 
 
@@ -311,19 +311,19 @@ func int DIA_Maria_PERM_Condition()
 
 func void DIA_Maria_PERM_Info()
 {
-	AI_Output(other,self,"DIA_Maria_PERM_15_00");	//Что интересного было в последнее время?
+	AI_Output(other,self,"DIA_Maria_PERM_15_00");	//Has anything exciting happened here lately?
 	if(Kapitel <= 2)
 	{
-		AI_Output(self,other,"DIA_Maria_PERM_17_01");	//Мимо прошли паладины.
-		AI_Output(self,other,"DIA_Maria_PERM_17_02");	//Сначала мы подумали, что они собираются напасть на нашу ферму, но они прошли мимо, в Долину Рудников.
+		AI_Output(self,other,"DIA_Maria_PERM_17_01");	//The paladins passed by here.
+		AI_Output(self,other,"DIA_Maria_PERM_17_02");	//At first we thought they were going to attack the farm, but the were headed for the Valley of Mines.
 	}
 	else if(Kapitel == 3)
 	{
-		AI_Output(self,other,"DIA_Maria_PERM_17_03");	//Василий поймал вора несколько дней назад. А кроме этого, все спокойно.
+		AI_Output(self,other,"DIA_Maria_PERM_17_03");	//Wasili chased off a thief a few nights ago. Apart from that, everything's been quiet.
 	}
 	else if(Kapitel >= 4)
 	{
-		AI_Output(self,other,"DIA_Maria_PERM_17_04");	//С тех пор, как часть наемников ушла отсюда, стало значительно спокойнее.
+		AI_Output(self,other,"DIA_Maria_PERM_17_04");	//It's been a lot quieter here since some of the mercenaries left.
 	};
 };
 

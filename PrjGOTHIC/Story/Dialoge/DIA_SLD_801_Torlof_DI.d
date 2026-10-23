@@ -17,7 +17,7 @@ instance DIA_Torlof_DI_Hallo(C_Info)
 	condition = DIA_Torlof_DI_Hallo_Condition;
 	information = DIA_Torlof_DI_Hallo_Info;
 	permanent = TRUE;
-	description = "Все спокойно?";
+	description = "All quiet?";
 };
 
 
@@ -31,15 +31,15 @@ func int DIA_Torlof_DI_Hallo_Condition()
 
 func void DIA_Torlof_DI_Hallo_Info()
 {
-	AI_Output(other,self,"DIA_Torlof_DI_Hallo_15_00");	//Все спокойно?
+	AI_Output(other,self,"DIA_Torlof_DI_Hallo_15_00");	//Everything quiet?
 	if(OrkSturmDI == FALSE)
 	{
-		AI_Output(self,other,"DIA_Torlof_DI_Hallo_01_01");	//Пока да. Но все может измениться в одно мгновение. Будь осторожен.
+		AI_Output(self,other,"DIA_Torlof_DI_Hallo_01_01");	//So far. But that could change in an instant. Watch your back.
 		AI_StopProcessInfos(self);
 	}
 	else
 	{
-		AI_Output(self,other,"DIA_Torlof_DI_Hallo_01_02");	//Если эти презренные орки будут оставаться там, где они есть сейчас, я не вижу никакой проблемы.
+		AI_Output(self,other,"DIA_Torlof_DI_Hallo_01_02");	//If those miserable orcs stay where they are, I don't see a problem.
 		AI_StopProcessInfos(self);
 		if(CaptainIsBackToStartPosition == FALSE)
 		{
@@ -67,7 +67,7 @@ instance DIA_Torlof_DI_Teach(C_Info)
 	condition = DIA_Torlof_DI_Teach_Condition;
 	information = DIA_Torlof_DI_Teach_Info;
 	permanent = TRUE;
-	description = "Я хочу улучшить свои способности!";
+	description = "I want to improve my abilities!";
 };
 
 
@@ -81,7 +81,7 @@ func int DIA_Torlof_DI_Teach_Condition()
 
 func void DIA_Torlof_DI_Teach_Info()
 {
-	AI_Output(other,self,"DIA_Torlof_DI_Teach_15_00");	//Я хочу улучшить свои способности!
+	AI_Output(other,self,"DIA_Torlof_DI_Teach_15_00");	//I want to improve my abilities!
 	B_BuildLearnDialog_Torlof_DI();
 };
 
@@ -129,7 +129,7 @@ instance DIA_Torlof_DI_UndeadDragonDead(C_Info)
 	condition = DIA_Torlof_DI_UndeadDragonDead_Condition;
 	information = DIA_Torlof_DI_UndeadDragonDead_Info;
 	permanent = TRUE;
-	description = "Я уничтожил врагов.";
+	description = "I've eliminated the enemy.";
 };
 
 
@@ -143,17 +143,17 @@ func int DIA_Torlof_DI_UndeadDragonDead_Condition()
 
 func void DIA_Torlof_DI_UndeadDragonDead_Info()
 {
-	AI_Output(other,self,"DIA_Torlof_DI_UndeadDragonDead_15_00");	//Я уничтожил врагов.
-	AI_Output(self,other,"DIA_Torlof_DI_UndeadDragonDead_01_01");	//Я ничего другого и не ожидал. Как все прошло? Мы можем отправляться назад?
+	AI_Output(other,self,"DIA_Torlof_DI_UndeadDragonDead_15_00");	//I've eliminated the enemy.
+	AI_Output(self,other,"DIA_Torlof_DI_UndeadDragonDead_01_01");	//I didn't expect anything else. How's it look? Can we finally leave now?
 	Info_ClearChoices(DIA_Torlof_DI_UndeadDragonDead);
-	Info_AddChoice(DIA_Torlof_DI_UndeadDragonDead,"Мне нужно еще пару минут.",DIA_Torlof_DI_UndeadDragonDead_moment);
-	Info_AddChoice(DIA_Torlof_DI_UndeadDragonDead,"Да. Все кончено.",DIA_Torlof_DI_UndeadDragonDead_over);
+	Info_AddChoice(DIA_Torlof_DI_UndeadDragonDead,"I'll need another minute or two.",DIA_Torlof_DI_UndeadDragonDead_moment);
+	Info_AddChoice(DIA_Torlof_DI_UndeadDragonDead,"Yes. It's over. Let's go.",DIA_Torlof_DI_UndeadDragonDead_over);
 };
 
 func void DIA_Torlof_DI_UndeadDragonDead_moment()
 {
-	AI_Output(other,self,"DIA_Torlof_DI_UndeadDragonDead_moment_15_00");	//Мне нужно еще пару минут.
-	AI_Output(self,other,"DIA_Torlof_DI_UndeadDragonDead_moment_01_01");	//Поторопись!
+	AI_Output(other,self,"DIA_Torlof_DI_UndeadDragonDead_moment_15_00");	//I'll need another minute or two.
+	AI_Output(self,other,"DIA_Torlof_DI_UndeadDragonDead_moment_01_01");	//Hurry up!
 	AI_StopProcessInfos(self);
 };
 

@@ -44,7 +44,7 @@ instance Gobbo_Green(Mst_Default_Gobbo_Green)
 
 instance YGobbo_Green(Mst_Default_Gobbo_Green)
 {
-	name[0] = "Молодой гоблин";
+	name[0] = "Young Goblin";
 	level = 3;
 	attribute[ATR_STRENGTH] = 5;
 	attribute[ATR_DEXTERITY] = 5;

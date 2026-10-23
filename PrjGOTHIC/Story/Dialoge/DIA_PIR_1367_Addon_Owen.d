@@ -30,20 +30,20 @@ func int DIA_Addon_Owen_Hello_Condition()
 
 func void DIA_Addon_Owen_Hello_Info()
 {
-	AI_Output(other,self,"DIA_Addon_Owen_Hello_15_00");	//Как дела?
-	AI_Output(self,other,"DIA_Addon_Owen_Hello_13_01");	//А ты кто такой? Один из бандитов?
-	AI_Output(other,self,"DIA_Addon_Owen_Hello_15_02");	//А что, похож?
+	AI_Output(other,self,"DIA_Addon_Owen_Hello_15_00");	//How's it look?
+	AI_Output(self,other,"DIA_Addon_Owen_Hello_13_01");	//Who are YOU? Are you one of the bandits?
+	AI_Output(other,self,"DIA_Addon_Owen_Hello_15_02");	//Do I look like one?
 	if(C_PirateArmorEquipped(other))
 	{
-		AI_Output(self,other,"DIA_Addon_Owen_Hello_13_03");	//Одет ты так же, как и мы, но я тебя не знаю.
+		AI_Output(self,other,"DIA_Addon_Owen_Hello_13_03");	//You're wearing our clothes, but I don't know you.
 	}
 	else if(C_BanditArmorEquipped(other))
 	{
-		AI_Output(self,other,"DIA_Addon_Owen_Hello_13_04");	//Честно говоря, да.
+		AI_Output(self,other,"DIA_Addon_Owen_Hello_13_04");	//To be honest, you do.
 	}
 	else
 	{
-		AI_Output(self,other,"DIA_Addon_Owen_Hello_13_05");	//Нет. Судя по твоей одежде, ты издалека.
+		AI_Output(self,other,"DIA_Addon_Owen_Hello_13_05");	//No. Judging from your clothes, you've come a long way.
 	};
 };
 
@@ -54,7 +54,7 @@ instance DIA_Addon_Owen_WasMachen(C_Info)
 	nr = 2;
 	condition = DIA_Addon_Owen_WasMachen_Condition;
 	information = DIA_Addon_Owen_WasMachen_Info;
-	description = "Что ты здесь делаешь?";
+	description = "What are you doing here?";
 };
 
 
@@ -68,9 +68,9 @@ func int DIA_Addon_Owen_WasMachen_Condition()
 
 func void DIA_Addon_Owen_WasMachen_Info()
 {
-	AI_Output(other,self,"DIA_Addon_Owen_WasMachen_15_00");	//Что ты здесь делаешь?
-	AI_Output(self,other,"DIA_Addon_Owen_WasMachen_13_01");	//Рублю деревья для нашего лагеря.
-	AI_Output(self,other,"DIA_Addon_Owen_WasMachen_13_02");	//Я здесь работаю как проклятый, гну спину, а они там в лагере валяются на солнышке.
+	AI_Output(other,self,"DIA_Addon_Owen_WasMachen_15_00");	//What are you doing here?
+	AI_Output(self,other,"DIA_Addon_Owen_WasMachen_13_01");	//I'm cutting wood for our camp.
+	AI_Output(self,other,"DIA_Addon_Owen_WasMachen_13_02");	//I'm slaving away here, almost breaking my back, and back in camp they're all lounging in the sun.
 };
 
 
@@ -81,7 +81,7 @@ instance DIA_Addon_Owen_Perm(C_Info)
 	condition = DIA_Addon_Owen_Perm_Condition;
 	information = DIA_Addon_Owen_Perm_Info;
 	permanent = TRUE;
-	description = "И?";
+	description = "And?";
 };
 
 
@@ -95,8 +95,8 @@ func int DIA_Addon_Owen_Perm_Condition()
 
 func void DIA_Addon_Owen_Perm_Info()
 {
-	AI_Output(other,self,"DIA_Addon_Owen_Perm_15_00");	//И?
-	AI_Output(self,other,"DIA_Addon_Owen_Perm_13_01");	//Если бы я знал, что все будет именно так, я бы ни за что не стал пиратом.
+	AI_Output(other,self,"DIA_Addon_Owen_Perm_15_00");	//And?
+	AI_Output(self,other,"DIA_Addon_Owen_Perm_13_01");	//If I had known all this in advance, I'd never have become a pirate.
 };
 
 
@@ -107,7 +107,7 @@ instance DIA_Addon_Owen_Henry(C_Info)
 	condition = DIA_Addon_Owen_Henry_Condition;
 	information = DIA_Addon_Owen_Henry_Info;
 	permanent = TRUE;
-	description = "Генри нужно дерево.";
+	description = "Henry is waiting for the wood he needs for the palisade.";
 };
 
 
@@ -121,16 +121,16 @@ func int DIA_Addon_Owen_Henry_Condition()
 
 func void DIA_Addon_Owen_Henry_Info()
 {
-	AI_Output(other,self,"DIA_Addon_Owen_Henry_15_00");	//Генри нужно дерево.
+	AI_Output(other,self,"DIA_Addon_Owen_Henry_15_00");	//Henry is waiting for the wood he needs for the palisade.
 	if(MIS_Owen_FindMalcom != LOG_SUCCESS)
 	{
-		AI_Output(self,other,"DIA_Addon_Owen_Henry_13_01");	//Сначала я должен выяснить, что случилось с моим другом Малькомом.
+		AI_Output(self,other,"DIA_Addon_Owen_Henry_13_01");	//First I want to find out what has happened to my buddy Malcolm.
 	}
 	else
 	{
-		AI_Output(self,other,"DIA_Addon_Owen_Henry_13_02");	//Расслабься. Получит он рано или поздно свое дерево.
-		AI_Output(self,other,"DIA_Addon_Owen_Henry_13_03");	//Так ему и передай.
-		B_LogEntry(TOPIC_Addon_HolOwen,"Я должен передать Генри, что Оуэн доставит дерево.");
+		AI_Output(self,other,"DIA_Addon_Owen_Henry_13_02");	//Look, relax. I'll bring him that stupid wood sooner or later.
+		AI_Output(self,other,"DIA_Addon_Owen_Henry_13_03");	//Go and tell him that.
+		B_LogEntry(TOPIC_Addon_HolOwen,"I am supposed to tell Henry that Owen will deliver the wood.");
 		Owen_ComesToHenry = TRUE;
 		AI_StopProcessInfos(self);
 	};
@@ -143,7 +143,7 @@ instance DIA_Addon_Owen_MalcomStunt(C_Info)
 	nr = 1;
 	condition = DIA_Addon_Owen_MalcomStunt_Condition;
 	information = DIA_Addon_Owen_MalcomStunt_Info;
-	description = "Что случилось?";
+	description = "What's up?";
 };
 
 
@@ -157,20 +157,20 @@ func int DIA_Addon_Owen_MalcomStunt_Condition()
 
 func void DIA_Addon_Owen_MalcomStunt_Info()
 {
-	AI_Output(other,self,"DIA_Addon_Tom_Juan_15_00");		//Что случилось?
-	AI_Output(self,other,"DIA_Addon_Owen_MalcomStunt_13_01");	//Мой приятель Мальком пропал.
+	AI_Output(other,self,"DIA_Addon_Tom_Juan_15_00");		//What's up?
+	AI_Output(self,other,"DIA_Addon_Owen_MalcomStunt_13_01");	//My buddy Malcolm has disappeared.
 	if(Malcom_Accident_Deadly == TRUE)
 	{
-		AI_Output(self,other,"DIA_Addon_Owen_MalcomStunt_13_02");	//На нас напал один из этих луркеров.
-		AI_Output(self,other,"DIA_Addon_Owen_MalcomStunt_13_03");	//Мы убежали в эту пещеру.
-		AI_Output(self,other,"DIA_Addon_Owen_MalcomStunt_13_04");	//Но луркер последовал за нами.
-		AI_Output(self,other,"DIA_Addon_Owen_MalcomStunt_13_05");	//Мальком начал с ним сражаться, а потом они оба упали в ту яму.
-		AI_Output(self,other,"DIA_Addon_Owen_MalcomStunt_13_06");	//Похоже, там на дне вода.
-		AI_Output(self,other,"DIA_Addon_Owen_MalcomStunt_13_07");	//Я слышал, как внизу Мальком дерется с луркером. А потом все стихло.
-		AI_Output(self,other,"DIA_Addon_Owen_MalcomStunt_13_08");	//Не знаю, жив ли еще Мальком.
+		AI_Output(self,other,"DIA_Addon_Owen_MalcomStunt_13_02");	//One of those filthy lurkers attacked us.
+		AI_Output(self,other,"DIA_Addon_Owen_MalcomStunt_13_03");	//So we fled into this cave.
+		AI_Output(self,other,"DIA_Addon_Owen_MalcomStunt_13_04");	//But that lurker came after us.
+		AI_Output(self,other,"DIA_Addon_Owen_MalcomStunt_13_05");	//Malcolm fought with it, and then they both fell into that hole over there.
+		AI_Output(self,other,"DIA_Addon_Owen_MalcomStunt_13_06");	//Seems to be full of water.
+		AI_Output(self,other,"DIA_Addon_Owen_MalcomStunt_13_07");	//The lurker and Malcolm continued to fight down there for a while. Then it went quiet.
+		AI_Output(self,other,"DIA_Addon_Owen_MalcomStunt_13_08");	//I've no idea whether he's still alive or not.
 		Log_CreateTopic(TOPIC_Addon_MalcomsStunt,LOG_MISSION);
 		Log_SetTopicStatus(TOPIC_Addon_MalcomsStunt,LOG_RUNNING);
-		B_LogEntry(TOPIC_Addon_MalcomsStunt,"Оуэн хочет узнать, что случилось с его другом Малькомом, который упал в глубокую яму после того, как схватился с луркером.");
+		B_LogEntry(TOPIC_Addon_MalcomsStunt,"I have given Owen the news about Malcom's death. He took it very calmly.");
 		Log_AddEntry(TOPIC_Addon_MalcomsStunt,"Оуэн сказал мне, что на дне ямы вода, и сначала упавший туда Мальком был жив. Но через некоторое время шум в яме стих.");
 	};
 	MIS_Owen_FindMalcom = LOG_RUNNING;
@@ -183,7 +183,7 @@ instance DIA_Addon_Owen_runter(C_Info)
 	nr = 2;
 	condition = DIA_Addon_Owen_runter_Condition;
 	information = DIA_Addon_Owen_runter_Info;
-	description = "Как можно спуститься на дно ямы?";
+	description = "How do I get down into that crevice?";
 };
 
 
@@ -200,8 +200,8 @@ func int DIA_Addon_Owen_runter_Condition()
 
 func void DIA_Addon_Owen_runter_Info()
 {
-	AI_Output(other,self,"DIA_Addon_Owen_runter_15_00");	//Как можно спуститься на дно ямы?
-	AI_Output(self,other,"DIA_Addon_Owen_runter_13_01");	//Понятия не имею. Спуститься по стенкам или спрыгнуть, наверное.
+	AI_Output(other,self,"DIA_Addon_Owen_runter_15_00");	//How do I get down into that crevice?
+	AI_Output(self,other,"DIA_Addon_Owen_runter_13_01");	//Beats me. You can either climb down or jump, I suppose.
 };
 
 
@@ -211,7 +211,7 @@ instance DIA_Addon_Owen_MalcomDead(C_Info)
 	nr = 3;
 	condition = DIA_Addon_Owen_MalcomDead_Condition;
 	information = DIA_Addon_Owen_MalcomDead_Info;
-	description = "Твой приятель Мальком мертв.";
+	description = "Your pal Malcolm is dead.";
 };
 
 
@@ -228,16 +228,16 @@ func int DIA_Addon_Owen_MalcomDead_Condition()
 
 func void DIA_Addon_Owen_MalcomDead_Info()
 {
-	AI_Output(other,self,"DIA_Addon_Owen_MalcomDead_15_00");	//Твой приятель Мальком мертв.
-	AI_Output(self,other,"DIA_Addon_Owen_MalcomDead_13_01");	//Я так и знал. Бедняга. Я должен был ему помочь.
+	AI_Output(other,self,"DIA_Addon_Owen_MalcomDead_15_00");	//Your pal Malcolm is dead.
+	AI_Output(self,other,"DIA_Addon_Owen_MalcomDead_13_01");	//I thought as much. Poor devil. I should have helped him after all.
 	if(Malcom_Accident_Deadly == TRUE)
 	{
 		if(StuntBonus_Once == TRUE)
 		{
-			AI_Output(self,other,"DIA_Addon_Owen_MalcomDead_13_02");	//А ты храбрец.
-			AI_Output(self,other,"DIA_Addon_Owen_MalcomDead_13_03");	//Я бы ни за что не смог спуститься в эту яму.
+			AI_Output(self,other,"DIA_Addon_Owen_MalcomDead_13_02");	//You're really brave, you know that?
+			AI_Output(self,other,"DIA_Addon_Owen_MalcomDead_13_03");	//I couldn't have done that with the crevice.
 		};
-		B_LogEntry(TOPIC_Addon_MalcomsStunt,"Я рассказал Оуэну о смерти Малькома. Он воспринял новость довольно спокойно.");
+		B_LogEntry(TOPIC_Addon_MalcomsStunt,"I have given Owen the news about Malcom's death. He took it very calmly.");
 	};
 	MIS_Owen_FindMalcom = LOG_SUCCESS;
 	B_GivePlayerXP(XP_Addon_Owen_MalcomDead);

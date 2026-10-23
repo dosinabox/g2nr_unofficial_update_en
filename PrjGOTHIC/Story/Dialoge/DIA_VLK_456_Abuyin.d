@@ -30,11 +30,11 @@ func int DIA_Abuyin_Hallo_Condition()
 
 func void DIA_Abuyin_Hallo_Info()
 {
-	AI_Output(self,other,"DIA_Addon_Abuyin_Hallo_13_00");	//(задумчиво) ...Как странно... Мне кажется, мы с тобой уже встречались, путник...
+	AI_Output(self,other,"DIA_Addon_Abuyin_Hallo_13_00");	//(thinking) ... How strange. It seems to me that I have met you before, traveler ...
 	if(Npc_GetDistToWP(self,"NW_CITY_MERCHANT_BENCH_02") < 600)
 	{
-		AI_Output(self,other,"DIA_Addon_Abuyin_Hallo_13_01");	//Что ж... велики загадки нашего мира... О, прошу простить мою грубость, Сын Терпения, я даже не поприветствовал тебя.
-		AI_Output(self,other,"DIA_Addon_Abuyin_Hallo_13_02");	//Добро пожаловать, друг мой, присядь на мой скромный ковер и выкури трубку, наслаждаясь покоем.
+		AI_Output(self,other,"DIA_Addon_Abuyin_Hallo_13_01");	//Well ... great are the mysteries of time and space... Oh, please forgive my rudeness, son of patience. I have not even greeted you yet.
+		AI_Output(self,other,"DIA_Addon_Abuyin_Hallo_13_02");	//Welcome, friend, take a seat on my humble rugs and enjoy a pipe in peace.
 	};
 };
 
@@ -45,7 +45,7 @@ instance DIA_Abuyin_du(C_Info)
 	nr = 2;
 	condition = DIA_Abuyin_du_Condition;
 	information = DIA_Abuyin_du_Info;
-	description = "Кто ты?";
+	description = "Who are you?";
 };
 
 
@@ -56,8 +56,8 @@ func int DIA_Abuyin_du_Condition()
 
 func void DIA_Abuyin_du_Info()
 {
-	AI_Output(other,self,"DIA_Abuyin_du_15_00");	//Кто ты?
-	AI_Output(self,other,"DIA_Abuyin_du_13_01");	//Меня зовут Абуин ибн Джадир ибн Омар Халид бен Хаджи аль Шариди. Я пророк и предсказатель, астролог и торговец табаком.
+	AI_Output(other,self,"DIA_Abuyin_du_15_00");	//Who are you?
+	AI_Output(self,other,"DIA_Abuyin_du_13_01");	//My name is Abuyin ibn Djadir ibn Omar Kalid ben Hadji al Sharidi. I am a seer and a prophet, an astrologer, and a purveyor of tobacco.
 };
 
 
@@ -67,7 +67,7 @@ instance DIA_Abuyin_Kraut(C_Info)
 	nr = 2;
 	condition = DIA_Abuyin_Kraut_Condition;
 	information = DIA_Abuyin_Kraut_Info;
-	description = "Что за табак ты предлагаешь?";
+	description = "What kind of tobacco do you offer?";
 };
 
 
@@ -81,11 +81,11 @@ func int DIA_Abuyin_Kraut_Condition()
 
 func void DIA_Abuyin_Kraut_Info()
 {
-	AI_Output(other,self,"DIA_Abuyin_Kraut_15_00");	//Что за табак ты предлагаешь?
-	AI_Output(self,other,"DIA_Abuyin_Kraut_13_01");	//Мои трубки набиты острым, освежающим яблочным табаком.
+	AI_Output(other,self,"DIA_Abuyin_Kraut_15_00");	//What kind of tobacco do you offer?
+	AI_Output(self,other,"DIA_Abuyin_Kraut_13_01");	//My pipes are filled with spicy, refreshing apple tobacco.
 	if(Npc_GetDistToWP(self,"NW_CITY_MERCHANT_BENCH_02") < 600)
 	{
-		AI_Output(self,other,"DIA_Abuyin_Kraut_13_02");	//Выбирай, что хочешь, Сын Приключений.
+		AI_Output(self,other,"DIA_Abuyin_Kraut_13_02");	//Help yourself whenever you want, Son of Adventure.
 	};
 };
 
@@ -96,7 +96,7 @@ instance DIA_Abuyin_anderen(C_Info)
 	nr = 2;
 	condition = DIA_Abuyin_anderen_Condition;
 	information = DIA_Abuyin_anderen_Info;
-	description = "А у тебя есть другой табак?";
+	description = "Do you have other tobacco as well?";
 };
 
 
@@ -110,12 +110,12 @@ func int DIA_Abuyin_anderen_Condition()
 
 func void DIA_Abuyin_anderen_Info()
 {
-	AI_Output(other,self,"DIA_Abuyin_anderen_15_00");	//А у тебя есть другой табак?
-	AI_Output(self,other,"DIA_Abuyin_anderen_13_01");	//Я предлагаю только лучший табак. Эта яблочная смесь - симфония моей родины - южных островов.
-	AI_Output(self,other,"DIA_Abuyin_anderen_13_02");	//Но, конечно же, я всегда готов попробовать другой сорт табака - если кто-нибудь сумеет приготовить действительно хороший табак.
-	AI_Output(other,self,"DIA_Abuyin_anderen_15_03");	//А как это делается?
-	AI_Output(self,other,"DIA_Abuyin_anderen_13_04");	//Возьми за основу яблочный табак. И попробуй добавлять в него различные ингредиенты.
-	AI_Output(self,other,"DIA_Abuyin_anderen_13_05");	//Это делается на алхимическом столе, если, конечно ты имеешь навыки в алхимии.
+	AI_Output(other,self,"DIA_Abuyin_anderen_15_00");	//Do you have other tobacco as well?
+	AI_Output(self,other,"DIA_Abuyin_anderen_13_01");	//I offer only the very best tobacco. This apple blend is a symphony from my homeland, the Southern Isles.
+	AI_Output(self,other,"DIA_Abuyin_anderen_13_02");	//But, of course, I'm always open to trying a different sort of tobacco - if somebody should succeed in producing a really good tobacco.
+	AI_Output(other,self,"DIA_Abuyin_anderen_15_03");	//How is that done?
+	AI_Output(self,other,"DIA_Abuyin_anderen_13_04");	//Start with my apple tobacco as a basis. And then try combining it with another ingredient.
+	AI_Output(self,other,"DIA_Abuyin_anderen_13_05");	//This is done at an alchemist's bench, provided you know the essentials of alchemy.
 };
 
 
@@ -125,7 +125,7 @@ instance DIA_Abuyin_Woher(C_Info)
 	nr = 2;
 	condition = DIA_Abuyin_Woher_Condition;
 	information = DIA_Abuyin_Woher_Info;
-	description = "Где мне взять яблочный табак?";
+	description = "Where can I get apple tobacco?";
 };
 
 
@@ -139,18 +139,18 @@ func int DIA_Abuyin_Woher_Condition()
 
 func void DIA_Abuyin_Woher_Info()
 {
-	AI_Output(other,self,"DIA_Abuyin_Woher_15_00");	//Где мне взять яблочный табак?
-	AI_Output(self,other,"DIA_Abuyin_Woher_13_01");	//Я дам тебе две порции. А там делай с ними, что тебе захочется.
-	AI_Output(self,other,"DIA_Abuyin_Woher_13_02");	//Если тебе понадобится еще табак, то направь свои стопы к Зурису, мастеру Зелий. Он производит этот табак и продает его.
+	AI_Output(other,self,"DIA_Abuyin_Woher_15_00");	//Where can I get apple tobacco?
+	AI_Output(self,other,"DIA_Abuyin_Woher_13_01");	//I shall give you two portions. It is up to you in your wisdom to do with them whatever you want.
+	AI_Output(self,other,"DIA_Abuyin_Woher_13_02");	//If you crave more, then direct your steps towards Zuris, the Master of Potions. He produces this tobacco and he sells it, too.
 	B_GiveInvItems(self,other,ItMi_ApfelTabak,2);
 };
 
 func void B_TabakProbieren()
 {
-	AI_Output(self,other,"DIA_Abuyin_Mischung_Nichts_13_00");	//Позволь мне попробовать твой табак.
+	AI_Output(self,other,"DIA_Abuyin_Mischung_Nichts_13_00");	//Let me try your tobacco.
 	CreateInvItems(self,ItMi_Joint,1);
 	B_UseItem(self,ItMi_Joint);
-	AI_Output(self,other,"DIA_Abuyin_Mischung_Nichts_13_01");	//Нет, этот аромат мне не очень нравится. Но, может быть, ты найдешь кого-нибудь, кто оценит его... э-э... утонченность.
+	AI_Output(self,other,"DIA_Abuyin_Mischung_Nichts_13_01");	//No, I'm afraid this mixture does not agree with me. But maybe you'll find somebody else who really appreciates this ... er ... delicacy.
 };
 
 
@@ -161,7 +161,7 @@ instance DIA_Abuyin_Mischung(C_Info)
 	condition = DIA_Abuyin_Mischung_Condition;
 	information = DIA_Abuyin_Mischung_Info;
 	permanent = TRUE;
-	description = "Я принес новый сорт табака...";
+	description = "I've got a new tobacco blend ...";
 };
 
 
@@ -190,7 +190,7 @@ func int DIA_Abuyin_Mischung_Condition()
 
 func void DIA_Abuyin_Mischung_Info()
 {
-	AI_Output(other,self,"DIA_Abuyin_Mischung_15_00");	//Я принес новый сорт табака...
+	AI_Output(other,self,"DIA_Abuyin_Mischung_15_00");	//I've got a new tobacco blend...
 	Info_ClearChoices(DIA_Abuyin_Mischung);
 	Info_AddChoice(DIA_Abuyin_Mischung,Dialog_Back,DIA_Abuyin_Mischung_BACK);
 	if(Npc_HasItems(other,ItMi_SumpfTabak))
@@ -244,15 +244,15 @@ func void DIA_Abuyin_Mischung_Super()
 {
 	B_GiveInvItems(other,self,ItMi_HonigTabak,1);
 	Npc_RemoveInvItems(self,ItMi_HonigTabak,1);
-	AI_Output(self,other,"DIA_Abuyin_Mischung_Super_13_00");	//Давай я попробую твой табак.
+	AI_Output(self,other,"DIA_Abuyin_Mischung_Super_13_00");	//Let me try your tobacco.
 	CreateInvItems(self,ItMi_Joint,1);
 	B_UseItem(self,ItMi_Joint);
-	AI_Output(self,other,"DIA_Abuyin_Mischung_Super_13_01");	//Это невероятно! В жизни ничего подобного не пробовал!
-	AI_Output(self,other,"DIA_Abuyin_Mischung_Super_13_02");	//Как ты приготовил его?
-	AI_Output(other,self,"DIA_Abuyin_Mischung_Super_15_03");	//Я смешал обычный табак с медом.
-	AI_Output(self,other,"DIA_Abuyin_Mischung_Super_13_04");	//Ты хорошо поработал, о, Отец Искусства Смешения. Я с превеликим удовольствием набью им свои презренные трубки.
-	AI_Output(other,self,"DIA_Abuyin_Mischung_Super_15_05");	//Ну, набей.
-	AI_Output(self,other,"DIA_Abuyin_Mischung_Super_13_06");	//Спасибо тебе, о, Сын Великодушия. Ни одна другая смесь не сравнится с твоим творением. Я готов покупать все, что ты сможешь принести мне.
+	AI_Output(self,other,"DIA_Abuyin_Mischung_Super_13_01");	//This tastes incredible! I've never had a better smoke in my life!
+	AI_Output(self,other,"DIA_Abuyin_Mischung_Super_13_02");	//How did you prepare this blend?
+	AI_Output(other,self,"DIA_Abuyin_Mischung_Super_15_03");	//I mixed the tobacco with honey.
+	AI_Output(self,other,"DIA_Abuyin_Mischung_Super_13_04");	//You have done well, Father of the Art of Blending. I would be delighted to fill my miserable pipes with this.
+	AI_Output(other,self,"DIA_Abuyin_Mischung_Super_15_05");	//Fill 'er up, then.
+	AI_Output(self,other,"DIA_Abuyin_Mischung_Super_13_06");	//Thank you, Son of Generosity. No other blend could be as good as this one. I shall buy every bit you can bring me of this.
 	Abuyin_HonigTabak = TRUE;
 	B_GivePlayerXP(XP_Ambient * 2);
 	Info_ClearChoices(DIA_Abuyin_Mischung);
@@ -266,7 +266,7 @@ instance DIA_Abuyin_Trade(C_Info)
 	condition = DIA_Abuyin_Trade_Condition;
 	information = DIA_Abuyin_Trade_Info;
 	permanent = TRUE;
-	description = "Я принес тебе медового табака.";
+	description = "I've got some honey tobacco for you.";
 };
 
 
@@ -285,11 +285,11 @@ func void DIA_Abuyin_Trade_Info()
 {
 	var int count;
 	count = Npc_HasItems(other,ItMi_HonigTabak);
-	AI_Output(other,self,"DIA_Abuyin_Trade_15_00");	//Я принес тебе медового табака.
+	AI_Output(other,self,"DIA_Abuyin_Trade_15_00");	//I've got some honey tobacco for you.
 	B_GiveInvItems(other,self,ItMi_HonigTabak,count);
 	Npc_RemoveInvItems(self,ItMi_HonigTabak,count);
 	B_GiveInvItems(self,other,ItMi_Gold,count * VALUE_ItMi_HonigTabak);
-	AI_Output(self,other,"DIA_Abuyin_Trade_13_01");	//Для меня огромное удовольствие иметь с тобой дело.
+	AI_Output(self,other,"DIA_Abuyin_Trade_13_01");	//It is a great pleasure doing business with you.
 };
 
 
@@ -299,7 +299,7 @@ instance DIA_Abuyin_Herb(C_Info)
 	nr = 2;
 	condition = DIA_Abuyin_Herb_Condition;
 	information = DIA_Abuyin_Herb_Info;
-	description = "Тебя не заинтересует этот тюк травы?";
+	description = "Are you interested in this package of weeds?";
 };
 
 
@@ -316,34 +316,34 @@ func int DIA_Abuyin_Herb_Condition()
 
 func void DIA_Abuyin_Herb_Info()
 {
-	AI_Output(other,self,"DIA_Abuyin_Herb_15_00");	//Тебя не заинтересует этот тюк травы?
-	AI_Output(self,other,"DIA_Abuyin_Herb_13_01");	//Тюк трав - это не болотная трава, нет? Ох, убери ее, о, Сын Недальновидности.
-	AI_Output(self,other,"DIA_Abuyin_Herb_13_02");	//Если городская стража увидит ее у меня, они бросят меня в тюрьму - а тебя будет ждать не лучшая судьба!
-	AI_Output(self,other,"DIA_Abuyin_Herb_13_03");	//Если тебе так хочется продать эту траву, послушай моего совета - покинь этот город.
-	AI_Output(self,other,"DIA_Abuyin_Herb_13_04");	//Попробуй избавиться от нее где-нибудь за пределами городских стен. А здесь... тебя здесь ждет с ней одна головная боль.
+	AI_Output(other,self,"DIA_Abuyin_Herb_15_00");	//Are you interested in this package of weeds?
+	AI_Output(self,other,"DIA_Abuyin_Herb_13_01");	//A package of herbs - that's not swampweed, is it? Oh, take it away, Son of Improvidence.
+	AI_Output(self,other,"DIA_Abuyin_Herb_13_02");	//If the city guards catch me with that, they'll throw me into jail - and you will fare no better!
+	AI_Output(self,other,"DIA_Abuyin_Herb_13_03");	//If you're planning to sell this stuff, I advise you - leave this town.
+	AI_Output(self,other,"DIA_Abuyin_Herb_13_04");	//Try and get rid of it somewhere outside of the city walls. In here, all you can get for it is trouble galore.
 };
 
 func void B_Abuyin_SayProphecyPrice()
 {
 	if(Kapitel == 1)
 	{
-		AI_Output(self,other,"DIA_Abuyin_Weissagung_13_03");	//За какие-то 25 монет я рискну заглянуть для тебя в будущее.
+		AI_Output(self,other,"DIA_Abuyin_Weissagung_13_03");	//For a paltry 25 coins, I shall risk a glance through time for you.
 	}
 	else if(Kapitel == 2)
 	{
-		AI_Output(self,other,"DIA_Abuyin_Weissagung2_13_00");	//За какие-то 100 монет я рискну заглянуть для тебя в будущее.
+		AI_Output(self,other,"DIA_Abuyin_Weissagung2_13_00");	//For a paltry 100 coins, I shall risk a glance through time for you.
 	}
 	else if(Kapitel == 3)
 	{
-		AI_Output(self,other,"DIA_Abuyin_Weissagung3_13_00");	//За какие-то 250 монет я рискну заглянуть для тебя в будущее.
+		AI_Output(self,other,"DIA_Abuyin_Weissagung3_13_00");	//For a paltry 250 coins, I shall risk a glance through time for you.
 	}
 	else if(Kapitel == 4)
 	{
-		AI_Output(self,other,"DIA_Abuyin_Weissagung4_13_00");	//За какие-то 500 монет я рискну заглянуть для тебя в будущее.
+		AI_Output(self,other,"DIA_Abuyin_Weissagung4_13_00");	//For a paltry 500 coins, I shall risk a glance through time for you.
 	}
 	else if(Kapitel == 5)
 	{
-		AI_Output(self,other,"DIA_Abuyin_Weissagung5_13_00");	//За какие-то 1000 монет я рискну заглянуть для тебя в будущее.
+		AI_Output(self,other,"DIA_Abuyin_Weissagung5_13_00");	//For a paltry 1000 coins, I shall risk a glance through time for you.
 	};
 };
 
@@ -353,7 +353,7 @@ instance DIA_Abuyin_Weissagung(C_Info)
 	nr = 2;
 	condition = DIA_Abuyin_Weissagung_Condition;
 	information = DIA_Abuyin_Weissagung_Info;
-	description = "Ты можешь сделать пророчество?";
+	description = "Can you make me a prophecy?";
 };
 
 
@@ -367,11 +367,11 @@ func int DIA_Abuyin_Weissagung_Condition()
 
 func void DIA_Abuyin_Weissagung_Info()
 {
-	AI_Output(other,self,"DIA_Abuyin_Weissagung_15_00");	//Ты можешь сделать пророчество?
-	AI_Output(self,other,"DIA_Abuyin_Weissagung_13_01");	//Я к твоим услугам за скромное вознаграждение, о, Отец Щедрости.
-	AI_Output(other,self,"DIA_Abuyin_Weissagung_15_02");	//Сколько ты хочешь?
+	AI_Output(other,self,"DIA_Abuyin_Weissagung_15_00");	//Can you make me a prophecy?
+	AI_Output(self,other,"DIA_Abuyin_Weissagung_13_01");	//My services are yours for a modest fee, oh Father of Generosity.
+	AI_Output(other,self,"DIA_Abuyin_Weissagung_15_02");	//How much do you want?
 	B_Abuyin_SayProphecyPrice();
-	AI_Output(self,other,"DIA_Abuyin_Weissagung_13_04");	//Но помни - будущее всегда неопределенно. Все, что в моих силах - это уловить лишь крошечные фрагменты времени.
+	AI_Output(self,other,"DIA_Abuyin_Weissagung_13_04");	//But remember - the future is always uncertain. All I can do is glimpse some fragments of time.
 };
 
 
@@ -405,29 +405,29 @@ func int DIA_Abuyin_Zukunft_Condition()
 
 func void DIA_Abuyin_Zukunft_Info()
 {
-	AI_Output(other,self,"DIA_Abuyin_Zukunft_15_00");	//Расскажи мне о будущем.
+	AI_Output(other,self,"DIA_Abuyin_Zukunft_15_00");	//Tell me about the future.
 	if(B_GiveInvItems(other,self,ItMi_Gold,25))
 	{
-		AI_Output(self,other,"DIA_Abuyin_Zukunft_13_01");	//Хорошо, о, Жаждущий Знаний. Я сейчас войду в состояние транса. Ты готов?
+		AI_Output(self,other,"DIA_Abuyin_Zukunft_13_01");	//All right, Seeker of Knowledge. I shall now enter a state of trance. Are you ready?
 		Info_ClearChoices(DIA_Abuyin_Zukunft);
-		Info_AddChoice(DIA_Abuyin_Zukunft,"Я готов!",DIA_Abuyin_Zukunft_Trance);
+		Info_AddChoice(DIA_Abuyin_Zukunft,"I am ready!",DIA_Abuyin_Zukunft_Trance);
 	}
 	else
 	{
-		AI_Output(self,other,"DIA_Abuyin_Zukunft_13_02");	//О, Отец Монет, я прошу у тебя 25 золотых в обмен на взгляд в туманное будущее.
+		AI_Output(self,other,"DIA_Abuyin_Zukunft_13_02");	//Oh Father of Coins, I ask you for 25 gold pieces in return for a glimpse into the future.
 	};
 };
 
 func void DIA_Abuyin_Zukunft_Trance()
 {
 	B_Abuyin_StartTrance();
-	AI_Output(self,other,"DIA_Abuyin_Zukunft_Trance_13_00");	//(в трансе) Орки... они охраняют вход... старый туннель... Долина Рудников...
-	AI_Output(self,other,"DIA_Abuyin_Zukunft_Trance_13_01");	//(в трансе) Люди в сверкающих доспехах... маг... твой друг с ними... он ждет тебя...
-	AI_Output(self,other,"DIA_Abuyin_Zukunft_Trance_13_02");	//(в трансе) Огонь! Нападение... могучего существа... пламя... многие... погибнут...
-	AI_Output(self,other,"DIA_Addon_Abuyin_Zukunft_Trance_13_00");	//(в трансе) ...Что это?.. Город... Руины... Куарходрон из Яркендара...
-	AI_Output(self,other,"DIA_Addon_Abuyin_Zukunft_Trance_13_01");	//(в трансе) ...Он был призван... Куарходрон из Яркендара!
+	AI_Output(self,other,"DIA_Abuyin_Zukunft_Trance_13_00");	//(Trance) ... Orcs ... they are guarding an entry ... an old tunnel ... the Valley of Mines ...
+	AI_Output(self,other,"DIA_Abuyin_Zukunft_Trance_13_01");	//(Trance) ... Men in shining armor ... a magician ... your friend is with them ... he is waiting for you ...
+	AI_Output(self,other,"DIA_Abuyin_Zukunft_Trance_13_02");	//(Trance) ... Fire! An attack ... a mighty creature ... the flames ... many ... shall die ...
+	AI_Output(self,other,"DIA_Addon_Abuyin_Zukunft_Trance_13_00");	//(Trance) ... what is that ... ? A city... Ruins ... Quarhodron in Jharkendar ...
+	AI_Output(self,other,"DIA_Addon_Abuyin_Zukunft_Trance_13_01");	//(Trance) ... he is summoned ... Quarhodron in Jharkendar!
 	AI_PlayAni(self,"T_HEASHOOT_2_STAND");
-	AI_Output(self,other,"DIA_Abuyin_Zukunft_Trance_13_03");	//Извини - видение кончилось. Больше я ничего не смог увидеть.
+	AI_Output(self,other,"DIA_Abuyin_Zukunft_Trance_13_03");	//... I'm sorry - the vision is over. There's nothing more I can see.
 	Info_ClearChoices(DIA_Abuyin_Zukunft);
 };
 
@@ -439,7 +439,7 @@ instance DIA_Abuyin_Nochmal(C_Info)
 	condition = DIA_Abuyin_Nochmal_Condition;
 	information = DIA_Abuyin_Nochmal_Info;
 	permanent = TRUE;
-	description = "Ты можешь дать мне еще одно пророчество?";
+	description = "Could you make me another prophecy?";
 };
 
 
@@ -453,13 +453,13 @@ func int DIA_Abuyin_Nochmal_Condition()
 
 func void DIA_Abuyin_Nochmal_Info()
 {
-	AI_Output(other,self,"DIA_Abuyin_Nochmal_15_00");	//Ты можешь дать мне еще одно пророчество?
-	AI_Output(self,other,"DIA_Abuyin_Nochmal_13_01");	//О, Сын Загадочного Будущего, сейчас я не в силах приподнять завесу времени.
-	AI_Output(self,other,"DIA_Abuyin_Nochmal_13_02");	//Только когда время подаст мне очередной знак, я смогу помочь тебе еще раз.
+	AI_Output(other,self,"DIA_Abuyin_Nochmal_15_00");	//Can you make me another prophecy?
+	AI_Output(self,other,"DIA_Abuyin_Nochmal_13_01");	//Oh Son of the Mysterious Future, it is not within my power to lift the veil of time.
+	AI_Output(self,other,"DIA_Abuyin_Nochmal_13_02");	//Only when time sends me another omen shall I be able to see for you again.
 	if(Abuyin_Erzaehlt == FALSE)
 	{
-		AI_Output(other,self,"DIA_Abuyin_Nochmal_15_03");	//А когда это будет?
-		AI_Output(self,other,"DIA_Abuyin_Nochmal_13_04");	//Когда будущее станет настоящим, и ты продолжишь свой путь.
+		AI_Output(other,self,"DIA_Abuyin_Nochmal_15_03");	//When will that be?
+		AI_Output(self,other,"DIA_Abuyin_Nochmal_13_04");	//When the future has become present and you have continued your journey.
 		Abuyin_Erzaehlt = TRUE;
 	};
 };
@@ -468,9 +468,9 @@ func void B_Abuyin_Weissagung()
 {
 	if(Abuyin_Zukunft > 0)
 	{
-		AI_Output(other,self,"B_Abuyin_Weissagung_15_00");	//Ты можешь сделать пророчество?
-		AI_Output(self,other,"B_Abuyin_Weissagung_13_01");	//Да, время ушло вперед, и я могу сделать еще одно пророчество, если у тебя найдется несколько монет.
-		AI_Output(other,self,"B_Abuyin_Weissagung_15_02");	//Сколько?
+		AI_Output(other,self,"B_Abuyin_Weissagung_15_00");	//Can you make me a prophecy?
+		AI_Output(self,other,"B_Abuyin_Weissagung_13_01");	//Yes, time has progressed and I shall give you a prophecy in return for a few coins.
+		AI_Output(other,self,"B_Abuyin_Weissagung_15_02");	//How much?
 		B_Abuyin_SayProphecyPrice();
 	}
 	else
@@ -486,7 +486,7 @@ instance DIA_Abuyin_Weissagung2(C_Info)
 	nr = 2;
 	condition = DIA_Abuyin_Weissagung2_Condition;
 	information = DIA_Abuyin_Weissagung2_Info;
-	description = "Ты можешь сделать пророчество?";
+	description = "Can you make me a prophecy?";
 };
 
 
@@ -525,27 +525,27 @@ func int DIA_Abuyin_Zukunft2_Condition()
 
 func void DIA_Abuyin_Zukunft2_Info()
 {
-	AI_Output(other,self,"DIA_Abuyin_Zukunft2_15_00");	//Расскажи мне о будущем.
+	AI_Output(other,self,"DIA_Abuyin_Zukunft2_15_00");	//Tell me about the future.
 	if(B_GiveInvItems(other,self,ItMi_Gold,100))
 	{
-		AI_Output(self,other,"DIA_Abuyin_Zukunft2_13_01");	//Хорошо, о, Сын Мужества. Я сейчас войду в состояние транса. Ты готов?
+		AI_Output(self,other,"DIA_Abuyin_Zukunft2_13_01");	//All right, Son of Bravery. I shall now enter a state of trance. Are you ready?
 		Info_ClearChoices(DIA_Abuyin_Zukunft2);
-		Info_AddChoice(DIA_Abuyin_Zukunft2,"Я готов!",DIA_Abuyin_Zukunft2_Trance);
+		Info_AddChoice(DIA_Abuyin_Zukunft2,"I am ready!",DIA_Abuyin_Zukunft2_Trance);
 	}
 	else
 	{
-		AI_Output(self,other,"DIA_Abuyin_Zukunft2_13_02");	//О, Отец Монет, я прошу у тебя 100 золотых в обмен на взгляд в туманное будущее.
+		AI_Output(self,other,"DIA_Abuyin_Zukunft2_13_02");	//Oh Father of Coins, I ask you for 100 gold pieces in return for a glimpse into the future.
 	};
 };
 
 func void DIA_Abuyin_Zukunft2_Trance()
 {
 	B_Abuyin_StartTrance();
-	AI_Output(self,other,"DIA_Abuyin_Zukunft2_Trance_13_00");	//(в трансе) Наемник... ему нужен ты... ужасное убийство... Глаз...
-	AI_Output(self,other,"DIA_Abuyin_Zukunft2_Trance_13_01");	//(в трансе) Зловещие приспешники... они идут... ищут тебя... страж падет...
-	AI_Output(self,other,"DIA_Abuyin_Zukunft2_Trance_13_02");	//(в трансе) ...но трое должны объединиться... только тогда ты получишь то, что должно принадлежать тебе...
+	AI_Output(self,other,"DIA_Abuyin_Zukunft2_Trance_13_00");	//(Trance) ... A mercenary ... he will need you ... a terrible murder ... the Eye ...
+	AI_Output(self,other,"DIA_Abuyin_Zukunft2_Trance_13_01");	//(Trance) ... the sinister henchmen ... they are coming ... searching for you ... a guardian will fall ...
+	AI_Output(self,other,"DIA_Abuyin_Zukunft2_Trance_13_02");	//(Trance) ... but the three shall unite ... only then shall you receive what is yours ...
 	AI_PlayAni(self,"T_HEASHOOT_2_STAND");
-	AI_Output(self,other,"DIA_Abuyin_Zukunft2_Trance_13_03");	//Это все. Больше я ничего не смог увидеть.
+	AI_Output(self,other,"DIA_Abuyin_Zukunft2_Trance_13_03");	//That's all. There's nothing more I can see.
 	Info_ClearChoices(DIA_Abuyin_Zukunft2);
 };
 
@@ -556,7 +556,7 @@ instance DIA_Abuyin_Weissagung3(C_Info)
 	nr = 2;
 	condition = DIA_Abuyin_Weissagung3_Condition;
 	information = DIA_Abuyin_Weissagung3_Info;
-	description = "Ты можешь сделать пророчество?";
+	description = "Can you make me a prophecy?";
 };
 
 
@@ -595,27 +595,27 @@ func int DIA_Abuyin_Zukunft3_Condition()
 
 func void DIA_Abuyin_Zukunft3_Info()
 {
-	AI_Output(other,self,"DIA_Abuyin_Zukunft3_15_00");	//Расскажи мне о будущем.
+	AI_Output(other,self,"DIA_Abuyin_Zukunft3_15_00");	//Tell me about the future.
 	if(B_GiveInvItems(other,self,ItMi_Gold,250))
 	{
-		AI_Output(self,other,"DIA_Abuyin_Zukunft3_13_01");	//Хорошо, о, Сын Знаний. Я сейчас войду в состояние транса. Ты готов?
+		AI_Output(self,other,"DIA_Abuyin_Zukunft3_13_01");	//All right, Son of Knowledge. I shall now enter a state of trance. Are you ready?
 		Info_ClearChoices(DIA_Abuyin_Zukunft3);
-		Info_AddChoice(DIA_Abuyin_Zukunft3,"Я готов!",DIA_Abuyin_Zukunft3_Trance);
+		Info_AddChoice(DIA_Abuyin_Zukunft3,"I am ready!",DIA_Abuyin_Zukunft3_Trance);
 	}
 	else
 	{
-		AI_Output(self,other,"DIA_Abuyin_Zukunft3_13_02");	//О, Отец Монет, я прошу у тебя 250 золотых в обмен на взгляд в туманное будущее.
+		AI_Output(self,other,"DIA_Abuyin_Zukunft3_13_02");	//Oh Father of Coins, I ask you for 250 gold pieces in return for a glimpse into the future.
 	};
 };
 
 func void DIA_Abuyin_Zukunft3_Trance()
 {
 	B_Abuyin_StartTrance();
-	AI_Output(self,other,"DIA_Abuyin_Zukunft3_Trance_13_00");	//(в трансе) Ты должен пробиться... это суждено только тебе...
-	AI_Output(self,other,"DIA_Abuyin_Zukunft3_Trance_13_01");	//(в трансе) ...сквозь огонь и снег... сквозь лед и пламя...
-	AI_Output(self,other,"DIA_Abuyin_Zukunft3_Trance_13_02");	//(в трансе) Люди в странных доспехах... болото... ящеры... они ждут тебя...
+	AI_Output(self,other,"DIA_Abuyin_Zukunft3_Trance_13_00");	//(Trance) ... you shall force ... what is nobody's destiny but yours ...
+	AI_Output(self,other,"DIA_Abuyin_Zukunft3_Trance_13_01");	//(Trance) ... through fire and snow ... through ice and flames ...
+	AI_Output(self,other,"DIA_Abuyin_Zukunft3_Trance_13_02");	//(Trance) ... Men in foreign armor ... a swamp ... lizards ... they await you ...
 	AI_PlayAni(self,"T_HEASHOOT_2_STAND");
-	AI_Output(self,other,"DIA_Abuyin_Zukunft3_Trance_13_03");	//Это все. Больше я ничего не смог увидеть.
+	AI_Output(self,other,"DIA_Abuyin_Zukunft3_Trance_13_03");	//That's all. There's nothing more I can see.
 	Info_ClearChoices(DIA_Abuyin_Zukunft3);
 };
 
@@ -626,7 +626,7 @@ instance DIA_Abuyin_Weissagung4(C_Info)
 	nr = 2;
 	condition = DIA_Abuyin_Weissagung4_Condition;
 	information = DIA_Abuyin_Weissagung4_Info;
-	description = "Ты можешь сделать пророчество?";
+	description = "Can you make me a prophecy?";
 };
 
 
@@ -665,27 +665,27 @@ func int DIA_Abuyin_Zukunft4_Condition()
 
 func void DIA_Abuyin_Zukunft4_Info()
 {
-	AI_Output(other,self,"DIA_Abuyin_Zukunft4_15_00");	//Расскажи мне о будущем.
+	AI_Output(other,self,"DIA_Abuyin_Zukunft4_15_00");	//Tell me about the future.
 	if(B_GiveInvItems(other,self,ItMi_Gold,500))
 	{
-		AI_Output(self,other,"DIA_Abuyin_Zukunft4_13_01");	//Хорошо, о, Сын Знаний. Я сейчас войду в состояние транса. Ты готов?
+		AI_Output(self,other,"DIA_Abuyin_Zukunft4_13_01");	//All right, Son of Knowledge. I shall now enter a state of trance. Are you ready?
 		Info_ClearChoices(DIA_Abuyin_Zukunft4);
-		Info_AddChoice(DIA_Abuyin_Zukunft4,"Я готов!",DIA_Abuyin_Zukunft4_Trance);
+		Info_AddChoice(DIA_Abuyin_Zukunft4,"I am ready!",DIA_Abuyin_Zukunft4_Trance);
 	}
 	else
 	{
-		AI_Output(self,other,"DIA_Abuyin_Zukunft4_13_02");	//О, Отец Монет, я прошу у тебя 500 золотых в обмен на взгляд в туманное будущее.
+		AI_Output(self,other,"DIA_Abuyin_Zukunft4_13_02");	//Oh Father of Coins, I ask you for 500 gold pieces in return for a glimpse into the future.
 	};
 };
 
 func void DIA_Abuyin_Zukunft4_Trance()
 {
 	B_Abuyin_StartTrance();
-	AI_Output(self,other,"DIA_Abuyin_Zukunft4_Trance_13_00");	//(в трансе) Место знаний... другая страна... темное место далеко-далеко...
-	AI_Output(self,other,"DIA_Abuyin_Zukunft4_Trance_13_01");	//(в трансе) Мужественные спутники... ты должен сделать выбор...
-	AI_Output(self,other,"DIA_Abuyin_Zukunft4_Trance_13_02");	//(в трансе) Храм... стоит одиноко в царстве Аданоса... покрытый туманом...
+	AI_Output(self,other,"DIA_Abuyin_Zukunft4_Trance_13_00");	//(Trance) ... the place of knowledge ... another country ... a dark place far away ...
+	AI_Output(self,other,"DIA_Abuyin_Zukunft4_Trance_13_01");	//(Trance) ... brave companions ... you shall make your choice ...
+	AI_Output(self,other,"DIA_Abuyin_Zukunft4_Trance_13_02");	//(Trance) ... a temple ... lies lonely in the realm of Adanos ... hidden in the fog ...
 	AI_PlayAni(self,"T_HEASHOOT_2_STAND");
-	AI_Output(self,other,"DIA_Abuyin_Zukunft4_Trance_13_03");	//Это все. Больше я ничего не смог увидеть.
+	AI_Output(self,other,"DIA_Abuyin_Zukunft4_Trance_13_03");	//That's all. There's nothing more I can see.
 	Info_ClearChoices(DIA_Abuyin_Zukunft4);
 };
 
@@ -696,7 +696,7 @@ instance DIA_Abuyin_Weissagung5(C_Info)
 	nr = 2;
 	condition = DIA_Abuyin_Weissagung5_Condition;
 	information = DIA_Abuyin_Weissagung5_Info;
-	description = "Ты можешь сделать пророчество?";
+	description = "Can you make me a prophecy?";
 };
 
 
@@ -735,27 +735,27 @@ func int DIA_Abuyin_Zukunft5_Condition()
 
 func void DIA_Abuyin_Zukunft5_Info()
 {
-	AI_Output(other,self,"DIA_Abuyin_Zukunft5_15_00");	//Расскажи мне о будущем.
+	AI_Output(other,self,"DIA_Abuyin_Zukunft5_15_00");	//Tell me about the future.
 	if(B_GiveInvItems(other,self,ItMi_Gold,1000))
 	{
-		AI_Output(self,other,"DIA_Abuyin_Zukunft5_13_01");	//Хорошо, о, Сын Знаний. Я сейчас войду в состояние транса. Ты готов?
+		AI_Output(self,other,"DIA_Abuyin_Zukunft5_13_01");	//All right, Son of Knowledge. I shall now enter a state of trance. Are you ready?
 		Info_ClearChoices(DIA_Abuyin_Zukunft5);
-		Info_AddChoice(DIA_Abuyin_Zukunft5,"Я готов!",DIA_Abuyin_Zukunft5_Trance);
+		Info_AddChoice(DIA_Abuyin_Zukunft5,"I am ready!",DIA_Abuyin_Zukunft5_Trance);
 	}
 	else
 	{
-		AI_Output(self,other,"DIA_Abuyin_Zukunft5_13_02");	//О, Отец Монет, я прошу у тебя 1000 золотых в обмен на взгляд в туманное будущее.
+		AI_Output(self,other,"DIA_Abuyin_Zukunft5_13_02");	//Oh Father of Coins, I ask you for 1000 gold pieces in return for a glimpse into the future.
 	};
 };
 
 func void DIA_Abuyin_Zukunft5_Trance()
 {
 	B_Abuyin_StartTrance();
-	AI_Output(self,other,"DIA_Abuyin_Zukunft5_Trance_13_00");	//(в трансе) Тьма опустилась на землю... Зло торжествует...
-	AI_Output(self,other,"DIA_Abuyin_Zukunft5_Trance_13_01");	//(в трансе) Король проиграет войну против орков...
-	AI_Output(self,other,"DIA_Abuyin_Zukunft5_Trance_13_02");	//(в трансе) Ты вернешься, но не найдешь покоя...
+	AI_Output(self,other,"DIA_Abuyin_Zukunft5_Trance_13_00");	//(Trance) ... Darkness pervades the land ... evil will triumph ...
+	AI_Output(self,other,"DIA_Abuyin_Zukunft5_Trance_13_01");	//(Trance) ... the King shall lose his war against the orcs ...
+	AI_Output(self,other,"DIA_Abuyin_Zukunft5_Trance_13_02");	//(Trance) ... you shall return, but you shall not find peace ...
 	AI_PlayAni(self,"T_HEASHOOT_2_STAND");
-	AI_Output(self,other,"DIA_Abuyin_Zukunft5_Trance_13_03");	//Это все. Больше я ничего не смог увидеть.
+	AI_Output(self,other,"DIA_Abuyin_Zukunft5_Trance_13_03");	//That's all. There's nothing more I can see.
 	Info_ClearChoices(DIA_Abuyin_Zukunft5);
 };
 

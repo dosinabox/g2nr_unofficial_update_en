@@ -27,7 +27,7 @@ instance DIA_Addon_Patrick_NW_Hi(C_Info)
 	nr = 2;
 	condition = DIA_Addon_Patrick_NW_Hi_Condition;
 	information = DIA_Addon_Patrick_NW_Hi_Info;
-	description = "Итак, с вами все в порядке?";
+	description = "So? Everything okay with you?";
 };
 
 
@@ -38,11 +38,11 @@ func int DIA_Addon_Patrick_NW_Hi_Condition()
 
 func void DIA_Addon_Patrick_NW_Hi_Info()
 {
-	AI_Output(other,self,"DIA_Addon_Patrick_NW_Hi_15_00");	//Итак, с вами все в порядке?
-	AI_Output(self,other,"DIA_Addon_Patrick_NW_Hi_07_01");	//Все хорошо. Маги Воды вывели нас из этой проклятой долины.
-	AI_Output(other,self,"DIA_Addon_Patrick_NW_Hi_15_02");	//И что вы будете делать дальше?
-	AI_Output(self,other,"DIA_Addon_Patrick_NW_Hi_07_03");	//Я продолжу работать на Ли. А в один прекрасный день мы покинем этот остров...
-	AI_Output(other,self,"DIA_Addon_Patrick_NW_Hi_15_04");	//И что будет тогда?
-	AI_Output(self,other,"DIA_Addon_Patrick_NW_Hi_07_05");	//Увидим. Если война все еще идет, мы будем сражаться с орками. Но это станет ясно позднее.
+	AI_Output(other,self,"DIA_Addon_Patrick_NW_Hi_15_00");	//So? Everything okay with you?
+	AI_Output(self,other,"DIA_Addon_Patrick_NW_Hi_07_01");	//All's fine. The Water Mages led us safely out of this accursed valley.
+	AI_Output(other,self,"DIA_Addon_Patrick_NW_Hi_15_02");	//And what will you do next?
+	AI_Output(self,other,"DIA_Addon_Patrick_NW_Hi_07_03");	//I'm going to continue to fight for Lee. And some day we're going to leave this island ...
+	AI_Output(other,self,"DIA_Addon_Patrick_NW_Hi_15_04");	//And then?
+	AI_Output(self,other,"DIA_Addon_Patrick_NW_Hi_07_05");	//We shall see. If the war is still raging, we'll go up against the orcs. But that remains to be seen.
 };
 

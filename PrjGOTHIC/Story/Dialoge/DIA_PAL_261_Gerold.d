@@ -16,7 +16,7 @@ instance DIA_Gerold_Hallo(C_Info)
 	nr = 2;
 	condition = DIA_Gerold_Hallo_Condition;
 	information = DIA_Gerold_Hallo_Info;
-	description = "Что ты охраняешь?";
+	description = "What are you guarding?";
 };
 
 
@@ -30,11 +30,11 @@ func int DIA_Gerold_Hallo_Condition()
 
 func void DIA_Gerold_Hallo_Info()
 {
-	AI_Output(other,self,"DIA_Gerold_Hallo_15_00");	//Что ты охраняешь?
-	AI_Output(self,other,"DIA_Gerold_Hallo_12_01");	//Заключенных.
-	AI_Output(other,self,"DIA_Gerold_Hallo_15_02");	//А кто там?
-	AI_Output(self,other,"DIA_Gerold_Hallo_12_03");	//Несколько каторжников и наемник Горн. Серьезный парень - сильный как бык.
-	AI_Output(self,other,"DIA_Gerold_Hallo_12_04");	//Четыре человека еле затолкали его туда.
+	AI_Output(other,self,"DIA_Gerold_Hallo_15_00");	//What are you guarding?
+	AI_Output(self,other,"DIA_Gerold_Hallo_12_01");	//The prisoners.
+	AI_Output(other,self,"DIA_Gerold_Hallo_15_02");	//And who is that?
+	AI_Output(self,other,"DIA_Gerold_Hallo_12_03");	//A few convicts and the mercenary Gorn. A tough guy - strong as an ox.
+	AI_Output(self,other,"DIA_Gerold_Hallo_12_04");	//It took four men to bring him into custody.
 	KnowsAboutGorn = TRUE;
 };
 
@@ -45,7 +45,7 @@ instance DIA_Gerold_Jail(C_Info)
 	nr = 2;
 	condition = DIA_Gerold_Jail_Condition;
 	information = DIA_Gerold_Jail_Info;
-	description = "Ты пропустишь меня в темницу?";
+	description = "Can you let me into the dungeon?";
 };
 
 
@@ -59,9 +59,9 @@ func int DIA_Gerold_Jail_Condition()
 
 func void DIA_Gerold_Jail_Info()
 {
-	AI_Output(other,self,"DIA_Gerold_Jail_15_00");	//Ты пропустишь меня в темницу?
-	AI_Output(self,other,"DIA_Gerold_Jail_12_01");	//Нет. НИКТО не может входить в темницу. Это касается ВСЕХ. Тебя, Милтена и всех остальных.
-	AI_Output(self,other,"DIA_Gerold_Jail_12_02");	//Здесь вам не таверна, куда вы можете входить и выходить когда захотите. Помни об этом.
+	AI_Output(other,self,"DIA_Gerold_Jail_15_00");	//Can you let me into the dungeon?
+	AI_Output(self,other,"DIA_Gerold_Jail_12_01");	//No. NO ONE may enter the dungeon. That goes for EVERYONE. For you, for Milten and for everybody else.
+	AI_Output(self,other,"DIA_Gerold_Jail_12_02");	//This isn't some tavern where you can go in and out as you please. Remember that.
 };
 
 
@@ -71,7 +71,7 @@ instance DIA_Gerold_Ausnahme(C_Info)
 	nr = 2;
 	condition = DIA_Gerold_Ausnahme_Condition;
 	information = DIA_Gerold_Ausnahme_Info;
-	description = "Ты не мог бы сделать исключение для меня?";
+	description = "Can't you make an exception for me?";
 };
 
 
@@ -85,8 +85,8 @@ func int DIA_Gerold_Ausnahme_Condition()
 
 func void DIA_Gerold_Ausnahme_Info()
 {
-	AI_Output(other,self,"DIA_Gerold_Ausnahme_15_00");	//Ты не мог бы сделать исключение для меня?
-	AI_Output(self,other,"DIA_Gerold_Ausnahme_12_01");	//Нет.
+	AI_Output(other,self,"DIA_Gerold_Ausnahme_15_00");	//Can't you make an exception for me?
+	AI_Output(self,other,"DIA_Gerold_Ausnahme_12_01");	//No.
 };
 
 
@@ -96,7 +96,7 @@ instance DIA_Gerold_Gold(C_Info)
 	nr = 2;
 	condition = DIA_Gerold_Gold_Condition;
 	information = DIA_Gerold_Gold_Info;
-	description = "А что, если я заплачу золотом?";
+	description = "And what if I pay you gold?";
 };
 
 
@@ -110,9 +110,9 @@ func int DIA_Gerold_Gold_Condition()
 
 func void DIA_Gerold_Gold_Info()
 {
-	AI_Output(other,self,"DIA_Gerold_Gold_15_00");	//А что, если я заплачу золотом?
-	AI_Output(self,other,"DIA_Gerold_Gold_12_01");	//... хм...
-	AI_Output(self,other,"DIA_Gerold_Gold_12_02");	//Нет.
+	AI_Output(other,self,"DIA_Gerold_Gold_15_00");	//And what if I pay you gold?
+	AI_Output(self,other,"DIA_Gerold_Gold_12_01");	//... hm...
+	AI_Output(self,other,"DIA_Gerold_Gold_12_02");	//No.
 };
 
 
@@ -122,7 +122,7 @@ instance DIA_Gerold_Deal(C_Info)
 	nr = 2;
 	condition = DIA_Gerold_Deal_Condition;
 	information = DIA_Gerold_Deal_Info;
-	description = "У меня есть записка для одного из заключенных. Ты можешь передать ее?";
+	description = "I have a note here for one of the prisoners ...";
 };
 
 
@@ -139,15 +139,15 @@ func int DIA_Gerold_Deal_Condition()
 
 func void DIA_Gerold_Deal_Info()
 {
-	AI_Output(other,self,"DIA_Gerold_Deal_15_00");	//У меня есть записка для одного из заключенных. Ты можешь передать ее?
-	AI_Output(self,other,"DIA_Gerold_Deal_12_01");	//Хм... в принципе, я не вижу препятствий для этого. Для кого эта записка?
-	AI_Output(other,self,"DIA_Gerold_Deal_15_02");	//Для Горна.
-	AI_Output(self,other,"DIA_Gerold_Deal_12_03");	//Это очень важный заключенный. Я не думаю, что Гаронд согласится. Но если это для тебя так важно, мы всегда можем договориться.
-	AI_Output(other,self,"DIA_Gerold_Deal_15_04");	//Что ты хочешь за это?
-	AI_Output(self,other,"DIA_Gerold_Deal_12_05");	//Наши пайки последнее время стали совсем скудные. Я хочу нормальной еды.
-	AI_Output(self,other,"DIA_Gerold_Deal_12_06");	//Принеси мне колбасы и буханку свежего хлеба - и немного сладкого меда.
-	AI_Output(self,other,"DIA_Gerold_Deal_12_07");	//Бутылку вина, чтобы запить все это... Да, этого должно хватить. Я верю, у тебя получится достать все это. Так что заходи, когда найдешь продукты.
-	B_LogEntry(TOPIC_RescueGorn,"Если я принесу Герольду колбасу, хлеб, вино и мед, он передаст записку Горну.");
+	AI_Output(other,self,"DIA_Gerold_Deal_15_00");	//I have a note here for one of the prisoners. Can you pass it on?
+	AI_Output(self,other,"DIA_Gerold_Deal_12_01");	//Hm ... in principle, I don't see why not. Who's this message for then?
+	AI_Output(other,self,"DIA_Gerold_Deal_15_02");	//For Gorn.
+	AI_Output(self,other,"DIA_Gerold_Deal_12_03");	//A very important prisoner. I don't think Garond would agree to that. But if it's important to you, we can certainly come to an agreement.
+	AI_Output(other,self,"DIA_Gerold_Deal_15_04");	//What do you want?
+	AI_Output(self,other,"DIA_Gerold_Deal_12_05");	//Our food rations are being reduced steadily. I want something decent to eat for a change.
+	AI_Output(self,other,"DIA_Gerold_Deal_12_06");	//Get me a tasty sausage and a fresh loaf of bread - and some sweet honey.
+	AI_Output(self,other,"DIA_Gerold_Deal_12_07");	//And a bottle of wine to go with it ... Yeah, that should do. You should be able to manage that. So, come back when you have the stuff.
+	B_LogEntry(TOPIC_RescueGorn,"Gerold gave me the key for the jail.");
 };
 
 
@@ -160,7 +160,7 @@ instance DIA_Gerold_Stuff(C_Info)
 	condition = DIA_Gerold_Stuff_Condition;
 	information = DIA_Gerold_Stuff_Info;
 	permanent = TRUE;
-	description = "Я принес тебе кое-что. Вот еда, как ты и просил.";
+	description = "I've got something for you...";
 };
 
 
@@ -177,7 +177,7 @@ func int DIA_Gerold_Stuff_Condition()
 
 func void DIA_Gerold_Stuff_Info()
 {
-	AI_Output(other,self,"DIA_Gerold_Stuff_15_00");	//Я принес тебе кое-что. Вот еда, как ты и просил.
+	AI_Output(other,self,"DIA_Gerold_Stuff_15_00");	//I've got something for you. The food you wanted.
 	if(Npc_HasItems(other,ItFo_Honey) && Npc_HasItems(other,ItFo_Bread) && Npc_HasItems(other,ItFo_Wine) && Npc_HasItems(other,ItFo_Sausage))
 	{
 		Npc_RemoveInvItem(other,ItFo_Honey);
@@ -188,17 +188,17 @@ func void DIA_Gerold_Stuff_Info()
 		AI_PrintScreen("Вино отдано",-1,40,FONT_ScreenSmall,2);
 		Npc_RemoveInvItem(other,ItFo_Sausage);
 		AI_PrintScreen("Колбаса отдана",-1,43,FONT_ScreenSmall,2);
-		AI_Output(self,other,"DIA_Gerold_Stuff_12_01");	//Хорошо, дай посмотрю. Записка у тебя с собой?
-		AI_Output(other,self,"DIA_Gerold_Stuff_15_02");	//Да, вот. Не забудь, она для Горна.
+		AI_Output(self,other,"DIA_Gerold_Stuff_12_01");	//Good, give me the grub. Do you have the message?
+		AI_Output(other,self,"DIA_Gerold_Stuff_15_02");	//Yes, here. Remember, it's for Gorn.
 		B_GiveInvItems(other,self,ItWr_LetterForGorn_MIS,1);
-		AI_Output(self,other,"DIA_Gerold_Stuff_12_03");	//Заходи завтра, он к этому времени уже получит ее.
+		AI_Output(self,other,"DIA_Gerold_Stuff_12_03");	//Come back tomorrow, he'll have received the message by then.
 		DayContactGorn = Wld_GetDay();
 		DIA_Gerold_Stuff_permanent = TRUE;
-		B_LogEntry(TOPIC_RescueGorn,"Герольд получил то, что хотел, и передаст записку.");
+		B_LogEntry(TOPIC_RescueGorn,"Gerold gave me the key for the jail.");
 	}
 	else
 	{
-		AI_Output(self,other,"DIA_Gerold_Stuff_12_04");	//Заходи, когда у тебя будет то, что я просил.
+		AI_Output(self,other,"DIA_Gerold_Stuff_12_04");	//Come back when you have the stuff I want.
 	};
 };
 
@@ -212,7 +212,7 @@ instance DIA_Gerold_Antwort(C_Info)
 	condition = DIA_Gerold_Antwort_Condition;
 	information = DIA_Gerold_Antwort_Info;
 	permanent = TRUE;
-	description = "Горн получил записку?";
+	description = "Did Gorn receive the message?";
 };
 
 
@@ -226,7 +226,7 @@ func int DIA_Gerold_Antwort_Condition()
 
 func void DIA_Gerold_Antwort_Info()
 {
-	AI_Output(other,self,"DIA_Gerold_Antwort_15_00");	//Горн получил записку?
+	AI_Output(other,self,"DIA_Gerold_Antwort_15_00");	//Did Gorn receive the message?
 	if(!Npc_HasItems(self,ItWr_LetterForGorn_MIS))
 	{
 		B_Say(self,other,"$NOTNOW");
@@ -235,20 +235,20 @@ func void DIA_Gerold_Antwort_Info()
 	else if((DayContactGorn < Wld_GetDay()) || (MIS_RescueGorn == LOG_SUCCESS))
 	{
 		Npc_RemoveInvItem(self,ItWr_LetterForGorn_MIS);
-		AI_Output(self,other,"DIA_Gerold_Antwort_12_01");	//Да, и я должен передать тебе его слова:
-		AI_Output(other,self,"DIA_Gerold_Antwort_15_02");	//И?
-		AI_Output(self,other,"DIA_Gerold_Antwort_12_03");	//'Это находится у южных ворот'.
-		AI_Output(other,self,"DIA_Gerold_Antwort_15_04");	//Он сказал что-нибудь еще?
-		AI_Output(self,other,"DIA_Gerold_Antwort_12_05");	//Нет. Понятия не имею, что это значит. А ты знаешь?
-		AI_Output(other,self,"DIA_Gerold_Antwort_15_06");	//Возможно. Но тебе не стоит сильно напрягать мозги по этому поводу.
-		AI_Output(self,other,"DIA_Gerold_Antwort_12_07");	//Да, возможно, ты прав.
+		AI_Output(self,other,"DIA_Gerold_Antwort_12_01");	//Yeah, I'm supposed to tell you from him:
+		AI_Output(other,self,"DIA_Gerold_Antwort_15_02");	//And?
+		AI_Output(self,other,"DIA_Gerold_Antwort_12_03");	//It's at the south gate.
+		AI_Output(other,self,"DIA_Gerold_Antwort_15_04");	//Did he say anything else?
+		AI_Output(self,other,"DIA_Gerold_Antwort_12_05");	//No. No idea what that's supposed to mean. Do you know what it means?
+		AI_Output(other,self,"DIA_Gerold_Antwort_15_06");	//Perhaps. But you shouldn't think about it too much.
+		AI_Output(self,other,"DIA_Gerold_Antwort_12_07");	//Yes, that may be better.
 		GornsTreasure = TRUE;
 		DIA_Gerold_Antwort_permanent = TRUE;
-		B_LogEntry(TOPIC_RescueGorn,"Горн говорит, что его золото находится у южных ворот.");
+		B_LogEntry(TOPIC_RescueGorn,"Gerold gave me the key for the jail.");
 	}
 	else
 	{
-		AI_Output(self,other,"DIA_Gerold_GornsAnswer_12_08");	//Нет еще. Зайди попозже.
+		AI_Output(self,other,"DIA_Gerold_GornsAnswer_12_08");	//No, not yet. Come back later.
 	};
 	AI_StopProcessInfos(self);
 };
@@ -260,7 +260,7 @@ instance DIA_Gerold_SetGornFree(C_Info)
 	nr = 2;
 	condition = DIA_Gerold_SetGornFree_Condition;
 	information = DIA_Gerold_SetGornFree_Info;
-	description = "Освободи Горна. Это приказ командующего Гаронда.";
+	description = "Set Gorn free.";
 };
 
 
@@ -274,11 +274,11 @@ func int DIA_Gerold_SetGornFree_Condition()
 
 func void DIA_Gerold_SetGornFree_Info()
 {
-	AI_Output(other,self,"DIA_Gerold_SetGornFree_15_00");	//Освободи Горна. Это приказ командующего Гаронда.
-	AI_Output(self,other,"DIA_Gerold_SetGornFree_12_01");	//Мне уже сообщили об этом. Вот ключ, ты можешь войти туда.
+	AI_Output(other,self,"DIA_Gerold_SetGornFree_15_00");	//Set Gorn free. That's an order from Commander Garond.
+	AI_Output(self,other,"DIA_Gerold_SetGornFree_12_01");	//I've already been informed. Here's the key, you can go in.
 	CreateInvItems(self,ItKe_PrisonKey_MIS,1);
 	B_GiveInvItems(self,other,ItKe_PrisonKey_MIS,1);
-	B_LogEntry(TOPIC_RescueGorn,"Герольд дал мне ключ от тюрьмы.");
+	B_LogEntry(TOPIC_RescueGorn,"Gerold gave me the key for the jail.");
 };
 
 
@@ -289,7 +289,7 @@ instance DIA_Gerold_Perm(C_Info)
 	condition = DIA_Gerold_Perm_Condition;
 	information = DIA_Gerold_Perm_Info;
 	permanent = TRUE;
-	description = "Ты когда-нибудь спишь?";
+	description = "Don't you ever sleep?";
 };
 
 
@@ -303,8 +303,8 @@ func int DIA_Gerold_Perm_Condition()
 
 func void DIA_Gerold_Perm_Info()
 {
-	AI_Output(other,self,"DIA_Gerold_Perm_15_00");	//Ты когда-нибудь спишь?
-	AI_Output(self,other,"DIA_Gerold_Perm_12_01");	//Нет. Сам Иннос дарует мне силу никогда не спать на посту.
+	AI_Output(other,self,"DIA_Gerold_Perm_15_00");	//Don't you ever sleep?
+	AI_Output(self,other,"DIA_Gerold_Perm_12_01");	//No. Innos himself grants me the strength never to need sleep.
 };
 
 
@@ -314,7 +314,7 @@ instance DIA_Gerold_KAP4_ALLESRUHIG(C_Info)
 	nr = 30;
 	condition = DIA_Gerold_KAP4_ALLESRUHIG_Condition;
 	information = DIA_Gerold_KAP4_ALLESRUHIG_Info;
-	description = "Все тихо?";
+	description = "All quiet?";
 };
 
 
@@ -328,33 +328,33 @@ func int DIA_Gerold_KAP4_ALLESRUHIG_Condition()
 
 func void DIA_Gerold_KAP4_ALLESRUHIG_Info()
 {
-	AI_Output(other,self,"DIA_Gerold_KAP4_ALLESRUHIG_15_00");	//Все тихо?
-	AI_Output(self,other,"DIA_Gerold_KAP4_ALLESRUHIG_12_01");	//Тихо, да.
-	AI_Output(other,self,"DIA_Gerold_KAP4_ALLESRUHIG_15_02");	//Но?
-	AI_Output(self,other,"DIA_Gerold_KAP4_ALLESRUHIG_12_03");	//У меня пупок уже прилип к позвоночнику. Гаронд опять урезал наши пайки.
-	AI_Output(self,other,"DIA_Gerold_KAP4_ALLESRUHIG_12_04");	//Если я не найду где-нибудь приличной еды, я пойду и откушу кусок жирной задницы Гаронда.
+	AI_Output(other,self,"DIA_Gerold_KAP4_ALLESRUHIG_15_00");	//All quiet?
+	AI_Output(self,other,"DIA_Gerold_KAP4_ALLESRUHIG_12_01");	//Quiet, yes.
+	AI_Output(other,self,"DIA_Gerold_KAP4_ALLESRUHIG_15_02");	//But?
+	AI_Output(self,other,"DIA_Gerold_KAP4_ALLESRUHIG_12_03");	//My navel's rubbing against my backbone, man. Garond cut the food rations again.
+	AI_Output(self,other,"DIA_Gerold_KAP4_ALLESRUHIG_12_04");	//If I don't get a decent meal down my throat, then I'm going to bite Garond's fat ass.
 	Info_ClearChoices(DIA_Gerold_KAP4_ALLESRUHIG);
-	Info_AddChoice(DIA_Gerold_KAP4_ALLESRUHIG,"Это не мои проблемы.",DIA_Gerold_KAP4_ALLESRUHIG_Nein);
-	Info_AddChoice(DIA_Gerold_KAP4_ALLESRUHIG,"Возможно, я могу угостить тебя.",DIA_Gerold_KAP4_ALLESRUHIG_geben);
+	Info_AddChoice(DIA_Gerold_KAP4_ALLESRUHIG,"Not my problem.",DIA_Gerold_KAP4_ALLESRUHIG_Nein);
+	Info_AddChoice(DIA_Gerold_KAP4_ALLESRUHIG,"Maybe I could give you something.",DIA_Gerold_KAP4_ALLESRUHIG_geben);
 };
 
 func void DIA_Gerold_KAP4_ALLESRUHIG_geben()
 {
-	AI_Output(other,self,"DIA_Gerold_KAP4_ALLESRUHIG_geben_15_00");	//Возможно, я могу угостить тебя.
-	AI_Output(self,other,"DIA_Gerold_KAP4_ALLESRUHIG_geben_12_01");	//Ты с ума сошел? Только не здесь! Если кто-нибудь это увидит, у меня сразу появится куча новых друзей, если ты понимаешь, о чем я.
+	AI_Output(other,self,"DIA_Gerold_KAP4_ALLESRUHIG_geben_15_00");	//Maybe I could give you something.
+	AI_Output(self,other,"DIA_Gerold_KAP4_ALLESRUHIG_geben_12_01");	//Are you crazy? Certainly not here. If one of the others sees, I'll have a ton of new friends, if you know what I mean.
 	if(!Wld_IsTime(23,10,8,0))
 	{
-		AI_Output(self,other,"DIA_Gerold_KAP4_ALLESRUHIG_geben_12_02");	//Ты найдешь меня в храме, когда все лягут спать.
+		AI_Output(self,other,"DIA_Gerold_KAP4_ALLESRUHIG_geben_12_02");	//You can find me in the magician's temple when everyone else has retired.
 	}
 	else
 	{
-		AI_Output(self,other,"DIA_Gerold_KAP4_ALLESRUHIG_geben_12_03");	//Быстрее пошли в храм, пока остальные не повылезли из своих нор. Я не могу ждать до завтра.
+		AI_Output(self,other,"DIA_Gerold_KAP4_ALLESRUHIG_geben_12_03");	//Quick, follow me to the magician's temple before the others come out of their holes. I don't want to wait until tomorrow.
 	};
-	AI_Output(self,other,"DIA_Gerold_KAP4_ALLESRUHIG_geben_12_04");	//Я думаю, в это время в храме никого нет. Я буду ждать тебя там.
-	AI_Output(self,other,"DIA_Gerold_KAP4_ALLESRUHIG_geben_12_05");	//Но смотри, чтобы это не оказалась черствая корка хлеба или какой-нибудь сырой кусок мяса, ты понял?
+	AI_Output(self,other,"DIA_Gerold_KAP4_ALLESRUHIG_geben_12_04");	//There's hardly anyone in the temple at this time anyway. I'll wait for you there.
+	AI_Output(self,other,"DIA_Gerold_KAP4_ALLESRUHIG_geben_12_05");	//But just don't show up with dry bread or some raw hunk of meat, got it?
 	Log_CreateTopic(TOPIC_GeroldGiveFood,LOG_MISSION);
 	Log_SetTopicStatus(TOPIC_GeroldGiveFood,LOG_RUNNING);
-	B_LogEntry(TOPIC_GeroldGiveFood,"Гаронд опять урезал паек. Мне лучше принести Герольду что-нибудь поесть, пока он с голодухи не выкинул какую-нибудь глупость. Я должен встретиться с ним в доме магов, когда все уснут.");
+	B_LogEntry(TOPIC_GeroldGiveFood,"Garond has cut down the food rations again. I'd better give Gerold something to eat before his hunger leads him to do something really stupid. I'm to meet him at the magicians' house of the castle, when everyone's asleep.");
 	MIS_GeroldGiveFood = LOG_RUNNING;
 	AI_StopProcessInfos(self);
 	Npc_ExchangeRoutine(self,"FOOD");
@@ -362,9 +362,9 @@ func void DIA_Gerold_KAP4_ALLESRUHIG_geben()
 
 func void DIA_Gerold_KAP4_ALLESRUHIG_Nein()
 {
-	AI_Output(other,self,"DIA_Gerold_KAP4_ALLESRUHIG_Nein_15_00");	//Это не мои проблемы.
-	AI_Output(self,other,"DIA_Gerold_KAP4_ALLESRUHIG_Nein_12_01");	//Тебе легко говорить. Твою-то пайку Гаронд наверняка не урежет.
-	AI_Output(self,other,"DIA_Gerold_KAP4_ALLESRUHIG_Nein_12_02");	//Даже хотя он и не признает это, он страшно напуган и видит в тебе свое единственное спасение.
+	AI_Output(other,self,"DIA_Gerold_KAP4_ALLESRUHIG_Nein_15_00");	//Not my problem.
+	AI_Output(self,other,"DIA_Gerold_KAP4_ALLESRUHIG_Nein_12_01");	//You can talk. Garond certainly won't cut your rations.
+	AI_Output(self,other,"DIA_Gerold_KAP4_ALLESRUHIG_Nein_12_02");	//Even if he won't admit it, he's scared shitless and he sees you as his only salvation.
 	AI_StopProcessInfos(self);
 };
 
@@ -376,11 +376,11 @@ func void DIA_Gerold_MoreFood()
 	Info_ClearChoices(DIA_Gerold_FOOD);
 	if(Gerold_FoodCounter > 8)
 	{
-		AI_Output(self,other,"DIA_Gerold_MoreFood_12_00");	//Этого достаточно. Этого достаточно! Теперь меня некоторое время не будет мучить голод.
-		AI_Output(self,other,"DIA_Gerold_MoreFood_12_01");	//Вот мое золото. Я все равно ничего не могу на него купить здесь, а тебе оно, может быть, пригодится.
+		AI_Output(self,other,"DIA_Gerold_MoreFood_12_00");	//That's enough. That's enough. With that I'll be fine for a while.
+		AI_Output(self,other,"DIA_Gerold_MoreFood_12_01");	//Here's my gold. I can't buy anything for it out here in any case, so you might as well have it.
 		CreateInvItems(self,ItMi_Gold,450);
 		B_GiveInvItems(self,other,ItMi_Gold,450);
-		AI_Output(self,other,"DIA_Gerold_MoreFood_12_02");	//А теперь я лучше пойду, пока никто не увидел нас.
+		AI_Output(self,other,"DIA_Gerold_MoreFood_12_02");	//I'd better go then, before somebody sees us.
 		AI_StopProcessInfos(self);
 		Npc_ExchangeRoutine(self,"START");
 		MIS_GeroldGiveFood = LOG_SUCCESS;
@@ -390,43 +390,43 @@ func void DIA_Gerold_MoreFood()
 	{
 		if(Gerold_FoodCounter == 0)
 		{
-			Info_AddChoice(DIA_Gerold_FOOD,"Сейчас у меня ничего нет.",DIA_Gerold_FOOD_nichts);
+			Info_AddChoice(DIA_Gerold_FOOD,"I don't have anything right now.",DIA_Gerold_FOOD_nichts);
 		}
 		else
 		{
-			Info_AddChoice(DIA_Gerold_FOOD,"Это все, что у меня есть.",DIA_Gerold_FOOD_kaese_nichtmehr);
+			Info_AddChoice(DIA_Gerold_FOOD,"That's all I have.",DIA_Gerold_FOOD_kaese_nichtmehr);
 			if(Gerold_FoodCounter < 5)
 			{
-				AI_Output(self,other,"DIA_Gerold_MoreFood_12_03");	//Конечно. Давай сюда. А еще у тебя есть?
+				AI_Output(self,other,"DIA_Gerold_MoreFood_12_03");	//Sure. Give it here. Do you have more?
 			}
 			else
 			{
-				AI_Output(self,other,"DIA_Gerold_MoreFood_12_04");	//Да. Еще, еще!
+				AI_Output(self,other,"DIA_Gerold_MoreFood_12_04");	//Yeah. More, more!
 			};
 		};
 		if(Npc_HasItems(other,ItFo_FishSoup) || Npc_HasItems(other,ItFo_EddasFishSoup))
 		{
-			Info_AddChoice(DIA_Gerold_FOOD,"(дать уху)",DIA_Gerold_FOOD_Suppe);
+			Info_AddChoice(DIA_Gerold_FOOD,"(give fish soup)",DIA_Gerold_FOOD_Suppe);
 		};
 		if(Npc_HasItems(other,ItFo_Stew))
 		{
-			Info_AddChoice(DIA_Gerold_FOOD,"(дать похлебку)",DIA_Gerold_FOOD_Stew);
+			Info_AddChoice(DIA_Gerold_FOOD,"(give stew)",DIA_Gerold_FOOD_Stew);
 		};
 		if(Npc_HasItems(other,ItFoMutton) || Npc_HasItems(other,ItFo_NiclasBacon))
 		{
-			Info_AddChoice(DIA_Gerold_FOOD,"(дать жареное мясо)",DIA_Gerold_FOOD_fleisch);
+			Info_AddChoice(DIA_Gerold_FOOD,"(give roasted meat)",DIA_Gerold_FOOD_fleisch);
 		};
 		if(Npc_HasItems(other,ItFo_Bacon))
 		{
-			Info_AddChoice(DIA_Gerold_FOOD,"(дать окорок)",DIA_Gerold_FOOD_schinken);
+			Info_AddChoice(DIA_Gerold_FOOD,"(give ham)",DIA_Gerold_FOOD_schinken);
 		};
 		if(Npc_HasItems(other,ItFo_Cheese))
 		{
-			Info_AddChoice(DIA_Gerold_FOOD,"(дать сыр)",DIA_Gerold_FOOD_kaese);
+			Info_AddChoice(DIA_Gerold_FOOD,"(give cheese)",DIA_Gerold_FOOD_kaese);
 		};
 		if(Npc_HasItems(other,ItFo_Sausage) || Npc_HasItems(other,ItFo_Schafswurst))
 		{
-			Info_AddChoice(DIA_Gerold_FOOD,"(дать колбасу)",DIA_Gerold_FOOD_Wurst);
+			Info_AddChoice(DIA_Gerold_FOOD,"(give sausage)",DIA_Gerold_FOOD_Wurst);
 		};
 		Gerold_FoodCounter += 1;
 	};
@@ -455,14 +455,14 @@ func int DIA_Gerold_FOOD_Condition()
 
 func void DIA_Gerold_FOOD_Info()
 {
-	AI_Output(self,other,"DIA_Gerold_FOOD_12_00");	//Вот ты где. И как? У тебя есть что-нибудь поесть?
+	AI_Output(self,other,"DIA_Gerold_FOOD_12_00");	//There you are. So, what is it now? Do you have anything to eat for me?
 	DIA_Gerold_MoreFood();
 };
 
 func void DIA_Gerold_FOOD_nichts()
 {
-	AI_Output(other,self,"DIA_Gerold_FOOD_nichts_15_00");	//Сейчас у меня ничего нет.
-	AI_Output(self,other,"DIA_Gerold_FOOD_nichts_12_01");	//Сначала наобещаешь с три короба, а затем хочешь обмануть меня?
+	AI_Output(other,self,"DIA_Gerold_FOOD_nichts_15_00");	//I don't have anything right now.
+	AI_Output(self,other,"DIA_Gerold_FOOD_nichts_12_01");	//First you make such a big deal out of it and now you want to trick me?
 	MIS_GeroldGiveFood = LOG_FAILED;
 	B_GivePlayerXP(50);
 	AI_StopProcessInfos(self);
@@ -472,11 +472,11 @@ func void DIA_Gerold_FOOD_nichts()
 
 func void DIA_Gerold_FOOD_kaese_nichtmehr()
 {
-	AI_Output(other,self,"DIA_Gerold_FOOD_kaese_nichtmehr_15_00");	//Это все, что у меня есть.
-	AI_Output(self,other,"DIA_Gerold_FOOD_kaese_nichtmehr_12_01");	//И я, по-твоему, поверю в это? Ладно, это все же лучше, чем ничего. Вот, возьми немного золота за это.
+	AI_Output(other,self,"DIA_Gerold_FOOD_kaese_nichtmehr_15_00");	//That's all I have.
+	AI_Output(self,other,"DIA_Gerold_FOOD_kaese_nichtmehr_12_01");	//And I'm supposed to believe that? All right, better than nothing. Here's a bit of gold for it.
 	CreateInvItems(self,ItMi_Gold,50);
 	B_GiveInvItems(self,other,ItMi_Gold,50);
-	AI_Output(self,other,"DIA_Gerold_FOOD_kaese_nichtmehr_12_02");	//Хорошо. А теперь мне нужно возвращаться на мой пост.
+	AI_Output(self,other,"DIA_Gerold_FOOD_kaese_nichtmehr_12_02");	//Well. I need to get back to my post.
 	MIS_GeroldGiveFood = LOG_OBSOLETE;
 	if(Gerold_FoodCounter < 4)
 	{
@@ -498,14 +498,14 @@ func void B_FeedGerold(var int food)
 
 func void DIA_Gerold_FOOD_kaese()
 {
-	AI_Output(other,self,"DIA_Gerold_FOOD_kaese_15_00");	//Как насчет сочного куска сыра?
+	AI_Output(other,self,"DIA_Gerold_FOOD_kaese_15_00");	//What about a juicy hunk of cheese?
 	B_FeedGerold(ItFo_Cheese);
 	DIA_Gerold_MoreFood();
 };
 
 func void DIA_Gerold_FOOD_Wurst()
 {
-	AI_Output(other,self,"DIA_Gerold_FOOD_Wurst_15_00");	//Кусок колбасы?
+	AI_Output(other,self,"DIA_Gerold_FOOD_Wurst_15_00");	//A piece of sausage?
 	if(Npc_HasItems(other,ItFo_Sausage))
 	{
 		B_FeedGerold(ItFo_Sausage);
@@ -519,14 +519,14 @@ func void DIA_Gerold_FOOD_Wurst()
 
 func void DIA_Gerold_FOOD_schinken()
 {
-	AI_Output(other,self,"DIA_Gerold_FOOD_schinken_15_00");	//Я могу дать тебе этот окорок.
+	AI_Output(other,self,"DIA_Gerold_FOOD_schinken_15_00");	//I could give you this ham.
 	B_FeedGerold(ItFo_Bacon);
 	DIA_Gerold_MoreFood();
 };
 
 func void DIA_Gerold_FOOD_fleisch()
 {
-	AI_Output(other,self,"DIA_Gerold_FOOD_fleisch_15_00");	//Кусок мяса?
+	AI_Output(other,self,"DIA_Gerold_FOOD_fleisch_15_00");	//A chunk of meat?
 	if(Npc_HasItems(other,ItFoMutton))
 	{
 		B_FeedGerold(ItFoMutton);
@@ -540,7 +540,7 @@ func void DIA_Gerold_FOOD_fleisch()
 
 func void DIA_Gerold_FOOD_Suppe()
 {
-	AI_Output(other,self,"DIA_Gerold_FOOD_Suppe_15_00");	//Хороший суп еще никому не повредил, тебе так не кажется?
+	AI_Output(other,self,"DIA_Gerold_FOOD_Suppe_15_00");	//A good soup would hit the spot, don't you think?
 	if(Npc_HasItems(other,ItFo_FishSoup))
 	{
 		B_FeedGerold(ItFo_FishSoup);
@@ -554,7 +554,7 @@ func void DIA_Gerold_FOOD_Suppe()
 
 func void DIA_Gerold_FOOD_Stew()
 {
-	AI_Output(other,self,"DIA_Gerold_FOOD_Suppe_15_00");	//Хороший суп еще никому не повредил, тебе так не кажется?
+	AI_Output(other,self,"DIA_Gerold_FOOD_Suppe_15_00");	//A good soup would hit the spot, don't you think?
 	B_FeedGerold(ItFo_Stew);
 	DIA_Gerold_MoreFood();
 };
@@ -566,7 +566,7 @@ instance DIA_Gerold_PERM4(C_Info)
 	condition = DIA_Gerold_PERM4_Condition;
 	information = DIA_Gerold_PERM4_Info;
 	permanent = TRUE;
-	description = "Все еще голоден?";
+	description = "Still hungry?";
 };
 
 
@@ -580,26 +580,26 @@ func int DIA_Gerold_PERM4_Condition()
 
 func void DIA_Gerold_PERM4_Info()
 {
-	AI_Output(other,self,"DIA_Gerold_PERM4_15_00");	//Все еще голоден?
+	AI_Output(other,self,"DIA_Gerold_PERM4_15_00");	//Still hungry?
 	if(MIS_OCGateOpen == TRUE)
 	{
-		AI_Output(self,other,"DIA_Gerold_PERM4_12_01");	//Если орки атакуют нас опять, даже полный желудок не поможет мне.
+		AI_Output(self,other,"DIA_Gerold_PERM4_12_01");	//If the orcs attack again, not even a full belly will help me.
 	}
 	else if(MIS_GeroldGiveFood == LOG_SUCCESS)
 	{
-		AI_Output(self,other,"DIA_Gerold_PERM4_12_02");	//Ты, должно быть, шутишь. В меня больше не лезет. Спасибо еще раз.
+		AI_Output(self,other,"DIA_Gerold_PERM4_12_02");	//That must be a joke. I'm stuffed. Thanks again.
 	}
 	else if(MIS_GeroldGiveFood == LOG_OBSOLETE)
 	{
-		AI_Output(self,other,"DIA_Gerold_PERM4_12_03");	//Да. Но все же, спасибо за помощь.
+		AI_Output(self,other,"DIA_Gerold_PERM4_12_03");	//Yeah. But thanks for your help anyway.
 	}
 	else if(other.guild == GIL_KDF)
 	{
-		AI_Output(self,other,"DIA_Gerold_PERM4_12_04");	//Все в порядке, Мастер.
+		AI_Output(self,other,"DIA_Gerold_PERM4_12_04");	//It's all right, Master.
 	}
 	else
 	{
-		AI_Output(self,other,"DIA_Gerold_PERM4_12_05");	//Проваливай!
+		AI_Output(self,other,"DIA_Gerold_PERM4_12_05");	//Beat it!
 	};
 	AI_StopProcessInfos(self);
 };

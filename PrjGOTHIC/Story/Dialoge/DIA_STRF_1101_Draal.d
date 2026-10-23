@@ -35,11 +35,11 @@ func void DIA_Draal_DRAGON_Info()
 {
 	if(DraalToldAboutAttack == FALSE)
 	{
-		AI_Output(self,other,"DIA_Draal_DRAGON_03_00");	//я был снаружи, когда напал дракон.
-		AI_Output(self,other,"DIA_Draal_DRAGON_03_01");	//я видел его, он больше, чем 10 людей - его огненное дыхание уничтожило хижины в мгновение ока!
+		AI_Output(self,other,"DIA_Draal_DRAGON_03_00");	//I was outside when the dragon attacked.
+		AI_Output(self,other,"DIA_Draal_DRAGON_03_01");	//I saw it, big as 10 men - its fiery breath destroyed the huts in the blink of an eye!
 		DraalToldAboutAttack = TRUE;
 	};
-	AI_Output(self,other,"DIA_Draal_DRAGON_03_02");	//ƒракон! я лучше останусь здесь. Ќичто не сдвинет мен€ с места. Ќо € не безумен!
+	AI_Output(self,other,"DIA_Draal_DRAGON_03_02");	//A dragon! I'm staying here. Nothing is going to budge me. I'm not crazy!
 	AI_StopProcessInfos(self);
 };
 

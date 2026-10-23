@@ -30,8 +30,8 @@ func int DIA_Gritta_Hello_Condition()
 
 func void DIA_Gritta_Hello_Info()
 {
-	AI_Output(self,other,"DIA_Gritta_Hello_16_00");	//Что тебе нужно, чужеземец? Если ты пришел просить милостыню, я вынуждена разочаровать тебя. Я бедная вдова.
-	AI_Output(self,other,"DIA_Gritta_Hello_16_01");	//Меня зовут Гритта. С тех пор, как умер мой муж, я слежу за домом моего дяди, Торбена.
+	AI_Output(self,other,"DIA_Gritta_Hello_16_00");	//What do you want, stranger? I f you have come to beg, I must disappoint you. I am a poor widow.
+	AI_Output(self,other,"DIA_Gritta_Hello_16_01");	//My name is Gritta. Ever since my husband died, I have been running the household for my uncle, Thorben.
 };
 
 
@@ -43,7 +43,7 @@ instance DIA_Gritta_WantsMoney(C_Info)
 	nr = 2;
 	condition = DIA_Gritta_WantsMoney_Condition;
 	information = DIA_Gritta_WantsMoney_Info;
-	description = "Меня прислал Маттео. Он говорит, что ты задолжала ему.";
+	description = "Matteo sent me. You still owe him some gold.";
 };
 
 
@@ -57,70 +57,70 @@ func int DIA_Gritta_WantsMoney_Condition()
 
 func void DIA_Gritta_WantsMoney_Info()
 {
-	AI_Output(other,self,"DIA_Gritta_WantsMoney_15_00");	//Меня прислал Маттео. Он говорит, что ты задолжала ему.
-	AI_Output(self,other,"DIA_Gritta_WantsMoney_16_01");	//Он хочет получить деньги? За что? То, что он мне прислал, ни на что не годится. Ткань отвратительная, а швы расползаются прямо на глазах.
-	AI_Output(self,other,"DIA_Gritta_WantsMoney_16_02");	//А ты видел, какого они цвета? Это не тот цвет, что я заказывала. Это надувательство!
-	AI_Output(self,other,"DIA_Gritta_WantsMoney_16_03");	//Послушай, если бы мой муж был жив, он бы не посмел заявлять такое. Ох, мой бедный муж...
+	AI_Output(other,self,"DIA_Gritta_WantsMoney_15_00");	//Matteo sent me. You still owe him some gold.
+	AI_Output(self,other,"DIA_Gritta_WantsMoney_16_01");	//He wants his money? What for? The goods he delivered were flawed, bad fabric and bad seams.
+	AI_Output(self,other,"DIA_Gritta_WantsMoney_16_02");	//And did you look at the colors? Those are not the colors I ordered. That's fraud, it is!
+	AI_Output(self,other,"DIA_Gritta_WantsMoney_16_03");	//Let me tell you, back when my husband was alive, he wouldn't have dared to do that. Oh, my poor husband ...
 	Info_ClearChoices(DIA_Gritta_WantsMoney);
-	Info_AddChoice(DIA_Gritta_WantsMoney,"Хватит. Где золото?",DIA_Gritta_WantsMoney_WhereMoney);
-	Info_AddChoice(DIA_Gritta_WantsMoney,"(слушать дальше...)",DIA_Gritta_WantsMoney_Continue01);
+	Info_AddChoice(DIA_Gritta_WantsMoney,"Cut it out. Where's the gold?",DIA_Gritta_WantsMoney_WhereMoney);
+	Info_AddChoice(DIA_Gritta_WantsMoney,"Continue...",DIA_Gritta_WantsMoney_Continue01);
 };
 
 func void DIA_Gritta_WantsMoney_Continue01()
 {
-	AI_Output(self,other,"DIA_Gritta_WantsMoney_continue01_16_00");	//... он был таким хорошим человеком. Красивый, работящий, настоящий джентльмен. У нас было все. Богатство, счастье...
-	AI_Output(self,other,"DIA_Gritta_WantsMoney_Continue01_16_01");	//... иногда нас даже приглашали в высший свет. На торжества, где можно было похвастаться нарядом и прической...
-	AI_Output(self,other,"DIA_Gritta_WantsMoney_Continue01_16_02");	//... на званые обеды... Тогда все было совсем по-другому. Тогда никто бы не осмелился унижать бедную вдову такими...
+	AI_Output(self,other,"DIA_Gritta_WantsMoney_continue01_16_00");	//... such a good man he was. Handsome, hard-working, a gentleman of the old school. We had it all, wealth, happiness ...
+	AI_Output(self,other,"DIA_Gritta_WantsMoney_Continue01_16_01");	//... sometimes we were even invited to high society events. The festivities, all the beautiful clothes and hairdos ...
+	AI_Output(self,other,"DIA_Gritta_WantsMoney_Continue01_16_02");	//... the fine dining and civilized conversations. Everything was better back then. No one would have dared to humiliate the heart of a poor widow with such ...
 	Info_ClearChoices(DIA_Gritta_WantsMoney);
-	Info_AddChoice(DIA_Gritta_WantsMoney,"Хватит. Где золото?",DIA_Gritta_WantsMoney_WhereMoney);
-	Info_AddChoice(DIA_Gritta_WantsMoney,"(слушать дальше...)",DIA_Gritta_WantsMoney_Continue02);
+	Info_AddChoice(DIA_Gritta_WantsMoney,"Cut it out. Where's the gold?",DIA_Gritta_WantsMoney_WhereMoney);
+	Info_AddChoice(DIA_Gritta_WantsMoney,"Continue ...",DIA_Gritta_WantsMoney_Continue02);
 };
 
 func void DIA_Gritta_WantsMoney_Continue02()
 {
-	AI_Output(self,other,"DIA_Gritta_WantsMoney_continue02_16_00");	//... нелепыми заявлениями. А что мне теперь делать? Моя пенсия еле позволяет сводить концы с концами, а жизнь становится все труднее и труднее. Да ты сам можешь это видеть...
-	AI_Output(self,other,"DIA_Gritta_WantsMoney_Continue02_16_01");	//... людям приходится экономить и потуже затягивать пояса. Уже много недель ни один корабль не заходил в город. Мой муж был капитаном торгового корабля - на самом деле, он даже владел этим кораблем...
-	AI_Output(self,other,"DIA_Gritta_WantsMoney_Continue02_16_02");	//... из своих долгих плаваний он всегда привозил мне подарки - изысканные ткани с материка, дорогие специи из южных стран...
+	AI_Output(self,other,"DIA_Gritta_WantsMoney_continue02_16_00");	//... ridiculous claims. Whatever shall I do? My pension is barely enough to make ends meet, and times are getting even rougher. One sees it everywhere ...
+	AI_Output(self,other,"DIA_Gritta_WantsMoney_Continue02_16_01");	//... people must scrimp and save. It's been weeks since the last ship came to town. My husband was the captain of a merchant ship - actually, he even owned the ship...
+	AI_Output(self,other,"DIA_Gritta_WantsMoney_Continue02_16_02");	//... from his long journeys, he always brought me presents - exquisite fabrics from the mainland, precious spices from the southern countries ...
 	Info_ClearChoices(DIA_Gritta_WantsMoney);
-	Info_AddChoice(DIA_Gritta_WantsMoney,"Хватит. Где золото?",DIA_Gritta_WantsMoney_WhereMoney);
-	Info_AddChoice(DIA_Gritta_WantsMoney,"(слушать дальше...)",DIA_Gritta_WantsMoney_Continue03);
+	Info_AddChoice(DIA_Gritta_WantsMoney,"Cut it out. Where's the gold?",DIA_Gritta_WantsMoney_WhereMoney);
+	Info_AddChoice(DIA_Gritta_WantsMoney,"Continue ...",DIA_Gritta_WantsMoney_Continue03);
 };
 
 func void DIA_Gritta_WantsMoney_Continue03()
 {
 //	AI_Output(self,other,"DIA_Gritta_WantsMoney_Continue03_16_00");	//... большинство даже не слышали о таких вещах. Но однажды, я получила известие, что Гритта затонула - так назывался этот корабль, мой муж назвал его так из...
 	AI_Output(self,other,"DIA_Gritta_WantsMoney_Continue03_16_00");	//... большинство даже не слышали о таких вещах. Гритта - так назывался этот корабль, мой муж назвал его так из...
-	AI_Output(self,other,"DIA_Gritta_WantsMoney_Continue03_16_01");	//... любви ко мне. Я плакала и молилась, чтобы моему мужу удалось выжить в этой катастрофе. Я надеялась, я ждала новостей о нем, но все мои молитвы были тщетными...
-	AI_Output(self,other,"DIA_Gritta_WantsMoney_Continue04_16_02");	//... да смилостивится Иннос над его душой. Пусть он спит спокойно. С тех пор мне приходится жить вот в этих скромных условиях. А теперь этот бездушный, бессердечный Маттео...
-	AI_Output(self,other,"DIA_Gritta_WantsMoney_Continue04_16_03");	//... хочет отнять у меня последние сбережения. Пожалуйста, сжалься над бедной женщиной. Если бы мой муж был жив, Маттео не посмел бы сделать это. Ох, мой бедный муж...
+	AI_Output(self,other,"DIA_Gritta_WantsMoney_Continue03_16_01");	//...love for me. I wept and prayed that my husband had survived the disaster, every day I hoped to hear from him, but all my longing was in vain...
+	AI_Output(self,other,"DIA_Gritta_WantsMoney_Continue04_16_02");	//...may Innos have mercy on his soul. May he rest in peace. Since that time I have been living under these modest circumstances, and now this soulless, callous Matteo...
+	AI_Output(self,other,"DIA_Gritta_WantsMoney_Continue04_16_03");	//...is after the last bit of my life savings. Please have mercy on a poor woman. Back when my husband was alive, he wouldn't have dared to do that. Oh, my poor husband...
 	Info_ClearChoices(DIA_Gritta_WantsMoney);
-	Info_AddChoice(DIA_Gritta_WantsMoney,"Хватит. Где золото?",DIA_Gritta_WantsMoney_WhereMoney);
-	Info_AddChoice(DIA_Gritta_WantsMoney,"(слушать дальше...)",DIA_Gritta_WantsMoney_Continue01);
+	Info_AddChoice(DIA_Gritta_WantsMoney,"Cut it out. Where's the gold?",DIA_Gritta_WantsMoney_WhereMoney);
+	Info_AddChoice(DIA_Gritta_WantsMoney,"Continue...",DIA_Gritta_WantsMoney_Continue01);
 };
 
 func void DIA_Gritta_WantsMoney_WhereMoney()
 {
-	AI_Output(other,self,"DIA_Gritta_WantsMoney_WhereMoney_15_00");	//Хватит. Где золото?
-	AI_Output(self,other,"DIA_Gritta_WantsMoney_WhereMoney_16_01");	//(вызывающе) Но у меня нет золота, я бедная вдова!
+	AI_Output(other,self,"DIA_Gritta_WantsMoney_WhereMoney_15_00");	//Cut it out. Where's the gold?
+	AI_Output(self,other,"DIA_Gritta_WantsMoney_WhereMoney_16_01");	//(defiantly) But I don't have the gold, I'm only a poor widow!
 	Info_ClearChoices(DIA_Gritta_WantsMoney);
-	Info_AddChoice(DIA_Gritta_WantsMoney,"Выкладывай деньги, или мне придется проучить тебя!",DIA_Gritta_WantsMoney_BeatUp);
-	Info_AddChoice(DIA_Gritta_WantsMoney,"Ну, тогда мы просто продадим некоторые из твоих тряпок.",DIA_Gritta_WantsMoney_EnoughStuff);
-	Info_AddChoice(DIA_Gritta_WantsMoney,"Я собираюсь заплатить эту сумму за тебя.",DIA_Gritta_WantsMoney_IWillPay);
+	Info_AddChoice(DIA_Gritta_WantsMoney,"Fork over the dough, or I'll slug you one!",DIA_Gritta_WantsMoney_BeatUp);
+	Info_AddChoice(DIA_Gritta_WantsMoney,"Guess we'll just have to sell your stuff ...",DIA_Gritta_WantsMoney_EnoughStuff);
+	Info_AddChoice(DIA_Gritta_WantsMoney,"I'm going to pay the sum for you.",DIA_Gritta_WantsMoney_IWillPay);
 };
 
 func void DIA_Gritta_WantsMoney_EnoughStuff()
 {
-	AI_Output(other,self,"DIA_Gritta_WantsMoney_EnoughStuff_15_00");	//Ну, тогда мы просто продадим некоторые из твоих тряпок. Я уверен, что в твоем сундуке их целая груда...
+	AI_Output(other,self,"DIA_Gritta_WantsMoney_EnoughStuff_15_00");	//Then we'll simply sell a few of your togs. I'm sure you've still got a bunch of stuff in your closet ...
 	if(Npc_HasItems(self,ItMi_Gold) < 80)
 	{
-		AI_Output(self,other,"DIA_Gritta_PERM_16_03");	//Что еще тебе нужно? Ты получил мое золото! Убирайся!
+		AI_Output(self,other,"DIA_Gritta_PERM_16_03");	//What else do you want? You've got my gold! Go away!
 	}
 	else
 	{
-		AI_Output(self,other,"DIA_Gritta_WantsMoney_EnoughStuff_16_01");	//Как ты смеешь, деревенщина! Ладно, вот, возьми золото.
+		AI_Output(self,other,"DIA_Gritta_WantsMoney_EnoughStuff_16_01");	//How dare you, uncouth lout! All right, here, take the gold.
 		B_GiveInvItems(self,other,ItMi_Gold,100);
-		AI_Output(other,self,"DIA_Gritta_WantsMoney_EnoughStuff_15_02");	//(ухмыляется) Видишь, это было не так уж сложно.
-		AI_Output(self,other,"DIA_Gritta_WantsMoney_EnoughStuff_16_03");	//(раздраженно) А теперь, пожалуйста, покинь мой дом.
+		AI_Output(other,self,"DIA_Gritta_WantsMoney_EnoughStuff_15_02");	//(grins) See, that wasn't so hard.
+		AI_Output(self,other,"DIA_Gritta_WantsMoney_EnoughStuff_16_03");	//(tartly) And now will you please leave my house.
 		Gritta_GoldGiven = TRUE;
 	};
 	AI_StopProcessInfos(self);
@@ -128,18 +128,18 @@ func void DIA_Gritta_WantsMoney_EnoughStuff()
 
 func void DIA_Gritta_WantsMoney_IWillPay()
 {
-	AI_Output(other,self,"DIA_Gritta_WantsMoney_IWillPay_15_00");	//Я собираюсь заплатить эту сумму за тебя.
-	AI_Output(self,other,"DIA_Gritta_WantsMoney_IWillPay_16_01");	//Ты сделаешь это ради меня? Ох, я знала, что ты не такой жадный, как этот Маттео!
-	AI_Output(other,self,"DIA_Gritta_WantsMoney_IWillPay_15_02");	//Да, да, не стоит благодарностей.
-	AI_Output(self,other,"DIA_Gritta_WantsMoney_IWillPay_16_03");	//Возвращайся, когда вернешь деньги Маттео - я хочу отблагодарить тебя.
+	AI_Output(other,self,"DIA_Gritta_WantsMoney_IWillPay_15_00");	//I'm going to pay the sum for you.
+	AI_Output(self,other,"DIA_Gritta_WantsMoney_IWillPay_16_01");	//You would do that for me? Oh, I knew you weren't a greedy bastard like that Matteo!
+	AI_Output(other,self,"DIA_Gritta_WantsMoney_IWillPay_15_02");	//Yeah, yeah, never mind.
+	AI_Output(self,other,"DIA_Gritta_WantsMoney_IWillPay_16_03");	//Come back once you've taken care of that - I want to show you my gratitude.
 	Info_ClearChoices(DIA_Gritta_WantsMoney);
 	Gritta_WantPay = TRUE;
 };
 
 func void DIA_Gritta_WantsMoney_BeatUp()
 {
-	AI_Output(other,self,"DIA_Gritta_WantsMoney_BeatUp_15_00");	//(угрожающе) Выкладывай деньги, или мне придется проучить тебя!
-	AI_Output(self,other,"DIA_Gritta_WantsMoney_BeatUp_16_01");	//(вызывающе) Да ты просто обычный бандит. Давай, доставай свое оружие, и я позову стражу!
+	AI_Output(other,self,"DIA_Gritta_WantsMoney_BeatUp_15_00");	//(menacing) Fork over the dough, or I'll slug you one!
+	AI_Output(self,other,"DIA_Gritta_WantsMoney_BeatUp_16_01");	//(defiantly) You're nothing but a common thug. Go ahead, draw your weapon, and I'll call the guards!
 	Gritta_Threatened = TRUE;
 	AI_StopProcessInfos(self);
 };
@@ -168,12 +168,12 @@ func int DIA_Gritta_WINE_Condition()
 
 func void DIA_Gritta_WINE_Info()
 {
-	AI_Output(self,other,"DIA_Gritta_WINE_16_00");	//Это было очень благородно с твоей стороны заплатить за меня. Я хочу отблагодарить тебя.
-	AI_Output(self,other,"DIA_Gritta_WINE_16_01");	//Вот бутылка вина, которую мой муж, да упокоит Иннос его душу, привез с южных островов.
+	AI_Output(self,other,"DIA_Gritta_WINE_16_00");	//It was very noble of you to pay for me. I want to show you my gratitude.
+	AI_Output(self,other,"DIA_Gritta_WINE_16_01");	//Here's a bottle of wine which my husband, may Innos rest his soul, brought back from the southern islands.
 	AI_WaitTillEnd(other,self);
 	B_GiveInvItems(self,other,ItFo_DarkWine,1);
-	AI_Output(self,other,"DIA_Gritta_WINE_16_02");	//Также я расскажу о тебе всем! Наконец-то в городе появился человек, чья добродетель...
-	AI_Output(other,self,"DIA_Gritta_WINE_15_03");	//Да-да-да, не стоит благодарностей.
+	AI_Output(self,other,"DIA_Gritta_WINE_16_02");	//Also, I'm going to spread the news around. At last there's somebody in town whose virtue ...
+	AI_Output(other,self,"DIA_Gritta_WINE_15_03");	//Yeah, yeah, never mind.
 	B_GivePlayerXP(XP_PayForGritta);
 	AI_StopProcessInfos(self);
 };
@@ -202,19 +202,19 @@ func void DIA_Gritta_PERM_Info()
 {
 	if(Npc_KnowsInfo(other,DIA_Gritta_WINE) && (Npc_HasItems(self,ItMi_Gold) >= 80))
 	{
-		AI_Output(self,other,"DIA_Gritta_PERM_16_00");	//Пока в городе есть такие люди как ты, меня не оставляет надежда, что все еще будет хорошо.
+		AI_Output(self,other,"DIA_Gritta_PERM_16_00");	//As long as there are men like you in this town, I still have the hope that everything will turn out well.
 	}
 	else if((Gritta_WantPay == TRUE) && (Npc_HasItems(self,ItMi_Gold) >= 80))
 	{
-		AI_Output(self,other,"DIA_Gritta_PERM_16_01");	//Возвращайся, когда уладишь вопрос с Маттео.
+		AI_Output(self,other,"DIA_Gritta_PERM_16_01");	//Come back when the matter with Matteo is settled.
 	}
 	else if((Gritta_Threatened == TRUE) && (Npc_HasItems(self,ItMi_Gold) >= 80))
 	{
-		AI_Output(self,other,"DIA_Gritta_PERM_16_02");	//Что ты уставился на меня как идиот? Ты все равно не осмелишься ударить меня!
+		AI_Output(self,other,"DIA_Gritta_PERM_16_02");	//Why are you staring like an idiot? You won't dare to attack me anyway!
 	}
 	else
 	{
-		AI_Output(self,other,"DIA_Gritta_PERM_16_03");	//Что еще тебе нужно? Ты получил мое золото! Убирайся!
+		AI_Output(self,other,"DIA_Gritta_PERM_16_03");	//What else do you want? You've got my gold! Go away!
 	};
 	AI_StopProcessInfos_Pickpocket();
 };
@@ -229,7 +229,7 @@ instance DIA_Gritta_Perm3U4U5(C_Info)
 	condition = DIA_Gritta_Perm3U4U5_Condition;
 	information = DIA_Gritta_Perm3U4U5_Info;
 	permanent = TRUE;
-	description = "Как дела?";
+	description = "How's it going?";
 };
 
 
@@ -240,33 +240,33 @@ func int DIA_Gritta_Perm3U4U5_Condition()
 
 func void DIA_Gritta_Perm3U4U5_Info()
 {
-	AI_Output(other,self,"DIA_Gritta_Perm3U4U5_15_00");	//Как дела?
+	AI_Output(other,self,"DIA_Gritta_Perm3U4U5_15_00");	//How's it going?
 	if(Kapitel == 3)
 	{
 		if(MIS_RescueBennet != LOG_SUCCESS)
 		{
-			AI_Output(self,other,"DIA_Gritta_Perm3U4U5_16_01");	//Все здесь катится в тартарары. Куда не взглянешь, везде одни преступления и насилие. Только представь, недавно убили даже паладина!
+			AI_Output(self,other,"DIA_Gritta_Perm3U4U5_16_01");	//Everything's going to the dogs here. Wherever you look, there's crime and violence. Just imagine, they even murdered one of the paladins.
 			Info_ClearChoices(DIA_Gritta_Perm3U4U5);
 			Info_AddChoice(DIA_Gritta_Perm3U4U5,Dialog_Back,DIA_Gritta_Perm3U4U5_BACK);
-			Info_AddChoice(DIA_Gritta_Perm3U4U5,"Эта война - ради вас. Такое случается.",DIA_Gritta_Perm3U4U5_War);
-			Info_AddChoice(DIA_Gritta_Perm3U4U5,"Все будет хорошо.",DIA_Gritta_Perm3U4U5_TurnsGood);
-			Info_AddChoice(DIA_Gritta_Perm3U4U5,"Что ты слышала?",DIA_Gritta_Perm3U4U5_Rumors);
+			Info_AddChoice(DIA_Gritta_Perm3U4U5,"That's war for you, these things happen.",DIA_Gritta_Perm3U4U5_War);
+			Info_AddChoice(DIA_Gritta_Perm3U4U5,"It'll be all right.",DIA_Gritta_Perm3U4U5_TurnsGood);
+			Info_AddChoice(DIA_Gritta_Perm3U4U5,"What have you heard?",DIA_Gritta_Perm3U4U5_Rumors);
 		}
 		else
 		{
-			AI_Output(self,other,"DIA_Gritta_Perm3U4U5_16_02");	//Ох, я так взволнована. Лорд Хаген освободил этого наемника.
-			AI_Output(other,self,"DIA_Gritta_Perm3U4U5_15_03");	//А какое это имеет отношение к тебе?
-			AI_Output(self,other,"DIA_Gritta_Perm3U4U5_16_04");	//Да ты сам подумай. Ты веришь, что наемники сидели бы сложа руки, когда их товарища собирались повесить?
-			AI_Output(self,other,"DIA_Gritta_Perm3U4U5_16_05");	//Они бы попытались освободить его, и пролилось бы много крови. Но, слава Инносу, все разрешилось удачно.
+			AI_Output(self,other,"DIA_Gritta_Perm3U4U5_16_02");	//Oh, I'm so thrilled, Lord Hagen has set the mercenary free.
+			AI_Output(other,self,"DIA_Gritta_Perm3U4U5_15_03");	//And how would that affect you?
+			AI_Output(self,other,"DIA_Gritta_Perm3U4U5_16_04");	//Just think about it. Do you believe the mercenaries would have stood by and watched one of their comrades get hanged?
+			AI_Output(self,other,"DIA_Gritta_Perm3U4U5_16_05");	//They would have tried to free him, and there would have been lots of bloodshed. I can only thank Innos.
 		};
 	}
 	else if(Kapitel == 5)
 	{
-		AI_Output(self,other,"DIA_Gritta_Perm3U4U5_16_06");	//Паладины к чему-то готовятся. Похоже, они собираются уходить из города.
+		AI_Output(self,other,"DIA_Gritta_Perm3U4U5_16_06");	//The paladins are getting ready, and it looks like they're going to move out soon.
 	}
 	else
 	{
-		AI_Output(self,other,"DIA_Gritta_Perm3U4U5_16_07");	//Все как всегда, но я не хочу жаловаться.
+		AI_Output(self,other,"DIA_Gritta_Perm3U4U5_16_07");	//Same as always, but I don't want to complain.
 	};
 };
 
@@ -277,15 +277,15 @@ func void DIA_Gritta_Perm3U4U5_BACK()
 
 func void DIA_Gritta_Perm3U4U5_War()
 {
-	AI_Output(other,self,"DIA_Gritta_Perm3U4U5_War_15_00");	//Эта война - ради вас. Такое случается.
-	AI_Output(self,other,"DIA_Gritta_Perm3U4U5_War_16_01");	//Да, всему виной эта ужасная война. Все страдают от нее. Не знаю даже, как им удается сводить концы с концами.
-	AI_Output(self,other,"DIA_Gritta_Perm3U4U5_War_16_02");	//Иногда я спрашиваю себя, что мы сделали, чтобы заслужить такое наказание от Инноса.
+	AI_Output(other,self,"DIA_Gritta_Perm3U4U5_War_15_00");	//That's war for you, these things happen.
+	AI_Output(self,other,"DIA_Gritta_Perm3U4U5_War_16_01");	//Yes, there's this horrible war on top of it all. Everybody suffers and wonders how they are going to manage.
+	AI_Output(self,other,"DIA_Gritta_Perm3U4U5_War_16_02");	//Sometimes I ask myself what we have done to deserve such a punishment from Innos.
 };
 
 func void DIA_Gritta_Perm3U4U5_TurnsGood()
 {
-	AI_Output(other,self,"DIA_Gritta_Perm3U4U5_TurnsGood_15_00");	//Все будет хорошо.
-	AI_Output(self,other,"DIA_Gritta_Perm3U4U5_TurnsGood_16_01");	//Ты пытаешься подбодрить меня. Это мило.
+	AI_Output(other,self,"DIA_Gritta_Perm3U4U5_TurnsGood_15_00");	//It'll be all right.
+	AI_Output(self,other,"DIA_Gritta_Perm3U4U5_TurnsGood_16_01");	//You're trying to cheer me up - that's nice.
 	if(GrittaXP_Once == FALSE)
 	{
 		B_GivePlayerXP(XP_AmbientKap3);
@@ -295,8 +295,8 @@ func void DIA_Gritta_Perm3U4U5_TurnsGood()
 
 func void DIA_Gritta_Perm3U4U5_Rumors()
 {
-	AI_Output(other,self,"DIA_Gritta_Perm3U4U5_Rumors_15_00");	//Что ты слышала?
-	AI_Output(self,other,"DIA_Gritta_Perm3U4U5_Rumors_16_01");	//Только то, что говорят на улицах.
-	AI_Output(self,other,"DIA_Gritta_Perm3U4U5_Rumors_16_02");	//Я слышала, что убийцу уже поймали, но я не знаю, правда это или нет.
+	AI_Output(other,self,"DIA_Gritta_Perm3U4U5_Rumors_15_00");	//What have you heard?
+	AI_Output(self,other,"DIA_Gritta_Perm3U4U5_Rumors_16_01");	//Only what they're telling each other in the street.
+	AI_Output(self,other,"DIA_Gritta_Perm3U4U5_Rumors_16_02");	//I've heard that they already caught the murderer, but I can't tell you if that is true.
 };
 

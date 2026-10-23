@@ -16,7 +16,7 @@ instance DIA_Orlan_Wein(C_Info)
 	nr = 3;
 	condition = DIA_Orlan_Wein_Condition;
 	information = DIA_Orlan_Wein_Info;
-	description = "Я принес вино из монастыря.";
+	description = "I'm bringing the wine from the monastery.";
 };
 
 
@@ -33,18 +33,18 @@ func int DIA_Orlan_Wein_Condition()
 
 func void DIA_Orlan_Wein_Info()
 {
-	AI_Output(other,self,"DIA_Orlan_Wein_15_00");	//Я принес вино из монастыря.
-	AI_Output(self,other,"DIA_Orlan_Wein_05_01");	//Превосходно. Это именно то, что мне нужно.
-	AI_Output(self,other,"DIA_Orlan_Wein_05_02");	//Я уже договорился о цене с мастером Гораксом. Я дам тебе 100 золотых монет прямо сейчас.
+	AI_Output(other,self,"DIA_Orlan_Wein_15_00");	//I'm bringing the wine from the monastery.
+	AI_Output(self,other,"DIA_Orlan_Wein_05_01");	//Excellent. That's what I've been waiting for.
+	AI_Output(self,other,"DIA_Orlan_Wein_05_02");	//I have already agreed on the price with Master Gorax. I'll give you the 100 gold coins straightaway.
 	Info_ClearChoices(DIA_Orlan_Wein);
-	Info_AddChoice(DIA_Orlan_Wein,"Хорошо, давай мне это золото.",DIA_Orlan_Wein_JA);
-	Info_AddChoice(DIA_Orlan_Wein,"Ты пытаешься надуть меня? Оно стоит 240 монет.",DIA_Orlan_Wein_NEIN);
+	Info_AddChoice(DIA_Orlan_Wein,"All right, give me the gold, then.",DIA_Orlan_Wein_JA);
+	Info_AddChoice(DIA_Orlan_Wein,"Are you trying to pull a fast one? The price is 240 gold coins.",DIA_Orlan_Wein_NEIN);
 };
 
 func void DIA_Orlan_Wein_JA()
 {
-	AI_Output(other,self,"DIA_Orlan_Wein_JA_15_00");	//Хорошо, давай мне это золото.
-	AI_Output(self,other,"DIA_Orlan_Wein_JA_05_01");	//Держи. С тобой приятно иметь дело.
+	AI_Output(other,self,"DIA_Orlan_Wein_JA_15_00");	//All right, give me the gold, then.
+	AI_Output(self,other,"DIA_Orlan_Wein_JA_05_01");	//Here you go. It was a pleasure doing business with you.
 	B_GiveInvItems(self,other,ItMi_Gold,100);
 	B_GiveInvItems(other,self,ItFo_Wine,12);
 	Info_ClearChoices(DIA_Orlan_Wein);
@@ -52,19 +52,19 @@ func void DIA_Orlan_Wein_JA()
 
 func void DIA_Orlan_Wein_NEIN()
 {
-	AI_Output(other,self,"DIA_Orlan_Wein_NEIN_15_00");	//Ты пытаешься надуть меня? Оно стоит 240 монет.
-	AI_Output(self,other,"DIA_Orlan_Wein_NEIN_05_01");	//Так, Горакс предупредил тебя, да? Ну хорошо, может быть, мы сможем договориться. Послушай, давай поступим так - я дам тебе 100 монет за это вино.
-	AI_Output(self,other,"DIA_Orlan_Wein_NEIN_05_02");	//Ты скажешь Гораксу, что я обманул тебя, а я дам тебе в придачу ЧЕТЫРЕ свитка с заклинаниями.
+	AI_Output(other,self,"DIA_Orlan_Wein_NEIN_15_00");	//Are you trying to pull a fast one? The price is 240 gold coins.
+	AI_Output(self,other,"DIA_Orlan_Wein_NEIN_05_01");	//So, Gorax warned you, did he? All right, maybe the two of us can do a bit of business. Look - I'll give you 100 gold pieces for the wine.
+	AI_Output(self,other,"DIA_Orlan_Wein_NEIN_05_02");	//You tell Gorax that I pulled the wool over your eyes and you'll get FOUR spell scrolls from me.
 	Info_ClearChoices(DIA_Orlan_Wein);
-	Info_AddChoice(DIA_Orlan_Wein,"Эй, давай сюда 240 монет.",DIA_Orlan_Wein_Nie);
-	Info_AddChoice(DIA_Orlan_Wein,"Хм, звучит заманчиво. Давай сюда эти свитки.",DIA_Orlan_Wein_Okay);
-	Info_AddChoice(DIA_Orlan_Wein,"А что это за свитки?",DIA_Orlan_Wein_Was);
+	Info_AddChoice(DIA_Orlan_Wein,"Hey, just give me the 240 gold coins.",DIA_Orlan_Wein_Nie);
+	Info_AddChoice(DIA_Orlan_Wein,"All right, sounds fair enough. Give me those spell scrolls.",DIA_Orlan_Wein_Okay);
+	Info_AddChoice(DIA_Orlan_Wein,"What kind of spell scrolls are they?",DIA_Orlan_Wein_Was);
 };
 
 func void DIA_Orlan_Wein_Nie()
 {
-	AI_Output(other,self,"DIA_Orlan_Wein_Nie_15_00");	//Эй, давай сюда 240 монет.
-	AI_Output(self,other,"DIA_Orlan_Wein_Nie_05_01");	//(вздыхает) Ну хорошо, хорошо, вот твое золото.
+	AI_Output(other,self,"DIA_Orlan_Wein_Nie_15_00");	//Hey, just give me the 240 gold coins.
+	AI_Output(self,other,"DIA_Orlan_Wein_Nie_05_01");	//You don't want to do business, eh? -sigh- All right, here's the gold.
 	B_GiveInvItems(self,other,ItMi_Gold,240);
 	B_GiveInvItems(other,self,ItFo_Wine,12);
 	Info_ClearChoices(DIA_Orlan_Wein);
@@ -72,9 +72,9 @@ func void DIA_Orlan_Wein_Nie()
 
 func void DIA_Orlan_Wein_Okay()
 {
-	AI_Output(other,self,"DIA_Orlan_Wein_Okay_15_00");	//Хм, звучит заманчиво. Давай сюда эти свитки.
+	AI_Output(other,self,"DIA_Orlan_Wein_Okay_15_00");	//All right, sounds fair enough. Give me those spell scrolls.
 	B_GiveInvItems(other,self,ItFo_Wine,12);
-	AI_Output(self,other,"DIA_Orlan_Wein_Okay_05_01");	//Вот твои свитки и золото.
+	AI_Output(self,other,"DIA_Orlan_Wein_Okay_05_01");	//Here are the spell scrolls and the gold.
 	B_GiveInvItems(self,other,ItMi_Gold,100);
 	AI_PrintScreen("4 свитка получено",-1,YPOS_ItemTaken,FONT_ScreenSmall,2);
 	CreateInvItems(other,ItSc_Light,2);
@@ -85,8 +85,8 @@ func void DIA_Orlan_Wein_Okay()
 
 func void DIA_Orlan_Wein_Was()
 {
-	AI_Output(other,self,"DIA_Orlan_Wein_Was_15_00");	//А что это за свитки?
-	AI_Output(self,other,"DIA_Orlan_Wein_Was_05_01");	//Понятия не имею - я в этом ничего не понимаю. Они достались мне от гостя, который... э-э... забыл их здесь, да!
+	AI_Output(other,self,"DIA_Orlan_Wein_Was_15_00");	//What kind of spell scrolls are they?
+	AI_Output(self,other,"DIA_Orlan_Wein_Was_05_01");	//No idea - I don't know anything about that. They're from a guest who ... eh ... forgot them here, yeah.
 };
 
 
@@ -96,7 +96,7 @@ instance DIA_Orlan_WERBISTDU(C_Info)
 	nr = 2;
 	condition = DIA_Orlan_WERBISTDU_Condition;
 	information = DIA_Orlan_WERBISTDU_Info;
-	description = "Ты кто?";
+	description = "Who are you?";
 };
 
 
@@ -107,16 +107,16 @@ func int DIA_Orlan_WERBISTDU_Condition()
 
 func void DIA_Orlan_WERBISTDU_Info()
 {
-	AI_Output(other,self,"DIA_Orlan_WERBISTDU_15_00");	//Ты кто?
-	AI_Output(self,other,"DIA_Orlan_WERBISTDU_05_01");	//Я Орлан, хозяин этой скромной таверны.
+	AI_Output(other,self,"DIA_Orlan_WERBISTDU_15_00");	//Who are you?
+	AI_Output(self,other,"DIA_Orlan_WERBISTDU_05_01");	//I'm Orlan, the keeper of this modest tavern.
 	if(VisibleGuild(other) == GIL_NONE)
 	{
-		AI_Output(self,other,"DIA_Orlan_WERBISTDU_05_02");	//Ты что-нибудь ищешь, чужеземец? Может быть, приличный меч или хорошие доспехи?
+		AI_Output(self,other,"DIA_Orlan_WERBISTDU_05_02");	//What are you looking for, stranger? Maybe a decent sword, or a good piece of armor?
 	};
-	AI_Output(self,other,"DIA_Orlan_WERBISTDU_05_03");	//Глоток вина, или, может быть, тебе нужна информация?
-	AI_Output(self,other,"DIA_Orlan_WERBISTDU_05_04");	//Я могу дать тебе все это и даже больше, если у тебя есть звонкие монеты.
+	AI_Output(self,other,"DIA_Orlan_WERBISTDU_05_03");	//A good swig from the country stills, or just some information?
+	AI_Output(self,other,"DIA_Orlan_WERBISTDU_05_04");	//I can give you all that and more, if your coins ring.
 	Log_CreateTopic(TOPIC_OutTrader,LOG_NOTE);
-	B_LogEntry(TOPIC_OutTrader,"Орлан - трактирщик в таверне 'Мертвая гарпия'. Я могу купить у него припасы и кое-какое оружие.");
+	B_LogEntry(TOPIC_OutTrader,"Orlan is the keeper of the 'Dead Harpy' tavern. He can sell me some weapons and provisions.");
 };
 
 
@@ -126,7 +126,7 @@ instance DIA_Addon_Orlan_Greg(C_Info)
 	nr = 5;
 	condition = DIA_Addon_Orlan_Greg_Condition;
 	information = DIA_Addon_Orlan_Greg_Info;
-	description = "Ты знаешь человека с повязкой на глазу?";
+	description = "Do you know that fellow with the eyepatch?";
 };
 
 
@@ -140,11 +140,11 @@ func int DIA_Addon_Orlan_Greg_Condition()
 
 func void DIA_Addon_Orlan_Greg_Info()
 {
-	AI_Output(other,self,"DIA_Addon_Orlan_Greg_15_00");	//Ты знаешь человека с повязкой на глазу?
-	AI_Output(self,other,"DIA_Addon_Orlan_Greg_05_01");	//Я видел его здесь раньше. Неприятный тип.
-	AI_Output(self,other,"DIA_Addon_Orlan_Greg_05_02");	//Некоторое время назад он снял у меня верхнюю комнату. При нем был огромный сундук.
-	AI_Output(self,other,"DIA_Addon_Orlan_Greg_05_03");	//Ему нужно было постоянно напоминать о том, что пора платить за комнату. А он совершенно не обращал на это внимания.
-	AI_Output(self,other,"DIA_Addon_Orlan_Greg_05_04");	//А в один прекрасный день он просто исчез вместе со своим ящиком. Не люблю таких людей.
+	AI_Output(other,self,"DIA_Addon_Orlan_Greg_15_00");	//Do you know that fellow with the eyepatch?
+	AI_Output(self,other,"DIA_Addon_Orlan_Greg_05_01");	//I've seen him here before. A nasty piece of work.
+	AI_Output(self,other,"DIA_Addon_Orlan_Greg_05_02");	//Back then, he moved into one of my upstairs rooms, along with a huge crate.
+	AI_Output(self,other,"DIA_Addon_Orlan_Greg_05_03");	//He had to be constantly nagged about paying the rent for his room. And even then, he took his own sweet time about it.
+	AI_Output(self,other,"DIA_Addon_Orlan_Greg_05_04");	//Then, one day, he vanished just like that - along with the crate. I don't want anything to do with the likes of him.
 };
 
 
@@ -154,7 +154,7 @@ instance DIA_Addon_Orlan_Ranger(C_Info)
 	nr = 2;
 	condition = DIA_Addon_Orlan_Ranger_Condition;
 	information = DIA_Addon_Orlan_Ranger_Info;
-	description = "У меня паранойя, или ты действительно постоянно смотришь на мое кольцо?";
+	description = "Am I being paranoid, or are you staring at my ring?";
 };
 
 
@@ -168,35 +168,35 @@ func int DIA_Addon_Orlan_Ranger_Condition()
 
 func void DIA_Addon_Orlan_Ranger_Info()
 {
-	AI_Output(other,self,"DIA_Addon_Orlan_Ranger_15_00");	//У меня паранойя, или ты действительно постоянно смотришь на мое кольцо?
-	AI_Output(self,other,"DIA_Addon_Orlan_Ranger_05_01");	//Я не совсем уверен, как это понимать...
+	AI_Output(other,self,"DIA_Addon_Orlan_Ranger_15_00");	//Am I being paranoid, or are you staring at my ring?
+	AI_Output(self,other,"DIA_Addon_Orlan_Ranger_05_01");	//I'm not quite sure what to make of that.
 	Orlan_KnowsSCAsRanger = TRUE;
 	Info_ClearChoices(DIA_Addon_Orlan_Ranger);
-	Info_AddChoice(DIA_Addon_Orlan_Ranger,"Я стал членом Кольца Воды!",DIA_Addon_Orlan_Ranger_Idiot);
-	Info_AddChoice(DIA_Addon_Orlan_Ranger,"Это аквамарин. Видел когда-нибудь такой?",DIA_Addon_Orlan_Ranger_Aqua);
+	Info_AddChoice(DIA_Addon_Orlan_Ranger,"Man! I belong to the 'Ring of Water'!",DIA_Addon_Orlan_Ranger_Idiot);
+	Info_AddChoice(DIA_Addon_Orlan_Ranger,"It's an aquamarine. Ever seen one before?",DIA_Addon_Orlan_Ranger_Aqua);
 };
 
 func void DIA_Addon_Orlan_Ranger_Aqua()
 {
-	AI_Output(other,self,"DIA_Addon_Orlan_Ranger_Aqua_15_00");	//Это аквамарин. Видел когда-нибудь такой?
-	AI_Output(self,other,"DIA_Addon_Orlan_Ranger_Aqua_05_01");	//Видел. Добро пожаловать в штаб-квартиру, брат по Кольцу.
+	AI_Output(other,self,"DIA_Addon_Orlan_Ranger_Aqua_15_00");	//It's an aquamarine. Ever seen one before?
+	AI_Output(self,other,"DIA_Addon_Orlan_Ranger_Aqua_05_01");	//Yes, I have. Welcome to headquarters, Brother of the Ring.
 	if(Npc_KnowsInfo(other,DIA_Addon_Orlan_NoMeeting))
 	{
-		AI_Output(self,other,"DIA_Addon_Orlan_Ranger_Aqua_05_02");	//Хотя, конечно, выглядишь ты не особенно одаренным...
+		AI_Output(self,other,"DIA_Addon_Orlan_Ranger_Aqua_05_02");	//... even if you appear to be a few candles short of an altar.
 	};
-	AI_Output(self,other,"DIA_Addon_Orlan_Ranger_Aqua_05_03");	//Что я могу для тебя сделать?
+	AI_Output(self,other,"DIA_Addon_Orlan_Ranger_Aqua_05_03");	//What can I do for you?
 	Info_ClearChoices(DIA_Addon_Orlan_Ranger);
 	B_GivePlayerXP(XP_Ambient);
 };
 
 func void DIA_Addon_Orlan_Ranger_Idiot()
 {
-	AI_Output(other,self,"DIA_Addon_Orlan_Ranger_Lares_15_00");	//Я стал членом Кольца Воды!
+	AI_Output(other,self,"DIA_Addon_Orlan_Ranger_Lares_15_00");	//Man! I belong to the 'Ring of Water'!
 	if(Npc_KnowsInfo(other,DIA_Addon_Orlan_NoMeeting))
 	{
-		AI_Output(self,other,"DIA_Addon_Orlan_Ranger_Lares_05_01");	//Действительно? Не могу поверить, что такого болвана приняли в общество.
+		AI_Output(self,other,"DIA_Addon_Orlan_Ranger_Lares_05_01");	//Do you now? Hard to believe they would pick such a moron.
 	};
-	AI_Output(self,other,"DIA_Addon_Orlan_Ranger_Lares_05_02");	//Итак, что тебе нужно?
+	AI_Output(self,other,"DIA_Addon_Orlan_Ranger_Lares_05_02");	//What do you want?
 	Info_ClearChoices(DIA_Addon_Orlan_Ranger);
 };
 
@@ -207,7 +207,7 @@ instance DIA_Addon_Orlan_Teleportstein(C_Info)
 	nr = 2;
 	condition = DIA_Addon_Orlan_Teleportstein_Condition;
 	information = DIA_Addon_Orlan_Teleportstein_Info;
-	description = "Ты когда-нибудь использовал телепорты?";
+	description = "Have you ever used a teleporter stone?";
 };
 
 
@@ -224,30 +224,30 @@ func int DIA_Addon_Orlan_Teleportstein_Condition()
 
 func void DIA_Addon_Orlan_Teleportstein_Info()
 {
-	AI_Output(other,self,"DIA_Addon_Orlan_Teleportstein_15_00");	//Ты когда-нибудь использовал телепорты?
-	AI_Output(self,other,"DIA_Addon_Orlan_Teleportstein_05_01");	//Ты рехнулся? Пока маги Воды не убедят меня, что это безопасно, я и близко подходить к ним не буду.
-	AI_Output(self,other,"DIA_Addon_Orlan_Teleportstein_05_02");	//Меня попросили спрятать один из телепортов. Больше я не хочу иметь с этими штуками ничего общего.
+	AI_Output(other,self,"DIA_Addon_Orlan_Teleportstein_15_00");	//Have you ever used a teleporter stone?
+	AI_Output(self,other,"DIA_Addon_Orlan_Teleportstein_05_01");	//Are you out of your mind? As long as none of the Water Mages swears to me that there's no danger, I'm not going anywhere near those things.
+	AI_Output(self,other,"DIA_Addon_Orlan_Teleportstein_05_02");	//They ordered me to hide one of those teleporter stones, and apart from that I'm staying well away from them.
 	B_GivePlayerXP(XP_Ambient);
 	Info_ClearChoices(DIA_Addon_Orlan_Teleportstein);
-	Info_AddChoice(DIA_Addon_Orlan_Teleportstein,"А я могу посмотреть на этот телепорт?",DIA_Addon_Orlan_Teleportstein_sehen);
-	Info_AddChoice(DIA_Addon_Orlan_Teleportstein,"Где находится телепорт?",DIA_Addon_Orlan_Teleportstein_wo);
+	Info_AddChoice(DIA_Addon_Orlan_Teleportstein,"Can I have a look at this teleporter stone?",DIA_Addon_Orlan_Teleportstein_sehen);
+	Info_AddChoice(DIA_Addon_Orlan_Teleportstein,"Where is this teleporter stone?",DIA_Addon_Orlan_Teleportstein_wo);
 };
 
 func void DIA_Addon_Orlan_Teleportstein_sehen()
 {
-	AI_Output(other,self,"DIA_Addon_Orlan_Teleportstein_sehen_15_00");	//А я могу посмотреть на этот телепорт?
-	AI_Output(self,other,"DIA_Addon_Orlan_Teleportstein_sehen_05_01");	//Смотри, если хочешь. Вот ключ - я запер вход.
+	AI_Output(other,self,"DIA_Addon_Orlan_Teleportstein_sehen_15_00");	//Can I have a look at this teleporter stone?
+	AI_Output(self,other,"DIA_Addon_Orlan_Teleportstein_sehen_05_01");	//I don't care. Here's the key. I've blocked the entrance.
 	CreateInvItems(self,ItKe_Orlan_TeleportStation,1);
 	B_GiveInvItems(self,other,ItKe_Orlan_TeleportStation,1);
 	Log_CreateTopic(TOPIC_Addon_TeleportsNW,LOG_MISSION);
 	Log_SetTopicStatus(TOPIC_Addon_TeleportsNW,LOG_RUNNING);
-	B_LogEntry(TOPIC_Addon_TeleportsNW,"Орлан запер телепорт в пещере к юго-западу от своей таверны.");
+	B_LogEntry(TOPIC_Addon_TeleportsNW,"Orlan has locked up a teleporter stone in a cave southwest of his tavern.");
 };
 
 func void DIA_Addon_Orlan_Teleportstein_wo()
 {
-	AI_Output(other,self,"DIA_Addon_Orlan_Teleportstein_wo_15_00");	//Где находится телепорт?
-	AI_Output(self,other,"DIA_Addon_Orlan_Teleportstein_wo_05_01");	//Недалеко от моей таверны, на юге, есть пещера. В ней маги Воды его и обнаружили.
+	AI_Output(other,self,"DIA_Addon_Orlan_Teleportstein_wo_15_00");	//Where is this teleporter stone?
+	AI_Output(self,other,"DIA_Addon_Orlan_Teleportstein_wo_05_01");	//There's a cave to the south, not far from my tavern. That's where the Water Mages found one of those things.
 };
 
 
@@ -257,7 +257,7 @@ instance DIA_Addon_Orlan_NoMeeting(C_Info)
 	nr = 2;
 	condition = DIA_Addon_Orlan_NoMeeting_Condition;
 	information = DIA_Addon_Orlan_NoMeeting_Info;
-	description = "Я хочу присоединиться к Кольцу Воды!";
+	description = "I'm here to join the Ring of Water!";
 };
 
 
@@ -271,8 +271,8 @@ func int DIA_Addon_Orlan_NoMeeting_Condition()
 
 func void DIA_Addon_Orlan_NoMeeting_Info()
 {
-	AI_Output(other,self,"DIA_Addon_Orlan_NoMeeting_15_00");	//Я хочу присоединиться к Кольцу Воды!
-	AI_Output(self,other,"DIA_Addon_Orlan_NoMeeting_05_01");	//Здесь нет никаких колец. Налить тебе выпить?
+	AI_Output(other,self,"DIA_Addon_Orlan_NoMeeting_15_00");	//I'm here to join the Ring of Water!
+	AI_Output(self,other,"DIA_Addon_Orlan_NoMeeting_05_01");	//(curtly) I see no ring here. Can I get you a drink?
 };
 
 
@@ -282,7 +282,7 @@ instance DIA_Addon_Orlan_WhenRangerMeeting(C_Info)
 	nr = 5;
 	condition = DIA_Addon_Orlan_WhenRangerMeeting_Condition;
 	information = DIA_Addon_Orlan_WhenRangerMeeting_Info;
-	description = "Мне сказали, что в твоей таверне будет встреча членов этого общества.";
+	description = "I heard that the 'Ring' is going to meet in your tavern.";
 };
 
 
@@ -296,22 +296,22 @@ func int DIA_Addon_Orlan_WhenRangerMeeting_Condition()
 
 func void DIA_Addon_Orlan_WhenRangerMeeting_Info()
 {
-	AI_Output(other,self,"DIA_Addon_Orlan_WhenRangerMeeting_15_00");	//Мне сказали, что в твоей таверне будет встреча членов этого общества.
-	AI_Output(self,other,"DIA_Addon_Orlan_WhenRangerMeeting_05_01");	//Верно. Она вот-вот должна начаться.
-	AI_Output(self,other,"DIA_Addon_Orlan_WhenRangerMeeting_05_02");	//Остальные почему-то задерживаются.
+	AI_Output(other,self,"DIA_Addon_Orlan_WhenRangerMeeting_15_00");	//I heard that the 'Ring' is going to meet in your tavern.
+	AI_Output(self,other,"DIA_Addon_Orlan_WhenRangerMeeting_05_01");	//That's right. They should be starting just about now.
+	AI_Output(self,other,"DIA_Addon_Orlan_WhenRangerMeeting_05_02");	//I wonder what's taking them so long?
 	B_GivePlayerXP(XP_Ambient);
 	B_Addon_Orlan_RangersReadyForComing();
 	self.flags = 0;
 	Info_ClearChoices(DIA_Addon_Orlan_WhenRangerMeeting);
-	Info_AddChoice(DIA_Addon_Orlan_WhenRangerMeeting,"Остальные должны вот-вот появиться.",DIA_Addon_Orlan_WhenRangerMeeting_theyCome);
-	Info_AddChoice(DIA_Addon_Orlan_WhenRangerMeeting,"Встреча будет сегодня?",DIA_Addon_Orlan_WhenRangerMeeting_Today);
+	Info_AddChoice(DIA_Addon_Orlan_WhenRangerMeeting,"They should be here before long.",DIA_Addon_Orlan_WhenRangerMeeting_theyCome);
+	Info_AddChoice(DIA_Addon_Orlan_WhenRangerMeeting,"The meeting is today?",DIA_Addon_Orlan_WhenRangerMeeting_Today);
 };
 
 func void DIA_Addon_Orlan_WhenRangerMeeting_Today()
 {
-	AI_Output(other,self,"DIA_Addon_Orlan_WhenRangerMeeting_Today_15_00");	//Встреча будет сегодня?
-	AI_Output(self,other,"DIA_Addon_Orlan_WhenRangerMeeting_Today_05_01");	//Да, насколько я помню.
-	AI_Output(self,other,"DIA_Addon_Orlan_WhenRangerMeeting_Today_05_02");	//Надеюсь, мы начнем не слишком поздно.
+	AI_Output(other,self,"DIA_Addon_Orlan_WhenRangerMeeting_Today_15_00");	//The meeting is today?
+	AI_Output(self,other,"DIA_Addon_Orlan_WhenRangerMeeting_Today_05_01");	//Yes, at least that's what I seem to recall.
+	AI_Output(self,other,"DIA_Addon_Orlan_WhenRangerMeeting_Today_05_02");	//I hope it won't get so late again.
 	B_MakeRangerReadyForMeetingALL();
 	Info_ClearChoices(DIA_Addon_Orlan_WhenRangerMeeting);
 	Info_AddChoice(DIA_Addon_Orlan_WhenRangerMeeting,Dialog_Ende,DIA_Addon_Orlan_WhenRangerMeeting_Los);
@@ -319,8 +319,8 @@ func void DIA_Addon_Orlan_WhenRangerMeeting_Today()
 
 func void DIA_Addon_Orlan_WhenRangerMeeting_theyCome()
 {
-	AI_Output(other,self,"DIA_Addon_Orlan_WhenRangerMeeting_theyCome_15_00");	//Остальные должны вот-вот появиться.
-	AI_Output(self,other,"DIA_Addon_Orlan_WhenRangerMeeting_theyCome_05_01");	//Посмотрим...
+	AI_Output(other,self,"DIA_Addon_Orlan_WhenRangerMeeting_theyCome_15_00");	//They should be here before long.
+	AI_Output(self,other,"DIA_Addon_Orlan_WhenRangerMeeting_theyCome_05_01");	//We'll see.
 	B_MakeRangerReadyForMeetingALL();
 	Info_ClearChoices(DIA_Addon_Orlan_WhenRangerMeeting);
 	Info_AddChoice(DIA_Addon_Orlan_WhenRangerMeeting,Dialog_Ende,DIA_Addon_Orlan_WhenRangerMeeting_Los);
@@ -342,7 +342,7 @@ instance DIA_Orlan_RUESTUNG(C_Info)
 	condition = DIA_Orlan_RUESTUNG_Condition;
 	information = DIA_Orlan_RUESTUNG_Info;
 	permanent = TRUE;
-	description = "Что за доспехи ты можешь предложить?";
+	description = "What kind of armor can you offer me?";
 };
 
 
@@ -356,8 +356,8 @@ func int DIA_Orlan_RUESTUNG_Condition()
 
 func void DIA_Orlan_RUESTUNG_Info()
 {
-	AI_Output(other,self,"DIA_Orlan_RUESTUNG_15_00");	//Что за доспехи ты можешь предложить?
-	AI_Output(self,other,"DIA_Orlan_RUESTUNG_05_01");	//У меня есть очень хороший экземпляр, я уверен, это заинтересует тебя.
+	AI_Output(other,self,"DIA_Orlan_RUESTUNG_15_00");	//What kind of armor can you offer me?
+	AI_Output(self,other,"DIA_Orlan_RUESTUNG_05_01");	//I have here a very nice piece that is sure to please you.
 	Info_ClearChoices(DIA_Orlan_RUESTUNG);
 	Info_AddChoice(DIA_Orlan_RUESTUNG,Dialog_Back,DIA_Orlan_RUESTUNG_BACK);
 	Info_AddChoice(DIA_Orlan_RUESTUNG,B_BuildPriceString("Купить кожаные доспехи. Защита: 25/20/5/0.",VALUE_ITAR_Leather_L),DIA_Orlan_RUESTUNG_Buy);
@@ -365,24 +365,24 @@ func void DIA_Orlan_RUESTUNG_Info()
 
 func void DIA_Orlan_RUESTUNG_Buy()
 {
-	AI_Output(other,self,"DIA_Orlan_RUESTUNG_Buy_15_00");	//Я бы хотел купить кожаные доспехи.
+	AI_Output(other,self,"DIA_Orlan_RUESTUNG_Buy_15_00");	//I'd like to buy the leather armor.
 	if(B_GiveInvItems(other,self,ItMi_Gold,VALUE_ITAR_Leather_L))
 	{
-		AI_Output(self,other,"DIA_Orlan_RUESTUNG_Buy_05_01");	//Мудрый выбор.
+		AI_Output(self,other,"DIA_Orlan_RUESTUNG_Buy_05_01");	//A wise decision.
 		B_GiveArmor(ITAR_Leather_L);
 		DIA_Orlan_RUESTUNG_noPerm = TRUE;
 	}
 	else
 	{
-		AI_Output(self,other,"DIA_Orlan_RUESTUNG_Buy_05_02");	//Извини. Заходи, когда у тебя появятся деньги.
+		AI_Output(self,other,"DIA_Orlan_RUESTUNG_Buy_05_02");	//Sorry. Once you have the wherewithal, we can do business.
 	};
 	Info_ClearChoices(DIA_Orlan_RUESTUNG);
 };
 
 func void DIA_Orlan_RUESTUNG_BACK()
 {
-	AI_Output(other,self,"DIA_Orlan_RUESTUNG_BACK_15_00");	//Я подумаю над этим.
-	AI_Output(self,other,"DIA_Orlan_RUESTUNG_BACK_05_01");	//Как хочешь. Только не думай слишком долго.
+	AI_Output(other,self,"DIA_Orlan_RUESTUNG_BACK_15_00");	//I'll think about it.
+	AI_Output(self,other,"DIA_Orlan_RUESTUNG_BACK_05_01");	//As you like. But don't wait too long.
 	Info_ClearChoices(DIA_Orlan_RUESTUNG);
 };
 
@@ -409,22 +409,22 @@ func int DIA_Orlan_TRADE_Condition()
 
 func void DIA_Orlan_TRADE_Info()
 {
-	AI_Output(other,self,"DIA_Orlan_TRADE_15_00");	//Покажи мне свои товары.
+	AI_Output(other,self,"DIA_Orlan_TRADE_15_00");	//Show me your wares.
 	if((SC_IsRanger == TRUE) || (Orlan_KnowsSCAsRanger == TRUE))
 	{
-		AI_Output(self,other,"DIA_Addon_Orlan_TRADE_05_00");	//Конечно, брат по Кольцу.
+		AI_Output(self,other,"DIA_Addon_Orlan_TRADE_05_00");	//Certainly, Brother of the Ring.
 	}
 	else if((other.guild == GIL_PAL) || (other.guild == GIL_KDF))
 	{
-		AI_Output(self,other,"DIA_Orlan_TRADE_05_01");	//Конечно. Для меня большая честь услужить такому важному гостю.
+		AI_Output(self,other,"DIA_Orlan_TRADE_05_01");	//Of course. It is an honor for me to receive such an important guest.
 	}
 	else if((other.guild == GIL_SLD) || (other.guild == GIL_DJG) || (other.guild == GIL_MIL))
 	{
-		AI_Output(self,other,"DIA_Orlan_TRADE_05_02");	//Конечно, сэр.
+		AI_Output(self,other,"DIA_Orlan_TRADE_05_02");	//Of course, sir.
 	}
 	else
 	{
-		AI_Output(self,other,"DIA_Orlan_TRADE_05_03");	//Если ты сможешь заплатить.
+		AI_Output(self,other,"DIA_Orlan_TRADE_05_03");	//If you can pay.
 	};
 	if(MIS_Serpentes_MinenAnteil_KDF == LOG_RUNNING)
 	{
@@ -442,7 +442,7 @@ instance DIA_Orlan_HotelZimmer(C_Info)
 	condition = DIA_Orlan_HotelZimmer_Condition;
 	information = DIA_Orlan_HotelZimmer_Info;
 	permanent = TRUE;
-	description = "Сколько ты берешь за комнату?";
+	description = "How much do you charge for a room?";
 };
 
 
@@ -456,22 +456,22 @@ func int DIA_Orlan_HotelZimmer_Condition()
 
 func void DIA_Orlan_HotelZimmer_Info()
 {
-	AI_Output(other,self,"DIA_Orlan_HotelZimmer_15_00");	//Сколько ты берешь за комнату?
+	AI_Output(other,self,"DIA_Orlan_HotelZimmer_15_00");	//How much do you charge for a room?
 	if((other.guild == GIL_PAL) || (other.guild == GIL_KDF) || (SC_IsRanger == TRUE) || (Orlan_KnowsSCAsRanger == TRUE))
 	{
 		if((SC_IsRanger == TRUE) || (Orlan_KnowsSCAsRanger == TRUE))
 		{
-			AI_Output(self,other,"DIA_Addon_Orlan_HotelZimmer_05_00");	//Братья по Кольцу живут у меня бесплатно.
+			AI_Output(self,other,"DIA_Addon_Orlan_HotelZimmer_05_00");	//For a brother of the 'Ring'? Nothing.
 		}
 		else if(other.guild == GIL_PAL)
 		{
-			AI_Output(self,other,"DIA_Orlan_HotelZimmer_05_01");	//Для рыцаря короля у меня всегда найдется свободная комната. Совершенно бесплатно, естественно.
+			AI_Output(self,other,"DIA_Orlan_HotelZimmer_05_01");	//For a knight of the King, I always have a room available. Free of charge, of course.
 		}
 		else
 		{
-			AI_Output(self,other,"DIA_Orlan_HotelZimmer_05_02");	//Я бы никогда не посмел взять деньги за свои услуги с представителя Инноса на земле.
+			AI_Output(self,other,"DIA_Orlan_HotelZimmer_05_02");	//I would never dare to take money from one of Innos' earthly representatives for my services .
 		};
-		AI_Output(self,other,"DIA_Orlan_HotelZimmer_05_03");	//Вот ключ от верхних комнат. Выбирай, которая больше понравится.
+		AI_Output(self,other,"DIA_Orlan_HotelZimmer_05_03");	//Here's the key to the upper rooms. Pick one for yourself.
 		CreateInvItems(self,ItKe_Orlan_HotelZimmer,1);
 		B_GiveInvItems(self,other,ItKe_Orlan_HotelZimmer,1);
 		Orlan_RoomIsRented = TRUE;
@@ -479,19 +479,19 @@ func void DIA_Orlan_HotelZimmer_Info()
 	}
 	else
 	{
-		AI_Output(self,other,"DIA_Orlan_HotelZimmer_05_04");	//Ты платишь 50 золотых монет в неделю - и комната твоя.
+		AI_Output(self,other,"DIA_Orlan_HotelZimmer_05_04");	//Give me 50 gold coins for a week, and you can choose a room.
 		Info_ClearChoices(DIA_Orlan_HotelZimmer);
-		Info_AddChoice(DIA_Orlan_HotelZimmer,"Черт побери, как дорого-то!",DIA_Orlan_HotelZimmer_nein);
-		Info_AddChoice(DIA_Orlan_HotelZimmer,"Хорошо. Вот золото.",DIA_Orlan_HotelZimmer_ja);
+		Info_AddChoice(DIA_Orlan_HotelZimmer,"Damn expensive.",DIA_Orlan_HotelZimmer_nein);
+		Info_AddChoice(DIA_Orlan_HotelZimmer,"All right. Here's the dough.",DIA_Orlan_HotelZimmer_ja);
 	};
 };
 
 func void DIA_Orlan_HotelZimmer_ja()
 {
-	AI_Output(other,self,"DIA_Orlan_HotelZimmer_ja_15_00");	//Хорошо. Вот золото.
+	AI_Output(other,self,"DIA_Orlan_HotelZimmer_ja_15_00");	//All right. Here's the dough.
 	if(B_GiveInvItems(other,self,ItMi_Gold,50))
 	{
-		AI_Output(self,other,"DIA_Orlan_HotelZimmer_ja_05_01");	//А вот ключ. Комнаты находятся вверх по лестнице. Но не загадь ее и не забывай платить ренту вовремя, понятно?
+		AI_Output(self,other,"DIA_Orlan_HotelZimmer_ja_05_01");	//Here's the key. The rooms are upstairs. But don't get everything dirty and pay your rent on time, understand?
 		CreateInvItems(self,ItKe_Orlan_HotelZimmer,1);
 		B_GiveInvItems(self,other,ItKe_Orlan_HotelZimmer,1);
 		Orlan_RoomIsRented = TRUE;
@@ -499,15 +499,15 @@ func void DIA_Orlan_HotelZimmer_ja()
 	}
 	else
 	{
-		AI_Output(self,other,"DIA_Orlan_HotelZimmer_ja_05_02");	//У тебя нет пятидесяти. Сначала деньги, потом удовольствие.
+		AI_Output(self,other,"DIA_Orlan_HotelZimmer_ja_05_02");	//You don't have 50. Money first, then pleasure.
 	};
 	Info_ClearChoices(DIA_Orlan_HotelZimmer);
 };
 
 func void DIA_Orlan_HotelZimmer_nein()
 {
-	AI_Output(other,self,"DIA_Orlan_HotelZimmer_nein_15_00");	//Черт побери, как дорого-то!
-	AI_Output(self,other,"DIA_Orlan_HotelZimmer_nein_05_01");	//Тогда попробуй поискать ночлег в другом месте, дружок.
+	AI_Output(other,self,"DIA_Orlan_HotelZimmer_nein_15_00");	//Damn expensive.
+	AI_Output(self,other,"DIA_Orlan_HotelZimmer_nein_05_01");	//Then you'll have to look elsewhere, my friend.
 	Info_ClearChoices(DIA_Orlan_HotelZimmer);
 };
 
@@ -538,15 +538,15 @@ func void DIA_Orlan_MieteFaellig_Info()
 {
 	if((other.guild == GIL_PAL) || (other.guild == GIL_KDF))
 	{
-		AI_Output(self,other,"DIA_Orlan_MieteFaellig_05_00");	//(неискренне) Я очень рад визиту такого гостя. Оставайся здесь, сколько пожелаешь. Это честь для меня.
+		AI_Output(self,other,"DIA_Orlan_MieteFaellig_05_00");	//(slimily) I am delighted with your distinguished visit. Stay as long as you like. It is an honor.
 		Orlan_RoomIsFree = TRUE;
 	}
 	else
 	{
-		AI_Output(self,other,"DIA_Orlan_MieteFaellig_05_01");	//Когда я, наконец, получу мою ренту?
+		AI_Output(self,other,"DIA_Orlan_MieteFaellig_05_01");	//When will I finally get my rent?
 		Info_ClearChoices(DIA_Orlan_MieteFaellig);
-		Info_AddChoice(DIA_Orlan_MieteFaellig,"Забудь об этом. Я больше не буду платить тебе.",DIA_Orlan_MieteFaellig_nein);
-		Info_AddChoice(DIA_Orlan_MieteFaellig,"Вот твои 50 монет.",DIA_Orlan_MieteFaellig_ja);
+		Info_AddChoice(DIA_Orlan_MieteFaellig,"Forget it. I'm not paying any more.",DIA_Orlan_MieteFaellig_nein);
+		Info_AddChoice(DIA_Orlan_MieteFaellig,"Here's your 50 gold coins.",DIA_Orlan_MieteFaellig_ja);
 	};
 };
 
@@ -555,15 +555,15 @@ var int DIA_Orlan_MieteFaellig_OneTime;
 
 func void DIA_Orlan_MieteFaellig_ja()
 {
-	AI_Output(other,self,"DIA_Orlan_MieteFaellig_ja_15_00");	//Вот твои 50 монет.
+	AI_Output(other,self,"DIA_Orlan_MieteFaellig_ja_15_00");	//Here's your 50 gold coins.
 	if(B_GiveInvItems(other,self,ItMi_Gold,50))
 	{
-		AI_Output(self,other,"DIA_Orlan_MieteFaellig_ja_05_01");	//Как раз вовремя.
+		AI_Output(self,other,"DIA_Orlan_MieteFaellig_ja_05_01");	//Well, it's about time.
 		if(DIA_Orlan_MieteFaellig_OneTime == FALSE)
 		{
-			AI_Output(self,other,"DIA_Orlan_MieteFaellig_ja_05_02");	//Где ты шлялся весь день?
-			AI_Output(other,self,"DIA_Orlan_MieteFaellig_ja_15_03");	//Тебе лучше не знать.
-			AI_Output(self,other,"DIA_Orlan_MieteFaellig_ja_05_04");	//Мммм. Ну, да. Это, в общем-то, не мое дело.
+			AI_Output(self,other,"DIA_Orlan_MieteFaellig_ja_05_02");	//Where are you hanging around all day?
+			AI_Output(other,self,"DIA_Orlan_MieteFaellig_ja_15_03");	//You don't want to know.
+			AI_Output(self,other,"DIA_Orlan_MieteFaellig_ja_05_04");	//Mmh. Well, it's none of my business anyway.
 			DIA_Orlan_MieteFaellig_OneTime = TRUE;
 		};
 		Orlan_RoomPaymentDay = Wld_GetDay();
@@ -571,7 +571,7 @@ func void DIA_Orlan_MieteFaellig_ja()
 	}
 	else
 	{
-		AI_Output(self,other,"DIA_Orlan_MieteFaellig_ja_05_05");	//Ты что, пытаешься надуть меня? У тебя даже нет денег, чтобы заплатить за еду. Я проучу тебя, ах ты...
+		AI_Output(self,other,"DIA_Orlan_MieteFaellig_ja_05_05");	//Say, are you trying to trick me? You don't even have enough money to pay for that meal. I'll teach you, you ...
 		AI_StopProcessInfos(self);
 		B_Attack(self,other,AR_NONE,1);
 	};
@@ -579,8 +579,8 @@ func void DIA_Orlan_MieteFaellig_ja()
 
 func void DIA_Orlan_MieteFaellig_nein()
 {
-	AI_Output(other,self,"DIA_Orlan_MieteFaellig_nein_15_00");	//Забудь об этом. Я больше не буду платить тебе.
-	AI_Output(self,other,"DIA_Orlan_MieteFaellig_nein_05_01");	//Тогда мне придется проучить тебя. Презренный жулик!
+	AI_Output(other,self,"DIA_Orlan_MieteFaellig_nein_15_00");	//Forget it. I'm not paying any more.
+	AI_Output(self,other,"DIA_Orlan_MieteFaellig_nein_05_01");	//Well, I'll teach you, you miserable cheat.
 	Orlan_RoomPaymentRefused = TRUE;
 	Orlan_RoomIsRented = FALSE;
 	AI_StopProcessInfos(self);
@@ -611,26 +611,26 @@ func int DIA_Orlan_WETTKAMPFLAEUFT_Condition()
 
 func void DIA_Orlan_WETTKAMPFLAEUFT_Info()
 {
-	AI_Output(self,other,"DIA_Orlan_WETTKAMPFLAEUFT_05_00");	//Вот ты где, наконец. Я ждал тебя.
-	AI_Output(other,self,"DIA_Orlan_WETTKAMPFLAEUFT_15_01");	//Что случилось?
-	AI_Output(self,other,"DIA_Orlan_WETTKAMPFLAEUFT_05_02");	//Состязание 'кто кого перепьет' наконец-то закончилось.
-	AI_Output(other,self,"DIA_Orlan_WETTKAMPFLAEUFT_15_03");	//Кто победил?
+	AI_Output(self,other,"DIA_Orlan_WETTKAMPFLAEUFT_05_00");	//There you are, finally. I've been waiting for you.
+	AI_Output(other,self,"DIA_Orlan_WETTKAMPFLAEUFT_15_01");	//What happened?
+	AI_Output(self,other,"DIA_Orlan_WETTKAMPFLAEUFT_05_02");	//The drinking contest is finally over.
+	AI_Output(other,self,"DIA_Orlan_WETTKAMPFLAEUFT_15_03");	//Who won?
 	if(!Mob_HasItems("CHEST_RUKHAR",ItFo_Booze) && Mob_HasItems("CHEST_RUKHAR",ItFo_Water) && (Rukhar_Won_Wettkampf == FALSE))
 	{
-		AI_Output(self,other,"DIA_Orlan_WETTKAMPFLAEUFT_05_04");	//На этот раз Рэндольф. Рухару нынче не повезло.
+		AI_Output(self,other,"DIA_Orlan_WETTKAMPFLAEUFT_05_04");	//This time Randolph has won. Rukhar must have been having a bad day.
 	}
 	else
 	{
-		AI_Output(self,other,"DIA_Orlan_WETTKAMPFLAEUFT_05_05");	//Как всегда Рухар напоил Рэндольфа в стельку. Этого следовало ожидать.
+		AI_Output(self,other,"DIA_Orlan_WETTKAMPFLAEUFT_05_05");	//Once again, Rukhar has gotten Randolph pickled. It was only to be expected.
 		Rukhar_Won_Wettkampf = TRUE;
 	};
 	if((other.guild != GIL_PAL) && (other.guild != GIL_KDF))
 	{
-		AI_Output(self,other,"DIA_Orlan_WETTKAMPFLAEUFT_05_06");	//Я надеюсь, это было в последний раз. Я не хочу, чтобы подобное повторялось в моем доме. Заруби это у себя на носу.
+		AI_Output(self,other,"DIA_Orlan_WETTKAMPFLAEUFT_05_06");	//So, well, I hope that was the last time. I don't want that kind of to-do in my house ever again, remember that.
 	}
 	else if((Rukhar_Won_Wettkampf == FALSE) && !Npc_KnowsInfo(other,DIA_Orlan_EINGEBROCKT))
 	{
-		AI_Output(self,other,"DIA_Orlan_EINGEBROCKT_05_00");	//Да уж, доставил ты мне проблем. Теперь мне нужно быть поосторожнее с Рухаром.
+		AI_Output(self,other,"DIA_Orlan_EINGEBROCKT_05_00");	//That was a fine mess you got me into. Now I can play lookout for Rukhar again.
 	};
 	AI_StopProcessInfos(self);
 	if(RangerMeetingRunning != LOG_RUNNING)
@@ -687,9 +687,9 @@ func int DIA_Orlan_EINGEBROCKT_Condition()
 
 func void DIA_Orlan_EINGEBROCKT_Info()
 {
-	AI_Output(self,other,"DIA_Orlan_EINGEBROCKT_05_00");	//Да уж, доставил ты мне проблем. Теперь мне нужно быть поосторожнее с Рухаром.
-	AI_Output(other,self,"DIA_Orlan_EINGEBROCKT_15_01");	//Почему?
-	AI_Output(self,other,"DIA_Orlan_EINGEBROCKT_05_02");	//Пока он устраивает здесь это свое состязание, лучше, чтобы никто посторонний не знал о нем. Это плохо для бизнеса, понимаешь?
+	AI_Output(self,other,"DIA_Orlan_EINGEBROCKT_05_00");	//That was a fine mess you got me into. Now I can play lookout for Rukhar again.
+	AI_Output(other,self,"DIA_Orlan_EINGEBROCKT_15_01");	//Why?
+	AI_Output(self,other,"DIA_Orlan_EINGEBROCKT_05_02");	//As long as he's holding his little contests in there, it's better if no outsider learns about it. It's not good for business, you see?
 };
 
 
@@ -700,7 +700,7 @@ instance DIA_Orlan_Perm(C_Info)
 	condition = DIA_Orlan_Perm_Condition;
 	information = DIA_Orlan_Perm_Info;
 	permanent = TRUE;
-	description = "Как дела в таверне?";
+	description = "How's it going with your tavern?";
 };
 
 
@@ -714,16 +714,16 @@ func int DIA_Orlan_Perm_Condition()
 
 func void DIA_Orlan_Perm_Info()
 {
-	AI_Output(other,self,"DIA_Orlan_Perm_15_00");	//Как дела в таверне?
+	AI_Output(other,self,"DIA_Orlan_Perm_15_00");	//How's it going with your tavern?
 	if(Kapitel <= 2)
 	{
-		AI_Output(self,other,"DIA_Orlan_Perm_05_01");	//Бывало и лучше.
-		AI_Output(self,other,"DIA_Orlan_Perm_05_02");	//Люди нынче не так охотно развязывают свои кошельки, как это было раньше.
+		AI_Output(self,other,"DIA_Orlan_Perm_05_01");	//Times have been better, you know?
+		AI_Output(self,other,"DIA_Orlan_Perm_05_02");	//People's purses aren't as open as they used to be.
 	}
 	else
 	{
-		AI_Output(self,other,"DIA_Orlan_Perm_05_03");	//Надеюсь, эти черные маги скоро уйдут, иначе, боюсь, мне придется закрыть таверну.
-		AI_Output(self,other,"DIA_Orlan_Perm_05_04");	//Почти никто не осмеливается больше заглядывать сюда.
+		AI_Output(self,other,"DIA_Orlan_Perm_05_03");	//Hopefully these black magicians will move on soon, otherwise I can close the tavern.
+		AI_Output(self,other,"DIA_Orlan_Perm_05_04");	//Almost nobody dares to come here anymore.
 	};
 };
 
@@ -734,7 +734,7 @@ instance DIA_Orlan_Minenanteil(C_Info)
 	nr = 3;
 	condition = DIA_Orlan_Minenanteil_Condition;
 	information = DIA_Orlan_Minenanteil_Info;
-	description = "Ты продаешь акции?";
+	description = "You're selling mine shares?";
 };
 
 
@@ -748,8 +748,8 @@ func int DIA_Orlan_Minenanteil_Condition()
 
 func void DIA_Orlan_Minenanteil_Info()
 {
-	AI_Output(other,self,"DIA_Orlan_Minenanteil_15_00");	//Ты продаешь акции?
-	AI_Output(self,other,"DIA_Orlan_Minenanteil_05_01");	//Конечно. Ты тоже можешь купить, если цена тебя устраивает.
+	AI_Output(other,self,"DIA_Orlan_Minenanteil_15_00");	//You're selling mine shares?
+	AI_Output(self,other,"DIA_Orlan_Minenanteil_05_01");	//Sure. You can get anything from me, if the price is right.
 	B_GivePlayerXP(XP_Ambient);
 };
 

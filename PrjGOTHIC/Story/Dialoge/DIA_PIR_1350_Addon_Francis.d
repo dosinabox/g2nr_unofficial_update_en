@@ -16,7 +16,7 @@ instance DIA_Addon_Francis_First(C_Info)
 	nr = 1;
 	condition = DIA_Addon_Francis_First_Condition;
 	information = DIA_Addon_Francis_First_Info;
-	description = "Это твоя хижина?";
+	description = "Is this your hut?";
 };
 
 
@@ -30,8 +30,8 @@ func int DIA_Addon_Francis_First_Condition()
 
 func void DIA_Addon_Francis_First_Info()
 {
-	AI_Output(other,self,"DIA_Addon_Francis_GregsHut_15_00");	//Это твоя хижина?
-	AI_Output(self,other,"DIA_Addon_Francis_GregsHut_13_01");	//Нет, она принадлежит Грегу.
+	AI_Output(other,self,"DIA_Addon_Francis_GregsHut_15_00");	//Is this your hut?
+	AI_Output(self,other,"DIA_Addon_Francis_GregsHut_13_01");	//No, it belongs to Greg.
 	Knows_GregsHut = TRUE;
 };
 
@@ -42,7 +42,7 @@ instance DIA_Addon_Francis_LetMeIn(C_Info)
 	nr = 2;
 	condition = DIA_Addon_Francis_LetMeIn_Condition;
 	information = DIA_Addon_Francis_LetMeIn_Info;
-	description = "Я должен попасть в хижину Грега.";
+	description = "I must get into Greg's hut.";
 };
 
 
@@ -59,10 +59,10 @@ func int DIA_Addon_Francis_LetMeIn_Condition()
 
 func void DIA_Addon_Francis_LetMeIn_Info()
 {
-	AI_Output(other,self,"DIA_Addon_Francis_LetMeIn_15_00");	//Я должен попасть в хижину Грега.
-	AI_Output(self,other,"DIA_Addon_Francis_LetMeIn_13_01");	//И думать забудь!
-	AI_Output(self,other,"DIA_Addon_Francis_LetMeIn_13_02");	//Грега сейчас нет. А я запер дверь, чтобы его не ограбили ненароком.
-	AI_Output(self,other,"DIA_Addon_Francis_LetMeIn_13_03");	//Так что лучше не лезь, а то пожалеешь!
+	AI_Output(other,self,"DIA_Addon_Francis_LetMeIn_15_00");	//I must get into Greg's hut.
+	AI_Output(self,other,"DIA_Addon_Francis_LetMeIn_13_01");	//Forget it!
+	AI_Output(self,other,"DIA_Addon_Francis_LetMeIn_13_02");	//Greg's not there. And I've locked the door and see to it that nobody sneaks around here to do a little looting.
+	AI_Output(self,other,"DIA_Addon_Francis_LetMeIn_13_03");	//So make yourself scarce, or I'll let you have it!
 };
 
 
@@ -72,7 +72,7 @@ instance DIA_Addon_Francis_AboutGreg(C_Info)
 	nr = 3;
 	condition = DIA_Addon_Francis_AboutGreg_Condition;
 	information = DIA_Addon_Francis_AboutGreg_Info;
-	description = "Грег - твой начальник?";
+	description = "Greg is your boss?";
 };
 
 
@@ -86,18 +86,18 @@ func int DIA_Addon_Francis_AboutGreg_Condition()
 
 func void DIA_Addon_Francis_AboutGreg_Info()
 {
-	AI_Output(other,self,"DIA_Addon_Francis_AboutGreg_15_00");	//Грег - твой начальник?
-	AI_Output(self,other,"DIA_Addon_Francis_AboutGreg_13_01");	//Только не пытайся мне сказать, что ты его знаешь!
-	AI_Output(self,other,"DIA_Addon_Francis_AboutGreg_13_02");	//Любой моряк... да что там, даже последняя сухопутная крыса знает ужасного капитана Грега!
+	AI_Output(other,self,"DIA_Addon_Francis_AboutGreg_15_00");	//Greg is your boss?
+	AI_Output(self,other,"DIA_Addon_Francis_AboutGreg_13_01");	//Now don't try and tell me that you know him!
+	AI_Output(self,other,"DIA_Addon_Francis_AboutGreg_13_02");	//Any sailor - even any cursed landlubber on this island - knows the terrible Cap'n Greg!
 	if(GregIsBack == FALSE)
 	{
-		AI_Output(self,other,"DIA_Addon_Francis_AboutGreg_13_03");	//(высокомерно) А он оставил за главного МЕНЯ!
-		AI_Output(self,other,"DIA_Addon_Francis_AboutGreg_13_04");	//Я должен заставлять этих лентяев исполнять его приказы!
-		AI_Output(self,other,"DIA_Addon_Francis_AboutGreg_13_05");	//Некоторые думают, что теперь, пока капитана нет, они могут делать все, что им заблагорассудится.
-		AI_Output(self,other,"DIA_Addon_Francis_AboutGreg_13_06");	//Они ОЧЕНЬ удивятся, когда Грег вернется.
-		AI_Output(self,other,"DIA_Addon_Francis_AboutGreg_13_07");	//Я ему все расскажу о том, что здесь происходило, понятно?
-		AI_Output(self,other,"DIA_Addon_Francis_AboutGreg_13_08");	//Я также расскажу ему о тех, кто пытался проникнуть в его жилище.
-		AI_Output(self,other,"DIA_Addon_Francis_AboutGreg_13_09");	//Поэтому проваливай, или у тебя будут большие неприятности.
+		AI_Output(self,other,"DIA_Addon_Francis_AboutGreg_13_03");	//(snootily) And he left ME in command!
+		AI_Output(self,other,"DIA_Addon_Francis_AboutGreg_13_04");	//I'm responsible for making those lazy bums do what he commanded!
+		AI_Output(self,other,"DIA_Addon_Francis_AboutGreg_13_05");	//Some of the boys may think they can do whatever they bloody well want now that the Captain's not here.
+		AI_Output(self,other,"DIA_Addon_Francis_AboutGreg_13_06");	//Won't THEY be surprised when Greg comes back.
+		AI_Output(self,other,"DIA_Addon_Francis_AboutGreg_13_07");	//I'll tell him everything that's been going on here, got it?
+		AI_Output(self,other,"DIA_Addon_Francis_AboutGreg_13_08");	//Including who's been trying to get into his hut.
+		AI_Output(self,other,"DIA_Addon_Francis_AboutGreg_13_09");	//So make yourself scarce, or you'll be in a load of trouble.
 	};
 };
 
@@ -111,7 +111,7 @@ instance DIA_Addon_Francis_Key(C_Info)
 	condition = DIA_Addon_Francis_Key_Condition;
 	information = DIA_Addon_Francis_Key_Info;
 	permanent = TRUE;
-	description = "Отдай мне ключ от хижины Грега!";
+	description = "Give me the key to Greg's hut!";
 };
 
 
@@ -128,12 +128,12 @@ func int DIA_Addon_Francis_Key_Condition()
 
 func void DIA_Addon_Francis_Key_Info()
 {
-	AI_Output(other,self,"DIA_Addon_Francis_Key_15_00");	//Отдай мне ключ от хижины Грега!
-	AI_Output(self,other,"DIA_Addon_Francis_Key_13_01");	//Должно быть, ты шутишь!
+	AI_Output(other,self,"DIA_Addon_Francis_Key_15_00");	//Give me the key to Greg's hut!
+	AI_Output(self,other,"DIA_Addon_Francis_Key_13_01");	//You must be joking!
 	Info_ClearChoices(DIA_Addon_Francis_Key);
-	Info_AddChoice(DIA_Addon_Francis_Key,"Я подумаю над этим.",DIA_Addon_Francis_Key_BACK);
-	Info_AddChoice(DIA_Addon_Francis_Key,"Я дам тебе 2000 золотых!",DIA_Addon_Francis_Key_2000Gold);
-	Info_AddChoice(DIA_Addon_Francis_Key,"Я дам тебе 1000 золотых!",DIA_Addon_Francis_Key_1000Gold);
+	Info_AddChoice(DIA_Addon_Francis_Key,"I'll think about it...",DIA_Addon_Francis_Key_BACK);
+	Info_AddChoice(DIA_Addon_Francis_Key,"I'll give you 2000 gold pieces!",DIA_Addon_Francis_Key_2000Gold);
+	Info_AddChoice(DIA_Addon_Francis_Key,"I'll give you 1000 gold pieces!",DIA_Addon_Francis_Key_1000Gold);
 };
 
 func void DIA_Addon_Francis_Key_BACK()
@@ -144,28 +144,28 @@ func void DIA_Addon_Francis_Key_BACK()
 
 func void DIA_Addon_Francis_Key_1000Gold()
 {
-	AI_Output(other,self,"DIA_Addon_Francis_Key_1000Gold_15_00");	//Я дам тебе 1000 золотых!
-	AI_Output(self,other,"DIA_Addon_Francis_Key_1000Gold_13_01");	//Боюсь, что для предательства капитана этого недостаточно.
-	AI_Output(self,other,"DIA_Addon_Francis_Key_1000Gold_13_02");	//Следи за словами, или у тебя будут неприятности!
+	AI_Output(other,self,"DIA_Addon_Francis_Key_1000Gold_15_00");	//I'll give you 1000 gold pieces!
+	AI_Output(self,other,"DIA_Addon_Francis_Key_1000Gold_13_01");	//That's not quite enough to make me betray my Captain, I'm afraid.
+	AI_Output(self,other,"DIA_Addon_Francis_Key_1000Gold_13_02");	//Be careful what you say, or I'll have your hide!
 };
 
 func void DIA_Addon_Francis_Key_2000Gold()
 {
-	AI_Output(other,self,"DIA_Addon_Francis_Key_2000Gold_15_00");	//Я дам тебе 2000 золотых!
+	AI_Output(other,self,"DIA_Addon_Francis_Key_2000Gold_15_00");	//I'll give you 2000 gold pieces!
 	if(Npc_HasItems(other,ItMi_Gold) >= 2000)
 	{
-		AI_Output(self,other,"DIA_Addon_Francis_Key_2000Gold_13_01");	//Слушай, ты просишь меня устроить бунт на корабле.
-		AI_Output(self,other,"DIA_Addon_Francis_Key_2000Gold_13_02");	//(самому себе) Хотя, с другой стороны...
-		AI_Output(self,other,"DIA_Addon_Francis_Key_2000Gold_13_03");	//Ну ладно, давай деньги. В конце концов, мы никому не скажем.
-		AI_Output(self,other,"DIA_Addon_Francis_Key_2000Gold_13_04");	//Вот ключ!
-		AI_Output(self,other,"DIA_Addon_Francis_Key_2000Gold_13_05");	//Быстрее, пока Грег не вернулся. И не смей никому рассказывать об этом, понял?!
+		AI_Output(self,other,"DIA_Addon_Francis_Key_2000Gold_13_01");	//Boy, what you're asking for is mutiny.
+		AI_Output(self,other,"DIA_Addon_Francis_Key_2000Gold_13_02");	//(to himself) But, on second thought...
+		AI_Output(self,other,"DIA_Addon_Francis_Key_2000Gold_13_03");	//Oh well, give it here. No-one needs to know.
+		AI_Output(self,other,"DIA_Addon_Francis_Key_2000Gold_13_04");	//Here's the key!
+		AI_Output(self,other,"DIA_Addon_Francis_Key_2000Gold_13_05");	//But hurry up before Greg comes back. And not a word to the others, understood?!
 		B_GiveInvItems(other,self,ItMi_Gold,2000);
 		B_GiveInvItems(self,other,ItKe_Greg_Addon_MIS,1);
 		Francis_bezahlt = TRUE;
 	}
 	else
 	{
-		AI_Output(self,other,"DIA_Addon_FrancisNotEnoughGold_13_05");	//(смеется) Ха! Готов поспорить, у тебя столько нет!
+		AI_Output(self,other,"DIA_Addon_FrancisNotEnoughGold_13_05");	//(laughs) Ha! I bet you don't have that much!
 	};
 	Info_ClearChoices(DIA_Addon_Francis_Key);
 };
@@ -178,7 +178,7 @@ instance DIA_Addon_Francis_AufsMaul(C_Info)
 	condition = DIA_Addon_Francis_AufsMaul_Condition;
 	information = DIA_Addon_Francis_AufsMaul_Info;
 	permanent = TRUE;
-	description = "Что ж, тогда посмотрим, как ты собираешься меня остановить.";
+	description = "Well, then, let's see what you've got.";
 };
 
 
@@ -195,9 +195,9 @@ func int DIA_Addon_Francis_AufsMaul_Condition()
 
 func void DIA_Addon_Francis_AufsMaul_Info()
 {
-	AI_Output(other,self,"DIA_Addon_Francis_AufsMaul_15_00");	//Что ж, тогда посмотрим, как ты собираешься меня остановить.
-	AI_Output(self,other,"DIA_Addon_Francis_AufsMaul_13_01");	//(пронзительно) Что? Здесь я капитан!
-	AI_Output(self,other,"DIA_Addon_Francis_AufsMaul_13_02");	//Ах ты, крыса сухопутная, я научу тебя проявлять уважение!
+	AI_Output(other,self,"DIA_Addon_Francis_AufsMaul_15_00");	//Well, then, let's see what you've got.
+	AI_Output(self,other,"DIA_Addon_Francis_AufsMaul_13_01");	//(shrilly) What? I'm the Captain here!
+	AI_Output(self,other,"DIA_Addon_Francis_AufsMaul_13_02");	//I'll teach you respect, you landlubber!
 	AI_StopProcessInfos(self);
 	B_Attack(self,other,AR_NONE,1);
 };
@@ -210,7 +210,7 @@ instance DIA_Addon_Francis_Buch(C_Info)
 	condition = DIA_Addon_Francis_Buch_Condition;
 	information = DIA_Addon_Francis_Buch_Info;
 	permanent = TRUE;
-	description = "Я нашел твое укрытие. Твои деньги и бухгалтерскую книгу.";
+	description = "I found your cache...";
 };
 
 
@@ -227,38 +227,38 @@ func int DIA_Addon_Francis_Buch_Condition()
 
 func void DIA_Addon_Francis_Buch_Info()
 {
-	AI_Output(other,self,"DIA_Addon_Francis_Key_Business_15_03");	//Я нашел твое укрытие. Твои деньги и бухгалтерскую книгу. Это же твоя книга, не так ли?
-	AI_Output(self,other,"DIA_Addon_Francis_Buch_13_01");	//Эээ... Никогда раньше не видел этой книги.
-	AI_Output(self,other,"DIA_Addon_Francis_Buch_13_02");	//И... эээ... даже ЕСЛИ БЫ это была моя книга...
-	AI_Output(self,other,"DIA_Addon_Francis_Buch_13_03");	//Ты же не думаешь, что парни поверят ТЕБЕ, не так ли?
-	AI_Output(other,self,"DIA_Addon_Francis_Key_Business_15_01");	//Ты обманул их и лишил законной добычи.
-	AI_Output(self,other,"DIA_Addon_Francis_Buch_13_04");	//Эээ... подожди немного...
+	AI_Output(other,self,"DIA_Addon_Francis_Key_Business_15_03");	//I found your hiding-place. Your treasure and your paybook. This is your book, isn't it?
+	AI_Output(self,other,"DIA_Addon_Francis_Buch_13_01");	//Er... I've never seen this book before.
+	AI_Output(self,other,"DIA_Addon_Francis_Buch_13_02");	//And... Er... even IF this were my book...
+	AI_Output(self,other,"DIA_Addon_Francis_Buch_13_03");	//You don't REALLY believe the lads will buy YOUR story based on a few yellowed pages, do you?
+	AI_Output(other,self,"DIA_Addon_Francis_Key_Business_15_01");	//You cheated them all out of their shares.
+	AI_Output(self,other,"DIA_Addon_Francis_Buch_13_04");	//Er... wait a minute...
 	if(Npc_HasItems(self,ItKe_Greg_Addon_MIS))
 	{
 		if(Npc_KnowsInfo(other,DIA_Addon_Francis_LetMeIn))
 		{
-			AI_Output(self,other,"DIA_Addon_Francis_Buch_13_05");	//(заискивающе) Тебе же нужен был ключ от хижины Грега, не так ли?
+			AI_Output(self,other,"DIA_Addon_Francis_Buch_13_05");	//(slimily) You wanted the key to Greg's hut, didn't you?
 		};
-		AI_Output(self,other,"DIA_Addon_Francis_Buch_13_06");	//Я ДАМ ТЕБЕ этот ключ!
-		AI_Output(self,other,"DIA_Addon_Francis_Buch_13_07");	//Там внутри много ценного...
-		AI_Output(self,other,"DIA_Addon_Francis_Buch_13_08");	//(нервно) Но ты должен отдать мне книгу и держать свой рот на замке, идет?
+		AI_Output(self,other,"DIA_Addon_Francis_Buch_13_06");	//I'll GIVE you the key to Greg's hut!
+		AI_Output(self,other,"DIA_Addon_Francis_Buch_13_07");	//There's plenty of valuable stuff in there...
+		AI_Output(self,other,"DIA_Addon_Francis_Buch_13_08");	//(nervously) But you'll give me the book and keep your trap shut, right?
 		B_GiveInvItems(self,other,ItKe_Greg_Addon_MIS,1);
 	}
 	else
 	{
-		AI_Output(self,other,"DIA_Addon_Francis_Buch_13_09");	//Не делай глупостей!
+		AI_Output(self,other,"DIA_Addon_Francis_Buch_13_09");	//Just don't do anything stupid!
 		if((Francis_bezahlt == TRUE) && (Npc_HasItems(self,ItMi_Gold) >= 2000))
 		{
-			AI_Output(self,other,"DIA_Addon_Francis_Buch_13_10");	//Вот твои 2000 золотых.
-			AI_Output(self,other,"DIA_Addon_Francis_Buch_13_11");	//А от себя я добавлю еще 500 золотых.
+			AI_Output(self,other,"DIA_Addon_Francis_Buch_13_10");	//Here's your 2000 pieces of gold!
+			AI_Output(self,other,"DIA_Addon_Francis_Buch_13_11");	//And I'll add another 500.
 			B_GiveInvItems(self,other,ItMi_Gold,2500);
 		}
 		else
 		{
-			AI_Output(self,other,"DIA_Addon_Francis_Buch_13_12");	//Вот, держи 500 золотых!
+			AI_Output(self,other,"DIA_Addon_Francis_Buch_13_12");	//Here's 500 gold pieces!
 			B_GiveInvItems(self,other,ItMi_Gold,500);
 		};
-		AI_Output(self,other,"DIA_Addon_Francis_Buch_13_13");	//(торопливо) А теперь давай мне сюда эту штуку...
+		AI_Output(self,other,"DIA_Addon_Francis_Buch_13_13");	//(hastily) And now give me that thing...
 	};
 	B_GiveInvItems(other,self,ItWr_Addon_FrancisAbrechnung_MIS,1);
 	Npc_RemoveInvItem(self,ItWr_Addon_FrancisAbrechnung_MIS);
@@ -297,9 +297,9 @@ func void DIA_Francis_Ausgeschissen_Info()
 	{
 		if(!Npc_IsDead(Greg))
 		{
-			AI_Output(self,other,"DIA_Addon_Francis_Ausgeschissen_13_00");	//(гневно) Благодаря тебе Грег заставил меня пилить дрова до тех пор, пока на острове не останется ни одного дерева.
+			AI_Output(self,other,"DIA_Addon_Francis_Ausgeschissen_13_00");	//(furious) Thanks to you, Greg is making me saw planks now until there's no wood left on the island.
 		};
-		AI_Output(self,other,"DIA_Addon_Francis_Ausgeschissen_13_01");	//Оставь меня в покое!
+		AI_Output(self,other,"DIA_Addon_Francis_Ausgeschissen_13_01");	//Just leave me alone!
 		if(Npc_HasItems(other,ItWr_Addon_FrancisAbrechnung_MIS) && (Francis_HasProof == TRUE))
 		{
 			DIA_Common_NotSoFastMyFriend();

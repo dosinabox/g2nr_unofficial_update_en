@@ -16,7 +16,7 @@ instance DIA_Dar_Hallo(C_Info)
 	nr = 1;
 	condition = DIA_Dar_Hallo_Condition;
 	information = DIA_Dar_Hallo_Info;
-	description = "Что ты куришь?";
+	description = "What are you smoking there?";
 };
 
 
@@ -27,29 +27,29 @@ func int DIA_Dar_Hallo_Condition()
 
 func void DIA_Dar_Hallo_Info()
 {
-	AI_Output(other,self,"DIA_Dar_Hallo_15_00");	//Что ты куришь?
-	AI_Output(self,other,"DIA_Dar_Hallo_03_01");	//Хочешь затянуться?
+	AI_Output(other,self,"DIA_Dar_Hallo_15_00");	//What are you smoking there?
+	AI_Output(self,other,"DIA_Dar_Hallo_03_01");	//Want a toke?
 	Info_ClearChoices(DIA_Dar_Hallo);
-	Info_AddChoice(DIA_Dar_Hallo,"Нет.",DIA_Dar_Hallo_Nein);
-	Info_AddChoice(DIA_Dar_Hallo,"Конечно.",DIA_Dar_Hallo_Ja);
+	Info_AddChoice(DIA_Dar_Hallo,"No.",DIA_Dar_Hallo_Nein);
+	Info_AddChoice(DIA_Dar_Hallo,"Sure.",DIA_Dar_Hallo_Ja);
 };
 
 func void DIA_Dar_Hallo_Ja()
 {
-	AI_Output(other,self,"DIA_Dar_Hallo_Ja_15_00");	//Конечно.
+	AI_Output(other,self,"DIA_Dar_Hallo_Ja_15_00");	//Sure.
 	B_GiveInvItems(self,other,ItMi_Joint,1);
 	B_UseItem(other,ItMi_Joint);
-	AI_Output(self,other,"DIA_Dar_Hallo_Ja_03_01");	//Неплохо, да?
-	AI_Output(other,self,"DIA_Dar_Hallo_Ja_15_02");	//Где ты взял эту траву?
+	AI_Output(self,other,"DIA_Dar_Hallo_Ja_03_01");	//Not bad, eh?
+	AI_Output(other,self,"DIA_Dar_Hallo_Ja_15_02");	//Where did you get the stuff?
 	CreateInvItem(self,ItMi_Joint);
 	B_UseItem(self,ItMi_Joint);
-	AI_Output(self,other,"DIA_Dar_Hallo_Ja_03_03");	//(усмехается) У меня свои источники.
+	AI_Output(self,other,"DIA_Dar_Hallo_Ja_03_03");	//(grins) I have my sources.
 	Info_ClearChoices(DIA_Dar_Hallo);
 };
 
 func void DIA_Dar_Hallo_Nein()
 {
-	AI_Output(other,self,"DIA_Dar_Hallo_Nein_15_00");	//Нет.
+	AI_Output(other,self,"DIA_Dar_Hallo_Nein_15_00");	//No.
 	Info_ClearChoices(DIA_Dar_Hallo);
 };
 
@@ -63,7 +63,7 @@ instance DIA_Dar_PERM(C_Info)
 	condition = DIA_Dar_PERM_Condition;
 	information = DIA_Dar_PERM_Info;
 	permanent = TRUE;
-	description = "Ты что-нибудь делаешь еще, кроме как куришь?";
+	description = "Do you do anything besides smoke?";
 };
 
 
@@ -77,22 +77,22 @@ func int DIA_Dar_PERM_Condition()
 
 func void DIA_Dar_PERM_Info()
 {
-	AI_Output(other,self,"DIA_Dar_PERM_15_00");	//Ты что-нибудь делаешь еще, кроме как куришь?
+	AI_Output(other,self,"DIA_Dar_PERM_15_00");	//Do you do anything besides smoke?
 	if((Dar_LostAgainstCipher == TRUE) && (Dar_Einmal == FALSE))
 	{
-		AI_Output(self,other,"DIA_Dar_PERM_03_01");	//(саркастически) Иногда я позволяю всяким мстительным болотным наркоманам задать мне взбучку...
+		AI_Output(self,other,"DIA_Dar_PERM_03_01");	//(sarcastic) Sometimes I let some vengeful swampweed junkies beat me up..
 		Dar_Einmal = TRUE;
 	}
 	else
 	{
-		AI_Output(self,other,"DIA_Dar_PERM_03_02");	//Сейчас нет.
+		AI_Output(self,other,"DIA_Dar_PERM_03_02");	//Not at the moment.
 	};
 };
 
 
 func void B_Dar_NoVote()
 {
-	AI_Output(self,other,"DIA_Dar_Kameradenschwein_03_01");	//Я ни за что не проголосую за тебя.
+	AI_Output(self,other,"DIA_Dar_Kameradenschwein_03_01");	//Like hell will I vote for you.
 	SCKnowsSLDVotes = TRUE;
 };
 
@@ -102,7 +102,7 @@ instance DIA_Dar_WannaJoin(C_Info)
 	nr = 3;
 	condition = DIA_Dar_WannaJoin_Condition;
 	information = DIA_Dar_WannaJoin_Info;
-	description = "Я хочу присоединиться к наемникам. Ты не возражаешь?";
+	description = "I want to join the mercenaries. Do you mind?";
 };
 
 
@@ -116,10 +116,10 @@ func int DIA_Dar_WannaJoin_Condition()
 
 func void DIA_Dar_WannaJoin_Info()
 {
-	AI_Output(other,self,"DIA_Dar_WannaJoin_15_00");	//Я хочу присоединиться к наемникам. Ты не возражаешь?
+	AI_Output(other,self,"DIA_Dar_WannaJoin_15_00");	//I want to join the mercenaries. Do you mind?
 	if(!Npc_KnowsInfo(other,DIA_Cipher_DarDieb))
 	{
-		AI_Output(self,other,"DIA_Dar_WannaJoin_03_01");	//Мне все равно.
+		AI_Output(self,other,"DIA_Dar_WannaJoin_03_01");	//Who cares.
 	}
 	else
 	{
@@ -135,7 +135,7 @@ instance DIA_Dar_DuDieb(C_Info)
 	nr = 4;
 	condition = DIA_Dar_DuDieb_Condition;
 	information = DIA_Dar_DuDieb_Info;
-	description = "Сифер сказал мне, что кто-то украл у него тюк болотной травы...";
+	description = "Cipher told me that someone stole a package of swampweed from him...";
 };
 
 
@@ -149,10 +149,10 @@ func int DIA_Dar_DuDieb_Condition()
 
 func void DIA_Dar_DuDieb_Info()
 {
-	AI_Output(other,self,"DIA_Dar_DuDieb_15_00");	//Сифер сказал мне, что кто-то украл у него тюк болотной травы...
-	AI_Output(self,other,"DIA_Dar_DuDieb_03_01");	//(смеется идиотским приглушенным смехом)
-	AI_Output(other,self,"DIA_Dar_DuDieb_15_02");	//Ты ничего не знаешь об этом?
-	AI_Output(self,other,"DIA_Dar_DuDieb_03_03");	//(очень коротко) Нет.
+	AI_Output(other,self,"DIA_Dar_DuDieb_15_00");	//Cipher told me that someone stole a package of swampweed from him ...
+	AI_Output(self,other,"DIA_Dar_DuDieb_03_01");	//(laughs subdued and moronically)
+	AI_Output(other,self,"DIA_Dar_DuDieb_15_02");	//Would you know anything about that?
+	AI_Output(self,other,"DIA_Dar_DuDieb_03_03");	//(very short) No.
 };
 
 
@@ -163,7 +163,7 @@ instance DIA_Dar_WoPaket(C_Info)
 	condition = DIA_Dar_WoPaket_Condition;
 	information = DIA_Dar_WoPaket_Info;
 	permanent = TRUE;
-	description = "Где тюк?";
+	description = "Where's the package?";
 };
 
 
@@ -177,20 +177,20 @@ func int DIA_Dar_WoPaket_Condition()
 
 func void DIA_Dar_WoPaket_Info()
 {
-	AI_Output(other,self,"DIA_Dar_WoPaket_15_00");	//(угрожающе) Где тюк?
+	AI_Output(other,self,"DIA_Dar_WoPaket_15_00");	//(threatens) Where's the package?
 	if(self.aivar[AIV_LastFightAgainstPlayer] == FIGHT_LOST)
 	{
-		AI_Output(self,other,"DIA_Dar_WoPaket_03_01");	//Хорошо, хорошо, хорошо. Я продал его какому-то идиоту в городе.
-		AI_Output(self,other,"DIA_Dar_WoPaket_03_02");	//Это было в гавани. Я не помню, как он выглядел.
-		AI_Output(other,self,"DIA_Dar_WoPaket_15_03");	//Может, тебе нужна еще одна хорошая встряска?
-		AI_Output(self,other,"DIA_Dar_WoPaket_03_04");	//Если честно, я был обкуренный в хлам. Я совершенно не представляю, как этот парень выглядел.
-		AI_Output(self,other,"DIA_Dar_WoPaket_03_05");	//Это было в гавани около кораблестроителей. Это все, что я помню.
+		AI_Output(self,other,"DIA_Dar_WoPaket_03_01");	//Okay, okay, okay. I sold it to some bum in town.
+		AI_Output(self,other,"DIA_Dar_WoPaket_03_02");	//It was at the harbor. I can't remember what he looked like.
+		AI_Output(other,self,"DIA_Dar_WoPaket_15_03");	//Could it be that you need another thrashing?
+		AI_Output(self,other,"DIA_Dar_WoPaket_03_04");	//Honest, man, I was totally stoned. I don't have the slightest idea what the guy looked like.
+		AI_Output(self,other,"DIA_Dar_WoPaket_03_05");	//It was at the harbor near the boat-builders'. That's all I can remember.
 		B_LogEntry(TOPIC_CipherPaket,"Дар признал, что украл тюк с травой. Он продал ее в портовом квартале Хориниса, около кораблестроителей.");
 		Dar_Dieb = TRUE;
 	}
 	else
 	{
-		AI_Output(self,other,"DIA_Dar_WoPaket_03_06");	//Что я могу знать?
+		AI_Output(self,other,"DIA_Dar_WoPaket_03_06");	//What do I know?
 	};
 };
 
@@ -201,7 +201,7 @@ instance DIA_Dar_AufsMaul(C_Info)
 	nr = 5;
 	condition = DIA_Dar_AufsMaul_Condition;
 	information = DIA_Dar_AufsMaul_Info;
-	description = "Я вышибу эту информацию из тебя!";
+	description = "I'll knock it out of you!";
 };
 
 
@@ -215,10 +215,10 @@ func int DIA_Dar_AufsMaul_Condition()
 
 func void DIA_Dar_AufsMaul_Info()
 {
-	AI_Output(other,self,"DIA_Dar_AufsMaul_15_00");	//Я вышибу эту информацию из тебя!
-	AI_Output(self,other,"DIA_Dar_AufsMaul_03_01");	//Расслабься. Я слишком обкурился, чтобы драться с тобой!
+	AI_Output(other,self,"DIA_Dar_AufsMaul_15_00");	//I'll knock it out of you!
+	AI_Output(self,other,"DIA_Dar_AufsMaul_03_01");	//Relax. I'm way too stoned to fight with you!
 	B_GiveInvItems(self,other,ItMi_Joint,1);
-	AI_Output(self,other,"DIA_Dar_AufsMaul_03_02");	//Вот, затянись!
+	AI_Output(self,other,"DIA_Dar_AufsMaul_03_02");	//Here, first take a big toke!
 };
 
 
@@ -242,7 +242,7 @@ func int DIA_Dar_Kameradenschwein_Condition()
 
 func void DIA_Dar_Kameradenschwein_Info()
 {
-	AI_Output(self,other,"DIA_Dar_Kameradenschwein_03_00");	//Трепач! Ты сказал Сиферу, что я взял его траву!
+	AI_Output(self,other,"DIA_Dar_Kameradenschwein_03_00");	//Blabbermouth! You told Cipher I took his weed!
 	if(Npc_KnowsInfo(other,DIA_Dar_WannaJoin) && (other.guild == GIL_NONE))
 	{
 		B_Dar_NoVote();
@@ -302,7 +302,7 @@ instance DIA_Dar_ORCRING(C_Info)
 	nr = 4;
 	condition = DIA_Dar_ORCRING_Condition;
 	information = DIA_Dar_ORCRING_Info;
-	description = "Похоже, часть наемников исчезла.";
+	description = "There seem to be some mercenaries missing here.";
 };
 
 
@@ -316,50 +316,50 @@ func int DIA_Dar_ORCRING_Condition()
 
 func void DIA_Dar_ORCRING_Info()
 {
-	AI_Output(other,self,"DIA_Dar_ORCRING_15_00");	//Похоже, часть наемников исчезла.
-	AI_Output(self,other,"DIA_Dar_ORCRING_03_01");	//Конечно. Это так. Сильвио сейчас очень далеко, и он увел с собой половину людей.
-	AI_Output(self,other,"DIA_Dar_ORCRING_03_02");	//Мне плевать. У меня будет больше шансов показать себя и заслужить уважение Ли. Для этого нужно сделать что-нибудь громкое.
-	AI_Output(self,other,"DIA_Dar_ORCRING_03_03");	//Если я смогу принести доказательство, что действительно крутой парень, возможно, я даже смогу стать одним из телохранителей Ли.
+	AI_Output(other,self,"DIA_Dar_ORCRING_15_00");	//There seem to be some mercenaries missing here.
+	AI_Output(self,other,"DIA_Dar_ORCRING_03_01");	//Sure. That's true. Sylvio is miles away, and he took half the crew with him.
+	AI_Output(self,other,"DIA_Dar_ORCRING_03_02");	//Who cares. I've got a better chance of becoming someone with Lee's boys. All I need is a bang.
+	AI_Output(self,other,"DIA_Dar_ORCRING_03_03");	//If I could bring proof that I'm a real tough guy, maybe I could even become one of Lee's bodyguards.
 	Info_ClearChoices(DIA_Dar_ORCRING);
-	Info_AddChoice(DIA_Dar_ORCRING,"Меня это не интересует.",DIA_Dar_ORCRING_no);
-	Info_AddChoice(DIA_Dar_ORCRING,"Крутой парень? Ты?",DIA_Dar_ORCRING_necken);
+	Info_AddChoice(DIA_Dar_ORCRING,"That doesn't concern me.",DIA_Dar_ORCRING_no);
+	Info_AddChoice(DIA_Dar_ORCRING,"Tough guy? You?",DIA_Dar_ORCRING_necken);
 	if((other.guild == GIL_SLD) || (other.guild == GIL_DJG) || (other.guild == GIL_KDF))
 	{
-		Info_AddChoice(DIA_Dar_ORCRING,"Как это должно выглядеть?",DIA_Dar_ORCRING_wie);
+		Info_AddChoice(DIA_Dar_ORCRING,"What would that look like?",DIA_Dar_ORCRING_wie);
 	};
 };
 
 func void DIA_Dar_ORCRING_necken()
 {
-	AI_Output(other,self,"DIA_Dar_ORCRING_necken_15_00");	//Крутой парень? Ты?
-	AI_Output(self,other,"DIA_Dar_ORCRING_necken_03_01");	//(злобно) Ох, ладно, заткнись. Ты-то вообще кто такой?
+	AI_Output(other,self,"DIA_Dar_ORCRING_necken_15_00");	//Tough guy? You?
+	AI_Output(self,other,"DIA_Dar_ORCRING_necken_03_01");	//(angry) Oh, come on, shut up. Who are you anyway?
 	if((other.guild == GIL_MIL) || (other.guild == GIL_PAL))
 	{
-		AI_Output(self,other,"DIA_Dar_ORCRING_necken_03_02");	//Какой-то надутый простофиля из города. Тебе вообще ничего не светит.
-		AI_Output(self,other,"DIA_Dar_ORCRING_necken_03_05");	//И даже, если подумать, раскроить твой череп - именно то, что мне нужно, чтобы заслужить уважение Ли и его парней.
+		AI_Output(self,other,"DIA_Dar_ORCRING_necken_03_02");	//Some puffed-up nitwit from the city. You dorks got nothing going for you.
+		AI_Output(self,other,"DIA_Dar_ORCRING_necken_03_05");	//Now that I think about it, splitting your skull is exactly what would get me a lot of respect with Lee's boys.
 		Info_ClearChoices(DIA_Dar_ORCRING);
-		Info_AddChoice(DIA_Dar_ORCRING,"У меня нет времени на эту чушь.",DIA_Dar_ORCRING_necken_no);
-		Info_AddChoice(DIA_Dar_ORCRING,"Ладно. Попробуй.",DIA_Dar_ORCRING_necken_schlagen);
+		Info_AddChoice(DIA_Dar_ORCRING,"I've got no time for this kind of bullshit.",DIA_Dar_ORCRING_necken_no);
+		Info_AddChoice(DIA_Dar_ORCRING,"OK. Just try it.",DIA_Dar_ORCRING_necken_schlagen);
 	}
 	else
 	{
 		if((other.guild == GIL_SLD) || (other.guild == GIL_DJG))
 		{
-			AI_Output(self,other,"DIA_Dar_ORCRING_necken_03_03");	//Ты здесь всего пару дней и уже задрал нос выше облаков.
+			AI_Output(self,other,"DIA_Dar_ORCRING_necken_03_03");	//You've only been here for a couple of days, and you're spouting off already.
 		}
 		else if(other.guild == GIL_KDF)
 		{
-			AI_Output(self,other,"DIA_Dar_ORCRING_necken_03_04");	//Кого ты хочешь напугать этой своей магической чушью? Только не меня.
+			AI_Output(self,other,"DIA_Dar_ORCRING_necken_03_04");	//Who you trying to scare with your stupid magic bullshit? Not me anyway.
 		};
-		AI_Output(self,other,"DIA_Dar_ORCRING_necken_03_06");	//Ты подожди. Я найду способ произвести впечатление на Ли.
+		AI_Output(self,other,"DIA_Dar_ORCRING_necken_03_06");	//Just you wait. I'll find a way to make an impression on Lee.
 	};
 };
 
 
 func void DIA_Dar_ORCRING_necken_schlagen()
 {
-	AI_Output(other,self,"DIA_Dar_ORCRING_necken_schlagen_15_00");	//Ладно. Попробуй.
-	AI_Output(self,other,"DIA_Dar_ORCRING_necken_schlagen_03_01");	//Ох, я не могу ждать.
+	AI_Output(other,self,"DIA_Dar_ORCRING_necken_schlagen_15_00");	//OK. Just try it.
+	AI_Output(self,other,"DIA_Dar_ORCRING_necken_schlagen_03_01");	//Ooh, I can't wait.
 	Dar_FightAgainstPaladin = TRUE;
 	AI_StopProcessInfos(self);
 	B_Attack(self,other,AR_NONE,1);
@@ -367,28 +367,28 @@ func void DIA_Dar_ORCRING_necken_schlagen()
 
 func void DIA_Dar_ORCRING_necken_no()
 {
-	AI_Output(other,self,"DIA_Dar_ORCRING_necken_no_15_00");	//У меня нет времени на эту чушь.
-	AI_Output(self,other,"DIA_Dar_ORCRING_necken_no_03_01");	//О, да. Ты же рыцарь правосудия, как я мог забыть. Жаль. Я думал, что у тебя больше мужества.
+	AI_Output(other,self,"DIA_Dar_ORCRING_necken_no_15_00");	//I've got no time for this kind of bullshit.
+	AI_Output(self,other,"DIA_Dar_ORCRING_necken_no_03_01");	//Oh, yeah. The shining knight of justice, I forgot. Too bad. I thought you had more guts.
 	AI_StopProcessInfos(self);
 };
 
 func void DIA_Dar_ORCRING_wie()
 {
-	AI_Output(other,self,"DIA_Dar_ORCRING_wie_15_00");	//Как это должно выглядеть?
-	AI_Output(self,other,"DIA_Dar_ORCRING_wie_03_01");	//Я не знаю точно. Какой-нибудь трофей орков вполне подошел бы.
-	AI_Output(self,other,"DIA_Dar_ORCRING_wie_03_02");	//Что-нибудь вроде эмблемы лидера орков, ну или что-то вроде. Знамя, нарукавная нашивка или кольцо, ну, ты понял.
-	AI_Output(self,other,"DIA_Dar_ORCRING_wie_03_03");	//Я не могу произвести впечатление без этого. Это очевидно.
+	AI_Output(other,self,"DIA_Dar_ORCRING_wie_15_00");	//What would that look like?
+	AI_Output(self,other,"DIA_Dar_ORCRING_wie_03_01");	//I don't know exactly. Some kind of orc trophy wouldn't be bad.
+	AI_Output(self,other,"DIA_Dar_ORCRING_wie_03_02");	//Some kind of insignia from the orc leaders or something. A banner, an armband or a ring, or something like that.
+	AI_Output(self,other,"DIA_Dar_ORCRING_wie_03_03");	//I can't make any kind of impression here with much less. That much is obvious.
 	Log_CreateTopic(TOPIC_Dar_BringOrcEliteRing,LOG_MISSION);
 	Log_SetTopicStatus(TOPIC_Dar_BringOrcEliteRing,LOG_RUNNING);
-	B_LogEntry(TOPIC_Dar_BringOrcEliteRing,"Дар хочет стать важной шишкой в рядах наемников. Он хочет заполучить трофей орков. Знамя, нарукавную нашивку, кольцо, или еще что-нибудь.");
+	B_LogEntry(TOPIC_Dar_BringOrcEliteRing,"Dar wants to be a bigshot among the mercenaries. He wants an orc trophy. A banner, an armband, a ring or something.");
 	MIS_Dar_BringOrcEliteRing = LOG_RUNNING;
 	Info_ClearChoices(DIA_Dar_ORCRING);
 };
 
 func void DIA_Dar_ORCRING_no()
 {
-	AI_Output(other,self,"DIA_Dar_ORCRING_no_15_00");	//Меня это не интересует.
-	AI_Output(self,other,"DIA_Dar_ORCRING_no_03_01");	//(злобно) Конечно, нет. Я бы очень удивился, если бы это было не так.
+	AI_Output(other,self,"DIA_Dar_ORCRING_no_15_00");	//That doesn't concern me.
+	AI_Output(self,other,"DIA_Dar_ORCRING_no_03_01");	//(angry) Of course not. I'd have been amazed.
 	Info_ClearChoices(DIA_Dar_ORCRING);
 };
 
@@ -413,8 +413,8 @@ func int DIA_Dar_FIGHTAGAINSTPALOVER_Condition()
 
 func void DIA_Dar_FIGHTAGAINSTPALOVER_Info()
 {
-	AI_Output(self,other,"DIA_Dar_FIGHTAGAINSTPALOVER_03_00");	//Хорошо, я знаю, что Ли не особенно разозлится, если я опять сцеплюсь с тобой.
-	AI_Output(self,other,"DIA_Dar_FIGHTAGAINSTPALOVER_03_01");	//Я не хочу заводить себе здесь врагов. Так что забудем об этом, хорошо?
+	AI_Output(self,other,"DIA_Dar_FIGHTAGAINSTPALOVER_03_00");	//All right, I know Lee won't exactly be thrilled if I get into it again with you.
+	AI_Output(self,other,"DIA_Dar_FIGHTAGAINSTPALOVER_03_01");	//I don't want to make any enemies here. So let's forget the nonsense, okay?
 	B_GivePlayerXP(XP_Ambient);
 	AI_StopProcessInfos(self);
 };
@@ -426,7 +426,7 @@ instance DIA_Dar_BRINGORCELITERING(C_Info)
 	nr = 4;
 	condition = DIA_Dar_BRINGORCELITERING_Condition;
 	information = DIA_Dar_BRINGORCELITERING_Info;
-	description = "Я принес трофей орков, который ты искал.";
+	description = "I've got the orc trophy you were looking for.";
 };
 
 
@@ -443,38 +443,38 @@ func int DIA_Dar_BRINGORCELITERING_Condition()
 
 func void DIA_Dar_BRINGORCELITERING_Info()
 {
-	AI_Output(other,self,"DIA_Dar_BRINGORCELITERING_15_00");	//Я принес трофей орков, который ты искал.
-	AI_Output(self,other,"DIA_Dar_BRINGORCELITERING_03_01");	//Что ты там принес мне?
-	AI_Output(other,self,"DIA_Dar_BRINGORCELITERING_15_02");	//Кольцо предводителя орков.
-	AI_Output(self,other,"DIA_Dar_BRINGORCELITERING_03_03");	//Ух ты, в таком случае... Что ты хочешь за него?
+	AI_Output(other,self,"DIA_Dar_BRINGORCELITERING_15_00");	//I've got the orc trophy you were looking for.
+	AI_Output(self,other,"DIA_Dar_BRINGORCELITERING_03_01");	//What's this you've brought me?
+	AI_Output(other,self,"DIA_Dar_BRINGORCELITERING_15_02");	//The ring of an orcish warlord.
+	AI_Output(self,other,"DIA_Dar_BRINGORCELITERING_03_03");	//Wow, in that case ... What do you want for it?
 	Info_ClearChoices(DIA_Dar_BRINGORCELITERING);
-	Info_AddChoice(DIA_Dar_BRINGORCELITERING,"Что ты можешь предложить мне?",DIA_Dar_BRINGORCELITERING_was);
-	Info_AddChoice(DIA_Dar_BRINGORCELITERING,"Заплати мне золотом.",DIA_Dar_BRINGORCELITERING_geld);
+	Info_AddChoice(DIA_Dar_BRINGORCELITERING,"What can you offer me?",DIA_Dar_BRINGORCELITERING_was);
+	Info_AddChoice(DIA_Dar_BRINGORCELITERING,"Give me some gold.",DIA_Dar_BRINGORCELITERING_geld);
 };
 
 func void DIA_Dar_BRINGORCELITERING_geld()
 {
-	AI_Output(other,self,"DIA_Dar_BRINGORCELITERING_geld_15_00");	//Заплати мне золотом.
+	AI_Output(other,self,"DIA_Dar_BRINGORCELITERING_geld_15_00");	//Give me some gold.
 	if((other.guild == GIL_SLD) || (other.guild == GIL_DJG))
 	{
-		AI_Output(self,other,"DIA_Dar_BRINGORCELITERING_geld_03_01");	//Ммм. 600 золотых монет?
-		AI_Output(other,self,"DIA_Dar_BRINGORCELITERING_geld_15_02");	//Что?
+		AI_Output(self,other,"DIA_Dar_BRINGORCELITERING_geld_03_01");	//Mmh. 600 gold coins?
+		AI_Output(other,self,"DIA_Dar_BRINGORCELITERING_geld_15_02");	//What was that?
 	};
-	AI_Output(self,other,"DIA_Dar_BRINGORCELITERING_geld_03_03");	//Ладно. Я дам тебе 1200 монет.
+	AI_Output(self,other,"DIA_Dar_BRINGORCELITERING_geld_03_03");	//Okay. I'll give you 1200 gold coins for it.
 	if((other.guild == GIL_SLD) || (other.guild == GIL_DJG))
 	{
-		AI_Output(self,other,"DIA_Dar_BRINGORCELITERING_geld_03_04");	//Забирай их или оставь себе это кольцо.
+		AI_Output(self,other,"DIA_Dar_BRINGORCELITERING_geld_03_04");	//Take it or keep the ring.
 	};
 	Info_ClearChoices(DIA_Dar_BRINGORCELITERING);
-	Info_AddChoice(DIA_Dar_BRINGORCELITERING,"Этого недостаточно.",DIA_Dar_BRINGORCELITERING_geld_no);
-	Info_AddChoice(DIA_Dar_BRINGORCELITERING,"Договорились. Держи кольцо.",DIA_Dar_BRINGORCELITERING_geld_ok);
+	Info_AddChoice(DIA_Dar_BRINGORCELITERING,"That's not enough.",DIA_Dar_BRINGORCELITERING_geld_no);
+	Info_AddChoice(DIA_Dar_BRINGORCELITERING,"It's a deal.",DIA_Dar_BRINGORCELITERING_geld_ok);
 };
 
 func void DIA_Dar_BRINGORCELITERING_geld_ok()
 {
-	AI_Output(other,self,"DIA_Dar_BRINGORCELITERING_geld_ok_15_00");	//Договорились. Держи кольцо.
+	AI_Output(other,self,"DIA_Dar_BRINGORCELITERING_geld_ok_15_00");	//It's a deal. Here's the ring.
 	B_GiveInvItems(other,self,ItRi_OrcEliteRing,1);
-	AI_Output(self,other,"DIA_Dar_BRINGORCELITERING_geld_ok_03_01");	//Спасибо. Не терпится услышать, что скажут другие об этом.
+	AI_Output(self,other,"DIA_Dar_BRINGORCELITERING_geld_ok_03_01");	//Thanks. I can't wait to hear what the others will say about it.
 	CreateInvItems(self,ItMi_Gold,1200);
 	B_GiveInvItems(self,other,ItMi_Gold,1200);
 	MIS_Dar_BringOrcEliteRing = LOG_SUCCESS;
@@ -484,8 +484,8 @@ func void DIA_Dar_BRINGORCELITERING_geld_ok()
 
 func void DIA_Dar_BRINGORCELITERING_geld_no()
 {
-	AI_Output(other,self,"DIA_Dar_BRINGORCELITERING_geld_no_15_00");	//Этого недостаточно.
-	AI_Output(self,other,"DIA_Dar_BRINGORCELITERING_geld_no_03_01");	//А я думаю, что это слишком много. Этот бизнес не нравится мне. Не хочу обидеть.
+	AI_Output(other,self,"DIA_Dar_BRINGORCELITERING_geld_no_15_00");	//That's not enough.
+	AI_Output(self,other,"DIA_Dar_BRINGORCELITERING_geld_no_03_01");	//And I think it's too much. This business is too shady for me. No offense.
 	MIS_Dar_BringOrcEliteRing = LOG_OBSOLETE;
 	B_CheckLog();
 	Info_ClearChoices(DIA_Dar_BRINGORCELITERING);
@@ -493,20 +493,20 @@ func void DIA_Dar_BRINGORCELITERING_geld_no()
 
 func void DIA_Dar_BRINGORCELITERING_was()
 {
-	AI_Output(other,self,"DIA_Dar_BRINGORCELITERING_was_15_00");	//Что ты можешь предложить мне?
-	AI_Output(self,other,"DIA_Dar_BRINGORCELITERING_was_03_01");	//Ладно, забирай деньги, либо этот амулет, который я... ну, скажем, приобрел недавно.
-	AI_Output(self,other,"DIA_Dar_BRINGORCELITERING_was_03_02");	//Он повысит твою ловкость. Я сам испытывал его.
+	AI_Output(other,self,"DIA_Dar_BRINGORCELITERING_was_15_00");	//What can you offer me?
+	AI_Output(self,other,"DIA_Dar_BRINGORCELITERING_was_03_01");	//Either take the money, or this amulet that I ... well, let's say, acquired a while ago.
+	AI_Output(self,other,"DIA_Dar_BRINGORCELITERING_was_03_02");	//It improves your dexterity. I've tried it myself.
 	Info_ClearChoices(DIA_Dar_BRINGORCELITERING);
-	Info_AddChoice(DIA_Dar_BRINGORCELITERING,"Заплати мне золотом.",DIA_Dar_BRINGORCELITERING_geld);
-	Info_AddChoice(DIA_Dar_BRINGORCELITERING,"Давай мне амулет.",DIA_Dar_BRINGORCELITERING_was_am);
+	Info_AddChoice(DIA_Dar_BRINGORCELITERING,"Give me some gold.",DIA_Dar_BRINGORCELITERING_geld);
+	Info_AddChoice(DIA_Dar_BRINGORCELITERING,"Give me the amulet.",DIA_Dar_BRINGORCELITERING_was_am);
 };
 
 func void DIA_Dar_BRINGORCELITERING_was_am()
 {
-	AI_Output(other,self,"DIA_Dar_BRINGORCELITERING_was_am_15_00");	//Давай мне амулет.
-	AI_Output(self,other,"DIA_Dar_BRINGORCELITERING_was_am_03_01");	//Конечно. Пусть он доставит тебе радость. Теперь давай мне это кольцо.
+	AI_Output(other,self,"DIA_Dar_BRINGORCELITERING_was_am_15_00");	//Give me the amulet.
+	AI_Output(self,other,"DIA_Dar_BRINGORCELITERING_was_am_03_01");	//Sure thing. Have fun with it. Now gimme that ring.
 	B_GiveInvItems(other,self,ItRi_OrcEliteRing,1);
-	AI_Output(self,other,"DIA_Dar_BRINGORCELITERING_was_am_03_02");	//Теперь я счастлив.
+	AI_Output(self,other,"DIA_Dar_BRINGORCELITERING_was_am_03_02");	//It was a pleasure.
 	CreateInvItems(self,ItAm_Dex_01,1);
 	B_GiveInvItems(self,other,ItAm_Dex_01,1);
 	MIS_Dar_BringOrcEliteRing = LOG_SUCCESS;

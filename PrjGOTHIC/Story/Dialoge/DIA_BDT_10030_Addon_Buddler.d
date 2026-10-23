@@ -17,7 +17,7 @@ instance DIA_Addon_BDT_10030_Buddler_Hi(C_Info)
 	condition = DIA_Addon_10030_Buddler_Hi_Condition;
 	information = DIA_Addon_10030_Buddler_Hi_Info;
 	permanent = TRUE;
-	description = "С тобой все в порядке?";
+	description = "Everything all right with you?";
 };
 
 
@@ -28,15 +28,15 @@ func int DIA_Addon_10030_Buddler_Hi_Condition()
 
 func void DIA_Addon_10030_Buddler_Hi_Info()
 {
-	AI_Output(other,self,"DIA_Addon_BDT_10030_Buddler_Hi_15_00");	//С тобой все в порядке?
+	AI_Output(other,self,"DIA_Addon_BDT_10030_Buddler_Hi_15_00");	//Everything all right with you?
 	if(Sklaven_Flucht == FALSE)
 	{
-		AI_Output(self,other,"DIA_Addon_BDT_10030_Buddler_Hi_08_01");	//Рабы убирают большие глыбы с дороги.
-		AI_Output(self,other,"DIA_Addon_BDT_10030_Buddler_Hi_08_02");	//(усмехается) А после мы собираем золотые яблоки.
+		AI_Output(self,other,"DIA_Addon_BDT_10030_Buddler_Hi_08_01");	//The slaves are getting the big chunks out of our way.
+		AI_Output(self,other,"DIA_Addon_BDT_10030_Buddler_Hi_08_02");	//(grins) Then we'll harvest the golden fruit later.
 	}
 	else
 	{
-		AI_Output(self,other,"DIA_Addon_BDT_10030_Buddler_Hi_08_03");	//Вот теперь мы получим сладкое золото.
+		AI_Output(self,other,"DIA_Addon_BDT_10030_Buddler_Hi_08_03");	//Now we'll get the sweet gold.
 		AI_StopProcessInfos(self);
 	};
 };

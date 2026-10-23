@@ -28,7 +28,7 @@ instance DIA_Haupttorwache_AUFGABE(C_Info)
 	condition = DIA_Haupttorwache_AUFGABE_Condition;
 	information = DIA_Haupttorwache_AUFGABE_Info;
 	permanent = TRUE;
-	description = "„ем ты занимаешьс€ здесь?";
+	description = "What's your job?";
 };
 
 
@@ -39,9 +39,9 @@ func int DIA_Haupttorwache_AUFGABE_Condition()
 
 func void DIA_Haupttorwache_AUFGABE_Info()
 {
-	AI_Output(other,self,"DIA_Haupttorwache_AUFGABE_15_00");	//„ем ты занимаешьс€ здесь?
-	AI_Output(self,other,"DIA_Haupttorwache_AUFGABE_13_01");	//ћо€ задача проста. я должен следить, чтобы орки не приближались ближе, чем на 30 футов к воротам.
-	AI_Output(self,other,"DIA_Haupttorwache_AUFGABE_13_02");	//≈сли ты попытаешьс€ подн€ть решетку, € подниму тревогу. ¬от и все.
+	AI_Output(other,self,"DIA_Haupttorwache_AUFGABE_15_00");	//What's your task?
+	AI_Output(self,other,"DIA_Haupttorwache_AUFGABE_13_01");	//My assignment is simple. I'm supposed to make sure that the orcs stay away more than 30 feet from the gate.
+	AI_Output(self,other,"DIA_Haupttorwache_AUFGABE_13_02");	//If they try to break through the portcullis, I sound the alarm. That's all.
 };
 
 
@@ -52,7 +52,7 @@ instance DIA_Haupttorwache_TOROEFFNEN(C_Info)
 	condition = DIA_Haupttorwache_TOROEFFNEN_Condition;
 	information = DIA_Haupttorwache_TOROEFFNEN_Info;
 	permanent = TRUE;
-	description = "„то нужно сделать, чтобы открыть главные ворота?";
+	description = "What would one have to do to open the main gate?";
 };
 
 
@@ -66,29 +66,29 @@ func int DIA_Haupttorwache_TOROEFFNEN_Condition()
 
 func void DIA_Haupttorwache_TOROEFFNEN_Info()
 {
-	AI_Output(other,self,"DIA_Haupttorwache_TOROEFFNEN_15_00");	//„то нужно сделать, чтобы открыть главные ворота?
-	AI_Output(self,other,"DIA_Haupttorwache_TOROEFFNEN_13_01");	//–ади всего св€того! «ачем тебе знать это?
+	AI_Output(other,self,"DIA_Haupttorwache_TOROEFFNEN_15_00");	//What would one have to do to open the main gate?
+	AI_Output(self,other,"DIA_Haupttorwache_TOROEFFNEN_13_01");	//For heaven's sake. Why would you want to know that?
 	self.flags = 0;
 	Info_ClearChoices(DIA_Haupttorwache_TOROEFFNEN);
-	Info_AddChoice(DIA_Haupttorwache_TOROEFFNEN,"я беспокоюсь о безопасности замка.",DIA_Haupttorwache_TOROEFFNEN_sicherheit);
-	Info_AddChoice(DIA_Haupttorwache_TOROEFFNEN,"ƒа € просто так спросил.",DIA_Haupttorwache_TOROEFFNEN_frage);
+	Info_AddChoice(DIA_Haupttorwache_TOROEFFNEN,"I'm worried about the safety of the castle.",DIA_Haupttorwache_TOROEFFNEN_sicherheit);
+	Info_AddChoice(DIA_Haupttorwache_TOROEFFNEN,"Never mind. Just asking.",DIA_Haupttorwache_TOROEFFNEN_frage);
 };
 
 func void DIA_Haupttorwache_TOROEFFNEN_sicherheit()
 {
-	AI_Output(other,self,"DIA_Haupttorwache_TOROEFFNEN_sicherheit_15_00");	//я беспокоюсь о безопасности замка.
-	AI_Output(self,other,"DIA_Haupttorwache_TOROEFFNEN_sicherheit_13_01");	//я тоже, поверь мне.
-	AI_Output(self,other,"DIA_Haupttorwache_TOROEFFNEN_sicherheit_13_02");	//я очень добросовестный стражник, и √аронд даже доверил мне ключ от привратницкой.
-	AI_Output(self,other,"DIA_Haupttorwache_TOROEFFNEN_sicherheit_13_03");	//(гордо) Ёто больша€ ответственность. я буду бережно хранить его. я покл€лс€ в этом √аронду.
-	AI_Output(self,other,"DIA_Haupttorwache_TOROEFFNEN_sicherheit_13_04");	//ƒа. “олько представь, что кто-нибудь придет и поднимет рычаг, чтобы открыть ворота, а эту ржавую старую решетку вдруг заклинит.
-	AI_Output(self,other,"DIA_Haupttorwache_TOROEFFNEN_sicherheit_13_05");	//Ќикто тогда не сможет закрыть эти ворота. ћне даже думать не хочетс€, что произойдет дальше. ’орошо, что никто не знает, что у мен€ есть ключ.
+	AI_Output(other,self,"DIA_Haupttorwache_TOROEFFNEN_sicherheit_15_00");	//I'm worried about the safety of the castle.
+	AI_Output(self,other,"DIA_Haupttorwache_TOROEFFNEN_sicherheit_13_01");	//So am I, all the time, believe me.
+	AI_Output(self,other,"DIA_Haupttorwache_TOROEFFNEN_sicherheit_13_02");	//And since I am such a faithful guardian, Garond has finally entrusted the key to the gate room to me.
+	AI_Output(self,other,"DIA_Haupttorwache_TOROEFFNEN_sicherheit_13_03");	//(proudly) That's a great responsibility. I shall guard it well. I had to swear that to Garond.
+	AI_Output(self,other,"DIA_Haupttorwache_TOROEFFNEN_sicherheit_13_04");	//Yes. Just imagine someone coming and simply pulling the lever to open the gate, and that rusty, old steel grating getting jammed.
+	AI_Output(self,other,"DIA_Haupttorwache_TOROEFFNEN_sicherheit_13_05");	//Nobody could close the gate then. I mustn't think about what would happen next. It's a good thing no one knows that I have the key.
 	AI_StopProcessInfos(self);
 };
 
 func void DIA_Haupttorwache_TOROEFFNEN_frage()
 {
-	AI_Output(other,self,"DIA_Haupttorwache_TOROEFFNEN_frage_15_00");	//ƒа € просто так спросил.
-	AI_Output(self,other,"DIA_Haupttorwache_TOROEFFNEN_frage_13_01");	//¬ следующий раз думай, что спрашиваешь. ” теб€ могут быть большие проблемы из-за этого. —ам знаешь, какие сейчас времена. ј теперь уходи. я зан€т.
+	AI_Output(other,self,"DIA_Haupttorwache_TOROEFFNEN_frage_15_00");	//Never mind. Just asking.
+	AI_Output(self,other,"DIA_Haupttorwache_TOROEFFNEN_frage_13_01");	//Don't invite trouble by talking like that. Times are hard enough as it is. Now go. I'm busy.
 	AI_StopProcessInfos(self);
 };
 

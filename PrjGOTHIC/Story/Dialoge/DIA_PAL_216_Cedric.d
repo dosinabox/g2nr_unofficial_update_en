@@ -41,7 +41,7 @@ func int DIA_Cedric_Hallo_Condition()
 
 func void DIA_Cedric_Hallo_Info()
 {
-	AI_Output(self,other,"DIA_Cedric_Hallo_12_00");	//я —едрик, мастер меча и паладин корол€.
+	AI_Output(self,other,"DIA_Cedric_Hallo_12_00");	//I am Cedric the swordmaster, paladin of the king.
 };
 
 
@@ -54,7 +54,7 @@ instance DIA_Cedric_CanTeach(C_Info)
 	condition = DIA_Cedric_CanTeach_Condition;
 	information = DIA_Cedric_CanTeach_Info;
 	permanent = TRUE;
-	description = "“ы можешь обучить мен€?";
+	description = "Could you train me?";
 };
 
 
@@ -68,17 +68,17 @@ func int DIA_Cedric_CanTeach_Condition()
 
 func void DIA_Cedric_CanTeach_Info()
 {
-	AI_Output(other,self,"DIA_Cedric_CanTeach_15_00");	//“ы можешь обучить мен€?
+	AI_Output(other,self,"DIA_Cedric_CanTeach_15_00");	//Can you train me?
 	if(other.guild == GIL_PAL)
 	{
-		AI_Output(self,other,"DIA_Cedric_CanTeach_12_01");	//я могу научить теб€ сражатьс€ одноручным оружием.
+		AI_Output(self,other,"DIA_Cedric_CanTeach_12_01");	//I can train you in combat with one-handed weapons.
 		Cedric_Teach1H = TRUE;
 		Log_CreateTopic(TOPIC_CityTeacher,LOG_NOTE);
-		B_LogEntry(TOPIC_CityTeacher,"ѕаладин —едрик может обучить мен€ искусству сражени€ одноручным оружием.");
+		B_LogEntry(TOPIC_CityTeacher,"Paladin Cedric can teach me to fight with one-handed weapons.");
 	}
 	else
 	{
-		AI_Output(self,other,"DIA_Cedric_CanTeach_12_02");	//я тренирую только паладинов.
+		AI_Output(self,other,"DIA_Cedric_CanTeach_12_02");	//I only train paladins.
 		if((other.guild != GIL_NONE) && (other.guild != GIL_MIL))
 		{
 			Cedric_Teach1H = TRUE;
@@ -104,7 +104,7 @@ func void B_BuildLearnDialog_Cedric()
 			DIA_Cedric_Teacher_permanent = TRUE;
 		};
 		PrintScreen(ConcatStrings(PRINT_NoLearnMAXReached,IntToString(TeachLimit_1H_Cedric)),-1,53,FONT_Screen,2);
-		AI_Output(self,other,"DIA_DIA_Cedric_Teach_12_01");	//“ы уже владеешь мечом лучше мен€. ћне нечему учить теб€.
+		AI_Output(self,other,"DIA_DIA_Cedric_Teach_12_01");	//You have learned everything about sword fighting. I cannot show more.
 		AI_StopProcessInfos(self);
 	};
 };
@@ -116,7 +116,7 @@ instance DIA_Cedric_Teach(C_Info)
 	condition = DIA_Cedric_Teach_Condition;
 	information = DIA_Cedric_Teach_Info;
 	permanent = TRUE;
-	description = "я хочу потренироватьс€.";
+	description = "I want to train.";
 };
 
 
@@ -130,7 +130,7 @@ func int DIA_Cedric_Teach_Condition()
 
 func void DIA_Cedric_Teach_Info()
 {
-	AI_Output(other,self,"DIA_Cedric_Teach_15_00");	//я хочу потренироватьс€.
+	AI_Output(other,self,"DIA_Cedric_Teach_15_00");	//I want to train.
 	B_BuildLearnDialog_Cedric();
 };
 

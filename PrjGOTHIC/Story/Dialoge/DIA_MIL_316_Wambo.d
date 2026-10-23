@@ -27,7 +27,7 @@ instance DIA_Wambo_Job(C_Info)
 	nr = 5;
 	condition = DIA_Wambo_Job_Condition;
 	information = DIA_Wambo_Job_Info;
-	description = "Что ты делаешь здесь?";
+	description = "What are you doing here?";
 };
 
 
@@ -41,9 +41,9 @@ func int DIA_Wambo_Job_Condition()
 
 func void DIA_Wambo_Job_Info()
 {
-	AI_Output(other,self,"DIA_Wambo_Job_15_00");	//Что ты делаешь здесь?
-	AI_Output(self,other,"DIA_Wambo_Job_03_01");	//Я слежу за тем, чтобы никто не входил в дома.
-	AI_Output(self,other,"DIA_Wambo_Job_03_02");	//Лорд Хаген лично отдал этот приказ. И даже не думай нарушить его!
+	AI_Output(other,self,"DIA_Wambo_Job_15_00");	//What are you doing here?
+	AI_Output(self,other,"DIA_Wambo_Job_03_01");	//I make sure that nobody enters the houses.
+	AI_Output(self,other,"DIA_Wambo_Job_03_02");	//Explicit order from Lord Hagen. And don't even think about violating this order!
 };
 
 
@@ -54,7 +54,7 @@ instance DIA_Wambo_Situation(C_Info)
 	condition = DIA_Wambo_Situation_Condition;
 	information = DIA_Wambo_Situation_Info;
 	permanent = TRUE;
-	description = "Как дела?";
+	description = "How are things?";
 };
 
 
@@ -68,8 +68,8 @@ func int DIA_Wambo_Situation_Condition()
 
 func void DIA_Wambo_Situation_Info()
 {
-	AI_Output(other,self,"DIA_Wambo_Situation_15_00");	//Как дела?
-	AI_Output(self,other,"DIA_Wambo_Situation_03_01");	//Сейчас все спокойно.
+	AI_Output(other,self,"DIA_Wambo_Situation_15_00");	//How are things?
+	AI_Output(self,other,"DIA_Wambo_Situation_03_01");	//At the moment, everything is quiet.
 };
 
 
@@ -79,7 +79,7 @@ instance DIA_Wambo_Ramirez(C_Info)
 	nr = 5;
 	condition = DIA_Wambo_Ramirez_Condition;
 	information = DIA_Wambo_Ramirez_Info;
-	description = "Я пришел от нашего общего друга, Рамиреза.";
+	description = "I come from our mutual friend Ramirez.";
 };
 
 
@@ -93,13 +93,13 @@ func int DIA_Wambo_Ramirez_Condition()
 
 func void DIA_Wambo_Ramirez_Info()
 {
-	AI_Output(other,self,"DIA_Wambo_Ramirez_15_00");	//Я пришел от нашего общего друга, Рамиреза.
-	AI_Output(self,other,"DIA_Wambo_Ramirez_03_01");	//Ох? Этот Рамирез тот еще подлец. И он мне не друг. Да, ладно. Ты принес мне что-нибудь?
-	AI_Output(other,self,"DIA_Wambo_Ramirez_15_02");	//Это зависит от того, что ты хочешь.
+	AI_Output(other,self,"DIA_Wambo_Ramirez_15_00");	//I come from our mutual friend Ramirez.
+	AI_Output(self,other,"DIA_Wambo_Ramirez_03_01");	//Oh? That Ramirez is a little rat. And he's no friend of mine. Never mind. Did you bring me anything?
+	AI_Output(other,self,"DIA_Wambo_Ramirez_15_02");	//That depends on what it is you want.
 	AI_WaitTillEnd(self,other);
 	AI_PlayAni(self,"T_SEARCH");
-	AI_Output(self,other,"DIA_Wambo_Ramirez_03_03");	//(тихо) Хорошо, поступим так: ты платишь мне 250 золотых монет. И меня не будет здесь всю ночь.
-	AI_Output(self,other,"DIA_Wambo_Ramirez_03_04");	//И, если ты уж такой подозрительный, давай договоримся так: если я появлюсь здесь, то нашу сделку можно будет считать расторгнутой.
+	AI_Output(self,other,"DIA_Wambo_Ramirez_03_03");	//(quietly) Okay, I'll tell you how it works. You pay 250 gold pieces. Then I won't be here at night.
+	AI_Output(self,other,"DIA_Wambo_Ramirez_03_04");	//If you're too conspicuous anyway and I happen to be in the area, the deal is off.
 };
 
 
@@ -110,7 +110,7 @@ instance DIA_Wambo_Deal(C_Info)
 	condition = DIA_Wambo_Deal_Condition;
 	information = DIA_Wambo_Deal_Info;
 	permanent = TRUE;
-	description = "У меня есть деньги...";
+	description = "I've got your money... (pay 250 gold)";
 };
 
 
@@ -124,11 +124,11 @@ func int DIA_Wambo_Deal_Condition()
 
 func void DIA_Wambo_Deal_Info()
 {
-	AI_Output(other,self,"DIA_Wambo_Deal_15_00");	//У меня есть деньги...
+	AI_Output(other,self,"DIA_Wambo_Deal_15_00");	//I've got your money...
 	if(B_GiveInvItems(other,self,ItMi_Gold,250))
 	{
-		AI_Output(self,other,"DIA_Wambo_Deal_03_01");	//Хорошо, тогда я исчезаю на всю ночь.
-		AI_Output(self,other,"DIA_Wambo_Deal_03_02");	//И помни: если у тебя возникнут проблемы, я не знаю тебя.
+		AI_Output(self,other,"DIA_Wambo_Deal_03_01");	//All right, then I'll disappear in the evening from now on.
+		AI_Output(self,other,"DIA_Wambo_Deal_03_02");	//And remember - if you cause trouble around me, I don't know you.
 		Wambo_Day = Wld_GetDay();
 		WamboLocation = Q_HAFEN;
 		AI_StopProcessInfos(self);
@@ -136,8 +136,8 @@ func void DIA_Wambo_Deal_Info()
 	}
 	else
 	{
-		AI_Output(other,self,"DIA_Wambo_Deal_15_03");	//... но с собой их не захватил.
-		AI_Output(self,other,"DIA_Wambo_Deal_03_04");	//Я не выношу, когда кто-нибудь пытается одурачить меня. Так что давай сюда золото.
+		AI_Output(other,self,"DIA_Wambo_Deal_15_03");	//... but not with me right now.
+		AI_Output(self,other,"DIA_Wambo_Deal_03_04");	//I can't stand it when somebody tries to make a fool out of me. So get the gold.
 		AI_StopProcessInfos(self);
 	};
 };

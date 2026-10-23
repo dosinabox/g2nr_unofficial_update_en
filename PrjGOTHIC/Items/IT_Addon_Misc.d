@@ -5,7 +5,7 @@ const int Value_Addon_Joint_01 = 60;
 
 instance ItMi_GoldNugget_Addon(C_Item)
 {
-	name = "Золотой самородок";
+	name = "Gold nugget";
 	mainflag = ITEM_KAT_NONE;
 	flags = ITEM_MULTI;
 	value = Value_Goldnugget;
@@ -19,7 +19,7 @@ instance ItMi_GoldNugget_Addon(C_Item)
 
 instance ItMi_Addon_WhitePearl(C_Item)
 {
-	name = "Жемчужина";
+	name = "Pearl";
 	mainflag = ITEM_KAT_NONE;
 	flags = ITEM_MULTI;
 	value = Value_WhitePearl;
@@ -41,7 +41,7 @@ instance ItMi_Addon_Joint_01(C_Item)
 	material = MAT_LEATHER;
 	scemeName = "JOINT";
 	on_state[0] = Use_Addon_Joint_01;
-	description = "Зеленый послушник";
+	description = "Green Novice";
 	text[5] = NAME_Value;
 	count[5] = value;
 	inv_zbias = 200;
@@ -74,30 +74,30 @@ func void Use_Addon_Joint_01()
 
 instance ItMi_Packet_Baltram4Skip_Addon(C_Item)
 {
-	name = "Пакет для Скипа";
+	name = "Package for Skip";
 	mainflag = ITEM_KAT_NONE;
 	flags = ITEM_MISSION;
 	value = 200;
 	visual = "ItMi_Packet.3ds";
 	material = MAT_LEATHER;
 	description = name;
-	text[0] = "Тяжелый пакет с различными";
-	text[1] = "товарами для пирата Скипа.";
+	text[0] = "Heavy package";
+	text[1] = "full of good things.";
 	text[5] = NAME_Value;
 	count[5] = value;
 };
 
 instance ItMi_BromorsGeld_Addon(C_Item)
 {
-	name = "Золотое блюдо";
+	name = "Golden Bowl";
 	mainflag = ITEM_KAT_NONE;
 	flags = ITEM_MULTI | ITEM_MISSION;
 	value = Value_Nugget;
 	visual = "ItMi_MariasGoldPlate.3DS";
 	material = MAT_METAL;
 	description = name;
-	text[0] = "Острым предметом на дне";
-	text[1] = "нацарапано имя 'Бромор'.";
+	text[0] = "The name 'Bromor' is";
+	text[1] = "scratched into the bottom";
 	text[5] = NAME_Value;
 	count[5] = value;
 };
@@ -140,7 +140,7 @@ func void Use_CavalornsBeutel()
 
 instance ItMi_Skull(C_Item)
 {
-	name = "Череп";
+	name = "Skull";
 	mainflag = ITEM_KAT_NONE;
 	flags = ITEM_MULTI;
 	value = 10;
@@ -153,7 +153,7 @@ instance ItMi_Skull(C_Item)
 
 instance ItMi_IECello(C_Item)
 {
-	name = "Виолончель";
+	name = "Cello";
 	mainflag = ITEM_KAT_NONE;
 	flags = ITEM_MULTI;
 	value = 20;
@@ -167,7 +167,7 @@ instance ItMi_IECello(C_Item)
 
 instance ItMi_IECelloBow(C_Item)
 {
-	name = "Виолончельный смычок";
+	name = "Cello bow";
 	mainflag = ITEM_KAT_NONE;
 	flags = ITEM_MULTI;
 	value = 5;
@@ -180,7 +180,7 @@ instance ItMi_IECelloBow(C_Item)
 
 instance ItMi_IEDrum(C_Item)
 {
-	name = "Барабан";
+	name = "Drum";
 	mainflag = ITEM_KAT_NONE;
 	flags = ITEM_MULTI;
 	value = 20;
@@ -194,7 +194,7 @@ instance ItMi_IEDrum(C_Item)
 
 instance ItMi_IEDrumStick(C_Item)
 {
-	name = "Барабанная палочка";
+	name = "Drumstick";
 	mainflag = ITEM_KAT_NONE;
 	flags = ITEM_MULTI;
 	value = 5;
@@ -209,7 +209,7 @@ instance ItMi_IEDrumStick(C_Item)
 
 instance ItMi_IEDrumScheit(C_Item)
 {
-	name = "Трумшайт";
+	name = "Tromba marina";
 	mainflag = ITEM_KAT_NONE;
 	flags = ITEM_MULTI;
 	value = 20;
@@ -223,7 +223,7 @@ instance ItMi_IEDrumScheit(C_Item)
 
 instance ItMi_IEDudelBlau(C_Item)
 {
-	name = "Синяя волынка";
+	name = "Blue bagpipes";
 	mainflag = ITEM_KAT_NONE;
 	flags = ITEM_MULTI;
 	value = 20;
@@ -237,7 +237,7 @@ instance ItMi_IEDudelBlau(C_Item)
 
 instance ItMi_IEDudelGelb(C_Item)
 {
-	name = "Желтая волынка";
+	name = "Yellow bagpipes";
 	mainflag = ITEM_KAT_NONE;
 	flags = ITEM_MULTI;
 	value = 20;
@@ -251,7 +251,7 @@ instance ItMi_IEDudelGelb(C_Item)
 
 instance ItMi_IEHarfe(C_Item)
 {
-	name = "Арфа";
+	name = "Harp";
 	mainflag = ITEM_KAT_NONE;
 	flags = ITEM_MULTI;
 	value = 20;
@@ -265,7 +265,7 @@ instance ItMi_IEHarfe(C_Item)
 
 instance ItMi_IELaute(C_Item)
 {
-	name = "Гитара";
+	name = "Lute";
 	mainflag = ITEM_KAT_NONE;
 	flags = ITEM_MULTI;
 	value = 20;
@@ -308,7 +308,7 @@ func void Use_FiskPaket()
 
 instance ItMi_Grog_Crate(C_Item)
 {
-	name = "Ящик с грогом";
+	name = "Grog Crate";
 	mainflag = ITEM_KAT_NONE;
 	flags = ITEM_MISSION | ITEM_MULTI;
 	value = Value_Grog * 4;
@@ -317,7 +317,7 @@ instance ItMi_Grog_Crate(C_Item)
 	on_state[0] = Use_Grog_Crate;
 	material = MAT_WOOD;
 	description = name;
-	text[0] = "Внутри находятся четыре бутылки грога.";
+	text[0] = "There are 4 bottles of grog inside.";
 	text[5] = NAME_Value;
 	count[5] = value;
 };
@@ -331,7 +331,7 @@ func void Use_Grog_Crate()
 
 instance ItMi_Zeitspalt_Addon(C_Item)
 {
-	name = "Черная руда";
+	name = "Black Ore";
 	mainflag = ITEM_KAT_POTIONS;
 	flags = ITEM_MULTI;
 	value = 100;

@@ -85,7 +85,7 @@ instance PC_SleepTime_Morning(C_Info)
 	condition = PC_SleepTime_Morning_Condition;
 	information = PC_SleepTime_Morning_Info;
 	permanent = TRUE;
-	description = "Спать до утра";
+	description = "Sleep till next morning";
 };
 
 
@@ -110,7 +110,7 @@ instance PC_SleepTime_Noon(C_Info)
 	condition = PC_SleepTime_Noon_Condition;
 	information = PC_SleepTime_Noon_Info;
 	permanent = TRUE;
-	description = "Спать до полудня";
+	description = "Sleep till midday";
 };
 
 
@@ -135,7 +135,7 @@ instance PC_SleepTime_Evening(C_Info)
 	condition = PC_SleepTime_Evening_Condition;
 	information = PC_SleepTime_Evening_Info;
 	permanent = TRUE;
-	description = "Спать до вечера";
+	description = "Sleep till next evening";
 };
 
 
@@ -160,7 +160,7 @@ instance PC_SleepTime_Midnight(C_Info)
 	condition = PC_SleepTime_Midnight_Condition;
 	information = PC_SleepTime_Midnight_Info;
 	permanent = TRUE;
-	description = "Спать до полуночи";
+	description = "Sleep till midnight";
 };
 
 
@@ -185,7 +185,7 @@ instance PC_SleepTime_Dawn(C_Info)
 	condition = PC_SleepTime_Dawn_Condition;
 	information = PC_SleepTime_Dawn_Info;
 	permanent = TRUE;
-	description = "Спать до рассвета";
+	description = "Sleep till dawn";
 };
 
 

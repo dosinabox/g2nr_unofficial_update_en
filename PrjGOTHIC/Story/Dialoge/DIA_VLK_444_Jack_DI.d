@@ -33,21 +33,21 @@ func void DIA_Jack_DI_GREET_Info()
 {
 	if(OrkSturmDI == FALSE)
 	{
-		AI_Output(self,other,"DIA_Jack_DI_GREET_14_00");	//Надеюсь, ты знаешь, что делаешь, приятель.
-		AI_Output(other,self,"DIA_Jack_DI_GREET_15_01");	//На это не уйдет много времени.
-		AI_Output(self,other,"DIA_Jack_DI_GREET_14_02");	//Будь осторожен, и возвращайся назад целым и невредимым.
+		AI_Output(self,other,"DIA_Jack_DI_GREET_14_00");	//I hope you know what you're doing, matey.
+		AI_Output(other,self,"DIA_Jack_DI_GREET_15_01");	//It won't be long now.
+		AI_Output(self,other,"DIA_Jack_DI_GREET_14_02");	//Keep your head on your shoulders and come back in one piece.
 		AI_StopProcessInfos(self);
 	}
 	else
 	{
 		if(CaptainIsBackToStartPosition == FALSE)
 		{
-			AI_Output(other,self,"DIA_Jack_DI_GREET_15_03");	//Что ты здесь делаешь?
+			AI_Output(other,self,"DIA_Jack_DI_GREET_15_03");	//What are you doing down here?
 			B_GivePlayerXP(XP_AmbientKap6);
 		};
-		AI_Output(self,other,"DIA_Jack_DI_GREET_14_04");	//Если на нас опять обрушится этот ад, я уведу корабль отсюда. С тобой или без тебя! Ты слышал?
-		AI_Output(other,self,"DIA_Jack_DI_GREET_15_05");	//Не болтай ерунды. Я со всем справлюсь.
-		AI_Output(self,other,"DIA_Jack_DI_GREET_14_06");	//Тогда поторопись.
+		AI_Output(self,other,"DIA_Jack_DI_GREET_14_04");	//If this hell breaks loose over us one more time, I'll get the ship out of here. With or without you, d'you hear?
+		AI_Output(other,self,"DIA_Jack_DI_GREET_15_05");	//None of this nonsense. I'll handle this.
+		AI_Output(self,other,"DIA_Jack_DI_GREET_14_06");	//Make haste, then.
 		AI_StopProcessInfos(self);
 		if(CaptainIsBackToStartPosition == FALSE)
 		{
@@ -65,7 +65,7 @@ instance DIA_Jack_DI_UndeadDragonDead(C_Info)
 	condition = DIA_Jack_DI_UndeadDragonDead_Condition;
 	information = DIA_Jack_DI_UndeadDragonDead_Info;
 	permanent = TRUE;
-	description = "Я сделал это. Я уничтожил врага!";
+	description = "I did it. I eliminated the enemy.";
 };
 
 
@@ -79,18 +79,18 @@ func int DIA_Jack_DI_UndeadDragonDead_Condition()
 
 func void DIA_Jack_DI_UndeadDragonDead_Info()
 {
-	AI_Output(other,self,"DIA_Jack_DI_UndeadDragonDead_15_00");	//Я сделал это. Я уничтожил врага!
-	AI_Output(self,other,"DIA_Jack_DI_UndeadDragonDead_14_01");	//Я надеялся, что все кончится хорошо. Но, должен признать, последние несколько часов я не был так уверен.
-	AI_Output(self,other,"DIA_Jack_DI_UndeadDragonDead_14_02");	//Мы можем наконец поднять паруса?
+	AI_Output(other,self,"DIA_Jack_DI_UndeadDragonDead_15_00");	//I did it. I eliminated the enemy.
+	AI_Output(self,other,"DIA_Jack_DI_UndeadDragonDead_14_01");	//I had hoped that everything would turn out well. But I must admit that, during those last few hours, I haven't been so sure.
+	AI_Output(self,other,"DIA_Jack_DI_UndeadDragonDead_14_02");	//Can we finally set sail again now?
 	Info_ClearChoices(DIA_Jack_DI_UndeadDragonDead);
-	Info_AddChoice(DIA_Jack_DI_UndeadDragonDead,"Подожди немного. Я еще кое-что должен сделать.",DIA_Jack_DI_UndeadDragonDead_moment);
-	Info_AddChoice(DIA_Jack_DI_UndeadDragonDead,"Да. Закончим с этим.",DIA_Jack_DI_UndeadDragonDead_over);
+	Info_AddChoice(DIA_Jack_DI_UndeadDragonDead,"Just a moment, now. There's something else I need to do.",DIA_Jack_DI_UndeadDragonDead_moment);
+	Info_AddChoice(DIA_Jack_DI_UndeadDragonDead,"Yes. Let us end it.",DIA_Jack_DI_UndeadDragonDead_over);
 };
 
 func void DIA_Jack_DI_UndeadDragonDead_moment()
 {
-	AI_Output(other,self,"DIA_Jack_DI_UndeadDragonDead_moment_15_00");	//Подожди немного. Я еще кое-что должен сделать.
-	AI_Output(self,other,"DIA_Jack_DI_UndeadDragonDead_moment_14_01");	//Тогда поторопись. Я не хочу подхватить здесь цингу.
+	AI_Output(other,self,"DIA_Jack_DI_UndeadDragonDead_moment_15_00");	//Just a moment, now. There's something else I need to do.
+	AI_Output(self,other,"DIA_Jack_DI_UndeadDragonDead_moment_14_01");	//Make haste, will you. I don't want to catch scurvy here.
 	AI_StopProcessInfos(self);
 };
 

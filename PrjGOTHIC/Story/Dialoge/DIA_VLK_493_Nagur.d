@@ -12,7 +12,7 @@ instance DIA_Nagur_EXIT(C_Info)
 
 func void B_Nagur_LeaveMeAlone()
 {
-	AI_Output(self,other,"DIA_Nagur_Hallo_08_01");	//Послушай, оставь меня в покое, хорошо?
+	AI_Output(self,other,"DIA_Nagur_Hallo_08_01");	//Man, just leave me alone, okay?
 };
 
 instance DIA_Nagur_Hallo(C_Info)
@@ -38,7 +38,7 @@ func void DIA_Nagur_Hallo_Info()
 {
 	if(self.aivar[AIV_TalkedToPlayer] == FALSE)
 	{
-		AI_Output(self,other,"DIA_Nagur_Hallo_08_00");	//Эй, у меня нет времени, чтобы болтать с тобой. Если тебе нужна информация, поговори с Кардифом.
+		AI_Output(self,other,"DIA_Nagur_Hallo_08_00");	//Hey, I haven't got time to chat with you. Talk to Kardif if you want information.
 	}
 	else
 	{
@@ -52,10 +52,10 @@ func void B_Nagur_Abfertigen()
 {
 	if(!C_LawArmorEquipped(other))
 	{
-		AI_Output(self,other,"DIA_Nagur_Add_08_02");	//Ты думаешь, я не узнаю тебя, раз ты надел другую одежду?!
+		AI_Output(self,other,"DIA_Nagur_Add_08_02");	//And don't think I don't recognize you just because you're wearing different togs!
 	};
-	AI_Output(self,other,"DIA_Nagur_Add_08_03");	//(заговорщицки) Не суй нос туда, куда не следует!
-	AI_Output(self,other,"DIA_Nagur_Add_08_04");	//Проваливай!
+	AI_Output(self,other,"DIA_Nagur_Add_08_03");	//(conspiratorially) You're about to stick your nose into things that are none of your business!
+	AI_Output(self,other,"DIA_Nagur_Add_08_04");	//Get lost!
 	NagurHack = TRUE;
 	AI_StopProcessInfos(self);
 };
@@ -79,7 +79,7 @@ instance DIA_Nagur_Job(C_Info)
 	condition = DIA_Nagur_Job_Condition;
 	information = DIA_Nagur_Job_Info;
 	permanent = TRUE;
-	description = "Кардиф говорит, что у тебя может быть работа для меня.";
+	description = "Kardif says you may have a job for me.";
 };
 
 
@@ -93,15 +93,15 @@ func int DIA_Nagur_Job_Condition()
 
 func void DIA_Nagur_Job_Info()
 {
-	AI_Output(other,self,"DIA_Nagur_Job_15_00");	//Кардиф говорит, что у тебя может быть работа для меня.
+	AI_Output(other,self,"DIA_Nagur_Job_15_00");	//Kardif says you may have a job for me.
 	if((other.guild == GIL_NOV) || (other.guild == GIL_KDF))
 	{
-		AI_Output(self,other,"DIA_Nagur_Add_08_00");	//Здесь, в гавани, НЕТ работы для людей из монастыря! (смеется)
+		AI_Output(self,other,"DIA_Nagur_Add_08_00");	//There ARE no jobs for monastery folk down here at the harbor! (laughs)
 		B_Nagur_Abfertigen();
 	}
 	else if((other.guild == GIL_MIL) || (other.guild == GIL_PAL))
 	{
-		AI_Output(self,other,"DIA_Nagur_Add_08_01");	//Здесь, в гавани, НЕТ работы для королевских солдат.
+		AI_Output(self,other,"DIA_Nagur_Add_08_01");	//There ARE no jobs for the King's soldiers down here at the harbor.
 		B_Nagur_Abfertigen();
 	}
 	else
@@ -113,29 +113,29 @@ func void DIA_Nagur_Job_Info()
 		else
 		{
 			Nagur_Job_Dia1_Passed = TRUE;
-			AI_Output(self,other,"DIA_Nagur_Job_08_01");	//(оценивающе) Так, так... Ты ищешь особенную работу. Ладно. Но будем играть по моим правилам, понятно?
-			AI_Output(other,self,"DIA_Nagur_Job_15_02");	//Что это значит?
-			AI_Output(self,other,"DIA_Nagur_Job_08_03");	//Это значит, что ты будешь делать, что я скажу, и будешь получать треть от навара.
-			AI_Output(self,other,"DIA_Nagur_Job_08_04");	//Если тебя это не устраивает, то у меня нет работы для тебя.
+			AI_Output(self,other,"DIA_Nagur_Job_08_01");	//(appraising) Well, well, so you're looking for a special job. Okay, but we play by my rules, understood?
+			AI_Output(other,self,"DIA_Nagur_Job_15_02");	//What does that mean?
+			AI_Output(self,other,"DIA_Nagur_Job_08_03");	//That means you do what I say and you get a third of the profits.
+			AI_Output(self,other,"DIA_Nagur_Job_08_04");	//If you don't like it, then there's no job.
 			Info_ClearChoices(DIA_Nagur_Job);
-			Info_AddChoice(DIA_Nagur_Job,"Мы партнеры. Поэтому пятьдесят на пятьдесят.",DIA_Nagur_Job_Halbe);
-			Info_AddChoice(DIA_Nagur_Job,"Хорошо, ты здесь главный.",DIA_Nagur_Job_Klar);
+			Info_AddChoice(DIA_Nagur_Job,"We're business partners, so it's fifty-fifty.",DIA_Nagur_Job_Halbe);
+			Info_AddChoice(DIA_Nagur_Job,"All right, you're the boss.",DIA_Nagur_Job_Klar);
 		};
 	};
 };
 
 func void DIA_Nagur_Job_Klar()
 {
-	AI_Output(other,self,"DIA_Nagur_Job_Klar_15_00");	//Хорошо, ты здесь главный.
-	AI_Output(self,other,"DIA_Nagur_Job_Klar_08_01");	//Отлично. Тогда дай мне знать, когда будешь готов заработать кучу золота.
+	AI_Output(other,self,"DIA_Nagur_Job_Klar_15_00");	//All right, you're the boss.
+	AI_Output(self,other,"DIA_Nagur_Job_Klar_08_01");	//Good, then let me know when you're ready to rake in a heap of gold.
 	Nagur_Deal = 80;
 	Info_ClearChoices(DIA_Nagur_Job);
 };
 
 func void DIA_Nagur_Job_Halbe()
 {
-	AI_Output(other,self,"DIA_Nagur_Job_Halbe_15_00");	//Мы партнеры. Поэтому пятьдесят на пятьдесят.
-	AI_Output(self,other,"DIA_Nagur_Job_Halbe_08_01");	//Хорошо, это разумно. Конечно же, мы будем делить заработанное честно.
+	AI_Output(other,self,"DIA_Nagur_Job_Halbe_15_00");	//We're business partners, so it's fifty-fifty.
+	AI_Output(self,other,"DIA_Nagur_Job_Halbe_08_01");	//Okay, I thought I'd give it a shot. Of course we'll split our profits fairly.
 	Nagur_Deal = 120;
 	Info_ClearChoices(DIA_Nagur_Job);
 };
@@ -148,7 +148,7 @@ instance DIA_Nagur_Auftrag(C_Info)
 	condition = DIA_Nagur_Auftrag_Condition;
 	information = DIA_Nagur_Auftrag_Info;
 	permanent = TRUE;
-	description = "Договорились. Так какой у тебя план?";
+	description = "All right, what's your plan?";
 };
 
 
@@ -162,7 +162,7 @@ func int DIA_Nagur_Auftrag_Condition()
 
 func void DIA_Nagur_Auftrag_Info()
 {
-	AI_Output(other,self,"DIA_Nagur_Auftrag_15_00");	//Договорились. Так какой у тебя план?
+	AI_Output(other,self,"DIA_Nagur_Auftrag_15_00");	//All right, what's your plan?
 	if(C_MartinIsInTavern())
 	{
 		B_Nagur_RefuseToTalk();
@@ -170,11 +170,11 @@ func void DIA_Nagur_Auftrag_Info()
 	else
 	{
 		Nagur_Job_Dia2_Passed = TRUE;
-		AI_Output(self,other,"DIA_Nagur_Auftrag_08_01");	//Ты знаешь торговца Бальтрама, нет? Если нет, пришло время поговорить с ним.
-		AI_Output(self,other,"DIA_Nagur_Auftrag_08_02");	//У этого Бальтрама есть посыльный, доставлявший ему товары с фермы Акила.
+		AI_Output(self,other,"DIA_Nagur_Auftrag_08_01");	//You know the merchant Baltram, don't you? If not, it's time you talked to him.
+		AI_Output(self,other,"DIA_Nagur_Auftrag_08_02");	//This Baltram has a messenger who supplies him with goods from Akil's farm.
 		if(!Npc_IsDead(Bote))
 		{
-			AI_Output(self,other,"DIA_Nagur_Auftrag_08_03");	//Вернее, у него БЫЛ посыльный, пока я не перерезал ему глотку. И теперь Бальтраму придется искать нового мальчика на побегушках. И им будешь ты.
+			AI_Output(self,other,"DIA_Nagur_Auftrag_08_03");	///That is, he HAD a messenger, until I cut his throat. And now Baltram has to get a new one. And that will be you.
 			B_DeletePetzCrime(Bote);
 			B_RemoveNpc(VLK_4006_Bote);
 			Bote_Killed = TRUE;
@@ -183,44 +183,44 @@ func void DIA_Nagur_Auftrag_Info()
 		{
 			AI_Output(self,other,"DIA_Nagur_Auftrag_08_03_add");	//Вернее, у него БЫЛ посыльный. И им будешь ты.
 		};
-		AI_Output(self,other,"DIA_Nagur_Auftrag_08_04");	//Ты должен поступить на работу к Бальтраму и взять посылку у Акила.
-		AI_Output(self,other,"DIA_Nagur_Auftrag_08_05");	//Затем ты принесешь ее мне, а я продам ее заинтересованному покупателю. Он даст неплохую цену за нее.
-		AI_Output(self,other,"DIA_Nagur_Auftrag_08_06");	//И не пытайся продать эти товары сам. Ты все понял?
+		AI_Output(self,other,"DIA_Nagur_Auftrag_08_04");	//Your job is to get hired by Baltram and fetch the delivery from Akil.
+		AI_Output(self,other,"DIA_Nagur_Auftrag_08_05");	//You bring it to me and then I'll sell it to an interested customer. He'll fork over a tidy little sum for it.
+		AI_Output(self,other,"DIA_Nagur_Auftrag_08_06");	//And just don't try selling the stuff yourself. Have you got all that?
 		Info_ClearChoices(DIA_Nagur_Auftrag);
-		Info_AddChoice(DIA_Nagur_Auftrag,"Хорошо, договорились.",DIA_Nagur_Auftrag_Okay);
-		Info_AddChoice(DIA_Nagur_Auftrag,"Где мне найти Бальтрама?",DIA_Nagur_Auftrag_Baltram);
-		Info_AddChoice(DIA_Nagur_Auftrag,"Когда мне поговорить с Бальтрамом?",DIA_Nagur_Auftrag_Wann);
-		Info_AddChoice(DIA_Nagur_Auftrag,"А где ферма Акила?",DIA_Nagur_Auftrag_Akil);
-		Info_AddChoice(DIA_Nagur_Auftrag,"Какой ожидается навар?",DIA_Nagur_Auftrag_Gewinn);
+		Info_AddChoice(DIA_Nagur_Auftrag,"Well then, I'm all set (END)",DIA_Nagur_Auftrag_Okay);
+		Info_AddChoice(DIA_Nagur_Auftrag,"Where can I find Baltram?",DIA_Nagur_Auftrag_Baltram);
+		Info_AddChoice(DIA_Nagur_Auftrag,"When should I talk to Baltram?",DIA_Nagur_Auftrag_Wann);
+		Info_AddChoice(DIA_Nagur_Auftrag,"Where is Akil's farm?",DIA_Nagur_Auftrag_Akil);
+		Info_AddChoice(DIA_Nagur_Auftrag,"How much will the profit be?",DIA_Nagur_Auftrag_Gewinn);
 	};
 };
 
 func void DIA_Nagur_Auftrag_Akil()
 {
-	AI_Output(other,self,"DIA_Nagur_Auftrag_Akil_15_00");	//А где ферма Акила?
-	AI_Output(self,other,"DIA_Nagur_Auftrag_Akil_08_01");	//Выйдешь из города через восточные ворота, что находятся на рыночной площади.
-	AI_Output(self,other,"DIA_Nagur_Auftrag_Akil_08_02");	//Если ты пойдешь по дороге направо, вскоре увидишь лестницу, вырезанную в скале.
-	AI_Output(self,other,"DIA_Nagur_Auftrag_Akil_08_03");	//Поднимись по ней и окажешься на ферме Акила.
+	AI_Output(other,self,"DIA_Nagur_Auftrag_Akil_15_00");	//Where is Akil's farm?
+	AI_Output(self,other,"DIA_Nagur_Auftrag_Akil_08_01");	//Leave the city by the east gate, that's directly on the marketplace.
+	AI_Output(self,other,"DIA_Nagur_Auftrag_Akil_08_02");	//If you follow the road to the right, you'll soon come to a few steps cut into the rock.
+	AI_Output(self,other,"DIA_Nagur_Auftrag_Akil_08_03");	//Go up there and you'll come to Akil's farm.
 };
 
 func void DIA_Nagur_Auftrag_Gewinn()
 {
-	AI_Output(other,self,"DIA_Nagur_Auftrag_Gewinn_15_00");	//Какой ожидается навар?
-	AI_Output(self,other,"DIA_Nagur_Auftrag_Gewinn_08_01");	//Не могу сказать точно. Но, я думаю, не менее 400 монет.
+	AI_Output(other,self,"DIA_Nagur_Auftrag_Gewinn_15_00");	//How high will the profit be?
+	AI_Output(self,other,"DIA_Nagur_Auftrag_Gewinn_08_01");	//I can't say exactly. But I estimate about 400 gold pieces.
 };
 
 func void DIA_Nagur_Auftrag_Baltram()
 {
-	AI_Output(other,self,"DIA_Nagur_Auftrag_Baltram_15_00");	//Где мне найти Бальтрама?
-	AI_Output(self,other,"DIA_Nagur_Auftrag_Baltram_08_01");	//Его прилавок находится на рыночной площади.
+	AI_Output(other,self,"DIA_Nagur_Auftrag_Baltram_15_00");	//Where can I find Baltram?
+	AI_Output(self,other,"DIA_Nagur_Auftrag_Baltram_08_01");	//He has his stand in the marketplace.
 };
 
 func void DIA_Nagur_Auftrag_Wann()
 {
-	AI_Output(other,self,"DIA_Nagur_Auftrag_Wann_15_00");	//Когда мне поговорить с Бальтрамом?
+	AI_Output(other,self,"DIA_Nagur_Auftrag_Wann_15_00");	//When should I talk to Baltram?
 	if(Bote_Killed == TRUE)
 	{
-		AI_Output(self,other,"DIA_Nagur_Auftrag_Wann_08_01");	//Ты можешь сделать это прямо сейчас. Он уже должен понять, что его посыльный никогда уже не появится. (грязный смех)
+		AI_Output(self,other,"DIA_Nagur_Auftrag_Wann_08_01");	//You can go right away. He should know by now that his messenger won't show up any more. (dirty laugh)
 	}
 	else
 	{
@@ -230,10 +230,10 @@ func void DIA_Nagur_Auftrag_Wann()
 
 func void DIA_Nagur_Auftrag_Okay()
 {
-	AI_Output(other,self,"DIA_Nagur_Auftrag_Okay_15_00");	//Хорошо, договорились.
+	AI_Output(other,self,"DIA_Nagur_Auftrag_Okay_15_00");	//Well then, I'm all set.
 	if(Bote_Killed == TRUE)
 	{
-		AI_Output(self,other,"DIA_Nagur_Auftrag_Okay_08_01");	//Отлично. Тогда за дело - но если ты попытаешься обмануть меня, тебя будет ждать та же судьба, что и этого посыльного! Не забывай об этом!
+		AI_Output(self,other,"DIA_Nagur_Auftrag_Okay_08_01");	//Good, then get on your way - but if you try to cheat me, you'll soon be every bit as dead as the messenger! Don't forget it!
 	}
 	else
 	{
@@ -242,7 +242,7 @@ func void DIA_Nagur_Auftrag_Okay()
 	MIS_Nagur_Bote = LOG_RUNNING;
 	Log_CreateTopic(TOPIC_Nagur,LOG_MISSION);
 	Log_SetTopicStatus(TOPIC_Nagur,LOG_RUNNING);
-	B_LogEntry(TOPIC_Nagur,"Я должен заставить Бальтрама взять меня в качестве мальчика на побегушках. Затем я должен забрать посылку у фермера Акила и принести ее Нагуру.");
+	B_LogEntry(TOPIC_Nagur,"Nagur has got the delivery. He'll pay me my gold tomorrow.");
 	AI_StopProcessInfos(self);
 };
 
@@ -253,7 +253,7 @@ instance DIA_Nagur_Success(C_Info)
 	nr = 5;
 	condition = DIA_Nagur_Success_Condition;
 	information = DIA_Nagur_Success_Info;
-	description = "Я принес пакет.";
+	description = "I brought the package.";
 };
 
 
@@ -270,13 +270,13 @@ func int DIA_Nagur_Success_Condition()
 
 func void DIA_Nagur_Success_Info()
 {
-	AI_Output(other,self,"DIA_Nagur_Success_15_00");	//Я принес пакет.
+	AI_Output(other,self,"DIA_Nagur_Success_15_00");	//I brought the package.
 	B_GiveInvItems(other,self,ItMi_BaltramPaket,1);
 	Npc_RemoveInvItem(self,ItMi_BaltramPaket);
-	AI_Output(self,other,"DIA_Nagur_Success_08_01");	//Отлично. Теперь мне нужно продать его. Заходи завтра.
+	AI_Output(self,other,"DIA_Nagur_Success_08_01");	//Well done. I'll see to it that I sell it. Come back tomorrow.
 	NagurDay = B_GetDayPlus();
 	B_GivePlayerXP(XP_NagurOnlyGaveMoney);
-	B_LogEntry(TOPIC_Nagur,"Нагур получил посылку. Он заплатит мне золотом завтра.");
+	B_LogEntry(TOPIC_Nagur,"Nagur has got the delivery. He'll pay me my gold tomorrow.");
 	AI_StopProcessInfos(self);
 };
 
@@ -288,7 +288,7 @@ instance DIA_Nagur_Deal(C_Info)
 	condition = DIA_Nagur_Deal_Condition;
 	information = DIA_Nagur_Deal_Info;
 	permanent = TRUE;
-	description = "Ты уже продал товары?";
+	description = "Did you sell the wares, then?";
 };
 
 
@@ -302,16 +302,16 @@ func int DIA_Nagur_Deal_Condition()
 
 func void DIA_Nagur_Deal_Info()
 {
-	AI_Output(other,self,"DIA_Nagur_Deal_15_00");	//Ты уже продал товары?
+	AI_Output(other,self,"DIA_Nagur_Deal_15_00");	//Did you sell the wares, then?
 	if(B_GetDayPlus() > NagurDay)
 	{
-		AI_Output(self,other,"DIA_Nagur_Deal_08_01");	//Да, но за меньшую сумму, чем рассчитывал. Я получил только 300 монет.
-		AI_Output(self,other,"DIA_Nagur_Deal_08_02");	//Часть этой суммы пошла моим хозяевам...
-		AI_Output(self,other,"DIA_Nagur_Deal_08_03");	//И Кардиф получил свой обычный процент - плюс золото за то, что он нашел тебя.
-		AI_Output(self,other,"DIA_Nagur_Deal_08_04");	//Остается 240 золотых монет. Мы поделим их как договорились. Вот твоя доля.
+		AI_Output(self,other,"DIA_Nagur_Deal_08_01");	//Yeah, but for less than I thought. I only got 300 gold pieces.
+		AI_Output(self,other,"DIA_Nagur_Deal_08_02");	//Part of that goes to my employers ...
+		AI_Output(self,other,"DIA_Nagur_Deal_08_03");	//And Kardif gets his usual percentage - plus the gold for your commission.
+		AI_Output(self,other,"DIA_Nagur_Deal_08_04");	//Which leaves a total of 240 gold pieces. We'll split those as agreed. Here's your part.
 		B_GiveInvItems(self,other,ItMi_Gold,Nagur_Deal);
-		AI_Output(self,other,"DIA_Nagur_Deal_08_05");	//Ты хорошо поработал. Я сообщил об этом моим хозяевам.
-		AI_Output(self,other,"DIA_Nagur_Deal_08_06");	//Что из этого выйдет - не знаю.
+		AI_Output(self,other,"DIA_Nagur_Deal_08_05");	//You did good work. I've passed that on to my employers.
+		AI_Output(self,other,"DIA_Nagur_Deal_08_06");	//What comes of that is out of my hands.
 		MIS_Nagur_Bote = LOG_SUCCESS;
 		MIS_Baltram_ScoutAkil = LOG_FAILED;
 		B_GivePlayerXP(XP_Nagur_Bote);
@@ -320,7 +320,7 @@ func void DIA_Nagur_Deal_Info()
 	}
 	else
 	{
-		AI_Output(self,other,"DIA_Nagur_Deal_08_07");	//Пока еще нет. На это нужно время. Я не хочу продешевить.
+		AI_Output(self,other,"DIA_Nagur_Deal_08_07");	//No, not yet. These things take their time. I want to get a good price, after all.
 	};
 };
 
@@ -331,7 +331,7 @@ instance DIA_Nagur_Auftraggeber(C_Info)
 	nr = 7;
 	condition = DIA_Nagur_Auftraggeber_Condition;
 	information = DIA_Nagur_Auftraggeber_Info;
-	description = "Кто твои хозяева?";
+	description = "Who are your employers?";
 };
 
 
@@ -345,8 +345,8 @@ func int DIA_Nagur_Auftraggeber_Condition()
 
 func void DIA_Nagur_Auftraggeber_Info()
 {
-	AI_Output(other,self,"DIA_Nagur_Auftraggeber_15_00");	//Кто твои хозяева?
-	AI_Output(self,other,"DIA_Nagur_Auftraggeber_08_01");	//Ты что, действительно думаешь, что я просто так возьму и скажу тебе?
+	AI_Output(other,self,"DIA_Nagur_Auftraggeber_15_00");	//Who are your employers?
+	AI_Output(self,other,"DIA_Nagur_Auftraggeber_08_01");	//You don't really think I'd tell you that, do you?
 };
 
 
@@ -374,7 +374,7 @@ func int DIA_Nagur_Knast_Condition()
 
 func void DIA_Nagur_Knast_Info()
 {
-	AI_Output(self,other,"DIA_Nagur_Knast_08_00");	//Ты предал меня! Это была большая ошибка - а теперь проваливай!
+	AI_Output(self,other,"DIA_Nagur_Knast_08_00");	//You betrayed me! That was a big mistake - now piss off!
 	AI_StopProcessInfos_Pickpocket();
 };
 
@@ -400,8 +400,8 @@ func int DIA_Nagur_Sign_Condition()
 func void DIA_Nagur_Sign_Info()
 {
 	AI_PlayAni(other,"T_YES");
-	AI_Output(self,other,"DIA_Nagur_Sign_08_00");	//Так тебе удалось это. Теперь ты знаешь, кто мои хозяева.
-	AI_Output(self,other,"DIA_Nagur_Sign_08_01");	//Не забывай о том, что Кассия говорит тебе - нам не интересно, кто ты такой. Ты один из нас, и только это имеет значение.
+	AI_Output(self,other,"DIA_Nagur_Sign_08_00");	//So you did it. Now you know who my employers are.
+	AI_Output(self,other,"DIA_Nagur_Sign_08_01");	//Stick to what Cassia tells you - we don't care who you are otherwise - you're one of us, and that's all that counts.
 	self.aivar[AIV_IGNORE_Theft] = TRUE;
 	B_GivePlayerXP(XP_NagurGotThief);
 	AI_StopProcessInfos(self);
@@ -442,11 +442,11 @@ func void DIA_Nagur_Perm_Info()
 {
 	if(Npc_KnowsInfo(other,DIA_Nagur_Sign))
 	{
-		AI_Output(self,other,"DIA_Nagur_Perm_08_00");	//Поищи кого-нибудь еще, здесь бродит много народа. А у меня больше ничего нет для тебя.
+		AI_Output(self,other,"DIA_Nagur_Perm_08_00");	//Look for someone else, there's enough people running around. I don't have anything else for you.
 	}
 	else
 	{
-		AI_Output(self,other,"DIA_Nagur_Fazit_08_00");	//Дело прошло удачно, но я не говорю о своих хозяевах. Так что можешь расслабиться.
+		AI_Output(self,other,"DIA_Nagur_Fazit_08_00");	//The job went well, but I don't talk about my employers. So stay cool.
 	};
 	AI_StopProcessInfos_Pickpocket();
 };

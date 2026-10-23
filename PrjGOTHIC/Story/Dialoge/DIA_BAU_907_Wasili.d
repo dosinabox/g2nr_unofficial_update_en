@@ -40,7 +40,7 @@ func int DIA_Wasili_HALLO_Condition()
 
 func void DIA_Wasili_HALLO_Info()
 {
-	AI_Output(self,other,"DIA_Wasili_HALLO_01_00");	//Даже не думай прикоснуться здесь хоть к чему-нибудь. Ты обязательно перевернешь что-нибудь вверх ногами, понятно?
+	AI_Output(self,other,"DIA_Wasili_HALLO_01_00");	//Don't even think about touching anything here. Otherwise you'll get a couple upside the head, got it?
 };
 
 
@@ -50,7 +50,7 @@ instance DIA_Wasili_Job(C_Info)
 	nr = 1;
 	condition = DIA_Wasili_Job_Condition;
 	information = DIA_Wasili_Job_Info;
-	description = "Чем ты занимаешься?";
+	description = "What's your job?";
 };
 
 
@@ -61,11 +61,11 @@ func int DIA_Wasili_Job_Condition()
 
 func void DIA_Wasili_Job_Info()
 {
-	AI_Output(other,self,"DIA_Wasili_Job_15_00");	//Чем ты занимаешься?
-	AI_Output(self,other,"DIA_Wasili_Job_01_01");	//Онар хочет, чтобы я проводил дни напролет, присматривая за его добром.
-	AI_Output(self,other,"DIA_Wasili_Job_01_02");	//Он боится, что что-нибудь пропадет. На его месте я бы тоже боялся.
-	AI_Output(self,other,"DIA_Wasili_Job_01_03");	//Большинство из нанятых им наемников - бывшие заключенные из колонии.
-	AI_Output(self,other,"DIA_Wasili_Job_01_04");	//Они готовы стащить все, что не прибито гвоздями. Глазом не успеешь моргнуть.
+	AI_Output(other,self,"DIA_Wasili_Job_15_00");	//What's your job?
+	AI_Output(self,other,"DIA_Wasili_Job_01_01");	//Onar wants me to spend all day keeping an eye on his stuff.
+	AI_Output(self,other,"DIA_Wasili_Job_01_02");	//He's worried that something will go missing. And I would too, in his place.
+	AI_Output(self,other,"DIA_Wasili_Job_01_03");	//Most of the mercenaries he's hired are former convicts from the penal colony.
+	AI_Output(self,other,"DIA_Wasili_Job_01_04");	//They'll walk off with everything that isn't nailed down, if no one watches out.
 };
 
 
@@ -75,7 +75,7 @@ instance DIA_Wasili_Sammler(C_Info)
 	nr = 4;
 	condition = DIA_Wasili_Sammler_Condition;
 	information = DIA_Wasili_Sammler_Info;
-	description = "Как я погляжу, здесь целая груда мусора.";
+	description = "There's a whole bunch of junk here.";
 };
 
 
@@ -86,11 +86,11 @@ func int DIA_Wasili_Sammler_Condition()
 
 func void DIA_Wasili_Sammler_Info()
 {
-	AI_Output(other,self,"DIA_Wasili_Sammler_15_00");	//Как я погляжу, здесь целая груда мусора.
-	AI_Output(self,other,"DIA_Wasili_Sammler_01_01");	//Это точно, и большая его часть очень ценная. Онар коллекционирует ценные предметы.
-	AI_Output(self,other,"DIA_Wasili_Sammler_01_02");	//Простой человек, вроде меня, едва ли может позволить себе такое богатство. Мне больше нравятся другие вещи.
-	AI_Output(other,self,"DIA_Wasili_Sammler_15_03");	//И что, например?
-	AI_Output(self,other,"DIA_Wasili_Sammler_01_04");	//Я собираю старые монеты.
+	AI_Output(other,self,"DIA_Wasili_Sammler_15_00");	//There's a whole bunch of junk here.
+	AI_Output(self,other,"DIA_Wasili_Sammler_01_01");	//That's right, and most of it is extremely valuable. Onar collects valuable objects.
+	AI_Output(self,other,"DIA_Wasili_Sammler_01_02");	//A simple man like me can hardly afford such luxury. I stick to other things.
+	AI_Output(other,self,"DIA_Wasili_Sammler_15_03");	//And that would be?
+	AI_Output(self,other,"DIA_Wasili_Sammler_01_04");	//I collect old coins.
 	MIS_Wasili_BringOldCoin = LOG_RUNNING;
 };
 
@@ -106,7 +106,7 @@ instance DIA_Wasili_FirstOldCoin(C_Info)
 	condition = DIA_Wasili_FirstOldCoin_Condition;
 	information = DIA_Wasili_FirstOldCoin_Info;
 	permanent = TRUE;
-	description = "У меня есть старинная монетка.";
+	description = "I've got an old coin here.";
 };
 
 
@@ -123,52 +123,52 @@ func int DIA_Wasili_FirstOldCoin_Condition()
 
 func void DIA_Wasili_FirstOldCoin_Info()
 {
-	AI_Output(other,self,"DIA_Wasili_FirstOldCoin_15_00");	//У меня есть старинная монетка.
+	AI_Output(other,self,"DIA_Wasili_FirstOldCoin_15_00");	//I've got an old coin here.
 	if(FirstOldCoin_angebotenXP_OneTime == FALSE)
 	{
-		AI_Output(self,other,"DIA_Wasili_FirstOldCoin_01_01");	//Ммм. Покажи мне.
+		AI_Output(self,other,"DIA_Wasili_FirstOldCoin_01_01");	//Mmh. Show me.
 	};
 	B_GiveInvItems(other,self,ItMi_OldCoin,1);
 	if(FirstOldCoin_angebotenXP_OneTime == FALSE)
 	{
-		AI_Output(self,other,"DIA_Wasili_FirstOldCoin_01_02");	//Ох, да. На рынке такую не продашь за приличную цену.
+		AI_Output(self,other,"DIA_Wasili_FirstOldCoin_01_02");	//Oh, yeah. That won't bring much on the open market.
 		B_GivePlayerXP(XP_BringOldCoin);
 		FirstOldCoin_angebotenXP_OneTime = TRUE;
 	};
 	Info_ClearChoices(DIA_Wasili_FirstOldCoin);
-	Info_AddChoice(DIA_Wasili_FirstOldCoin,"Нет, я лучше оставлю ее себе.",DIA_Wasili_FirstOldCoin_nein);
-	Info_AddChoice(DIA_Wasili_FirstOldCoin,"Договорились.",DIA_Wasili_FirstOldCoin_ok);
+	Info_AddChoice(DIA_Wasili_FirstOldCoin,"Nah, I think I'll keep it then.",DIA_Wasili_FirstOldCoin_nein);
+	Info_AddChoice(DIA_Wasili_FirstOldCoin,"It's a deal.",DIA_Wasili_FirstOldCoin_ok);
 	if(WasilisOldCoinOffer == 2)
 	{
 		AI_Output(self,other,"DIA_Wasili_FirstOldCoin_mehr_01_02_add");	//2 золотые монеты за каждую старинную монетку - это мое последнее предложение.
-		Info_AddChoice(DIA_Wasili_FirstOldCoin,"В таком случае, 3 было бы неплохо.",DIA_Wasili_FirstOldCoin_ZumTeufel);
+		Info_AddChoice(DIA_Wasili_FirstOldCoin,"In that case, 3 doesn't sound bad.",DIA_Wasili_FirstOldCoin_ZumTeufel);
 	}
 	else
 	{
 		if(DIA_Wasili_FirstOldCoin_mehr_OneTime == FALSE)
 		{
-			AI_Output(self,other,"DIA_Wasili_FirstOldCoin_01_03");	//Я заплачу тебе за нее одну золотую монету. Больше она не стоит.
+			AI_Output(self,other,"DIA_Wasili_FirstOldCoin_01_03");	//I'll pay you a gold piece for it. Exactly as much as it used to be worth.
 		}
 		else
 		{
-			AI_Output(self,other,"DIA_Wasili_FirstOldCoin_01_04");	//Ты знаешь, что я готов заплатить за нее, пес. Одну золотую монету. И ни центом больше.
+			AI_Output(self,other,"DIA_Wasili_FirstOldCoin_01_04");	//You know what I'm prepared to pay for it, you dog. One gold piece. No more.
 		};
 		WasilisOldCoinOffer = 1;
-		Info_AddChoice(DIA_Wasili_FirstOldCoin,"Этого недостаточно. Как насчет двух?",DIA_Wasili_FirstOldCoin_mehr);
+		Info_AddChoice(DIA_Wasili_FirstOldCoin,"Not quite enough. What about 2?",DIA_Wasili_FirstOldCoin_mehr);
 	};
 };
 
 func void DIA_Wasili_FirstOldCoin_ok()
 {
-	AI_Output(other,self,"DIA_Wasili_FirstOldCoin_ok_15_00");	//Договорились.
-	AI_Output(self,other,"DIA_Wasili_FirstOldCoin_ok_01_01");	//Хорошо.
+	AI_Output(other,self,"DIA_Wasili_FirstOldCoin_ok_15_00");	//It's a deal.
+	AI_Output(self,other,"DIA_Wasili_FirstOldCoin_ok_01_01");	//Good.
 	if(WasilisOldCoinOffer == 2)
 	{
-		AI_Output(self,other,"DIA_Wasili_FirstOldCoin_ok_01_02");	//Вот 2 золотые монеты.
+		AI_Output(self,other,"DIA_Wasili_FirstOldCoin_ok_01_02");	//Here's 2 gold coins.
 	}
 	else
 	{
-		AI_Output(self,other,"DIA_Wasili_FirstOldCoin_ok_01_03");	//Если найдешь еще монетки, ты знаешь, где меня найти.
+		AI_Output(self,other,"DIA_Wasili_FirstOldCoin_ok_01_03");	//If you have any more of those, you know where to find ME.
 	};
 	CreateInvItems(self,ItMi_Gold,WasilisOldCoinOffer);
 	B_GiveInvItems(self,other,ItMi_Gold,WasilisOldCoinOffer);
@@ -179,34 +179,34 @@ func void DIA_Wasili_FirstOldCoin_ok()
 
 func void DIA_Wasili_FirstOldCoin_mehr()
 {
-	AI_Output(other,self,"DIA_Wasili_FirstOldCoin_mehr_15_00");	//Этого недостаточно. Как насчет двух?
+	AI_Output(other,self,"DIA_Wasili_FirstOldCoin_mehr_15_00");	//Not quite enough. What about 2?
 	if(DIA_Wasili_FirstOldCoin_mehr_OneTime == FALSE)
 	{
-		AI_Output(self,other,"DIA_Wasili_FirstOldCoin_mehr_01_01");	//Не пойдет! Я еще не выжил из ума! Проваливай.
+		AI_Output(self,other,"DIA_Wasili_FirstOldCoin_mehr_01_01");	//Nothing doing! I'm not a loony! Beat it.
 		B_GiveInvItems(self,other,ItMi_OldCoin,1);
 		DIA_Wasili_FirstOldCoin_mehr_OneTime = TRUE;
 		AI_StopProcessInfos(self);
 	}
 	else
 	{
-		AI_Output(self,other,"DIA_Wasili_FirstOldCoin_mehr_01_02");	//Аххх. Черт. Хорошо. 2 золотые монеты за каждую старинную монетку, что ты принесешь мне - это мое последнее предложение.
+		AI_Output(self,other,"DIA_Wasili_FirstOldCoin_mehr_01_02");	//Arrh. Damn. All right. 2 gold coins for every old coin you can bring me, that's my final offer.
 		WasilisOldCoinOffer = 2;
-		Info_AddChoice(DIA_Wasili_FirstOldCoin,"В таком случае, 3 было бы неплохо.",DIA_Wasili_FirstOldCoin_ZumTeufel);
+		Info_AddChoice(DIA_Wasili_FirstOldCoin,"In that case, 3 doesn't sound bad.",DIA_Wasili_FirstOldCoin_ZumTeufel);
 	};
 };
 
 func void DIA_Wasili_FirstOldCoin_nein()
 {
-	AI_Output(other,self,"DIA_Wasili_FirstOldCoin_nein_15_00");	//Нет, я лучше оставлю ее себе.
-	AI_Output(self,other,"DIA_Wasili_FirstOldCoin_nein_01_01");	//Она для тебя бесполезна. Ты еще вернешься.
+	AI_Output(other,self,"DIA_Wasili_FirstOldCoin_nein_15_00");	//Nah, I think I'll keep it then.
+	AI_Output(self,other,"DIA_Wasili_FirstOldCoin_nein_01_01");	//They don't have any value for you. You'll be back.
 	B_GiveInvItems(self,other,ItMi_OldCoin,1);
 	Info_ClearChoices(DIA_Wasili_FirstOldCoin);
 };
 
 func void DIA_Wasili_FirstOldCoin_ZumTeufel()
 {
-	AI_Output(other,self,"DIA_Wasili_FirstOldCoin_ZumTeufel_15_00");	//В таком случае, 3 было бы неплохо.
-	AI_Output(self,other,"DIA_Wasili_FirstOldCoin_ZumTeufel_01_01");	//Катись к черту, ублюдок.
+	AI_Output(other,self,"DIA_Wasili_FirstOldCoin_ZumTeufel_15_00");	//In that case, 3 doesn't sound bad.
+	AI_Output(self,other,"DIA_Wasili_FirstOldCoin_ZumTeufel_01_01");	//Go to hell, you bastard.
 	MIS_Wasili_BringOldCoin = LOG_FAILED;
 	AI_StopProcessInfos(self);
 };
@@ -219,7 +219,7 @@ instance DIA_Wasili_BringOldCoin(C_Info)
 	condition = DIA_Wasili_BringOldCoin_Condition;
 	information = DIA_Wasili_BringOldCoin_Info;
 	permanent = TRUE;
-	description = "Нужны еще старинные монетки?";
+	description = "Interested in some more old coins?";
 };
 
 
@@ -239,19 +239,19 @@ func void DIA_Wasili_BringOldCoin_Info()
 	var int OldCoinCount;
 	var int OldCoinGold;
 	OldCoinCount = Npc_HasItems(other,ItMi_OldCoin);
-	AI_Output(other,self,"DIA_Wasili_BringOldCoin_15_00");	//Нужны еще старинные монетки?
-	AI_Output(self,other,"DIA_Wasili_BringOldCoin_01_01");	//Конечно. У тебя есть еще?
+	AI_Output(other,self,"DIA_Wasili_BringOldCoin_15_00");	//Interested in some more old coins?
+	AI_Output(self,other,"DIA_Wasili_BringOldCoin_01_01");	//Sure. Do you still have any?
 	if(OldCoinCount == 1)
 	{
-		AI_Output(other,self,"DIA_Wasili_BringOldCoin_15_02");	//Одна.
+		AI_Output(other,self,"DIA_Wasili_BringOldCoin_15_02");	//One.
 	}
 	else
 	{
-		AI_Output(other,self,"DIA_Wasili_BringOldCoin_15_03");	//Несколько.
+		AI_Output(other,self,"DIA_Wasili_BringOldCoin_15_03");	//A few.
 	};
 	B_GiveInvItems(other,self,ItMi_OldCoin,OldCoinCount);
 	B_RemoveEveryInvItem(self,ItMi_OldCoin);
-	AI_Output(self,other,"DIA_Wasili_BringOldCoin_01_04");	//Спасибо. Вот твои деньги. Приноси мне все, что найдешь.
+	AI_Output(self,other,"DIA_Wasili_BringOldCoin_01_04");	//Thanks. Here's your money. Bring me all you can find.
 	OldCoinGold = OldCoinCount * WasilisOldCoinOffer;
 	CreateInvItems(self,ItMi_Gold,OldCoinGold);
 	B_GiveInvItems(self,other,ItMi_Gold,OldCoinGold);
@@ -267,7 +267,7 @@ instance DIA_Wasili_PERM(C_Info)
 	condition = DIA_Wasili_PERM_Condition;
 	information = DIA_Wasili_PERM_Info;
 	permanent = TRUE;
-	description = "Никто не пытался ничего украсть?";
+	description = "Has anyone tried to steal anything yet?";
 };
 
 
@@ -281,29 +281,29 @@ func int DIA_Wasili_PERM_Condition()
 
 func void DIA_Wasili_PERM_Info()
 {
-	AI_Output(other,self,"DIA_Wasili_PERM_15_00");	//Никто не пытался ничего украсть?
+	AI_Output(other,self,"DIA_Wasili_PERM_15_00");	//Has anyone tried to steal anything yet?
 	if(PETZCOUNTER_Farm_Theft > 0)
 	{
-		AI_Output(self,other,"DIA_Wasili_PERM_01_01");	//Ты имеешь в виду: кроме тебя?
+		AI_Output(self,other,"DIA_Wasili_PERM_01_01");	//You mean besides you?
 	};
 	if(Kapitel <= 2)
 	{
-		AI_Output(self,other,"DIA_Wasili_PERM_01_02");	//Были такие! Но я их всех поймал!
+		AI_Output(self,other,"DIA_Wasili_PERM_01_02");	//A few! And I caught them all!
 	}
 	else if(Kapitel == 3)
 	{
-		AI_Output(self,other,"DIA_Wasili_PERM_01_03");	//Несколько дней назад, один из наемников пробрался в дом.
-		AI_Output(self,other,"DIA_Wasili_PERM_01_04");	//Он был одет в черную рясу с капюшоном, так что я не разглядел его.
-		AI_Output(self,other,"DIA_Wasili_PERM_01_05");	//Но я видел, как он удирал.
+		AI_Output(self,other,"DIA_Wasili_PERM_01_03");	//A few nights ago one of the mercenaries was creeping through the house.
+		AI_Output(self,other,"DIA_Wasili_PERM_01_04");	//He had on a black robe with a hood so I wouldn't be able to see him.
+		AI_Output(self,other,"DIA_Wasili_PERM_01_05");	//But I sent him running.
 	}
 	else if(Kapitel == 4)
 	{
-		AI_Output(self,other,"DIA_Wasili_perm_01_06");	//Нет. Последнее время нет.
+		AI_Output(self,other,"DIA_Wasili_perm_01_06");	//No. Not lately.
 	}
 	else
 	{
-		AI_Output(self,other,"DIA_Wasili_perm_01_07");	//Наемники, похоже, готовятся покинуть лагерь.
-		AI_Output(self,other,"DIA_Wasili_perm_01_08");	//Я не удивлюсь, если Ли и его парни покинут остров уже сегодня ночью.
+		AI_Output(self,other,"DIA_Wasili_perm_01_07");	//The mercenaries seem to be getting ready to break camp.
+		AI_Output(self,other,"DIA_Wasili_perm_01_08");	//It wouldn't amaze me if Lee and his boys left the island over night.
 	};
 };
 

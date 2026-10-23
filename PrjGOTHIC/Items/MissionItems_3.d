@@ -18,7 +18,7 @@ instance ItMi_InnosEye_MIS(C_Item)
 	on_equip = Equip_InnosEye;
 	on_unequip = UnEquip_InnosEye;
 	inv_zbias = INVCAM_ENTF_AMULETTE_STANDARD;
-	text[0] = "Глаз пульсирует энергией.";
+	text[0] = "Energy pulses through the Eye.";
 	text[1] = NAME_Prot_Edge;
 	count[1] = AM_EyeProtEdge;
 	text[2] = NAME_Prot_Point;
@@ -104,7 +104,7 @@ func void Equip_ItMi_InnosEye_Broken_MIS()
 
 instance ItWr_PermissionToWearInnosEye_MIS(C_Item)
 {
-	name = "Письмо для Пирокара";
+	name = "Letter for Pyrokar";
 	mainflag = ITEM_KAT_DOCS;
 	flags = ITEM_MISSION;
 	value = 0;
@@ -113,7 +113,7 @@ instance ItWr_PermissionToWearInnosEye_MIS(C_Item)
 	on_state[0] = Use_PermissionToWearInnosEye;
 	scemeName = "MAP";
 	description = name;
-	text[0] = "О подтверждении полномочий.";
+	text[0] = "Letter of authorization.";
 };
 
 
@@ -170,7 +170,7 @@ instance ItKe_CHEST_SEKOB_XARDASBOOK_MIS(C_Item)
 	visual = "ItKe_Key_02.3ds";
 	material = MAT_METAL;
 	description = name;
-	text[0] = "Ключ от сундука на ферме Секоба.";
+	text[0] = "For the chest on Sekob's farm.";
 	inv_rotz = -45;
 	inv_rotx = -25;
 	inv_roty = 0;
@@ -330,7 +330,7 @@ func void Use_DementorObsessionBook()
 
 instance ItWr_PyrokarsObsessionList(C_Item)
 {
-	name = "Магическое письмо Пирокара";
+	name = "Pyrokar's Magic Letter";
 	mainflag = ITEM_KAT_DOCS;
 	flags = ITEM_MISSION;
 	value = 0;
@@ -422,7 +422,7 @@ instance ItPo_HealHilda_MIS(C_Item)
 	scemeName = "POTIONFAST";
 	wear = WEAR_EFFECT;
 	effect = "SPELLFX_ITEMGLIMMER";
-	description = "Лекарство от черной лихорадки";
+	description = "Healing of the Black Fever";
 	text[1] = NAME_Bonus_HP;
 	count[1] = HP_Essenz;
 	text[5] = NAME_Value;
@@ -443,7 +443,7 @@ func void Use_HealHilda()
 
 instance ItMw_MalethsGehstock_MIS(C_Item)
 {
-	name = "Походный посох";
+	name = "Walking Stick";
 	mainflag = ITEM_KAT_NF;
 	flags = ITEM_AXE;
 	material = MAT_WOOD;
@@ -455,7 +455,7 @@ instance ItMw_MalethsGehstock_MIS(C_Item)
 	cond_value[2] = Condition_VLKMace;
 	visual = "ItMw_008_1H_pole_02.3ds";
 	description = name;
-	text[0] = "На древке вырезана буква 'М.'";
+	text[0] = "The letter 'M' has been";
 	text[2] = NAME_Damage;
 	count[2] = damageTotal;
 	text[3] = NAME_Str_needed;
@@ -476,7 +476,7 @@ instance ItMi_MalethsBanditGold(C_Item)
 	material = MAT_LEATHER;
 	on_state[0] = Use_MalethsBanditGold;
 	description = name;
-	text[0] = "Этот мешок доверху набит монетами!";
+	text[0] = "This bag is completely filled with gold!";
 	text[5] = NAME_Value;
 	count[5] = value;
 };
@@ -490,7 +490,7 @@ func void Use_MalethsBanditGold()
 
 instance ItMi_Moleratlubric_MIS(C_Item)
 {
-	name = "Жир крысокрота";
+	name = "Molerat Fat";
 	mainflag = ITEM_KAT_NONE;
 	flags = ITEM_MISSION | ITEM_MULTI;
 	value = Value_Pitch * 3;
@@ -503,7 +503,7 @@ instance ItMi_Moleratlubric_MIS(C_Item)
 
 instance ItWr_BabosLetter_MIS(C_Item)
 {
-	name = "Письмо Бабо";
+	name = "Letter to Babo";
 	mainflag = ITEM_KAT_DOCS;
 	flags = ITEM_MISSION;
 	value = 0;
@@ -537,7 +537,7 @@ func void Use_BabosLetter()
 
 instance ItWr_BabosPinUp_MIS(C_Item)
 {
-	name = "Рисунок";
+	name = "Sketch";
 	mainflag = ITEM_KAT_DOCS;
 	flags = ITEM_MISSION;
 	value = 0;
@@ -546,7 +546,7 @@ instance ItWr_BabosPinUp_MIS(C_Item)
 	on_state[0] = Use_BabosPinUp;
 	scemeName = "MAP";
 	description = name;
-	text[0] = "Изображение нагой женщины.";
+	text[0] = "A picture of a nude woman.";
 	inv_rotz = 180;
 	inv_rotx = 90;
 	inv_roty = 180;
@@ -564,7 +564,7 @@ func void Use_BabosPinUp()
 
 instance ItWr_BabosDocs_MIS(C_Item)
 {
-	name = "Связка бумаг";
+	name = "Bundle of Papers";
 	mainflag = ITEM_KAT_DOCS;
 	flags = ITEM_MISSION;
 	value = 0;
@@ -573,8 +573,8 @@ instance ItWr_BabosDocs_MIS(C_Item)
 	on_state[0] = Use_BabosDocs;
 	scemeName = "MAPSEALED";
 	description = name;
-	text[0] = "Несколько документов,";
-	text[1] = "скрученных вместе.";
+	text[0] = "Several documents rolled together.";
+	text[1] = "";
 };
 
 
@@ -665,7 +665,7 @@ instance ItPo_HealObsession_MIS(C_Item)
 	scemeName = "POTIONFAST";
 	wear = WEAR_EFFECT;
 	effect = "SPELLFX_ITEMGLIMMER";
-	description = "Лекарство от одержимости";
+	description = "Healing of Possession";
 	text[1] = NAME_Bonus_HP;
 	count[1] = HP_Essenz;
 	text[5] = NAME_Value;
@@ -713,7 +713,7 @@ func void Use_GolemChest()
 
 instance ItWr_ShatteredGolem_MIS(C_Item)
 {
-	name = "Очень старая карта";
+	name = "A very old map.";
 	mainflag = ITEM_KAT_DOCS;
 	flags = ITEM_MISSION;
 	value = 150;
@@ -748,7 +748,7 @@ func void Use_ShatteredGolem_MIS()
 
 instance ItWr_DiegosLetter_MIS(C_Item)
 {
-	name = "Письмо Диего Гербрандту";
+	name = "Letter from Diego";
 	mainflag = ITEM_KAT_DOCS;
 	flags = ITEM_MISSION;
 	value = 0;
@@ -907,7 +907,7 @@ instance ItMi_KarrasBlessedStone_MIS(C_Item)
 
 instance ItWr_RichterKomproBrief_MIS(C_Item)
 {
-	name = "Поручение судьи";
+	name = "Judge's Assignment";
 	mainflag = ITEM_KAT_DOCS;
 	flags = ITEM_MISSION;
 	value = 0;
@@ -955,7 +955,7 @@ instance ItWr_MorgahardTip(C_Item)
 	on_state[0] = Use_MorgahardTip;
 	scemeName = "MAP";
 	description = name;
-	text[0] = "Это письмо было у сбежавшего заключенного.";
+	text[0] = "It belonged to escaped convict.";
 	inv_rotz = 180;
 	inv_rotx = 90;
 	inv_roty = 180;
@@ -984,7 +984,7 @@ func void Use_MorgahardTip()
 
 instance ItWr_Map_Shrine_MIS(C_Item)
 {
-	name = "Карта священных алтарей";
+	name = "Map of the Holy Shrines";
 	mainflag = ITEM_KAT_DOCS;
 	flags = ITEM_MISSION | ITEM_MULTI;
 	value = 200;

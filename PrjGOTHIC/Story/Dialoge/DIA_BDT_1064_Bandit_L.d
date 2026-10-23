@@ -53,7 +53,7 @@ func int DIA_BDT_1064_BanditGuard_FirstWarn_Condition()
 
 func void DIA_BDT_1064_BanditGuard_FirstWarn_Info()
 {
-	AI_Output(self,other,"DIA_Addon_Dexwache_Add_04_00");	//Есть только один способ попасть в наш лагерь живым - через мост.
+	AI_Output(self,other,"DIA_Addon_Dexwache_Add_04_00");	//There is only one way for you to get into our camp alive, and that's over the bridge.
 	other.aivar[AIV_LastDistToWP] = Npc_GetDistToWP(other,BDT_1064_Checkpoint);
 	self.aivar[AIV_Guardpassage_Status] = GP_FirstWarnGiven;
 	AI_StopProcessInfos(self);
@@ -85,7 +85,7 @@ func int DIA_BDT_1064_BanditGuard_SecondWarn_Condition()
 
 func void DIA_BDT_1064_BanditGuard_SecondWarn_Info()
 {
-	AI_Output(self,other,"DIA_Addon_Dexwache_Add_04_01");	//Ты хочешь, чтобы я тебя ткнул этой штукой? Еще ОДИН шаг - и я сброшу тебя в обрыв!
+	AI_Output(self,other,"DIA_Addon_Dexwache_Add_04_01");	//Do you need it pounded into you? Take ONE step further and I'll throw you down the cliff!
 	other.aivar[AIV_LastDistToWP] = Npc_GetDistToWP(other,BDT_1064_Checkpoint);
 	self.aivar[AIV_Guardpassage_Status] = GP_SecondWarnGiven;
 	AI_StopProcessInfos(self);
@@ -119,7 +119,7 @@ func void DIA_BDT_1064_BanditGuard_Attack_Info()
 {
 	other.aivar[AIV_LastDistToWP] = 0;
 	self.aivar[AIV_Guardpassage_Status] = GP_NONE;
-	AI_Output(self,other,"DIA_Addon_Dexwache_Add_04_02");	//Ну, если ты этого хочешь...
+	AI_Output(self,other,"DIA_Addon_Dexwache_Add_04_02");	//If that's the way you want it...
 	AI_StopProcessInfos(self);
 	B_Attack(self,other,AR_GuardStopsIntruder,1);
 };
@@ -150,7 +150,7 @@ func int DIA_BanditGuard_PERM_Condition()
 
 func void DIA_BanditGuard_PERM_Info()
 {
-	AI_Output(self,other,"DIA_Addon_Dexwache_Add_04_03");	//Не бормочи тут на меня!
+	AI_Output(self,other,"DIA_Addon_Dexwache_Add_04_03");	//Don't babble at me!
 	AI_StopProcessInfos(self);
 };
 

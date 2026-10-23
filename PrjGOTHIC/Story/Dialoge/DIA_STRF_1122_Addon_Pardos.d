@@ -27,7 +27,7 @@ instance DIA_Addon_Pardos_Hi(C_Info)
 	nr = 2;
 	condition = DIA_Addon_Pardos_Hi_Condition;
 	information = DIA_Addon_Pardos_Hi_Info;
-	description = "Как ты?";
+	description = "Are you all right?";
 };
 
 
@@ -42,9 +42,9 @@ func int DIA_Addon_Pardos_Hi_Condition()
 func void DIA_Addon_Pardos_Hi_Info()
 {
 	AI_Output(other,self,"DIA_Addon_Pardos_Hi_03_00");	//Как ты?
-	AI_Output(self,other,"DIA_Addon_Pardos_Hi_03_01");	//(устало) Я устал... Я совершенно изможден. Скажи, сейчас солнечный день или ясная ночь, и тысячи звезд мерцают на небосклоне?
-	AI_Output(self,other,"DIA_Addon_Pardos_Hi_03_02");	//(еще более устало) Я не знаю, идет ли теплый летний дождь... или дует прохладный вечерний ветер... Я больше ничего не чувствую...
-	AI_Output(self,other,"DIA_Addon_Pardos_Hi_03_03");	//(покорно) Первыми здесь отказывают глаза...
+	AI_Output(self,other,"DIA_Addon_Pardos_Hi_03_01");	//(wearily) I'm beat... completely worn out. Is it a glorious sunny day, or one of those clear nights where a thousand stars are twinkling?
+	AI_Output(self,other,"DIA_Addon_Pardos_Hi_03_02");	//(even more weary) I don't know... where's the gentle rain of summer... the cool evening breeze... I can feel them no longer...
+	AI_Output(self,other,"DIA_Addon_Pardos_Hi_03_03");	//(resignedly) It's the eyes that go first in here...
 };
 
 
@@ -54,7 +54,7 @@ instance DIA_Addon_Pardos_save(C_Info)
 	nr = 2;
 	condition = DIA_Addon_Pardos_save_Condition;
 	information = DIA_Addon_Pardos_save_Info;
-	description = "Держись. Помощь скоро придет.";
+	description = "Hang in there. Your rescue is near.";
 };
 
 
@@ -68,8 +68,8 @@ func int DIA_Addon_Pardos_save_Condition()
 
 func void DIA_Addon_Pardos_save_Info()
 {
-	AI_Output(other,self,"DIA_Addon_Pardos_save_15_00");	//Держись. Помощь скоро придет.
-	AI_Output(self,other,"DIA_Addon_Pardos_save_03_01");	//(устало) Спасибо. Спасибо за добрые слова.
+	AI_Output(other,self,"DIA_Addon_Pardos_save_15_00");	//Hang in there. Your rescue is near.
+	AI_Output(self,other,"DIA_Addon_Pardos_save_03_01");	//(wearily) Thanks. Thank you for your words.
 };
 
 
@@ -80,7 +80,7 @@ instance DIA_Addon_Pardos_trank(C_Info)
 	condition = DIA_Addon_Pardos_trank_Condition;
 	information = DIA_Addon_Pardos_trank_Info;
 	permanent = TRUE;
-	description = "Вот, выпей. (дать зелье)";
+	description = "Here, drink this. (give potion)";
 };
 
 
@@ -94,7 +94,7 @@ func int DIA_Addon_Pardos_trank_Condition()
 
 func void DIA_Addon_Pardos_trank_Info()
 {
-	AI_Output(other,self,"DIA_Addon_Pardos_trank_15_00");	//Вот, выпей.
+	AI_Output(other,self,"DIA_Addon_Pardos_trank_15_00");	//Here, drink that.
 	if(C_BodyStateContains(self,BS_SIT))
 	{
 		AI_Standup(self);
@@ -104,23 +104,23 @@ func void DIA_Addon_Pardos_trank_Info()
 	Info_AddChoice(DIA_Addon_Pardos_trank,Dialog_Back,DIA_Addon_Pardos_trank_BACK);
 	if(Npc_HasItems(other,ItFo_Addon_Meatsoup))
 	{
-		Info_AddChoice(DIA_Addon_Pardos_trank,"(дать мясную похлебку)",DIA_Addon_Pardos_trank_Soup);
+		Info_AddChoice(DIA_Addon_Pardos_trank,"(give meat stew)",DIA_Addon_Pardos_trank_Soup);
 	};
 	if(Npc_HasItems(other,ItPo_Health_Addon_04))
 	{
-		Info_AddChoice(DIA_Addon_Pardos_trank,"(дать чистое здоровье)",DIA_Addon_Pardos_trank_04);
+		Info_AddChoice(DIA_Addon_Pardos_trank,"(give pure healing)",DIA_Addon_Pardos_trank_04);
 	};
 	if(Npc_HasItems(other,ItPo_Health_03))
 	{
-		Info_AddChoice(DIA_Addon_Pardos_trank,"(дать лечебный эликсир)",DIA_Addon_Pardos_trank_03);
+		Info_AddChoice(DIA_Addon_Pardos_trank,"(give elixir of healing)",DIA_Addon_Pardos_trank_03);
 	};
 	if(Npc_HasItems(other,ItPo_Health_02))
 	{
-		Info_AddChoice(DIA_Addon_Pardos_trank,"(дать лечебный экстракт)",DIA_Addon_Pardos_trank_02);
+		Info_AddChoice(DIA_Addon_Pardos_trank,"(give extract of healing)",DIA_Addon_Pardos_trank_02);
 	};
 	if(Npc_HasItems(other,ItPo_Health_01))
 	{
-		Info_AddChoice(DIA_Addon_Pardos_trank,"(дать лечебную эссенцию)",DIA_Addon_Pardos_trank_01);
+		Info_AddChoice(DIA_Addon_Pardos_trank,"(give essence of healing)",DIA_Addon_Pardos_trank_01);
 	};
 };
 
@@ -130,11 +130,11 @@ func void B_SayPardosThanks(var int bonus)
 	Pardos_Geheilt = TRUE;
 	if(bonus < 4)
 	{
-		AI_Output(self,other,"DIA_Addon_Pardos_trank_03_00");	//Спасибо. Мне уже лучше.
+		AI_Output(self,other,"DIA_Addon_Pardos_trank_03_00");	//Thanks, that does me good.
 	}
 	else
 	{
-		AI_Output(self,other,"DIA_Addon_Pardos_trank_03_01");	//Спасибо. Я уже не так слаб.
+		AI_Output(self,other,"DIA_Addon_Pardos_trank_03_01");	//Thank you, I feel a little stronger now.
 	};
 	B_GivePlayerXP(XP_Ambient * bonus);
 };
@@ -175,7 +175,7 @@ func void DIA_Addon_Pardos_trank_04()
 
 func void DIA_Addon_Pardos_trank_Soup()
 {
-	AI_Output(other,self,"DIA_Addon_Pardos_trank_soup_15_00");	//Вот, поешь мяса.
+	AI_Output(other,self,"DIA_Addon_Pardos_trank_soup_15_00");	//Here, have some meat stew.
 	AI_WaitTillEnd(self,other);
 	B_GiveInvItems(other,self,ItFo_Addon_Meatsoup,1);
 	B_UseItem(self,ItFo_Addon_Meatsoup);
@@ -191,7 +191,7 @@ instance DIA_Addon_Pardos_perm(C_Info)
 	condition = DIA_Addon_Pardos_perm_Condition;
 	information = DIA_Addon_Pardos_perm_Info;
 	permanent = TRUE;
-	description = "Как ты себя чувствуешь?";
+	description = "How are you now?";
 };
 
 
@@ -209,7 +209,7 @@ func int DIA_Addon_Pardos_perm_Condition()
 
 func void DIA_Addon_Pardos_perm_Info()
 {
-	AI_Output(other,self,"DIA_Addon_Pardos_perm_15_00");	//Как ты себя чувствуешь?
-	AI_Output(self,other,"DIA_Addon_Pardos_perm_03_01");	//Спасибо, лучше. Ко мне возвращаются силы.
+	AI_Output(other,self,"DIA_Addon_Pardos_perm_15_00");	//How are you now?
+	AI_Output(self,other,"DIA_Addon_Pardos_perm_03_01");	//Better, thanks to you. I can feel my strength returning.
 };
 

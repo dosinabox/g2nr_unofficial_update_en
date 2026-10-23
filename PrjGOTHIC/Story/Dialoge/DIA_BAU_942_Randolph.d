@@ -27,7 +27,7 @@ instance DIA_Randolph_SchwereLuft(C_Info)
 	nr = 4;
 	condition = DIA_Randolph_SchwereLuft_Condition;
 	information = DIA_Randolph_SchwereLuft_Info;
-	description = "Все в порядке?";
+	description = "Everything all right?";
 };
 
 
@@ -41,15 +41,15 @@ func int DIA_Randolph_SchwereLuft_Condition()
 
 func void DIA_Randolph_SchwereLuft_Info()
 {
-	AI_Output(other,self,"DIA_Randolph_SchwereLuft_15_00");	//Все в порядке?
-	AI_Output(self,other,"DIA_Randolph_SchwereLuft_06_01");	//Хммм... Как только кто-нибудь здесь скажет неверное слово, начнется танец смерти... так что будь осторожнее - или резни не миновать.
-	AI_Output(other,self,"DIA_Randolph_SchwereLuft_15_02");	//Ты будешь участвовать в схватке?
-	AI_Output(self,other,"DIA_Randolph_SchwereLuft_06_03");	//Я не останусь в стороне, когда начнется драка. Но я также не собираюсь провоцировать ее.
+	AI_Output(other,self,"DIA_Randolph_SchwereLuft_15_00");	//Everything all right?
+	AI_Output(self,other,"DIA_Randolph_SchwereLuft_06_01");	//Hmm... as soon as anyone says anything wrong around here, the dance starts... so watch your step, or there'll be a slaughter.
+	AI_Output(other,self,"DIA_Randolph_SchwereLuft_15_02");	//Will you join the fight?
+	AI_Output(self,other,"DIA_Randolph_SchwereLuft_06_03");	//I'm not going to just stand here when the ruckus starts. But I'm not going to push it either.
 	if(Akils_SLDStillthere == FALSE)
 	{
 		Log_CreateTopic(TOPIC_AkilsSLDStillthere,LOG_MISSION);
 		Log_SetTopicStatus(TOPIC_AkilsSLDStillthere,LOG_RUNNING);
-		B_LogEntry(TOPIC_AkilsSLDStillthere,"Фермеру Акилу угрожают наемники.");
+		B_LogEntry(TOPIC_AkilsSLDStillthere,"Akil's farm is threatened by mercenaries.");
 		Akils_SLDStillthere = TRUE;
 	};
 	B_NpcClearObsessionByDMT(self);
@@ -62,7 +62,7 @@ instance DIA_Randolph_HALLO(C_Info)
 	nr = 4;
 	condition = DIA_Randolph_HALLO_Condition;
 	information = DIA_Randolph_HALLO_Info;
-	description = "Все в порядке?";
+	description = "Everything all right?";
 };
 
 
@@ -86,20 +86,20 @@ func int DIA_Randolph_HALLO_Condition()
 
 func void DIA_Randolph_HALLO_Info()
 {
-	AI_Output(other,self,"DIA_Randolph_HALLO_15_00");	//Все в порядке?
+	AI_Output(other,self,"DIA_Randolph_HALLO_15_00");	//Everything all right?
 	if(Npc_IsDead(Akil) && Npc_IsDead(Kati))
 	{
-		AI_Output(self,other,"DIA_Randolph_HALLO_06_01");	//Теперь, когда Кати и Акил отправились в царство Инноса, я буду управлять этой фермой.
+		AI_Output(self,other,"DIA_Randolph_HALLO_06_01");	//Now that Kati and Akil have been taken to the realm of Innos, I'm going to run the farm.
 		TOPIC_END_AkilsSLDStillthere = TRUE;
 		B_CheckLog();
 	}
 	else if(Kapitel < 4)
 	{
-		AI_Output(self,other,"DIA_Randolph_HALLO_06_02");	//Да, я в порядке. Этот Альварес становился все наглее и наглее с каждым днем. Хорошо, что все кончилось.
+		AI_Output(self,other,"DIA_Randolph_HALLO_06_02");	//Yes, I'm fine. That Alvares has become bolder and bolder lately. Good thing that's over now.
 	};
 	if(Kapitel < 4)
 	{
-		AI_Output(self,other,"DIA_Randolph_HALLO_06_03");	//От чего я не отказался бы сейчас - так это от стаканчика хорошего вина в таверне.
+		AI_Output(self,other,"DIA_Randolph_HALLO_06_03");	//What I could use now is a good drop in the tavern.
 	};
 	Npc_ExchangeRoutine(self,"START");
 	self.flags = 0;
@@ -114,7 +114,7 @@ instance DIA_Randolph_Baltram(C_Info)
 	nr = 5;
 	condition = DIA_Randolph_Baltram_Condition;
 	information = DIA_Randolph_Baltram_Info;
-	description = "Меня прислал Бальтрам. Я должен забрать пакет для него.";
+	description = "Baltram sent me...";
 };
 
 
@@ -131,7 +131,7 @@ func int DIA_Randolph_Baltram_Condition()
 
 func void DIA_Randolph_Baltram_Info()
 {
-	AI_Output(other,self,"DIA_Randolph_Baltram_15_00");	//Меня прислал Бальтрам. Я должен забрать пакет для него.
+	AI_Output(other,self,"DIA_Randolph_Baltram_15_00");	//Baltram sent me. I'm supposed to pick up his shipment.
 	if((Kapitel >= 4) && (other.guild == GIL_KDF) && (NpcObsessedByDMT_Randolph == FALSE))
 	{
 		CreateInvItems(self,ItMi_BaltramPaket,1);
@@ -140,7 +140,7 @@ func void DIA_Randolph_Baltram_Info()
 	}
 	else
 	{
-		AI_Output(self,other,"DIA_Randolph_Baltram_06_01");	//Хорошо. Я уже все приготовил. Вот твой пакет.
+		AI_Output(self,other,"DIA_Randolph_Baltram_06_01");	//Good. I've already prepared everything. Here's your package.
 		B_GetBaltramPaket();
 	};
 };
@@ -152,7 +152,7 @@ instance DIA_Randolph_Geschichte(C_Info)
 	nr = 5;
 	condition = DIA_Randolph_Geschichte_Condition;
 	information = DIA_Randolph_Geschichte_Info;
-	description = "Ты ведь нездешний, да?";
+	description = "You're not from around here, right?";
 };
 
 
@@ -166,10 +166,10 @@ func int DIA_Randolph_Geschichte_Condition()
 
 func void DIA_Randolph_Geschichte_Info()
 {
-	AI_Output(other,self,"DIA_Randolph_Geschichte_15_00");	//Ты ведь нездешний, да?
-	AI_Output(self,other,"DIA_Randolph_Geschichte_06_01");	//Я пришел с Южных островов. Когда-то ходили глашатаи и объявляли, что на Хоринисе нужны люди, чтобы добывать магическую руду.
-	AI_Output(self,other,"DIA_Randolph_Geschichte_06_02");	//Но когда я приехал сюда, они возвели этот огромный барьер. И мне расхотелось идти туда. Поэтому я начал работать в порту.
-	AI_Output(self,other,"DIA_Randolph_Geschichte_06_03");	//Затем сюда перестали заплывать корабли, и я пошел работать на Акила. У меня была работа и похуже, сейчас еще ничего.
+	AI_Output(other,self,"DIA_Randolph_Geschichte_15_00");	//You're not from around here, right?
+	AI_Output(self,other,"DIA_Randolph_Geschichte_06_01");	//I come from the southern isles. At some point they said they needed people in Khorinis, because of that magic ore.
+	AI_Output(self,other,"DIA_Randolph_Geschichte_06_02");	//But when I got there, they had this huge barrier in place. And I didn't want to go in there. So I started working in the harbor.
+	AI_Output(self,other,"DIA_Randolph_Geschichte_06_03");	//Well, the ships stopped coming in, and so I went to work for Akil. I've had worse jobs, actually.
 };
 
 
@@ -179,7 +179,7 @@ instance DIA_Randolph_TAVERNE(C_Info)
 	nr = 5;
 	condition = DIA_Randolph_TAVERNE_Condition;
 	information = DIA_Randolph_TAVERNE_Info;
-	description = "Ты бываешь в таверне?";
+	description = "You hang out in the tavern?";
 };
 
 
@@ -193,9 +193,9 @@ func int DIA_Randolph_TAVERNE_Condition()
 
 func void DIA_Randolph_TAVERNE_Info()
 {
-	AI_Output(other,self,"DIA_Randolph_TAVERNE_15_00");	//Ты бываешь в таверне?
-	AI_Output(self,other,"DIA_Randolph_TAVERNE_06_01");	//Бывал.
-	AI_Output(self,other,"DIA_Randolph_TAVERNE_06_02");	//Но больше я не могу позволить себе ходить туда.
+	AI_Output(other,self,"DIA_Randolph_TAVERNE_15_00");	//You hang out in the tavern?
+	AI_Output(self,other,"DIA_Randolph_TAVERNE_06_01");	//That's right. But not recently.
+	AI_Output(self,other,"DIA_Randolph_TAVERNE_06_02");	//I cannot afford going there any more.
 };
 
 
@@ -205,7 +205,7 @@ instance DIA_Randolph_WASISTINTAVERNE(C_Info)
 	nr = 6;
 	condition = DIA_Randolph_WASISTINTAVERNE_Condition;
 	information = DIA_Randolph_WASISTINTAVERNE_Info;
-	description = "А что там происходит, в таверне?";
+	description = "What exactly is going on there in the tavern?";
 };
 
 
@@ -219,15 +219,15 @@ func int DIA_Randolph_WASISTINTAVERNE_Condition()
 
 func void DIA_Randolph_WASISTINTAVERNE_Info()
 {
-	AI_Output(other,self,"DIA_Randolph_WASISTINTAVERNE_15_00");	//А что там происходит, в таверне?
-	AI_Output(self,other,"DIA_Randolph_WASISTINTAVERNE_06_01");	//Там проводят азартные игры.
-	AI_Output(self,other,"DIA_Randolph_WASISTINTAVERNE_06_02");	//Двое состязаются друг с другом. Тот, кто может выпить больше пива - побеждает.
-	AI_Output(self,other,"DIA_Randolph_WASISTINTAVERNE_06_03");	//В последнее время я только проигрывал, и теперь у меня совсем не осталось денег.
+	AI_Output(other,self,"DIA_Randolph_WASISTINTAVERNE_15_00");	//What exactly is going on there in the tavern?
+	AI_Output(self,other,"DIA_Randolph_WASISTINTAVERNE_06_01");	//There's gambling there.
+	AI_Output(self,other,"DIA_Randolph_WASISTINTAVERNE_06_02");	//Two fellows compete against each other. Whoever can hold the most beer wins.
+	AI_Output(self,other,"DIA_Randolph_WASISTINTAVERNE_06_03");	//In the end, I did nothing but lose, and now I need to make some more money first.
 	if(TaverneTopicStarted == FALSE)
 	{
 		Log_CreateTopic(TOPIC_Wettsaufen,LOG_MISSION);
 		Log_SetTopicStatus(TOPIC_Wettsaufen,LOG_RUNNING);
-		B_LogEntry(TOPIC_Wettsaufen,"В таверне можно заключить пари.");
+		B_LogEntry(TOPIC_Wettsaufen,"The bet's on. I should watch this.");
 		TaverneTopicStarted = TRUE;
 	};
 };
@@ -239,7 +239,7 @@ instance DIA_Randolph_GEGENWEN(C_Info)
 	nr = 7;
 	condition = DIA_Randolph_GEGENWEN_Condition;
 	information = DIA_Randolph_GEGENWEN_Info;
-	description = "С кем ты соревновался?";
+	description = "Who did you go up against?";
 };
 
 
@@ -253,13 +253,13 @@ func int DIA_Randolph_GEGENWEN_Condition()
 
 func void DIA_Randolph_GEGENWEN_Info()
 {
-	AI_Output(other,self,"DIA_Randolph_GEGENWEN_15_00");	//С кем ты соревновался?
-	AI_Output(self,other,"DIA_Randolph_GEGENWEN_06_01");	//С Рухаром, этим старым бездельником. Он всегда побеждал меня.
-	AI_Output(self,other,"DIA_Randolph_GEGENWEN_06_02");	//Но у меня есть подозрение, что эта грязная свинья все время подмешивала в мое пиво джин.
-	AI_Output(self,other,"DIA_Randolph_GEGENWEN_06_03");	//Я думаю, он держит джин в своем чертовом сундуке. Вот подлец!
-	AI_Output(self,other,"DIA_Randolph_GEGENWEN_06_04");	//Кто-нибудь должен подменить джин в его сундуке на воду. Тогда он может подливать ее в мое пиво сколько хочет.
-	AI_Output(self,other,"DIA_Randolph_GEGENWEN_06_05");	//Если бы только у меня были деньги, чтобы сразиться с ним еще раз.
-	B_LogEntry(TOPIC_Wettsaufen,"Рэндольф рассказал мне о Рухаре и состязании 'кто кого перепьет'. У Рэндольфа недостаточно денег, чтобы заключить пари с Рухаром еще раз.");
+	AI_Output(other,self,"DIA_Randolph_GEGENWEN_15_00");	//Who did you go up against?
+	AI_Output(self,other,"DIA_Randolph_GEGENWEN_06_01");	//Against Rukhar, that old good-for-nothing. So far he's beaten me every time.
+	AI_Output(self,other,"DIA_Randolph_GEGENWEN_06_02");	//But somehow I have the creeping suspicion that the filthy swine has laced my beer with gin every time.
+	AI_Output(self,other,"DIA_Randolph_GEGENWEN_06_03");	//I suspect he keeps the gin hidden in that damn chest of his. That lousy scumbag!
+	AI_Output(self,other,"DIA_Randolph_GEGENWEN_06_04");	//Somebody ought to sneak some plain water into his chest. Then he could lace my beer all he wants.
+	AI_Output(self,other,"DIA_Randolph_GEGENWEN_06_05");	//If only I had enough money to compete against him one more time.
+	B_LogEntry(TOPIC_Wettsaufen,"The bet's on. I should watch this.");
 	Log_AddEntry(TOPIC_Wettsaufen,"Рэндольф подозревает Рухара в жульничестве в состязании 'кто кого перепьет'. Рэндольф хотел бы подменить бутылку джина в сундуке Рухара на бутылку с водой.");
 };
 
@@ -270,7 +270,7 @@ instance DIA_Randolph_WASBRAUCHSTDU(C_Info)
 	nr = 8;
 	condition = DIA_Randolph_WASBRAUCHSTDU_Condition;
 	information = DIA_Randolph_WASBRAUCHSTDU_Info;
-	description = "Сколько денег тебе нужно для этого состязания?";
+	description = "How much money do you need for the contest?";
 };
 
 
@@ -284,8 +284,8 @@ func int DIA_Randolph_WASBRAUCHSTDU_Condition()
 
 func void DIA_Randolph_WASBRAUCHSTDU_Info()
 {
-	AI_Output(other,self,"DIA_Randolph_WASBRAUCHSTDU_15_00");	//Сколько денег тебе нужно для этого состязания?
-	AI_Output(self,other,"DIA_Randolph_WASBRAUCHSTDU_06_01");	//10 золотых.
+	AI_Output(other,self,"DIA_Randolph_WASBRAUCHSTDU_15_00");	//How much money do you need for the contest?
+	AI_Output(self,other,"DIA_Randolph_WASBRAUCHSTDU_06_01");	//10 gold coins.
 };
 
 
@@ -296,7 +296,7 @@ instance DIA_Randolph_ICHGEBEDIRGELD(C_Info)
 	condition = DIA_Randolph_ICHGEBEDIRGELD_Condition;
 	information = DIA_Randolph_ICHGEBEDIRGELD_Info;
 	permanent = TRUE;
-	description = "Я дам тебе деньги, чтобы ты сразился с Рухаром.";
+	description = "I'll give you the money to compete against Rukhar.";
 };
 
 
@@ -313,12 +313,12 @@ func int DIA_Randolph_ICHGEBEDIRGELD_Condition()
 
 func void DIA_Randolph_ICHGEBEDIRGELD_Info()
 {
-	AI_Output(other,self,"DIA_Randolph_ICHGEBEDIRGELD_15_00");	//Я дам тебе деньги, чтобы ты сразился с Рухаром.
+	AI_Output(other,self,"DIA_Randolph_ICHGEBEDIRGELD_15_00");	//I'll give you the money to compete against Rukhar.
 	if(B_GiveInvItems(other,self,ItMi_Gold,10))
 	{
-		AI_Output(self,other,"DIA_Randolph_ICHGEBEDIRGELD_06_01");	//(восторженно) Правда? Огромное спасибо. Я скоро верну их тебе.
-		AI_Output(self,other,"DIA_Randolph_ICHGEBEDIRGELD_06_02");	//Если я смогу победить, я даже верну тебе их с процентами. Еще увидимся.
-		B_LogEntry(TOPIC_Wettsaufen,"Пари заключено. Состязание пройдет в таверне 'Мертвая гарпия'.");
+		AI_Output(self,other,"DIA_Randolph_ICHGEBEDIRGELD_06_01");	//(enthusiastically) Really? Thank you so much. I'll repay you soon.
+		AI_Output(self,other,"DIA_Randolph_ICHGEBEDIRGELD_06_02");	//If I win, I'll even fork out a little more than that. I'll be seeing you.
+		B_LogEntry(TOPIC_Wettsaufen,"The bet's on. I should watch this.");
 		B_GivePlayerXP(XP_Randolph_WettkampfStart);
 		DIA_Randolph_ICHGEBEDIRGELD_noPerm = TRUE;
 		B_NpcClearObsessionByDMT(self);
@@ -332,7 +332,7 @@ func void DIA_Randolph_ICHGEBEDIRGELD_Info()
 	}
 	else
 	{
-		AI_Output(self,other,"DIA_Randolph_ICHGEBEDIRGELD_06_03");	//Да ладно. У тебя даже этого-то нет.
+		AI_Output(self,other,"DIA_Randolph_ICHGEBEDIRGELD_06_03");	//It's all right. You don't even have enough for yourself.
 	};
 	B_NpcClearObsessionByDMT(self);
 };
@@ -340,7 +340,7 @@ func void DIA_Randolph_ICHGEBEDIRGELD_Info()
 
 func void B_Randolph_SuccessPay()
 {
-	AI_Output(self,other,"DIA_Randolph_WETTKAMPFZUENDE_06_04");	//Все, наконец, получилось. Спасибо еще раз за деньги. Вот, получи их назад.
+	AI_Output(self,other,"DIA_Randolph_WETTKAMPFZUENDE_06_04");	//It finally worked this time. Thanks again for your money. Here, take it back.
 	CreateInvItems(self,ItMi_Gold,20);
 	B_GiveInvItems(self,other,ItMi_Gold,20);
 	B_GivePlayerXP(XP_Rukhar_WettkampfVorbei);
@@ -355,7 +355,7 @@ instance DIA_Randolph_WETTKAMPFZUENDE(C_Info)
 	condition = DIA_Randolph_WETTKAMPFZUENDE_Condition;
 	information = DIA_Randolph_WETTKAMPFZUENDE_Info;
 	permanent = TRUE;
-	description = "Похмелье?";
+	description = "Hangover?";
 };
 
 
@@ -369,21 +369,21 @@ func int DIA_Randolph_WETTKAMPFZUENDE_Condition()
 
 func void DIA_Randolph_WETTKAMPFZUENDE_Info()
 {
-	AI_Output(other,self,"DIA_Randolph_WETTKAMPFZUENDE_15_00");	//Похмелье?
+	AI_Output(other,self,"DIA_Randolph_WETTKAMPFZUENDE_15_00");	//Hangover?
 	if(Rukhar_Won_Wettkampf == TRUE)
 	{
-		AI_Output(self,other,"DIA_Randolph_WETTKAMPFZUENDE_06_01");	//Да уж, врагу такого не пожелаешь. И я не могу избавиться от него. Я больше капли в рот не возьму, клянусь!
-		AI_Output(self,other,"DIA_Randolph_WETTKAMPFZUENDE_06_02");	//Твои деньги пропали. Извини.
+		AI_Output(self,other,"DIA_Randolph_WETTKAMPFZUENDE_06_01");	//This is the mother of all hangovers, and I can't get rid of it. I'll never touch another drop, I swear.
+		AI_Output(self,other,"DIA_Randolph_WETTKAMPFZUENDE_06_02");	//Your money is gone. I'm sorry.
 	}
 	else
 	{
-		AI_Output(self,other,"DIA_Randolph_WETTKAMPFZUENDE_06_03");	//Нет. Я чувствую себя отлично, правда.
+		AI_Output(self,other,"DIA_Randolph_WETTKAMPFZUENDE_06_03");	//Nope. I feel fine, really.
 		if(DIA_Randolph_WETTKAMPFZUENDE_OneTime == FALSE)
 		{
 			B_Randolph_SuccessPay();
 			DIA_Randolph_WETTKAMPFZUENDE_OneTime = TRUE;
 		};
-		AI_Output(self,other,"DIA_Randolph_WETTKAMPFZUENDE_06_05");	//Похоже, Рухар не скоро еще оправится после этого.
+		AI_Output(self,other,"DIA_Randolph_WETTKAMPFZUENDE_06_05");	//Looks like Rukhar won't be getting up any time soon.
 	};
 	B_NpcClearObsessionByDMT(self);
 };
@@ -396,7 +396,7 @@ instance DIA_Randolph_PERM(C_Info)
 	condition = DIA_Randolph_PERM_Condition;
 	information = DIA_Randolph_PERM_Info;
 	permanent = TRUE;
-	description = "Ты в порядке?";
+	description = "Are you crazy?";
 };
 
 
@@ -410,7 +410,7 @@ func int DIA_Randolph_PERM_Condition()
 
 func void DIA_Randolph_PERM_Info()
 {
-	AI_Output(other,self,"DIA_Randolph_PERM_15_00");	//Ты в порядке?
+	AI_Output(other,self,"DIA_Randolph_PERM_15_00");	//Are you crazy?
 	if(other.guild == GIL_KDF)
 	{
 		B_NpcObsessedByDMT(self);
@@ -419,28 +419,28 @@ func void DIA_Randolph_PERM_Info()
 	{
 		if(MIS_HealRandolph == LOG_SUCCESS)
 		{
-			AI_Output(self,other,"DIA_Randolph_PERM_06_07");	//Я все еще чувствую слабость в ногах, но мне уже стало лучше.
+			AI_Output(self,other,"DIA_Randolph_PERM_06_07");	///I'm still a bit wobbly on my legs, but apart from that I'm better.
 		}
 		else if(MIS_HealRandolph == LOG_RUNNING)
 		{
-			AI_Output(self,other,"DIA_Randolph_PERM_06_04");	//Мне плохо. Каждый раз, когда я перестаю пить, это похмелье убивает меня. Мне очень нужна помощь.
+			AI_Output(self,other,"DIA_Randolph_PERM_06_04");	//Really down-and-out. Ever since I stopped drinking, the deprivation is killing me. I really need help.
 		}
 		else
 		{
-			AI_Output(self,other,"DIA_Randolph_PERM_06_04");	//Мне плохо. Каждый раз, когда я перестаю пить, это похмелье убивает меня. Мне очень нужна помощь.
-			AI_Output(self,other,"DIA_Randolph_PERM_06_05");	//Но есть лекарство, которое может помочь.
-			AI_Output(self,other,"DIA_Randolph_PERM_06_06");	//Сагитта, ведьма-целительница, уже готовила его для меня. Но я не думаю, что теперь смогу добраться до нее сам. Там повсюду орки.
+			AI_Output(self,other,"DIA_Randolph_PERM_06_04");	//Really down-and-out. Ever since I stopped drinking, the deprivation is killing me. I really need help.
+			AI_Output(self,other,"DIA_Randolph_PERM_06_05");	//There is a remedy that should help.
+			AI_Output(self,other,"DIA_Randolph_PERM_06_06");	//Sagitta, the old herb witch, used to prepare it for me. But I don't think I can make it there any more with all those orcs around.
 			MIS_HealRandolph = LOG_RUNNING;
 			Log_CreateTopic(TOPIC_HealRandolph,LOG_MISSION);
 			Log_SetTopicStatus(TOPIC_HealRandolph,LOG_RUNNING);
-			B_LogEntry(TOPIC_HealRandolph,"Рэндольф, похоже, решил бросить пить и послал меня к Сагитте за лекарством от похмельного синдрома.");
+			B_LogEntry(TOPIC_HealRandolph,"Randolph's supposedly given up drinking and has sent me to see Sagitta the herb witch and get her to give me something for his withdrawal symptoms.");
 		};
 	}
 	else if((DIA_Randolph_ICHGEBEDIRGELD_noPerm == TRUE) && (DIA_Randolph_WETTKAMPFZUENDE_OneTime == FALSE))
 	{
 		if(Rukhar_Won_Wettkampf == TRUE)
 		{
-			AI_Output(self,other,"DIA_Randolph_WETTKAMPFZUENDE_06_02");	//Твои деньги пропали. Извини.
+			AI_Output(self,other,"DIA_Randolph_WETTKAMPFZUENDE_06_02");	//Your money is gone. I'm sorry.
 		}
 		else
 		{
@@ -450,7 +450,7 @@ func void DIA_Randolph_PERM_Info()
 	}
 	else
 	{
-		AI_Output(self,other,"DIA_Randolph_Heilung_06_01");	//Я больше капли в рот не возьму. Только не в этой жизни. Ты можешь мне поверить, парень.
+		AI_Output(self,other,"DIA_Randolph_Heilung_06_01");	//I'll never drink another drop. Not in this life. You can bet on that, man.
 		DIA_Randolph_SoberForever = TRUE;
 	};
 };
@@ -462,7 +462,7 @@ instance DIA_Randolph_PAYME(C_Info)
 	nr = 56;
 	condition = DIA_Randolph_PAYME_Condition;
 	information = DIA_Randolph_PAYME_Info;
-	description = "Ты послал меня, не дав денег...";
+	description = "You sent me there without money...";
 };
 
 
@@ -476,9 +476,9 @@ func int DIA_Randolph_PAYME_Condition()
 
 func void DIA_Randolph_PAYME_Info()
 {
-	AI_Output(other,self,"DIA_Randolph_PERM_15_01");	//Ты послал меня, не дав денег, и не предупредил, что это лекарство такое дорогое?!
-	AI_Output(other,self,"DIA_Randolph_PERM_15_02");	//Сагитта хочет 300 золотых за него.
-	AI_Output(self,other,"DIA_Randolph_PERM_06_03");	//Я могу дать тебе только 150 золотых. Пожалуйста. Ты должен помочь мне. Пожалуйста.
+	AI_Output(other,self,"DIA_Randolph_PERM_15_01");	//You send me off without a coin and don't bother telling me that the stuff is this expensive?
+	AI_Output(other,self,"DIA_Randolph_PERM_15_02");	//Sagitta wants 300 gold coins from me.
+	AI_Output(self,other,"DIA_Randolph_PERM_06_03");	//I can't give you more than 150 gold coins. Please. You've got to help me. Please.
 	CreateInvItems(self,ItMi_Gold,150);
 	B_GiveInvItems(self,other,ItMi_Gold,150);
 };
@@ -490,7 +490,7 @@ instance DIA_Randolph_SAGITTAHEAL(C_Info)
 	nr = 56;
 	condition = DIA_Randolph_SAGITTAHEAL_Condition;
 	information = DIA_Randolph_SAGITTAHEAL_Info;
-	description = "Держи. Это облегчит твое похмелье.";
+	description = "Here. This will ease your withdrawal symptoms. ";
 };
 
 
@@ -507,29 +507,29 @@ func int DIA_Randolph_SAGITTAHEAL_Condition()
 
 func void DIA_Randolph_SAGITTAHEAL_Info()
 {
-	AI_Output(other,self,"DIA_Randolph_SAGITTAHEAL_15_00");	//Держи. Это облегчит твое похмелье.
+	AI_Output(other,self,"DIA_Randolph_SAGITTAHEAL_15_00");	//Here. This will ease your withdrawal symptoms.
 	B_GiveInvItems(other,self,ItPo_HealRandolph_MIS,1);
 	B_UseItem(self,ItPo_HealRandolph_MIS);
-	AI_Output(self,other,"DIA_Randolph_SAGITTAHEAL_06_01");	//Ох! Спасибо, друг. Теперь я смогу хотя бы поспать.
+	AI_Output(self,other,"DIA_Randolph_SAGITTAHEAL_06_01");	//Oah! Thanks, man. Now I'll rest easy again.
 	MIS_HealRandolph = LOG_SUCCESS;
 	if(!Npc_KnowsInfo(other,DIA_Randolph_PAYME))
 	{
-		AI_Output(self,other,"DIA_Randolph_SAGITTAHEAL_06_03");	//Я думаю, эти несколько монет могут только помочь мне спасти лицо. Но боюсь, это все, что у меня есть.
+		AI_Output(self,other,"DIA_Randolph_SAGITTAHEAL_06_03");	//I guess these few coins can only serve to save my face. But that's all, I'm afraid.
 		CreateInvItems(self,ItMi_Gold,150);
 		B_GiveInvItems(self,other,ItMi_Gold,150);
 		B_GivePlayerXP(XP_HealRandolph);
 	}
 	else
 	{
-		AI_Output(self,other,"DIA_Randolph_SAGITTAHEAL_06_02");	//Чем я могу отплатить тебе за это?
-		AI_Output(other,self,"DIA_Randolph_SAGITTAHEAL_15_04");	//Я заплатил за тебя кучу денег. Твои жалкие несколько монет никак не могут компенсировать мои затраты.
+		AI_Output(self,other,"DIA_Randolph_SAGITTAHEAL_06_02");	//How can I ever repay you for this?
+		AI_Output(other,self,"DIA_Randolph_SAGITTAHEAL_15_04");	//I paid a bunch of money for you, and your few shabby coins don't even come close to reimbursing my expenses.
 		if(other.guild == GIL_PAL)
 		{
-			AI_Output(self,other,"DIA_Randolph_SAGITTAHEAL_06_05");	//Ну, в таком случае мне повезло, что я встретил такого великодушного паладина, тебе так не кажется?
+			AI_Output(self,other,"DIA_Randolph_SAGITTAHEAL_06_05");	//Well - in that case I can count myself lucky that I've met such a helpful paladin, don't you think?
 		}
 		else
 		{
-			AI_Output(self,other,"DIA_Thorben_Schuldenbuch_06_05");	//У меня нет денег. Но ты можешь рассчитывать на мою сердечную благодарность.
+			AI_Output(self,other,"DIA_Thorben_Schuldenbuch_06_05");	//I have no money to spare and can give you nothing but my heartfelt gratitude.
 		};
 		B_GivePlayerXP(XP_HealRandolph / 2);
 	};
@@ -545,7 +545,7 @@ instance DIA_Randolph_Heilung(C_Info)
 	condition = DIA_Randolph_Heilung_Condition;
 	information = DIA_Randolph_Heilung_Info;
 	permanent = TRUE;
-	description = "Спиртное ударило тебе в голову, ха?";
+	description = "Booze got to your head, huh?";
 };
 
 
@@ -559,8 +559,8 @@ func int DIA_Randolph_Heilung_Condition()
 
 func void DIA_Randolph_Heilung_Info()
 {
-	AI_Output(other,self,"DIA_Randolph_Heilung_15_00");	//Спиртное ударило тебе в голову, ха?
-	AI_Output(self,other,"DIA_Randolph_Heilung_06_01");	//Я больше капли в рот не возьму. Только не в этой жизни. Ты можешь мне поверить, парень.
+	AI_Output(other,self,"DIA_Randolph_Heilung_15_00");	//Booze got to your head, huh?
+	AI_Output(self,other,"DIA_Randolph_Heilung_06_01");	//I'll never drink another drop. Not in this life. You can bet on that, man.
 	B_NpcClearObsessionByDMT(self);
 	if(Randolph_ExchangeRoutine_Once == FALSE)
 	{

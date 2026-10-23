@@ -27,7 +27,7 @@ instance DIA_Addon_Skinner_Attentat(C_Info)
 	nr = 9;
 	condition = DIA_Addon_Skinner_Attentat_Condition;
 	information = DIA_Addon_Skinner_Attentat_Info;
-	description = "По поводу нападения...";
+	description = "About the attack...";
 };
 
 
@@ -41,24 +41,24 @@ func int DIA_Addon_Skinner_Attentat_Condition()
 
 func void DIA_Addon_Skinner_Attentat_Info()
 {
-	AI_Output(other,self,"DIA_Addon_Skinner_Attentat_15_00");	//По поводу нападения...
-	AI_Output(self,other,"DIA_Addon_Skinner_Attentat_08_01");	//Что тебе нужно?
+	AI_Output(other,self,"DIA_Addon_Skinner_Attentat_15_00");	//About the attack...
+	AI_Output(self,other,"DIA_Addon_Skinner_Attentat_08_01");	//What do you want?
 	Info_ClearChoices(DIA_Addon_Skinner_Attentat);
-	Info_AddChoice(DIA_Addon_Skinner_Attentat,"Я хочу убрать Эстебана.",DIA_Addon_Skinner_ATTENTAT_ADDON_CONTRA);
-	Info_AddChoice(DIA_Addon_Skinner_Attentat,"Я хочу найти предателя.",DIA_Addon_Skinner_ATTENTAT_ADDON_PRO);
+	Info_AddChoice(DIA_Addon_Skinner_Attentat,"I want to get Esteban out of the way.",DIA_Addon_Skinner_ATTENTAT_ADDON_CONTRA);
+	Info_AddChoice(DIA_Addon_Skinner_Attentat,"I want to track down the traitor.",DIA_Addon_Skinner_ATTENTAT_ADDON_PRO);
 };
 
 func void DIA_Addon_Skinner_ATTENTAT_ADDON_CONTRA()
 {
-	AI_Output(other,self,"DIA_Addon_Skinner_ATTENTAT_ADDON_CONTRA_15_00");	//Я хочу убрать Эстебана.
-	AI_Output(self,other,"DIA_Addon_Skinner_ATTENTAT_ADDON_CONTRA_08_01");	//Отлично.
+	AI_Output(other,self,"DIA_Addon_Skinner_ATTENTAT_ADDON_CONTRA_15_00");	//I want to get Esteban out of the way.
+	AI_Output(self,other,"DIA_Addon_Skinner_ATTENTAT_ADDON_CONTRA_08_01");	//Super.
 	Info_ClearChoices(DIA_Addon_Skinner_Attentat);
 };
 
 func void DIA_Addon_Skinner_ATTENTAT_ADDON_PRO()
 {
-	AI_Output(other,self,"DIA_Addon_Skinner_ATTENTAT_ADDON_PRO_15_00");	//Я хочу найти предателя.
-	AI_Output(self,other,"DIA_Addon_Skinner_ATTENTAT_ADDON_PRO_08_01");	//Дерьмо.
+	AI_Output(other,self,"DIA_Addon_Skinner_ATTENTAT_ADDON_PRO_15_00");	//I want to track down the traitor.
+	AI_Output(self,other,"DIA_Addon_Skinner_ATTENTAT_ADDON_PRO_08_01");	//Shit.
 	Info_ClearChoices(DIA_Addon_Skinner_Attentat);
 };
 
@@ -90,10 +90,10 @@ func void DIA_Addon_Skinner_Hi_Info()
 	}
 	else
 	{
-		AI_Output(self,other,"DIA_Addon_Skinner_Hi_08_00");	//Зачем ты меня разбудил, а? Я уверен, что ты толком и не знаешь...
-		AI_Output(self,other,"DIA_Addon_Skinner_Hi_08_01");	//Нет - не надо ничего говорить. Оправдываться слишком поздно.
-		AI_Output(self,other,"DIA_Addon_Skinner_Hi_08_02");	//У тебя теперь есть выбор. Ты можешь сразиться со мной и моей Бетти. А можешь попробовать убежать.
-		AI_Output(self,other,"DIA_Addon_Skinner_Hi_08_03");	//И на твоем месте я бы начал разбег...
+		AI_Output(self,other,"DIA_Addon_Skinner_Hi_08_00");	//Why did you wake me, eh? I bet you don't even know...
+		AI_Output(self,other,"DIA_Addon_Skinner_Hi_08_01");	//No - don't say anything. It's too late for excuses.
+		AI_Output(self,other,"DIA_Addon_Skinner_Hi_08_02");	//Now you have two choices. You can fight me and my Betty. Or you can try to run away.
+		AI_Output(self,other,"DIA_Addon_Skinner_Hi_08_03");	//In your place, I'd run...
 		AI_StopProcessInfos(self);
 		B_Attack(self,other,AR_NONE,1);
 	};

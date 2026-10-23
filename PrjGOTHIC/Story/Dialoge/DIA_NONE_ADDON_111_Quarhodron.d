@@ -33,21 +33,21 @@ func void DIA_Addon_Quarhodron_Hello_Info()
 {
 	if(C_SCHasStPlSkill(LANGUAGE_1))
 	{
-		AI_Output(self,other,"DIA_Addon_Quarhodron_Hello_11_00");	//Почему ты нарушаешь мой покой, страж?
-		AI_Output(self,other,"DIA_Addon_Quarhodron_Hello_11_01");	//Говори, что тебе нужно?
+		AI_Output(self,other,"DIA_Addon_Quarhodron_Hello_11_00");	//Why do you disturb my rest, guardian?
+		AI_Output(self,other,"DIA_Addon_Quarhodron_Hello_11_01");	//(angry) Tell me, what do you desire?
 		Npc_RemoveInvItems(other,ItWr_Addon_SUMMONANCIENTGHOST,1);
 		Info_ClearChoices(DIA_Addon_Quarhodron_Hello);
-		Info_AddChoice(DIA_Addon_Quarhodron_Hello,"Что находится в храме Аданоса?",DIA_Addon_Quarhodron_Hello_schwert);
-		Info_AddChoice(DIA_Addon_Quarhodron_Hello,"Кто-то смог проникнуть в храм Аданоса.",DIA_Addon_Quarhodron_Hello_raven);
-		Info_AddChoice(DIA_Addon_Quarhodron_Hello,"Расскажи мне, как попасть в храм Аданоса.",DIA_Addon_Quarhodron_Hello_tempel);
-		Info_AddChoice(DIA_Addon_Quarhodron_Hello,"Наша страна содрогается от землетрясений. Мы должны что-то сделать, иначе весь остров уйдет под воду.",DIA_Addon_Quarhodron_Hello_erdbeben);
+		Info_AddChoice(DIA_Addon_Quarhodron_Hello,"What is there in the temple of Adanos?",DIA_Addon_Quarhodron_Hello_schwert);
+		Info_AddChoice(DIA_Addon_Quarhodron_Hello,"Someone has forced his way into the temple of Adanos.",DIA_Addon_Quarhodron_Hello_raven);
+		Info_AddChoice(DIA_Addon_Quarhodron_Hello,"Grant me access to the temple of Adanos.",DIA_Addon_Quarhodron_Hello_tempel);
+		Info_AddChoice(DIA_Addon_Quarhodron_Hello,"The land is afflicted with earthquakes.",DIA_Addon_Quarhodron_Hello_erdbeben);
 		SC_TalkedToGhost = TRUE;
 	}
 	else
 	{
-		AI_Output(self,other,"DIA_Addon_Quarhodron_Hello_11_02");	//Бенгла антани, Осири?
+		AI_Output(self,other,"DIA_Addon_Quarhodron_Hello_11_02");	//Bengla anthani, Osiri?
 		B_Say(other,self,"$CANTUNDERSTANDTHIS");
-		AI_Output(self,other,"DIA_Addon_Quarhodron_Hello_11_03");	//Бенгла антани?
+		AI_Output(self,other,"DIA_Addon_Quarhodron_Hello_11_03");	//(loudly) Bengla anthani?
 		AI_StopProcessInfos(self);
 	};
 };
@@ -60,55 +60,55 @@ func void B_Quarhodron_Hello_KommZumPunkt()
 {
 	if((DIA_Addon_Quarhodron_Hello_ChoiceCounter >= 3) && (B_Quarhodron_Hello_KommZumPunkt_OneTime == FALSE))
 	{
-		Info_AddChoice(DIA_Addon_Quarhodron_Hello,"Мудрость древних поистине поразительна.",DIA_Addon_Quarhodron_Hello_frech);
+		Info_AddChoice(DIA_Addon_Quarhodron_Hello,"The praised wisdom of the ancestors is truly overwhelming.",DIA_Addon_Quarhodron_Hello_frech);
 		B_Quarhodron_Hello_KommZumPunkt_OneTime = TRUE;
 	};
 };
 
 func void DIA_Addon_Quarhodron_Hello_erdbeben()
 {
-	AI_Output(other,self,"DIA_Addon_Quarhodron_Hello_erdbeben_15_00");	//Наша страна содрогается от землетрясений. Мы должны что-то сделать, иначе весь остров уйдет под воду.
-	AI_Output(self,other,"DIA_Addon_Quarhodron_Hello_erdbeben_11_01");	//Мы ничего не сможем сделать.
-	AI_Output(self,other,"DIA_Addon_Quarhodron_Hello_erdbeben_11_02");	//Гнев Аданоса пал на Яркендар, чтобы покарать потерявших веру.
+	AI_Output(other,self,"DIA_Addon_Quarhodron_Hello_erdbeben_15_00");	//The land is plagued by earthquakes. We must do something or the entire island will sink into the sea.
+	AI_Output(self,other,"DIA_Addon_Quarhodron_Hello_erdbeben_11_01");	//There is nothing left for us to do.
+	AI_Output(self,other,"DIA_Addon_Quarhodron_Hello_erdbeben_11_02");	//The wrath of Adanos has fallen upon Jharkendar to punish the unbelievers.
 	DIA_Addon_Quarhodron_Hello_ChoiceCounter += 1;
 	B_Quarhodron_Hello_KommZumPunkt();
 };
 
 func void DIA_Addon_Quarhodron_Hello_raven()
 {
-	AI_Output(other,self,"DIA_Addon_Quarhodron_Hello_raven_15_00");	//Кто-то смог проникнуть в храм Аданоса.
-	AI_Output(self,other,"DIA_Addon_Quarhodron_Hello_raven_11_01");	//Вздор! Я лично запечатал дверь. Пройти в храм невозможно.
-	AI_Output(other,self,"DIA_Addon_Quarhodron_Hello_raven_15_02");	//В самом деле?
+	AI_Output(other,self,"DIA_Addon_Quarhodron_Hello_raven_15_00");	//Someone has forced his way into the temple of Adanos.
+	AI_Output(self,other,"DIA_Addon_Quarhodron_Hello_raven_11_01");	//Nonsense. I myself sealed the door. It is impossible to pass.
+	AI_Output(other,self,"DIA_Addon_Quarhodron_Hello_raven_15_02");	//Indeed?
 	DIA_Addon_Quarhodron_Hello_ChoiceCounter += 1;
 	B_Quarhodron_Hello_KommZumPunkt();
 };
 
 func void DIA_Addon_Quarhodron_Hello_tempel()
 {
-	AI_Output(other,self,"DIA_Addon_Quarhodron_Hello_tempel_15_00");	//Расскажи мне, как попасть в храм Аданоса.
-	AI_Output(self,other,"DIA_Addon_Quarhodron_Hello_tempel_11_01");	//Храм останется закрытым навеки. Так решил совет.
+	AI_Output(other,self,"DIA_Addon_Quarhodron_Hello_tempel_15_00");	//Grant me access to the temple of Adanos.
+	AI_Output(self,other,"DIA_Addon_Quarhodron_Hello_tempel_11_01");	//The temple will remain closed for all eternity.
 	DIA_Addon_Quarhodron_Hello_ChoiceCounter += 1;
 	B_Quarhodron_Hello_KommZumPunkt();
 };
 
 func void DIA_Addon_Quarhodron_Hello_schwert()
 {
-	AI_Output(other,self,"DIA_Addon_Quarhodron_Hello_schwert_15_00");	//Что находится в храме Аданоса?
-	AI_Output(self,other,"DIA_Addon_Quarhodron_Hello_schwert_11_01");	//Моя величайшая печаль. Мое величайшее разочарование.
+	AI_Output(other,self,"DIA_Addon_Quarhodron_Hello_schwert_15_00");	//What is there in the temple of Adanos?
+	AI_Output(self,other,"DIA_Addon_Quarhodron_Hello_schwert_11_01");	//My greatest sorrow, my greatest disappointment.
 	DIA_Addon_Quarhodron_Hello_ChoiceCounter += 1;
 	B_Quarhodron_Hello_KommZumPunkt();
 };
 
 func void DIA_Addon_Quarhodron_Hello_frech()
 {
-	AI_Output(other,self,"DIA_Addon_Quarhodron_Hello_frech_15_00");	//Мудрость древних поистине поразительна.
-	AI_Output(self,other,"DIA_Addon_Quarhodron_Hello_frech_11_01");	//Человек твоего положения не должен так разговаривать.
-	AI_Output(self,other,"DIA_Addon_Quarhodron_Hello_frech_11_02");	//Я не могу освободиться от впечатления, что ты не тот, за кого себя выдаешь.
-	AI_Output(self,other,"DIA_Addon_Quarhodron_Hello_frech_11_03");	//Если тебе нужна моя помощь, ты должен доказать, что ты говоришь мне правду.
-	AI_Output(self,other,"DIA_Addon_Quarhodron_Hello_frech_11_04");	//Ответь на мои вопросы, чтобы я мог убедиться, что не выдаю чужаку наши тайны.
+	AI_Output(other,self,"DIA_Addon_Quarhodron_Hello_frech_15_00");	//The praised wisdom of the ancestors is truly overwhelming.
+	AI_Output(self,other,"DIA_Addon_Quarhodron_Hello_frech_11_01");	//A man of your standing does not speak to me thus.
+	AI_Output(self,other,"DIA_Addon_Quarhodron_Hello_frech_11_02");	//I cannot free myself of the impression that you are not the one you pretend to be.
+	AI_Output(self,other,"DIA_Addon_Quarhodron_Hello_frech_11_03");	//If you require my aid, you must first prove yourself to me.
+	AI_Output(self,other,"DIA_Addon_Quarhodron_Hello_frech_11_04");	//Answer my questions, so that I may be sure that I do not reveal myself to strangers.
 	Log_CreateTopic(TOPIC_Addon_Quarhodron,LOG_MISSION);
 	Log_SetTopicStatus(TOPIC_Addon_Quarhodron,LOG_RUNNING);
-	B_LogEntry(TOPIC_Addon_Quarhodron,"Куарходрон поможет мне только в том случае, если я докажу, что я достоин этого. Он задал мне несколько сложных вопросов. Я должен ответить на них, и только тогда он мне поможет.");
+	B_LogEntry(TOPIC_Addon_Quarhodron,"Quarhodron will only help me if I can prove myself to him. He has asked me some difficult questions. I have to answer them first before he will help me.");
 	Info_ClearChoices(DIA_Addon_Quarhodron_Hello);
 };
 
@@ -121,8 +121,8 @@ var int B_Quarhodron_Fragen_ChoicesOneTime;
 
 func void B_Quarhodron_TestFailed()
 {
-	AI_Output(self,other,"DIA_Addon_Quarhodron_TestFailed_11_00");	//Неправильные ответы выдают твои злые намерения.
-	AI_Output(self,other,"DIA_Addon_Quarhodron_TestFailed_11_01");	//Я не стану тебе помогать.
+	AI_Output(self,other,"DIA_Addon_Quarhodron_TestFailed_11_00");	//Your wrong answers reveal your evil intentions.
+	AI_Output(self,other,"DIA_Addon_Quarhodron_TestFailed_11_01");	//I shall not help you.
 	AI_StopProcessInfos(self);
 };
 
@@ -135,8 +135,8 @@ func void B_Quarhodron_Fragen_Choices()
 	}
 	else if((Quarhodrons_NextQuestion == 1) && (Quarhodrons_RichtigeAntworten == 0))
 	{
-		AI_Output(self,other,"DIA_Addon_Quarhodron_Fragen_Choices_11_00");	//Я тебе не верю.
-		AI_Output(self,other,"DIA_Addon_Quarhodron_Fragen_Choices_11_01");	//Возвращайся, когда решишь сказать мне правду.
+		AI_Output(self,other,"DIA_Addon_Quarhodron_Fragen_Choices_11_00");	//I do not believe you.
+		AI_Output(self,other,"DIA_Addon_Quarhodron_Fragen_Choices_11_01");	//I think you should only return when you have decided to tell me the truth.
 		AI_StopProcessInfos(self);
 	}
 	else
@@ -145,56 +145,56 @@ func void B_Quarhodron_Fragen_Choices()
 		{
 			if(B_Quarhodron_Fragen_ChoicesOneTime == FALSE)
 			{
-				AI_Output(self,other,"DIA_Addon_Quarhodron_Fragen_Choices_11_02");	//(задумчиво) Да, сила стражей мертвых могла позволить тебе пробудить меня.
-				AI_Output(self,other,"DIA_Addon_Quarhodron_Fragen_Choices_11_03");	//Если ты действительно страж мертвых, ты сможешь ответить на все мои вопросы.
-				AI_Output(self,other,"DIA_Addon_Quarhodron_Add_11_00");	//Кроме одного...
+				AI_Output(self,other,"DIA_Addon_Quarhodron_Fragen_Choices_11_02");	//(thinking) The abilities of a guardian of the dead would have allowed you to waken me, that is true.
+				AI_Output(self,other,"DIA_Addon_Quarhodron_Fragen_Choices_11_03");	//If you are truly the one you claim to be, you will be able to answer all of my questions.
+				AI_Output(self,other,"DIA_Addon_Quarhodron_Add_11_00");	//Except for one...
 				B_Quarhodron_Fragen_ChoicesOneTime = TRUE;
 			};
 			Quarhodrons_NextQuestion = 2;
 		};
 		if(Quarhodrons_NextQuestion == 7)
 		{
-			AI_Output(self,other,"DIA_Addon_Quarhodron_Fragen_Choices_11_04");	//Кто закрыл портал, чтобы не пропустить Зло в наш мир?
+			AI_Output(self,other,"DIA_Addon_Quarhodron_Fragen_Choices_11_04");	//Who sealed the portal to guard the world from Evil?
 			Log_AddEntry(TOPIC_Addon_Quarhodron," --- Кто закрыл портал и защитил мир от Зла? ---");
 			Quarhodrons_NextQuestion = Quarhodron_AlleFragenGestellt;
 		}
 		else if(Quarhodrons_NextQuestion == 6)
 		{
-			AI_Output(self,other,"DIA_Addon_Quarhodron_Fragen_Choices_11_05");	//Кто облегчает страдания раненых и ухаживает за больными?
+			AI_Output(self,other,"DIA_Addon_Quarhodron_Fragen_Choices_11_05");	//Who alleviates suffering and attends to the ill?
 			Log_AddEntry(TOPIC_Addon_Quarhodron," --- Кто в Яркендаре ухаживает за больными и облегчает их страдания? ---");
 			Quarhodrons_NextQuestion = 7;
 		}
 		else if(Quarhodrons_NextQuestion == 5)
 		{
-			AI_Output(self,other,"DIA_Addon_Quarhodron_Fragen_Choices_11_06");	//За кем остается последнее слово в Совете Пяти?
+			AI_Output(self,other,"DIA_Addon_Quarhodron_Fragen_Choices_11_06");	//Who has the final word in the Council of Five?
 			Log_AddEntry(TOPIC_Addon_Quarhodron," --- Кто имеет последнее слово в Совете Пяти? ---");
 			Quarhodrons_NextQuestion = 6;
 		}
 		else if(Quarhodrons_NextQuestion == 4)
 		{
-			AI_Output(self,other,"DIA_Addon_Quarhodron_Fragen_Choices_11_07");	//Кто привел в наш мир Зло?
+			AI_Output(self,other,"DIA_Addon_Quarhodron_Fragen_Choices_11_07");	//Who brought the Evil upon us?
 			Log_AddEntry(TOPIC_Addon_Quarhodron," --- Кто виновен в несчастьях, постигших жителей Яркендара? ---");
 			Quarhodrons_NextQuestion = 5;
 		}
 		else if(Quarhodrons_NextQuestion == 3)
 		{
-			AI_Output(self,other,"DIA_Addon_Quarhodron_Fragen_Choices_11_08");	//Кто может отдать мне прямой приказ?
+			AI_Output(self,other,"DIA_Addon_Quarhodron_Fragen_Choices_11_08");	//Who can give me a direct order?
 			Log_AddEntry(TOPIC_Addon_Quarhodron," --- Кто может дать Куарходрону прямой приказ? ---");
 			Quarhodrons_NextQuestion = 4;
 		}
 		else if(Quarhodrons_NextQuestion == 2)
 		{
-			AI_Output(self,other,"DIA_Addon_Quarhodron_Fragen_Choices_11_09");	//Кто защищает людей Яркендара от нападения врагов?
+			AI_Output(self,other,"DIA_Addon_Quarhodron_Fragen_Choices_11_09");	//Who once protected the people of Jharkendar from enemy attacks?
 			Log_AddEntry(TOPIC_Addon_Quarhodron," --- Кто защищал Яркендар от врагов? ---");
 			Quarhodrons_NextQuestion = 3;
 		};
 		Info_ClearChoices(DIA_Addon_Quarhodron_Fragen);
-		Info_AddChoice(DIA_Addon_Quarhodron_Fragen,"Я не знаю.",DIA_Addon_Quarhodron_Fragen_NoPlan);
-		Info_AddChoice(DIA_Addon_Quarhodron_Fragen,"Ученые.",DIA_Addon_Quarhodron_Fragen_gele);
-		Info_AddChoice(DIA_Addon_Quarhodron_Fragen,"Стражи мертвых.",DIA_Addon_Quarhodron_Fragen_totenw);
-		Info_AddChoice(DIA_Addon_Quarhodron_Fragen,"Жрецы.",DIA_Addon_Quarhodron_Fragen_prie);
-		Info_AddChoice(DIA_Addon_Quarhodron_Fragen,"Воины.",DIA_Addon_Quarhodron_Fragen_warr);
-		Info_AddChoice(DIA_Addon_Quarhodron_Fragen,"Целители.",DIA_Addon_Quarhodron_Fragen_heiler);
+		Info_AddChoice(DIA_Addon_Quarhodron_Fragen,"There's no way I could know that.",DIA_Addon_Quarhodron_Fragen_NoPlan);
+		Info_AddChoice(DIA_Addon_Quarhodron_Fragen,"The scholars.",DIA_Addon_Quarhodron_Fragen_gele);
+		Info_AddChoice(DIA_Addon_Quarhodron_Fragen,"The guardians of the dead.",DIA_Addon_Quarhodron_Fragen_totenw);
+		Info_AddChoice(DIA_Addon_Quarhodron_Fragen,"The priests.",DIA_Addon_Quarhodron_Fragen_prie);
+		Info_AddChoice(DIA_Addon_Quarhodron_Fragen,"The warrior caste.",DIA_Addon_Quarhodron_Fragen_warr);
+		Info_AddChoice(DIA_Addon_Quarhodron_Fragen,"The healers.",DIA_Addon_Quarhodron_Fragen_heiler);
 	};
 };
 
@@ -208,7 +208,7 @@ instance DIA_Addon_Quarhodron_Fragen(C_Info)
 	condition = DIA_Addon_Quarhodron_Fragen_Condition;
 	information = DIA_Addon_Quarhodron_Fragen_Info;
 	permanent = TRUE;
-	description = "Спрашивай!";
+	description = "Ask away.";
 };
 
 
@@ -224,20 +224,20 @@ func void DIA_Addon_Quarhodron_Fragen_Info()
 {
 	Quarhodrons_NextQuestion = 0;
 	Quarhodrons_RichtigeAntworten = 0;
-	AI_Output(other,self,"DIA_Addon_Quarhodron_Fragen_15_00");	//Спрашивай!
+	AI_Output(other,self,"DIA_Addon_Quarhodron_Fragen_15_00");	//Ask away.
 	if(DIA_Addon_Quarhodron_Fragen_Info_OneTime == FALSE)
 	{
-		AI_Output(self,other,"DIA_Addon_Quarhodron_Fragen_11_01");	//Я - Куарходрон. Когда-то я был предводителем армий Яркендара.
-		AI_Output(self,other,"DIA_Addon_Quarhodron_Fragen_11_02");	//Ты пробудил меня.
+		AI_Output(self,other,"DIA_Addon_Quarhodron_Fragen_11_01");	//I am Quarhodron, the old warlord of Jharkendar.
+		AI_Output(self,other,"DIA_Addon_Quarhodron_Fragen_11_02");	//You have woken me.
 		DIA_Addon_Quarhodron_Fragen_Info_OneTime = TRUE;
 	};
-	AI_Output(self,other,"DIA_Addon_Quarhodron_Fragen_11_03");	//К какой касте ты принадлежишь?
+	AI_Output(self,other,"DIA_Addon_Quarhodron_Fragen_11_03");	//To which caste of Jharkendar do you belong?
 	B_Quarhodron_Fragen_Choices();
 };
 
 func void DIA_Addon_Quarhodron_Fragen_warr()
 {
-	AI_Output(other,self,"DIA_Addon_Quarhodron_Fragen_warr_15_00");	//Воины.
+	AI_Output(other,self,"DIA_Addon_Quarhodron_Fragen_warr_15_00");	//The warrior caste.
 	if(Quarhodrons_NextQuestion == 0)
 	{
 		Quarhodrons_NextQuestion = 1;
@@ -255,7 +255,7 @@ func void DIA_Addon_Quarhodron_Fragen_warr()
 
 func void DIA_Addon_Quarhodron_Fragen_prie()
 {
-	AI_Output(other,self,"DIA_Addon_Quarhodron_Fragen_prie_15_00");	//Жрецы.
+	AI_Output(other,self,"DIA_Addon_Quarhodron_Fragen_prie_15_00");	//The priests.
 	if(Quarhodrons_NextQuestion == 0)
 	{
 		Quarhodrons_NextQuestion = 1;
@@ -269,7 +269,7 @@ func void DIA_Addon_Quarhodron_Fragen_prie()
 
 func void DIA_Addon_Quarhodron_Fragen_gele()
 {
-	AI_Output(other,self,"DIA_Addon_Quarhodron_Fragen_gele_15_00");	//Ученые.
+	AI_Output(other,self,"DIA_Addon_Quarhodron_Fragen_gele_15_00");	//The scholars.
 	if(Quarhodrons_NextQuestion == 0)
 	{
 		Quarhodrons_NextQuestion = 1;
@@ -283,7 +283,7 @@ func void DIA_Addon_Quarhodron_Fragen_gele()
 
 func void DIA_Addon_Quarhodron_Fragen_totenw()
 {
-	AI_Output(other,self,"DIA_Addon_Quarhodron_Fragen_totenw_15_00");	//Стражи мертвых.
+	AI_Output(other,self,"DIA_Addon_Quarhodron_Fragen_totenw_15_00");	//The guardians of the dead.
 	if(Quarhodrons_NextQuestion == 0)
 	{
 		Quarhodrons_RichtigeAntworten += 1;
@@ -297,7 +297,7 @@ func void DIA_Addon_Quarhodron_Fragen_totenw()
 
 func void DIA_Addon_Quarhodron_Fragen_heiler()
 {
-	AI_Output(other,self,"DIA_Addon_Quarhodron_Fragen_heiler_15_00");	//Целители.
+	AI_Output(other,self,"DIA_Addon_Quarhodron_Fragen_heiler_15_00");	//The healers.
 	if(Quarhodrons_NextQuestion == 0)
 	{
 		Quarhodrons_NextQuestion = 1;
@@ -311,10 +311,10 @@ func void DIA_Addon_Quarhodron_Fragen_heiler()
 
 func void DIA_Addon_Quarhodron_Fragen_NoPlan()
 {
-	AI_Output(other,self,"DIA_Addon_Quarhodron_Fragen_NoPlan_15_00");	//Я не знаю.
+	AI_Output(other,self,"DIA_Addon_Quarhodron_Fragen_NoPlan_15_00");	//I don't know.
 	if((Quarhodrons_NextQuestion == Quarhodron_AlleFragenGestellt) && (Quarhodrons_RichtigeAntworten >= 6))
 	{
-		AI_Output(self,other,"DIA_Addon_Quarhodron_Fragen_NoPlan_11_01");	//Хорошо. Я верю тебе, и поэтому помогу.
+		AI_Output(self,other,"DIA_Addon_Quarhodron_Fragen_NoPlan_11_01");	//Good. I trust you and shall grant you my aid.
 		QuarhodronIstZufrieden = TRUE;
 		Info_ClearChoices(DIA_Addon_Quarhodron_Fragen);
 	}
@@ -324,7 +324,7 @@ func void DIA_Addon_Quarhodron_Fragen_NoPlan()
 	}
 	else
 	{
-		AI_Output(self,other,"DIA_Addon_Quarhodron_Fragen_NoPlan_11_02");	//Тогда не трать мое время.
+		AI_Output(self,other,"DIA_Addon_Quarhodron_Fragen_NoPlan_11_02");	//Then do not waste my time.
 		AI_StopProcessInfos(self);
 	};
 };
@@ -336,7 +336,7 @@ instance DIA_Addon_Quarhodron_GibMirKey(C_Info)
 	nr = 5;
 	condition = DIA_Addon_Quarhodron_GibMirKey_Condition;
 	information = DIA_Addon_Quarhodron_GibMirKey_Info;
-	description = "Послушай меня! В храм Аданоса смог попасть очень злой человек.";
+	description = "(demand the key to the temple)";
 };
 
 
@@ -350,20 +350,20 @@ func int DIA_Addon_Quarhodron_GibMirKey_Condition()
 
 func void DIA_Addon_Quarhodron_GibMirKey_Info()
 {
-	AI_Output(other,self,"DIA_Addon_Quarhodron_GibMirKey_15_00");	//Послушай меня! В храм Аданоса смог попасть очень злой человек.
-	AI_Output(other,self,"DIA_Addon_Quarhodron_GibMirKey_15_01");	//Если ты не поможешь мне попасть в храм немедленно, мы можем опоздать, и тогда всем нам придет конец.
-	AI_Output(self,other,"DIA_Addon_Quarhodron_GibMirKey_11_02");	//Этого не может быть. Во всем Яркендаре лишь мы с верховным жрецом Кардимоном знаем, как открыть ворота в храм.
-	AI_Output(other,self,"DIA_Addon_Quarhodron_GibMirKey_15_03");	//Ну, значит, твой приятель Кардимон проболтался.
-	AI_Output(other,self,"DIA_Addon_Quarhodron_GibMirKey_15_04");	//Ворота были открыты. Я видел это своими собственными глазами.
-	AI_Output(self,other,"DIA_Addon_Quarhodron_GibMirKey_11_05");	//По твоему голосу я слышу, что ты говоришь правду. Больше я не буду сомневаться в твоих словах.
-	AI_Output(other,self,"DIA_Addon_Quarhodron_GibMirKey_15_06");	//Надеюсь.
-	AI_Output(self,other,"DIA_Addon_Quarhodron_GibMirKey_11_07");	//Я дам тебе каменную табличку, на которой записаны тайные слова. Произнеси их перед запечатанными воротами храма, и они распахнутся перед тобой.
+	AI_Output(other,self,"DIA_Addon_Quarhodron_GibMirKey_15_00");	//Now listen here. A truly evil fellow has gained access to the temple of Adanos.
+	AI_Output(other,self,"DIA_Addon_Quarhodron_GibMirKey_15_01");	//If you don't let me into the temple right now, it will probably be too late and everything will go down the drain.
+	AI_Output(self,other,"DIA_Addon_Quarhodron_GibMirKey_11_02");	//That cannot be! The high priest KHARDIMON and I are the only ones in Jharkendar who know how to open the gate to Adanos' temple.
+	AI_Output(other,self,"DIA_Addon_Quarhodron_GibMirKey_15_03");	//Well. Then your pal KHARDIMON must have blabbed.
+	AI_Output(other,self,"DIA_Addon_Quarhodron_GibMirKey_15_04");	//I'm telling you, the gate was open. I saw it myself.
+	AI_Output(self,other,"DIA_Addon_Quarhodron_GibMirKey_11_05");	//Well. There is truth in your voice. I shall no longer doubt your words.
+	AI_Output(other,self,"DIA_Addon_Quarhodron_GibMirKey_15_06");	//I should hope so.
+	AI_Output(self,other,"DIA_Addon_Quarhodron_GibMirKey_11_07");	//Take, then, the password. It is written on this stone tablet. Speak the words at the sealed gate of the temple and it will open.
 	CreateInvItems(self,ItMi_TempelTorKey,1);
 	B_GiveInvItems(self,other,ItMi_TempelTorKey,1);
-	AI_Output(self,other,"DIA_Addon_Quarhodron_GibMirKey_11_08");	//(исчезает) Мое время подходит к концу. Увы, но больше я ни в чем тебе помочь не смогу.
-	AI_Output(self,other,"DIA_Addon_Quarhodron_GibMirKey_11_09");	//(исчезает) Помни, залы Аданоса смертельно опасны. Будь осторожнее.
-	AI_Output(other,self,"DIA_Addon_Quarhodron_GibMirKey_15_10");	//Постой! Что находится в этих залах?
-	AI_Output(self,other,"DIA_Addon_Quarhodron_GibMirKey_11_11");	//(исчезает) Силы покидают меня. Прощай! Когда-нибудь мы снова встретимся в стране мертвых.
+	AI_Output(self,other,"DIA_Addon_Quarhodron_GibMirKey_11_08");	//(already half dead) My time is done. Alas, I can no longer help you.
+	AI_Output(self,other,"DIA_Addon_Quarhodron_GibMirKey_11_09");	//(already half dead) But remember: beware the chambers of Adanos. Else your death is certain.
+	AI_Output(other,self,"DIA_Addon_Quarhodron_GibMirKey_15_10");	//Wait. What ABOUT the chambers?
+	AI_Output(self,other,"DIA_Addon_Quarhodron_GibMirKey_11_11");	//(already half dead) My strength is failing. Farewell. We shall meet again in the realm of the dead.
 	Log_CreateTopic(TOPIC_Addon_Kammern,LOG_MISSION);
 	Log_SetTopicStatus(TOPIC_Addon_Kammern,LOG_RUNNING);
 	B_LogEntries(TOPIC_Addon_Kammern,"Куарходрон сказал, что я должен быть осторожнее в 'Залах Аданоса'. Я должен выяснить, что он имел в виду, если не хочу попасть в ловушку.");

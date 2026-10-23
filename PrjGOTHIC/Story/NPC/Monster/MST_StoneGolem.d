@@ -42,7 +42,7 @@ instance StoneGolem(Mst_Default_StoneGolem)
 
 instance Summoned_Golem(Mst_Default_StoneGolem)
 {
-	name[0] = "Вызванный голем";
+	name[0] = "Summoned Golem";
 	guild = GIL_SUMMONED_GOLEM;
 	aivar[AIV_MM_REAL_ID] = ID_SUMMONED_GOLEM;
 	level = 0;
@@ -96,7 +96,7 @@ instance StoneGolem_Dead4(Mst_Default_StoneGolem)
 
 instance MagicGolem(Mst_Default_StoneGolem)
 {
-	name[0] = "Магический голем";
+	name[0] = "Magic Golem";
 	level = 10;
 	protection[PROT_BLUNT] = IMMUNE;
 	protection[PROT_EDGE] = IMMUNE;

@@ -41,7 +41,7 @@ func int DIA_Godar_Hello_Condition()
 
 func void DIA_Godar_Hello_Info()
 {
-	AI_Output(self,other,"DIA_Godar_Hello_13_00");	//Э-э? Что?
+	AI_Output(self,other,"DIA_Godar_Hello_13_00");	//Heh? What?
 };
 
 
@@ -51,7 +51,7 @@ instance DIA_Godar_ComeFrom(C_Info)
 	nr = 4;
 	condition = DIA_Godar_ComeFrom_Condition;
 	information = DIA_Godar_ComeFrom_Info;
-	description = "Откуда вы?";
+	description = "Where do you come from?";
 };
 
 
@@ -62,67 +62,67 @@ func int DIA_Godar_ComeFrom_Condition()
 
 func void DIA_Godar_ComeFrom_Info()
 {
-	AI_Output(other,self,"DIA_Godar_ComeFrom_15_00");	//Откуда вы?
-	AI_Output(self,other,"DIA_Godar_ComeFrom_13_01");	//Мы пришли... э-э, из города.
+	AI_Output(other,self,"DIA_Godar_ComeFrom_15_00");	//Where do you come from?
+	AI_Output(self,other,"DIA_Godar_ComeFrom_13_01");	//We come from ... eh, from the city.
 	Info_ClearChoices(DIA_Godar_ComeFrom);
-	Info_AddChoice(DIA_Godar_ComeFrom,"Вы бандиты!",DIA_Godar_ComeFrom_Bandits);
-	Info_AddChoice(DIA_Godar_ComeFrom,"Я что-то не видел тебя в городе.",DIA_Godar_ComeFrom_NotCity);
-	Info_AddChoice(DIA_Godar_ComeFrom,"Понятно. Вы из города.",DIA_Godar_ComeFrom_Understand);
+	Info_AddChoice(DIA_Godar_ComeFrom,"You're bandits!",DIA_Godar_ComeFrom_Bandits);
+	Info_AddChoice(DIA_Godar_ComeFrom,"Why have I never seen you in town before?",DIA_Godar_ComeFrom_NotCity);
+	Info_AddChoice(DIA_Godar_ComeFrom,"I see. From the city, then.",DIA_Godar_ComeFrom_Understand);
 };
 
 func void DIA_Godar_ComeFrom_Bandits()
 {
-	AI_Output(other,self,"DIA_Godar_ComeFrom_Bandits_15_00");	//Вы бандиты!
-	AI_Output(self,other,"DIA_Godar_ComeFrom_Bandits_13_01");	//Поосторожнее! Твой язык не доведет тебя до добра!
+	AI_Output(other,self,"DIA_Godar_ComeFrom_Bandits_15_00");	//You're bandits!
+	AI_Output(self,other,"DIA_Godar_ComeFrom_Bandits_13_01");	//Careful! You're biting off more than you can chew!
 	Info_ClearChoices(DIA_Godar_ComeFrom);
-	Info_AddChoice(DIA_Godar_ComeFrom,"Расслабься. Я не буду сдавать вас.",DIA_Godar_ComeFrom_Bandits_KeepCalm);
-	Info_AddChoice(DIA_Godar_ComeFrom,"Тебе не напугать меня.",DIA_Godar_ComeFrom_Bandits_NoFear);
+	Info_AddChoice(DIA_Godar_ComeFrom,"Relax. I won't rat you out.",DIA_Godar_ComeFrom_Bandits_KeepCalm);
+	Info_AddChoice(DIA_Godar_ComeFrom,"You can't scare me.",DIA_Godar_ComeFrom_Bandits_NoFear);
 };
 
 func void DIA_Godar_ComeFrom_Bandits_KeepCalm()
 {
-	AI_Output(other,self,"DIA_Godar_ComeFrom_Bandits_KeepCalm_15_00");	//Расслабься. Я не буду сдавать вас.
-	AI_Output(self,other,"DIA_Godar_ComeFrom_Bandits_KeepCalm_13_01");	//Надеюсь. Это для твоей же пользы. А то не сносить тебе головы!
+	AI_Output(other,self,"DIA_Godar_ComeFrom_Bandits_KeepCalm_15_00");	//Relax. I won't rat you out.
+	AI_Output(self,other,"DIA_Godar_ComeFrom_Bandits_KeepCalm_13_01");	//I hope so, for your sake. Otherwise you're dead!
 	Info_ClearChoices(DIA_Godar_ComeFrom);
 };
 
 func void DIA_Godar_ComeFrom_Bandits_NoFear()
 {
-	AI_Output(other,self,"DIA_Godar_ComeFrom_Bandits_NoFear_15_00");	//Тебе не напугать меня.
-	AI_Output(self,other,"DIA_Godar_ComeFrom_Bandits_NoFear_13_01");	//Ну, это мы еще посмотрим.
+	AI_Output(other,self,"DIA_Godar_ComeFrom_Bandits_NoFear_15_00");	//You can't scare me.
+	AI_Output(self,other,"DIA_Godar_ComeFrom_Bandits_NoFear_13_01");	//We'll see about that.
 	AI_StopProcessInfos(self);
 	B_Attack(self,other,AR_NONE,1);
 };
 
 func void DIA_Godar_ComeFrom_NotCity()
 {
-	AI_Output(other,self,"DIA_Godar_ComeFrom_NotCity_15_00");	//Я что-то не видел тебя в городе.
-	AI_Output(self,other,"DIA_Godar_ComeFrom_NotCity_13_01");	//Не выношу людей, которые суют нос не в свое дело. Понял?
+	AI_Output(other,self,"DIA_Godar_ComeFrom_NotCity_15_00");	//I never saw you in town before.
+	AI_Output(self,other,"DIA_Godar_ComeFrom_NotCity_13_01");	//I can't stand people who stick their noses into things that don't concern them, understand?
 	Info_ClearChoices(DIA_Godar_ComeFrom);
-	Info_AddChoice(DIA_Godar_ComeFrom,"Нет.",DIA_Godar_ComeFrom_NotCity_CutThroat);
-	Info_AddChoice(DIA_Godar_ComeFrom,"Понял. Вы пришли из города.",DIA_Godar_ComeFrom_NotCity_Forget);
+	Info_AddChoice(DIA_Godar_ComeFrom,"Nope.",DIA_Godar_ComeFrom_NotCity_CutThroat);
+	Info_AddChoice(DIA_Godar_ComeFrom,"I see, you come from the city.",DIA_Godar_ComeFrom_NotCity_Forget);
 };
 
 func void DIA_Godar_ComeFrom_NotCity_Forget()
 {
-	AI_Output(other,self,"DIA_Godar_ComeFrom_NotCity_Forget_15_00");	//Понял. Вы пришли из города.
-	AI_Output(self,other,"DIA_Godar_ComeFrom_NotCity_Forget_13_01");	//Именно.
+	AI_Output(other,self,"DIA_Godar_ComeFrom_NotCity_Forget_15_00");	//I see, you come from the city.
+	AI_Output(self,other,"DIA_Godar_ComeFrom_NotCity_Forget_13_01");	//Exactly.
 	Info_ClearChoices(DIA_Godar_ComeFrom);
 };
 
 func void DIA_Godar_ComeFrom_NotCity_CutThroat()
 {
-	AI_Output(other,self,"DIA_Godar_ComeFrom_NotCity_CutThroat_15_00");	//Нет.
-	AI_Output(self,other,"DIA_Godar_ComeFrom_NotCity_CutThroat_13_01");	//Тогда мне придется объяснить это в деталях...
+	AI_Output(other,self,"DIA_Godar_ComeFrom_NotCity_CutThroat_15_00");	//Nope.
+	AI_Output(self,other,"DIA_Godar_ComeFrom_NotCity_CutThroat_13_01");	//Then I'll have to beat it into you.
 	AI_StopProcessInfos(self);
 	B_Attack(self,other,AR_NONE,1);
 };
 
 func void DIA_Godar_ComeFrom_Understand()
 {
-	AI_Output(other,self,"DIA_Godar_ComeFrom_Understand_15_00");	//Понятно. Вы из города.
-	AI_Output(self,other,"DIA_Godar_ComeFrom_Understand_13_01");	//Видишь! Ты все понимаешь!
-	AI_Output(self,other,"DIA_Godar_ComeFrom_Understand_13_02");	//Вот, глотни!
+	AI_Output(other,self,"DIA_Godar_ComeFrom_Understand_15_00");	//I see. From the city, then.
+	AI_Output(self,other,"DIA_Godar_ComeFrom_Understand_13_01");	//See! You understand!
+	AI_Output(self,other,"DIA_Godar_ComeFrom_Understand_13_02");	//Here, have a swig!
 	CreateInvItems(self,ItFo_Beer,1);
 	B_GiveInvItems(self,other,ItFo_Beer,1);
 	B_UseItem(other,ItFo_Beer);
@@ -136,7 +136,7 @@ instance DIA_Godar_Plan(C_Info)
 	nr = 5;
 	condition = DIA_Godar_Plan_Condition;
 	information = DIA_Godar_Plan_Info;
-	description = "Что вы делаете здесь?";
+	description = "What are you doing here?";
 };
 
 
@@ -147,11 +147,11 @@ func int DIA_Godar_Plan_Condition()
 
 func void DIA_Godar_Plan_Info()
 {
-	AI_Output(other,self,"DIA_Godar_Plan_15_00");	//Что вы делаете здесь?
-	AI_Output(self,other,"DIA_Godar_Plan_13_01");	//Мы услышали об охоте на драконов. Ну... Мы собрали свои пожитки и пришли сюда.
-	AI_Output(self,other,"DIA_Godar_Plan_13_02");	//Но, говоря откровенно, мне плевать на драконов. Мне нужно золото.
-	AI_Output(self,other,"DIA_Godar_Plan_13_03");	//У драконов ведь есть золото, правда?
-	AI_Output(other,self,"DIA_Godar_Plan_15_04");	//Конечно.
+	AI_Output(other,self,"DIA_Godar_Plan_15_00");	//What are you doing here?
+	AI_Output(self,other,"DIA_Godar_Plan_13_01");	//We heard about the dragon hunt. So we packed up our stuff and came here.
+	AI_Output(self,other,"DIA_Godar_Plan_13_02");	//But to be honest, I don't give a shit about dragons. I just want a bit of gold.
+	AI_Output(self,other,"DIA_Godar_Plan_13_03");	//Dragons have gold, don't they?
+	AI_Output(other,self,"DIA_Godar_Plan_15_04");	//Certainly.
 };
 
 
@@ -161,7 +161,7 @@ instance DIA_Godar_DragonLore(C_Info)
 	nr = 5;
 	condition = DIA_Godar_DragonLore_Condition;
 	information = DIA_Godar_DragonLore_Info;
-	description = "Что ты знаешь о драконах?";
+	description = "What do you know about the dragons?";
 };
 
 
@@ -175,9 +175,9 @@ func int DIA_Godar_DragonLore_Condition()
 
 func void DIA_Godar_DragonLore_Info()
 {
-	AI_Output(other,self,"DIA_Godar_DragonLore_15_00");	//Что ты знаешь о драконах?
-	AI_Output(self,other,"DIA_Godar_DragonLore_13_01");	//Я знаю о них только из детских сказок.
-	AI_Output(self,other,"DIA_Godar_DragonLore_13_02");	//Понимаешь, девственницы, золото, огненное дыхание и все такое.
+	AI_Output(other,self,"DIA_Godar_DragonLore_15_00");	//What do you know about the dragons?
+	AI_Output(self,other,"DIA_Godar_DragonLore_13_01");	//I only know the stories they tell the children.
+	AI_Output(self,other,"DIA_Godar_DragonLore_13_02");	//You know, virgins, gold, fire breathing, that kind of thing.
 };
 
 
@@ -189,7 +189,7 @@ instance DIA_Godar_Destination(C_Info)
 	nr = 5;
 	condition = DIA_Godar_Destination_Condition;
 	information = DIA_Godar_Destination_Info;
-	description = "А куда вы собираетесь идти отсюда?";
+	description = "Where are you planning to go from here?";
 };
 
 
@@ -203,13 +203,13 @@ func int DIA_Godar_Destination_Condition()
 
 func void DIA_Godar_Destination_Info()
 {
-	AI_Output(other,self,"DIA_Godar_Destination_15_00");	//А куда вы собираетесь идти отсюда?
-	AI_Output(self,other,"DIA_Godar_Destination_13_01");	//Понятия не имею. Мы все еще думаем над этим.
+	AI_Output(other,self,"DIA_Godar_Destination_15_00");	//Where are you planning to go from here?
+	AI_Output(self,other,"DIA_Godar_Destination_13_01");	//No idea. We're still thinking about it.
 	if((other.guild != GIL_MIL) && (other.guild != GIL_PAL))
 	{
-		AI_Output(other,self,"DIA_Godar_Destination_15_02");	//Вы могли бы пойти в замок.
-		AI_Output(self,other,"DIA_Godar_Destination_13_03");	//Меня туда силком не затащишь. Нет уж. Только не к паладинам.
-		AI_Output(self,other,"DIA_Godar_Destination_13_04");	//Я не хочу обратно в тюрьму. Я уже был там, и мне этого хватило.
+		AI_Output(other,self,"DIA_Godar_Destination_15_02");	//You could go to the castle.
+		AI_Output(self,other,"DIA_Godar_Destination_13_03");	//Wild horses couldn't drag me there. Not to the paladins.
+		AI_Output(self,other,"DIA_Godar_Destination_13_04");	//I'm not going back to jail. I was there once and that was enough for me.
 		Godar_MentionedPrison = TRUE;
 	};
 };
@@ -221,7 +221,7 @@ instance DIA_Godar_Orks(C_Info)
 	nr = 5;
 	condition = DIA_Godar_Orks_Condition;
 	information = DIA_Godar_Orks_Info;
-	description = "Что насчет орков?";
+	description = "What about the orcs?";
 };
 
 
@@ -235,11 +235,11 @@ func int DIA_Godar_Orks_Condition()
 
 func void DIA_Godar_Orks_Info()
 {
-	AI_Output(other,self,"DIA_Godar_Orks_15_00");	//Что насчет орков?
-	AI_Output(self,other,"DIA_Godar_Orks_13_01");	//Ими окружен весь замок.
-	AI_Output(self,other,"DIA_Godar_Orks_13_02");	//Пытаться пробраться туда - чистое безумие. Если ты хочешь сразиться с орками, то сразу можешь считать себя трупом.
-	AI_Output(self,other,"DIA_Godar_Orks_13_03");	//Никому не пробиться туда.
-	AI_Output(other,self,"DIA_Godar_Orks_15_04");	//Ах, действительно.
+	AI_Output(other,self,"DIA_Godar_Orks_15_00");	//What about the orcs?
+	AI_Output(self,other,"DIA_Godar_Orks_13_01");	//The whole castle is surrounded. There aren't any gaps.
+	AI_Output(self,other,"DIA_Godar_Orks_13_02");	//Trying to sneak through there is insane. If you try to fight, you're a dead man.
+	AI_Output(self,other,"DIA_Godar_Orks_13_03");	//Nobody gets through there.
+	AI_Output(other,self,"DIA_Godar_Orks_15_04");	//Ah, really.
 };
 
 
@@ -249,7 +249,7 @@ instance DIA_Godar_Prison(C_Info)
 	nr = 5;
 	condition = DIA_Godar_Prison_Condition;
 	information = DIA_Godar_Prison_Info;
-	description = "За что ты сидел?";
+	description = "What were you in the slammer for?";
 };
 
 
@@ -263,43 +263,43 @@ func int DIA_Godar_Prison_Condition()
 
 func void DIA_Godar_Prison_Info()
 {
-	AI_Output(other,self,"DIA_Godar_Prison_15_00");	//За что ты сидел?
+	AI_Output(other,self,"DIA_Godar_Prison_15_00");	//What were you in the slammer for?
 	if((other.guild == GIL_KDF) || (other.guild == GIL_MIL) || (other.guild == GIL_PAL))
 	{
-		AI_Output(self,other,"DIA_Godar_Prison_13_01");	//Так я тебе и сказал! Ха!
+		AI_Output(self,other,"DIA_Godar_Prison_13_01");	//Like I'm going to tell you that, huh?
 		if(other.guild == GIL_KDF)
 		{
-			AI_Output(self,other,"DIA_Godar_Prison_13_02");	//Вы, маги, заодно с паладинами. Нет, дружок. Забудь об этом.
+			AI_Output(self,other,"DIA_Godar_Prison_13_02");	//You magicians are in cahoots with the paladins. Nah, my friend. Forget it.
 		};
 	}
 	else
 	{
-		AI_Output(self,other,"DIA_Godar_Prison_13_03");	//Эти свиньи поймали меня за браконьерство. За двух жалких зайцев!
-		AI_Output(self,other,"DIA_Godar_Prison_13_04");	//Мне дали 10 лет за это!
-		AI_Output(other,self,"DIA_Godar_Prison_15_05");	//Это все?
-		AI_Output(self,other,"DIA_Godar_Prison_13_06");	//Ну... Конечно же, я защищался...
-		AI_Output(other,self,"DIA_Godar_Prison_15_07");	//И?
-		AI_Output(self,other,"DIA_Godar_Prison_13_08");	//Я тут не причем. Этот парень сам поскользнулся и сломал себе шею. Честно!
+		AI_Output(self,other,"DIA_Godar_Prison_13_03");	//The swine nabbed me for poaching. For two lousy hares!
+		AI_Output(self,other,"DIA_Godar_Prison_13_04");	//They slapped me with 10 years for that.
+		AI_Output(other,self,"DIA_Godar_Prison_15_05");	//That was all?
+		AI_Output(self,other,"DIA_Godar_Prison_13_06");	//Well, okay, of course I defended myself.
+		AI_Output(other,self,"DIA_Godar_Prison_15_07");	//And?
+		AI_Output(self,other,"DIA_Godar_Prison_13_08");	//I couldn't do anything about it, the guy tripped and broke his neck. Honest!
 		Info_ClearChoices(DIA_Godar_Prison);
-		Info_AddChoice(DIA_Godar_Prison,"Знакомая история.",DIA_Godar_Prison_Court);
-		Info_AddChoice(DIA_Godar_Prison,"Тебе не следовало попадаться.",DIA_Godar_Prison_Pissoff);
+		Info_AddChoice(DIA_Godar_Prison,"Sounds familiar.",DIA_Godar_Prison_Court);
+		Info_AddChoice(DIA_Godar_Prison,"You shouldn't have let yourself get caught.",DIA_Godar_Prison_Pissoff);
 	};
 };
 
 func void DIA_Godar_Prison_Court()
 {
-	AI_Output(other,self,"DIA_Godar_Prison_Court_15_00");	//Знакомая история.
-	AI_Output(self,other,"DIA_Godar_Prison_Court_13_01");	//Ты понимаешь меня? Эти спесивые богачи понятия не имеют, как нам тяжело.
-	AI_Output(self,other,"DIA_Godar_Prison_Court_13_02");	//Ну, по крайней мере, их это не волнует.
+	AI_Output(other,self,"DIA_Godar_Prison_Court_15_00");	//Sounds familiar.
+	AI_Output(self,other,"DIA_Godar_Prison_Court_13_01");	//You know what I mean. The rich bastards don't have any idea how we're treated.
+	AI_Output(self,other,"DIA_Godar_Prison_Court_13_02");	//That doesn't worry them in the least.
 	GodarLikesYou = TRUE;
 	Info_ClearChoices(DIA_Godar_Prison);
 };
 
 func void DIA_Godar_Prison_Pissoff()
 {
-	AI_Output(other,self,"DIA_Godar_Prison_Pissoff_15_00");	//Тебе не следовало попадаться.
-	AI_Output(self,other,"DIA_Godar_Prison_Pissoff_13_01");	//(сердито) Ручаюсь, ты никогда не был в тюрьме, так ведь?
-	AI_Output(self,other,"DIA_Godar_Prison_Pissoff_13_02");	//Сейчас я покажу тебе, что может стать с человеком в тюрьме!
+	AI_Output(other,self,"DIA_Godar_Prison_Pissoff_15_00");	//You shouldn't have let yourself get caught.
+	AI_Output(self,other,"DIA_Godar_Prison_Pissoff_13_01");	//(angry) I bet you've never been in jail, have you?
+	AI_Output(self,other,"DIA_Godar_Prison_Pissoff_13_02");	//Then I should teach you a lesson about what all can happen to a body in jail.
 	AI_StopProcessInfos(self);
 	B_Attack(self,other,AR_NONE,1);
 };
@@ -311,7 +311,7 @@ instance DIA_Godar_Hunting(C_Info)
 	nr = 5;
 	condition = DIA_Godar_Hunting_Condition;
 	information = DIA_Godar_Hunting_Info;
-	description = "Ты можешь научить меня охотиться?";
+	description = "Can you teach me how to hunt?";
 };
 
 
@@ -325,16 +325,16 @@ func int DIA_Godar_Hunting_Condition()
 
 func void DIA_Godar_Hunting_Info()
 {
-	AI_Output(other,self,"DIA_Godar_Hunting_15_00");	//Ты можешь научить меня охотиться?
+	AI_Output(other,self,"DIA_Godar_Hunting_15_00");	//Can you teach me how to hunt?
 	if(GodarLikesYou == FALSE)
 	{
-		AI_Output(self,other,"DIA_Godar_Hunting_13_01");	//Ты шутишь? Ни за что!
+		AI_Output(self,other,"DIA_Godar_Hunting_13_01");	//You aren't serious, are you? Beat it!
 		AI_StopProcessInfos(self);
 	}
 	else
 	{
-		AI_Output(self,other,"DIA_Godar_Hunting_13_03");	//Животные - это не только мясо. Ты также можешь продавать их шкуры или когти. Это неплохие деньги.
-		AI_Output(self,other,"DIA_Godar_Hunting_13_04");	//Дождаться не могу, когда мы доберемся до этого дракона!
+		AI_Output(self,other,"DIA_Godar_Hunting_13_03");	//An animal has more than just meat. You can sell the pelts or the claws. That can bring a tidy little sum.
+		AI_Output(self,other,"DIA_Godar_Hunting_13_04");	//I can hardly wait to get my hands on a dragon.
 		Log_CreateTopic(TOPIC_OutTeacher,LOG_NOTE);
 		B_LogEntry(TOPIC_OutTeacher,"Годар из Долины Рудников может обучить меня добывать трофеи животных.");
 		Godar_TeachAnimalTrophy = TRUE;
@@ -349,7 +349,7 @@ instance DIA_Godar_Dragonstuff(C_Info)
 	condition = DIA_Godar_Dragonstuff_Condition;
 	information = DIA_Godar_Dragonstuff_Info;
 	permanent = TRUE;
-	description = "Расскажи мне, как потрошить дракона.";
+	description = "Show me how to gut a dragon.";
 };
 
 
@@ -370,9 +370,9 @@ func int DIA_Godar_Dragonstuff_Condition()
 
 func void DIA_Godar_Dragonstuff_Info()
 {
-	AI_Output(other,self,"DIA_Godar_Dragonstuff_15_00");	//Расскажи мне, как потрошить дракона.
-	AI_Output(self,other,"DIA_Godar_Dragonstuff_13_01");	//Чтобы ты прибрал все золотишко себе, ха?
-	AI_Output(self,other,"DIA_Godar_Dragonstuff_13_02");	//Ладно, хорошо, но это обойдется тебе в 1000 золотых.
+	AI_Output(other,self,"DIA_Godar_Dragonstuff_15_00");	//Show me how to gut a dragon.
+	AI_Output(self,other,"DIA_Godar_Dragonstuff_13_01");	//So you can rake in all the dough yourself, huh?
+	AI_Output(self,other,"DIA_Godar_Dragonstuff_13_02");	//Well, all right, but that'll cost you 1000 gold coins.
 	if(Godar_Teach_Log == FALSE)
 	{
 		Log_CreateTopic(TOPIC_OutTeacher,LOG_NOTE);
@@ -380,28 +380,28 @@ func void DIA_Godar_Dragonstuff_Info()
 		Godar_Teach_Log = TRUE;
 	};
 	Info_ClearChoices(DIA_Godar_Dragonstuff);
-	Info_AddChoice(DIA_Godar_Dragonstuff,"Мне это не очень интересно.",DIA_Godar_Dragonstuff_nein);
-	Info_AddChoice(DIA_Godar_Dragonstuff,"Это честно.",DIA_Godar_Dragonstuff_fair);
+	Info_AddChoice(DIA_Godar_Dragonstuff,"It's not worth that much to me.",DIA_Godar_Dragonstuff_nein);
+	Info_AddChoice(DIA_Godar_Dragonstuff,"That's fair.",DIA_Godar_Dragonstuff_fair);
 };
 
 func void DIA_Godar_Dragonstuff_fair()
 {
-	AI_Output(other,self,"DIA_Godar_Dragonstuff_fair_15_00");	//Это честно.
+	AI_Output(other,self,"DIA_Godar_Dragonstuff_fair_15_00");	//That's fair.
 	if(B_GiveInvItems(other,self,ItMi_Gold,1000))
 	{
 		Godar_TeachDragonStuff = TRUE;
 	}
 	else
 	{
-		AI_Output(self,other,"DIA_Godar_Dragonstuff_fair_13_01");	//Без денег? Нет уж, сначала раздобудь золото.
+		AI_Output(self,other,"DIA_Godar_Dragonstuff_fair_13_01");	//Without money it's not. First get the cash.
 	};
 	Info_ClearChoices(DIA_Godar_Dragonstuff);
 };
 
 func void DIA_Godar_Dragonstuff_nein()
 {
-	AI_Output(other,self,"DIA_Godar_Dragonstuff_nein_15_00");	//Мне это не очень интересно.
-	AI_Output(self,other,"DIA_Godar_Dragonstuff_nein_13_01");	//Как знаешь.
+	AI_Output(other,self,"DIA_Godar_Dragonstuff_nein_15_00");	//It's not worth that much to me.
+	AI_Output(self,other,"DIA_Godar_Dragonstuff_nein_13_01");	//Suit yourself.
 	Info_ClearChoices(DIA_Godar_Dragonstuff);
 };
 
@@ -413,7 +413,7 @@ instance DIA_Godar_Teach(C_Info)
 	condition = DIA_Godar_Teach_Condition;
 	information = DIA_Godar_Teach_Info;
 	permanent = TRUE;
-	description = "Научи меня охотиться.";
+	description = "Show me how to hunt.";
 };
 
 
@@ -427,7 +427,7 @@ func int DIA_Godar_Teach_Condition()
 
 func void DIA_Godar_Teach_Info()
 {
-	AI_Output(other,self,"DIA_Godar_Teach_15_00");	//Научи меня охотиться.
+	AI_Output(other,self,"DIA_Godar_Teach_15_00");	//Show me how to hunt.
 	if(self.aivar[AIV_RefuseService] == TRUE)
 	{
 		B_Say(self,other,"$NOTNOW");
@@ -479,7 +479,7 @@ func void DIA_Godar_Teach_TROPHYS_Teeth()
 {
 	if(B_TeachPlayerTalentTakeAnimalTrophy(self,other,TROPHY_Teeth))
 	{
-		AI_Output(self,other,"DIA_Godar_TEACHHUNTING_Teeth_13_00");	//Зубы лучше всего отделять при помощи хорошего ножа.
+		AI_Output(self,other,"DIA_Godar_TEACHHUNTING_Teeth_13_00");	//The best way to remove the teeth is with a sturdy knife.
 	};
 	Info_ClearChoices(DIA_Godar_Teach);
 };
@@ -488,7 +488,7 @@ func void DIA_Godar_Teach_TROPHYS_BFSting()
 {
 	if(B_TeachPlayerTalentTakeAnimalTrophy(self,other,TROPHY_BFSting))
 	{
-		AI_Output(self,other,"DIA_Godar_TEACHHUNTING_BFSting_13_00");	//Чтобы изъять жало кровавой мухи, нужно сначала выдавить его из ее тела.
+		AI_Output(self,other,"DIA_Godar_TEACHHUNTING_BFSting_13_00");	//The fastest way to remove a bloodfly's stinger is to squeeze it out before you cut it off.
 	};
 	Info_ClearChoices(DIA_Godar_Teach);
 };
@@ -497,7 +497,7 @@ func void DIA_Godar_Teach_TROPHYS_BFWing()
 {
 	if(B_TeachPlayerTalentTakeAnimalTrophy(self,other,TROPHY_BFWing))
 	{
-		AI_Output(self,other,"DIA_Godar_TEACHHUNTING_BFWing_13_00");	//Крылья кровавых мух очень нежные. Нужно быть очень аккуратным, когда отрезаешь их.
+		AI_Output(self,other,"DIA_Godar_TEACHHUNTING_BFWing_13_00");	//A bloodfly's wings are very sensitive. So be careful when you cut them off.
 	};
 	Info_ClearChoices(DIA_Godar_Teach);
 };
@@ -506,7 +506,7 @@ func void DIA_Godar_Teach_Thief_Sneak()
 {
 	if(B_TeachThiefTalent(self,other,NPC_TALENT_SNEAK))
 	{
-		AI_Output(self,other,"DIA_Godar_TEACHHUNTING_Sneak_13_00");	//Чтобы неслышно красться, лучше всего использовать мягкую обувь. Жесткая подошва издает слишком много шума.
+		AI_Output(self,other,"DIA_Godar_TEACHHUNTING_Sneak_13_00");	//Use soft footwear when you're sneaking. A stiff sole can be very noisy.
 	};
 	Info_ClearChoices(DIA_Godar_Teach);
 };
@@ -515,7 +515,7 @@ func void DIA_Godar_Teach_TROPHYS_DragonScale()
 {
 	if(B_TeachPlayerTalentTakeAnimalTrophy(self,other,TROPHY_DragonScale))
 	{
-		AI_Output(self,other,"DIA_Godar_TEACHHUNTING_DragonScale_13_00");	//Чтобы оторвать чешую дракона, нужно иметь много сил. Но ты справишься.
+		AI_Output(self,other,"DIA_Godar_TEACHHUNTING_DragonScale_13_00");	//You need a lot of strength to get the scales off a dragon. But you can handle that.
 	};
 	Info_ClearChoices(DIA_Godar_Teach);
 };
@@ -524,7 +524,7 @@ func void DIA_Godar_Teach_TROPHYS_DragonBlood()
 {
 	if(B_TeachPlayerTalentTakeAnimalTrophy(self,other,TROPHY_DragonBlood))
 	{
-		AI_Output(self,other,"DIA_Godar_TEACHHUNTING_DragonBlood_13_00");	//Найди мягкое место на животе дракона. Там легче всего сцедить его кровь.
+		AI_Output(self,other,"DIA_Godar_TEACHHUNTING_DragonBlood_13_00");	//Look for a soft spot on the dragon's belly. That's where it's easiest to get dragon blood.
 	};
 	Info_ClearChoices(DIA_Godar_Teach);
 };
@@ -536,7 +536,7 @@ instance DIA_Godar_AllDragonsDead(C_Info)
 	nr = 5;
 	condition = DIA_Godar_AllDragonsDead_Condition;
 	information = DIA_Godar_AllDragonsDead_Info;
-	description = "Я убил всех драконов.";
+	description = "I've killed all the dragons.";
 };
 
 
@@ -550,7 +550,7 @@ func int DIA_Godar_AllDragonsDead_Condition()
 
 func void DIA_Godar_AllDragonsDead_Info()
 {
-	AI_Output(other,self,"DIA_Godar_AllDragonsDead_15_00");	//Я убил всех драконов.
-	AI_Output(self,other,"DIA_Godar_AllDragonsDead_13_01");	//Ну и ладно. Здесь, в Долине, мы все равно найдем, чем поживиться.
+	AI_Output(other,self,"DIA_Godar_AllDragonsDead_15_00");	//I've killed all the dragons.
+	AI_Output(self,other,"DIA_Godar_AllDragonsDead_13_01");	//Well, so what. Here in the valley there's still enough for us to get.
 };
 

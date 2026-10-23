@@ -30,7 +30,7 @@ func int DIA_Torlof_HALLO_Condition()
 
 func void DIA_Torlof_HALLO_Info()
 {
-	AI_Output(self,other,"DIA_Torlof_Hallo_01_00");	//(раздраженно) Чего тебе нужно от меня?
+	AI_Output(self,other,"DIA_Torlof_Hallo_01_00");	//(grumpy) What do you want from me?
 };
 
 
@@ -40,7 +40,7 @@ instance DIA_Torlof_WannaJoin(C_Info)
 	nr = 2;
 	condition = DIA_Torlof_WannaJoin_Condition;
 	information = DIA_Torlof_WannaJoin_Info;
-	description = "Я хочу присоединиться к наемникам!";
+	description = "I want to join the mercenaries!";
 };
 
 
@@ -54,8 +54,8 @@ func int DIA_Torlof_WannaJoin_Condition()
 
 func void DIA_Torlof_WannaJoin_Info()
 {
-	AI_Output(other,self,"DIA_Torlof_WannaJoin_15_00");	//Я хочу присоединиться к наемникам!
-	AI_Output(self,other,"DIA_Torlof_WannaJoin_01_01");	//Ох? И с чего ты взял, что я поддержу тебя в этом начинании?
+	AI_Output(other,self,"DIA_Torlof_WannaJoin_15_00");	//I want to join the mercenaries!
+	AI_Output(self,other,"DIA_Torlof_WannaJoin_01_01");	//Oh? And why do you think I should be in favor of you being accepted here?
 };
 
 
@@ -66,7 +66,7 @@ instance DIA_Torlof_Probe(C_Info)
 	condition = DIA_Torlof_Probe_Condition;
 	information = DIA_Torlof_Probe_Info;
 	permanent = TRUE;
-	description = "Испытай меня!";
+	description = "Put me to the test!";
 };
 
 
@@ -80,25 +80,25 @@ func int DIA_Torlof_Probe_Condition()
 
 func void DIA_Torlof_Probe_Info()
 {
-	AI_Output(other,self,"DIA_Torlof_Probe_15_00");	//Испытай меня!
-	AI_Output(self,other,"DIA_Torlof_Probe_01_01");	//Тебя послал ко мне Ли?
+	AI_Output(other,self,"DIA_Torlof_Probe_15_00");	//Put me to the test!
+	AI_Output(self,other,"DIA_Torlof_Probe_01_01");	//Did Lee send you to me?
 	if(Npc_KnowsInfo(other,DIA_Lee_OtherSLD))
 	{
-		AI_Output(other,self,"DIA_Torlof_Probe_15_02");	//Он сказал, ты поможешь мне.
-		AI_Output(self,other,"DIA_Torlof_Probe_01_03");	//(вздыхает) Хорошо. Тогда слушай. Прежде чем присоединиться к нам, ты должен сделать две вещи.
-		AI_Output(self,other,"DIA_Torlof_Probe_01_04");	//Во-первых, ты должен доказать, что способен решать задачи, которые входят в обязанности наемников. Я должен испытать тебя.
-		AI_Output(self,other,"DIA_Torlof_Probe_01_05");	//И второе: ты должен заслужить уважение других наемников.
+		AI_Output(other,self,"DIA_Torlof_Probe_15_02");	//He said you would help me.
+		AI_Output(self,other,"DIA_Torlof_Probe_01_03");	//(sigh) Fine. So here we go: There are two things you have to do before you can join us.
+		AI_Output(self,other,"DIA_Torlof_Probe_01_04");	//First: You have to prove that you're capable of mastering the tasks that you will have to fulfill as a mercenary. I'll put you to the test.
+		AI_Output(self,other,"DIA_Torlof_Probe_01_05");	//And second: You have to earn the respect of the other mercenaries.
 		SCKnowsSLDVotes = TRUE;
 		Torlof_Go = TRUE;
 		Npc_ExchangeRoutine(self,"START");
 		Log_CreateTopic(TOPIC_BecomeSLD,LOG_MISSION);
 		Log_SetTopicStatus(TOPIC_BecomeSLD,LOG_RUNNING);
-		B_LogEntry(TOPIC_BecomeSLD,"Чтобы быть принятым в ряды наемников, я должен пройти испытание Торлофа и заслужить уважение остальных наемников.");
+		B_LogEntry(TOPIC_BecomeSLD,"I have completed the task Torlof gave me.");
 	}
 	else
 	{
-		AI_Output(other,self,"DIA_Torlof_Probe_15_06");	//Нет.
-		AI_Output(self,other,"DIA_Torlof_Probe_01_07");	//Тогда с чего бы это я должен выслушивать твой бред?
+		AI_Output(other,self,"DIA_Torlof_Probe_15_06");	//No.
+		AI_Output(self,other,"DIA_Torlof_Probe_01_07");	//Then what are you blathering at me for?
 		AI_StopProcessInfos(self);
 	};
 };
@@ -110,7 +110,7 @@ instance DIA_Torlof_Respekt(C_Info)
 	nr = 4;
 	condition = DIA_Torlof_Respekt_Condition;
 	information = DIA_Torlof_Respekt_Info;
-	description = "Как мне заслужить уважение других наемников?";
+	description = "How can I earn the respect of the other mercenaries? ";
 };
 
 
@@ -124,18 +124,18 @@ func int DIA_Torlof_Respekt_Condition()
 
 func void DIA_Torlof_Respekt_Info()
 {
-	AI_Output(other,self,"DIA_Torlof_Respekt_15_00");	//Как мне заслужить уважение других наемников?
-	AI_Output(self,other,"DIA_Torlof_Respekt_01_01");	//Для большинства будет достаточно, если ты выполнишь свои задания и пройдешь мое испытание.
-	AI_Output(self,other,"DIA_Torlof_Respekt_01_02");	//Но чтобы убедить остальных, тебе придется поискать другой подход.
-	AI_Output(self,other,"DIA_Torlof_Respekt_01_03");	//Некоторые попытаются извлечь выгоду из твоего положения, а другим может не понравиться твое лицо.
-	AI_Output(self,other,"DIA_Torlof_Respekt_01_04");	//Ты должен попытаться уговорить как можно больше наших парней - но если ничего не помогает, ты всегда можешь прибегнуть к дуэли.
-	AI_Output(self,other,"DIA_Torlof_Respekt_01_05");	//Если ты победишь, ты завоюешь уважение большинства из них. Но только смотри, не убей случайно кого-нибудь. Тогда у тебя будут очень большие проблемы.
+	AI_Output(other,self,"DIA_Torlof_Respekt_15_00");	//How can I earn the respect of the other mercenaries?
+	AI_Output(self,other,"DIA_Torlof_Respekt_01_01");	//For most of them, it will be enough if you fulfill your task and pass my test.
+	AI_Output(self,other,"DIA_Torlof_Respekt_01_02");	//But you'll have to find some other way of convincing some of them.
+	AI_Output(self,other,"DIA_Torlof_Respekt_01_03");	//Some will try and exploit your situation, and others may not like your mug.
+	AI_Output(self,other,"DIA_Torlof_Respekt_01_04");	//You should try to get along with as many of the boys as possible - but if nothing else helps, you can always take part in a duel.
+	AI_Output(self,other,"DIA_Torlof_Respekt_01_05");	//If you win, you'll earn the respect of most of them. But watch out that you don't kill one of them by accident. Because then you'll have a big problem.
 	if(Torlof_GenugStimmen == FALSE)
 	{
 		Log_CreateTopic(TOPIC_SLDRespekt,LOG_MISSION);
 		Log_SetTopicStatus(TOPIC_SLDRespekt,LOG_RUNNING);
 	};
-	B_LogEntry(TOPIC_SLDRespekt,"Если я хочу, чтобы наемники уважали меня, я должен пройти испытание, приготовленное мне Торлофом. Также их можно убедить, победив в дуэли.");
+	B_LogEntry(TOPIC_SLDRespekt,"Torlof thinks I'm capable of handling the responsibilities of a mercenary.");
 };
 
 
@@ -145,7 +145,7 @@ instance DIA_Torlof_Duellregeln(C_Info)
 	nr = 5;
 	condition = DIA_Torlof_Duellregeln_Condition;
 	information = DIA_Torlof_Duellregeln_Info;
-	description = "Каковы правила дуэли?";
+	description = "What are the rules for a duel?";
 };
 
 
@@ -159,11 +159,11 @@ func int DIA_Torlof_Duellregeln_Condition()
 
 func void DIA_Torlof_Duellregeln_Info()
 {
-	AI_Output(other,self,"DIA_Torlof_Duellregeln_15_00");	//Каковы правила дуэли?
-	AI_Output(self,other,"DIA_Torlof_Duellregeln_01_01");	//Это довольно просто. Оба дуэлянта должны иметь возможность обнажить оружие до нанесения первого удара.
-	AI_Output(self,other,"DIA_Torlof_Duellregeln_01_02");	//Нельзя просто так взять и напасть на кого-нибудь без предупреждения.
-	AI_Output(self,other,"DIA_Torlof_Duellregeln_01_03");	//Обязательно должен иметь место устный вызов. Оскорбление, например, или еще какая-нибудь причина для сражения.
-	AI_Output(self,other,"DIA_Torlof_Duellregeln_01_04");	//Никто из наблюдателей не имеет права вмешиваться в дуэль. Если только один из дуэлянтов не будет убит.
+	AI_Output(other,self,"DIA_Torlof_Duellregeln_15_00");	//What are the rules for a duel?
+	AI_Output(self,other,"DIA_Torlof_Duellregeln_01_01");	//Quite simple. Both opponents have to have the opportunity to draw their weapons before the first blow.
+	AI_Output(self,other,"DIA_Torlof_Duellregeln_01_02");	//You can't just go and belt one of the men without warning.
+	AI_Output(self,other,"DIA_Torlof_Duellregeln_01_03");	//There has to be some sort of spoken challenge. An insult, or another reason to fight.
+	AI_Output(self,other,"DIA_Torlof_Duellregeln_01_04");	//None of the other men will interfere in a fight like that. Unless one of the two gets killed in the duel.
 	if(other.guild == GIL_NONE)
 	{
 		if(Torlof_GenugStimmen == FALSE)
@@ -171,7 +171,7 @@ func void DIA_Torlof_Duellregeln_Info()
 			Log_CreateTopic(TOPIC_SLDRespekt,LOG_MISSION);
 			Log_SetTopicStatus(TOPIC_SLDRespekt,LOG_RUNNING);
 		};
-		B_LogEntry(TOPIC_SLDRespekt,"Правила дуэли: Дуэль должна начаться с вызова, тогда в нее никто не имеет права вмешаться. Противника в дуэли нельзя убивать.");
+		B_LogEntry(TOPIC_SLDRespekt,"Torlof thinks I'm capable of handling the responsibilities of a mercenary.");
 	};
 };
 
@@ -182,7 +182,7 @@ instance DIA_Torlof_DeineStimme(C_Info)
 	nr = 6;
 	condition = DIA_Torlof_DeineStimme_Condition;
 	information = DIA_Torlof_DeineStimme_Info;
-	description = "А как насчет тебя? Ты проголосуешь за меня?";
+	description = "What about you? Will you vote me in?";
 };
 
 
@@ -196,8 +196,8 @@ func int DIA_Torlof_DeineStimme_Condition()
 
 func void DIA_Torlof_DeineStimme_Info()
 {
-	AI_Output(other,self,"DIA_Torlof_DeineStimme_15_00");	//А как насчет тебя? Ты проголосуешь за меня?
-	AI_Output(self,other,"DIA_Torlof_DeineStimme_01_01");	//Если ты сможешь доказать, что можешь выполнять обязанности наемника, то да.
+	AI_Output(other,self,"DIA_Torlof_DeineStimme_15_00");	//What about you? Will you vote me in?
+	AI_Output(self,other,"DIA_Torlof_DeineStimme_01_01");	//If you can prove that you can fulfill the duties of a mercenary, yes.
 };
 
 
@@ -210,7 +210,7 @@ instance DIA_Torlof_RUF(C_Info)
 	condition = DIA_Torlof_RUF_Condition;
 	information = DIA_Torlof_RUF_Info;
 	permanent = TRUE;
-	description = "Как моя репутация среди наемников?";
+	description = "How's my reputation among the mercenaries?";
 };
 
 
@@ -224,8 +224,8 @@ func int DIA_Torlof_RUF_Condition()
 
 func void DIA_Torlof_RUF_Info()
 {
-	AI_Output(other,self,"DIA_Torlof_RUF_15_00");	//Как моя репутация среди наемников?
-	AI_Output(self,other,"DIA_Torlof_RUF_01_01");	//Так, посмотрим...
+	AI_Output(other,self,"DIA_Torlof_RUF_15_00");	//How's my reputation among the mercenaries?
+	AI_Output(self,other,"DIA_Torlof_RUF_01_01");	//Let's see...
 	Points_SLD = 0;
 	if(Npc_IsDead(SLD_Wolf))
 	{
@@ -233,7 +233,7 @@ func void DIA_Torlof_RUF_Info()
 	}
 	else if(SLD_Wolf.aivar[AIV_TalkedToPlayer] == TRUE)
 	{
-		AI_Output(self,other,"DIA_Torlof_RUF_01_02");	//Вольф говорит, что ничего не имеет против тебя.
+		AI_Output(self,other,"DIA_Torlof_RUF_01_02");	//Wolf says he has nothing against you joining.
 		Points_SLD += 1;
 	};
 	if(Npc_IsDead(Jarvis))
@@ -242,13 +242,13 @@ func void DIA_Torlof_RUF_Info()
 	}
 	else if(MIS_Jarvis_SldKO == LOG_SUCCESS)
 	{
-		AI_Output(self,other,"DIA_Torlof_RUF_01_03");	//Джарвис полагает, что ты на правильной стороне.
+		AI_Output(self,other,"DIA_Torlof_RUF_01_03");	//Jarvis thinks you're on the right side.
 		Points_SLD += 1;
 	}
 	else if(Jarvis.aivar[AIV_TalkedToPlayer] == TRUE)
 	{
-		AI_Output(self,other,"DIA_Torlof_RUF_01_04");	//Джарвис все еще не уверен, что ты на правильной стороне.
-		AI_Output(self,other,"DIA_Torlof_RUF_01_05");	//Он не хочет, чтобы под дудку Сильвио плясало еще больше людей. Если тебе это интересно, в этом я с ним согласен.
+		AI_Output(self,other,"DIA_Torlof_RUF_01_04");	//Jarvis still isn't sure if you're on the right side.
+		AI_Output(self,other,"DIA_Torlof_RUF_01_05");	//He doesn't want more people dancing to Sylvio's tune. For that matter, neither do I.
 	};
 	if(Npc_IsDead(Cord))
 	{
@@ -256,12 +256,12 @@ func void DIA_Torlof_RUF_Info()
 	}
 	else if(Cord_Voted == TRUE)
 	{
-		AI_Output(self,other,"DIA_Torlof_RUF_01_06");	//Корд полагает, что ты достаточно хорош, чтобы присоединиться к нам.
+		AI_Output(self,other,"DIA_Torlof_RUF_01_06");	//Cord thinks you would be good enough to join.
 		Points_SLD += 1;
 	}
 	else if(Cord.aivar[AIV_TalkedToPlayer] == TRUE)
 	{
-		AI_Output(self,other,"DIA_Torlof_RUF_01_07");	//По мнению Корда, тебе нужно сначала научиться лучше владеть оружием.
+		AI_Output(self,other,"DIA_Torlof_RUF_01_07");	//It's Cord's opinion that you first need to learn how to handle weapons better.
 	};
 	if(Npc_IsDead(Cipher))
 	{
@@ -269,12 +269,12 @@ func void DIA_Torlof_RUF_Info()
 	}
 	else if(GotCipherVote == TRUE)
 	{
-		AI_Output(self,other,"DIA_Torlof_RUF_01_08");	//Сифер говорит, что ему абсолютно ясно, что ты достоин присоединиться к нам. Похоже, что-то сделало его безгранично счастливым.
+		AI_Output(self,other,"DIA_Torlof_RUF_01_08");	//Cipher says that for him it was crystal clear that you'd get to join. Something seems to have made him really happy.
 		Points_SLD += 1;
 	}
 	else if(Cipher.aivar[AIV_TalkedToPlayer] == TRUE)
 	{
-		AI_Output(self,other,"DIA_Torlof_RUF_01_09");	//Сифер говорит, что за тобой должок, и что ты знаешь, о чем идет речь.
+		AI_Output(self,other,"DIA_Torlof_RUF_01_09");	//Cipher says you owe him a little favor, and that you know what that's all about.
 	};
 	if(Npc_IsDead(Rod))
 	{
@@ -282,16 +282,16 @@ func void DIA_Torlof_RUF_Info()
 	}
 	else if(!Npc_HasItems(Rod,ItMw_2H_Rod))
 	{
-		AI_Output(self,other,"DIA_Torlof_RUF_01_10");	//Род просто хочет получить свой меч назад.
+		AI_Output(self,other,"DIA_Torlof_RUF_01_10");	//Rod just wants to have his sword back.
 	}
 	else if((Rod.aivar[AIV_DefeatedByPlayer] == TRUE) || (MIS_RodSword == LOG_SUCCESS))
 	{
-		AI_Output(self,other,"DIA_Torlof_RUF_01_11");	//Похоже, тебе удалось убедить Рода, что ты достаточно силен.
+		AI_Output(self,other,"DIA_Torlof_RUF_01_11");	//You seem to have convinced Rod that you're strong enough.
 		Points_SLD += 1;
 	}
 	else if(Rod.aivar[AIV_TalkedToPlayer] == TRUE)
 	{
-		AI_Output(self,other,"DIA_Torlof_RUF_01_12");	//Род считает тебя слабаком.
+		AI_Output(self,other,"DIA_Torlof_RUF_01_12");	//Rod thinks you're a weakling.
 	};
 	if(Npc_IsDead(Sentenza))
 	{
@@ -299,13 +299,13 @@ func void DIA_Torlof_RUF_Info()
 	}
 	else if(Npc_HasItems(Sentenza,ItMi_Gold) >= 50)
 	{
-		AI_Output(self,other,"DIA_Torlof_RUF_01_13");	//Сентенза проголосует за тебя. Он говорит, что ты весьма рассудительный человек.
+		AI_Output(self,other,"DIA_Torlof_RUF_01_13");	//Sentenza will vote for you. He says you were a very reasonable man.
 		Points_SLD += 1;
 		Torlof_SentenzaCounted = TRUE;
 	}
 	else if(Sentenza.aivar[AIV_TalkedToPlayer] == TRUE)
 	{
-		AI_Output(self,other,"DIA_Torlof_RUF_01_14");	//Сентенза не проголосует за тебя. Он говорит, что ты должен ему 50 золотых монет.
+		AI_Output(self,other,"DIA_Torlof_RUF_01_14");	//Sentenza won't vote for you. He says you still owe him 50 gold pieces.
 	};
 	if(Npc_IsDead(Raoul))
 	{
@@ -313,11 +313,11 @@ func void DIA_Torlof_RUF_Info()
 	}
 	else if(Raoul.aivar[AIV_DefeatedByPlayer] == FALSE)
 	{
-		AI_Output(self,other,"DIA_Torlof_RUF_01_15");	//Рауль против тебя. Мне кажется, он на дух тебя не выносит.
+		AI_Output(self,other,"DIA_Torlof_RUF_01_15");	//Raoul is against you. I think he can't stand you.
 	}
 	else
 	{
-		AI_Output(self,other,"DIA_Torlof_RUF_01_15_add");	//Рауль ничего не имеет против тебя.
+		AI_Output(self,other,"DIA_Torlof_RUF_01_15_add");	//Raoul says he has nothing against you joining.
 		Points_SLD += 1;
 	};
 	if(Npc_IsDead(Bullco))
@@ -326,7 +326,7 @@ func void DIA_Torlof_RUF_Info()
 	}
 	else if(Bullco.aivar[AIV_DefeatedByPlayer] == FALSE)
 	{
-		AI_Output(self,other,"DIA_Torlof_RUF_01_16");	//О Сильвио и Буллко даже говорить нечего. Эти два кретина всегда против всех и вся.
+		AI_Output(self,other,"DIA_Torlof_RUF_01_16");	//I don't need to say anything about Sylvio and Bullco. Those two morons are against everyone.
 	};
 	if(Npc_IsDead(Buster))
 	{
@@ -334,17 +334,17 @@ func void DIA_Torlof_RUF_Info()
 	}
 	else if(Buster_Duell == TRUE)
 	{
-		AI_Output(self,other,"DIA_Torlof_RUF_01_17");	//Бастер говорит, что с тобой все в порядке.
+		AI_Output(self,other,"DIA_Torlof_RUF_01_17");	//Buster says you're okay.
 		if(Buster.aivar[AIV_DefeatedByPlayer] == FALSE)
 		{
-			AI_Output(self,other,"DIA_Torlof_RUF_01_18");	//Хотя ты и проиграл ему.
+			AI_Output(self,other,"DIA_Torlof_RUF_01_18");	//Although you lost to him.
 		};
 		Points_SLD += 1;
 	}
 	else if(Buster.aivar[AIV_TalkedToPlayer] == TRUE)
 	{
-		AI_Output(self,other,"DIA_Torlof_RUF_01_19");	//Бастер говорит, что ты струсил, когда он вызвал тебя.
-		AI_Output(self,other,"DIA_Torlof_RUF_01_20");	//Это не очень хорошо. Возможно, тебе стоит вернуться на аванпост и вызвать его.
+		AI_Output(self,other,"DIA_Torlof_RUF_01_19");	//Buster said you chickened out when he challenged you.
+		AI_Output(self,other,"DIA_Torlof_RUF_01_20");	//That's not a good idea. Maybe you should go back to the outpost and challenge him.
 	};
 	if(Npc_IsDead(Dar))
 	{
@@ -352,34 +352,34 @@ func void DIA_Torlof_RUF_Info()
 	}
 	else if(Npc_KnowsInfo(other,DIA_Cipher_DarDieb))
 	{
-		AI_Output(self,other,"DIA_Torlof_RUF_01_21");	//Дар говорит, что ты трепач. Но к его голосу здесь не особенно прислушиваются.
+		AI_Output(self,other,"DIA_Torlof_RUF_01_21");	//And Dar says you're a blabbermouth. But his vote doesn't count for very much here.
 	};
 	if(Points_SLD > 0)
 	{
-		AI_Output(self,other,"DIA_Torlof_RUF_01_22");	//Остальные наемники ничего не сказали.
+		AI_Output(self,other,"DIA_Torlof_RUF_01_22");	//The rest of the mercenaries haven't said anything.
 	};
 	if((MIS_Torlof_HolPachtVonSekob != LOG_SUCCESS) && (MIS_Torlof_BengarMilizKlatschen != LOG_SUCCESS))
 	{
-		AI_Output(self,other,"DIA_Torlof_RUF_01_23");	//Большинство из них просто ждет, пройдешь ли ты испытание.
+		AI_Output(self,other,"DIA_Torlof_RUF_01_23");	//Most of them are just waiting to see if you pass the test.
 	}
 	else
 	{
-		AI_Output(self,other,"DIA_Torlof_RUF_01_24");	//Ты убедил большинство из них, пройдя испытание.
+		AI_Output(self,other,"DIA_Torlof_RUF_01_24");	//You convinced most of them by passing the test.
 		if(Cord_RangerHelp_TorlofsProbe == TRUE)
 		{
-			AI_Output(self,other,"DIA_Addon_Torlof_RUF_01_00");	//(усмехается) Пусть Корд в этом и поучаствовал...
+			AI_Output(self,other,"DIA_Addon_Torlof_RUF_01_00");	//(grins) Even if Cord had a little hand in it...
 			Points_SLD += 4;
 		}
 		else if(MIS_Torlof_HolPachtVonSekob == LOG_SUCCESS)
 		{
-			AI_Output(self,other,"DIA_Torlof_RUF_01_25");	//Хотя многие считают, что заставить фермера заплатить ренту было слишком легко, чтобы считать это испытанием.
+			AI_Output(self,other,"DIA_Torlof_RUF_01_25");	//Although a lot of them say that getting a farmer to pay his rent was too easy for a test.
 			Points_SLD += 3;
 		}
 		else
 		{
 			Points_SLD += 5;
 		};
-		AI_Output(self,other,"DIA_Torlof_RUF_01_26");	//В любом случае, ты можешь рассчитывать на мой голос.
+		AI_Output(self,other,"DIA_Torlof_RUF_01_26");	//You have my vote, in any case.
 		if(GotTorlofVote == FALSE)
 		{
 			if(Torlof_GenugStimmen == FALSE)
@@ -387,7 +387,7 @@ func void DIA_Torlof_RUF_Info()
 				Log_CreateTopic(TOPIC_SLDRespekt,LOG_MISSION);
 				Log_SetTopicStatus(TOPIC_SLDRespekt,LOG_RUNNING);
 			};
-			B_LogEntry(TOPIC_SLDRespekt,"Торлоф считает, что я могу выполнять обязанности наемника.");
+			B_LogEntry(TOPIC_SLDRespekt,"Torlof thinks I'm capable of handling the responsibilities of a mercenary.");
 			GotTorlofVote = TRUE;
 		};
 		Points_SLD += 1;
@@ -397,33 +397,33 @@ func void DIA_Torlof_RUF_Info()
 		Points_SLD += 1;
 		if(Points_SLD >= 9)
 		{
-			AI_Output(self,other,"DIA_Torlof_RUF_01_27");	//И ты победил в нескольких честных дуэлях.
-			AI_Output(self,other,"DIA_Torlof_RUF_01_28");	//Многие наемники уважают это.
+			AI_Output(self,other,"DIA_Torlof_RUF_01_27");	//And you won some fair duels.
+			AI_Output(self,other,"DIA_Torlof_RUF_01_28");	//A lot of mercenaries respect that.
 		}
 		else
 		{
-			AI_Output(self,other,"DIA_Torlof_RUF_01_29");	//Как бы то ни было, ты уже победил в нескольких честных дуэлях.
+			AI_Output(self,other,"DIA_Torlof_RUF_01_29");	//At any rate, you won some fair duels already.
 		};
 	};
 	if((Points_SLD >= 9) && ((MIS_Torlof_HolPachtVonSekob == LOG_SUCCESS) || (MIS_Torlof_BengarMilizKlatschen == LOG_SUCCESS)))
 	{
-		AI_Output(self,other,"DIA_Torlof_RUF_01_30");	//Большинство наемников за тебя, и мы считаем, что ты можешь присоединиться к нам в любое время.
-		AI_Output(self,other,"DIA_Torlof_RUF_01_31");	//Иди, поговори с Ли. Он объяснит тебе детали.
-		B_LogEntry(TOPIC_BecomeSLD,"Я заслужил уважение наемников. Теперь я должен переговорить с Ли.");
+		AI_Output(self,other,"DIA_Torlof_RUF_01_30");	//Most of the mercenaries are for you - as far as we're concerned, you can start with us any time.
+		AI_Output(self,other,"DIA_Torlof_RUF_01_31");	//Go to Lee. He'll explain everything else to you.
+		B_LogEntry(TOPIC_BecomeSLD,"I have completed the task Torlof gave me.");
 		Torlof_GenugStimmen = TRUE;
 		B_CheckLog();
 	}
 	else if(Points_SLD >= 7)
 	{
-		AI_Output(self,other,"DIA_Torlof_RUF_01_32");	//Это довольно много, но пока еще не достаточно.
+		AI_Output(self,other,"DIA_Torlof_RUF_01_32");	//That's quite a lot, but it still isn't enough.
 		if(SLD_Duelle_gewonnen < 3)
 		{
-			AI_Output(self,other,"DIA_Torlof_RUF_01_33");	//Тебе нужно еще сразиться с несколькими парнями.
+			AI_Output(self,other,"DIA_Torlof_RUF_01_33");	//You'll have to keep fighting with the boys for a while.
 		};
 	}
 	else
 	{
-		AI_Output(self,other,"DIA_Torlof_RUF_01_34");	//Тебе еще далеко до всеобщего одобрения, парень. Если ты хочешь, чтобы мы приняли тебя в свои ряды, тебе нужно хорошо потрудиться.
+		AI_Output(self,other,"DIA_Torlof_RUF_01_34");	//You're far from done, kid. If you want us to accept you, you'll have to do something for it.
 	};
 };
 
@@ -434,7 +434,7 @@ instance DIA_Torlof_Aufgaben(C_Info)
 	nr = 8;
 	condition = DIA_Torlof_Aufgaben_Condition;
 	information = DIA_Torlof_Aufgaben_Info;
-	description = "А каковы обязанности наемника?";
+	description = "What are my duties as a mercenary?";
 };
 
 
@@ -448,24 +448,24 @@ func int DIA_Torlof_Aufgaben_Condition()
 
 func void DIA_Torlof_Aufgaben_Info()
 {
-	AI_Output(other,self,"DIA_Torlof_Aufgaben_15_00");	//А каковы обязанности наемника?
-	AI_Output(self,other,"DIA_Torlof_Aufgaben_01_01");	//Онар нанял нас по двум причинам: он хочет, чтобы мы сбросили с его шеи ополчение, и он хочет, чтобы мы поддерживали порядок на его фермах.
-	AI_Output(self,other,"DIA_Torlof_Aufgaben_01_02");	//Это включает сбор ренты, когда фермеры отказываются платить.
-	AI_Output(self,other,"DIA_Torlof_Aufgaben_01_03");	//Итак, что ты выбираешь?
+	AI_Output(other,self,"DIA_Torlof_Aufgaben_15_00");	//What are my duties as a mercenary?
+	AI_Output(self,other,"DIA_Torlof_Aufgaben_01_01");	//Onar hired us for two reasons: He wants us to keep the militia off his back, and he wants us to keep things in order on his farms.
+	AI_Output(self,other,"DIA_Torlof_Aufgaben_01_02");	//That includes collecting the rent when the small farmers won't pay.
+	AI_Output(self,other,"DIA_Torlof_Aufgaben_01_03");	//So, what'll it be?
 	Info_ClearChoices(DIA_Torlof_Aufgaben);
-	Info_AddChoice(DIA_Torlof_Aufgaben,"Я соберу ренту!",DIA_Torlof_Aufgaben_Pacht);
-	Info_AddChoice(DIA_Torlof_Aufgaben,"Я разберусь с ополчением, можешь забыть об этой проблеме!",DIA_Torlof_Aufgaben_Miliz);
+	Info_AddChoice(DIA_Torlof_Aufgaben,"Let me collect the rent!",DIA_Torlof_Aufgaben_Pacht);
+	Info_AddChoice(DIA_Torlof_Aufgaben,"I'll deal with the militia, don't worry!",DIA_Torlof_Aufgaben_Miliz);
 };
 
 func void B_Torlof_HolPachtVonSekob()
 {
-	AI_Output(self,other,"B_Torlof_HolPachtvonSekob_01_00");	//Хорошо. Слушай. Фермер Секоб не платит ренту Онару уже несколько недель.
-	AI_Output(self,other,"B_Torlof_HolPachtvonSekob_01_01");	//Онар хочет, чтобы тот выложил 50 золотых монет. Есть вопросы?
+	AI_Output(self,other,"B_Torlof_HolPachtvonSekob_01_00");	//Good. Listen. The farmer Sekob hasn't paid his rent to Onar for weeks.
+	AI_Output(self,other,"B_Torlof_HolPachtvonSekob_01_01");	//Onar wants him to cough up 50 gold pieces. Any questions?
 	if(Sekob.aivar[AIV_TalkedToPlayer] == FALSE)
 	{
-		AI_Output(other,self,"B_Torlof_HolPachtvonSekob_15_02");	//Где ферма Секоба?
-		AI_Output(self,other,"B_Torlof_HolPachtvonSekob_01_03");	//На севере этой долины. Если смотреть отсюда, она будет справа от большого перекрестка.
-		AI_Output(self,other,"B_Torlof_HolPachtvonSekob_01_04");	//Если у тебя будут проблемы, фермеры на полях помогут тебе найти дорогу.
+		AI_Output(other,self,"B_Torlof_HolPachtvonSekob_15_02");	//Where is Sekob's farm?
+		AI_Output(self,other,"B_Torlof_HolPachtvonSekob_01_03");	//In the north of the valley. Looking from here, that's to the right at the big crossroad.
+		AI_Output(self,other,"B_Torlof_HolPachtvonSekob_01_04");	//If you have problems, the farmers in the fields will help you find your way around the area.
 	}
 	else
 	{
@@ -475,19 +475,19 @@ func void B_Torlof_HolPachtVonSekob()
 	B_SetMortal(Sekob);
 	Log_CreateTopic(TOPIC_TorlofPacht,LOG_MISSION);
 	Log_SetTopicStatus(TOPIC_TorlofPacht,LOG_RUNNING);
-	B_LogEntry(TOPIC_TorlofPacht,"Торлоф попросил меня собрать ренту с фермера Секоба. Он должен заплатить 50 золотых монет.");
+	B_LogEntry(TOPIC_TorlofPacht,"Torlof has tasked me to collect the rent from the farmer Sekob. He's got to pay 50 pieces of gold.");
 };
 
 func void B_Torlof_BengarMilizKlatschen()
 {
-	AI_Output(self,other,"B_Torlof_BengarMilizKlatschen_01_00");	//Фермер Бенгар недавно жаловался, что ополчение из города действует ему на нервы.
-	AI_Output(self,other,"B_Torlof_BengarMilizKlatschen_01_01");	//Они давят на этого фермера - возможно, пытаются заставить его порвать отношения с Онаром.
-	AI_Output(self,other,"B_Torlof_BengarMilizKlatschen_01_02");	//Я хочу, чтобы ты отправился на его ферму и дал понять этим ополченцам, что там им делать нечего! Есть вопросы?
+	AI_Output(self,other,"B_Torlof_BengarMilizKlatschen_01_00");	//The farmer Bengar has complained that lately the militia from the city has been getting on his nerves.
+	AI_Output(self,other,"B_Torlof_BengarMilizKlatschen_01_01");	//They're pressuring the farmer - probably trying to make him break with Onar.
+	AI_Output(self,other,"B_Torlof_BengarMilizKlatschen_01_02");	//I want you to go to his farm and make it clear to the militia that they have no business there! Questions?
 	if(Bengar.aivar[AIV_TalkedToPlayer] == FALSE)
 	{
-		AI_Output(other,self,"B_Torlof_BengarMilizKlatschen_15_03");	//Как мне найти ферму Бенгара?
-		AI_Output(self,other,"B_Torlof_BengarMilizKlatschen_01_04");	//На юго-западе этой долины есть большая лестница, ведущая на плато в горах. На нем и находится ферма Бенгара.
-		AI_Output(self,other,"B_Torlof_BengarMilizKlatschen_01_05");	//Если ты заблудишься, поспрашивай фермеров на полях, они покажут тебе дорогу.
+		AI_Output(other,self,"B_Torlof_BengarMilizKlatschen_15_03");	//How can I find Bengar's farm?
+		AI_Output(self,other,"B_Torlof_BengarMilizKlatschen_01_04");	//In the southwest of the valley is a big stairway that leads to a high plain. That's where Bengar's farm is.
+		AI_Output(self,other,"B_Torlof_BengarMilizKlatschen_01_05");	//If you get lost, ask the farmers in the fields how to find your way around the area.
 	}
 	else
 	{
@@ -500,12 +500,12 @@ func void B_Torlof_BengarMilizKlatschen()
 	B_InitNpcGlobals();
 	Log_CreateTopic(TOPIC_TorlofMiliz,LOG_MISSION);
 	Log_SetTopicStatus(TOPIC_TorlofMiliz,LOG_RUNNING);
-	B_LogEntry(TOPIC_TorlofMiliz,"Торлоф попросил прогнать ополчение с фермы Бенгара. Она находится на плоскогорье.");
+	B_LogEntry(TOPIC_TorlofMiliz,"Torlof has tasked me to drive away the militia from farmer Bengar's farm. It's on the high plain.");
 };
 
 func void DIA_Torlof_Aufgaben_Pacht()
 {
-	AI_Output(other,self,"DIA_Torlof_Aufgaben_Pacht_15_00");	//Я соберу ренту!
+	AI_Output(other,self,"DIA_Torlof_Aufgaben_Pacht_15_00");	//Let me collect the rent!
 	B_Torlof_HolPachtVonSekob();
 	Torlof_Probe = Probe_Sekob;
 	Info_ClearChoices(DIA_Torlof_Aufgaben);
@@ -513,7 +513,7 @@ func void DIA_Torlof_Aufgaben_Pacht()
 
 func void DIA_Torlof_Aufgaben_Miliz()
 {
-	AI_Output(other,self,"DIA_Torlof_Aufgaben_Miliz_15_00");	//Я разберусь с ополчением, можешь забыть об этой проблеме!
+	AI_Output(other,self,"DIA_Torlof_Aufgaben_Miliz_15_00");	//I'll deal with the militia, don't worry!
 	B_Torlof_BengarMilizKlatschen();
 	Torlof_Probe = Probe_Bengar;
 	Info_ClearChoices(DIA_Torlof_Aufgaben);
@@ -526,16 +526,16 @@ func void B_Torlof_TheOtherMissionDay()
 {
 	if(C_DaysSinceEvent(Torlof_TheOtherMission_Day,2) || (Kapitel >= 3))
 	{
-		AI_Output(self,other,"B_Torlof_TheOtherMissionDay_01_00");	//Ты потратил на это слишком много времени. Онар будет недоволен.
+		AI_Output(self,other,"B_Torlof_TheOtherMissionDay_01_00");	//You took an awfully long time there. Onar won't be very happy.
 		Torlof_TheOtherMission_TooLate = TRUE;
 		if(Torlof_KnowsDragons == TRUE)
 		{
-			AI_Output(self,other,"DIA_Torlof_Add_01_00");	//И ему все равно, погибнут паладины в Долине Рудников или нет...
+			AI_Output(self,other,"DIA_Torlof_Add_01_00");	//And it's all the same to him if the paladins get eaten in the Valley of Mines or not ...
 		};
 	}
 	else
 	{
-		AI_Output(self,other,"B_Torlof_TheOtherMissionDay_01_01");	//Отлично! Когда у меня будет что-нибудь новенькое, я дам тебе знать.
+		AI_Output(self,other,"B_Torlof_TheOtherMissionDay_01_01");	//Well done! When I have something new, I'll let you know.
 	};
 };
 
@@ -547,7 +547,7 @@ instance DIA_Torlof_SekobSuccess(C_Info)
 	condition = DIA_Torlof_SekobSuccess_Condition;
 	information = DIA_Torlof_SekobSuccess_Info;
 	permanent = TRUE;
-	description = "Я собрал ренту Секоба.";
+	description = "I collected the rent from Sekob.";
 };
 
 
@@ -576,13 +576,13 @@ func int DIA_Torlof_SekobSuccess_Condition()
 
 func void DIA_Torlof_SekobSuccess_Info()
 {
-	AI_Output(other,self,"DIA_Torlof_SekobSuccess_15_00");	//Я собрал ренту Секоба.
+	AI_Output(other,self,"DIA_Torlof_SekobSuccess_15_00");	//I collected the rent from Sekob.
 	if(B_GiveInvItems(other,self,ItMi_Gold,50))
 	{
-		AI_Output(self,other,"DIA_Torlof_SekobSuccess_01_01");	//И? Он заплатил добровольно?
+		AI_Output(self,other,"DIA_Torlof_SekobSuccess_01_01");	//And? Did he pay willingly?
 		if(Npc_IsDead(Sekob))
 		{
-			AI_Output(other,self,"DIA_Torlof_SekobTot_15_00");	//Ну, с ним произошел несчастный случай...
+			AI_Output(other,self,"DIA_Torlof_SekobTot_15_00");	//Well, he had a deadly accident...
 		}
 		else if(Sekob.aivar[AIV_PlayerHasPickedMyPocket] == TRUE)
 		{
@@ -590,11 +590,11 @@ func void DIA_Torlof_SekobSuccess_Info()
 		}
 		else
 		{
-			AI_Output(other,self,"DIA_Torlof_SekobSuccess_15_02");	//Мне пришлось убедить его.
+			AI_Output(other,self,"DIA_Torlof_SekobSuccess_15_02");	//I had to convince him first.
 		};
 		if(Torlof_Probe == Probe_Sekob)
 		{
-			AI_Output(self,other,"DIA_Torlof_SekobSuccess_01_03");	//Отлично! Ты прошел испытание. Это убедит большинство наемников, что ты достойный кандидат.
+			AI_Output(self,other,"DIA_Torlof_SekobSuccess_01_03");	//Well done! You passed your test. That will convince a lot of the mercenaries that you have what it takes.
 		}
 		else
 		{
@@ -604,13 +604,13 @@ func void DIA_Torlof_SekobSuccess_Info()
 		B_GivePlayerXP(XP_Torlof_SekobsKohlebekommen);
 		if(other.guild == GIL_NONE)
 		{
-			B_LogEntry(TOPIC_BecomeSLD,"Я выполнил задачу, которую дал мне Торлоф.");
+			B_LogEntry(TOPIC_BecomeSLD,"I have completed the task Torlof gave me.");
 		};
 		Torlof_ProbeBestanden = TRUE;
 	}
 	else
 	{
-		AI_Output(self,other,"DIA_Torlof_SekobSuccess_01_04");	//И? Ты что, промотал все деньги? Ты должен принести их мне! И побыстрее!
+		AI_Output(self,other,"DIA_Torlof_SekobSuccess_01_04");	//And? Did you blow it on booze? Bring me the money! And be quick about it!
 	};
 };
 
@@ -621,7 +621,7 @@ instance DIA_Torlof_BengarSuccess(C_Info)
 	nr = 10;
 	condition = DIA_Torlof_BengarSuccess_Condition;
 	information = DIA_Torlof_BengarSuccess_Info;
-	description = "Я решил проблемы Бенгара с ополчением.";
+	description = "I took care of Bengar's militia problem.";
 };
 
 
@@ -638,13 +638,13 @@ func int DIA_Torlof_BengarSuccess_Condition()
 
 func void DIA_Torlof_BengarSuccess_Info()
 {
-	AI_Output(other,self,"DIA_Torlof_BengarSuccess_15_00");	//Я решил проблемы Бенгара с ополчением.
-	AI_Output(self,other,"DIA_Torlof_BengarSuccess_01_01");	//Ты позаботился, чтобы они не появлялись у него на пороге завтра утром?
-	AI_Output(other,self,"DIA_Torlof_BengarSuccess_15_02");	//Чтобы сделать это, им придется очень хорошо постараться...
+	AI_Output(other,self,"DIA_Torlof_BengarSuccess_15_00");	//I took care of Bengar's militia problem.
+	AI_Output(self,other,"DIA_Torlof_BengarSuccess_01_01");	//Did you make sure that they won't be standing on his doorstep again tomorrow?
+	AI_Output(other,self,"DIA_Torlof_BengarSuccess_15_02");	//They'd have a really hard time doing that...
 	if(Torlof_Probe == Probe_Bengar)
 	{
-		AI_Output(self,other,"DIA_Torlof_BengarSuccess_01_03");	//Отлично!
-		AI_Output(self,other,"DIA_Torlof_BengarSuccess_01_04");	//Ты прошел испытание. Ты смог разобраться с ополчением - этого достаточно, чтобы заслужить уважение большинства.
+		AI_Output(self,other,"DIA_Torlof_BengarSuccess_01_03");	//Well done!
+		AI_Output(self,other,"DIA_Torlof_BengarSuccess_01_04");	///You passed your test. If you can handle the militia, most here will respect you.
 	}
 	else
 	{
@@ -654,7 +654,7 @@ func void DIA_Torlof_BengarSuccess_Info()
 	B_GivePlayerXP(XP_Bengar_MILIZKLATSCHEN);
 	if(other.guild == GIL_NONE)
 	{
-		B_LogEntry(TOPIC_BecomeSLD,"Я выполнил задачу, которую дал мне Торлоф.");
+		B_LogEntry(TOPIC_BecomeSLD,"I have completed the task Torlof gave me.");
 	};
 	Torlof_ProbeBestanden = TRUE;
 };
@@ -680,17 +680,17 @@ func int DIA_Torlof_Welcome_Condition()
 
 func void DIA_Torlof_Welcome_Info()
 {
-	AI_Output(self,other,"DIA_Torlof_Welcome_01_00");	//Добро пожаловать в ряды наемников, парень!
-	AI_Output(other,self,"DIA_Torlof_Welcome_15_01");	//Спасибо!
-	AI_Output(self,other,"DIA_Torlof_Welcome_01_02");	//Как только у меня будет работа для тебя, я дам тебе знать.
+	AI_Output(self,other,"DIA_Torlof_Welcome_01_00");	//Welcome to the mercenaries, kid!
+	AI_Output(other,self,"DIA_Torlof_Welcome_15_01");	//Thanks!
+	AI_Output(self,other,"DIA_Torlof_Welcome_01_02");	//As soon as I have something for you to do, I'll let you know.
 };
 
 func void B_Torlof_Dragons()
 {
-	AI_Output(self,other,"DIA_Torlof_Add_01_01");	//Где ты был?
-	AI_Output(other,self,"DIA_Torlof_Add_15_02");	//Я был в Долине Рудников! Там драконы! И паладинам приходится несладко!
-	AI_Output(self,other,"DIA_Torlof_Add_01_03");	//Да? Похоже, во всех этих историях действительно есть доля правды!
-	AI_Output(self,other,"DIA_Torlof_Add_01_04");	//Ли это будет интересно...
+	AI_Output(self,other,"DIA_Torlof_Add_01_01");	//Where have you been?
+	AI_Output(other,self,"DIA_Torlof_Add_15_02");	//I was in the Valley of Mines! There are dragons there! They gave the paladins a pretty hard time!
+	AI_Output(self,other,"DIA_Torlof_Add_01_03");	//So? Then there really is something to the stories!
+	AI_Output(self,other,"DIA_Torlof_Add_01_04");	//Lee will be interested ...
 	Torlof_KnowsDragons = TRUE;
 };
 
@@ -738,8 +738,8 @@ func void DIA_Torlof_TheOtherMission_Info()
 	{
 		B_Torlof_Dragons();
 	};
-	AI_Output(self,other,"DIA_Torlof_TheOtherMission_01_00");	//Хорошо, что ты здесь. У меня есть для тебя работа...
-	AI_Output(other,self,"DIA_Torlof_TheOtherMission_15_01");	//Что такое?
+	AI_Output(self,other,"DIA_Torlof_TheOtherMission_01_00");	//Good thing you're here. I've got something for you to do ...
+	AI_Output(other,self,"DIA_Torlof_TheOtherMission_15_01");	//What is it?
 	if(Torlof_Probe == Probe_Bengar)
 	{
 		B_Torlof_HolPachtVonSekob();
@@ -748,7 +748,7 @@ func void DIA_Torlof_TheOtherMission_Info()
 	{
 		B_Torlof_BengarMilizKlatschen();
 	};
-	AI_Output(self,other,"DIA_Torlof_TheOtherMission_01_02");	//И ты должен покончить с этим до завтрашнего утра!
+	AI_Output(self,other,"DIA_Torlof_TheOtherMission_01_02");	//And see to it that you finish by tomorrow!
 	Torlof_TheOtherMission_Day = Wld_GetDay();
 };
 
@@ -815,7 +815,7 @@ instance DIA_Torlof_WhatCanYouTeach(C_Info)
 	nr = 140;
 	condition = DIA_Torlof_WhatCanYouTeach_Condition;
 	information = DIA_Torlof_WhatCanYouTeach_Info;
-	description = "Ты можешь помочь мне улучшить мои способности?";
+	description = "Can you help me improve my abilities?";
 };
 
 
@@ -826,10 +826,10 @@ func int DIA_Torlof_WhatCanYouTeach_Condition()
 
 func void DIA_Torlof_WhatCanYouTeach_Info()
 {
-	AI_Output(other,self,"DIA_Torlof_WhatCanYouTeach_15_00");	//Ты можешь помочь мне улучшить мои способности?
-	AI_Output(self,other,"DIA_Torlof_WhatCanYouTeach_01_01");	//Я мог бы показать тебе, как лучше использовать силу в ближнем бою.
-	AI_Output(self,other,"DIA_Torlof_WhatCanYouTeach_01_02");	//Многие бойцы проигрывают из-за того, что не умеют правильно применять свою силу.
-	AI_Output(self,other,"DIA_Torlof_WhatCanYouTeach_01_03");	//То же самое касается ловкости и дальнобойного оружия.
+	AI_Output(other,self,"DIA_Torlof_WhatCanYouTeach_15_00");	//Can you help me improve my abilities?
+	AI_Output(self,other,"DIA_Torlof_WhatCanYouTeach_01_01");	//I could show you how you can use your strength better in close combat.
+	AI_Output(self,other,"DIA_Torlof_WhatCanYouTeach_01_02");	//A lot of fighters are very weak because they don't have the technique to use their strength properly.
+	AI_Output(self,other,"DIA_Torlof_WhatCanYouTeach_01_03");	//The same is true for dexterity and ranged weapons.
 };
 
 
@@ -854,7 +854,7 @@ instance DIA_Torlof_Teach(C_Info)
 	condition = DIA_Torlof_Teach_Condition;
 	information = DIA_Torlof_Teach_Info;
 	permanent = TRUE;
-	description = "Я хочу улучшить свои способности!";
+	description = "I want to improve my abilities!";
 };
 
 
@@ -868,13 +868,13 @@ func int DIA_Torlof_Teach_Condition()
 
 func void DIA_Torlof_Teach_Info()
 {
-	AI_Output(other,self,"DIA_Torlof_Teach_15_00");	//Я хочу улучшить свои способности!
+	AI_Output(other,self,"DIA_Torlof_Teach_15_00");	//I want to improve my abilities!
 	if((other.guild == GIL_SLD) || (other.guild == GIL_DJG) || (TorlofIsCaptain == TRUE) || ((other.guild == GIL_NONE) && (Torlof_Go == TRUE)))
 	{
 		if(Log_TorlofTeach == FALSE)
 		{
 			Log_CreateTopic(TOPIC_SoldierTeacher,LOG_NOTE);
-			B_LogEntry(TOPIC_SoldierTeacher,"Торлоф может повысить мою ловкость и силу.");
+			B_LogEntry(TOPIC_SoldierTeacher,"Torlof can increase my strength and dexterity, but only when I decide to join the mercenaries.");
 			Log_TorlofTeach = TRUE;
 		};
 		Torlof_Merke_STR = ATR_Training[ATR_STRENGTH];
@@ -883,14 +883,14 @@ func void DIA_Torlof_Teach_Info()
 	}
 	else
 	{
-		AI_Output(self,other,"DIA_Torlof_Teach_01_01");	//Я сказал, что я МОГ БЫ помочь тебе, но это не значит, что я БУДУ помогать.
+		AI_Output(self,other,"DIA_Torlof_Teach_01_01");	//I said I COULD help you, not that I WOULD.
 		if(other.guild == GIL_NONE)
 		{
-			AI_Output(self,other,"DIA_Torlof_Teach_01_02");	//Пока ты не станешь одним из нас, тебе лучше поискать другого учителя!
+			AI_Output(self,other,"DIA_Torlof_Teach_01_02");	//As long as you aren't one of us, you can find someone else to instruct you!
 			if(Log_TorlofTeach == FALSE)
 			{
 				Log_CreateTopic(TOPIC_SoldierTeacher,LOG_NOTE);
-				B_LogEntry(TOPIC_SoldierTeacher,"Торлоф может повысить мою ловкость и силу, если я решу присоединиться к наемникам.");
+				B_LogEntry(TOPIC_SoldierTeacher,"Torlof can increase my strength and dexterity, but only when I decide to join the mercenaries.");
 				Log_TorlofTeach = TRUE;
 			};
 		};
@@ -901,7 +901,7 @@ func void DIA_Torlof_Teach_Back()
 {
 	if((Torlof_Merke_STR < ATR_Training[ATR_STRENGTH]) || (Torlof_Merke_DEX < ATR_Training[ATR_DEXTERITY]))
 	{
-		AI_Output(self,other,"DIA_Torlof_Teach_Back_01_00");	//Хорошо! Теперь ты можешь более эффективно использовать свои способности!
+		AI_Output(self,other,"DIA_Torlof_Teach_Back_01_00");	//Good! Now you can use your abilities better!
 	};
 	Info_ClearChoices(DIA_Torlof_Teach);
 };
@@ -944,7 +944,7 @@ instance DIA_Torlof_DEMENTOREN(C_Info)
 	nr = 30;
 	condition = DIA_Torlof_DEMENTOREN_Condition;
 	information = DIA_Torlof_DEMENTOREN_Info;
-	description = "У тебя есть какая-нибудь работа для меня?";
+	description = "Have you got something for me to do?";
 };
 
 
@@ -958,12 +958,12 @@ func int DIA_Torlof_DEMENTOREN_Condition()
 
 func void DIA_Torlof_DEMENTOREN_Info()
 {
-	AI_Output(other,self,"DIA_Torlof_DEMENTOREN_15_00");	//У тебя есть какая-нибудь работа для меня?
-	AI_Output(self,other,"DIA_Torlof_DEMENTOREN_01_01");	//Ты видел этих парней, одетых в черные рясы, которые ошиваются здесь? Меня от них в дрожь бросает, если честно.
-	AI_Output(self,other,"DIA_Torlof_DEMENTOREN_01_02");	//Когда я ходил по морю, я видел много странных вещей, но эти парни по-настоящему испугали меня.
+	AI_Output(other,self,"DIA_Torlof_DEMENTOREN_15_00");	//Have you got something for me to do?
+	AI_Output(self,other,"DIA_Torlof_DEMENTOREN_01_01");	//Have you seen those black-hooded guys creeping by here? Those people give me the willies, I'll tell you.
+	AI_Output(self,other,"DIA_Torlof_DEMENTOREN_01_02");	//When I was at sea, I saw some pretty curious things, but those fellows really scare me.
 	TorlofIsSailor = TRUE;
-	AI_Output(self,other,"DIA_Torlof_DEMENTOREN_01_03");	//Они пришли со стороны лагеря бандитов, который находится в горах, в южной части этой долины.
-	AI_Output(self,other,"DIA_Torlof_DEMENTOREN_01_04");	//Возможно, тебе стоит сходить туда и разобраться с этими парнями!
+	AI_Output(self,other,"DIA_Torlof_DEMENTOREN_01_03");	//They went in the direction of the bandit camp in the mountains at the southern end of the valley.
+	AI_Output(self,other,"DIA_Torlof_DEMENTOREN_01_04");	//Maybe you should go there to check on those guys, and do away with them!
 	Wld_InsertNpc(CastlemineDMT,"FP_STAND_DEMENTOR_KDF_12");
 	Log_CreateTopic(TOPIC_Torlof_DMT,LOG_MISSION);
 	Log_SetTopicStatus(TOPIC_Torlof_DMT,LOG_RUNNING);
@@ -1009,7 +1009,7 @@ instance DIA_Torlof_WOISTSYLVIO(C_Info)
 	nr = 40;
 	condition = DIA_Torlof_WOISTSYLVIO_Condition;
 	information = DIA_Torlof_WOISTSYLVIO_Info;
-	description = "Что, часть наемников ушла отсюда?";
+	description = "Some of the mercenaries have left?";
 };
 
 
@@ -1023,11 +1023,11 @@ func int DIA_Torlof_WOISTSYLVIO_Condition()
 
 func void DIA_Torlof_WOISTSYLVIO_Info()
 {
-	AI_Output(other,self,"DIA_Torlof_WOISTSYLVIO_15_00");	//Что, часть наемников ушла отсюда?
-	AI_Output(self,other,"DIA_Torlof_WOISTSYLVIO_01_01");	//Сильвио забрал нескольких парней и ушел через Проход.
-	AI_Output(self,other,"DIA_Torlof_WOISTSYLVIO_01_02");	//Поговаривают, что там появились драконы. Когда он услышал это, его было не остановить.
-	AI_Output(self,other,"DIA_Torlof_WOISTSYLVIO_01_03");	//Кто знает? Сокровища драконов можно очень дорого продать.
-	AI_Output(self,other,"DIA_Torlof_WOISTSYLVIO_01_04");	//Но меня это не касается. Я моряк. Я принадлежу морю, и мне нет дела до душного логова дракона.
+	AI_Output(other,self,"DIA_Torlof_WOISTSYLVIO_15_00");	//Some of the mercenaries have left?
+	AI_Output(self,other,"DIA_Torlof_WOISTSYLVIO_01_01");	//Sylvio took a few of the boys and disappeared over the pass.
+	AI_Output(self,other,"DIA_Torlof_WOISTSYLVIO_01_02");	//It's rumored that some dragons have shown up there. When he heard that, there was no stopping him.
+	AI_Output(self,other,"DIA_Torlof_WOISTSYLVIO_01_03");	//Who knows? A dragon trophy is sure to bring a ton of money on the open market.
+	AI_Output(self,other,"DIA_Torlof_WOISTSYLVIO_01_04");	//That's nothing for me. I'm a sailor. I belong on the sea and not in a stuffy dragon's den.
 	TorlofIsSailor = TRUE;
 };
 
@@ -1038,7 +1038,7 @@ instance DIA_Torlof_BEMYCAPTAIN(C_Info)
 	nr = 51;
 	condition = DIA_Torlof_BEMYCAPTAIN_Condition;
 	information = DIA_Torlof_BEMYCAPTAIN_Info;
-	description = "Ты моряк?";
+	description = "You're a sailor?";
 };
 
 
@@ -1052,18 +1052,18 @@ func int DIA_Torlof_BEMYCAPTAIN_Condition()
 
 func void DIA_Torlof_BEMYCAPTAIN_Info()
 {
-	AI_Output(other,self,"DIA_Torlof_BEMYCAPTAIN_15_00");	//Ты моряк?
-	AI_Output(self,other,"DIA_Torlof_BEMYCAPTAIN_01_01");	//Ты что, только узнал об этом? Да, черт побери, я моряк. А почему ты спрашиваешь?
-	AI_Output(other,self,"DIA_Torlof_BEMYCAPTAIN_15_02");	//Я мог бы найти применение твоим талантам. Мне нужно добраться до острова.
-	AI_Output(self,other,"DIA_Torlof_BEMYCAPTAIN_01_03");	//(смеется) До острова? Да у тебя даже нет корабля, не говоря уже о команде.
+	AI_Output(other,self,"DIA_Torlof_BEMYCAPTAIN_15_00");	//You're a sailor?
+	AI_Output(self,other,"DIA_Torlof_BEMYCAPTAIN_01_01");	//Did you finally catch on to that? Aye, damnit, I'm a sailor. Why do you ask?
+	AI_Output(other,self,"DIA_Torlof_BEMYCAPTAIN_15_02");	//I could use your abilities. I need to go to an island.
+	AI_Output(self,other,"DIA_Torlof_BEMYCAPTAIN_01_03");	//(laughs) To an island? You don't even have a ship, let alone a crew to man her.
 	if((MIS_ShipIsFree == TRUE) && (Crewmember_Count >= Min_Crew))
 	{
 		DIA_Common_YouAreWrong();
 	};
-	AI_Output(self,other,"DIA_Torlof_BEMYCAPTAIN_01_04");	//Нет, мой мальчик. Если ты хочешь воспользоваться моими услугами в качестве капитана и учителя силы, ты должен сначала доказать мне, что ты понимаешь, о чем говоришь.
-	AI_Output(self,other,"DIA_Torlof_BEMYCAPTAIN_01_05");	//Кроме того, у меня хватает и других проблем. Паладины не ушли из города, как я ожидал.
-	AI_Output(self,other,"DIA_Torlof_BEMYCAPTAIN_01_06");	//Должно произойти что-то очень серьезное, чтобы они убрались оттуда.
-	AI_Output(self,other,"DIA_Torlof_BEMYCAPTAIN_01_07");	//Направляйся в замок в Долине Рудников. Укради у стражника ключ от главных ворот и открой их. А орки позаботятся об остальном!
+	AI_Output(self,other,"DIA_Torlof_BEMYCAPTAIN_01_04");	//No, my boy. If you want to engage my services as a captain and strength teacher, then first you'll have to prove to me that you know what you're talking about.
+	AI_Output(self,other,"DIA_Torlof_BEMYCAPTAIN_01_05");	//Besides which, I already have other worries. The paladins haven't pulled out of the city as expected.
+	AI_Output(self,other,"DIA_Torlof_BEMYCAPTAIN_01_06");	//Something serious will have to happen to get them to clear the field.
+	AI_Output(self,other,"DIA_Torlof_BEMYCAPTAIN_01_07");	//Go to the castle in the Valley of Mines. Steal the key for the main gate from the gate guard and open it. The orcs will take care of the rest!
 	B_LogEntry(TOPIC_Captain,"Прежде чем Торлоф согласится занять пост капитана, я должен заставить паладинов покинуть город. Он говорит, что нужно устроить инцидент в замке в Долине Рудников. Он хочет, чтобы я украл ключ от главных ворот у стражника и впустил орков в замок. Он надеется, что это заставит паладинов покинуть город, чтобы помочь своим товарищам.");
 };
 
@@ -1074,7 +1074,7 @@ instance DIA_Torlof_BEMYCAPTAIN2(C_Info)
 	nr = 52;
 	condition = DIA_Torlof_BEMYCAPTAIN2_Condition;
 	information = DIA_Torlof_BEMYCAPTAIN2_Info;
-	description = "Ворота замка в Долине Рудников открыты и их заклинило.";
+	description = "The gate to the castle in the Valley of Mines is open ...";
 };
 
 
@@ -1088,10 +1088,10 @@ func int DIA_Torlof_BEMYCAPTAIN2_Condition()
 
 func void DIA_Torlof_BEMYCAPTAIN2_Info()
 {
-	AI_Output(other,self,"DIA_Torlof_BEMYCAPTAIN2_15_00");	//Ворота замка в Долине Рудников открыты и их заклинило. Теперь ничто не сдерживает орков, и они берут этот замок приступом.
-	AI_Output(other,self,"DIA_Torlof_BEMYCAPTAIN2_15_01");	//Паладины в замке несут тяжелые потери.
-	AI_Output(other,self,"DIA_Torlof_BEMYCAPTAIN2_15_02");	//И, я думаю, не пройдет много времени, когда паладины из города выступят в Долину Рудников, чтобы выручить парней, осажденных в замке.
-	AI_Output(self,other,"DIA_Torlof_BEMYCAPTAIN2_01_03");	//Это хорошие новости. Теперь ничто не мешает мне покинуть это богом проклятое место.
+	AI_Output(other,self,"DIA_Torlof_BEMYCAPTAIN2_15_00");	//The gate to the castle in the Valley of Mines is open and jammed. There's nothing to keep the orcs from storming the castle now.
+	AI_Output(other,self,"DIA_Torlof_BEMYCAPTAIN2_15_01");	//The paladins in the castle have suffered some heavy losses against the orcs.
+	AI_Output(other,self,"DIA_Torlof_BEMYCAPTAIN2_15_02");	//It won't be long now, I guess, before the paladins from the city advance to the Valley of Mines to get their boys out of the castle.
+	AI_Output(self,other,"DIA_Torlof_BEMYCAPTAIN2_01_03");	//That's pleasant news. So now there's nothing to prevent me from escaping from this accursed region.
 	B_GivePlayerXP(XP_AmbientKap5);
 };
 
@@ -1106,7 +1106,7 @@ instance DIA_Torlof_BEMYCAPTAIN3(C_Info)
 	condition = DIA_Torlof_BEMYCAPTAIN3_Condition;
 	information = DIA_Torlof_BEMYCAPTAIN3_Info;
 	permanent = TRUE;
-	description = "Теперь ты поможешь мне добраться до острова?";
+	description = "Now will you help me get to the island?";
 };
 
 
@@ -1120,40 +1120,40 @@ func int DIA_Torlof_BEMYCAPTAIN3_Condition()
 
 func void DIA_Torlof_BEMYCAPTAIN3_Info()
 {
-	AI_Output(other,self,"DIA_Torlof_BEMYCAPTAIN3_15_00");	//Теперь ты поможешь мне добраться до острова?
+	AI_Output(other,self,"DIA_Torlof_BEMYCAPTAIN3_15_00");	//Now will you help me get to the island?
 	if(Torlof_PaidToBeCaptain_Log_OneTime == FALSE)
 	{
-		AI_Output(self,other,"DIA_Torlof_BEMYCAPTAIN3_01_01");	//Ох, да. Ты хотел добраться до острова. Ммм. Вот мои условия.
+		AI_Output(self,other,"DIA_Torlof_BEMYCAPTAIN3_01_01");	//Oh, yeah. You wanted to go to an island. Mmh. I'll make you a suggestion.
 		B_LogEntry(TOPIC_Captain,"Торлоф теперь готов командовать кораблем. Правда, он хочет получить за эту работу 2500 золотых монет.");
 		Torlof_PaidToBeCaptain_Log_OneTime = TRUE;
 	};
-	AI_Output(self,other,"DIA_Torlof_BEMYCAPTAIN3_01_02");	//Ты заплатишь мне 2500 золотом, и я готов стать капитаном твоего корабля.
-	AI_Output(self,other,"DIA_Torlof_BEMYCAPTAIN3_01_03");	//А также я готов повышать твою силу и ловкость, когда ты только этого захочешь.
+	AI_Output(self,other,"DIA_Torlof_BEMYCAPTAIN3_01_02");	//You pay me 2500 gold coins and I'll captain your ship.
+	AI_Output(self,other,"DIA_Torlof_BEMYCAPTAIN3_01_03");	//For that, I'll also teach you strength and dexterity wherever you want to go.
 	Info_ClearChoices(DIA_Torlof_BEMYCAPTAIN3);
-	Info_AddChoice(DIA_Torlof_BEMYCAPTAIN3,"Это чертовски большая сумма.",DIA_Torlof_BEMYCAPTAIN3_zuViel);
-	Info_AddChoice(DIA_Torlof_BEMYCAPTAIN3,"Хорошо. Вот твое золото.",DIA_Torlof_BEMYCAPTAIN3_ok);
+	Info_AddChoice(DIA_Torlof_BEMYCAPTAIN3,"That's an awful lot of gold.",DIA_Torlof_BEMYCAPTAIN3_zuViel);
+	Info_AddChoice(DIA_Torlof_BEMYCAPTAIN3,"All right. Here's your gold.",DIA_Torlof_BEMYCAPTAIN3_ok);
 };
 
 func void DIA_Torlof_BEMYCAPTAIN3_zuViel()
 {
-	AI_Output(other,self,"DIA_Torlof_BEMYCAPTAIN3_zuViel_15_00");	//Это чертовски большая сумма.
-	AI_Output(self,other,"DIA_Torlof_BEMYCAPTAIN3_zuViel_01_01");	//Да. Помощь профессионала стоит дорого. Но у тебя нет другого выбора. Тебе не найти другого капитана для своего корабля.
-	AI_Output(self,other,"DIA_Torlof_BEMYCAPTAIN3_zuViel_01_02");	//Так что плати денежки и не создавай проблем.
+	AI_Output(other,self,"DIA_Torlof_BEMYCAPTAIN3_zuViel_15_00");	//That's an awful lot of gold.
+	AI_Output(self,other,"DIA_Torlof_BEMYCAPTAIN3_zuViel_01_01");	//Well. Good help is expensive. You don't have any other choice. You won't find anyone else in this area to captain your ship.
+	AI_Output(self,other,"DIA_Torlof_BEMYCAPTAIN3_zuViel_01_02");	//So pay the money and don't make any trouble.
 	Info_ClearChoices(DIA_Torlof_BEMYCAPTAIN3);
 };
 
 func void DIA_Torlof_BEMYCAPTAIN3_ok()
 {
-	AI_Output(other,self,"DIA_Torlof_BEMYCAPTAIN3_ok_15_00");	//Хорошо. Вот твое золото.
+	AI_Output(other,self,"DIA_Torlof_BEMYCAPTAIN3_ok_15_00");	//All right. Here's your gold.
 	if(B_GiveInvItems(other,self,ItMi_Gold,2500))
 	{
-		AI_Output(self,other,"DIA_Torlof_BEMYCAPTAIN3_ok_01_01");	//Превосходно. Теперь тебе остается только рассказать подробно, что я должен делать.
+		AI_Output(self,other,"DIA_Torlof_BEMYCAPTAIN3_ok_01_01");	//Wonderful. Now you just have to tell me exactly what I'm supposed to do.
 		Torlof_PaidToBeCaptain = TRUE;
 		B_LogEntry(TOPIC_Captain,"После того, как Торлоф получил 2500 золотых монет, он, наконец, готов идти со мной.");
 	}
 	else
 	{
-		AI_Output(self,other,"DIA_Torlof_BEMYCAPTAIN3_ok_01_02");	//Ты пытаешься надуть меня? Сначала добудь деньги. Тогда и поговорим.
+		AI_Output(self,other,"DIA_Torlof_BEMYCAPTAIN3_ok_01_02");	//Are you trying to fob me off with a few coins? First get the money. Then we'll see.
 	};
 	Info_ClearChoices(DIA_Torlof_BEMYCAPTAIN3);
 };
@@ -1166,7 +1166,7 @@ instance DIA_Torlof_BEMYCAPTAIN4(C_Info)
 	condition = DIA_Torlof_BEMYCAPTAIN4_Condition;
 	information = DIA_Torlof_BEMYCAPTAIN4_Info;
 	permanent = TRUE;
-	description = "Будь моим капитаном.";
+	description = "Be my captain.";
 };
 
 
@@ -1180,13 +1180,13 @@ func int DIA_Torlof_BEMYCAPTAIN4_Condition()
 
 func void DIA_Torlof_BEMYCAPTAIN4_Info()
 {
-	AI_Output(other,self,"DIA_Torlof_BEMYCAPTAIN4_15_00");	//Будь моим капитаном.
+	AI_Output(other,self,"DIA_Torlof_BEMYCAPTAIN4_15_00");	//Be my captain.
 	if(Npc_HasItems(self,ItMi_Gold) >= 2380)
 	{
-		AI_Output(self,other,"DIA_Torlof_BEMYCAPTAIN4_01_01");	//Хорошо. Дай мне корабль и крепкую команду, и я доставлю тебя на этот проклятый остров.
-		AI_Output(self,other,"DIA_Torlof_BEMYCAPTAIN4_01_02");	//У тебя есть морская карта? Без нее мы далеко не уплывем.
-		AI_Output(other,self,"DIA_Torlof_BEMYCAPTAIN4_15_03");	//Я позабочусь обо всем. Увидимся в порту.
-		AI_Output(self,other,"DIA_Torlof_BEMYCAPTAIN4_01_04");	//Мне не терпится увидеть, как это все у тебя получится.
+		AI_Output(self,other,"DIA_Torlof_BEMYCAPTAIN4_01_01");	//All right. Get me a ship and a sufficiently strong crew, and I'll take you to your damned island.
+		AI_Output(self,other,"DIA_Torlof_BEMYCAPTAIN4_01_02");	//Do you have a nautical chart? We won't get far without one of those things.
+		AI_Output(other,self,"DIA_Torlof_BEMYCAPTAIN4_15_03");	//I'll take care of all that. I'll see you at the harbor.
+		AI_Output(self,other,"DIA_Torlof_BEMYCAPTAIN4_01_04");	//I can't wait to see how you do that.
 		AI_StopProcessInfos(self);
 		SCGotCaptain = TRUE;
 		TorlofIsCaptain = TRUE;
@@ -1196,7 +1196,7 @@ func void DIA_Torlof_BEMYCAPTAIN4_Info()
 	}
 	else
 	{
-		AI_Output(self,other,"DIA_Torlof_BEMYCAPTAIN3_ok_01_02");	//Ты пытаешься надуть меня? Сначала добудь деньги. Тогда и поговорим.
+		AI_Output(self,other,"DIA_Torlof_BEMYCAPTAIN3_ok_01_02");	//Are you trying to fob me off with a few coins? First get the money. Then we'll see.
 		Torlof_PaidToBeCaptain = FALSE;
 		AI_StopProcessInfos(self);
 	};
@@ -1210,7 +1210,7 @@ instance DIA_Torlof_LOSFAHREN(C_Info)
 	condition = DIA_Torlof_LOSFAHREN_Condition;
 	information = DIA_Torlof_LOSFAHREN_Info;
 	permanent = TRUE;
-	description = "Мы отправляемся к острову.";
+	description = "Let's set out for the island.";
 };
 
 
@@ -1224,14 +1224,14 @@ func int DIA_Torlof_LOSFAHREN_Condition()
 
 func void DIA_Torlof_LOSFAHREN_Info()
 {
-	AI_Output(other,self,"DIA_Torlof_LOSFAHREN_15_00");	//Мы отправляемся к острову.
+	AI_Output(other,self,"DIA_Torlof_LOSFAHREN_15_00");	//Let's set out for the island.
 	if(B_CaptainConditions(self))
 	{
-		AI_Output(self,other,"DIA_Torlof_LOSFAHREN_01_01");	//Хорошо. Дай мне морскую карту, и мы поднимаем паруса.
+		AI_Output(self,other,"DIA_Torlof_LOSFAHREN_01_01");	//All right. Give me the chart and we're off.
 		B_GiveInvItems(other,self,ItWr_Seamap_Irdorath,1);
-		AI_Output(self,other,"DIA_Torlof_LOSFAHREN_01_02");	//(кричит) Поднять паруса!
-		AI_Output(self,other,"DIA_Torlof_LOSFAHREN_01_03");	//Проверь, успел ли ты взять все необходимое. Возврата не будет.
-		AI_Output(self,other,"DIA_Torlof_LOSFAHREN_01_04");	//Если ты во всем уверен, иди, вздремни в капитанской каюте. Это путешествие будет долгим.
+		AI_Output(self,other,"DIA_Torlof_LOSFAHREN_01_02");	//(calls) All hands on board.
+		AI_Output(self,other,"DIA_Torlof_LOSFAHREN_01_03");	//Make sure you really have everything you might need with you. There's no way back.
+		AI_Output(self,other,"DIA_Torlof_LOSFAHREN_01_04");	//If you're sure, then go bunk down in the captain's cabin. The journey will take a while.
 		if(C_BodyStateContains(self,BS_SIT))
 		{
 			AI_Standup(self);
@@ -1242,8 +1242,8 @@ func void DIA_Torlof_LOSFAHREN_Info()
 	}
 	else
 	{
-		AI_Output(self,other,"DIA_Torlof_LOSFAHREN_01_05");	//Без корабля, команды и морской карты никакого путешествия не будет, приятель.
-		AI_Output(self,other,"DIA_Torlof_LOSFAHREN_01_06");	//Мне нужно, по крайней мере, пять человек, готовых встать под мое начало.
+		AI_Output(self,other,"DIA_Torlof_LOSFAHREN_01_05");	//No ship, no crew, no sea chart, no trip, my friend.
+		AI_Output(self,other,"DIA_Torlof_LOSFAHREN_01_06");	//I want to see at least 5 men, willing and able to sail a ship.
 		AI_StopProcessInfos(self);
 	};
 };
@@ -1256,7 +1256,7 @@ instance DIA_Torlof_PERM5_NOTCAPTAIN(C_Info)
 	condition = DIA_Torlof_PERM5_NOTCAPTAIN_Condition;
 	information = DIA_Torlof_PERM5_NOTCAPTAIN_Info;
 	permanent = TRUE;
-	description = "Я решил взять другого капитана. Верни мне мои деньги.";
+	description = "I've decided on a different captain.";
 };
 
 
@@ -1270,8 +1270,8 @@ func int DIA_Torlof_PERM5_NOTCAPTAIN_Condition()
 
 func void DIA_Torlof_PERM5_NOTCAPTAIN_Info()
 {
-	AI_Output(other,self,"DIA_Torlof_PERM5_NOTCAPTAIN_15_00");	//Я решил взять другого капитана. Верни мне мои деньги.
-	AI_Output(self,other,"DIA_Torlof_PERM5_NOTCAPTAIN_01_01");	//Черта с два! Если ты заплатил мне вперед, а затем отказался от моих услуг, это твои проблемы.
+	AI_Output(other,self,"DIA_Torlof_PERM5_NOTCAPTAIN_15_00");	//I've decided on a different captain. You can return my money now.
+	AI_Output(self,other,"DIA_Torlof_PERM5_NOTCAPTAIN_01_01");	//Wouldn't you like that. Nothing doing. If you pay me first and then don't want my services after all, that's your problem.
 	AI_StopProcessInfos(self);
 };
 

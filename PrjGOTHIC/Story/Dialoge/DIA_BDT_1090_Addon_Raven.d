@@ -27,63 +27,63 @@ func int DIA_Addon_Raven_Hi_Condition()
 
 func void DIA_Addon_Raven_Hi_Info()
 {
-	AI_Output(self,other,"DIA_Addon_Raven_Add_10_00");	//Посмотрите, кто пришел.
+	AI_Output(self,other,"DIA_Addon_Raven_Add_10_00");	//Look who has come.
 	if(C_BodyStateContains(self,BS_SIT))
 	{
 		Npc_StopAni(self,"T_PRAY_RANDOM");
 		AI_PlayAniBS(self,"T_PRAY_2_STAND",BS_STAND);
 		AI_TurnToNPC(self,other);
 	};
-	AI_Output(self,other,"DIA_Addon_Raven_Add_10_01");	//Повелитель предупредил меня, что Иннос пошлет своего слугу.
-	AI_Output(self,other,"DIA_Addon_Raven_Add_10_02");	//Но я не думал, что ты придешь так быстро.
-	AI_Output(self,other,"DIA_Addon_Raven_Add_10_03");	//Что ж, раз ты так спешил, (смеется) то и смерть твоя будет быстрой.
+	AI_Output(self,other,"DIA_Addon_Raven_Add_10_01");	//My master warned me that Innos would send his henchmen.
+	AI_Output(self,other,"DIA_Addon_Raven_Add_10_02");	//But I had not expected that you would appear so soon.
+	AI_Output(self,other,"DIA_Addon_Raven_Add_10_03");	//Well, since you were so quick (laughs), I shall give you a quick death.
 	Info_ClearChoices(DIA_Addon_Raven_Hi);
-	Info_AddChoice(DIA_Addon_Raven_Hi,"Ты прав, один из нас умрет. И это будешь ты!",DIA_Addon_Raven_Hi_DU);
-	Info_AddChoice(DIA_Addon_Raven_Hi,"Ты продал душу Белиару!",DIA_Addon_Raven_Hi_Soul);
+	Info_AddChoice(DIA_Addon_Raven_Hi,"YOU are the one who is going to die.",DIA_Addon_Raven_Hi_DU);
+	Info_AddChoice(DIA_Addon_Raven_Hi,"You sold your soul to Beliar!",DIA_Addon_Raven_Hi_Soul);
 };
 
 func void DIA_Addon_Raven_Hi_DU()
 {
-	AI_Output(other,self,"DIA_Addon_Raven_Add_15_00");	//Ты прав, один из нас умрет. И это будешь ты!
-	AI_Output(self,other,"DIA_Addon_Raven_Add_10_04");	//(смеется) Тебе со мной не справиться. У меня меч Белиара.
-	AI_Output(self,other,"DIA_Addon_Raven_Add_10_05");	//Я поведу армию драконов на континент. Вместе мы погрузим мир людей в вечную тьму!
+	AI_Output(other,self,"DIA_Addon_Raven_Add_15_00");	//YOU are the one who is going to die.
+	AI_Output(self,other,"DIA_Addon_Raven_Add_10_04");	//(laughs) You are no threat to me. I bear Beliar's sword.
+	AI_Output(self,other,"DIA_Addon_Raven_Add_10_05");	//I shall lead the dragons to the mainland. Together we will plunge the world of men into the deepest darkness.
 };
 
 func void DIA_Addon_Raven_Hi_Soul()
 {
-	AI_Output(other,self,"DIA_Addon_Raven_Add_15_01");	//Ты продал душу Белиару!
-	AI_Output(self,other,"DIA_Addon_Raven_Add_10_06");	//Да, и за хорошую цену. Я стану генералом его армий.
-	AI_Output(self,other,"DIA_Addon_Raven_Add_10_07");	//А как насчет тебя? Тебе известно, сколько стоит ТВОЯ душа?
+	AI_Output(other,self,"DIA_Addon_Raven_Add_15_01");	//You sold your soul to Beliar!
+	AI_Output(self,other,"DIA_Addon_Raven_Add_10_06");	//For a good price. I will command his armies as a general.
+	AI_Output(self,other,"DIA_Addon_Raven_Add_10_07");	//And what about you? Do you know how much YOUR soul is worth?
 	Info_ClearChoices(DIA_Addon_Raven_Hi);
-	Info_AddChoice(DIA_Addon_Raven_Hi,"Достаточно. Приступим к делу...",DIA_Addon_Raven_Hi_Attack);
-	Info_AddChoice(DIA_Addon_Raven_Hi,"Я лишь делаю то, что должно быть исполнено.",DIA_Addon_Raven_Hi_only);
+	Info_AddChoice(DIA_Addon_Raven_Hi,"I've had it. Let us begin...",DIA_Addon_Raven_Hi_Attack);
+	Info_AddChoice(DIA_Addon_Raven_Hi,"I'm only doing what has to be done.",DIA_Addon_Raven_Hi_only);
 };
 
 func void DIA_Addon_Raven_Hi_only()
 {
-	AI_Output(other,self,"DIA_Addon_Raven_Add_15_02");	//Я лишь делаю то, что должно быть исполнено.
-	AI_Output(self,other,"DIA_Addon_Raven_Add_10_08");	//(смеется) Вы только послушайте! Ты прислал мне покорного раба, Иннос!
+	AI_Output(other,self,"DIA_Addon_Raven_Add_15_02");	//I'm only doing what has to be done.
+	AI_Output(self,other,"DIA_Addon_Raven_Add_10_08");	//(laughs) Listen to him. You have sent me a humble servant, Innos! (laughs loud)
 	Info_ClearChoices(DIA_Addon_Raven_Hi);
-	Info_AddChoice(DIA_Addon_Raven_Hi,"Достаточно. Приступим к делу...",DIA_Addon_Raven_Hi_Attack);
-	Info_AddChoice(DIA_Addon_Raven_Hi,"Ты уверен, что я служу Инносу?",DIA_Addon_Raven_Hi_Sure);
+	Info_AddChoice(DIA_Addon_Raven_Hi,"I've had it. Let us begin...",DIA_Addon_Raven_Hi_Attack);
+	Info_AddChoice(DIA_Addon_Raven_Hi,"Are you sure that I am a servant of Innos?",DIA_Addon_Raven_Hi_Sure);
 };
 
 func void DIA_Addon_Raven_Hi_Sure()
 {
-	AI_Output(other,self,"DIA_Addon_Raven_Add_15_03");	//Ты уверен, что я служу Инносу?
-	AI_Output(self,other,"DIA_Addon_Raven_Add_10_09");	//Что? О чем ты говоришь?
-	AI_Output(other,self,"DIA_Addon_Raven_Add_15_04");	//Ты не думал, что я могу быть и исполнителем воли Аданоса?
-	AI_Output(self,other,"DIA_Addon_Raven_Add_10_10");	//(смеется) Чепуха!
-	AI_Output(other,self,"DIA_Addon_Raven_Add_15_05");	//А может, я тоже служу Белиару? Или лишь самому себе?
-	AI_Output(self,other,"DIA_Addon_Raven_Add_10_11");	//(усмехается) Что ж, в таком случае ты мне даже не противник!
+	AI_Output(other,self,"DIA_Addon_Raven_Add_15_03");	//Are you sure that I am a servant of Innos?
+	AI_Output(self,other,"DIA_Addon_Raven_Add_10_09");	//What? What are you saying?
+	AI_Output(other,self,"DIA_Addon_Raven_Add_15_04");	//Don't you consider it possible that I could be a servant of Adanos?
+	AI_Output(self,other,"DIA_Addon_Raven_Add_10_10");	//(laughs) Nonsense!
+	AI_Output(other,self,"DIA_Addon_Raven_Add_15_05");	//Maybe I ALSO serve Beliar - or only myself.
+	AI_Output(self,other,"DIA_Addon_Raven_Add_10_11");	//(sneering) Well, in that case, you are not even a worthy opponent for me!
 	Info_ClearChoices(DIA_Addon_Raven_Hi);
-	Info_AddChoice(DIA_Addon_Raven_Hi,"Достаточно. Приступим к делу...",DIA_Addon_Raven_Hi_Attack);
+	Info_AddChoice(DIA_Addon_Raven_Hi,"I've had it. Let us begin...",DIA_Addon_Raven_Hi_Attack);
 };
 
 func void DIA_Addon_Raven_Hi_Attack()
 {
-	AI_Output(other,self,"DIA_Addon_Raven_Add_15_06");	//Достаточно. Приступим к делу...
-	AI_Output(self,other,"DIA_Addon_Raven_Add_10_12");	//(усмехается) Ты так торопишься умереть? Ну, раз ты настаиваешь...
+	AI_Output(other,self,"DIA_Addon_Raven_Add_15_06");	//I've had it. Let us begin...
+	AI_Output(self,other,"DIA_Addon_Raven_Add_10_12");	//(sneering) Are you in such a hurry to die? Well, since you insist...
 	self.aivar[AIV_EnemyOverride] = FALSE;
 	AI_StopProcessInfos(self);
 	if(Raven_Awaken == FALSE)

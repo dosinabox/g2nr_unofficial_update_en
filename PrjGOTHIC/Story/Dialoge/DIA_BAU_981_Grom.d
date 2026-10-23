@@ -16,7 +16,7 @@ instance DIA_Grom_HALLO(C_Info)
 	nr = 3;
 	condition = DIA_Grom_HALLO_Condition;
 	information = DIA_Grom_HALLO_Info;
-	description = "Все в порядке?";
+	description = "Everything all right?";
 };
 
 
@@ -27,8 +27,8 @@ func int DIA_Grom_HALLO_Condition()
 
 func void DIA_Grom_HALLO_Info()
 {
-	AI_Output(other,self,"DIA_Grom_HALLO_15_00");	//Все в порядке?
-	AI_Output(self,other,"DIA_Grom_HALLO_08_01");	//Ах, незнакомый странник. Я очень занят. Что ты хочешь?
+	AI_Output(other,self,"DIA_Grom_HALLO_15_00");	//Everything all right?
+	AI_Output(self,other,"DIA_Grom_HALLO_08_01");	//Ah, an unfamiliar wanderer. I am very busy, so what do you want?
 };
 
 
@@ -38,7 +38,7 @@ instance DIA_Grom_HALLO2(C_Info)
 	nr = 4;
 	condition = DIA_Grom_HALLO2_Condition;
 	information = DIA_Grom_HALLO2_Info;
-	description = "Чем ты занимаешься здесь?";
+	description = "What are you doing here?";
 };
 
 
@@ -52,8 +52,8 @@ func int DIA_Grom_HALLO2_Condition()
 
 func void DIA_Grom_HALLO2_Info()
 {
-	AI_Output(other,self,"DIA_Grom_HALLO_was_15_00");	//Чем ты занимаешься здесь?
-	AI_Output(self,other,"DIA_Grom_HALLO_was_08_01");	//Ну, чем обычно занимаются дровосеки и охотники?
+	AI_Output(other,self,"DIA_Grom_HALLO_was_15_00");	//What are you doing here?
+	AI_Output(self,other,"DIA_Grom_HALLO_was_08_01");	//Well, the things a woodcutter and hunter usually does.
 };
 
 
@@ -63,7 +63,7 @@ instance DIA_Grom_HALLO3(C_Info)
 	nr = 11;
 	condition = DIA_Grom_HALLO3_Condition;
 	information = DIA_Grom_HALLO3_Info;
-	description = "На что интересное стоит обратить внимание здесь?";
+	description = "What interesting things are there to see here?";
 };
 
 
@@ -77,9 +77,9 @@ func int DIA_Grom_HALLO3_Condition()
 
 func void DIA_Grom_HALLO3_Info()
 {
-	AI_Output(other,self,"DIA_Grom_HALLO_waszusehen_15_00");	//На что интересное стоит обратить внимание здесь?
-	AI_Output(self,other,"DIA_Grom_HALLO_waszusehen_08_01");	//Интересное - это хорошо сказано. Если ты углубишься в здешний лес, то наткнешься на очень злобных парней.
-	AI_Output(self,other,"DIA_Grom_HALLO_waszusehen_08_02");	//Они около десяти футов высотой, волосатые и в очень дурном расположении духа. Так что лучше не ходи туда, если не считаешь, что достаточно силен.
+	AI_Output(other,self,"DIA_Grom_HALLO_waszusehen_15_00");	//What interesting things are there to see here?
+	AI_Output(self,other,"DIA_Grom_HALLO_waszusehen_08_01");	//Interesting is well put. If you go deeper into the woods here, you will run into some very evil fellows.
+	AI_Output(self,other,"DIA_Grom_HALLO_waszusehen_08_02");	//They're about ten feet tall, hairy, and in a really bad mood. So don't go there if you're not strong enough for them.
 };
 
 
@@ -89,7 +89,7 @@ instance DIA_Grom_AskTeacher(C_Info)
 	nr = 10;
 	condition = DIA_Grom_AskTeacher_Condition;
 	information = DIA_Grom_AskTeacher_Info;
-	description = "Ты можешь научить меня охотиться?";
+	description = "Can you teach me something about hunting?";
 };
 
 
@@ -103,12 +103,12 @@ func int DIA_Grom_AskTeacher_Condition()
 
 func void DIA_Grom_AskTeacher_Info()
 {
-	AI_Output(other,self,"DIA_Grom_AskTeacher_15_00");	//Ты можешь научить меня охотиться?
-	AI_Output(self,other,"DIA_Grom_AskTeacher_08_01");	//Конечно. Но сначала принеси мне приличной еды. Я умираю от голода.
-	AI_Output(self,other,"DIA_Grom_AskTeacher_08_02");	//Я хочу бутыль молока, буханку хлеба и жирный окорок. И тогда я научу тебя всему, что сам знаю.
+	AI_Output(other,self,"DIA_Grom_AskTeacher_15_00");	//Can you teach me something about hunting?
+	AI_Output(self,other,"DIA_Grom_AskTeacher_08_01");	//Sure. But first get me something decent to eat. I'm dying of hunger out here.
+	AI_Output(self,other,"DIA_Grom_AskTeacher_08_02");	//I want a bottle of milk, a loaf of bread and a fat ham, then I'll teach you what you want.
 	Log_CreateTopic(TOPIC_GromAskTeacher,LOG_MISSION);
 	Log_SetTopicStatus(TOPIC_GromAskTeacher,LOG_RUNNING);
-	B_LogEntry(TOPIC_GromAskTeacher,"Охотник Гром научит меня всему, что знает, если я принесу ему бутылку молока, буханку хлеба и окорок.");
+	B_LogEntry(TOPIC_GromAskTeacher,"Grom the hunter will teach me what he knows if I get him a bottle of milk, a loaf of bread and ham.");
 };
 
 
@@ -118,7 +118,7 @@ instance DIA_Grom_PayTeacher(C_Info)
 	nr = 11;
 	condition = DIA_Grom_PayTeacher_Condition;
 	information = DIA_Grom_PayTeacher_Info;
-	description = "Вот еда, как ты просил.";
+	description = "Here's the food you wanted.";
 };
 
 
@@ -135,7 +135,7 @@ func int DIA_Grom_PayTeacher_Condition()
 
 func void DIA_Grom_PayTeacher_Info()
 {
-	AI_Output(other,self,"DIA_Grom_PayTeacher_15_00");	//Вот еда, как ты просил.
+	AI_Output(other,self,"DIA_Grom_PayTeacher_15_00");	//Here's the food you wanted.
 	Npc_RemoveInvItem(other,ItFo_Milk);
 	Npc_RemoveInvItem(other,ItFo_Bread);
 	Npc_RemoveInvItem(other,ItFo_Bacon);
@@ -145,11 +145,11 @@ func void DIA_Grom_PayTeacher_Info()
 	AI_PrintScreen("Молоко отдано",-1,YPOS_ItemGiven,FONT_ScreenSmall,2);
 	AI_PrintScreen("Хлеб отдано",-1,40,FONT_ScreenSmall,2);
 	AI_PrintScreen("Окорок отдано",-1,43,FONT_ScreenSmall,2);
-	AI_Output(self,other,"DIA_Grom_PayTeacher_08_01");	//Фантастика. И что теперь?
+	AI_Output(self,other,"DIA_Grom_PayTeacher_08_01");	//Fantastic. And now?
 	Grom_TeachAnimalTrophy = TRUE;
 	B_GivePlayerXP(XP_Ambient);
 	Log_CreateTopic(TOPIC_OutTeacher,LOG_NOTE);
-	B_LogEntry(TOPIC_OutTeacher,"Гром может обучить меня добывать трофеи животных.");
+	B_LogEntry(TOPIC_OutTeacher,"Grom the hunter can teach me how to take animal trophies.");
 };
 
 
@@ -160,7 +160,7 @@ instance DIA_Grom_TEACHHUNTING(C_Info)
 	condition = DIA_Grom_TEACHHUNTING_Condition;
 	information = DIA_Grom_TEACHHUNTING_Info;
 	permanent = TRUE;
-	description = "Научи меня охотиться.";
+	description = "Teach me how to hunt.";
 };
 
 
@@ -174,10 +174,10 @@ func int DIA_Grom_TEACHHUNTING_Condition()
 
 func void DIA_Grom_TEACHHUNTING_Info()
 {
-	AI_Output(other,self,"DIA_Grom_TEACHHUNTING_15_00");	//Научи меня охотиться.
+	AI_Output(other,self,"DIA_Grom_TEACHHUNTING_15_00");	//Teach me how to hunt.
 	if((PLAYER_TALENT_TAKEANIMALTROPHY[TROPHY_Fur] == FALSE) || (PLAYER_TALENT_TAKEANIMALTROPHY[TROPHY_Teeth] == FALSE) || (PLAYER_TALENT_TAKEANIMALTROPHY[TROPHY_Heart] == FALSE) || (PLAYER_TALENT_TAKEANIMALTROPHY[TROPHY_Mandibles] == FALSE) || (PLAYER_TALENT_TAKEANIMALTROPHY[TROPHY_ShadowHorn] == FALSE))
 	{
-		AI_Output(self,other,"DIA_Grom_TEACHHUNTING_08_01");	//Что ты хочешь узнать?
+		AI_Output(self,other,"DIA_Grom_TEACHHUNTING_08_01");	//What do you want to learn?
 		Info_AddChoice(DIA_Grom_TEACHHUNTING,Dialog_Back,DIA_Grom_TEACHHUNTING_BACK);
 		if(PLAYER_TALENT_TAKEANIMALTROPHY[TROPHY_Fur] == FALSE)
 		{
@@ -202,7 +202,7 @@ func void DIA_Grom_TEACHHUNTING_Info()
 	}
 	else
 	{
-		AI_Output(self,other,"DIA_Grom_TEACHHUNTING_08_02");	//Мне нечему учить тебя. Ты и так уже все знаешь.
+		AI_Output(self,other,"DIA_Grom_TEACHHUNTING_08_02");	//I can't teach you anything you don't already know.
 	};
 };
 
@@ -215,7 +215,7 @@ func void DIA_Grom_TEACHHUNTING_Fur()
 {
 	if(B_TeachPlayerTalentTakeAnimalTrophy(self,other,TROPHY_Fur))
 	{
-		AI_Output(self,other,"DIA_Grom_TEACHHUNTING_Fur_08_00");	//Сделай разрез вдоль ноги животного, чтобы ты смог снять с него шкуру. Снимай ее с зада наперед, а не наоборот.
+		AI_Output(self,other,"DIA_Grom_TEACHHUNTING_Fur_08_00");	//Cut a slit in the animal's legs so that you can strip the skin off. Do that from front to back, not the other way around.
 	};
 	Info_ClearChoices(DIA_Grom_TEACHHUNTING);
 };
@@ -224,7 +224,7 @@ func void DIA_Grom_TEACHHUNTING_Teeth()
 {
 	if(B_TeachPlayerTalentTakeAnimalTrophy(self,other,TROPHY_Teeth))
 	{
-		AI_Output(self,other,"DIA_Grom_TEACHHUNTING_Teeth_08_00");	//Челюсть животного нужно вынимать осторожно, чтобы не разломить ее, когда она отделяется от черепа.
+		AI_Output(self,other,"DIA_Grom_TEACHHUNTING_Teeth_08_00");	//When removing the teeth you have to take special care that they don't break when they come away from the skull.
 	};
 	Info_ClearChoices(DIA_Grom_TEACHHUNTING);
 };
@@ -233,7 +233,7 @@ func void DIA_Grom_TEACHHUNTING_Heart()
 {
 	if(B_TeachPlayerTalentTakeAnimalTrophy(self,other,TROPHY_Heart))
 	{
-		AI_Output(self,other,"DIA_Grom_TEACHHUNTING_Heart_08_00");	//Ты можешь вырезать сердце животного, сделав глубокий разрез в его грудной клетке. Но обычно это имеет смысл только в случае особых животных или магических существ.
+		AI_Output(self,other,"DIA_Grom_TEACHHUNTING_Heart_08_00");	//You remove the heart of the animal with a deft cut in the chest. But it's usually only worth it with special animals or magical beings.
 	};
 	Info_ClearChoices(DIA_Grom_TEACHHUNTING);
 };
@@ -242,7 +242,7 @@ func void DIA_Grom_TEACHHUNTING_Mandibles()
 {
 	if(B_TeachPlayerTalentTakeAnimalTrophy(self,other,TROPHY_Mandibles))
 	{
-		AI_Output(self,other,"DIA_Grom_TEACHHUNTING_Mandibles_08_00");	//Мандибулы краулера или полевого хищника нужно отделять при помощи очень прочного металлического рычага. Они очень глубоко сидят в черепе этих животных.
+		AI_Output(self,other,"DIA_Grom_TEACHHUNTING_Mandibles_08_00");	//The mandibles of a minecrawler or field raider have to be removed with a very strong metal lever. They are lodged very deeply in the animal's skull.
 	};
 	Info_ClearChoices(DIA_Grom_TEACHHUNTING);
 };
@@ -251,7 +251,7 @@ func void DIA_Grom_TEACHHUNTING_ShadowHorn()
 {
 	if(B_TeachPlayerTalentTakeAnimalTrophy(self,other,TROPHY_ShadowHorn))
 	{
-		AI_Output(self,other,"DIA_Grom_TEACHHUNTING_ShadowHorn_08_00");	//Чтобы отделить рог мракориса, надави на него всем своим весом, подрезая при этом основание острым ножом.
+		AI_Output(self,other,"DIA_Grom_TEACHHUNTING_ShadowHorn_08_00");	//To take off a shadowbeast horn, brace yourself against the skull with all your might, pulling on the horn and cutting the thing out with a hard blade.
 	};
 	Info_ClearChoices(DIA_Grom_TEACHHUNTING);
 };

@@ -487,7 +487,7 @@ func void UseRezeptPiratentod()
 
 instance ItWr_MushroomMana(C_Item)
 {
-	name = "Рецепт грибного экстракта";
+	name = "Mushroom Extract Recipe";
 	mainflag = ITEM_KAT_DOCS;
 	flags = 0;
 	value = 50;
@@ -577,7 +577,7 @@ func void UseAppleSTRRecipe()
 
 instance ItWr_Addon_AxtAnleitung(C_Item)
 {
-	name = "Схема бандитского топора";
+	name = "Instructions for a Bandit Axe";
 	mainflag = ITEM_KAT_DOCS;
 	flags = 0;
 	value = 250;
@@ -586,8 +586,8 @@ instance ItWr_Addon_AxtAnleitung(C_Item)
 	on_state[0] = UseAxtAnleitung;
 	scemeName = "MAP";
 	description = name;
-	text[0] = "Для его изготовления нужно";
-	text[1] = "знание основ кузнечного дела.";
+	text[0] = "Requires elementary forging skills.";
+	text[1] = "";
 	text[5] = NAME_Value;
 	count[5] = value;
 };
@@ -625,7 +625,7 @@ func void UseAxtAnleitung()
 
 instance ItWr_Addon_SUMMONANCIENTGHOST(C_Item)
 {
-	name = "Вызов Куарходрона";
+	name = "Summoning 'Quarhodron'";
 	mainflag = ITEM_KAT_DOCS;
 	flags = ITEM_MISSION;
 	visual = "ItWr_Scroll_02.3DS";
@@ -633,7 +633,7 @@ instance ItWr_Addon_SUMMONANCIENTGHOST(C_Item)
 	on_state[0] = UseSummonAncientGhost;
 	scemeName = "MAP";
 	description = name;
-	text[0] = "С помощью этого свитка можно вызвать Куарходрона.";
+	text[0] = "This spell scroll can be used to summon Quarhodron.";
 };
 
 
@@ -669,7 +669,7 @@ func void UseSummonAncientGhost()
 
 instance ItWr_Map_AddonWorld(C_Item)
 {
-	name = "Забытая долина зодчих";
+	name = "The forgotten Valley of the Builders.";
 	mainflag = ITEM_KAT_DOCS;
 	flags = ITEM_MISSION | ITEM_MULTI;
 	value = 250;

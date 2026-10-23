@@ -50,22 +50,22 @@ func void DIA_Lothar_FirstEXIT_Info()
 	DIA_Common_IHaveToGo_v1();
 	if((Lothar_Regeln == FALSE) && (MIL_305_schonmalreingelassen == FALSE))
 	{
-		AI_Output(self,other,"DIA_Lothar_FirstEXIT_01_01");	//Подожди! Ты даже не знаешь новых законов города!
-		AI_Output(other,self,"DIA_Lothar_FirstEXIT_15_02");	//Позже.
+		AI_Output(self,other,"DIA_Lothar_FirstEXIT_01_01");	//Wait! You don't know the new laws of the city yet!
+		AI_Output(other,self,"DIA_Lothar_FirstEXIT_15_02");	//Later.
 		AI_StopProcessInfos(self);
 	}
 	else
 	{
 		if(Npc_KnowsInfo(other,DIA_Lothar_Dragons) && (other.guild != GIL_PAL) && (other.guild != GIL_KDF))
 		{
-			AI_Output(self,other,"DIA_Lothar_FirstEXIT_01_03");	//Если я еще хоть раз услышу, что ты рассказываешь людям о драконах, у тебя будут большие проблемы, тебе все ясно?
+			AI_Output(self,other,"DIA_Lothar_FirstEXIT_01_03");	//If I hear ONE more time that you are telling people here about dragons, you will be in big trouble, do I make myself clear?
 		}
 		else
 		{
-			AI_Output(self,other,"DIA_Lothar_FirstEXIT_01_04");	//Пока ты находишься в Хоринисе, ты можешь чувствовать себя в безопасности.
+			AI_Output(self,other,"DIA_Lothar_FirstEXIT_01_04");	//As long as you are in Khorinis, you can feel safe.
 			if(other.guild != GIL_PAL)
 			{
-				AI_Output(self,other,"DIA_Lothar_FirstEXIT_01_05");	//Город теперь охраняют паладины короля!
+				AI_Output(self,other,"DIA_Lothar_FirstEXIT_01_05");	//The king's paladins watch over this city now!
 			};
 		};
 		Lothar_ImOV = TRUE;
@@ -97,20 +97,20 @@ func void DIA_Lothar_Hallo_Info()
 {
 	if(other.guild == GIL_NONE)
 	{
-		AI_Output(self,other,"DIA_Lothar_Hallo_01_00");	//Стой, чужеземец!
+		AI_Output(self,other,"DIA_Lothar_Hallo_01_00");	//Halt, stranger!
 	};
 	if((CityPassGranted == FALSE) && (other.guild != GIL_PAL) && (other.guild != GIL_KDF) && (other.guild != GIL_MIL))
 	{
-		AI_Output(self,other,"DIA_Lothar_Hallo_01_01");	//Я не видел, чтобы ты проходил через эти ворота.
-		AI_Output(other,self,"DIA_Lothar_Hallo_15_02");	//И?
-		AI_Output(self,other,"DIA_Lothar_Hallo_01_03");	//А стража у других ворот получила приказ не пропускать неизвестных лиц в город.
-		AI_Output(other,self,"DIA_Lothar_Hallo_15_04");	//Нуууу...
-		AI_Output(self,other,"DIA_Lothar_Hallo_01_05");	//Придется серьезно поговорить с ними обоими!
-		AI_Output(self,other,"DIA_Lothar_Hallo_01_06");	//Теперь, что касается нас...
+		AI_Output(self,other,"DIA_Lothar_Hallo_01_01");	//I haven't seen you come through this gate.
+		AI_Output(other,self,"DIA_Lothar_Hallo_15_02");	//And?
+		AI_Output(self,other,"DIA_Lothar_Hallo_01_03");	//And the guards on the other gate have orders not to let any unknown persons into the city.
+		AI_Output(other,self,"DIA_Lothar_Hallo_15_04");	//Weeell...
+		AI_Output(self,other,"DIA_Lothar_Hallo_01_05");	//I shall have to have a word with those two!
+		AI_Output(self,other,"DIA_Lothar_Hallo_01_06");	//But now for us two:
 	};
-	AI_Output(self,other,"DIA_Lothar_Hallo_01_07");	//Я Лотар. Паладин короля и преданный слуга Инноса.
-	AI_Output(self,other,"DIA_Lothar_Hallo_01_08");	//Наш командующий, лорд Хаген, вверил мне задачу объяснять всем новоприбывшим новые законы, которым должны подчиняться все жители этого города.
-	AI_Output(self,other,"DIA_Addon_Lothar_Hallo_01_00");	//Недавно в городе начали пропадать люди, так что горожанам нужно быть осторожнее, чтобы не разделить эту судьбу.
+	AI_Output(self,other,"DIA_Lothar_Hallo_01_07");	//I am Lothar. Paladin of the King and humble servant of Innos, your Lord.
+	AI_Output(self,other,"DIA_Lothar_Hallo_01_08");	//Our commander, Lord Hagen, has entrusted me with the task of explaining to all newcomers the new laws which apply to all inhabitants of the city.
+	AI_Output(self,other,"DIA_Addon_Lothar_Hallo_01_00");	//Since people have started simply vanishing all over this town, everybody needs to watch out that they don't suffer the same fate.
 	Player_KnowsLordHagen = TRUE;
 	B_PlayerEnteredCity();
 };
@@ -122,7 +122,7 @@ instance DIA_Lothar_MESSAGE(C_Info)
 	nr = 1;
 	condition = DIA_Lothar_MESSAGE_Condition;
 	information = DIA_Lothar_MESSAGE_Info;
-	description = "У меня важное сообщение для предводителя паладинов!";
+	description = "I have an important message for the leader of the paladins!";
 };
 
 
@@ -143,13 +143,13 @@ func int DIA_Lothar_MESSAGE_Condition()
 
 func void DIA_Lothar_MESSAGE_Info()
 {
-	AI_Output(other,self,"DIA_Lothar_MESSAGE_15_00");	//У меня важное сообщение для предводителя паладинов!
-	AI_Output(self,other,"DIA_Lothar_MESSAGE_01_01");	//Достопочтенный лорд Хаген никого не принимает.
-	AI_Output(self,other,"DIA_Lothar_MESSAGE_01_02");	//За все вопросы, касающиеся простого народа, отвечает лорд Андрэ, командир городской стражи.
-	AI_Output(other,self,"DIA_Lothar_Add_15_00");	//Но я ДОЛЖЕН увидеться с лордом Хагеном!
-	AI_Output(self,other,"DIA_Lothar_Add_01_01");	//Ты должен повиноваться законам, как и все остальные!
-	AI_Output(self,other,"DIA_Lothar_Add_01_02");	//Лорд Хаген не принимает.
-	AI_Output(self,other,"DIA_Lothar_Add_01_03");	//Если у тебя действительно есть что-то ВАЖНОЕ, иди к лорду Андрэ. Он поможет тебе!
+	AI_Output(other,self,"DIA_Lothar_MESSAGE_15_00");	//I have an important message for the leader of the paladins!
+	AI_Output(self,other,"DIA_Lothar_MESSAGE_01_01");	//The honorable Lord Hagen is not receiving anyone.
+	AI_Output(self,other,"DIA_Lothar_MESSAGE_01_02");	//Lord Andre, the commander of the city guard, is responsible for all issues pertaining to the common folk.
+	AI_Output(other,self,"DIA_Lothar_Add_15_00");	//But I MUST see Lord Hagen!
+	AI_Output(self,other,"DIA_Lothar_Add_01_01");	//You must obey the rules, just like everybody else!
+	AI_Output(self,other,"DIA_Lothar_Add_01_02");	//Lord Hagen is not available.
+	AI_Output(self,other,"DIA_Lothar_Add_01_03");	//If you have something IMPORTANT to say, go to Lord Andre. He will help you!
 	Player_KnowsLordHagen = TRUE;
 	if(!Npc_KnowsInfo(other,DIA_Lothar_Hagen))
 	{
@@ -164,7 +164,7 @@ instance DIA_Lothar_EyeInnos(C_Info)
 	nr = 2;
 	condition = DIA_Lothar_EyeInnos_Condition;
 	information = DIA_Lothar_EyeInnos_Info;
-	description = "Я пришел, чтобы получить Глаз Инноса!";
+	description = "I have come to get the Eye of Innos!";
 };
 
 
@@ -178,23 +178,23 @@ func int DIA_Lothar_EyeInnos_Condition()
 
 func void DIA_Lothar_EyeInnos_Info()
 {
-	AI_Output(other,self,"DIA_Lothar_EyeInnos_15_00");	//Я пришел, чтобы получить Глаз Инноса!
+	AI_Output(other,self,"DIA_Lothar_EyeInnos_15_00");	//I have come to get the Eye of Innos!
 	if((other.guild == GIL_PAL) || (other.guild == GIL_KDF))
 	{
-		AI_Output(self,other,"DIA_Lothar_EyeInnos_01_01");	//Вопрос о Глазе должен решать лорд Хаген. Поговори с ним об этом.
+		AI_Output(self,other,"DIA_Lothar_EyeInnos_01_01");	//The Eye is a matter for Lord Hagen. Speak to him about it.
 		Player_KnowsLordHagen = TRUE;
 	}
 	else
 	{
-		AI_Output(self,other,"DIA_Lothar_EyeInnos_01_02");	//Священный Глаз Инноса! Откуда ты знаешь о нем?! Ты не принадлежишь к нашему ордену!
-		AI_Output(other,self,"DIA_Lothar_EyeInnos_15_03");	//Мне сказал о нем маг.
-		AI_Output(self,other,"DIA_Lothar_EyeInnos_01_04");	//Я не знаю, какими мотивами он руководствовался, когда доверил один из секретов нашего ордена тебе...
-		AI_Output(self,other,"DIA_Lothar_EyeInnos_01_05");	//Но он, наверняка, не имел в виду, что ТЫ можешь коснуться его своими руками.
-		AI_Output(other,self,"DIA_Lothar_EyeInnos_15_06");	//Но...
-		AI_Output(self,other,"DIA_Lothar_EyeInnos_01_07");	//Я ничего об этом даже слышать не хочу!
+		AI_Output(self,other,"DIA_Lothar_EyeInnos_01_02");	//The sacred Eye of Innos! How do you know about that?! You are not a member of the order!
+		AI_Output(other,self,"DIA_Lothar_EyeInnos_15_03");	//A magician told me about it.
+		AI_Output(self,other,"DIA_Lothar_EyeInnos_01_04");	//I don't know what his motives were when he entrusted one of the secrets of our order to you.
+		AI_Output(self,other,"DIA_Lothar_EyeInnos_01_05");	//But he certainly didn't mean for YOU to get your fingers on it.
+		AI_Output(other,self,"DIA_Lothar_EyeInnos_15_06");	//But ...
+		AI_Output(self,other,"DIA_Lothar_EyeInnos_01_07");	//I don't want to hear any more about it!
 		if(Npc_KnowsInfo(other,DIA_Lothar_Dragons))
 		{
-			AI_Output(self,other,"DIA_Lothar_EyeInnos_01_08");	//Сначала ты нес всякую чушь о драконах, и теперь - вот это. Невероятно!
+			AI_Output(self,other,"DIA_Lothar_EyeInnos_01_08");	//First you start with fairy tales about dragons and then this - incredible!
 		};
 	};
 };
@@ -206,7 +206,7 @@ instance DIA_Lothar_Dragons(C_Info)
 	nr = 1;
 	condition = DIA_Lothar_Dragons_Condition;
 	information = DIA_Lothar_Dragons_Info;
-	description = "Послушай - этому городу угрожают драконы!";
+	description = "Listen - the city is threatened by dragons!";
 };
 
 
@@ -220,25 +220,25 @@ func int DIA_Lothar_Dragons_Condition()
 
 func void DIA_Lothar_Dragons_Info()
 {
-	AI_Output(other,self,"DIA_Lothar_Dragons_15_00");	//Послушай - этому городу угрожают драконы!
+	AI_Output(other,self,"DIA_Lothar_Dragons_15_00");	//Listen - the city is threatened by dragons!
 	if((other.guild != GIL_PAL) && (other.guild != GIL_KDF))
 	{
-		AI_Output(self,other,"DIA_Lothar_Dragons_01_01");	//Это не может быть правдой!
-		AI_Output(self,other,"DIA_Lothar_Dragons_01_02");	//Еще один сумасшедший!
-		AI_Output(self,other,"DIA_Lothar_Dragons_01_03");	//В городе и без этого полно проблем. Не хватает только еще идиота, пугающего людей баснями о драконах!
-		AI_Output(self,other,"DIA_Lothar_Dragons_01_04");	//Я немедля посадил в тюрьму последнего, кто рассказывал здесь сказки о драконах, и отправил его тюремным транспортом в Долину Рудников. Так что попридержи свой язык!
-		AI_Output(self,other,"DIA_Lothar_Dragons_01_05");	//Мы не можем позволить, чтобы кто-либо здесь сеял панику среди людей!
+		AI_Output(self,other,"DIA_Lothar_Dragons_01_01");	//That can't be true!
+		AI_Output(self,other,"DIA_Lothar_Dragons_01_02");	//Another lunatic!
+		AI_Output(self,other,"DIA_Lothar_Dragons_01_03");	//We have enough unrest in the city as it is. And without some dimwit scaring people with fairy tales about dragons!
+		AI_Output(self,other,"DIA_Lothar_Dragons_01_04");	//I immediately locked up the last person who was here telling dragon tales and sent him to the Valley of Mines with the prison transport. So mind your tongue!
+		AI_Output(self,other,"DIA_Lothar_Dragons_01_05");	//We can't use anyone here who spreads panic among the people!
 		if(Npc_KnowsInfo(other,DIA_DiegoOW_Hallo))
 		{
-			AI_Output(other,self,"DIA_Addon_Greg_NW_was_Diego_15_00");	//Ты говоришь о Диего?
-			AI_Output(self,other,"DIA_Lothar_WhoDragons_01_01");	//Да. Парень по имени Диего. Если я не ошибаюсь.
-			AI_Output(self,other,"DIA_Lothar_WhoDragons_01_02");	//(угрожающе) Я предупреждал его - как и тебя! Но этот безумец не переставал действовать мне на нервы!
+			AI_Output(other,self,"DIA_Addon_Greg_NW_was_Diego_15_00");	//You're talking about Diego.
+			AI_Output(self,other,"DIA_Lothar_WhoDragons_01_01");	//Yes. The fellow's name was Diego. I think so, in any case.
+			AI_Output(self,other,"DIA_Lothar_WhoDragons_01_02");	//(threatens) I warned him - just like you! But the lunatic just wouldn't stop getting on my nerves!
 		};
 	}
 	else
 	{
-		AI_Output(self,other,"DIA_Lothar_Dragons_01_06");	//Я часто слышу об этом. Но в это трудно поверить.
-		AI_Output(self,other,"DIA_Lothar_Dragons_01_07");	//Будет лучше, если ты оставишь эти мысли при себе. Мы должны всеми силами избегать паники среди людей.
+		AI_Output(self,other,"DIA_Lothar_Dragons_01_06");	//I have often heard that. But it is difficult to believe.
+		AI_Output(self,other,"DIA_Lothar_Dragons_01_07");	//It would be better if you kept that to yourself. We must avoid fear and panic among the people.
 	};
 };
 
@@ -249,7 +249,7 @@ instance DIA_Addon_Lothar_Ornament(C_Info)
 	nr = 5;
 	condition = DIA_Addon_Lothar_Ornament_Condition;
 	information = DIA_Addon_Lothar_Ornament_Info;
-	description = "Ты знаешь что-нибудь о каменном существе из круга камней у фермы Лобарта?";
+	description = "Do you know anything about a stone creature from the stone circle at Lobart's farm?";
 };
 
 
@@ -263,32 +263,32 @@ func int DIA_Addon_Lothar_Ornament_Condition()
 
 func void DIA_Addon_Lothar_Ornament_Info()
 {
-	AI_Output(other,self,"DIA_Addon_Lothar_Ornament_15_00");	//Ты знаешь что-нибудь о каменном существе из круга камней у фермы Лобарта?
-	AI_Output(self,other,"DIA_Addon_Lothar_Ornament_01_01");	//Конечно. Мы уничтожили его. Оно угрожало близлежащим фермам.
-	AI_Output(self,other,"DIA_Addon_Lothar_Ornament_01_02");	//А почему тебя это интересует?
+	AI_Output(other,self,"DIA_Addon_Lothar_Ornament_15_00");	//Do you know anything about a stone creature from the stone circle at Lobart's farm?
+	AI_Output(self,other,"DIA_Addon_Lothar_Ornament_01_01");	//Certainly. We destroyed it. It was a threat to the surrounding farms.
+	AI_Output(self,other,"DIA_Addon_Lothar_Ornament_01_02");	//Why do you ask?
 	Info_ClearChoices(DIA_Addon_Lothar_Ornament);
 	if(Lord_Hagen_GotOrnament == FALSE)
 	{
-		Info_AddChoice(DIA_Addon_Lothar_Ornament,"Я ищу часть металлического орнамента.",DIA_Addon_Lothar_Ornament_suche);
+		Info_AddChoice(DIA_Addon_Lothar_Ornament,"I am looking for a metal fragment of a ring ornament.",DIA_Addon_Lothar_Ornament_suche);
 	};
-	Info_AddChoice(DIA_Addon_Lothar_Ornament,"Ты думаешь, это нормально?",DIA_Addon_Lothar_Ornament_normal);
+	Info_AddChoice(DIA_Addon_Lothar_Ornament,"Do you think that's normal?",DIA_Addon_Lothar_Ornament_normal);
 };
 
 func void DIA_Addon_Lothar_Ornament_normal()
 {
-	AI_Output(other,self,"DIA_Addon_Lothar_Ornament_normal_15_00");	//Ты думаешь, это нормально?
-	AI_Output(self,other,"DIA_Addon_Lothar_Ornament_normal_01_01");	//Что, появление каменного монстра?
-	AI_Output(self,other,"DIA_Addon_Lothar_Ornament_normal_01_02");	//Насколько я знаю, этим вопросом занимаются маги Воды.
-	AI_Output(self,other,"DIA_Addon_Lothar_Ornament_normal_01_03");	//Мне же совершенно не до этого. У нас хватает дел в городе и Долине Рудников.
-	AI_Output(other,self,"DIA_Addon_Lothar_Ornament_normal_15_04");	//Понимаю.
+	AI_Output(other,self,"DIA_Addon_Lothar_Ornament_normal_15_00");	//Do you think that's normal?
+	AI_Output(self,other,"DIA_Addon_Lothar_Ornament_normal_01_01");	//That stone monster, you mean?
+	AI_Output(self,other,"DIA_Addon_Lothar_Ornament_normal_01_02");	//As far as I know, the Water Mages are taking care of it.
+	AI_Output(self,other,"DIA_Addon_Lothar_Ornament_normal_01_03");	//I don't give it much thought. We have our tasks here in town, and in the Valley of Mines.
+	AI_Output(other,self,"DIA_Addon_Lothar_Ornament_normal_15_04");	//I see.
 };
 
 func void DIA_Addon_Lothar_Ornament_suche()
 {
-	AI_Output(other,self,"DIA_Addon_Lothar_Ornament_suche_15_00");	//Я ищу часть металлического орнамента.
-	AI_Output(other,self,"DIA_Addon_Lothar_Ornament_suche_15_01");	//Она должна была быть неподалеку от фермы Лобарта, в круге камней.
-	AI_Output(self,other,"DIA_Addon_Lothar_Ornament_suche_01_02");	//Да, я помню этот предмет. Мы нашли его у каменного монстра. Я подумал, что это магическая руна.
-	AI_Output(self,other,"DIA_Addon_Lothar_Ornament_suche_01_03");	//Вернувшись в город, я отдал ее лорду Хагену. Возможно, она до сих пор у него.
+	AI_Output(other,self,"DIA_Addon_Lothar_Ornament_suche_15_00");	//I am looking for a metal fragment of a ring ornament.
+	AI_Output(other,self,"DIA_Addon_Lothar_Ornament_suche_15_01");	//It should have been somewhere near Lobart's stone circle.
+	AI_Output(self,other,"DIA_Addon_Lothar_Ornament_suche_01_02");	//Yes, there was such a thing. The stone creature was carrying it. I thought it was a rune of magic.
+	AI_Output(self,other,"DIA_Addon_Lothar_Ornament_suche_01_03");	//I gave it to Lord Hagen. I've no idea whether he has still got it.
 	Player_KnowsLordHagen = TRUE;
 };
 
@@ -299,7 +299,7 @@ instance DIA_Lothar_WhoDragons(C_Info)
 	nr = 1;
 	condition = DIA_Lothar_WhoDragons_Condition;
 	information = DIA_Lothar_WhoDragons_Info;
-	description = "Кто-то уже докладывал о драконах?";
+	description = "Somebody already reported the dragons here?";
 };
 
 
@@ -313,11 +313,11 @@ func int DIA_Lothar_WhoDragons_Condition()
 
 func void DIA_Lothar_WhoDragons_Info()
 {
-	AI_Output(other,self,"DIA_Lothar_WhoDragons_15_00");	//Кто-то уже докладывал о драконах?
-	AI_Output(self,other,"DIA_Lothar_WhoDragons_01_01");	//Да. Парень по имени Диего. Если я не ошибаюсь.
+	AI_Output(other,self,"DIA_Lothar_WhoDragons_15_00");	//Somebody already reported the dragons here?
+	AI_Output(self,other,"DIA_Lothar_WhoDragons_01_01");	//Yes. The fellow's name was Diego. I think so, in any case.
 	if((other.guild != GIL_PAL) && (other.guild != GIL_KDF))
 	{
-		AI_Output(self,other,"DIA_Lothar_WhoDragons_01_02");	//(угрожающе) Я предупреждал его - как и тебя! Но этот безумец не переставал действовать мне на нервы!
+		AI_Output(self,other,"DIA_Lothar_WhoDragons_01_02");	//(threatens) I warned him - just like you! But the lunatic just wouldn't stop getting on my nerves!
 	};
 };
 
@@ -328,7 +328,7 @@ instance DIA_Lothar_Regeln(C_Info)
 	nr = 3;
 	condition = DIA_Lothar_Regeln_Condition;
 	information = DIA_Lothar_Regeln_Info;
-	description = "Хорошо - объясни мне законы этого города!";
+	description = "All right - explain the rules of the city to me!";
 };
 
 
@@ -342,12 +342,12 @@ func int DIA_Lothar_Regeln_Condition()
 
 func void DIA_Lothar_Regeln_Info()
 {
-	AI_Output(other,self,"DIA_Lothar_Regeln_15_00");	//(легкий вздох) Хорошо - объясни мне законы этого города!
-	AI_Output(self,other,"DIA_Lothar_Regeln_01_01");	//Во-первых, достопочтенный паладин лорд Хаген расквартирован в верхнем квартале, вместе со своими войсками.
-	AI_Output(self,other,"DIA_Lothar_Regeln_01_02");	//Вот почему доступ в верхнюю часть города разрешен только уважаемым горожанам.
-	AI_Output(self,other,"DIA_Lothar_Add_01_04");	//Во-вторых, городская ратуша, находящаяся в верхнем квартале, в настоящее время является командным пунктом паладинов. Доступ туда имеют только сами паладины и члены ополчения.
-	AI_Output(self,other,"DIA_Lothar_Add_01_05");	//И в-третьих, тот, кто обвиняется в преступлении, должен предстать перед командиром ополчения.
-	AI_Output(self,other,"DIA_Lothar_Regeln_01_05");	//Есть вопросы?
+	AI_Output(other,self,"DIA_Lothar_Regeln_15_00");	//(little sigh) All right - explain the rules of the city to me!
+	AI_Output(self,other,"DIA_Lothar_Regeln_01_01");	//First: The honorable paladin Lord Hagen resides in the upper quarter, along with his troops.
+	AI_Output(self,other,"DIA_Lothar_Regeln_01_02");	//That is why access to the upper quarter is allowed only to honorable citizens.
+	AI_Output(self,other,"DIA_Lothar_Add_01_04");	//Second: The town hall in the upper quarter is now the command post of the paladins. Only the paladins themselves and members of the militia have access to it.
+	AI_Output(self,other,"DIA_Lothar_Add_01_05");	//And third: Whoever is accused of a crime must exonerate himself with the commander of the militia.
+	AI_Output(self,other,"DIA_Lothar_Regeln_01_05");	//Any questions?
 	Player_KnowsLordHagen = TRUE;
 	Lothar_Regeln = TRUE;
 };
@@ -359,7 +359,7 @@ instance DIA_Addon_Lothar_MissingPeople(C_Info)
 	nr = 2;
 	condition = DIA_Addon_Lothar_MissingPeople_Condition;
 	information = DIA_Addon_Lothar_MissingPeople_Info;
-	description = "В городе пропадают жители?";
+	description = "Citizens of the town are simply disappearing?";
 };
 
 
@@ -377,11 +377,11 @@ func int DIA_Addon_Lothar_MissingPeople_Condition()
 
 func void DIA_Addon_Lothar_MissingPeople_Info()
 {
-	AI_Output(other,self,"DIA_Addon_Lothar_MissingPeople_15_00");	//В городе пропадают жители?
-	AI_Output(self,other,"DIA_Addon_Lothar_MissingPeople_01_01");	//Да, и с каждым днем все больше.
-	AI_Output(self,other,"DIA_Addon_Lothar_MissingPeople_01_02");	//Хуже всего то, что ополчение до сих пор не выяснило, кто стоит за этими событиями.
-	AI_Output(self,other,"DIA_Addon_Lothar_MissingPeople_01_03");	//Неудивительно, что горожане начали с недоверием относиться к незнакомцам.
-	AI_Output(self,other,"DIA_Addon_Lothar_MissingPeople_01_04");	//Так что не стоит их провоцировать. Тебе понятно?
+	AI_Output(other,self,"DIA_Addon_Lothar_MissingPeople_15_00");	//The townspeople are simply disappearing?
+	AI_Output(self,other,"DIA_Addon_Lothar_MissingPeople_01_01");	//Yes. It seems to be more every day.
+	AI_Output(self,other,"DIA_Addon_Lothar_MissingPeople_01_02");	//It's most annoying that the militia have still not been able to discover what's behind these strange occurrences.
+	AI_Output(self,other,"DIA_Addon_Lothar_MissingPeople_01_03");	//Small wonder that the town's inhabitants are very wary of strangers right now.
+	AI_Output(self,other,"DIA_Addon_Lothar_MissingPeople_01_04");	//So don't provoke them when you're in town, understood?
 	if(SC_HearedAboutMissingPeople == FALSE)
 	{
 		Log_CreateTopic(TOPIC_Addon_WhoStolePeople,LOG_MISSION);
@@ -398,7 +398,7 @@ instance DIA_Lothar_HowCitizen(C_Info)
 	nr = 4;
 	condition = DIA_Lothar_HowCitizen_Condition;
 	information = DIA_Lothar_HowCitizen_Info;
-	description = "Как я могу стать гражданином этого города?";
+	description = "How do I BECOME a citizen of the town?";
 };
 
 
@@ -419,11 +419,11 @@ func int DIA_Lothar_HowCitizen_Condition()
 
 func void DIA_Lothar_HowCitizen_Info()
 {
-	AI_Output(other,self,"DIA_Lothar_Add_15_06");	//Как я могу стать гражданином этого города?
-	AI_Output(self,other,"DIA_Lothar_Add_01_07");	//Гражданином города может считаться только тот, кто имеет постоянную работу!
-	AI_Output(self,other,"DIA_Lothar_Add_01_09");	//Но не думай, что ты сможешь предстать перед лордом Хагеном только потому, что ты являешься гражданином!
-	AI_Output(self,other,"DIA_Lothar_Add_01_10");	//Как гражданин, ты получишь доступ в верхнюю часть города - и не более того!
-	AI_Output(self,other,"DIA_Lothar_Add_01_11");	//Только будучи членом ополчения, ты сможешь получить доступ в ратушу!
+	AI_Output(other,self,"DIA_Lothar_Add_15_06");	//How do I BECOME a citizen of the town?
+	AI_Output(self,other,"DIA_Lothar_Add_01_07");	//Only those with regular jobs will be considered citizens of the town!
+	AI_Output(self,other,"DIA_Lothar_Add_01_09");	//But don't think that you will be admitted to Lord Hagen just because you are a citizen of the town!
+	AI_Output(self,other,"DIA_Lothar_Add_01_10");	//As a citizen you have access to the upper quarter - nothing more!
+	AI_Output(self,other,"DIA_Lothar_Add_01_11");	//Only as a member of the militia will you have access to the town hall!
 	Player_KnowsLordHagen = TRUE;
 };
 
@@ -434,7 +434,7 @@ instance DIA_Lothar_WoArbeit(C_Info)
 	nr = 5;
 	condition = DIA_Lothar_WoArbeit_Condition;
 	information = DIA_Lothar_WoArbeit_Info;
-	description = "Где я могу найти работу?";
+	description = "Where can I find work?";
 };
 
 
@@ -455,14 +455,14 @@ func int DIA_Lothar_WoArbeit_Condition()
 
 func void DIA_Lothar_WoArbeit_Info()
 {
-	AI_Output(other,self,"DIA_Lothar_Add_15_14");	//Где я могу найти работу?
-	AI_Output(self,other,"DIA_Lothar_Add_01_15");	//Тебе придется стать учеником одного из мастеров в нижней части города.
-	AI_Output(self,other,"DIA_Lothar_Add_01_16");	//Как только мастер примет тебя на работу, ты станешь гражданином этого города.
-	AI_Output(self,other,"DIA_Lothar_Add_01_17");	//Однако другие мастера должны согласиться с этим, таковы обычаи Хориниса.
-	AI_Output(self,other,"DIA_Lothar_Add_01_18");	//Если ты думал найти работу в портовом квартале, забудь об этом!
-	AI_Output(self,other,"DIA_Lothar_Add_01_19");	//Там живут отбросы общества. Даже не суй туда свой нос, ты пожалеешь об этом!
-	AI_Output(other,self,"DIA_Lothar_Add_15_20");	//Сколько мастеров работает в городе?
-	AI_Output(self,other,"DIA_Lothar_Add_01_21");	//Насколько я знаю, всего их пять.
+	AI_Output(other,self,"DIA_Lothar_Add_15_14");	//Where can I find work?
+	AI_Output(self,other,"DIA_Lothar_Add_01_15");	//You will have to apply as an apprentice to one of the masters here in the lower part of the city.
+	AI_Output(self,other,"DIA_Lothar_Add_01_16");	//As soon as a master accepts you, you are a citizen of the town.
+	AI_Output(self,other,"DIA_Lothar_Add_01_17");	//However, the other masters must agree to it, that is the custom here in Khorinis.
+	AI_Output(self,other,"DIA_Lothar_Add_01_18");	//If you were thinking about looking for work in the harbor district - forget it!
+	AI_Output(self,other,"DIA_Lothar_Add_01_19");	//The scum of the city live there. Don't even go there, you would regret it!
+	AI_Output(other,self,"DIA_Lothar_Add_15_20");	//How many masters are there?
+	AI_Output(self,other,"DIA_Lothar_Add_01_21");	//I believe there are five altogether.
 };
 
 
@@ -472,7 +472,7 @@ instance DIA_Lothar_ToOV(C_Info)
 	nr = 6;
 	condition = DIA_Lothar_ToOV_Condition;
 	information = DIA_Lothar_ToOV_Info;
-	description = "Как мне попасть в верхний квартал?";
+	description = "How do I get to the upper quarter?";
 };
 
 
@@ -493,10 +493,10 @@ func int DIA_Lothar_ToOV_Condition()
 
 func void DIA_Lothar_ToOV_Info()
 {
-	AI_Output(other,self,"DIA_Lothar_ToOV_15_00");	//Как мне попасть в верхний квартал?
-	AI_Output(self,other,"DIA_Lothar_ToOV_01_01");	//Скажи, ты меня вообще слушаешь?!
-	AI_Output(self,other,"DIA_Lothar_ToOV_01_02");	//Ты не являешься гражданином этого города. Ты можешь даже не пытаться - стража все равно тебя не пустит.
-	AI_Output(self,other,"DIA_Lothar_ToOV_01_03");	//Все, что находится за внутренними вратами, для тебя является запретной зоной!
+	AI_Output(other,self,"DIA_Lothar_ToOV_15_00");	//How do I get to the upper quarter?
+	AI_Output(self,other,"DIA_Lothar_ToOV_01_01");	//Say, are you listening to me at all?!
+	AI_Output(self,other,"DIA_Lothar_ToOV_01_02");	//You are not a citizen of this town. You can save yourself the trip - the guards won't let you in.
+	AI_Output(self,other,"DIA_Lothar_ToOV_01_03");	//The entire area behind the inner gate is off limits to you!
 };
 
 
@@ -506,7 +506,7 @@ instance DIA_Lothar_ToMiliz(C_Info)
 	nr = 7;
 	condition = DIA_Lothar_ToMiliz_Condition;
 	information = DIA_Lothar_ToMiliz_Info;
-	description = "А как я могу поступить на службу в ополчение?";
+	description = "How do I get accepted into the militia?";
 };
 
 
@@ -520,18 +520,18 @@ func int DIA_Lothar_ToMiliz_Condition()
 
 func void DIA_Lothar_ToMiliz_Info()
 {
-	AI_Output(other,self,"DIA_Lothar_Add_15_26");	//А как я могу поступить на службу в ополчение?
+	AI_Output(other,self,"DIA_Lothar_Add_15_26");	//How do I get accepted into the militia?
 	if(Player_IsApprentice == APP_NONE)
 	{
-		AI_Output(self,other,"DIA_Lothar_Add_01_27");	//По прямому указанию лорда Хагена, на службу в ополчение принимаются только граждане города.
-		AI_Output(other,self,"DIA_Lothar_Add_15_28");	//Понимаю.
+		AI_Output(self,other,"DIA_Lothar_Add_01_27");	//By express command of Lord Hagen, only citizens of the town will be admitted into the militia.
+		AI_Output(other,self,"DIA_Lothar_Add_15_28");	//I see.
 		Player_KnowsLordHagen = TRUE;
 	};
 	if((MIS_Harad_Orc == LOG_SUCCESS) || (MIS_HakonBandits == LOG_SUCCESS) || (MIS_Thorben_GetBlessings == LOG_SUCCESS) || (MIS_Matteo_Gold == LOG_SUCCESS) || (MIS_Bosper_WolfFurs == LOG_SUCCESS) || (MIS_Bosper_Bogen == LOG_SUCCESS))
 	{
-		AI_Output(self,other,"DIA_Lothar_Add_01_12");	//Я слышал, ты уже получил одобрение некоторых мастеров.
+		AI_Output(self,other,"DIA_Lothar_Add_01_12");	//I have heard that you already have the approval of some of the masters.
 	};
-	AI_Output(self,other,"DIA_Lothar_Add_01_29");	//Если ты хочешь узнать больше, поговори с лордом Андрэ в казармах.
+	AI_Output(self,other,"DIA_Lothar_Add_01_29");	//If you want to know more, speak to Lord Andre in the barracks.
 };
 
 
@@ -541,7 +541,7 @@ instance DIA_Lothar_ToPaladins(C_Info)
 	nr = 7;
 	condition = DIA_Lothar_ToPaladins_Condition;
 	information = DIA_Lothar_ToPaladins_Info;
-	description = "Что мне нужно сделать, чтобы получить доспехи как у тебя?";
+	description = "What do I have to do to get armor like yours?";
 };
 
 
@@ -555,18 +555,18 @@ func int DIA_Lothar_ToPaladins_Condition()
 
 func void DIA_Lothar_ToPaladins_Info()
 {
-	AI_Output(other,self,"DIA_Lothar_Add_15_30");	//Что мне нужно сделать, чтобы получить доспехи как у тебя?
+	AI_Output(other,self,"DIA_Lothar_Add_15_30");	//What do I have to do to get armor like yours?
 	if(other.guild != GIL_MIL)
 	{
-		AI_Output(self,other,"DIA_Lothar_Add_01_31");	//(напыщенно) Что? Ты даже не являешься членом ополчения!
+		AI_Output(self,other,"DIA_Lothar_Add_01_31");	//(ranting) What? You aren't even a member of the militia!
 	};
 	if(Player_IsApprentice == APP_NONE)
 	{
-		AI_Output(self,other,"DIA_Lothar_Add_01_32");	//Ты даже не ГРАЖДАНИН!
+		AI_Output(self,other,"DIA_Lothar_Add_01_32");	//You're not even a CITIZEN!
 	};
-	AI_Output(self,other,"DIA_Lothar_Add_01_33");	//Как ты даже думать смеешь о том, чтобы носить доспехи ПАЛАДИНА?
-	AI_Output(self,other,"DIA_Lothar_Add_01_34");	//Только немногим из солдат ополчения, успешно выполнившим необычайно важные задания, была дарована такая честь.
-	AI_Output(self,other,"DIA_Lothar_Add_01_35");	//(сурово) Если ты хочешь стать паладином, впереди тебя ждет очень долгий и тернистый путь, мой мальчик!
+	AI_Output(self,other,"DIA_Lothar_Add_01_33");	//How can you even think of being allowed to wear the armor of a PALADIN?
+	AI_Output(self,other,"DIA_Lothar_Add_01_34");	//Only a few militia soldiers, those who have performed extraordinary deeds, have been granted that honor so far.
+	AI_Output(self,other,"DIA_Lothar_Add_01_35");	//(strictly) If you want to be a paladin, you have a long road ahead of you, my boy!
 };
 
 
@@ -576,7 +576,7 @@ instance DIA_Lothar_WoAndre(C_Info)
 	nr = 8;
 	condition = DIA_Lothar_WoAndre_Condition;
 	information = DIA_Lothar_WoAndre_Info;
-	description = "Где мне найти командира городской стражи?";
+	description = "Where can I find the commander of the city guard?";
 };
 
 
@@ -596,8 +596,8 @@ func int DIA_Lothar_WoAndre_Condition()
 
 func void DIA_Lothar_WoAndre_Info()
 {
-	AI_Output(other,self,"DIA_Lothar_WoAndre_15_00");	//Где мне найти командира городской стражи?
-	AI_Output(self,other,"DIA_Lothar_WoAndre_01_01");	//Лорда Андрэ можно найти в казармах в противоположном конце города.
+	AI_Output(other,self,"DIA_Lothar_WoAndre_15_00");	//Where can I find the commander of the city guard?
+	AI_Output(self,other,"DIA_Lothar_WoAndre_01_01");	//Lord Andre can be found in the barracks at the other end of the city.
 };
 
 
@@ -607,7 +607,7 @@ instance DIA_Lothar_Schlafen(C_Info)
 	nr = 9;
 	condition = DIA_Lothar_Schlafen_Condition;
 	information = DIA_Lothar_Schlafen_Info;
-	description = "Где я могу провести ночь?";
+	description = "Where can I spend the night here?";
 };
 
 
@@ -621,10 +621,10 @@ func int DIA_Lothar_Schlafen_Condition()
 
 func void DIA_Lothar_Schlafen_Info()
 {
-	AI_Output(other,self,"DIA_Lothar_Add_15_22");	//Где я могу провести ночь?
-	AI_Output(self,other,"DIA_Lothar_Add_01_23");	//Если ты ищешь место для ночлега, иди в отель, находящийся перед казармами.
-	AI_Output(self,other,"DIA_Lothar_Add_01_24");	//Паладины платят за ночлег всех путников, которые заходят в этот город.
-	AI_Output(self,other,"DIA_Lothar_Add_01_25");	//Странствующие торговцы с рыночной площади тоже ночуют там.
+	AI_Output(other,self,"DIA_Lothar_Add_15_22");	//Where can I spend the night here?
+	AI_Output(self,other,"DIA_Lothar_Add_01_23");	//If you are looking for a place to sleep, go to the hotel directly across from the barracks.
+	AI_Output(self,other,"DIA_Lothar_Add_01_24");	//The paladins pay for the lodging of all travelers who come to the city.
+	AI_Output(self,other,"DIA_Lothar_Add_01_25");	//The traveling traders from the marketplace are also lodged there.
 };
 
 
@@ -659,7 +659,7 @@ func int DIA_Lothar_PermB4OV_Condition()
 
 func void DIA_Lothar_PermB4OV_Info()
 {
-	AI_Output(self,other,"DIA_Lothar_PermB4OV_01_00");	//Обо всем остальном ты можешь поговорить с лордом Андрэ!
+	AI_Output(self,other,"DIA_Lothar_PermB4OV_01_00");	//You can talk to Lord Andre about everything else!
 	AI_StopProcessInfos(self);
 };
 
@@ -680,13 +680,13 @@ func int C_Lothar_Reported()
 
 func void B_Lothar_Reported()
 {
-	AI_Output(self,other,"DIA_Lothar_Add_01_48");	//Я доложил лорду Хагену, что ты желаешь поговорить с ним...
-	AI_Output(other,self,"DIA_Lothar_Add_15_49");	//И? Что он сказал?
-	AI_Output(self,other,"DIA_Lothar_Add_01_50");	//Он никогда не слышал о тебе.
+	AI_Output(self,other,"DIA_Lothar_Add_01_48");	//I have reported to Lord Hagen that you wish to speak to him...
+	AI_Output(other,self,"DIA_Lothar_Add_15_49");	//And? What did he say?
+	AI_Output(self,other,"DIA_Lothar_Add_01_50");	//He has never heard of you.
 	if(Npc_KnowsInfo(other,DIA_Lothar_Dragons))
 	{
-		AI_Output(other,self,"DIA_Lothar_Add_15_51");	//Конечно нет. Ты сказал ему о драконах?
-		AI_Output(self,other,"DIA_Lothar_Add_01_52");	//Разве я не говорил тебе, чтобы ты прекратил нести этот вздор?!
+		AI_Output(other,self,"DIA_Lothar_Add_15_51");	//Of course not. Did you tell him about the dragons?
+		AI_Output(self,other,"DIA_Lothar_Add_01_52");	//Didn't I tell you to STOP these stories?!
 	};
 	Lothar_Reported = TRUE;
 };
@@ -720,27 +720,27 @@ func void DIA_Lothar_HelloAgain_Info()
 {
 	if(self.aivar[AIV_TalkedToPlayer] == TRUE)
 	{
-		AI_Output(self,other,"DIA_Lothar_HelloAgain_01_00");	//Ах! Опять ты!
+		AI_Output(self,other,"DIA_Lothar_HelloAgain_01_00");	//Ah! You again!
 		if((Player_IsApprentice > APP_NONE) && ((other.guild == GIL_NONE) || (other.guild == GIL_NOV)))
 		{
-			AI_Output(other,self,"DIA_Lothar_Add_15_08");	//Теперь я ученик одного из мастеров!
+			AI_Output(other,self,"DIA_Lothar_Add_15_08");	//I am now an apprentice with one of the masters!
 		};
 	};
 	if(Player_TalkedAboutDragonsToSomeone == TRUE)
 	{
-		AI_Output(self,other,"DIA_Lothar_Add_01_62");	//Скажи мне, разве я говорил недостаточно внятно? Хватит разговоров о драконах!
-		AI_Output(other,self,"DIA_Lothar_Add_15_63");	//Откуда тебе знать?..
-		AI_Output(self,other,"DIA_Lothar_Add_01_64");	//Это НЕ ТВОЕ дело!
-		AI_Output(self,other,"DIA_Lothar_Add_01_65");	//Это было последний раз, понятно?!
+		AI_Output(self,other,"DIA_Lothar_Add_01_62");	//Tell me, didn't I make myself clear? No more tales about dragons!
+		AI_Output(other,self,"DIA_Lothar_Add_15_63");	//How do you know...?
+		AI_Output(self,other,"DIA_Lothar_Add_01_64");	//That is NONE of your business!
+		AI_Output(self,other,"DIA_Lothar_Add_01_65");	//That was the last time, understood?!
 	};
 	if(Npc_KnowsInfo(other,DIA_Lothar_ToOV))
 	{
-		AI_Output(self,other,"DIA_Lothar_HelloAgain_01_01");	//Так тебе все же удалось получить доступ в верхний квартал!
-		AI_Output(self,other,"DIA_Lothar_Add_01_13");	//Похоже, ты полон решимости добиться своего, да?
+		AI_Output(self,other,"DIA_Lothar_HelloAgain_01_01");	//So you actually managed to get into the upper quarter!
+		AI_Output(self,other,"DIA_Lothar_Add_01_13");	//You're quite serious about this, aren't you?
 	};
 	if((VisibleGuild(other) == GIL_KDF) || (VisibleGuild(other) == GIL_KDW))
 	{
-		AI_Output(self,other,"DIA_Lothar_Add_01_36");	//Где ты взял эту мантию?
+		AI_Output(self,other,"DIA_Lothar_Add_01_36");	//Where did you get that robe?
 		if(other.guild != GIL_KDF)
 		{
 			DIA_Common_Well();
@@ -748,27 +748,27 @@ func void DIA_Lothar_HelloAgain_Info()
 	};
 	if(other.guild == GIL_KDF)
 	{
-		AI_Output(other,self,"DIA_Lothar_Add_15_37");	//Я прошел Испытание Огнем.
-		AI_Output(self,other,"DIA_Lothar_Add_01_38");	//Невероятно. Тогда то, что происходит здесь, может быть волей Инноса...
+		AI_Output(other,self,"DIA_Lothar_Add_15_37");	//I have passed the Test of Fire.
+		AI_Output(self,other,"DIA_Lothar_Add_01_38");	//Incredible. Then what is happening here must be the will of Innos...
 	}
 	else if(other.guild == GIL_SLD)
 	{
 		if(self.aivar[AIV_TalkedToPlayer] == TRUE)
 		{
-			AI_Output(self,other,"DIA_Lothar_Add_01_39");	//Ты ведь не присоединился к наемникам Онара, нет?
+			AI_Output(self,other,"DIA_Lothar_Add_01_39");	//You haven't joined Onar's mercenaries, have you?
 		};
-		AI_Output(self,other,"DIA_Lothar_Add_01_40");	//Как ты попал сюда?
+		AI_Output(self,other,"DIA_Lothar_Add_01_40");	//How did you get in here?
 		if((Hagen_FriedenAbgelehnt == TRUE) || Npc_HasItems(other,ItWr_Passage_MIS))
 		{
-			AI_Output(other,self,"DIA_Lothar_Add_15_41");	//Я принес предложение мира от Ли...
-			AI_Output(self,other,"DIA_Lothar_Add_01_42");	//Ха! Лорд Хаген никогда не согласится на это.
+			AI_Output(other,self,"DIA_Lothar_Add_15_41");	//I bring a peace offering from Lee...
+			AI_Output(self,other,"DIA_Lothar_Add_01_42");	//Bah! Lord Hagen will never agree to it.
 			Player_KnowsLordHagen = TRUE;
 		}
 		else
 		{
 			if(Player_IsApprentice > APP_NONE)
 			{
-				AI_Output(other,self,"DIA_Lothar_Add_15_08");	//Теперь я ученик одного из мастеров!
+				AI_Output(other,self,"DIA_Lothar_Add_15_08");	//I am now an apprentice with one of the masters!
 			}
 			else
 			{
@@ -778,43 +778,43 @@ func void DIA_Lothar_HelloAgain_Info()
 	}
 	else if(other.guild == GIL_MIL)
 	{
-		AI_Output(self,other,"DIA_Lothar_Add_01_43");	//Как я слышал, ты разговаривал с лордом Андрэ?
+		AI_Output(self,other,"DIA_Lothar_Add_01_43");	//I have heard that you saw Lord Andre?
 		if(Npc_KnowsInfo(other,DIA_Lothar_ToMiliz))
 		{
-			AI_Output(self,other,"DIA_Lothar_Add_01_44");	//Я говорил тебе, что ты можешь присоединиться к ополчению, только если станешь гражданином города.
+			AI_Output(self,other,"DIA_Lothar_Add_01_44");	//I told you that you could only join the militia if you were a citizen of the town.
 			if(Player_IsApprentice > APP_NONE)
 			{
-				AI_Output(other,self,"DIA_Lothar_Add_15_08");	//Теперь я ученик одного из мастеров!
+				AI_Output(other,self,"DIA_Lothar_Add_15_08");	//I am now an apprentice with one of the masters!
 			};
 		};
-		AI_Output(self,other,"DIA_Lothar_Add_01_45");	//Как я понимаю, он принял тебя в ряды ополчения.
-		AI_Output(self,other,"DIA_Lothar_Add_01_46");	//Хмм... Надеюсь, он знает, что делает.
+		AI_Output(self,other,"DIA_Lothar_Add_01_45");	//And as I see, he accepted you into the militia.
+		AI_Output(self,other,"DIA_Lothar_Add_01_46");	//Hm - he must know what he's doing.
 	};
 	if(!Npc_KnowsInfo(other,DIA_Lothar_Hallo))
 	{
-		AI_Output(self,other,"DIA_Lothar_Hallo_01_07");	//Я Лотар. Паладин короля и преданный слуга Инноса.
+		AI_Output(self,other,"DIA_Lothar_Hallo_01_07");	//I am Lothar. Paladin of the King and humble servant of Innos, your Lord.
 	};
-	AI_Output(self,other,"DIA_Lothar_HelloAgain_01_02");	//Есть вещи, о которых ты всегда должен помнить. В противном случае ты будешь вышвырнут отсюда так же быстро, как попал сюда.
-	AI_Output(self,other,"DIA_Lothar_HelloAgain_01_03");	//Тебе можно входить только в дома торговцев. Ты узнаешь их по вывескам над дверьми - тут тяжело ошибиться.
+	AI_Output(self,other,"DIA_Lothar_HelloAgain_01_02");	//There are some things you must heed here, otherwise you will wind up outside as fast as you got in here.
+	AI_Output(self,other,"DIA_Lothar_HelloAgain_01_03");	//You are only allowed to enter the merchants' buildings. You can recognize them by the signs over the door - just so there are no misunderstandings.
 	if((other.guild == GIL_NONE) || (other.guild == GIL_NOV) || (other.guild == GIL_SLD))
 	{
-		AI_Output(self,other,"DIA_Lothar_HelloAgain_01_04");	//Другие здания здесь принадлежат знатным горожанам - там тебе совершенно нечего делать!
+		AI_Output(self,other,"DIA_Lothar_HelloAgain_01_04");	//The other buildings belong to important citizens - there is nothing there for you!
 	}
 	else
 	{
-		AI_Output(self,other,"DIA_Lothar_HelloAgain_01_08");	//В этом квартале живут знатные горожане. Так что относись к ним с уважением.
+		AI_Output(self,other,"DIA_Lothar_HelloAgain_01_08");	//The important citizens of this town live in this quarter. So treat them with respect.
 	};
 	if(other.guild == GIL_KDF)
 	{
-		AI_Output(self,other,"DIA_Lothar_HelloAgain_01_05");	//Даже несмотря на то, что ты теперь член ордена Инноса.
+		AI_Output(self,other,"DIA_Lothar_HelloAgain_01_05");	//Even if you are now a member of the order of Innos.
 	}
 	else if(other.guild == GIL_MIL)
 	{
-		AI_Output(self,other,"DIA_Lothar_HelloAgain_01_06");	//Будучи членом ополчения, ты также получаешь доступ в покои паладинов.
-		AI_Output(self,other,"DIA_Lothar_HelloAgain_01_07");	//Но твое место по-прежнему в казармах.
+		AI_Output(self,other,"DIA_Lothar_HelloAgain_01_06");	//As a member of the militia, you also have access to the rooms of the paladins.
+		AI_Output(self,other,"DIA_Lothar_HelloAgain_01_07");	//But your quarters are still in the barracks.
 	};
-	AI_Output(self,other,"DIA_Lothar_HelloAgain_01_09");	//Мы поняли друг друга?
-	AI_Output(other,self,"DIA_Lothar_HelloAgain_15_10");	//Конечно.
+	AI_Output(self,other,"DIA_Lothar_HelloAgain_01_09");	//Do we understand each other?
+	AI_Output(other,self,"DIA_Lothar_HelloAgain_15_10");	//Sure.
 	if(C_Lothar_Reported())
 	{
 		B_Lothar_Reported();
@@ -828,7 +828,7 @@ instance DIA_Lothar_Hagen(C_Info)
 	nr = 2;
 	condition = DIA_Lothar_Hagen_Condition;
 	information = DIA_Lothar_Hagen_Info;
-	description = "Где я могу найти лорда Хагена?";
+	description = "Where can I find Lord Hagen?";
 };
 
 
@@ -848,11 +848,11 @@ func int DIA_Lothar_Hagen_Condition()
 
 func void DIA_Lothar_Hagen_Info()
 {
-	AI_Output(other,self,"DIA_Lothar_Hagen_15_00");	//Где я могу найти лорда Хагена?
-	AI_Output(self,other,"DIA_Lothar_Hagen_01_01");	//Он в ратуше, в конце верхнего квартала.
+	AI_Output(other,self,"DIA_Lothar_Hagen_15_00");	//Where can I find Lord Hagen?
+	AI_Output(self,other,"DIA_Lothar_Hagen_01_01");	//He is in the town hall, at the end of the upper quarter.
 	if((other.guild == GIL_NONE) || (other.guild == GIL_NOV))
 	{
-		AI_Output(self,other,"DIA_Lothar_Hagen_01_02");	//Но тебя не примут там без веской на то причины.
+		AI_Output(self,other,"DIA_Lothar_Hagen_01_02");	//But you will not be admitted there without a good reason.
 	};
 	if(!Npc_KnowsInfo(other,DIA_Lothar_MESSAGE))
 	{
@@ -892,7 +892,7 @@ instance DIA_Lothar_OWRunning(C_Info)
 	nr = 2;
 	condition = DIA_Lothar_OWRunning_Condition;
 	information = DIA_Lothar_OWRunning_Info;
-	description = "Я поговорил с лордом Хагеном...";
+	description = "I went to see Lord Hagen...";
 };
 
 
@@ -909,12 +909,12 @@ func int DIA_Lothar_OWRunning_Condition()
 
 func void DIA_Lothar_OWRunning_Info()
 {
-	AI_Output(other,self,"DIA_Lothar_Add_15_53");	//Я поговорил с лордом Хагеном...
-	AI_Output(self,other,"DIA_Lothar_Add_01_54");	//И? Ты не докучал ему своими россказнями о драконах, нет?
-	AI_Output(other,self,"DIA_Lothar_Add_15_55");	//Да, я говорил ему...
-	AI_Output(self,other,"DIA_Lothar_Add_01_56");	//Скажи мне, что это неправда...
-	AI_Output(other,self,"DIA_Lothar_Add_15_57");	//Он послал меня добыть доказательства...
-	AI_Output(self,other,"DIA_Lothar_Add_01_58");	//Ну что ж, тогда удачи. (себе под нос) Что за безумец...
+	AI_Output(other,self,"DIA_Lothar_Add_15_53");	//I went to see Lord Hagen...
+	AI_Output(self,other,"DIA_Lothar_Add_01_54");	//And? You didn't bother him with your dragon tales, did you?
+	AI_Output(other,self,"DIA_Lothar_Add_15_55");	//Yes, I did...
+	AI_Output(self,other,"DIA_Lothar_Add_01_56");	//Tell me this isn't true...
+	AI_Output(other,self,"DIA_Lothar_Add_15_57");	//He sent me to get him some proof...
+	AI_Output(self,other,"DIA_Lothar_Add_01_58");	//Well then, good luck. (to himself) What a lunatic...
 	AI_StopProcessInfos(self);
 };
 
@@ -925,7 +925,7 @@ instance DIA_Lothar_OWRunningBrief(C_Info)
 	nr = 2;
 	condition = DIA_Lothar_OWRunningBrief_Condition;
 	information = DIA_Lothar_OWRunningBrief_Info;
-	description = "У меня есть доказательство! Вот письмо от командующего Гаронда!";
+	description = "I have the proof! Here is the letter from Commander Garond!";
 };
 
 
@@ -942,16 +942,16 @@ func int DIA_Lothar_OWRunningBrief_Condition()
 
 func void DIA_Lothar_OWRunningBrief_Info()
 {
-	AI_Output(other,self,"DIA_Lothar_Add_15_59");	//У меня есть доказательство! Вот письмо от командующего Гаронда!
+	AI_Output(other,self,"DIA_Lothar_Add_15_59");	//I have the proof! Here is the letter from Commander Garond!
 	AI_PrintScreen("Письмо Гаронда лорду Хагену отдано",-1,YPOS_ItemGiven,FONT_ScreenSmall,2);
-	AI_Output(self,other,"DIA_Lothar_Add_01_60");	//Так драконы действительно существуют?
+	AI_Output(self,other,"DIA_Lothar_Add_01_60");	//So there really are dragons?
 	if(C_BodyStateContains(self,BS_SIT))
 	{
 		AI_UseMob(self,"THRONE",-1);
 		B_TurnToNpc(self,other);
 	};
 	B_ReadFakeItem(self,other,FakeScroll,1);
-	AI_Output(self,other,"DIA_Lothar_Add_01_61");	//Я был несправедлив к тебе. Я буду молить Инноса о прощении за мое поведение.
+	AI_Output(self,other,"DIA_Lothar_Add_01_61");	//I have done you an injustice. I shall pray to Innos for forgiveness for my behavior.
 	AI_PrintScreen("Письмо Гаронда лорду Хагену получено",-1,YPOS_ItemTaken,FONT_ScreenSmall,2);
 };
 
@@ -963,7 +963,7 @@ instance DIA_Lothar_PERM(C_Info)
 	condition = DIA_Lothar_PERM_Condition;
 	information = DIA_Lothar_PERM_Info;
 	permanent = TRUE;
-	description = "Ничего интересного не было за последнее время?";
+	description = "Has anything exciting happened lately?";
 };
 
 
@@ -977,18 +977,18 @@ func int DIA_Lothar_PERM_Condition()
 
 func void DIA_Lothar_PERM_Info()
 {
-	AI_Output(other,self,"DIA_Lothar_PERM_15_00");	//Ничего интересного не было за последнее время?
+	AI_Output(other,self,"DIA_Lothar_PERM_15_00");	//Has anything exciting happened lately?
 	if((other.guild == GIL_NONE) || (other.guild == GIL_NOV) || (other.guild == GIL_SLD))
 	{
-		AI_Output(self,other,"DIA_Lothar_PERM_01_01");	//Да, сюда стали пускать оборванцев вроде тебя. Такого не случалось уже многие века.
+		AI_Output(self,other,"DIA_Lothar_PERM_01_01");	//Yes, that they let someone like you in here. Such a thing hasn't happened in ages.
 	}
 	else if(other.guild == GIL_MIL)
 	{
-		AI_Output(self,other,"DIA_Lothar_PERM_01_02");	//Ты должен зарубить себе на носу. В качестве члена городской стражи в твои обязанности входит поддерживать в городе закон и порядок!
+		AI_Output(self,other,"DIA_Lothar_PERM_01_02");	//You should know that best. As a member of the city guard, it is your task to see to law and order!
 	}
 	else
 	{
-		AI_Output(self,other,"DIA_Lothar_PERM_01_03");	//Нет.
+		AI_Output(self,other,"DIA_Lothar_PERM_01_03");	//No.
 	};
 };
 

@@ -73,7 +73,7 @@ func void DIA_ToughGuy_NEWS_Info()
 	self.aivar[AIV_LastFightComment] = TRUE;
 	if(C_IsNpc(self,BDT_1082_Addon_Skinner))
 	{
-		AI_Output(self,other,"DIA_Addon_Skinner_ToughguyNews_08_00");	//...но я не хочу говорить с тобой...
+		AI_Output(self,other,"DIA_Addon_Skinner_ToughguyNews_08_00");	//... but I don't want to talk to you...
 		AI_StopProcessInfos(self);
 		B_Attack(self,other,AR_NONE,1);
 	};

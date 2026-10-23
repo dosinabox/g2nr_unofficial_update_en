@@ -33,8 +33,8 @@ func int DIA_Pyrokar_WELCOME_Condition()
 
 func void DIA_Pyrokar_WELCOME_Info()
 {
-	AI_Output(self,other,"DIA_Pyrokar_WELCOME_11_00");	//Итак, у нас новый послушник. Я полагаю, ты уже получил задание у мастера Парлана.
-	AI_Output(self,other,"DIA_Pyrokar_WELCOME_11_01");	//(слегка укоризненно) Ты же знаешь, что все в Братстве Огня должны выполнять свои обязанности согласно воле Инноса.
+	AI_Output(self,other,"DIA_Pyrokar_WELCOME_11_00");	//So you're the new novice. Well, I assume you have already been given a task by Master Parlan.
+	AI_Output(self,other,"DIA_Pyrokar_WELCOME_11_01");	//(slightly reproachful) You know that everyone within the Community of the Fire must carry out his duty according to the will of Innos.
 };
 
 
@@ -44,7 +44,7 @@ instance DIA_Pyrokar_Hagen(C_Info)
 	nr = 10;
 	condition = DIA_Pyrokar_Hagen_Condition;
 	information = DIA_Pyrokar_Hagen_Info;
-	description = "Я должен поговорить с паладинами. Это срочно.";
+	description = "I must talk to the paladins. It's urgent.";
 };
 
 
@@ -58,16 +58,16 @@ func int DIA_Pyrokar_Hagen_Condition()
 
 func void DIA_Pyrokar_Hagen_Info()
 {
-	AI_Output(other,self,"DIA_Pyrokar_Hagen_15_00");	//Я должен поговорить с паладинами. Это срочно.
-	AI_Output(self,other,"DIA_Pyrokar_Hagen_11_01");	//Ты скажешь нам, о чем ты собираешься говорить с ними?
-	AI_Output(other,self,"DIA_Pyrokar_Hagen_15_02");	//У меня для них важное сообщение.
-	AI_Output(self,other,"DIA_Pyrokar_Hagen_11_03");	//Что это за сообщение?
-	AI_Output(other,self,"DIA_Pyrokar_Hagen_15_04");	//Армия Зла собирается в Долине Рудников. Ее возглавляют драконы! Мы должны остановить их, пока это еще возможно.
-	AI_Output(self,other,"DIA_Pyrokar_Hagen_11_05");	//Хм. Мы должны обдумать твои слова, послушник. Когда придет время, мы дадим тебе знать, что по этому поводу решил Совет.
-	AI_Output(self,other,"DIA_Pyrokar_Hagen_11_06");	//А пока тебе лучше уделить самое пристальное внимание своим обязанностям послушника.
+	AI_Output(other,self,"DIA_Pyrokar_Hagen_15_00");	//I must talk to the paladins. It's urgent.
+	AI_Output(self,other,"DIA_Pyrokar_Hagen_11_01");	//And are you going to tell us why you want to talk to them?
+	AI_Output(other,self,"DIA_Pyrokar_Hagen_15_02");	//I've got an important message for them.
+	AI_Output(self,other,"DIA_Pyrokar_Hagen_11_03");	//What message would that be?
+	AI_Output(other,self,"DIA_Pyrokar_Hagen_15_04");	//An army of evil is assembling in the Valley of Mines, led by the dragons! We must stop them as long as we still can.
+	AI_Output(self,other,"DIA_Pyrokar_Hagen_11_05");	//Hm. We shall ponder on your words, novice. When the time has come, we shall let you know what our council decided.
+	AI_Output(self,other,"DIA_Pyrokar_Hagen_11_06");	//In the meantime, you had better see to your duties as a novice.
 	if(Npc_KnowsInfo(other,DIA_Pyrokar_Auge))
 	{
-		AI_Output(self,other,"DIA_Pyrokar_ALL_11_07");	//Мы больше не будем отрывать тебя от работы - ты можешь идти.
+		AI_Output(self,other,"DIA_Pyrokar_ALL_11_07");	//Well, we don't want to keep you from your work any longer - you can go now.
 		AI_StopProcessInfos(self);
 	};
 };
@@ -79,7 +79,7 @@ instance DIA_Pyrokar_Auge(C_Info)
 	nr = 10;
 	condition = DIA_Pyrokar_Auge_Condition;
 	information = DIA_Pyrokar_Auge_Info;
-	description = "Я ищу Глаз Инноса.";
+	description = "I'm looking for the Eye of Innos.";
 };
 
 
@@ -93,15 +93,15 @@ func int DIA_Pyrokar_Auge_Condition()
 
 func void DIA_Pyrokar_Auge_Info()
 {
-	AI_Output(other,self,"DIA_Pyrokar_Auge_15_00");	//Я ищу Глаз Инноса.
-	AI_Output(self,other,"DIA_Pyrokar_Auge_11_01");	//Любой, кто полагает, что он может не только найти этот священный амулет, но также и носить его - идиот.
-	AI_Output(self,other,"DIA_Pyrokar_Auge_11_02");	//Этот амулет сам выбирает своего хозяина - только тот, кто судьбой предназначен для этого, способен носить его.
-	AI_Output(other,self,"DIA_Pyrokar_Auge_15_03");	//Я все же хотел бы попробовать.
-	AI_Output(self,other,"DIA_Pyrokar_Auge_11_04");	//Обязанность послушника проявлять смирение - не желания.
-	B_LogEntry(TOPIC_INNOSEYE,"Я не думал, что это будет так непросто, но Пирокар не отдаст Глаз добровольно, здесь не обойтись без помощи паладинов.");
+	AI_Output(other,self,"DIA_Pyrokar_Auge_15_00");	//I'm looking for the Eye of Innos.
+	AI_Output(self,other,"DIA_Pyrokar_Auge_11_01");	//Anyone who thinks he could not only find the sacred amulet, but wear it as well, is a fool.
+	AI_Output(self,other,"DIA_Pyrokar_Auge_11_02");	//The amulet itself chooses its bearer - no one save the one who is destined for it, will be able to wear it.
+	AI_Output(other,self,"DIA_Pyrokar_Auge_15_03");	//I'd be willing to give it a try.
+	AI_Output(self,other,"DIA_Pyrokar_Auge_11_04");	//The duty of a novice is to show humility - not desire.
+	B_LogEntry(TOPIC_INNOSEYE,"Pyrokar has finally agreed to go to the Circle of the Sun.");
 	if(Npc_KnowsInfo(other,DIA_Pyrokar_Hagen))
 	{
-		AI_Output(self,other,"DIA_Pyrokar_ALL_11_05");	//Что ж, мы больше не будем отрывать тебя от работы - ты можешь идти.
+		AI_Output(self,other,"DIA_Pyrokar_ALL_11_05");	//Well, we don't want to keep you from your work any longer - you may go now.
 		AI_StopProcessInfos(self);
 	};
 };
@@ -113,7 +113,7 @@ instance DIA_Addon_Pyrokar_MissingPeople(C_Info)
 	nr = 5;
 	condition = DIA_Addon_Pyrokar_MissingPeople_Condition;
 	information = DIA_Addon_Pyrokar_MissingPeople_Info;
-	description = "Жители Хориниса таинственным образом исчезают.";
+	description = "Some citizens of Khorinis have mysteriously disappeared.";
 };
 
 
@@ -127,15 +127,15 @@ func int DIA_Addon_Pyrokar_MissingPeople_Condition()
 
 func void DIA_Addon_Pyrokar_MissingPeople_Info()
 {
-	AI_Output(other,self,"DIA_Addon_Pyrokar_MissingPeople_15_00");	//Жители Хориниса таинственным образом исчезают.
-	AI_Output(self,other,"DIA_Addon_Pyrokar_MissingPeople_11_01");	//Мне это известно, и я глубоко опечален этими исчезновениями. Но этим делом занимаются маги Воды.
-	AI_Output(self,other,"DIA_Addon_Pyrokar_MissingPeople_11_02");	//Они же пытаются выяснить причины странных землетрясений, происходящих в северо-восточной части Хориниса.
-	AI_Output(self,other,"DIA_Addon_Pyrokar_MissingPeople_11_03");	//До сих пор они не давали мне понять, что им требуется наша помощь. Поэтому мы не предпринимаем никаких действий.
-	AI_Output(other,self,"DIA_Addon_Pyrokar_MissingPeople_15_04");	//Да, но...
-	AI_Output(self,other,"DIA_Addon_Pyrokar_MissingPeople_11_05");	//Никаких 'но'! Мы будем поступать так, как считаем нужным, и я надеюсь, что ты это поймешь.
+	AI_Output(other,self,"DIA_Addon_Pyrokar_MissingPeople_15_00");	//Some citizens of Khorinis have mysteriously disappeared.
+	AI_Output(self,other,"DIA_Addon_Pyrokar_MissingPeople_11_01");	//That fact is known to me, and very regrettable. But we have agreed with the Water Mages that they shall handle this matter.
+	AI_Output(self,other,"DIA_Addon_Pyrokar_MissingPeople_11_02");	//The same is true for the investigation of the unusual earthquakes in the north-eastern regions of Khorinis.
+	AI_Output(self,other,"DIA_Addon_Pyrokar_MissingPeople_11_03");	//So far, I have not received notice that our intervention would be required. Therefore, we are not going to take any steps in this matter.
+	AI_Output(other,self,"DIA_Addon_Pyrokar_MissingPeople_15_04");	//Yes, but ...
+	AI_Output(self,other,"DIA_Addon_Pyrokar_MissingPeople_11_05");	//No buts! We shall proceed as we see fit, and I hope even YOU are going to respect that.
 	Log_CreateTopic(TOPIC_Addon_WhoStolePeople,LOG_MISSION);
 	Log_SetTopicStatus(TOPIC_Addon_WhoStolePeople,LOG_RUNNING);
-	B_LogEntry(TOPIC_Addon_WhoStolePeople,"Маги Огня огорчены исчезновениями горожан. Однако, они говорят, что этим должны заниматься маги Воды. В монастыре мне не удастся найти помощи по этому вопросу.");
+	B_LogEntry(TOPIC_Addon_WhoStolePeople,"The Fire Magicians regret the loss of the citizens. However, they say that it is the task of the Water Mages. There's no help to be had here in the monastery.");
 	if((other.guild == GIL_NOV) && (Knows_Fire_Contest == FALSE))
 	{
 		AI_StopProcessInfos(self);
@@ -171,7 +171,7 @@ func int DIA_Pyrokar_GOAWAY_Condition()
 
 func void DIA_Pyrokar_GOAWAY_Info()
 {
-	AI_Output(self,other,"DIA_Pyrokar_GOAWAY_11_00");	//(раздраженно) Смирение - благодетель, которой тебе еще предстоит научиться. Так или иначе.
+	AI_Output(self,other,"DIA_Pyrokar_GOAWAY_11_00");	//(annoyed) Obedience is a virtue you are still going to learn. One way or another.
 	AI_StopProcessInfos(self);
 };
 
@@ -182,7 +182,7 @@ instance DIA_Pyrokar_FIRE(C_Info)
 	nr = 1;
 	condition = DIA_Pyrokar_FIRE_Condition;
 	information = DIA_Pyrokar_FIRE_Info;
-	description = "Я хочу пройти Испытание Огнем.";
+	description = "I want to undergo the Test of Fire.";
 };
 
 
@@ -196,16 +196,16 @@ func int DIA_Pyrokar_FIRE_Condition()
 
 func void DIA_Pyrokar_FIRE_Info()
 {
-	AI_Output(other,self,"DIA_Pyrokar_FIRE_15_00");	//Я хочу пройти Испытание Огнем.
-	AI_Output(self,other,"DIA_Pyrokar_FIRE_11_01");	//(удивленно) Так ты знаешь о... ты хочешь пройти Испытание Огнем?
-	AI_Output(other,self,"DIA_Pyrokar_FIRE_15_02");	//Да, я ссылаюсь на Закон Огня, который гласит...
-	AI_Output(self,other,"DIA_Pyrokar_FIRE_11_03");	//(резко прерывает) Мы знаем Закон Огня. Мы также видели, как множество послушников погибли при прохождении этого испытания. Ты должен пересмотреть свое решение.
-	AI_Output(other,self,"DIA_Pyrokar_FIRE_15_04");	//Я хочу пройти это испытание - и я пройду его.
-	AI_Output(self,other,"DIA_Pyrokar_FIRE_11_05");	//(предупреждающе) Если ты категорически настаиваешь, Высший Совет подвергнет тебя этому испытанию.
-	AI_Output(other,self,"DIA_Pyrokar_FIRE_15_06");	//Я настаиваю на прохождении Испытания Огнем.
-	AI_Output(self,other,"DIA_Pyrokar_FIRE_11_07");	//В таком случае - так тому и быть. Когда ты будешь готов, каждый из магов Высшего Совета даст тебе задание, которое ты должен будешь выполнить.
-	AI_Output(self,other,"DIA_Pyrokar_FIRE_11_08");	//Да сжалится Иннос над твоей душой.
-	B_LogEntry(TOPIC_FireContest,"Я потребовал у Пирокара пройти Испытание Огнем. Теперь я должен выполнить три задания Высшего Совета.");
+	AI_Output(other,self,"DIA_Pyrokar_FIRE_15_00");	//I want to undergo the Test of Fire.
+	AI_Output(self,other,"DIA_Pyrokar_FIRE_11_01");	//(surprised) So you know about ... you want to pass the Test of Fire?
+	AI_Output(other,self,"DIA_Pyrokar_FIRE_15_02");	//Yes, I refer to the Law of the Fire, which says ...
+	AI_Output(self,other,"DIA_Pyrokar_FIRE_11_03");	//(interrupts brusquely) We know the Law of the Fire. We have also seen many novices die during the test. You ought to reconsider this decision.
+	AI_Output(other,self,"DIA_Pyrokar_FIRE_15_04");	//Yes, I have. I want the test - and I am going to pass it.
+	AI_Output(self,other,"DIA_Pyrokar_FIRE_11_05");	//(warning) If you absolutely insist, then the High Council will put you to the test.
+	AI_Output(other,self,"DIA_Pyrokar_FIRE_15_06");	//I insist on being given the Test of Fire.
+	AI_Output(self,other,"DIA_Pyrokar_FIRE_11_07");	//In that case - so be it. When you're ready, each magician from the High Council will give you a mission which you have to fulfill.
+	AI_Output(self,other,"DIA_Pyrokar_FIRE_11_08");	//May Innos have mercy on your soul.
+	B_LogEntry(TOPIC_FireContest,"I demanded the Test of Fire from Pyrokar. Now I have to complete the three tasks the High Council sets for me.");
 };
 
 
@@ -215,7 +215,7 @@ instance DIA_Pyrokar_TEST(C_Info)
 	nr = 10;
 	condition = DIA_Pyrokar_TEST_Condition;
 	information = DIA_Pyrokar_TEST_Info;
-	description = "Я готов пройти испытание, Мастер.";
+	description = "I am ready to face your test, Master.";
 };
 
 
@@ -229,24 +229,24 @@ func int DIA_Pyrokar_TEST_Condition()
 
 func void DIA_Pyrokar_TEST_Info()
 {
-	AI_Output(other,self,"DIA_Pyrokar_TEST_15_00");	//Я готов пройти испытание, Мастер.
-	AI_Output(self,other,"DIA_Pyrokar_TEST_11_01");	//И только одному Инносу ведомо, пройдешь ли ты его. Ты будешь подвергнут тому же испытанию, что и избранные послушники.
-	AI_Output(self,other,"DIA_Pyrokar_TEST_11_02");	//Испытанию Магией. (надменно) Ты, вероятно, знаешь, что только ОДИН из послушников сможет пройти это испытание.
-	AI_Output(other,self,"DIA_Pyrokar_TEST_15_03");	//Понимаю. А кто мои соперники?
+	AI_Output(other,self,"DIA_Pyrokar_TEST_15_00");	//I am ready to face your test, Master.
+	AI_Output(self,other,"DIA_Pyrokar_TEST_11_01");	//And only Innos alone knows whether you are going to pass it. You shall be put to the same test which is given to the chosen novices.
+	AI_Output(self,other,"DIA_Pyrokar_TEST_11_02");	//The Test of Magic. (aloof) You probably know that only ONE of the novices can pass the test.
+	AI_Output(other,self,"DIA_Pyrokar_TEST_15_03");	//I see. Who are my competitors, then?
 	Log_CreateTopic(TOPIC_Schnitzeljagd,LOG_MISSION);
 	Log_SetTopicStatus(TOPIC_Schnitzeljagd,LOG_RUNNING);
 	if(!Npc_IsDead(Igaraz) && !Npc_IsDead(Agon) && !Npc_IsDead(Ulf))
 	{
-		AI_Output(self,other,"DIA_Pyrokar_TEST_11_04");	//Иннос в своей мудрости выбрал троих послушников, которые должны подвергнуться этому испытанию: Агон, Игарац и Ульф. Они уже приступили к поискам.
-		B_LogEntry(TOPIC_Schnitzeljagd,"Пирокар дает мне Испытание Магией. Это то же самое испытание, что должны пройти избранные послушники Ульф, Игарац и Агон.");
+		AI_Output(self,other,"DIA_Pyrokar_TEST_11_04");	//Innos in his wisdom has chosen three novices who are also going to be put through this test: Agon, Igaraz and Ulf. They have already started the search.
+		B_LogEntry(TOPIC_Schnitzeljagd,"I'm to follow the signs of Innos and 'bring what the believer finds behind the path'. He gave me a key too.");
 	}
 	else
 	{
-		B_LogEntry(TOPIC_Schnitzeljagd,"Пирокар дает мне Испытание Магией.");
+		B_LogEntry(TOPIC_Schnitzeljagd,"I'm to follow the signs of Innos and 'bring what the believer finds behind the path'. He gave me a key too.");
 	};
-	AI_Output(self,other,"DIA_Pyrokar_TEST_11_05");	//(лаконично) Но хватит об этом! Услышь слова этого испытания: 'Следуй знакам Инноса и принеси то, что верующий находит в конце пути'.
-	AI_Output(self,other,"DIA_Pyrokar_TEST_11_06");	//Тебе понадобится этот ключ.
-	AI_Output(self,other,"DIA_Pyrokar_TEST_11_07");	//Это все, что мы можем сказать тебе.
+	AI_Output(self,other,"DIA_Pyrokar_TEST_11_05");	//(curtly) But enough of that! Hear the words of the test: 'Follow the signs of Innos and bring us what the believer finds behind the path.'
+	AI_Output(self,other,"DIA_Pyrokar_TEST_11_06");	//You are going to need this key.
+	AI_Output(self,other,"DIA_Pyrokar_TEST_11_07");	//That is all we have to say to you.
 	Log_AddEntry(TOPIC_Schnitzeljagd,"Я должен следовать знакам Инноса и 'принести то, что верующий находит в конце пути'. Также он дал мне ключ.");
 	CreateInvItems(self,ItKe_MagicChest,1);
 	B_GiveInvItems(self,other,ItKe_MagicChest,1);
@@ -322,15 +322,15 @@ func void DIA_Pyrokar_RUNNING_Info()
 	random = Hlp_Random(3);
 	if(random == 0)
 	{
-		AI_Output(self,other,"DIA_Pyrokar_RUNNING_11_00");	//Пока ты не пройдешь это испытание, нам нечего сказать тебе.
+		AI_Output(self,other,"DIA_Pyrokar_RUNNING_11_00");	//As long as you are engaged with the test, we have nothing to tell you.
 	}
 	else if(random == 1)
 	{
-		AI_Output(self,other,"DIA_Pyrokar_RUNNING_11_01");	//Чего ты ждешь? Иди, проходи испытание!
+		AI_Output(self,other,"DIA_Pyrokar_RUNNING_11_01");	//What are you standing around here for? Go and face your test!
 	}
 	else
 	{
-		AI_Output(self,other,"DIA_Pyrokar_RUNNING_11_02");	//Пришло время подтвердить твои громкие слова делами. Тебе так не кажется, послушник?
+		AI_Output(self,other,"DIA_Pyrokar_RUNNING_11_02");	//The time has come to follow up your great words with deeds. Do you not think so, novice?
 	};
 	AI_StopProcessInfos(self);
 };
@@ -342,7 +342,7 @@ instance DIA_Pyrokar_SUCCESS(C_Info)
 	nr = 2;
 	condition = DIA_Pyrokar_SUCCESS_Condition;
 	information = DIA_Pyrokar_SUCCESS_Info;
-	description = "Я нашел рунный камень.";
+	description = "I found the runestone.";
 };
 
 
@@ -362,13 +362,13 @@ func int DIA_Pyrokar_SUCCESS_Condition()
 
 func void DIA_Pyrokar_SUCCESS_Info()
 {
-	AI_Output(other,self,"DIA_Pyrokar_SUCCESS_15_00");	//Я нашел рунный камень.
-//	AI_Output(self,other,"DIA_Pyrokar_SUCCESS_11_01");	//(недоверчиво) Ты... сделал это?! Ты следовал знакам и нашел скрытый портал...
+	AI_Output(other,self,"DIA_Pyrokar_SUCCESS_15_00");	//I found the runestone.
+//	AI_Output(self,other,"DIA_Pyrokar_SUCCESS_11_01");	//(incredulously) You... did it?! You followed the signs and discovered the hidden portal...
 	AI_Output(self,other,"DIA_Pyrokar_SUCCESS_11_01_add");	//(недоверчиво) Ты... сделал это?! Ты следовал знакам и нашел скрытый проход...
-	AI_Output(other,self,"DIA_Pyrokar_SUCCESS_15_02");	//... и одной левой победил всех тех монстров, что уже считали меня своей добычей.
-	AI_Output(self,other,"DIA_Pyrokar_SUCCESS_11_03");	//А другие послушники? Что насчет Агона? Они не опередили тебя?
-	AI_Output(other,self,"DIA_Pyrokar_SUCCESS_15_04");	//Они не смогли. Я думаю, им было не суждено пройти это испытание.
-	AI_Output(self,other,"DIA_Pyrokar_SUCCESS_11_05");	//Что ж, в таком случае мы объявляем, что ты прошел это испытание. А этот рунный камень теперь твой.
+	AI_Output(other,self,"DIA_Pyrokar_SUCCESS_15_02");	//... and I defeated all those monsters who had already marked me down as a snack.
+	AI_Output(self,other,"DIA_Pyrokar_SUCCESS_11_03");	//And the other novices, then? What about Agon? Did they not succeed before you?
+	AI_Output(other,self,"DIA_Pyrokar_SUCCESS_15_04");	//They have failed. I suppose they weren't destined to pass the test.
+	AI_Output(self,other,"DIA_Pyrokar_SUCCESS_11_05");	//Well, then we declare that you have passed this test. And the runestone shall be yours to keep.
 	MIS_Schnitzeljagd = LOG_SUCCESS;
 	B_GivePlayerXP(XP_SCHNITZELJAGD);
 };
@@ -405,15 +405,15 @@ func int DIA_Pyrokar_Todo_Condition()
 
 func void DIA_Pyrokar_Todo_Info()
 {
-	AI_Output(self,other,"DIA_Pyrokar_Todo_11_00");	//Ты прошел испытание, которому подверг тебя я.
-	AI_Output(self,other,"DIA_Pyrokar_Todo_11_01");	//Но...
+	AI_Output(self,other,"DIA_Pyrokar_Todo_11_00");	//You have passed the test which I set before you.
+	AI_Output(self,other,"DIA_Pyrokar_Todo_11_01");	//But...
 	if(MIS_Rune != LOG_SUCCESS)
 	{
-		AI_Output(self,other,"DIA_Pyrokar_Todo_11_02");	//... тебе еще необходимо пройти испытание Ультара.
+		AI_Output(self,other,"DIA_Pyrokar_Todo_11_02");	//... you still have to pass Ulthar's test.
 	};
 	if(MIS_Golem != LOG_SUCCESS)
 	{
-		AI_Output(self,other,"DIA_Pyrokar_Todo_11_03");	//... тебе еще необходимо выполнить задание Серпентеса.
+		AI_Output(self,other,"DIA_Pyrokar_Todo_11_03");	//... you still have to complete the test for Serpentes.
 	};
 	AI_StopProcessInfos(self);
 };
@@ -425,7 +425,7 @@ instance DIA_Pyrokar_MAGICAN(C_Info)
 	nr = 3;
 	condition = DIA_Pyrokar_MAGICAN_Condition;
 	information = DIA_Pyrokar_MAGICAN_Info;
-	description = "Теперь я буду принят в Гильдию Магов?";
+	description = "Will I be accepted into the Magicians' Guild now?";
 };
 
 
@@ -439,10 +439,10 @@ func int DIA_Pyrokar_MAGICAN_Condition()
 
 func void DIA_Pyrokar_MAGICAN_Info()
 {
-	AI_Output(other,self,"DIA_Pyrokar_MAGICAN_15_00");	//Теперь я буду принят в Гильдию Магов?
-	AI_Output(self,other,"DIA_Pyrokar_MAGICAN_11_01");	//Ты сделал это. Ты прошел Испытание Огнем. Мы с самого начала были уверены, что ты преуспеешь в этом.
-	AI_Output(self,other,"DIA_Pyrokar_MAGICAN_11_02");	//(настойчиво) Мы также уверены, что ты продолжишь прилагать все усилия, чтобы стать ДОСТОЙНЫМ слугой Инноса.
-	AI_Output(self,other,"DIA_Pyrokar_MAGICAN_11_03");	//Итак, если ты готов принять Клятву Огня, ты будешь принят в наши ряды.
+	AI_Output(other,self,"DIA_Pyrokar_MAGICAN_15_00");	//Will I be accepted into the Magicians' Guild now?
+	AI_Output(self,other,"DIA_Pyrokar_MAGICAN_11_01");	//You did it. You have passed the Test of Fire. We were certain all along that you would succeed in doing this.
+	AI_Output(self,other,"DIA_Pyrokar_MAGICAN_11_02");	//(insistent) Just as certain as we are that you will continue to give your best to become a WORTHY servant of Innos.
+	AI_Output(self,other,"DIA_Pyrokar_MAGICAN_11_03");	//So, if you are ready to swear the Oath of Fire, you shall be accepted into our ranks as a magician.
 };
 
 
@@ -452,7 +452,7 @@ instance DIA_Pyrokar_OATH(C_Info)
 	nr = 1;
 	condition = DIA_Pyrokar_OATH_Condition;
 	information = DIA_Pyrokar_OATH_Info;
-	description = "Я готов вступить в Круг Огня.";
+	description = "I am ready to step into the Circle of Fire.";
 };
 
 
@@ -466,21 +466,21 @@ func int DIA_Pyrokar_OATH_Condition()
 
 func void DIA_Pyrokar_OATH_Info()
 {
-	AI_Output(other,self,"DIA_Pyrokar_OATH_15_00");	//Я готов вступить в Круг Огня.
-	AI_Output(self,other,"DIA_Pyrokar_OATH_11_01");	//Хорошо, тогда принеси Клятву Огня.
-	AI_Output(self,other,"DIA_Pyrokar_OATH_11_02");	//(торжественно) Клянешься ли ты, перед лицом Инноса Всемогущего, его слуг и Священного Огня...
-	AI_Output(self,other,"DIA_Pyrokar_OATH_11_03");	//... что с этого момента и до конца дней вся жизнь твоя будет едина с огнем...
-	AI_Output(self,other,"DIA_Pyrokar_OATH_11_04");	//... до тех пор, пока твое тело и душа не найдут покой в этих священных чертогах и пламя твоей жизни не угаснет?
-	AI_Output(other,self,"DIA_Pyrokar_OATH_15_05");	//Клянусь.
-	AI_Output(self,other,"DIA_Pyrokar_OATH_11_06");	//Произнеся слова этой клятвы, ты присоединился к Соглашению Огня.
-	AI_Output(self,other,"DIA_Pyrokar_OATH_11_07");	//Носи эту робу в знак этих вечных уз.
+	AI_Output(other,self,"DIA_Pyrokar_OATH_15_00");	//I am ready to step into the Circle of Fire.
+	AI_Output(self,other,"DIA_Pyrokar_OATH_11_01");	//Right, then swear the sacred Oath of Fire.
+	AI_Output(self,other,"DIA_Pyrokar_OATH_11_02");	//(solemnly) Do you swear, before Lord Innos the Almighty, his servants and the Holy Flame ...
+	AI_Output(self,other,"DIA_Pyrokar_OATH_11_03");	//... that henceforth and forever, your very life shall be united with the fire ...
+	AI_Output(self,other,"DIA_Pyrokar_OATH_11_04");	//... until your body and soul find rest in its sacred halls and the flame of your life dies away?
+	AI_Output(other,self,"DIA_Pyrokar_OATH_15_05");	//I swear.
+	AI_Output(self,other,"DIA_Pyrokar_OATH_11_06");	//By speaking the words of the oath, you have entered the pact with the fire.
+	AI_Output(self,other,"DIA_Pyrokar_OATH_11_07");	//Wear this robe as a token of the eternal bond.
 	B_SetGuild(other,GIL_KDF);
 	B_GiveArmor(ITAR_KDF_L);
 	Fire_Contest = TRUE;
 	Snd_Play("LEVELUP");
-	AI_Output(self,other,"DIA_Pyrokar_OATH_11_08");	//Теперь, когда ты был принят в наши ряды, ты можешь поговорить с лордом Хагеном, главнокомандующим паладинов.
-	AI_Output(self,other,"DIA_Pyrokar_OATH_11_09");	//Нам также очень интересно знать, как он оценивает ситуацию. Так что ты теперь можешь отправляться в Хоринис.
-	AI_Output(self,other,"DIA_Pyrokar_OATH_11_10");	//Мы ожидаем, что ты принесешь его ответ немедленно.
+	AI_Output(self,other,"DIA_Pyrokar_OATH_11_08");	//Now that you have been accepted into our ranks, you can talk to Lord Hagen, the high commander of the paladins.
+	AI_Output(self,other,"DIA_Pyrokar_OATH_11_09");	//We are also very interested to hear how he assesses the situation. So you are free now to go to Khorinis.
+	AI_Output(self,other,"DIA_Pyrokar_OATH_11_10");	//We expect you to bring us his answer immediately.
 	Player_KnowsLordHagen = TRUE;
 	B_StartOtherRoutine(Lothar,"START");
 	Wld_AssignRoomToGuild("zuris",GIL_PUBLIC);
@@ -591,7 +591,7 @@ instance DIA_Pyrokar_Lernen(C_Info)
 	nr = 2;
 	condition = DIA_Pyrokar_Lernen_Condition;
 	information = DIA_Pyrokar_Lernen_Info;
-	description = "Что я могу изучить теперь?";
+	description = "What can I learn now?";
 };
 
 
@@ -605,13 +605,13 @@ func int DIA_Pyrokar_Lernen_Condition()
 
 func void DIA_Pyrokar_Lernen_Info()
 {
-	AI_Output(other,self,"DIA_Pyrokar_Lernen_15_00");	//Что я могу изучить теперь?
-	AI_Output(self,other,"DIA_Pyrokar_Lernen_11_01");	//Прежде всего, теперь ты имеешь право изучать Круги Магии. Они дадут тебе власть над рунами.
-	AI_Output(self,other,"DIA_Pyrokar_Lernen_11_02");	//Чем выше ты будешь подниматься в шести Кругах Магии, тем более сильными заклинаниями ты сможешь овладеть.
-	AI_Output(self,other,"DIA_Pyrokar_Lernen_11_03");	//Ты сможешь узнать формулы заклинаний у наших братьев в монастыре. Каждый из них специализируется в определенной области.
-	AI_Output(self,other,"DIA_Pyrokar_Lernen_11_04");	//Каррас, например, мастер вызова, а Хиглас обучит тебя магии Огня.
-	AI_Output(self,other,"DIA_Pyrokar_Lernen_11_05");	//Никто не знает больше о силах льда, чем Мардук. Парлан может обучить тебя другим различным заклинаниям - и он введет тебя в первые круги.
-	AI_Output(self,other,"DIA_Pyrokar_Lernen_11_06");	//Но каждый из них будет учить тебя только формулам - руны ты должен будешь создавать сам.
+	AI_Output(other,self,"DIA_Pyrokar_Lernen_15_00");	//What all can I learn now?
+	AI_Output(self,other,"DIA_Pyrokar_Lernen_11_01");	//First of all, you are now entitled to learn about the Circles of Magic. They will give you the power to use the runes.
+	AI_Output(self,other,"DIA_Pyrokar_Lernen_11_02");	//The higher you rise through the six Circles of Magic, the stronger the spells become that you can work.
+	AI_Output(self,other,"DIA_Pyrokar_Lernen_11_03");	//You can learn the formulae from the brothers in the monastery. Each of them has specialized in a certain area which he will teach you.
+	AI_Output(self,other,"DIA_Pyrokar_Lernen_11_04");	//Karras, for example, is a master of invocation and summoning, and Hyglas will teach you the magic of fire.
+	AI_Output(self,other,"DIA_Pyrokar_Lernen_11_05");	//Nobody knows more about the powers of ice and thunder than Marduk. Parlan can teach you various other incantations - and he will initiate you into the first circles.
+	AI_Output(self,other,"DIA_Pyrokar_Lernen_11_06");	//But each of them will only teach you the formula - the runes you will have to create for yourself.
 	if(!Npc_KnowsInfo(other,DIA_Parlan_MAGE))
 	{
 		Log_CreateTopic(TOPIC_KlosterTeacher,LOG_NOTE);
@@ -641,7 +641,7 @@ instance DIA_Pyrokar_Wunsch(C_Info)
 	nr = 2;
 	condition = DIA_Pyrokar_Wunsch_Condition;
 	information = DIA_Pyrokar_Wunsch_Info;
-	description = "Я хотел бы высказать пожелание...";
+	description = "I'd like to express a wish ...";
 };
 
 
@@ -662,29 +662,29 @@ func int DIA_Pyrokar_Wunsch_Condition()
 
 func void DIA_Pyrokar_Wunsch_Info()
 {
-	AI_Output(other,self,"DIA_Pyrokar_Wunsch_15_00");	//Я хотел бы высказать пожелание...
-	AI_Output(self,other,"DIA_Pyrokar_Wunsch_11_01");	//После принятия в наши ряды, каждый маг обладает правом на первый шаг.
-	AI_Output(self,other,"DIA_Pyrokar_Wunsch_11_02");	//Итак, каким же будет твой первый шаг в качестве мага?
+	AI_Output(other,self,"DIA_Pyrokar_Wunsch_15_00");	//I'd like to express a wish ...
+	AI_Output(self,other,"DIA_Pyrokar_Wunsch_11_01");	//After he has been accepted, each magician has the right to his first act.
+	AI_Output(self,other,"DIA_Pyrokar_Wunsch_11_02");	//So, what will your first act as a magician be?
 	Info_ClearChoices(DIA_Pyrokar_Wunsch);
-	Info_AddChoice(DIA_Pyrokar_Wunsch,"Никаким.",DIA_Pyrokar_Wunsch_Nothing);
+	Info_AddChoice(DIA_Pyrokar_Wunsch,"None.",DIA_Pyrokar_Wunsch_Nothing);
 	if((MIS_HelpBabo == LOG_RUNNING) && !Npc_IsDead(Babo))
 	{
-		Info_AddChoice(DIA_Pyrokar_Wunsch,"Позволь послушнику Бабо возглавить монастырский сад.",DIA_Pyrokar_Wunsch_Babo);
+		Info_AddChoice(DIA_Pyrokar_Wunsch,"Let Babo be the new monastery gardener.",DIA_Pyrokar_Wunsch_Babo);
 	};
 	if((MIS_HelpOpolos == LOG_RUNNING) && !Npc_IsDead(Opolos))
 	{
-		Info_AddChoice(DIA_Pyrokar_Wunsch,"Позволь послушнику Ополосу получить доступ в библиотеку.",DIA_Pyrokar_Wunsch_Opolos);
+		Info_AddChoice(DIA_Pyrokar_Wunsch,"Let the novice Opolos have access to the library.",DIA_Pyrokar_Wunsch_Opolos);
 	};
 	if((MIS_HelpDyrian == LOG_RUNNING) && (Kapitel == 1) && !Npc_IsDead(Dyrian))
 	{
-		Info_AddChoice(DIA_Pyrokar_Wunsch,"Позволь послушнику Дуриану остаться в монастыре.",DIA_Pyrokar_Wunsch_Dyrian);
+		Info_AddChoice(DIA_Pyrokar_Wunsch,"Let Dyrian stay in the monastery.",DIA_Pyrokar_Wunsch_Dyrian);
 	};
 };
 
 func void DIA_Pyrokar_Wunsch_Nothing()
 {
-	AI_Output(other,self,"DIA_Pyrokar_Wunsch_Nothing_15_00");	//Никаким.
-	AI_Output(self,other,"DIA_Pyrokar_Wunsch_Nothing_11_01");	//(изумленно) Да будет так. Новый маг отказывается от первого шага.
+	AI_Output(other,self,"DIA_Pyrokar_Wunsch_Nothing_15_00");	//None.
+	AI_Output(self,other,"DIA_Pyrokar_Wunsch_Nothing_11_01");	//(astonished) So be it. The new magician foregoes his act.
 	if(!Npc_IsDead(Dyrian))
 	{
 		B_SetGuild(Dyrian,GIL_NONE);
@@ -710,9 +710,9 @@ func void DIA_Pyrokar_Wunsch_Nothing()
 
 func void DIA_Pyrokar_Wunsch_Dyrian()
 {
-	AI_Output(other,self,"DIA_Pyrokar_Wunsch_Dyrian_15_00");	//Позволь послушнику Дуриану остаться в монастыре.
-	AI_Output(self,other,"DIA_Pyrokar_Wunsch_Dyrian_11_01");	//Да будет так.
-	AI_Output(self,other,"DIA_Pyrokar_Wunsch_Dyrian_11_02");	//Этому послушнику будет позволено остаться в монастыре, и он займет место садовника, которое сейчас вакантно.
+	AI_Output(other,self,"DIA_Pyrokar_Wunsch_Dyrian_15_00");	//Let the novice Dyrian stay in the monastery.
+	AI_Output(self,other,"DIA_Pyrokar_Wunsch_Dyrian_11_01");	//So be it.
+	AI_Output(self,other,"DIA_Pyrokar_Wunsch_Dyrian_11_02");	//The novice will be allowed to remain in the monastery, and he will fill the position of gardener which is now vacant.
 	if(MIS_HelpOpolos == LOG_RUNNING)
 	{
 		MIS_HelpOpolos = LOG_FAILED;
@@ -729,9 +729,9 @@ func void DIA_Pyrokar_Wunsch_Dyrian()
 
 func void DIA_Pyrokar_Wunsch_Babo()
 {
-	AI_Output(other,self,"DIA_Pyrokar_Wunsch_Babo_15_00");	//Позволь послушнику Бабо возглавить монастырский сад.
-	AI_Output(self,other,"DIA_Pyrokar_Wunsch_Babo_11_01");	//Да будет так.
-	AI_Output(self,other,"DIA_Pyrokar_Wunsch_Babo_11_02");	//С сего момента послушник Бабо будет отвечать за монастырский сад.
+	AI_Output(other,self,"DIA_Pyrokar_Wunsch_Babo_15_00");	//Let the novice Babo be head of the monastery gardens.
+	AI_Output(self,other,"DIA_Pyrokar_Wunsch_Babo_11_01");	//So be it.
+	AI_Output(self,other,"DIA_Pyrokar_Wunsch_Babo_11_02");	//Effective immediately, the novice Babo will be in charge of the monastery gardens.
 	if(!Npc_IsDead(Dyrian))
 	{
 		B_SetGuild(Dyrian,GIL_NONE);
@@ -762,9 +762,9 @@ func void DIA_Pyrokar_Wunsch_Babo()
 
 func void DIA_Pyrokar_Wunsch_Opolos()
 {
-	AI_Output(other,self,"DIA_Pyrokar_Wunsch_Opolos_15_00");	//Позволь послушнику Ополосу получить доступ в библиотеку.
-	AI_Output(self,other,"DIA_Pyrokar_Wunsch_Opolos_11_01");	//Да будет так.
-	AI_Output(self,other,"DIA_Pyrokar_Wunsch_Opolos_11_02");	//С сего момента послушнику Ополосу будет позволено изучать писания Инноса.
+	AI_Output(other,self,"DIA_Pyrokar_Wunsch_Opolos_15_00");	//Let the novice Opolos have access to the library.
+	AI_Output(self,other,"DIA_Pyrokar_Wunsch_Opolos_11_01");	//So be it.
+	AI_Output(self,other,"DIA_Pyrokar_Wunsch_Opolos_11_02");	//From now on, the novice Opolos will study the scriptures of Innos.
 	if(!Npc_IsDead(Dyrian))
 	{
 		B_SetGuild(Dyrian,GIL_NONE);
@@ -793,7 +793,7 @@ instance DIA_Pyrokar_Nachricht(C_Info)
 	nr = 2;
 	condition = DIA_Pyrokar_Nachricht_Condition;
 	information = DIA_Pyrokar_Nachricht_Info;
-	description = "Я принес новости от лорда Хагена.";
+	description = "I carry news of Lord Hagen ...";
 };
 
 
@@ -814,22 +814,22 @@ func int DIA_Pyrokar_Nachricht_Condition()
 
 func void DIA_Pyrokar_Nachricht_Info()
 {
-	AI_Output(other,self,"DIA_Pyrokar_Nachricht_15_00");	//Я принес новости от лорда Хагена. Он хочет получить доказательства присутствия драконов в армии Зла.
+	AI_Output(other,self,"DIA_Pyrokar_Nachricht_15_00");	//I carry news of Lord Hagen. He wants proof for the presence of the dragons and the army of evil.
 	if(EnterOW_Kapitel2 == FALSE)
 	{
-		AI_Output(other,self,"DIA_Pyrokar_Nachricht_15_01");	//Поэтому я должен отправиться в Долину Рудников и доставить ему эти доказательства.
+		AI_Output(other,self,"DIA_Pyrokar_Nachricht_15_01");	//So I shall go down to the Valley of Mines and get him his proof.
 		if(!Npc_IsDead(Sergio))
 		{
-			AI_Output(self,other,"DIA_Pyrokar_Nachricht_11_02");	//Хорошо. Ты выполнишь этот приказ. Паладин Сержио сопроводит тебя к Проходу.
+			AI_Output(self,other,"DIA_Pyrokar_Nachricht_11_02");	//Good. You will follow this order, then. The paladin Sergio is to escort you to the pass.
 			Sergio_CanGuide = TRUE;
 		};
-		AI_Output(self,other,"DIA_Pyrokar_Nachricht_11_03");	//Да хранит тебя Иннос.
+		AI_Output(self,other,"DIA_Pyrokar_Nachricht_11_03");	//May Innos protect you.
 	}
 	else
 	{
-		AI_Output(other,self,"DIA_Pyrokar_Nachricht_15_04");	//Я отправляюсь в Долину Рудников.
-		AI_Output(self,other,"DIA_Pyrokar_Nachricht_11_05");	//Хорошо. Так как ты уже знаешь путь в долину, тебе не нужен эскорт.
-		AI_Output(self,other,"DIA_Pyrokar_Nachricht_11_06");	//Выполни это задание лорда Хагена - да хранит тебя Иннос.
+		AI_Output(other,self,"DIA_Pyrokar_Nachricht_15_04");	//So I headed right down to the Valley of Mines.
+		AI_Output(self,other,"DIA_Pyrokar_Nachricht_11_05");	//Good. Since you already know the way to the valley, you are not going to need an escort.
+		AI_Output(self,other,"DIA_Pyrokar_Nachricht_11_06");	//Take care of this matter for Lord Hagen - may Innos protect you.
 	};
 };
 
@@ -856,27 +856,27 @@ func int DIA_Pyrokar_TEACH_Condition()
 
 func void DIA_Pyrokar_TEACH_Info()
 {
-	AI_Output(other,self,"DIA_Pyrokar_TEACH_15_00");	//Обучи меня последнему Кругу магии.
+	AI_Output(other,self,"DIA_Pyrokar_TEACH_15_00");	//Teach me the last Circle of Magic.
 	if(MIS_SCKnowsWayToIrdorath == TRUE)
 	{
 		if(B_TeachMagicCircle(self,other,6))
 		{
-			AI_Output(self,other,"DIA_Pyrokar_TEACH_11_01");	//Много времени прошло с тех пор, как ты связал себя с Огнем. Многое произошло с тех пор, но покоя все нет.
-			AI_Output(self,other,"DIA_Pyrokar_TEACH_11_02");	//Ты - Избранный Инноса. И тебе понадобятся все твои силы, чтобы победить в этой битве.
-			AI_Output(self,other,"DIA_Pyrokar_TEACH_11_03");	//Я посвящаю тебя, о, Избранный. Ты входишь в шестой Круг - да принесешь ты с собой свет и рассеешь тьму.
-			AI_Output(self,other,"DIA_Pyrokar_TEACH_11_04");	//Теперь ты можешь узнать формулы этого последнего круга от меня, если ты того желаешь.
-			AI_Output(self,other,"DIA_Pyrokar_TEACH_11_05");	//Ох - и еще одно. Мне понадобилось некоторое время, чтобы признать тебя.
-			AI_Output(self,other,"DIA_Pyrokar_TEACH_11_06");	//Ты получил это письмо от меня, когда они швырнули тебя за Барьер.
-			AI_Output(other,self,"DIA_Pyrokar_TEACH_15_07");	//Да, ты таким образом избавил меня от пустой болтовни судьи.
-			AI_Output(self,other,"DIA_Pyrokar_TEACH_11_08");	//И ты Избранный Инноса.
-			AI_Output(self,other,"DIA_Pyrokar_TEACH_11_09");	//Получи же теперь мое благословение, о, Избранный!
-			AI_Output(self,other,"DIA_Pyrokar_TEACH_11_10");	//Иннос, свет солнца и огонь дерева, благослови этого человека, твоего избранного слугу.
-			AI_Output(self,other,"DIA_Pyrokar_TEACH_11_11");	//Дай ему мужество, силу и мудрость следовать по пути, который ты предначертал ему.
+			AI_Output(self,other,"DIA_Pyrokar_TEACH_11_01");	//A lot of time has passed since you have entered the bond with the fire. Much has happened, and we find no rest.
+			AI_Output(self,other,"DIA_Pyrokar_TEACH_11_02");	//You are the Chosen of Innos. Therefore you will need all your strength to prevail in your battles.
+			AI_Output(self,other,"DIA_Pyrokar_TEACH_11_03");	//I shall now consecrate you, Chosen One. You are entering the sixth Circle - may you bring light and disperse the darkness.
+			AI_Output(self,other,"DIA_Pyrokar_TEACH_11_04");	//You can now learn the magic formulae for the last circle from me, if you so desire.
+			AI_Output(self,other,"DIA_Pyrokar_TEACH_11_05");	//Oh - and one more thing. It took me a while to recognize you.
+			AI_Output(self,other,"DIA_Pyrokar_TEACH_11_06");	//You got that letter from me back when they threw you into the Barrier.
+			AI_Output(other,self,"DIA_Pyrokar_TEACH_15_07");	//Yes, you spared me the judge's blathering that way.
+			AI_Output(self,other,"DIA_Pyrokar_TEACH_11_08");	//And you are the Chosen of Innos.
+			AI_Output(self,other,"DIA_Pyrokar_TEACH_11_09");	//Receive now my blessing, oh Chosen One!
+			AI_Output(self,other,"DIA_Pyrokar_TEACH_11_10");	//Innos, light of the sun and fire of the world, bless this man, your chosen servant.
+			AI_Output(self,other,"DIA_Pyrokar_TEACH_11_11");	//Give him courage, strength, and wisdom to follow the path which you have ordained for him.
 		};
 	}
 	else
 	{
-		AI_Output(self,other,"DIA_Pyrokar_TEACH_11_12");	//Время для этого еще не пришло. Когда ты пройдешь чуть дальше по пути, который Иннос покажет тебе, я обучу тебя.
+		AI_Output(self,other,"DIA_Pyrokar_TEACH_11_12");	//The time for this has not yet come. Once you have walked a little farther on the path that Innos will show you, I shall instruct you.
 	};
 };
 
@@ -888,7 +888,7 @@ instance DIA_Pyrokar_SPELLS(C_Info)
 	condition = DIA_Pyrokar_SPELLS_Condition;
 	information = DIA_Pyrokar_SPELLS_Info;
 	permanent = TRUE;
-	description = "Я хочу изучить новые заклинания.";
+	description = "Instruct me (create runes)";
 };
 
 
@@ -924,7 +924,7 @@ func void DIA_Pyrokar_SPELLS_Info()
 	};
 	if(abletolearn < 1)
 	{
-		AI_Output(self,other,"DIA_Pyrokar_SPELLS_11_01");	//Мне больше нечему учить тебя.
+		AI_Output(self,other,"DIA_Pyrokar_SPELLS_11_01");	//There is nothing more that I could teach you.
 	};
 };
 
@@ -954,7 +954,7 @@ instance DIA_Pyrokar_Parlan(C_Info)
 	nr = 99;
 	condition = DIA_Pyrokar_Parlan_Condition;
 	information = DIA_Pyrokar_Parlan_Info;
-	description = "Меня прислал Парлан. Я хочу повысить мои магические способности.";
+	description = "Parlan sent me ...";
 };
 
 
@@ -968,8 +968,8 @@ func int DIA_Pyrokar_Parlan_Condition()
 
 func void DIA_Pyrokar_Parlan_Info()
 {
-	AI_Output(other,self,"DIA_Pyrokar_Parlan_15_00");	//Меня прислал Парлан. Я хочу повысить мои магические способности.
-	AI_Output(self,other,"DIA_Pyrokar_Parlan_11_01");	//Что ж, ты многое узнал, и твоя сила выросла. С этого момента ты будешь учиться у меня.
+	AI_Output(other,self,"DIA_Pyrokar_Parlan_15_00");	//Parlan sent me. I want to increase my magic powers.
+	AI_Output(self,other,"DIA_Pyrokar_Parlan_11_01");	//Well, you have learned a lot, and your strength has grown. From now on, you will learn from me.
 };
 
 
@@ -979,7 +979,7 @@ func void B_BuildLearnDialog_Pyrokar()
 {
 	if(RealAttributeValue(ATR_MANA_MAX) >= T_MEGA)
 	{
-		AI_Output(self,other,"DIA_Pyrokar_TEACH_MANA_11_00");	//Я чувствую, как магическая энергия течет через тебя, не зная преград. Даже я не могу показать тебе, как повысить ее еще больше.
+		AI_Output(self,other,"DIA_Pyrokar_TEACH_MANA_11_00");	//I can feel that the magic power flows through you well and truly. Even I cannot show you how you could increase it further.
 		Pyrokar_TeachMANA_NoPerm = TRUE;
 	}
 	else
@@ -998,7 +998,7 @@ instance DIA_Pyrokar_TEACH_MANA(C_Info)
 	condition = DIA_Pyrokar_TEACH_MANA_Condition;
 	information = DIA_Pyrokar_TEACH_MANA_Info;
 	permanent = TRUE;
-	description = "Я хочу повысить мои магические способности.";
+	description = "I want to increase my magic powers.";
 };
 
 
@@ -1012,7 +1012,7 @@ func int DIA_Pyrokar_TEACH_MANA_Condition()
 
 func void DIA_Pyrokar_TEACH_MANA_Info()
 {
-	AI_Output(other,self,"DIA_Pyrokar_TEACH_MANA_15_00");	//Я хочу повысить мои магические способности.
+	AI_Output(other,self,"DIA_Pyrokar_TEACH_MANA_15_00");	//I want to increase my magic powers.
 	B_BuildLearnDialog_Pyrokar();
 };
 
@@ -1041,11 +1041,11 @@ func void B_Pyrokar_BLESSING()
 {
 	if((Kapitel == 5) && (MIS_PyrokarClearDemonTower == LOG_SUCCESS))
 	{
-		AI_Output(self,other,"DIA_Pyrokar_PERM_11_02");	//Да увенчается успехом твоя последняя битва против нашего заклятого врага. Да пребудет с тобой Иннос.
+		AI_Output(self,other,"DIA_Pyrokar_PERM_11_02");	//May your final battle against our archenemy be crowned with success. Innos be with you.
 	}
 	else
 	{
-		AI_Output(self,other,"DIA_Pyrokar_PERM_11_03");	//Да встанет Иннос между тобой и болью на всех нечестивых путях, по которым тебе суждено пройти.
+		AI_Output(self,other,"DIA_Pyrokar_PERM_11_03");	//May Innos stand between you and harm on all the unholy paths you will have to walk.
 	};
 	other.attribute[ATR_MANA] = other.attribute[ATR_MANA_MAX];
 	if((MIS_Thorben_GetBlessings == LOG_RUNNING) && !C_GotAnyInnosBlessing())
@@ -1062,7 +1062,7 @@ instance DIA_Pyrokar_PERM(C_Info)
 	condition = DIA_Pyrokar_PERM_Condition;
 	information = DIA_Pyrokar_PERM_Info;
 	permanent = TRUE;
-	description = "Благослови меня, Мастер.";
+	description = "Bless me, Master.";
 };
 
 
@@ -1083,7 +1083,7 @@ func int DIA_Pyrokar_PERM_Condition()
 
 func void DIA_Pyrokar_PERM_Info()
 {
-	AI_Output(other,self,"DIA_Pyrokar_PERM_15_00");	//Благослови меня, Мастер.
+	AI_Output(other,self,"DIA_Pyrokar_PERM_15_00");	//Bless me, Master.
 	B_Pyrokar_BLESSING();
 };
 
@@ -1095,7 +1095,7 @@ instance DIA_Pyrokar_PERM_nonKDF(C_Info)
 	condition = DIA_Pyrokar_PERM_nonKDF_Condition;
 	information = DIA_Pyrokar_PERM_nonKDF_Info;
 	permanent = TRUE;
-	description = "Как насчет благословения? Мне оно не помешало бы.";
+	description = "What about a little blessing? I could surely use it.";
 };
 
 
@@ -1109,7 +1109,7 @@ func int DIA_Pyrokar_PERM_nonKDF_Condition()
 
 func void DIA_Pyrokar_PERM_nonKDF_Info()
 {
-	AI_Output(other,self,"DIA_Pyrokar_PERM_15_01");	//Как насчет благословения? Мне оно не помешало бы.
+	AI_Output(other,self,"DIA_Pyrokar_PERM_15_01");	//What about a little blessing? I could surely use it.
 	B_Pyrokar_BLESSING();
 };
 
@@ -1120,7 +1120,7 @@ instance DIA_Pyrokar_BACKFROMOW(C_Info)
 	nr = 30;
 	condition = DIA_Pyrokar_BACKFROMOW_Condition;
 	information = DIA_Pyrokar_BACKFROMOW_Info;
-	description = "Я пришел из старой Долины Рудников.";
+	description = "I've come from the old Valley of Mines.";
 };
 
 
@@ -1134,15 +1134,15 @@ func int DIA_Pyrokar_BACKFROMOW_Condition()
 
 func void DIA_Pyrokar_BACKFROMOW_Info()
 {
-	AI_Output(other,self,"DIA_Pyrokar_BACKFROMOW_15_00");	//Я пришел из старой Долины Рудников.
-	AI_Output(self,other,"DIA_Pyrokar_BACKFROMOW_11_01");	//Что ты можешь доложить?
-	AI_Output(other,self,"DIA_Pyrokar_BACKFROMOW_15_02");	//Враг сформировал там армию из орков и драконов.
-	AI_Output(self,other,"DIA_Pyrokar_BACKFROMOW_11_03");	//Мы уже узнали это от Милтена - но что насчет королевского груза руды?
-	AI_Output(other,self,"DIA_Pyrokar_BACKFROMOW_15_04");	//Шахты, в которых идет добыча в долине, не могут удовлетворить потребности короля.
-	AI_Output(self,other,"DIA_Pyrokar_BACKFROMOW_11_05");	//Дни становятся темнее, а свет солнца все тусклее.
-	AI_Output(other,self,"DIA_Pyrokar_BACKFROMOW_15_06");	//На меня напали люди в черных рясах.
-	AI_Output(self,other,"DIA_Pyrokar_BACKFROMOW_11_07");	//Я знаю. Это Ищущие. Приспешники Белиара из преисподней. Остерегайся их. Они попытаются овладеть тобой.
-	AI_Output(self,other,"DIA_Pyrokar_BACKFROMOW_11_08");	//Будучи одержимым, ты больше не будешь самим собой. Только здесь, в монастыре сможешь ты найти помощь. Так что будь осторожен.
+	AI_Output(other,self,"DIA_Pyrokar_BACKFROMOW_15_00");	//I've come from the old Valley of Mines.
+	AI_Output(self,other,"DIA_Pyrokar_BACKFROMOW_11_01");	//What do you have to report?
+	AI_Output(other,self,"DIA_Pyrokar_BACKFROMOW_15_02");	//The enemy has formed up there with an army of orcs and dragons.
+	AI_Output(self,other,"DIA_Pyrokar_BACKFROMOW_11_03");	//We have already learned that from Milten - but what about the king's shipment of ore?
+	AI_Output(other,self,"DIA_Pyrokar_BACKFROMOW_15_04");	//The mine they are digging for Garond in the valley cannot satisfy the demands of the king.
+	AI_Output(self,other,"DIA_Pyrokar_BACKFROMOW_11_05");	//The days are becoming grayer, and the light of the sun is ever weaker.
+	AI_Output(other,self,"DIA_Pyrokar_BACKFROMOW_15_06");	//I was attacked by men in black robes.
+	AI_Output(self,other,"DIA_Pyrokar_BACKFROMOW_11_07");	//I know. Those are the Seekers. Henchmen from the nether realms of Beliar. Beware of them. They will try to take possession of you.
+	AI_Output(self,other,"DIA_Pyrokar_BACKFROMOW_11_08");	//Once possessed, you will no longer be yourself. Only here in the monastery could you find help then. So be careful.
 	if(other.guild == GIL_KDF)
 	{
 		if(MIS_DementorsOrigins == FALSE)
@@ -1151,17 +1151,17 @@ func void DIA_Pyrokar_BACKFROMOW_Info()
 			Log_SetTopicStatus(TOPIC_DEMENTOREN,LOG_RUNNING);
 			MIS_DementorsOrigins = LOG_RUNNING;
 		};
-		B_LogEntry(TOPIC_DEMENTOREN,"Пирокар рассказал мне об Ищущих, людях в черных рясах. Это приспешники Белиара. Он предупредил меня, что они могут сделать меня одержимым. Если это произойдет, я должен немедленно возвращаться в монастырь.");
+		B_LogEntry(TOPIC_DEMENTOREN,"Pyrokar wants to render the Almanacs of the Possessed harmless. He has given me a list of all those the Seekers plan to possess. There may be more names on Pyrokar's list later on.");
 		if(!Npc_IsDead(Karras))
 		{
-			AI_Output(self,other,"DIA_Pyrokar_BACKFROMOW_11_09");	//Я попросил Карраса заняться этим вопросом. Ему наверняка скоро удастся лучше понять эту проблему, что позволит нам видеть яснее.
+			AI_Output(self,other,"DIA_Pyrokar_BACKFROMOW_11_09");	//I have asked Karras to look into this matter. He will certainly win some further insights soon which can make us see clearer.
 			PyrokarToldKarrasToResearchDMT = TRUE;
 			Log_AddEntry(TOPIC_DEMENTOREN,"Пирокар приказал Каррасу ликвидировать угрозу, исходящую от Ищущих.");
 		};
 	};
-	AI_Output(self,other,"DIA_Pyrokar_Add_11_00");	//Вот - эта руна всегда перенесет тебя прямо в монастырь, если тебе понадобится помощь.
+	AI_Output(self,other,"DIA_Pyrokar_Add_11_00");	//Here - this rune will bring you directly back to the monastery if you need our help.
 	B_GiveInvItems(self,other,ItRu_TeleportMonastery,1);
-	AI_Output(self,other,"DIA_Pyrokar_BACKFROMOW_11_10");	//Помни, мы должны сопротивляться, иначе нам всем настанет конец.
+	AI_Output(self,other,"DIA_Pyrokar_BACKFROMOW_11_10");	//Remember, we must offer resistance, or we shall all be doomed.
 };
 
 
@@ -1171,7 +1171,7 @@ instance DIA_Pyrokar_GIVEINNOSEYE(C_Info)
 	nr = 31;
 	condition = DIA_Pyrokar_GIVEINNOSEYE_Condition;
 	information = DIA_Pyrokar_GIVEINNOSEYE_Info;
-	description = "Я пришел, чтобы забрать Глаз Инноса.";
+	description = "I have come to take the Eye of Innos.";
 };
 
 
@@ -1188,14 +1188,14 @@ func int DIA_Pyrokar_GIVEINNOSEYE_Condition()
 
 func void DIA_Pyrokar_GIVEINNOSEYE_Info()
 {
-	AI_Output(other,self,"DIA_Pyrokar_GIVEINNOSEYE_15_00");	//Я пришел, чтобы забрать Глаз Инноса.
+	AI_Output(other,self,"DIA_Pyrokar_GIVEINNOSEYE_15_00");	//I have come to take the Eye of Innos.
 	if((other.guild == GIL_KDF) || (other.guild == GIL_PAL))
 	{
-		AI_Output(self,other,"DIA_Pyrokar_AmulettofDeath_CanHaveIt_11_01");	//Что? Что ты с ним собираешься делать?
+		AI_Output(self,other,"DIA_Pyrokar_AmulettofDeath_CanHaveIt_11_01");	//What? What do you want to do with that?
 	}
 	else
 	{
-		AI_Output(self,other,"DIA_Pyrokar_Auge_11_01");	//Любой, кто полагает, что он может не только найти этот священный амулет, но также и носить его - идиот.
+		AI_Output(self,other,"DIA_Pyrokar_Auge_11_01");	//Anyone who thinks he could not only find the sacred amulet, but wear it as well, is a fool.
 	};
 	DIA_Common_IHaveLetterForYou();
 	B_GiveInvItems(other,self,ItWr_PermissionToWearInnosEye_MIS,1);
@@ -1205,20 +1205,20 @@ func void DIA_Pyrokar_GIVEINNOSEYE_Info()
 		B_TurnToNpc(self,other);
 	};
 	B_ReadFakeItem(self,other,FakeScroll,1);
-	AI_Output(self,other,"DIA_Pyrokar_GIVEINNOSEYE_11_01");	//Я вижу, ты получил позволение лично от лорда Хагена носить Глаз Инноса.
-	AI_Output(self,other,"DIA_Pyrokar_GIVEINNOSEYE_11_02");	//Но боюсь, мне придется разочаровать тебя. Мы стали жертвами вероломного плана врага.
-	AI_Output(self,other,"DIA_Pyrokar_GIVEINNOSEYE_11_03");	//Глаз Инноса был нагло украден из этих священных стен.
+	AI_Output(self,other,"DIA_Pyrokar_GIVEINNOSEYE_11_01");	//I see that you have received an authorization from Lord Hagen himself to bear the Eye of Innos.
+	AI_Output(self,other,"DIA_Pyrokar_GIVEINNOSEYE_11_02");	//I am afraid that I have to disappoint you. We have fallen victim to a treacherous plot of the enemy.
+	AI_Output(self,other,"DIA_Pyrokar_GIVEINNOSEYE_11_03");	//The Eye of Innos has been violently taken from these sacred walls.
 	if((other.guild == GIL_SLD) || (other.guild == GIL_DJG))
 	{
 		B_StartOtherRoutine(Gorax,"WAIT");
 	};
 	if((other.guild == GIL_KDF) || (other.guild == GIL_NOV))
 	{
-		Info_AddChoice(DIA_Pyrokar_GIVEINNOSEYE,"Кто мог совершить столь дерзкий поступок, Мастер?",DIA_Pyrokar_GIVEINNOSEYE_wer);
+		Info_AddChoice(DIA_Pyrokar_GIVEINNOSEYE,"Who did this?",DIA_Pyrokar_GIVEINNOSEYE_wer);
 	}
 	else
 	{
-		Info_AddChoice(DIA_Pyrokar_GIVEINNOSEYE,"Кто сделал это?",DIA_Pyrokar_GIVEINNOSEYE_wer);
+		Info_AddChoice(DIA_Pyrokar_GIVEINNOSEYE,"Who did this?",DIA_Pyrokar_GIVEINNOSEYE_wer);
 	};
 };
 
@@ -1226,19 +1226,19 @@ func void DIA_Pyrokar_GIVEINNOSEYE_wer()
 {
 	if((other.guild == GIL_KDF) || (other.guild == GIL_NOV))
 	{
-		AI_Output(other,self,"DIA_Pyrokar_GIVEINNOSEYE_wer_15_00");	//Кто мог совершить столь дерзкий поступок, Мастер?
+		AI_Output(other,self,"DIA_Pyrokar_GIVEINNOSEYE_wer_15_00");	//Who could be so impudent, Master?
 	}
 	else
 	{
-		AI_Output(other,self,"DIA_Pyrokar_GIVEINNOSEYE_wer_15_01");	//Кто сделал это?
+		AI_Output(other,self,"DIA_Pyrokar_GIVEINNOSEYE_wer_15_01");	//Who did this?
 	};
-	AI_Output(self,other,"DIA_Pyrokar_GIVEINNOSEYE_wer_11_02");	//Зло коварно, и обычно действует тайно. Крайне редко можно видеть, как оно выползает на свет божий, чтобы открыто проводить в жизнь свои махинации.
-	AI_Output(self,other,"DIA_Pyrokar_GIVEINNOSEYE_wer_11_03");	//Но в эти дни все стало по-другому. Враг теперь действует в открытую: на каждой улице, в каждом доме и на каждой площади.
-	AI_Output(self,other,"DIA_Pyrokar_GIVEINNOSEYE_wer_11_04");	//Это может означать только, что он больше не боится своего противника, и не собирается отступать ни перед чем.
-	AI_Output(self,other,"DIA_Pyrokar_GIVEINNOSEYE_wer_11_05");	//Один из наших самых верных последователей, кандидат на священную робу Мага Огня, неожиданно изменил свою веру и сделал это в вызывающе дьявольской манере. Это Педро.
-	AI_Output(self,other,"DIA_Pyrokar_GIVEINNOSEYE_wer_11_06");	//Враг овладел им, нанеся тем самым ужасное поражение всем нам.
-	AI_Output(self,other,"DIA_Pyrokar_GIVEINNOSEYE_wer_11_07");	//Педро пробил себе дорогу мечом в наши самые священные покои и украл Глаз.
-	AI_Output(self,other,"DIA_Pyrokar_GIVEINNOSEYE_wer_11_08");	//Я боюсь, что он просто слишком много времени проводил наедине, за воротами и защитными стенами монастыря, открытый для опасностей всякого рода.
+	AI_Output(self,other,"DIA_Pyrokar_GIVEINNOSEYE_wer_11_02");	//Evil is cunning and usually works in secret. Only rarely do you see it emerge to pursue its evil machinations in broad daylight.
+	AI_Output(self,other,"DIA_Pyrokar_GIVEINNOSEYE_wer_11_03");	//But these days, it's a different matter. The enemy now shows himself openly in the street, in every home and every public square.
+	AI_Output(self,other,"DIA_Pyrokar_GIVEINNOSEYE_wer_11_04");	//This can only mean that he no longer fears any adversary, and is not going to shrink back from anything.
+	AI_Output(self,other,"DIA_Pyrokar_GIVEINNOSEYE_wer_11_05");	//One of our most faithful followers, a candidate for the high robe of the Magicians of Fire, has changed his allegiance unexpectedly, and in an alarmingly evil manner. Pedro.
+	AI_Output(self,other,"DIA_Pyrokar_GIVEINNOSEYE_wer_11_06");	//The enemy has taken possession of him, thus inflicting a terrible defeat upon us.
+	AI_Output(self,other,"DIA_Pyrokar_GIVEINNOSEYE_wer_11_07");	//Pedro has forced his way into our most sacred halls, and stolen the Eye.
+	AI_Output(self,other,"DIA_Pyrokar_GIVEINNOSEYE_wer_11_08");	//I fear that he simply spent too much time by himself, outside of the gates and thus beyond the protective walls of the monastery, exposed to all lurking dangers.
 	Pedro_Traitor = TRUE;
 	B_LogEntries(TOPIC_INNOSEYE,"Невероятно. Хотя я ожидал чего-то подобного. Я опоздал, эти тупицы из монастыря позволили какому-то послушнику украсть Глаз, и теперь мне придется гнаться за предателем Педро и надеяться, что он еще не продал Глаз кому-нибудь.");
 	Log_CreateTopic(TOPIC_TraitorPedro,LOG_MISSION);
@@ -1253,7 +1253,7 @@ instance DIA_Pyrokar_NOVIZENCHASE(C_Info)
 	nr = 34;
 	condition = DIA_Pyrokar_NOVIZENCHASE_Condition;
 	information = DIA_Pyrokar_NOVIZENCHASE_Info;
-	description = "Куда побежал этот вор?";
+	description = "Where did the thief flee to?";
 };
 
 
@@ -1267,10 +1267,10 @@ func int DIA_Pyrokar_NOVIZENCHASE_Condition()
 
 func void DIA_Pyrokar_NOVIZENCHASE_Info()
 {
-	AI_Output(other,self,"DIA_Pyrokar_NOVIZENCHASE_15_00");	//Куда побежал этот вор?
-	AI_Output(self,other,"DIA_Pyrokar_NOVIZENCHASE_11_01");	//Педро убил несколько послушников, пытавшихся остановить его, и растворился в утреннем тумане.
-	AI_Output(self,other,"DIA_Pyrokar_NOVIZENCHASE_11_02");	//Многие послушники бросились за ним в погоню, чтобы вернуть Глаз назад, на его законное место.
-	AI_Output(self,other,"DIA_Pyrokar_NOVIZENCHASE_11_03");	//Если ты хочешь догнать их, то поторопись, пока Педро не стал недосягаемым.
+	AI_Output(other,self,"DIA_Pyrokar_NOVIZENCHASE_15_00");	//Where did the thief flee to?
+	AI_Output(self,other,"DIA_Pyrokar_NOVIZENCHASE_11_01");	//Pedro knocked down some of the other novices who tried to stop him, and disappeared into the morning mist.
+	AI_Output(self,other,"DIA_Pyrokar_NOVIZENCHASE_11_02");	//Many novices have gone after him to bring the Eye back to its place unharmed.
+	AI_Output(self,other,"DIA_Pyrokar_NOVIZENCHASE_11_03");	//If you want to catch up to them, you need to hurry before Pedro disappears out of your reach.
 	MIS_NovizenChase = LOG_RUNNING;
 };
 
@@ -1281,7 +1281,7 @@ instance DIA_Pyrokar_FOUNDINNOSEYE(C_Info)
 	nr = 35;
 	condition = DIA_Pyrokar_FOUNDINNOSEYE_Condition;
 	information = DIA_Pyrokar_FOUNDINNOSEYE_Info;
-	description = "Я нашел Глаз Инноса. Он поврежден.";
+	description = "I have found the Eye of Innos.";
 };
 
 
@@ -1306,17 +1306,17 @@ func void DIA_Pyrokar_FOUNDINNOSEYE_Info()
 {
 	if(Npc_HasItems(other,ItMi_InnosEye_Broken_MIS))
 	{
-		AI_Output(other,self,"DIA_Pyrokar_FOUNDINNOSEYE_15_00");	//Я нашел Глаз Инноса. Он поврежден.
+		AI_Output(other,self,"DIA_Pyrokar_FOUNDINNOSEYE_15_00");	//I have found the Eye of Innos. It's broken.
 	}
 	else
 	{
 		DIA_Common_InnosEyeBroken();
 	};
-	AI_Output(self,other,"DIA_Pyrokar_FOUNDINNOSEYE_11_01");	//Но... этого не может быть. Что произошло?
-	AI_Output(other,self,"DIA_Pyrokar_FOUNDINNOSEYE_15_02");	//Его заполучили в свои руки заказчики весьма отвратительного вида. Так получилось, что я прибыл слишком поздно.
-	AI_Output(other,self,"DIA_Pyrokar_FOUNDINNOSEYE_15_03");	//Они выполняли странный обряд на пьедестале в форме полумесяца в здешнем лесу.
-	AI_Output(self,other,"DIA_Pyrokar_FOUNDINNOSEYE_11_04");	//Да пребудет с нами Иннос! Они осквернили наш Круг Солнца.
-	AI_Output(self,other,"DIA_Pyrokar_FOUNDINNOSEYE_11_05");	//Даже в своих худших кошмарах не мог я представить, что они обладают такой силой.
+	AI_Output(self,other,"DIA_Pyrokar_FOUNDINNOSEYE_11_01");	//But ... that cannot be. What happened?
+	AI_Output(other,self,"DIA_Pyrokar_FOUNDINNOSEYE_15_02");	//Some really nasty customers had it. Anyway, I came too late.
+	AI_Output(other,self,"DIA_Pyrokar_FOUNDINNOSEYE_15_03");	//They were performing a strange incantation on a crescent-shaped ritual site up in those woods.
+	AI_Output(self,other,"DIA_Pyrokar_FOUNDINNOSEYE_11_04");	//Innos be with us. They have desecrated our Circle of the Sun.
+	AI_Output(self,other,"DIA_Pyrokar_FOUNDINNOSEYE_11_05");	//Even in my worst nightmares I could never have imagined they would possess this kind of power.
 	if(!Npc_IsDead(Gorax))
 	{
 		CreateInvItems(Gorax,ItRu_TeleportRitual,1);
@@ -1325,40 +1325,40 @@ func void DIA_Pyrokar_FOUNDINNOSEYE_Info()
 	MIS_NovizenChase = LOG_SUCCESS;
 	B_GivePlayerXP(XP_AmbientKap3);
 	Info_ClearChoices(DIA_Pyrokar_FOUNDINNOSEYE);
-	Info_AddChoice(DIA_Pyrokar_FOUNDINNOSEYE,"Что мы теперь можем сделать?",DIA_Pyrokar_FOUNDINNOSEYE_was);
+	Info_AddChoice(DIA_Pyrokar_FOUNDINNOSEYE,"What can we do now?",DIA_Pyrokar_FOUNDINNOSEYE_was);
 };
 
 func void DIA_Pyrokar_FOUNDINNOSEYE_was()
 {
-	AI_Output(other,self,"DIA_Pyrokar_FOUNDINNOSEYE_was_15_00");	//Что мы теперь можем сделать?
-	AI_Output(self,other,"DIA_Pyrokar_FOUNDINNOSEYE_was_11_01");	//Враг стал очень опасен. Но все же, этот древний артефакт представлял серьезную угрозу для него.
-	AI_Output(self,other,"DIA_Pyrokar_FOUNDINNOSEYE_was_11_02");	//Мы должны исцелить Глаз и восстановить его былую силу. Но время работает против нас.
-	AI_Output(self,other,"DIA_Pyrokar_FOUNDINNOSEYE_was_11_03");	//Я даже представить себе не могу, что теперь ждет всех нас. Без защиты Глаза, мы беспомощны и находимся полностью в руках врага.
-	AI_Output(self,other,"DIA_Pyrokar_FOUNDINNOSEYE_was_11_04");	//Иди в город, к Ватрасу, магу Воды. В этой ужасной ситуации, только он знает, что нужно делать. Отнеси Глаз ему, и поторопись.
-	B_LogEntry(TOPIC_INNOSEYE,"Пирокар хочет, чтобы я спросил у мага Воды Ватраса, находящегося в городе, совета о том, что можно сделать с поврежденным Глазом.");
+	AI_Output(other,self,"DIA_Pyrokar_FOUNDINNOSEYE_was_15_00");	//What can we do now?
+	AI_Output(self,other,"DIA_Pyrokar_FOUNDINNOSEYE_was_11_01");	//The enemy has become very strong. Still, this ancient artifact meant a powerful threat to him.
+	AI_Output(self,other,"DIA_Pyrokar_FOUNDINNOSEYE_was_11_02");	//We must heal the Eye and restore its old power. But time works against us.
+	AI_Output(self,other,"DIA_Pyrokar_FOUNDINNOSEYE_was_11_03");	//I cannot begin to imagine what is now going to become of us all. Without the protection of the Eye, we are helplessly at the mercy of the enemy.
+	AI_Output(self,other,"DIA_Pyrokar_FOUNDINNOSEYE_was_11_04");	//Go to Vatras, the Water Mage in town. In this terrible situation, only he will know what is to be done. Take the Eye to him, and hurry.
+	B_LogEntry(TOPIC_INNOSEYE,"Pyrokar has finally agreed to go to the Circle of the Sun.");
 	MIS_Pyrokar_GoToVatrasInnoseye = LOG_RUNNING;
 	Info_AddChoice(DIA_Pyrokar_FOUNDINNOSEYE,Dialog_Back,DIA_Pyrokar_FOUNDINNOSEYE_weiter);
-	Info_AddChoice(DIA_Pyrokar_FOUNDINNOSEYE,"Почему Ватрас?",DIA_Pyrokar_FOUNDINNOSEYE_was_vatras);
-	Info_AddChoice(DIA_Pyrokar_FOUNDINNOSEYE,"Что такое Круг Солнца?",DIA_Pyrokar_FOUNDINNOSEYE_sonnenkreis);
+	Info_AddChoice(DIA_Pyrokar_FOUNDINNOSEYE,"Why Vatras?",DIA_Pyrokar_FOUNDINNOSEYE_was_vatras);
+	Info_AddChoice(DIA_Pyrokar_FOUNDINNOSEYE,"What is the Circle of the Sun?",DIA_Pyrokar_FOUNDINNOSEYE_sonnenkreis);
 };
 
 func void DIA_Pyrokar_FOUNDINNOSEYE_was_vatras()
 {
-	AI_Output(other,self,"DIA_Pyrokar_FOUNDINNOSEYE_was_vatras_15_00");	//Почему Ватрас?
+	AI_Output(other,self,"DIA_Pyrokar_FOUNDINNOSEYE_was_vatras_15_00");	//Why Vatras?
 	if(other.guild == GIL_KDF)
 	{
-		AI_Output(self,other,"DIA_Pyrokar_FOUNDINNOSEYE_was_vatras_11_01");	//Привилегия ношения робы мага не дает тебе права обсуждать мои приказы, брат.
+		AI_Output(self,other,"DIA_Pyrokar_FOUNDINNOSEYE_was_vatras_11_01");	//The privilege of the robe does not authorize you to question my instructions, Brother.
 	};
-	AI_Output(self,other,"DIA_Pyrokar_FOUNDINNOSEYE_was_vatras_11_02");	//Ватрас - слуга Аданоса. Только знания магов Воды могут принести нам прояснение в этот мрачный час.
-	AI_Output(self,other,"DIA_Pyrokar_FOUNDINNOSEYE_was_vatras_11_03");	//Это все, что тебе нужно знать.
+	AI_Output(self,other,"DIA_Pyrokar_FOUNDINNOSEYE_was_vatras_11_02");	//Vatras is a servant of Adanos. The knowledge of the Water Mages alone will bring us clarity in this dark hour.
+	AI_Output(self,other,"DIA_Pyrokar_FOUNDINNOSEYE_was_vatras_11_03");	//That is all you need to know.
 };
 
 func void DIA_Pyrokar_FOUNDINNOSEYE_sonnenkreis()
 {
-	AI_Output(other,self,"DIA_Pyrokar_FOUNDINNOSEYE_sonnenkreis_15_00");	//Что такое Круг Солнца?
-	AI_Output(self,other,"DIA_Pyrokar_FOUNDINNOSEYE_sonnenkreis_11_01");	//Каждый год все маги и послушники монастыря отправляются к этому месту во время солнцестояния, чтобы отметить начало нового цикла.
-	AI_Output(self,other,"DIA_Pyrokar_FOUNDINNOSEYE_sonnenkreis_11_02");	//Это место наполняется безмерной силой солнца.
-	AI_Output(self,other,"DIA_Pyrokar_FOUNDINNOSEYE_sonnenkreis_11_03");	//У меня никогда даже мысль такая не появлялась, что эту силу можно обратить. И все же это произошло.
+	AI_Output(other,self,"DIA_Pyrokar_FOUNDINNOSEYE_sonnenkreis_15_00");	//What is the Circle of the Sun?
+	AI_Output(self,other,"DIA_Pyrokar_FOUNDINNOSEYE_sonnenkreis_11_01");	//Every year, all the magicians and novices of the monastery travel to this place at the time of the solstice to mark the beginning of a new cycle.
+	AI_Output(self,other,"DIA_Pyrokar_FOUNDINNOSEYE_sonnenkreis_11_02");	//The place is filled with the immeasurable power of the sun.
+	AI_Output(self,other,"DIA_Pyrokar_FOUNDINNOSEYE_sonnenkreis_11_03");	//Never have I entertained the slightest notion that its power could be reversed. And yet that is what happened.
 };
 
 func void DIA_Pyrokar_FOUNDINNOSEYE_weiter()
@@ -1373,7 +1373,7 @@ instance DIA_Pyrokar_SPOKETOVATRAS(C_Info)
 	nr = 30;
 	condition = DIA_Pyrokar_SPOKETOVATRAS_Condition;
 	information = DIA_Pyrokar_SPOKETOVATRAS_Info;
-	description = "Я говорил с Ватрасом.";
+	description = "I have talked to Vatras.";
 };
 
 
@@ -1387,17 +1387,17 @@ func int DIA_Pyrokar_SPOKETOVATRAS_Condition()
 
 func void DIA_Pyrokar_SPOKETOVATRAS_Info()
 {
-	AI_Output(other,self,"DIA_Pyrokar_SPOKETOVATRAS_15_00");	//Я говорил с Ватрасом.
-	AI_Output(self,other,"DIA_Pyrokar_SPOKETOVATRAS_11_01");	//Ах, хорошо. Где он?
-	AI_Output(other,self,"DIA_Pyrokar_SPOKETOVATRAS_15_02");	//Он готовит ритуал в Круге Солнца, чтобы исцелить Глаз Инноса.
-	AI_Output(self,other,"DIA_Pyrokar_SPOKETOVATRAS_11_03");	//Если это правда, то, может быть, у нас все же есть надежда.
-	AI_Output(other,self,"DIA_Pyrokar_SPOKETOVATRAS_15_04");	//Ватрас хочет, чтобы Ксардас и ты помогли ему в этом.
-	AI_Output(self,other,"DIA_Pyrokar_SPOKETOVATRAS_11_05");	//ЧТО? Ксардас тоже будет там? Ты ведь это не серьезно.
-	AI_Output(other,self,"DIA_Pyrokar_SPOKETOVATRAS_15_06");	//Послушай. Это не мое решение. Ватрас настаивает.
-	AI_Output(self,other,"DIA_Pyrokar_SPOKETOVATRAS_11_07");	//Всегда и всюду этот Ксардас. Я устал от этого. Ничего не может быть хуже.
-	AI_Output(self,other,"DIA_Pyrokar_SPOKETOVATRAS_11_08");	//Откуда мне знать, что этот Ксардас не в союзе с нашим врагом?
-	AI_Output(self,other,"DIA_Pyrokar_SPOKETOVATRAS_11_09");	//Я не могу доверять Ксардасу. И не важно, что мы так нуждаемся в нем.
-	AI_Output(self,other,"DIA_Pyrokar_SPOKETOVATRAS_11_10");	//Извини, но я не могу помочь Ватрасу при таких условиях.
+	AI_Output(other,self,"DIA_Pyrokar_SPOKETOVATRAS_15_00");	//I have talked to Vatras.
+	AI_Output(self,other,"DIA_Pyrokar_SPOKETOVATRAS_11_01");	//Ah, good. Where is he?
+	AI_Output(other,self,"DIA_Pyrokar_SPOKETOVATRAS_15_02");	//He's preparing a ritual at the Circle of the Sun in order to heal the Eye of Innos.
+	AI_Output(self,other,"DIA_Pyrokar_SPOKETOVATRAS_11_03");	//If that is true, then maybe there is hope after all.
+	AI_Output(other,self,"DIA_Pyrokar_SPOKETOVATRAS_15_04");	//Vatras wants Xardas and you to help him with that.
+	AI_Output(self,other,"DIA_Pyrokar_SPOKETOVATRAS_11_05");	//WHAT? Xardas will be there, too? You cannot be serious.
+	AI_Output(other,self,"DIA_Pyrokar_SPOKETOVATRAS_15_06");	//Hey. This wasn't my decision. Vatras insists.
+	AI_Output(self,other,"DIA_Pyrokar_SPOKETOVATRAS_11_07");	//It is always that Xardas. I am tired of it. Things could hardly get any worse.
+	AI_Output(self,other,"DIA_Pyrokar_SPOKETOVATRAS_11_08");	//So how do I know that Xardas is not in league with the enemy?
+	AI_Output(self,other,"DIA_Pyrokar_SPOKETOVATRAS_11_09");	//I cannot trust Xardas, no matter how much we may need him.
+	AI_Output(self,other,"DIA_Pyrokar_SPOKETOVATRAS_11_10");	//I am sorry, but I cannot help Vatras under these circumstances.
 	B_GivePlayerXP(XP_AmbientKap3);
 };
 
@@ -1408,7 +1408,7 @@ instance DIA_Pyrokar_XARDASVERTRAUEN(C_Info)
 	nr = 30;
 	condition = DIA_Pyrokar_XARDASVERTRAUEN_Condition;
 	information = DIA_Pyrokar_XARDASVERTRAUEN_Info;
-	description = "Без тебя ничего не получится. Ватрас не сможет провести этот ритуал.";
+	description = "It can't be done without you ...";
 };
 
 
@@ -1422,13 +1422,13 @@ func int DIA_Pyrokar_XARDASVERTRAUEN_Condition()
 
 func void DIA_Pyrokar_XARDASVERTRAUEN_Info()
 {
-	AI_Output(other,self,"DIA_Pyrokar_XARDASVERTRAUEN_15_00");	//Без тебя ничего не получится. Ватрас не сможет провести этот ритуал.
-	AI_Output(other,self,"DIA_Pyrokar_XARDASVERTRAUEN_15_01");	//Ты должен довериться Ксардасу.
-	AI_Output(self,other,"DIA_Pyrokar_XARDASVERTRAUEN_11_02");	//Я ничего не могу поделать, ты слышишь? У меня нет ни малейшего доказательства, что Ксардас не работает против нас. Я не могу сделать это.
-	AI_Output(other,self,"DIA_Pyrokar_XARDASVERTRAUEN_15_03");	//А что, если я принесу тебе доказательство?
-	AI_Output(self,other,"DIA_Pyrokar_XARDASVERTRAUEN_11_04");	//Боюсь, это невозможно. Это должно быть что-то, что действительно потрясет меня.
-	AI_Output(self,other,"DIA_Pyrokar_XARDASVERTRAUEN_11_05");	//Что касается Ксардаса, то у меня большие сомнения насчет того, что он вообще может произвести на меня впечатление.
-	B_LogEntry(TOPIC_INNOSEYE,"Пирокара прямо в дрожь бросает, когда он слышит о Ксардасе. Я должен обсудить с Ксардасом, как заставить Пирокара принять участие в ритуале в Круге Солнца.");
+	AI_Output(other,self,"DIA_Pyrokar_XARDASVERTRAUEN_15_00");	//It can't be done without you. Vatras wouldn't be able to perform the ritual otherwise.
+	AI_Output(other,self,"DIA_Pyrokar_XARDASVERTRAUEN_15_01");	//You will have to trust Xardas.
+	AI_Output(self,other,"DIA_Pyrokar_XARDASVERTRAUEN_11_02");	//There is nothing that I have to do, you hear? I do not have the slightest proof that Xardas is not working against us. I cannot do this.
+	AI_Output(other,self,"DIA_Pyrokar_XARDASVERTRAUEN_15_03");	//What if I could bring you some proof?
+	AI_Output(self,other,"DIA_Pyrokar_XARDASVERTRAUEN_11_04");	//That is impossible, I fear. It would really have to impress me.
+	AI_Output(self,other,"DIA_Pyrokar_XARDASVERTRAUEN_11_05");	//As far as Xardas is concerned, I have my doubts whether he can still impress me at all.
+	B_LogEntry(TOPIC_INNOSEYE,"Pyrokar has finally agreed to go to the Circle of the Sun.");
 	Pyrokar_DeniesInnosEyeRitual = TRUE;
 };
 
@@ -1439,7 +1439,7 @@ instance DIA_Pyrokar_BUCHZURUECK(C_Info)
 	nr = 30;
 	condition = DIA_Pyrokar_BUCHZURUECK_Condition;
 	information = DIA_Pyrokar_BUCHZURUECK_Info;
-	description = "Я принес эту книгу от Ксардаса.";
+	description = "I brought this book from Xardas.";
 };
 
 
@@ -1456,20 +1456,20 @@ func int DIA_Pyrokar_BUCHZURUECK_Condition()
 
 func void DIA_Pyrokar_BUCHZURUECK_Info()
 {
-	AI_Output(other,self,"DIA_Pyrokar_BUCHZURUECK_15_00");	//Я принес эту книгу от Ксардаса.
-	AI_Output(other,self,"DIA_Pyrokar_BUCHZURUECK_15_01");	//Это знак его доверия.
-	AI_Output(self,other,"DIA_Pyrokar_BUCHZURUECK_11_02");	//Покажи.
+	AI_Output(other,self,"DIA_Pyrokar_BUCHZURUECK_15_00");	//I brought this book from Xardas.
+	AI_Output(other,self,"DIA_Pyrokar_BUCHZURUECK_15_01");	//It's a token of his trust.
+	AI_Output(self,other,"DIA_Pyrokar_BUCHZURUECK_11_02");	//Show me.
 	B_GiveInvItems(other,self,ItWr_XardasBookForPyrokar_MIS,1);
 	Npc_RemoveInvItem(self,ItWr_XardasBookForPyrokar_MIS);
-	AI_Output(self,other,"DIA_Pyrokar_BUCHZURUECK_11_03");	//(пораженно) Но это невероятно! Ты имеешь хоть малейшее представление о том, что ты только что дал мне?
-	AI_Output(other,self,"DIA_Pyrokar_BUCHZURUECK_15_04");	//Ээээ. Нет.
-	AI_Output(self,other,"DIA_Pyrokar_BUCHZURUECK_11_05");	//(сердито) Это древний, давно потерянный том из давно прошедших дней.
-	AI_Output(self,other,"DIA_Pyrokar_BUCHZURUECK_11_06");	//Мы все думали, что он утерян навсегда, и теперь я узнаю, что Ксардас все это время знал, что сталось с ним.
-	AI_Output(other,self,"DIA_Pyrokar_BUCHZURUECK_15_07");	//Так ты будешь присутствовать на ритуале?
-	AI_Output(self,other,"DIA_Pyrokar_BUCHZURUECK_11_08");	//Да, я отправляюсь в Круг Солнца, но, конечно, не потому, что я убедился в добрых намерениях Ксардаса.
-	AI_Output(self,other,"DIA_Pyrokar_BUCHZURUECK_11_09");	//На самом деле, я собираюсь заставить этого шакала объяснить, где он прятал эту книгу столько долгих лет. На этот раз он, определенно, зашел слишком далеко.
-	AI_Output(self,other,"DIA_Pyrokar_BUCHZURUECK_11_10");	//Увидимся в Круге Солнца.
-	B_LogEntry(TOPIC_INNOSEYE,"Пирокар наконец согласился отправиться к Кругу Солнца.");
+	AI_Output(self,other,"DIA_Pyrokar_BUCHZURUECK_11_03");	//(amazed) But this is incredible. Do you have even the slightest notion what it is that you just gave me?
+	AI_Output(other,self,"DIA_Pyrokar_BUCHZURUECK_15_04");	//Ehm. No.
+	AI_Output(self,other,"DIA_Pyrokar_BUCHZURUECK_11_05");	//(irritated) This is an ancient, long-lost tome from days gone by.
+	AI_Output(self,other,"DIA_Pyrokar_BUCHZURUECK_11_06");	//We all thought that it was lost for good, and now I learn that Xardas knew all along what had become of it.
+	AI_Output(other,self,"DIA_Pyrokar_BUCHZURUECK_15_07");	//So will you be there for the ritual?
+	AI_Output(self,other,"DIA_Pyrokar_BUCHZURUECK_11_08");	//Yes, I shall depart for the Circle of the Sun, but certainly not because I am convinced of Xardas' good intentions.
+	AI_Output(self,other,"DIA_Pyrokar_BUCHZURUECK_11_09");	//In fact, I am going to make this jackal explain where he has kept the book hidden for so many years. He has definitely gone too far this time.
+	AI_Output(self,other,"DIA_Pyrokar_BUCHZURUECK_11_10");	//I shall see you at the Circle of the Sun.
+	B_LogEntry(TOPIC_INNOSEYE,"Pyrokar has finally agreed to go to the Circle of the Sun.");
 	Pyrokar_GoesToRitualInnosEye = TRUE;
 	if(C_BodyStateContains(self,BS_SIT))
 	{
@@ -1487,7 +1487,7 @@ instance DIA_Pyrokar_PRERITUAL(C_Info)
 	condition = DIA_Pyrokar_PRERITUAL_Condition;
 	information = DIA_Pyrokar_PRERITUAL_Info;
 	permanent = TRUE;
-	description = "Ты думаешь, вы сможете восстановить Глаз?";
+	description = "Do you think you can patch up the Eye again?";
 };
 
 
@@ -1501,8 +1501,8 @@ func int DIA_Pyrokar_PRERITUAL_Condition()
 
 func void DIA_Pyrokar_PRERITUAL_Info()
 {
-	AI_Output(other,self,"DIA_Pyrokar_PRERITUAL_15_00");	//Ты думаешь, вы сможете восстановить Глаз?
-	AI_Output(self,other,"DIA_Pyrokar_PRERITUAL_11_01");	//Трудно сказать. Поживем - увидим.
+	AI_Output(other,self,"DIA_Pyrokar_PRERITUAL_15_00");	//Do you think you can patch the Eye up again?
+	AI_Output(self,other,"DIA_Pyrokar_PRERITUAL_11_01");	//Hard to say. Let us wait and see.
 };
 
 
@@ -1512,7 +1512,7 @@ instance DIA_Pyrokar_AUGEGEHEILT(C_Info)
 	nr = 30;
 	condition = DIA_Pyrokar_AUGEGEHEILT_Condition;
 	information = DIA_Pyrokar_AUGEGEHEILT_Info;
-	description = "Вы сделали это. Глаз Инноса исцелен.";
+	description = "You did it. The Eye of Innos is healed.";
 };
 
 
@@ -1526,14 +1526,14 @@ func int DIA_Pyrokar_AUGEGEHEILT_Condition()
 
 func void DIA_Pyrokar_AUGEGEHEILT_Info()
 {
-	AI_Output(other,self,"DIA_Pyrokar_AUGEGEHEILT_15_00");	//Вы сделали это. Глаз Инноса исцелен.
-	AI_Output(self,other,"DIA_Pyrokar_AUGEGEHEILT_11_01");	//Я почти не верил, что это возможно.
+	AI_Output(other,self,"DIA_Pyrokar_AUGEGEHEILT_15_00");	//You did it. The Eye of Innos is healed.
+	AI_Output(self,other,"DIA_Pyrokar_AUGEGEHEILT_11_01");	//I would hardly have believed it possible.
 	if(other.guild == GIL_KDF)
 	{
-		AI_Output(other,self,"DIA_Pyrokar_AUGEGEHEILT_15_02");	//Да, Мастер.
-		AI_Output(self,other,"DIA_Pyrokar_AUGEGEHEILT_11_03");	//Ты уже неоднократно доказал, что готов к вступлению в Высший Орден Магов Огня.
-		AI_Output(self,other,"DIA_Pyrokar_AUGEGEHEILT_11_04");	//С этого дня ты являешься членом Совета и будешь представлять наш Орден по всему свету. Теперь ты один из высших Магов Огня.
-		AI_Output(self,other,"DIA_Pyrokar_AUGEGEHEILT_11_05");	//Носи эту священную робу с достоинством и неси в мир порядок, честь и славу, брат мой.
+		AI_Output(other,self,"DIA_Pyrokar_AUGEGEHEILT_15_02");	//Yes, Master.
+		AI_Output(self,other,"DIA_Pyrokar_AUGEGEHEILT_11_03");	//You have proven many times over that you are ready for the High Order of the Fire Magicians.
+		AI_Output(self,other,"DIA_Pyrokar_AUGEGEHEILT_11_04");	//As of today, you are a member of the Council and will represent our order in the world. You are now one of the high Fire Magicians.
+		AI_Output(self,other,"DIA_Pyrokar_AUGEGEHEILT_11_05");	//Wear the high robe with dignity and bring the order honor and wealth, my brother.
 		B_GiveArmor(ITAR_KDF_H);
 	};
 };
@@ -1545,7 +1545,7 @@ instance DIA_Pyrokar_KAP3_READY(C_Info)
 	nr = 30;
 	condition = DIA_Pyrokar_KAP3_READY_Condition;
 	information = DIA_Pyrokar_KAP3_READY_Info;
-	description = "Что мне остается сделать здесь?";
+	description = "What remains to be done here?";
 };
 
 
@@ -1559,20 +1559,20 @@ func int DIA_Pyrokar_KAP3_READY_Condition()
 
 func void DIA_Pyrokar_KAP3_READY_Info()
 {
-	AI_Output(other,self,"DIA_Pyrokar_KAP3_READY_15_00");	//Что мне остается сделать здесь?
-	AI_Output(self,other,"DIA_Pyrokar_KAP3_READY_11_01");	//Не трать свое время на тривиальные вещи. Иди и уничтожь драконов. Вот, возьми Глаз.
+	AI_Output(other,self,"DIA_Pyrokar_KAP3_READY_15_00");	//What remains for me to do here?
+	AI_Output(self,other,"DIA_Pyrokar_KAP3_READY_11_01");	//Do not waste your time on trivial things. Go and vanquish the dragons. Here, take the Eye.
 	CreateInvItems(self,ItMi_InnosEye_MIS,1);
 	B_GiveInvItems(self,other,ItMi_InnosEye_MIS,1);
-	AI_Output(self,other,"DIA_Pyrokar_KAP3_READY_11_02");	//Помни, что тебе нужно сначала поговорить с драконом, прежде чем ты сможешь атаковать его.
-	AI_Output(self,other,"DIA_Pyrokar_Add_11_01");	//Сила Глаза заставит драконов говорить с тобой, и говорить правду.
-	AI_Output(self,other,"DIA_Pyrokar_Add_11_02");	//Кроме того, он даст защиту от их атак.
-	AI_Output(self,other,"DIA_Pyrokar_KAP3_READY_11_05");	//Однако, его сила не вечна. Тебе придется снова пополнять его магической энергией.
-	AI_Output(self,other,"DIA_Pyrokar_KAP3_READY_11_06");	//Для этого тебе понадобится эссенция из сердца дракона, которую нужно объединить с Глазом на алхимическом столе.
-	AI_Output(self,other,"DIA_Pyrokar_KAP3_READY_11_07");	//Только тогда ты сможешь приблизиться к очередному дракону.
-	AI_Output(other,self,"DIA_Pyrokar_KAP3_READY_15_08");	//Спасибо. Я запомню это.
+	AI_Output(self,other,"DIA_Pyrokar_KAP3_READY_11_02");	//Bear in mind that you need to talk to a dragon first before you can attack it.
+	AI_Output(self,other,"DIA_Pyrokar_Add_11_01");	//The power of the Eye will force the dragons to speak to you and tell the truth.
+	AI_Output(self,other,"DIA_Pyrokar_Add_11_02");	//Furthermore, it offers protection against their attacks when you wear it.
+	AI_Output(self,other,"DIA_Pyrokar_KAP3_READY_11_05");	//However, its power does not last. You will have to fill it up again with magical energy.
+	AI_Output(self,other,"DIA_Pyrokar_KAP3_READY_11_06");	//To do that, you need the essence of a dragon's heart which you join with the Eye at an alchemist's bench.
+	AI_Output(self,other,"DIA_Pyrokar_KAP3_READY_11_07");	//Only then can you dare face another dragon.
+	AI_Output(other,self,"DIA_Pyrokar_KAP3_READY_15_08");	//Thanks. I'll remember that.
 	PLAYER_TALENT_ALCHEMY[CHARGE_Innoseye] = TRUE;
 	PrintScreen(PRINT_LearnAlchemyInnosEye,-1,-1,FONT_Screen,2);
-	AI_Output(self,other,"DIA_Pyrokar_KAP3_READY_11_09");	//Теперь у тебя есть все необходимое. Иди же. У тебя не так много времени.
+	AI_Output(self,other,"DIA_Pyrokar_KAP3_READY_11_09");	//You now have everything you need. Go, then. You do not have much time left.
 	TOPIC_END_INNOSEYE = TRUE;
 	B_GivePlayerXP(XP_AmbientKap3);
 	if(!Npc_IsDead(Gorax))
@@ -1582,7 +1582,7 @@ func void DIA_Pyrokar_KAP3_READY_Info()
 	B_StartOtherRoutine(Dar,"START");
 	Log_CreateTopic(TOPIC_DRACHENJAGD,LOG_MISSION);
 	Log_SetTopicStatus(TOPIC_DRACHENJAGD,LOG_RUNNING);
-	B_LogEntry(TOPIC_DRACHENJAGD,"Теперь я готов к встрече с драконами. Глаз Инноса поможет мне уничтожить их. Но прежде чем вступать в битву с драконами, я должен не забыть надеть его. Я должен поговорить с драконами, прежде чем начинать сражение. Проблема состоит в том, что Глаз теряет свою силу каждый раз, когда я разговариваю с одним из них. Чтобы восстановить силу этого амулета, мне необходимо сердце дракона и пустая мензурка. Я должен объединить ослабленный камень и экстракт из драконьего сердца на алхимическом столе, прежде чем противостоять другому дракону.");
+	B_LogEntry(TOPIC_DRACHENJAGD,"I am now ready to face the dragons. The Eye of Innos will aid me to destroy them. But I must not forget to wear it when entering into battle with the beasts. I must speak to the dragons before I stand a chance against them. The trouble is that the Eye loses power every time I speak to one of them. I need the heart of a dragon and an empty laboratory flask to bring the weakened stone of the amulet and the extract of a dragon's heart together on an alchemist's bench before facing another dragon.");
 	MIS_ReadyforChapter4 = TRUE;
 	STORYPOINT[SP_C3_P3] = TRUE;
 	CurrentStoryPoint = SP_C3_P3;
@@ -1598,7 +1598,7 @@ instance DIA_Pyrokar_BUCHDERBESSENEN(C_Info)
 	nr = 39;
 	condition = DIA_Pyrokar_BUCHDERBESSENEN_Condition;
 	information = DIA_Pyrokar_BUCHDERBESSENEN_Info;
-	description = "Я нашел странный альманах.";
+	description = "I have found a strange almanac.";
 };
 
 
@@ -1615,37 +1615,37 @@ func int DIA_Pyrokar_BUCHDERBESSENEN_Condition()
 
 func void DIA_Pyrokar_BUCHDERBESSENEN_Info()
 {
-	AI_Output(other,self,"DIA_Pyrokar_BUCHDERBESSENEN_15_00");	//Я нашел странный альманах.
-	AI_Output(self,other,"DIA_Pyrokar_BUCHDERBESSENEN_11_01");	//Да? Что это за альманах?
-	AI_Output(other,self,"DIA_Pyrokar_BUCHDERBESSENEN_15_02");	//Я не уверен. Я думал, ты можешь знать, что делать с ним.
+	AI_Output(other,self,"DIA_Pyrokar_BUCHDERBESSENEN_15_00");	//I have found a strange almanac.
+	AI_Output(self,other,"DIA_Pyrokar_BUCHDERBESSENEN_11_01");	//Really? What kind of an almanac is that?
+	AI_Output(other,self,"DIA_Pyrokar_BUCHDERBESSENEN_15_02");	//I'm not sure. I thought you would know what to do with it.
 	B_GiveInvItems(other,self,ItWr_DementorObsessionBook_MIS,1);
-	AI_Output(self,other,"DIA_Pyrokar_BUCHDERBESSENEN_11_03");	//Воистину, это очень тревожный знак. Я рад, что ты принес его мне. Это было мудро.
+	AI_Output(self,other,"DIA_Pyrokar_BUCHDERBESSENEN_11_03");	//Forsooth, that is very disquieting. I am glad that you brought it to me. That was very wise.
 	B_GivePlayerXP(XP_Ambient);
 	if(other.guild == GIL_KDF)
 	{
 		AlmanachCounter += 1;
-		AI_Output(self,other,"DIA_Pyrokar_BUCHDERBESSENEN_11_04");	//Я полагаю, что она не единственная. Иди и найди еще эти книги проклятия.
-		AI_Output(self,other,"DIA_Pyrokar_BUCHDERBESSENEN_11_05");	//Я подозреваю, что это инструмент Ищущих.
-		AI_Output(self,other,"DIA_Pyrokar_BUCHDERBESSENEN_11_06");	//Они используют его, чтобы контролировать потерянные души своих жертв.
-		AI_Output(self,other,"DIA_Pyrokar_BUCHDERBESSENEN_11_07");	//Они, очевидно, записывают имена тех, кем они планируют овладеть, в эти книги.
-		AI_Output(self,other,"DIA_Pyrokar_BUCHDERBESSENEN_11_08");	//Послушай. Я дам тебе это магическое письмо. Оно покажет тебе имена, записанные в этих книгах.
+		AI_Output(self,other,"DIA_Pyrokar_BUCHDERBESSENEN_11_04");	//I assume that there are more of these. Go and find more of these books of damnation.
+		AI_Output(self,other,"DIA_Pyrokar_BUCHDERBESSENEN_11_05");	//I suspect that it is an instrument of the Seekers' power.
+		AI_Output(self,other,"DIA_Pyrokar_BUCHDERBESSENEN_11_06");	//They use it to control the lost souls of their victims.
+		AI_Output(self,other,"DIA_Pyrokar_BUCHDERBESSENEN_11_07");	//They obviously write down the names of those whom they are planning to possess in these books.
+		AI_Output(self,other,"DIA_Pyrokar_BUCHDERBESSENEN_11_08");	//Listen. I am giving you this magical letter. It will show you the names which are written in the books.
 		CreateInvItems(self,ItWr_PyrokarsObsessionList,1);
 		B_GiveInvItems(self,other,ItWr_PyrokarsObsessionList,1);
-		AI_Output(self,other,"DIA_Pyrokar_BUCHDERBESSENEN_11_09");	//Найди этих жертв и принеси мне их книги. Я избавлюсь от них.
+		AI_Output(self,other,"DIA_Pyrokar_BUCHDERBESSENEN_11_09");	//Find those victims and bring me their books. I shall dispose of them.
 		if(!Npc_IsDead(Karras))
 		{
-			AI_Output(self,other,"DIA_Pyrokar_BUCHDERBESSENEN_11_10");	//Но сначала ты должен показать хотя бы одну из них Каррасу. Может, это поможет ему в его исследованиях.
+			AI_Output(self,other,"DIA_Pyrokar_BUCHDERBESSENEN_11_10");	//But first, you ought to show at least one of them to Karras. Maybe that will help him in his studies.
 		};
-		AI_Output(self,other,"DIA_Pyrokar_BUCHDERBESSENEN_11_11");	//И не сделай ошибку, попытавшись уничтожить их самостоятельно. Ты еще не готов выдержать их силу.
-		B_LogEntry(TOPIC_DEMENTOREN,"Пирокар хочет, чтобы альманах Одержимых не принес вреда. Он дал мне список всех, кого Ищущие планируют сделать одержимыми. В этом списке Пирокара позднее могут появиться новые имена.");
+		AI_Output(self,other,"DIA_Pyrokar_BUCHDERBESSENEN_11_11");	//Do not make the mistake to try and destroy them yourself. You are not yet ready to withstand their power.
+		B_LogEntry(TOPIC_DEMENTOREN,"Pyrokar wants to render the Almanacs of the Possessed harmless. He has given me a list of all those the Seekers plan to possess. There may be more names on Pyrokar's list later on.");
 	};
-	AI_Output(self,other,"DIA_Pyrokar_BUCHDERBESSENEN_11_12");	//Не приближайся к Ищущим, иначе они овладеют тобой.
-	AI_Output(self,other,"DIA_Pyrokar_BUCHDERBESSENEN_11_13");	//Если же ты все же поймешь, что не в состоянии сопротивляться их зову, возвращайся ко мне как можно скорее.
-	AI_Output(self,other,"DIA_Pyrokar_BUCHDERBESSENEN_11_14");	//Только здесь, в монастыре, твоя душа может быть спасена.
+	AI_Output(self,other,"DIA_Pyrokar_BUCHDERBESSENEN_11_12");	//Do not get to close to the Seekers, or they will take possession of you.
+	AI_Output(self,other,"DIA_Pyrokar_BUCHDERBESSENEN_11_13");	//If you still find yourself unable to resist their call, come back to me as fast as you can.
+	AI_Output(self,other,"DIA_Pyrokar_BUCHDERBESSENEN_11_14");	//Only here in the monastery can your soul be saved.
 	if(!Npc_IsDead(Karras) && (other.guild == GIL_KDF))
 	{
-		AI_Output(other,self,"DIA_Pyrokar_BUCHDERBESSENEN_15_15");	//А от их ментальных атак нет никакой защиты?
-		AI_Output(self,other,"DIA_Pyrokar_BUCHDERBESSENEN_11_16");	//Защита возможна. Каррас может знать что-нибудь об этом.
+		AI_Output(other,self,"DIA_Pyrokar_BUCHDERBESSENEN_15_15");	//Is there no protection against their mental attacks?
+		AI_Output(self,other,"DIA_Pyrokar_BUCHDERBESSENEN_11_16");	//That is possible. Karras could know something about that.
 		Pyrokar_AskKarrasAboutDMTAmulett = TRUE;
 		Log_AddEntry(TOPIC_DEMENTOREN,"Каррас должен помочь мне найти защиту от ментальных атак Ищущих.");
 	};
@@ -1659,7 +1659,7 @@ instance DIA_Pyrokar_SCOBSESSED_KDF(C_Info)
 	condition = DIA_Pyrokar_SCOBSESSED_KDF_Condition;
 	information = DIA_Pyrokar_SCOBSESSED_KDF_Info;
 	permanent = TRUE;
-	description = "Исцели меня, Мастер, ибо я одержим.";
+	description = "Heal me, Master, for I am possessed.";
 };
 
 
@@ -1680,15 +1680,15 @@ func int DIA_Pyrokar_SCOBSESSED_KDF_Condition()
 
 func void DIA_Pyrokar_SCOBSESSED_KDF_Info()
 {
-	AI_Output(other,self,"DIA_Pyrokar_SCOBSESSED_15_00");	//Исцели меня, Мастер, ибо я одержим.
+	AI_Output(other,self,"DIA_Pyrokar_SCOBSESSED_15_00");	//Heal me, Master, for I am possessed.
 	if((C_DaysSinceEvent(Got_HealObsession_Day,2) || (Got_HealObsession_Day == 0)) && !Npc_HasItems(other,ItPo_HealObsession_MIS))
 	{
-		AI_Output(self,other,"DIA_Pyrokar_SCOBSESSED_11_01");	//Да будет так! Возьми это зелье. Оно избавит тебя от ночных кошмаров.
-		AI_Output(self,other,"DIA_Pyrokar_SCOBSESSED_11_02");	//Да избавит тебя Иннос от этой напасти.
-		AI_Output(self,other,"DIA_Pyrokar_SCOBSESSED_11_03");	//Действуй от его имени и остерегайся черного взгляда врага.
+		AI_Output(self,other,"DIA_Pyrokar_SCOBSESSED_11_01");	//So be it! Take this potion. It will relieve you of your nightmares.
+		AI_Output(self,other,"DIA_Pyrokar_SCOBSESSED_11_02");	//May the mercy of Innos be your salvation.
+		AI_Output(self,other,"DIA_Pyrokar_SCOBSESSED_11_03");	//Act on his behalf and beware of the evil eye of the enemy.
 		if(SC_ObsessionTimes > 3)
 		{
-			AI_Output(self,other,"DIA_Pyrokar_SCOBSESSED_11_04");	//Но я предостерегаю тебя - если ты будешь попадать в их сети слишком часто, может статься так, что возврата уже не будет. Всегда помни об этом.
+			AI_Output(self,other,"DIA_Pyrokar_SCOBSESSED_11_04");	//But be forewarned - if you expose yourself to their power too often, at some point there will be no turning back for you. Always remember that.
 		};
 		CreateInvItems(self,ItPo_HealObsession_MIS,2);
 		B_GiveInvItems(self,other,ItPo_HealObsession_MIS,2);
@@ -1696,7 +1696,7 @@ func void DIA_Pyrokar_SCOBSESSED_KDF_Info()
 	}
 	else
 	{
-		AI_Output(self,other,"DIA_Pyrokar_SCOBSESSED_11_07");	//Но ты только что получил исцеляющее зелье. Обратись ко мне, только если тебе действительно понадобится помощь.
+		AI_Output(self,other,"DIA_Pyrokar_SCOBSESSED_11_07");	//But you only just had your healing potion. Don't come back to me until you really need my help.
 	};
 };
 
@@ -1708,7 +1708,7 @@ instance DIA_Pyrokar_SCOBSESSED(C_Info)
 	condition = DIA_Pyrokar_SCOBSESSED_Condition;
 	information = DIA_Pyrokar_SCOBSESSED_Info;
 	permanent = TRUE;
-	description = "Я думаю, я одержим. Ты можешь исцелить меня?";
+	description = "I think I am possessed. Can you heal me?";
 };
 
 
@@ -1722,41 +1722,41 @@ func int DIA_Pyrokar_SCOBSESSED_Condition()
 
 func void DIA_Pyrokar_SCOBSESSED_Info()
 {
-	AI_Output(other,self,"DIA_Pyrokar_SCOBSESSED_15_05");	//Я думаю, я одержим. Ты можешь исцелить меня?
+	AI_Output(other,self,"DIA_Pyrokar_SCOBSESSED_15_05");	//I think I am possessed. Can you heal me?
 	if((C_DaysSinceEvent(Got_HealObsession_Day,2) || (Got_HealObsession_Day == 0)) && !Npc_HasItems(other,ItPo_HealObsession_MIS))
 	{
-		AI_Output(self,other,"DIA_Pyrokar_SCOBSESSED_11_06");	//При условии проявления твоего уважения к этому монастырю, сын мой. 300 золотых.
+		AI_Output(self,other,"DIA_Pyrokar_SCOBSESSED_11_06");	//Not without a token of your respect for this monastery, my son. 300 gold coins.
 		Info_ClearChoices(DIA_Pyrokar_SCOBSESSED);
-		Info_AddChoice(DIA_Pyrokar_SCOBSESSED,"Это слишком много.",DIA_Pyrokar_SCOBSESSED_nein);
-		Info_AddChoice(DIA_Pyrokar_SCOBSESSED,"Отлично. Вот деньги.",DIA_Pyrokar_SCOBSESSED_ok);
+		Info_AddChoice(DIA_Pyrokar_SCOBSESSED,"That's too much.",DIA_Pyrokar_SCOBSESSED_nein);
+		Info_AddChoice(DIA_Pyrokar_SCOBSESSED,"Great. Here's the money.",DIA_Pyrokar_SCOBSESSED_ok);
 	}
 	else
 	{
-		AI_Output(self,other,"DIA_Pyrokar_SCOBSESSED_11_07");	//Но ты только что получил исцеляющее зелье. Обратись ко мне, только если тебе действительно понадобится помощь.
+		AI_Output(self,other,"DIA_Pyrokar_SCOBSESSED_11_07");	//But you only just had your healing potion. Don't come back to me until you really need my help.
 	};
 };
 
 func void DIA_Pyrokar_SCOBSESSED_ok()
 {
-	AI_Output(other,self,"DIA_Pyrokar_SCOBSESSED_ok_15_00");	//Отлично. Вот деньги.
+	AI_Output(other,self,"DIA_Pyrokar_SCOBSESSED_ok_15_00");	//Great. Here's the money.
 	if(B_GiveInvItems(other,self,ItMi_Gold,300))
 	{
-		AI_Output(self,other,"DIA_Pyrokar_SCOBSESSED_ok_11_01");	//Вот, выпей это. Да избавит тебя Иннос от этой напасти.
+		AI_Output(self,other,"DIA_Pyrokar_SCOBSESSED_ok_11_01");	//Here, drink this. May the mercy of Innos be your salvation.
 		CreateInvItems(self,ItPo_HealObsession_MIS,2);
 		B_GiveInvItems(self,other,ItPo_HealObsession_MIS,2);
 		Got_HealObsession_Day = Wld_GetDay();
 	}
 	else
 	{
-		AI_Output(self,other,"DIA_Pyrokar_SCOBSESSED_ok_11_02");	//Принеси мне деньги, и я смогу помочь тебе.
+		AI_Output(self,other,"DIA_Pyrokar_SCOBSESSED_ok_11_02");	//Bring me the money, and you will be helped.
 	};
 	Info_ClearChoices(DIA_Pyrokar_SCOBSESSED);
 };
 
 func void DIA_Pyrokar_SCOBSESSED_nein()
 {
-	AI_Output(other,self,"DIA_Pyrokar_SCOBSESSED_nein_15_00");	//Это слишком много.
-	AI_Output(self,other,"DIA_Pyrokar_SCOBSESSED_11_04");	//Но я предостерегаю тебя - если ты будешь попадать в их сети слишком часто, может статься так, что возврата уже не будет. Всегда помни об этом.
+	AI_Output(other,self,"DIA_Pyrokar_SCOBSESSED_nein_15_00");	//That's too much.
+	AI_Output(self,other,"DIA_Pyrokar_SCOBSESSED_11_04");	//But be forewarned - if you expose yourself to their power too often, at some point there will be no turning back for you. Always remember that.
 	Info_ClearChoices(DIA_Pyrokar_SCOBSESSED);
 };
 
@@ -1770,7 +1770,7 @@ instance DIA_Pyrokar_AlmanachBringen(C_Info)
 	condition = DIA_Pyrokar_AlmanachBringen_Condition;
 	information = DIA_Pyrokar_AlmanachBringen_Info;
 	permanent = TRUE;
-	description = "Я могу рассказать еще кое-что об этих одержимых.";
+	description = "I can tell you even more about those possessed.";
 };
 
 
@@ -1789,38 +1789,38 @@ func void DIA_Pyrokar_AlmanachBringen_Info()
 {
 	var int AlmanachCount;
 	var int AlmanachGeld;
-	AI_Output(other,self,"DIA_Pyrokar_AlmanachBringen_15_00");	//Я могу рассказать еще кое-что об этих одержимых.
-	AI_Output(self,other,"DIA_Pyrokar_AlmanachBringen_11_01");	//Говори, брат.
+	AI_Output(other,self,"DIA_Pyrokar_AlmanachBringen_15_00");	//I can tell you even more about those possessed.
+	AI_Output(self,other,"DIA_Pyrokar_AlmanachBringen_11_01");	//Speak, Brother.
 	AlmanachCount = Npc_HasItems(other,ItWr_DementorObsessionBook_MIS);
 	if(AlmanachCount == 1)
 	{
-		AI_Output(other,self,"DIA_Pyrokar_AlmanachBringen_15_02");	//Я нашел еще один альманах.
+		AI_Output(other,self,"DIA_Pyrokar_AlmanachBringen_15_02");	//I have found another almanac.
 	}
 	else
 	{
-		AI_Output(other,self,"DIA_Pyrokar_AlmanachBringen_15_03");	//Я нашел еще несколько книг Ищущих.
+		AI_Output(other,self,"DIA_Pyrokar_AlmanachBringen_15_03");	//I've got even more books of the Seekers for you.
 	};
 	B_GiveInvItems(other,self,ItWr_DementorObsessionBook_MIS,AlmanachCount);
 	B_GivePlayerXP(AlmanachCount * XP_KDF_BringAlmanach);
 	AlmanachCounter += AlmanachCount;
 	if(AlmanachCounter <= 5)
 	{
-		AI_Output(self,other,"DIA_Pyrokar_AlmanachBringen_11_04");	//Это хорошо. Боюсь, впрочем, что это далеко не все. Продолжай поиски.
+		AI_Output(self,other,"DIA_Pyrokar_AlmanachBringen_11_04");	//That is good. I am afraid, however, that there are more of these to find. Go on searching.
 	}
 	else if(AlmanachCounter <= 8)
 	{
-		AI_Output(self,other,"DIA_Pyrokar_AlmanachBringen_11_05");	//Многие из них уже найдены. Но я не думаю, что мы изъяли их все.
+		AI_Output(self,other,"DIA_Pyrokar_AlmanachBringen_11_05");	//Many have been found already. But I do not think that we have all of them.
 	}
 	else
 	{
-		AI_Output(self,other,"DIA_Pyrokar_AlmanachBringen_11_06");	//Ты уже принес целую кучу этих вражеских книг.
-		AI_Output(self,other,"DIA_Pyrokar_AlmanachBringen_11_07");	//Я буду удивлен, если тебе удастся найти еще.
+		AI_Output(self,other,"DIA_Pyrokar_AlmanachBringen_11_06");	//You have already brought me a great number of the enemy's books.
+		AI_Output(self,other,"DIA_Pyrokar_AlmanachBringen_11_07");	//I should be surprised if they had many more in circulation.
 	};
-	AI_Output(self,other,"DIA_Pyrokar_AlmanachBringen_11_08");	//Вот, возьми. Это дар от монастыря, который поможет тебе противостоять Злу.
+	AI_Output(self,other,"DIA_Pyrokar_AlmanachBringen_11_08");	//Take this. It is a gift from the monastery which will help you when you face evil.
 	if(DIA_Pyrokar_AlmanachBringen_OneTime == FALSE)
 	{
-		AI_Output(self,other,"DIA_Pyrokar_AlmanachBringen_11_09");	//И не забывай время от времени заглядывать в мое магическое письмо.
-		AI_Output(self,other,"DIA_Pyrokar_AlmanachBringen_11_10");	//Возможно, они попытаются проделать это с другими, чьи имена пока еще не вписаны в альманахи.
+		AI_Output(self,other,"DIA_Pyrokar_AlmanachBringen_11_09");	//And remember to have a look in my magic letter once in a while.
+		AI_Output(self,other,"DIA_Pyrokar_AlmanachBringen_11_10");	//It is possible that they may try the same on others whose names were not yet found in the almanacs.
 		DIA_Pyrokar_AlmanachBringen_OneTime = TRUE;
 	};
 	AlmanachGeld = AlmanachCount * PyrokarsAlmanachOffer;
@@ -1835,7 +1835,7 @@ instance DIA_Pyrokar_DRACHENTOT(C_Info)
 	nr = 2;
 	condition = DIA_Pyrokar_DRACHENTOT_Condition;
 	information = DIA_Pyrokar_DRACHENTOT_Info;
-	description = "Все драконы мертвы.";
+	description = "All the dragons are dead.";
 };
 
 
@@ -1849,10 +1849,10 @@ func int DIA_Pyrokar_DRACHENTOT_Condition()
 
 func void DIA_Pyrokar_DRACHENTOT_Info()
 {
-	AI_Output(other,self,"DIA_Pyrokar_DRACHENTOT_15_00");	//Все драконы мертвы.
-	AI_Output(self,other,"DIA_Pyrokar_DRACHENTOT_11_01");	//Это воистину хорошие новости. Но это совершенно не меняет наше положение, которое кажется безнадежным.
-	AI_Output(self,other,"DIA_Pyrokar_DRACHENTOT_11_02");	//Ищущие все еще не ушли. Скорее наоборот. Я слышу все больше и больше сообщений о том, что за последние несколько дней их численность даже увеличилась.
-	AI_Output(self,other,"DIA_Pyrokar_DRACHENTOT_11_03");	//Уничтожение драконов нанесло врагу серьезный удар, но этого недостаточно. Нам нужно вырвать это Зло с корнем.
+	AI_Output(other,self,"DIA_Pyrokar_DRACHENTOT_15_00");	//All the dragons are dead.
+	AI_Output(self,other,"DIA_Pyrokar_DRACHENTOT_11_01");	//That is good news indeed. But it does nothing to change our situation, which seems hopeless.
+	AI_Output(self,other,"DIA_Pyrokar_DRACHENTOT_11_02");	//The Seekers still have not left. On the contrary. I hear more and more reports that, during these last few days, their numbers have even increased.
+	AI_Output(self,other,"DIA_Pyrokar_DRACHENTOT_11_03");	//Killing off the dragons has dealt the enemy a blow, but it did not suffice. We need to dig this evil out by the roots.
 };
 
 
@@ -1862,7 +1862,7 @@ instance DIA_Pyrokar_DERMEISTER(C_Info)
 	nr = 2;
 	condition = DIA_Pyrokar_DERMEISTER_Condition;
 	information = DIA_Pyrokar_DERMEISTER_Info;
-	description = "Я говорил с драконами.";
+	description = "I talked to the dragons.";
 };
 
 
@@ -1876,10 +1876,10 @@ func int DIA_Pyrokar_DERMEISTER_Condition()
 
 func void DIA_Pyrokar_DERMEISTER_Info()
 {
-	AI_Output(other,self,"DIA_Pyrokar_DERMEISTER_15_00");	//Я говорил с драконами.
-	AI_Output(self,other,"DIA_Pyrokar_DERMEISTER_11_01");	//Что они сказали?
-	AI_Output(other,self,"DIA_Pyrokar_DERMEISTER_15_02");	//Они все время говорили о силе их хозяина и о том, что он находится в Чертогах Ирдората.
-	AI_Output(self,other,"DIA_Pyrokar_DERMEISTER_11_03");	//Да пребудет с нами Иннос. Черный Храм восстановил свою силу и теперь отправляет своих приспешников в наш мир.
+	AI_Output(other,self,"DIA_Pyrokar_DERMEISTER_15_00");	//I talked to the dragons.
+	AI_Output(self,other,"DIA_Pyrokar_DERMEISTER_11_01");	//What did they say?
+	AI_Output(other,self,"DIA_Pyrokar_DERMEISTER_15_02");	//They kept talking about the power of their master, and how he settled in the Halls of Irdorath.
+	AI_Output(self,other,"DIA_Pyrokar_DERMEISTER_11_03");	//Innos be with us. The Black Temple has regained its power and is now sending its henchmen into our world.
 };
 
 
@@ -1889,7 +1889,7 @@ instance DIA_Pyrokar_WASISTIRDORATH(C_Info)
 	nr = 2;
 	condition = DIA_Pyrokar_WASISTIRDORATH_Condition;
 	information = DIA_Pyrokar_WASISTIRDORATH_Info;
-	description = "Что такое эти Чертоги Ирдората?";
+	description = "What are these halls of Irdorath?";
 };
 
 
@@ -1903,18 +1903,18 @@ func int DIA_Pyrokar_WASISTIRDORATH_Condition()
 
 func void DIA_Pyrokar_WASISTIRDORATH_Info()
 {
-	AI_Output(other,self,"DIA_Pyrokar_WASISTIRDORATH_15_00");	//Что такое эти Чертоги Ирдората?
-	AI_Output(self,other,"DIA_Pyrokar_WASISTIRDORATH_11_01");	//Восточный храм вызова бога Белиара. Всего на земле Миртаны их четыре. Но этот, вероятно, самый ужасный храм из всех.
-	AI_Output(self,other,"DIA_Pyrokar_WASISTIRDORATH_11_02");	//Около 40 лет назад северный и западный храмы этого ужасного божества были уничтожены.
-	AI_Output(self,other,"DIA_Pyrokar_WASISTIRDORATH_11_03");	//Мужественные рыцари того времени отдали все, чтобы сравнять эти величественные сооружения с землей.
-	AI_Output(self,other,"DIA_Pyrokar_WASISTIRDORATH_11_04");	//Тогда черные орды врага были бессильны против превосходящих их мужеством и числом рыцарей и паладинов.
-	AI_Output(self,other,"DIA_Pyrokar_WASISTIRDORATH_11_05");	//Было бы несложно уничтожить и оставшиеся два храма, чтобы избавить землю от Зла навсегда...
-	AI_Output(self,other,"DIA_Pyrokar_WASISTIRDORATH_11_06");	//... но после того, как пал второй храм, они просто растворились.
-	AI_Output(other,self,"DIA_Pyrokar_WASISTIRDORATH_15_07");	//(насмешливо) Растворился. Целый храм. Да, точно.
-	AI_Output(self,other,"DIA_Pyrokar_WASISTIRDORATH_11_08");	//Не смейся. Ситуация серьезная. Чертоги Ирдората действительно восстановили свою силу, и теперь врага будет победить очень трудно.
-	AI_Output(self,other,"DIA_Pyrokar_WASISTIRDORATH_11_09");	//Поэтому сначала ты должен найти этот храм, и я думаю, это будет твоя следующая и самая тяжелая задача.
-	AI_Output(other,self,"DIA_Pyrokar_WASISTIRDORATH_15_10");	//Посмотрим.
-	B_LogEntry(TOPIC_BuchHallenVonIrdorath,"Согласно Пирокару, Чертоги Ирдората - это забытый храм вызова бога Белиара. Я должен найти этот храм.");
+	AI_Output(other,self,"DIA_Pyrokar_WASISTIRDORATH_15_00");	//What are these halls of Irdorath?
+	AI_Output(self,other,"DIA_Pyrokar_WASISTIRDORATH_11_01");	//The eastern invocation temple of the god Beliar. There are four of them in the land of Myrtana. But this one is probably the most terrifying temple of all.
+	AI_Output(self,other,"DIA_Pyrokar_WASISTIRDORATH_11_02");	//About 40 years ago, the northern and western temples of this horrible deity were destroyed.
+	AI_Output(self,other,"DIA_Pyrokar_WASISTIRDORATH_11_03");	//The brave knights of that time gave their all to raze those mighty constructions to the ground.
+	AI_Output(self,other,"DIA_Pyrokar_WASISTIRDORATH_11_04");	//Back then, the black hordes of the enemy were helpless against the superior numbers and the heroic courage of the knights and paladins.
+	AI_Output(self,other,"DIA_Pyrokar_WASISTIRDORATH_11_05");	//It would have been easy to destroy the other two temples as well and rid the land of evil forever ...
+	AI_Output(self,other,"DIA_Pyrokar_WASISTIRDORATH_11_06");	//... but after the second temple fell, they simply disappeared.
+	AI_Output(other,self,"DIA_Pyrokar_WASISTIRDORATH_15_07");	//(mocking) Disappeared. An entire temple. Yeah, right.
+	AI_Output(self,other,"DIA_Pyrokar_WASISTIRDORATH_11_08");	//Do not mock me. The situation is serious. If the Halls of Irdorath have indeed regained their power, then it will not be easy to defeat the enemy.
+	AI_Output(self,other,"DIA_Pyrokar_WASISTIRDORATH_11_09");	//For that, you would have to find it first, and I think that this will be your next, and hardest, task.
+	AI_Output(other,self,"DIA_Pyrokar_WASISTIRDORATH_15_10");	//We shall see.
+	B_LogEntry(TOPIC_BuchHallenVonIrdorath,"Pyrokar doesn't know anything about the secret library. It seems only Xardas ever had access to it.");
 };
 
 
@@ -1924,7 +1924,7 @@ instance DIA_Pyrokar_BUCHIRDORATH(C_Info)
 	nr = 54;
 	condition = DIA_Pyrokar_BUCHIRDORATH_Condition;
 	information = DIA_Pyrokar_BUCHIRDORATH_Info;
-	description = "Книга Ксардаса, которую считали потерянной - где она?";
+	description = "Xardas' book which was believed to be lost - where is it?";
 };
 
 
@@ -1938,14 +1938,14 @@ func int DIA_Pyrokar_BUCHIRDORATH_Condition()
 
 func void DIA_Pyrokar_BUCHIRDORATH_Info()
 {
-	AI_Output(other,self,"DIA_Pyrokar_BUCHIRDORATH_15_00");	//Книга Ксардаса, которую считали потерянной - где она?
-	AI_Output(self,other,"DIA_Pyrokar_BUCHIRDORATH_11_01");	//Я ожидал, что ты спросишь это. Но, боюсь, она будет бесполезной для тебя.
-	AI_Output(self,other,"DIA_Pyrokar_BUCHIRDORATH_11_02");	//Она закрыта при помощи магии. Я отнес ее в один из наших подвалов, но сколько мы не пытались открыть ее - все тщетно.
-	AI_Output(self,other,"DIA_Pyrokar_BUCHIRDORATH_11_03");	//Этот проклятый Ксардас сыграл с нами грязную шутку.
-	AI_Output(other,self,"DIA_Pyrokar_BUCHIRDORATH_15_04");	//Могу я увидеть эту книгу?
-	AI_Output(self,other,"DIA_Pyrokar_BUCHIRDORATH_11_05");	//Будь моим гостем. Но я представить себе не могу, что тебе удастся преуспеть там, где потерпели поражение величайшие маги нашего монастыря.
-	AI_Output(self,other,"DIA_Pyrokar_BUCHIRDORATH_11_06");	//Но все же ты можешь попытаться, Таламон не будет препятствовать тебе.
-	B_LogEntry(TOPIC_BuchHallenVonIrdorath,"Книга Ксардаса 'ЧЕРТОГИ ИРДОРАТА' находится в нижних подвалах монастыря. Ее охраняет Таламон. Маги не смогли открыть эту книгу. Она закрыта при помощи магии и они обвиняют в этом Ксардаса.");
+	AI_Output(other,self,"DIA_Pyrokar_BUCHIRDORATH_15_00");	//Xardas' book which was believed to be lost - where is it?
+	AI_Output(self,other,"DIA_Pyrokar_BUCHIRDORATH_11_01");	//I have been expecting you would ask that. But I fear that it will be of no help to you.
+	AI_Output(self,other,"DIA_Pyrokar_BUCHIRDORATH_11_02");	//It has been magically sealed. I took it to one of our lower vaults, and even we have so far tried in vain to open it.
+	AI_Output(self,other,"DIA_Pyrokar_BUCHIRDORATH_11_03");	//That accursed Xardas has played a dirty trick on us.
+	AI_Output(other,self,"DIA_Pyrokar_BUCHIRDORATH_15_04");	//Can I see the book?
+	AI_Output(self,other,"DIA_Pyrokar_BUCHIRDORATH_11_05");	//Be my guest. I cannot imagine you being successful where the greatest masters of our monastery have failed.
+	AI_Output(self,other,"DIA_Pyrokar_BUCHIRDORATH_11_06");	//But go ahead and give it a try, Talamon is not going to stop you.
+	B_LogEntry(TOPIC_BuchHallenVonIrdorath,"Pyrokar doesn't know anything about the secret library. It seems only Xardas ever had access to it.");
 	Pyrokar_LetYouPassTalamon = TRUE;
 };
 
@@ -1956,7 +1956,7 @@ instance DIA_Pyrokar_IRDORATHBOOKOPEN(C_Info)
 	nr = 3;
 	condition = DIA_Pyrokar_IRDORATHBOOKOPEN_Condition;
 	information = DIA_Pyrokar_IRDORATHBOOKOPEN_Info;
-	description = "Я смог открыть книгу Ксардаса.";
+	description = "I've been able to open Xardas' book.";
 };
 
 
@@ -1970,29 +1970,29 @@ func int DIA_Pyrokar_IRDORATHBOOKOPEN_Condition()
 
 func void DIA_Pyrokar_IRDORATHBOOKOPEN_Info()
 {
-	AI_Output(other,self,"DIA_Pyrokar_IRDORATHBOOKOPEN_15_00");	//Я смог открыть книгу Ксардаса.
-	AI_Output(self,other,"DIA_Pyrokar_IRDORATHBOOKOPEN_11_01");	//Что?! Как у тебя это получилось? Это все сведет меня с ума!
+	AI_Output(other,self,"DIA_Pyrokar_IRDORATHBOOKOPEN_15_00");	//I've been able to open Xardas' book.
+	AI_Output(self,other,"DIA_Pyrokar_IRDORATHBOOKOPEN_11_01");	//What? How did you do that? It well-nigh drove me to despair.
 	Info_ClearChoices(DIA_Pyrokar_IRDORATHBOOKOPEN);
-	Info_AddChoice(DIA_Pyrokar_IRDORATHBOOKOPEN,"Ксардас рассказал мне секрет.",DIA_Pyrokar_IRDORATHBOOKOPEN_Xardas);
-	Info_AddChoice(DIA_Pyrokar_IRDORATHBOOKOPEN,"Просто слепая удача, я думаю.",DIA_Pyrokar_IRDORATHBOOKOPEN_glueck);
+	Info_AddChoice(DIA_Pyrokar_IRDORATHBOOKOPEN,"Xardas told me the trick.",DIA_Pyrokar_IRDORATHBOOKOPEN_Xardas);
+	Info_AddChoice(DIA_Pyrokar_IRDORATHBOOKOPEN,"Just dumb luck, I suppose.",DIA_Pyrokar_IRDORATHBOOKOPEN_glueck);
 };
 
 func void DIA_Pyrokar_IRDORATHBOOKOPEN_glueck()
 {
-	AI_Output(other,self,"DIA_Pyrokar_IRDORATHBOOKOPEN_glueck_15_00");	//Просто слепая удача, я думаю.
-	AI_Output(self,other,"DIA_Pyrokar_IRDORATHBOOKOPEN_glueck_11_01");	//Не говори чепухи. Удача!
-	AI_Output(self,other,"DIA_Pyrokar_IRDORATHBOOKOPEN_glueck_11_02");	//Если даже я не смог открыть эту книгу, а затем приходит кто-то вроде тебя и играючи открывает ее...
-	AI_Output(self,other,"DIA_Pyrokar_IRDORATHBOOKOPEN_glueck_11_03");	//... это наводит меня на грустные размышления...
-	AI_Output(self,other,"DIA_Pyrokar_IRDORATHBOOKOPEN_glueck_11_04");	//Ладно. Так как ты, очевидно, единственный, кто смог открыть эту книгу, то я, пожалуй, позволю тебе держать ее у себя. По крайней мере, пока мы не разрешили этот кризис.
+	AI_Output(other,self,"DIA_Pyrokar_IRDORATHBOOKOPEN_glueck_15_00");	//Just dumb luck, I suppose.
+	AI_Output(self,other,"DIA_Pyrokar_IRDORATHBOOKOPEN_glueck_11_01");	//Don't talk nonsense. Luck!
+	AI_Output(self,other,"DIA_Pyrokar_IRDORATHBOOKOPEN_glueck_11_02");	//When not even I succeed in opening the book, and then someone like you comes waltzing in...
+	AI_Output(self,other,"DIA_Pyrokar_IRDORATHBOOKOPEN_glueck_11_03");	//... that gives me something to ponder about.
+	AI_Output(self,other,"DIA_Pyrokar_IRDORATHBOOKOPEN_glueck_11_04");	//Anyway. Since you were obviously the only one who was able to open the book, then may it be granted unto you to carry it. At least until we have weathered this crisis.
 	B_GivePlayerXP(XP_AmbientKap5);
 	Info_ClearChoices(DIA_Pyrokar_IRDORATHBOOKOPEN);
 };
 
 func void DIA_Pyrokar_IRDORATHBOOKOPEN_Xardas()
 {
-	AI_Output(other,self,"DIA_Pyrokar_IRDORATHBOOKOPEN_Xardas_15_00");	//Ксардас рассказал мне секрет.
-	AI_Output(self,other,"DIA_Pyrokar_IRDORATHBOOKOPEN_Xardas_11_01");	//Ах, вот оно что. Как интересно. Мне остается только надеяться, что пагубное влияние Ксардаса не отравит твою душу.
-	AI_Output(self,other,"DIA_Pyrokar_IRDORATHBOOKOPEN_Xardas_11_02");	//Я предостерегаю тебя. Не поддавайся на уловки этого старого дьявола. Ты можешь пожалеть об этом.
+	AI_Output(other,self,"DIA_Pyrokar_IRDORATHBOOKOPEN_Xardas_15_00");	//Xardas told me the trick.
+	AI_Output(self,other,"DIA_Pyrokar_IRDORATHBOOKOPEN_Xardas_11_01");	//Ah, is that it. How interesting. I can only hope for you that Xardas' bad influence is not going to spoil you.
+	AI_Output(self,other,"DIA_Pyrokar_IRDORATHBOOKOPEN_Xardas_11_02");	//I am warning you. Do not fall for the tricks of that old devil. You might come to regret it.
 	B_GivePlayerXP(XP_AmbientKap5);
 	Info_ClearChoices(DIA_Pyrokar_IRDORATHBOOKOPEN);
 };
@@ -2004,7 +2004,7 @@ instance DIA_Pyrokar_GEHEIMEBIBLIOTHEK(C_Info)
 	nr = 3;
 	condition = DIA_Pyrokar_GEHEIMEBIBLIOTHEK_Condition;
 	information = DIA_Pyrokar_GEHEIMEBIBLIOTHEK_Info;
-	description = "В этой книге упоминается секретная библиотека.";
+	description = "The book mentions a secret library.";
 };
 
 
@@ -2018,12 +2018,12 @@ func int DIA_Pyrokar_GEHEIMEBIBLIOTHEK_Condition()
 
 func void DIA_Pyrokar_GEHEIMEBIBLIOTHEK_Info()
 {
-	AI_Output(other,self,"DIA_Pyrokar_GEHEIMEBIBLIOTHEK_15_00");	//В этой книге упоминается секретная библиотека.
-	AI_Output(self,other,"DIA_Pyrokar_GEHEIMEBIBLIOTHEK_11_01");	//О чем это ты?
-	AI_Output(other,self,"DIA_Pyrokar_GEHEIMEBIBLIOTHEK_15_02");	//О библиотеке, находящейся под этими стенами. Тебе это ни о чем не говорит?
-	AI_Output(self,other,"DIA_Pyrokar_GEHEIMEBIBLIOTHEK_11_03");	//Нет. Где эта библиотека должна быть, ты сказал?
-	AI_Output(other,self,"DIA_Pyrokar_GEHEIMEBIBLIOTHEK_15_04");	//Понятно. Ты ничего не знаешь о ней. Ммм.
-	B_LogEntry(TOPIC_BuchHallenVonIrdorath,"Пирокар ничего не знает о тайной библиотеке. Похоже, только Ксардас бывал в ней.");
+	AI_Output(other,self,"DIA_Pyrokar_GEHEIMEBIBLIOTHEK_15_00");	//The book mentions a secret library.
+	AI_Output(self,other,"DIA_Pyrokar_GEHEIMEBIBLIOTHEK_11_01");	//Whatever are you talking about?
+	AI_Output(other,self,"DIA_Pyrokar_GEHEIMEBIBLIOTHEK_15_02");	//A library beneath these walls here. Does that ring a bell?
+	AI_Output(self,other,"DIA_Pyrokar_GEHEIMEBIBLIOTHEK_11_03");	//No. Where is that library supposed to be, did you say?
+	AI_Output(other,self,"DIA_Pyrokar_GEHEIMEBIBLIOTHEK_15_04");	//I see. You have no idea. Mmh.
+	B_LogEntry(TOPIC_BuchHallenVonIrdorath,"Pyrokar doesn't know anything about the secret library. It seems only Xardas ever had access to it.");
 };
 
 
@@ -2033,7 +2033,7 @@ instance DIA_Pyrokar_SCKNOWSWAYTOIRDORATH(C_Info)
 	nr = 2;
 	condition = DIA_Pyrokar_SCKNOWSWAYTOIRDORATH_Condition;
 	information = DIA_Pyrokar_SCKNOWSWAYTOIRDORATH_Info;
-	description = "Я знаю, где нужно искать Чертоги Ирдората.";
+	description = "I know where to find the Halls of Irdorath.";
 };
 
 
@@ -2047,15 +2047,15 @@ func int DIA_Pyrokar_SCKNOWSWAYTOIRDORATH_Condition()
 
 func void DIA_Pyrokar_SCKNOWSWAYTOIRDORATH_Info()
 {
-	AI_Output(other,self,"DIA_Pyrokar_SCKNOWSWAYTOIRDORATH_15_00");	//Я знаю, где нужно искать Чертоги Ирдората.
-	AI_Output(other,self,"DIA_Pyrokar_SCKNOWSWAYTOIRDORATH_15_01");	//Этот храм находится на острове. Я нашел морскую карту, которая покажет путь.
-	AI_Output(self,other,"DIA_Pyrokar_SCKNOWSWAYTOIRDORATH_11_02");	//Это великолепно. Тогда тебе понадобится корабль и команда, чтобы добраться до этого врага.
-	AI_Output(self,other,"DIA_Pyrokar_SCKNOWSWAYTOIRDORATH_11_03");	//Но помни, что ты должен хорошо подготовиться, если хочешь уничтожить Повелителя Ирдората.
-	AI_Output(other,self,"DIA_Pyrokar_SCKNOWSWAYTOIRDORATH_15_04");	//Где мне найти команду?
-	AI_Output(self,other,"DIA_Pyrokar_SCKNOWSWAYTOIRDORATH_11_05");	//Твоя команда должна состоять из людей, которым ты можешь доверять.
-	AI_Output(self,other,"DIA_Pyrokar_SCKNOWSWAYTOIRDORATH_11_06");	//Поговори со своими друзьями и подумай о том, кто может быть полезен тебе на этом острове.
-	AI_Output(self,other,"DIA_Pyrokar_SCKNOWSWAYTOIRDORATH_11_07");	//Тебе там, наверняка, понадобится маг. Но, к сожалению, я не могу выделить ни одного человека из монастыря.
-	AI_Output(self,other,"DIA_Pyrokar_SCKNOWSWAYTOIRDORATH_11_08");	//Тебе придется поискать мага за пределами наших стен.
+	AI_Output(other,self,"DIA_Pyrokar_SCKNOWSWAYTOIRDORATH_15_00");	//I know where to find the Halls of Irdorath.
+	AI_Output(other,self,"DIA_Pyrokar_SCKNOWSWAYTOIRDORATH_15_01");	//The temple is on an island. I've found a nautical chart which shows the way.
+	AI_Output(self,other,"DIA_Pyrokar_SCKNOWSWAYTOIRDORATH_11_02");	//That is great. Then you will need a ship and a crew in order to face the enemy.
+	AI_Output(self,other,"DIA_Pyrokar_SCKNOWSWAYTOIRDORATH_11_03");	//But remember you need to be well prepared if you want to vanquish the Master of Irdorath.
+	AI_Output(other,self,"DIA_Pyrokar_SCKNOWSWAYTOIRDORATH_15_04");	//Where can I find a crew?
+	AI_Output(self,other,"DIA_Pyrokar_SCKNOWSWAYTOIRDORATH_11_05");	//Your crew should consist of men you can trust.
+	AI_Output(self,other,"DIA_Pyrokar_SCKNOWSWAYTOIRDORATH_11_06");	//Talk to your friends and think about who could be useful to you once you are on the island.
+	AI_Output(self,other,"DIA_Pyrokar_SCKNOWSWAYTOIRDORATH_11_07");	//You are going to need a magician as well. But alas, I cannot spare a single man from the monastery.
+	AI_Output(self,other,"DIA_Pyrokar_SCKNOWSWAYTOIRDORATH_11_08");	//You will have to ask a magician who is not working within the monastery.
 };
 
 
@@ -2065,7 +2065,7 @@ instance DIA_Pyrokar_SCWILLJORGEN(C_Info)
 	nr = 59;
 	condition = DIA_Pyrokar_SCWILLJORGEN_Condition;
 	information = DIA_Pyrokar_SCWILLJORGEN_Info;
-	description = "Йорген - опытный моряк. Он мог бы помочь мне добраться до острова Ирдорат.";
+	description = "Jorgen is an experienced sailor.";
 };
 
 
@@ -2079,13 +2079,13 @@ func int DIA_Pyrokar_SCWILLJORGEN_Condition()
 
 func void DIA_Pyrokar_SCWILLJORGEN_Info()
 {
-	AI_Output(other,self,"DIA_Pyrokar_SCWILLJORGEN_15_00");	//Йорген - опытный моряк. Он мог бы помочь мне добраться до острова Ирдорат.
-	AI_Output(self,other,"DIA_Pyrokar_SCWILLJORGEN_11_01");	//Боюсь, это будет не так уж просто.
-	AI_Output(self,other,"DIA_Pyrokar_SCWILLJORGEN_11_02");	//Он попросился работать в нашем монастыре. Но он не платил вступительного взноса и не привел овцы.
-	AI_Output(self,other,"DIA_Pyrokar_SCWILLJORGEN_11_03");	//Йорген должен сначала закончить свою работу, а потом ты можешь забрать его, если пожелаешь.
-	AI_Output(other,self,"DIA_Pyrokar_SCWILLJORGEN_15_04");	//Сколько времени это займет?
-	AI_Output(self,other,"DIA_Pyrokar_SCWILLJORGEN_11_05");	//Он в первый же день съел целую гору продуктов. Этой провизии обычному послушнику хватило бы на три недели.
-	AI_Output(self,other,"DIA_Pyrokar_SCWILLJORGEN_11_06");	//Поэтому я не могу отпустить его, пока он не отработает три месяца в наших садах.
+	AI_Output(other,self,"DIA_Pyrokar_SCWILLJORGEN_15_00");	//Jorgen is an experienced sailor. He could help me get to the Isle of Irdorath.
+	AI_Output(self,other,"DIA_Pyrokar_SCWILLJORGEN_11_01");	//That will not be so easy, I fear.
+	AI_Output(self,other,"DIA_Pyrokar_SCWILLJORGEN_11_02");	//He has signed on to work for the brotherhood. He has neither paid the tribute, nor brought us a sheep.
+	AI_Output(self,other,"DIA_Pyrokar_SCWILLJORGEN_11_03");	//Jorgen must finish his work first, then you can take him if you like.
+	AI_Output(other,self,"DIA_Pyrokar_SCWILLJORGEN_15_04");	//How long will it take?
+	AI_Output(self,other,"DIA_Pyrokar_SCWILLJORGEN_11_05");	//He used up the provisions which would have lasted a novice three weeks, and all on the first day.
+	AI_Output(self,other,"DIA_Pyrokar_SCWILLJORGEN_11_06");	//So I cannot let him go before he has worked hard in our gardens for three months.
 };
 
 
@@ -2095,7 +2095,7 @@ instance DIA_Pyrokar_MACHDTFREI(C_Info)
 	nr = 59;
 	condition = DIA_Pyrokar_MACHDTFREI_Condition;
 	information = DIA_Pyrokar_MACHDTFREI_Info;
-	description = "А что можно сделать, чтобы я мог забрать Йоргена с собой прямо СЕЙЧАС?";
+	description = "What do I have to do so I can take Jorgen with me NOW?";
 };
 
 
@@ -2109,16 +2109,16 @@ func int DIA_Pyrokar_MACHDTFREI_Condition()
 
 func void DIA_Pyrokar_MACHDTFREI_Info()
 {
-	AI_Output(other,self,"DIA_Pyrokar_MACHDTFREI_15_00");	//А что можно сделать, чтобы я мог забрать Йоргена с собой прямо СЕЙЧАС?
-	AI_Output(self,other,"DIA_Pyrokar_MACHDTFREI_11_01");	//Ммм. Действительно, есть кое-что, что ты мог бы сделать для меня. Твои хорошие отношения с Ксардасом могли бы помочь тебе в этом.
-	AI_Output(self,other,"DIA_Pyrokar_MACHDTFREI_11_02");	//Мое внимание привлекло то, что последние несколько дней в его башне творятся странные вещи.
-	AI_Output(self,other,"DIA_Pyrokar_MACHDTFREI_11_03");	//Много людей слышало громкие вопли в ночи, исходящие оттуда, и видели странный свет, пляшущий над этой башней.
-	AI_Output(self,other,"DIA_Pyrokar_MACHDTFREI_11_04");	//Только этого нам еще не хватало! Иди, проверь что там происходит и прекрати это безобразие!
-	AI_Output(self,other,"DIA_Pyrokar_MACHDTFREI_11_05");	//Тогда ты сможешь забрать Йоргена.
+	AI_Output(other,self,"DIA_Pyrokar_MACHDTFREI_15_00");	//What do I have to do so I can take Jorgen with me NOW?
+	AI_Output(self,other,"DIA_Pyrokar_MACHDTFREI_11_01");	//Mmh. There is indeed one thing you could do for me. Your good rapport with Xardas could help you with that.
+	AI_Output(self,other,"DIA_Pyrokar_MACHDTFREI_11_02");	//It has come to my attention that, during these last few days, strange things have been going on in his tower.
+	AI_Output(self,other,"DIA_Pyrokar_MACHDTFREI_11_03");	//Many of the town people hear loud screams at night coming from there, and see strange lights dancing over his tower.
+	AI_Output(self,other,"DIA_Pyrokar_MACHDTFREI_11_04");	//As if we didn't have our plate full already. Go check what is going on there, and make it stop.
+	AI_Output(self,other,"DIA_Pyrokar_MACHDTFREI_11_05");	//Then you can have Jorgen.
 	MIS_PyrokarClearDemonTower = LOG_RUNNING;
 	Log_CreateTopic(TOPIC_PyrokarClearDemonTower,LOG_MISSION);
 	Log_SetTopicStatus(TOPIC_PyrokarClearDemonTower,LOG_RUNNING);
-	B_LogEntry(TOPIC_PyrokarClearDemonTower,"Странные вещи творятся с башней Ксардаса. Если я соберусь выяснить, что там происходит, я могу взять с собой Йоргена.");
+	B_LogEntry(TOPIC_PyrokarClearDemonTower,"Strange things happen in Xardas' tower. If I take care of it, I can take Jorgen with me.");
 };
 
 
@@ -2128,7 +2128,7 @@ instance DIA_Pyrokar_DTCLEARED(C_Info)
 	nr = 59;
 	condition = DIA_Pyrokar_DTCLEARED_Condition;
 	information = DIA_Pyrokar_DTCLEARED_Info;
-	description = "Башня Ксардаса больше никого не будет беспокоить.";
+	description = "The thing with Xardas' tower has resolved itself.";
 };
 
 
@@ -2145,10 +2145,10 @@ func int DIA_Pyrokar_DTCLEARED_Condition()
 
 func void DIA_Pyrokar_DTCLEARED_Info()
 {
-	AI_Output(other,self,"DIA_Pyrokar_DTCLEARED_15_00");	//Башня Ксардаса больше никого не будет беспокоить.
-	AI_Output(self,other,"DIA_Pyrokar_DTCLEARED_11_01");	//Так... Что там было? Нет, подожди, я не хочу даже знать.
-	AI_Output(self,other,"DIA_Pyrokar_DTCLEARED_11_02");	//Если Йорген тебе все еще нужен, можешь забрать его из монастыря.
-	AI_Output(self,other,"DIA_Pyrokar_DTCLEARED_11_03");	//Да хранит тебя Иннос.
+	AI_Output(other,self,"DIA_Pyrokar_DTCLEARED_15_00");	//The thing with Xardas' tower has resolved itself.
+	AI_Output(self,other,"DIA_Pyrokar_DTCLEARED_11_01");	//So what was going on ... no, wait, I do not even want to know.
+	AI_Output(self,other,"DIA_Pyrokar_DTCLEARED_11_02");	//If you still want Jorgen, then go ahead and take him on your journey.
+	AI_Output(self,other,"DIA_Pyrokar_DTCLEARED_11_03");	//May Innos protect you.
 	MIS_PyrokarClearDemonTower = LOG_SUCCESS;
 	B_GivePlayerXP(XP_PyrokarClearDemonTower);
 };
@@ -2163,7 +2163,7 @@ instance DIA_Pyrokar_AmulettofDeath(C_Info)
 	condition = DIA_Pyrokar_AmulettofDeath_Condition;
 	information = DIA_Pyrokar_AmulettofDeath_Info;
 	permanent = TRUE;
-	description = "В пророчестве упоминается священная Аура Инноса.";
+	description = "The prophesy mentions the sacred Aura of Innos.";
 };
 
 
@@ -2177,12 +2177,12 @@ func int DIA_Pyrokar_AmulettofDeath_Condition()
 
 func void DIA_Pyrokar_AmulettofDeath_Info()
 {
-	AI_Output(other,self,"DIA_Pyrokar_AmulettofDeath_15_00");	//В пророчестве упоминается священная Аура Инноса.
-	AI_Output(self,other,"DIA_Pyrokar_AmulettofDeath_11_01");	//Аура Инноса - это амулет, который могут носить только величайшие маги всех времен и народов.
+	AI_Output(other,self,"DIA_Pyrokar_AmulettofDeath_15_00");	//The prophesy mentions the sacred Aura of Innos.
+	AI_Output(self,other,"DIA_Pyrokar_AmulettofDeath_11_01");	//The Aura of Innos is an amulet which only the greatest magicians of an era are destined to wear.
 	Info_ClearChoices(DIA_Pyrokar_AmulettofDeath);
 	Info_AddChoice(DIA_Pyrokar_AmulettofDeath,Dialog_Back,DIA_Pyrokar_AmulettofDeath_Back);
-	Info_AddChoice(DIA_Pyrokar_AmulettofDeath,"Могу я взять его?",DIA_Pyrokar_AmulettofDeath_CanHaveIt);
-	Info_AddChoice(DIA_Pyrokar_AmulettofDeath,"Что делает этот амулет?",DIA_Pyrokar_AmulettofDeath_Amulett);
+	Info_AddChoice(DIA_Pyrokar_AmulettofDeath,"Can I have it?",DIA_Pyrokar_AmulettofDeath_CanHaveIt);
+	Info_AddChoice(DIA_Pyrokar_AmulettofDeath,"What sort of amulet is that?",DIA_Pyrokar_AmulettofDeath_Amulett);
 };
 
 func void DIA_Pyrokar_AmulettofDeath_Back()
@@ -2192,13 +2192,13 @@ func void DIA_Pyrokar_AmulettofDeath_Back()
 
 func void DIA_Pyrokar_AmulettofDeath_CanHaveIt()
 {
-	AI_Output(other,self,"DIA_Pyrokar_AmulettofDeath_CanHaveIt_15_00");	//Могу я взять его?
-	AI_Output(self,other,"DIA_Pyrokar_AmulettofDeath_CanHaveIt_11_01");	//Что? Что ты с ним собираешься делать?
-	AI_Output(other,self,"DIA_Pyrokar_AmulettofDeath_CanHaveIt_15_02");	//Выступить против драконов.
-	AI_Output(self,other,"DIA_Pyrokar_AmulettofDeath_CanHaveIt_11_03");	//Да, конечно. Я дам тебе этот амулет, но обращайся с ним бережно.
-	AI_Output(other,self,"DIA_Pyrokar_AmulettofDeath_CanHaveIt_15_04");	//Да, конечно.
-	AI_Output(self,other,"DIA_Pyrokar_AmulettofDeath_CanHaveIt_11_05");	//Я не хочу, чтобы мне потом пришлось выкупать его назад у какого-нибудь торговца.
-	AI_Output(self,other,"DIA_Pyrokar_AmulettofDeath_CanHaveIt_11_06");	//Используй его разумно, и да хранит тебя Иннос.
+	AI_Output(other,self,"DIA_Pyrokar_AmulettofDeath_CanHaveIt_15_00");	//Can I have it?
+	AI_Output(self,other,"DIA_Pyrokar_AmulettofDeath_CanHaveIt_11_01");	//What? What do you want to do with that?
+	AI_Output(other,self,"DIA_Pyrokar_AmulettofDeath_CanHaveIt_15_02");	//Go up against the dragon.
+	AI_Output(self,other,"DIA_Pyrokar_AmulettofDeath_CanHaveIt_11_03");	//Yes, of course. I shall give you the amulet, but handle it with care.
+	AI_Output(other,self,"DIA_Pyrokar_AmulettofDeath_CanHaveIt_15_04");	//Yeah, sure.
+	AI_Output(self,other,"DIA_Pyrokar_AmulettofDeath_CanHaveIt_11_05");	//I do not wish to have to buy it back from a merchant later.
+	AI_Output(self,other,"DIA_Pyrokar_AmulettofDeath_CanHaveIt_11_06");	//Use it well, and may Innos guard you at all times.
 	CreateInvItems(self,ItAm_AmulettOfDeath_MIS,1);
 	B_GiveInvItems(self,other,ItAm_AmulettOfDeath_MIS,1);
 	Pyro_Gives_Aura = TRUE;
@@ -2206,9 +2206,9 @@ func void DIA_Pyrokar_AmulettofDeath_CanHaveIt()
 
 func void DIA_Pyrokar_AmulettofDeath_Amulett()
 {
-	AI_Output(other,self,"DIA_Pyrokar_AmulettofDeath_Amulett_15_00");	//Что делает этот амулет?
-	AI_Output(self,other,"DIA_Pyrokar_AmulettofDeath_Amulett_11_01");	//Говорят, что Иннос самолично выковал его и передал человечеству.
-	AI_Output(self,other,"DIA_Pyrokar_AmulettofDeath_Amulett_11_02");	//Он защищает своего владельца от всех типов урона.
+	AI_Output(other,self,"DIA_Pyrokar_AmulettofDeath_Amulett_15_00");	//What sort of amulet is that?
+	AI_Output(self,other,"DIA_Pyrokar_AmulettofDeath_Amulett_11_01");	//They say that Innos himself forged it and gave it as a present to humankind.
+	AI_Output(self,other,"DIA_Pyrokar_AmulettofDeath_Amulett_11_02");	//It protects the one who wears it from all kinds of damage.
 };
 
 
@@ -2219,7 +2219,7 @@ instance DIA_Pyrokar_PotionofDeath(C_Info)
 	condition = DIA_Pyrokar_PotionofDeath_Condition;
 	information = DIA_Pyrokar_PotionofDeath_Info;
 	permanent = TRUE;
-	description = "Что такое Слезы Инноса?";
+	description = "What are the Tears of Innos?";
 };
 
 
@@ -2233,32 +2233,32 @@ func int DIA_Pyrokar_PotionofDeath_Condition()
 
 func void DIA_Pyrokar_PotionofDeath_Info()
 {
-	AI_Output(other,self,"DIA_Pyrokar_PotionofDeath_15_00");	//Что такое Слезы Инноса?
-	AI_Output(self,other,"DIA_Pyrokar_PotionofDeath_11_01");	//Слезы Инноса - это не более чем старые детские сказки. В них говорится, как в начале времен разгорелась битва между Инносом и Белиаром.
+	AI_Output(other,self,"DIA_Pyrokar_PotionofDeath_15_00");	//What are the Tears of Innos?
+	AI_Output(self,other,"DIA_Pyrokar_PotionofDeath_11_01");	//The Tears of Innos are nothing but an old children's story. It tells of how the battle between Innos and Beliar started at the beginning of time.
 	Info_ClearChoices(DIA_Pyrokar_PotionofDeath);
-	Info_AddChoice(DIA_Pyrokar_PotionofDeath,"Понимаю.",DIA_Pyrokar_PotionofDeath_Aha);
-	Info_AddChoice(DIA_Pyrokar_PotionofDeath,"Я нашел это зелье.",DIA_Pyrokar_PotionofDeath_Potion);
+	Info_AddChoice(DIA_Pyrokar_PotionofDeath,"I see.",DIA_Pyrokar_PotionofDeath_Aha);
+	Info_AddChoice(DIA_Pyrokar_PotionofDeath,"I found this potion.",DIA_Pyrokar_PotionofDeath_Potion);
 };
 
 func void DIA_Pyrokar_PotionofDeath_Aha()
 {
-	AI_Output(other,self,"DIA_Pyrokar_PotionofDeath_Aha_15_00");	//Понимаю.
-	AI_Output(self,other,"DIA_Pyrokar_PotionofDeath_Aha_11_01");	//Я не знаю, понимаешь ли ты всю серьезность нашей ситуации, но я очень сомневаюсь, что нашего врага можно победить при помощи детских сказок.
+	AI_Output(other,self,"DIA_Pyrokar_PotionofDeath_Aha_15_00");	//I see.
+	AI_Output(self,other,"DIA_Pyrokar_PotionofDeath_Aha_11_01");	//I do not know whether you are fully aware of our situation, but I hardly believe that our enemy can be vanquished through an old children's tale.
 	Info_ClearChoices(DIA_Pyrokar_PotionofDeath);
 };
 
 func void DIA_Pyrokar_PotionofDeath_Potion()
 {
-	AI_Output(other,self,"DIA_Pyrokar_PotionofDeath_Potion_15_00");	//Я нашел это зелье.
-	AI_Output(self,other,"DIA_Pyrokar_PotionofDeath_Potion_11_01");	//Этого не может быть! Не могу поверить в это!
-	AI_Output(other,self,"DIA_Pyrokar_PotionofDeath_Potion_15_02");	//В чем дело?
-	AI_Output(self,other,"DIA_Pyrokar_PotionofDeath_Potion_11_03");	//Если это действительно настоящие Слезы Инноса, то...
-	AI_Output(other,self,"DIA_Pyrokar_PotionofDeath_Potion_15_04");	//(прерывает) Вряд ли.
-	AI_Output(self,other,"DIA_Pyrokar_PotionofDeath_Potion_11_05");	//Не прерывай меня. Если это действительно настоящие Слезы Инноса, то мы получили грозное оружие против врага.
+	AI_Output(other,self,"DIA_Pyrokar_PotionofDeath_Potion_15_00");	//I found this potion.
+	AI_Output(self,other,"DIA_Pyrokar_PotionofDeath_Potion_11_01");	//That cannot be. I cannot believe it.
+	AI_Output(other,self,"DIA_Pyrokar_PotionofDeath_Potion_15_02");	//What's the matter?
+	AI_Output(self,other,"DIA_Pyrokar_PotionofDeath_Potion_11_03");	//If these are really the genuine Tears of Innos, then ...
+	AI_Output(other,self,"DIA_Pyrokar_PotionofDeath_Potion_15_04");	//(interrupts) Hardly.
+	AI_Output(self,other,"DIA_Pyrokar_PotionofDeath_Potion_11_05");	//Do not interrupt me! If these are the real Tears of Innos, then we have a powerful weapon against the enemy.
 	Info_ClearChoices(DIA_Pyrokar_PotionofDeath);
 	Info_AddChoice(DIA_Pyrokar_PotionofDeath,Dialog_Back,DIA_Pyrokar_PotionofDeath_BACK);
-	Info_AddChoice(DIA_Pyrokar_PotionofDeath,"Так что такое эти Слезы Инноса?",DIA_Pyrokar_PotionofDeath_Teardrops);
-	Info_AddChoice(DIA_Pyrokar_PotionofDeath,"Что ты имеешь в виду под оружием?",DIA_Pyrokar_PotionofDeath_Weapon);
+	Info_AddChoice(DIA_Pyrokar_PotionofDeath,"So what are the Tears of Innos?",DIA_Pyrokar_PotionofDeath_Teardrops);
+	Info_AddChoice(DIA_Pyrokar_PotionofDeath,"What do you mean by 'weapon'?",DIA_Pyrokar_PotionofDeath_Weapon);
 };
 
 func void DIA_Pyrokar_PotionofDeath_BACK()
@@ -2268,24 +2268,24 @@ func void DIA_Pyrokar_PotionofDeath_BACK()
 
 func void DIA_Pyrokar_PotionofDeath_Teardrops()
 {
-	AI_Output(other,self,"DIA_Pyrokar_PotionofDeath_Teardrops_15_00");	//Так что такое эти Слезы Инноса?
-	AI_Output(self,other,"DIA_Pyrokar_PotionofDeath_Teardrops_11_01");	//Когда Иннос осознал, что ему придется сражаться с Белиаром, своим собственным братом, чтобы сохранить созданное, его печаль была велика.
-	AI_Output(self,other,"DIA_Pyrokar_PotionofDeath_Teardrops_11_02");	//Слезы потекли из глаз его и упали в наш мир. Их было много, ибо сердце его было переполнено печалью, и плакал он 13 лет.
-	AI_Output(other,self,"DIA_Pyrokar_PotionofDeath_Teardrops_15_03");	//Ближе к делу.
-	AI_Output(self,other,"DIA_Pyrokar_PotionofDeath_Teardrops_11_04");	//Люди, нашедшие его слезы и попробовавшие их, обретали сверхъестественную силу и ясность ума. Они признавали мудрость Инноса, Создателя, и начинали служить ему.
-	AI_Output(self,other,"DIA_Pyrokar_PotionofDeath_Teardrops_11_05");	//Они стали первыми членами Братства Огня. Эти слезы давали им силу, мужество и мудрость. Но это было давным-давно, и прошло уже более 250 лет с тех пор, как последний раз видели Слезы Инноса.
+	AI_Output(other,self,"DIA_Pyrokar_PotionofDeath_Teardrops_15_00");	//So what are the Tears of Innos?
+	AI_Output(self,other,"DIA_Pyrokar_PotionofDeath_Teardrops_11_01");	//When Innos realized that he had to fight Beliar, his own brother, in order to preserve creation, his sorrow was great.
+	AI_Output(self,other,"DIA_Pyrokar_PotionofDeath_Teardrops_11_02");	//He started to weep, and his tears fell down onto the world. There were many of them, for his heart was so full of grief that he wept for 13 years.
+	AI_Output(other,self,"DIA_Pyrokar_PotionofDeath_Teardrops_15_03");	//Get to the point.
+	AI_Output(self,other,"DIA_Pyrokar_PotionofDeath_Teardrops_11_04");	//The people who found his tears and tasted them were filled with supernatural strength and clarity. They recognized the wisdom of Innos' creation and began to serve him.
+	AI_Output(self,other,"DIA_Pyrokar_PotionofDeath_Teardrops_11_05");	//They were the first members of the Community of the Fire. The tears gave them strength, courage and wisdom. But that is all very long ago, and it has been more than 250 years since anyone last set eyes on a Tear of Innos.
 	Info_ClearChoices(DIA_Pyrokar_PotionofDeath);
 };
 
 func void DIA_Pyrokar_PotionofDeath_Weapon()
 {
-	AI_Output(other,self,"DIA_Pyrokar_PotionofDeath_Weapon_15_00");	//Что ты имеешь в виду под оружием?
-	AI_Output(self,other,"DIA_Pyrokar_PotionofDeath_Weapon_11_01");	//Легенда гласит, что под воздействием этой субстанции, воины Инноса могли вершить почти сверхъестественные дела.
-	AI_Output(self,other,"DIA_Pyrokar_PotionofDeath_Weapon_11_02");	//Им была неведома усталость, и они обладали силой двух медведей.
-	AI_Output(self,other,"DIA_Pyrokar_PotionofDeath_Weapon_11_03");	//Величайшие героические подвиги прошлых дней стали возможны только благодаря Слезам Инноса.
-	AI_Output(other,self,"DIA_Pyrokar_PotionofDeath_Weapon_15_04");	//Понятно.
-	AI_Output(self,other,"DIA_Pyrokar_PotionofDeath_Weapon_11_05");	//Но эти слезы могут также приносить страдания и смерть. Только члены нашего ордена могут пить их.
-	AI_Output(self,other,"DIA_Pyrokar_PotionofDeath_Weapon_11_06");	//Любого другого - даже паладина нашего Владыки - ожидает мучительная смерть.
+	AI_Output(other,self,"DIA_Pyrokar_PotionofDeath_Weapon_15_00");	//What do you mean by 'weapon'?
+	AI_Output(self,other,"DIA_Pyrokar_PotionofDeath_Weapon_11_01");	//Legend has it that, under the influence of this substance, the warriors of Innos were able to perform almost superhuman deeds.
+	AI_Output(self,other,"DIA_Pyrokar_PotionofDeath_Weapon_11_02");	//They were immune to all kinds of exhaustion and had the strength of two bears.
+	AI_Output(self,other,"DIA_Pyrokar_PotionofDeath_Weapon_11_03");	//The greatest heroic feats of the olden days were only made possible by the Tears of Innos.
+	AI_Output(other,self,"DIA_Pyrokar_PotionofDeath_Weapon_15_04");	//I understand.
+	AI_Output(self,other,"DIA_Pyrokar_PotionofDeath_Weapon_11_05");	//But the tears can bring suffering and death as well. Only the members of our order may drink this draught.
+	AI_Output(self,other,"DIA_Pyrokar_PotionofDeath_Weapon_11_06");	//Anyone else - even the paladins of our Lord - would face a cruel death.
 	Npc_RemoveInvItems(other,ItPo_PotionOfDeath_01_MIS,1);
 	CreateInvItems(other,ItPo_PotionOfDeath_02_MIS,1);
 };

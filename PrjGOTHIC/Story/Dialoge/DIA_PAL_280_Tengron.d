@@ -30,9 +30,9 @@ func int DIA_Tengron_First_Condition()
 
 func void DIA_Tengron_First_Info()
 {
-	AI_Output(self,other,"DIA_Tengron_First_07_00");	//Что ты делаешь здесь?
-	AI_Output(other,self,"DIA_Tengron_First_15_01");	//Я здесь по приказу лорда Хагена.
-	AI_Output(self,other,"DIA_Tengron_First_07_02");	//Тебе абсолютно необходимо добраться до замка и поговорить с командующим Гарондом.
+	AI_Output(self,other,"DIA_Tengron_First_07_00");	//What are you doing here?
+	AI_Output(other,self,"DIA_Tengron_First_15_01");	//I am traveling by order of Lord Hagen.
+	AI_Output(self,other,"DIA_Tengron_First_07_02");	//You absolutely must try to reach the castle and speak to Commander Garond.
 };
 
 
@@ -56,11 +56,11 @@ func int DIA_Tengron_HALLO_Condition()
 
 func void DIA_Tengron_HALLO_Info()
 {
-	AI_Output(self,other,"DIA_Tengron_HALLO_07_00");	//Да пребудет с тобой Иннос! Ты принес мне новости из замка? Скоро прибудет подкрепление?
+	AI_Output(self,other,"DIA_Tengron_HALLO_07_00");	//May Innos be with you! Do you bring news from the castle? Are reinforcements coming soon?
 	if(!Npc_IsDead(Fajeth))
 	{
-		AI_Output(other,self,"DIA_Tengron_HALLO_15_01");	//Я пришел не за тем, чтобы принести новости, а чтобы получить их.
-		AI_Output(self,other,"DIA_Tengron_HALLO_07_02");	//Тогда поговори с Фаджетом. Он командует здесь. Но если у тебя будут новости из замка, дай мне знать.
+		AI_Output(other,self,"DIA_Tengron_HALLO_15_01");	//I haven't come to bring news, but to get news.
+		AI_Output(self,other,"DIA_Tengron_HALLO_07_02");	//Then speak to Fajeth. He's in command here. But if you have news from the castle, then let me know.
 	};
 };
 
@@ -71,7 +71,7 @@ instance DIA_Tengron_News(C_Info)
 	nr = 7;
 	condition = DIA_Tengron_News_Condition;
 	information = DIA_Tengron_News_Info;
-	description = "Насчет новостей...";
+	description = "About the news...";
 };
 
 
@@ -85,28 +85,28 @@ func int DIA_Tengron_News_Condition()
 
 func void DIA_Tengron_News_Info()
 {
-	AI_Output(other,self,"DIA_Tengron_News_15_00");	//Насчет новостей...
-	AI_Output(self,other,"DIA_Tengron_News_07_01");	//Да, как там, в замке?
-	AI_Output(other,self,"DIA_Tengron_News_15_02");	//Его все еще осаждают орки, и он все так же открыт для атак драконов.
-	AI_Output(self,other,"DIA_Tengron_News_07_03");	//Черт, я надеюсь, парни все же продержатся.
-	AI_Output(self,other,"DIA_Tengron_News_07_04");	//Послушай, у меня есть друг в замке. Его зовут Удар. Мы давно знаем друг друга, и через многое прошли рука об руку.
-	AI_Output(self,other,"DIA_Tengron_News_07_05");	//Я хочу, чтобы ты передал ему это кольцо. Пусть он сохранит его ради меня. Скажи ему, я заберу кольцо, когда вернусь.
+	AI_Output(other,self,"DIA_Tengron_News_15_00");	//About the news ...
+	AI_Output(self,other,"DIA_Tengron_News_07_01");	//Yes - what's the situation in the castle?
+	AI_Output(other,self,"DIA_Tengron_News_15_02");	//It is still besieged by the orcs, and also still open to the dragons' attacks.
+	AI_Output(self,other,"DIA_Tengron_News_07_03");	//Damn, I hope the boys will hold out.
+	AI_Output(self,other,"DIA_Tengron_News_07_04");	//Listen, a friend of mine is in the castle. His name is Udar. We've known each other a long time and fought a lot of battles side by side.
+	AI_Output(self,other,"DIA_Tengron_News_07_05");	//I want you to take him this ring. He is to keep it safe for me. Tell him I'll get it when I come back.
 	Info_ClearChoices(DIA_Tengron_News);
-	Info_AddChoice(DIA_Tengron_News,"У меня нет времени на это.",DIA_Tengron_News_No);
-	Info_AddChoice(DIA_Tengron_News,"Нет проблем. Когда я буду в замке, я передам это кольцо Удару.",DIA_Tengron_News_Yes);
+	Info_AddChoice(DIA_Tengron_News,"I've got no time for that.",DIA_Tengron_News_No);
+	Info_AddChoice(DIA_Tengron_News,"No problem...",DIA_Tengron_News_Yes);
 };
 
 func void DIA_Tengron_News_No()
 {
-	AI_Output(other,self,"DIA_Tengron_News_No_15_00");	//У меня нет времени на это.
-	AI_Output(self,other,"DIA_Tengron_News_No_07_01");	//Понимаю.
+	AI_Output(other,self,"DIA_Tengron_News_No_15_00");	//I've got no time for that.
+	AI_Output(self,other,"DIA_Tengron_News_No_07_01");	//I understand.
 	Info_ClearChoices(DIA_Tengron_News);
 };
 
 func void DIA_Tengron_News_Yes()
 {
-	AI_Output(other,self,"DIA_Tengron_News_Yes_15_00");	//Нет проблем. Когда я буду в замке, я передам это кольцо Удару.
-	AI_Output(self,other,"DIA_Tengron_News_Yes_07_01");	//Хорошо. Магия этого кольца придаст Удару силу. И не забудь сказать ему, что я потом заберу его.
+	AI_Output(other,self,"DIA_Tengron_News_Yes_15_00");	//No problem. When I get to the castle, I will give the ring to Udar.
+	AI_Output(self,other,"DIA_Tengron_News_Yes_07_01");	//Good. The magic of the ring will give Udar new strength. And tell him that I'll get it back from him.
 	B_GiveInvItems(self,other,ItRi_HP_01_Tengron,1);
 	MIS_TengronRing = LOG_RUNNING;
 	Log_CreateTopic(TOPIC_TengronRing,LOG_MISSION);
@@ -123,7 +123,7 @@ instance DIA_Tengron_Situation(C_Info)
 	condition = DIA_Tengron_Situation_Condition;
 	information = DIA_Tengron_Situation_Info;
 	permanent = TRUE;
-	description = "Как обстановка?";
+	description = "How's your situation here?";
 };
 
 
@@ -137,9 +137,9 @@ func int DIA_Tengron_Situation_Condition()
 
 func void DIA_Tengron_Situation_Info()
 {
-	AI_Output(other,self,"DIA_Tengron_Situation_15_00");	//Как обстановка?
-	AI_Output(self,other,"DIA_Tengron_Situation_07_01");	//Мы окружены монстрами, и нам удалось добыть очень мало руды. К тому же, мы потеряли много хороших людей.
-	AI_Output(self,other,"DIA_Tengron_Situation_07_02");	//Я не знаю, сколько мы еще продержимся, но мы не сдадимся просто так!
+	AI_Output(other,self,"DIA_Tengron_Situation_15_00");	//How's your situation here?
+	AI_Output(self,other,"DIA_Tengron_Situation_07_01");	//We are surrounded by monsters and have hardly mined any ore so far. Plus we've lost a lot of good men.
+	AI_Output(self,other,"DIA_Tengron_Situation_07_02");	//I don't know how long we can hold out, but we won't give up!
 };
 
 
@@ -149,7 +149,7 @@ instance DIA_Tengron_HELP(C_Info)
 	nr = 9;
 	condition = DIA_Tengron_HELP_Condition;
 	information = DIA_Tengron_HELP_Info;
-	description = "Мне нужна твоя помощь. Фаджет хочет, чтобы я перебил снепперов и...";
+	description = "I could use your help...";
 };
 
 
@@ -163,8 +163,8 @@ func int DIA_Tengron_HELP_Condition()
 
 func void DIA_Tengron_HELP_Info()
 {
-	AI_Output(other,self,"DIA_Tengron_HELP_15_00");	//Мне нужна твоя помощь. Фаджет хочет, чтобы я перебил снепперов и...
-	AI_Output(self,other,"DIA_Tengron_HELP_07_01");	//Я выполняю приказы ТОЛЬКО Фаджета. И мне дан приказ охранять шахту. Именно этим я и занимаюсь.
-	AI_Output(self,other,"DIA_Tengron_HELP_07_02");	//Может, кто-нибудь еще сможет помочь тебе.
+	AI_Output(other,self,"DIA_Tengron_HELP_15_00");	//I could use your help. Fajeth wants me to hunt the lizards, and ...
+	AI_Output(self,other,"DIA_Tengron_HELP_07_01");	//I take orders ONLY from Fajeth. And my orders say to guard the mining site. And that's exactly what I'm doing.
+	AI_Output(self,other,"DIA_Tengron_HELP_07_02");	//Maybe someone else will help you.
 };
 

@@ -29,8 +29,8 @@ func void DIA_Maleth_EXIT_Info()
 
 func void B_MalethArmorComment()
 {
-	AI_Output(self,other,"DIA_Maleth_Hallo_08_05");	//Ты выглядел абсолютно измотанным, когда первый раз появился здесь.
-	AI_Output(self,other,"DIA_Maleth_Hallo_08_06");	//Ну а теперь ты похож на человека!
+	AI_Output(self,other,"DIA_Maleth_Hallo_08_05");	//You looked completely done in when you arrived.
+	AI_Output(self,other,"DIA_Maleth_Hallo_08_06");	//Well, you look almost human again by now!
 	MalethArmorComment = TRUE;
 };
 
@@ -54,23 +54,23 @@ func int DIA_Maleth_Hallo_Condition()
 
 func void DIA_Maleth_Hallo_Info()
 {
-	AI_Output(self,other,"DIA_Maleth_Hallo_08_00");	//Привет, чужеземец!
+	AI_Output(self,other,"DIA_Maleth_Hallo_08_00");	//Hey, stranger!
 	if(other.guild == GIL_NONE)
 	{
-		AI_Output(self,other,"DIA_Maleth_Hallo_08_01");	//Я видел, как ты спустился с гор.
-		AI_Output(self,other,"DIA_Maleth_Hallo_08_02");	//Тебе повезло, что ты не пришел три недели назад.
-		AI_Output(self,other,"DIA_Maleth_Hallo_08_03");	//Мы бы приняли тебя за беглого каторжника. А с ними у нас разговор короткий!
+		AI_Output(self,other,"DIA_Maleth_Hallo_08_01");	//I saw how you came out of the mountains.
+		AI_Output(self,other,"DIA_Maleth_Hallo_08_02");	//You can be glad you didn't come by here three weeks ago.
+		AI_Output(self,other,"DIA_Maleth_Hallo_08_03");	//We would have taken you for an escaped convict. And we made short work of those!
 	};
 	if(!Npc_HasEquippedArmor(other))
 	{
-		AI_Output(self,other,"DIA_Maleth_Hallo_08_04");	//Ты выглядишь абсолютно измотанным.
+		AI_Output(self,other,"DIA_Maleth_Hallo_08_04");	//You look completely done in.
 		PlayerVisitedLobartFarmArmorless = TRUE;
 	}
 	else if(PlayerVisitedLobartFarmArmorless == TRUE)
 	{
 		B_MalethArmorComment();
 	};
-	AI_Output(self,other,"DIA_Maleth_Hallo_08_07");	//(недоверчиво) Что тебе нужно здесь?
+	AI_Output(self,other,"DIA_Maleth_Hallo_08_07");	//(distrustful) What do you want here?
 };
 
 
@@ -80,7 +80,7 @@ instance DIA_Maleth_BANDITS(C_Info)
 	nr = 1;
 	condition = DIA_Maleth_BANDITS_Condition;
 	information = DIA_Maleth_BANDITS_Info;
-	description = "На меня напали бандиты в горах.";
+	description = "I was attacked by bandits in the mountains.";
 };
 
 
@@ -105,9 +105,9 @@ func int DIA_Maleth_BANDITS_Condition()
 
 func void DIA_Maleth_BANDITS_Info()
 {
-	AI_Output(other,self,"DIA_Maleth_BANDITS_15_00");	//На меня напали бандиты в горах.
-	AI_Output(self,other,"DIA_Maleth_BANDITS_08_01");	//Вот мерзкое отродье! Это, вероятно, те же ублюдки, что увели у нас овцу прошлой ночью!
-	AI_Output(self,other,"DIA_Maleth_BANDITS_08_02");	//Тебе еще очень повезло. Редко кому удается уйти от них живым.
+	AI_Output(other,self,"DIA_Maleth_BANDITS_15_00");	//I was attacked by bandits in the mountains.
+	AI_Output(self,other,"DIA_Maleth_BANDITS_08_01");	//Those filthy rabble! They were probably the same bastards who took one of our sheep last night!
+	AI_Output(self,other,"DIA_Maleth_BANDITS_08_02");	//You had terrific luck. Most people DON'T get away alive.
 };
 
 
@@ -117,7 +117,7 @@ instance DIA_Maleth_BanditsDEAD(C_Info)
 	nr = 1;
 	condition = DIA_Maleth_BanditsDEAD_Condition;
 	information = DIA_Maleth_BanditsDEAD_Info;
-	description = "Эти бандиты больше не будут беспокоить вас...";
+	description = "Those bandits won't trouble you any more...";
 };
 
 
@@ -134,12 +134,12 @@ func int DIA_Maleth_BanditsDEAD_Condition()
 
 func void DIA_Maleth_BanditsDEAD_Info()
 {
-	AI_Output(other,self,"DIA_Maleth_BanditsDEAD_15_00");	//Эти бандиты больше не будут беспокоить вас...
-	AI_Output(self,other,"DIA_Maleth_BanditsDEAD_08_01");	//Почему? Они мертвы?
-	AI_Output(other,self,"DIA_Maleth_BanditsDEAD_15_02");	//Они не на того напали...
-	AI_Output(self,other,"DIA_Maleth_BanditsDEAD_08_03");	//Слава Инносу! Вот - здесь немного, но я хочу, чтобы ты принял это!
+	AI_Output(other,self,"DIA_Maleth_BanditsDEAD_15_00");	//Those bandits won't trouble you any more...
+	AI_Output(self,other,"DIA_Maleth_BanditsDEAD_08_01");	//Why? Are they dead?
+	AI_Output(other,self,"DIA_Maleth_BanditsDEAD_15_02");	//They picked a fight with the wrong guy...
+	AI_Output(self,other,"DIA_Maleth_BanditsDEAD_08_03");	//Thank Innos! Here - it isn't much, but I want you to have it!
 	B_GiveInvItems(self,other,ItFo_Wine,3);
-	AI_Output(self,other,"DIA_Maleth_BanditsDEAD_08_04");	//Я расскажу остальным об этом!
+	AI_Output(self,other,"DIA_Maleth_BanditsDEAD_08_04");	//I'll tell the others about this!
 	MIS_Maleth_Bandits = LOG_SUCCESS;
 	B_GivePlayerXP(XP_MalethKillBandits);
 };
@@ -151,7 +151,7 @@ instance DIA_Maleth_BanditsALIVE(C_Info)
 	nr = 1;
 	condition = DIA_Maleth_BanditsALIVE_Condition;
 	information = DIA_Maleth_BanditsALIVE_Info;
-	description = "Я знаю, где прячутся эти бандиты...";
+	description = "I know the hideout of the bandits...";
 };
 
 
@@ -168,14 +168,14 @@ func int DIA_Maleth_BanditsALIVE_Condition()
 
 func void DIA_Maleth_BanditsALIVE_Info()
 {
-	AI_Output(other,self,"DIA_Maleth_BanditsALIVE_15_00");	//Я знаю, где прячутся эти бандиты...
-	AI_Output(self,other,"DIA_Maleth_BanditsALIVE_08_01");	//Ты хочешь напасть на них? Я в такие игры не играю! Это слишком опасно!
-	AI_Output(self,other,"DIA_Maleth_BanditsALIVE_08_02");	//Кроме того, мне нужно присматривать за овцами!
-	AI_Output(self,other,"DIA_Maleth_BanditsALIVE_08_03");	//Но если ты думаешь, что можешь избавить нас от этих подонков, все на этой ферме будут очень благодарны тебе.
+	AI_Output(other,self,"DIA_Maleth_BanditsALIVE_15_00");	//I know the hideout of the bandits...
+	AI_Output(self,other,"DIA_Maleth_BanditsALIVE_08_01");	//Do you want to attack them? Count me out! It's much too dangerous!
+	AI_Output(self,other,"DIA_Maleth_BanditsALIVE_08_02");	//Besides, I have to watch over my sheep!
+	AI_Output(self,other,"DIA_Maleth_BanditsALIVE_08_03");	//But if you think you can get the riff-raff off our backs, the whole farm would be very grateful to you.
 	MIS_Maleth_Bandits = LOG_RUNNING;
 	Log_CreateTopic(TOPIC_Maleth,LOG_MISSION);
 	Log_SetTopicStatus(TOPIC_Maleth,LOG_RUNNING);
-	B_LogEntry(TOPIC_Maleth,"Если я уничтожу бандитов, поселившихся на полпути от башни Ксардаса к ферме Лобарта, все обитатели фермы будут очень благодарны мне.");
+	B_LogEntry(TOPIC_Maleth,"If I defeat the bandits on the way from Xardas' tower to Lobart's farm, everyone on the farm will be really grateful.");
 };
 
 
@@ -185,7 +185,7 @@ instance DIA_Maleth_ToTheCity(C_Info)
 	nr = 2;
 	condition = DIA_Maleth_ToTheCity_Condition;
 	information = DIA_Maleth_ToTheCity_Info;
-	description = "Я иду в город.";
+	description = "I'm on my way to town.";
 };
 
 
@@ -199,30 +199,30 @@ func int DIA_Maleth_ToTheCity_Condition()
 
 func void DIA_Maleth_ToTheCity_Info()
 {
-	AI_Output(other,self,"DIA_Maleth_ToTheCity_15_00");	//Я иду в город.
+	AI_Output(other,self,"DIA_Maleth_ToTheCity_15_00");	//I'm on my way to town.
 	if(!Npc_HasEquippedArmor(other))
 	{
-		AI_Output(self,other,"DIA_Maleth_ToTheCity_08_01");	//Учитывая то, как ты выглядишь, тебе придется подкупить стражу, чтобы попасть в город.
-		AI_Output(self,other,"DIA_Maleth_ToTheCity_08_02");	//И ты должен знать, что они хотят услышать.
+		AI_Output(self,other,"DIA_Maleth_ToTheCity_08_01");	//The way you look, you'll have to bribe the guards to get in.
+		AI_Output(self,other,"DIA_Maleth_ToTheCity_08_02");	//And you have to know what they want to hear.
 	}
 	else
 	{
-		AI_Output(self,other,"DIA_Maleth_ToTheCity_08_03");	//Они могут впустить тебя - если ты скажешь им то, что они хотят услышать...
+		AI_Output(self,other,"DIA_Maleth_ToTheCity_08_03");	//They might let you in - if you tell them what they want to hear ...
 	};
-	AI_Output(other,self,"DIA_Maleth_ToTheCity_15_04");	//И что это?
-	AI_Output(self,other,"DIA_Maleth_ToTheCity_08_05");	//Ну, например, что ты с фермы Лобарта и идешь к городскому кузнецу.
+	AI_Output(other,self,"DIA_Maleth_ToTheCity_15_04");	//And that would be?
+	AI_Output(self,other,"DIA_Maleth_ToTheCity_08_05");	//Well, for example, that you're from Lobart's farm and want to go to the smith in the city.
 	if((CityPassGranted == FALSE) && (PlayerEnteredCity == FALSE))
 	{
 		Log_CreateTopic(TOPIC_City,LOG_MISSION);
 		Log_SetTopicStatus(TOPIC_City,LOG_RUNNING);
-		B_LogEntry(TOPIC_City,"Чтобы попасть в город, я могу сказать стражникам у ворот, что я иду с фермы Лобарта и хочу повидать кузнеца.");
+		B_LogEntry(TOPIC_City,"To get into the city I can tell the guards at the gates that I come from Lobart's farm and want to see the blacksmith.");
 	};
 	if(VisibleGuild(other) != GIL_BAU)
 	{
-		AI_Output(self,other,"DIA_Maleth_ToTheCity_08_06");	//Но это тебе не поможет. Ты не похож на фермера.
+		AI_Output(self,other,"DIA_Maleth_ToTheCity_08_06");	//But that won't do you any good. You don't look like a farmer.
 		Log_AddEntry(TOPIC_City,"Конечно, я должен быть похож на фермера.");
 	};
-	AI_Output(other,self,"DIA_Maleth_ToTheCity_15_07");	//Понятно.
+	AI_Output(other,self,"DIA_Maleth_ToTheCity_15_07");	//I see.
 };
 
 
@@ -232,7 +232,7 @@ instance DIA_Maleth_Equipment(C_Info)
 	nr = 3;
 	condition = DIA_Maleth_Equipment_Condition;
 	information = DIA_Maleth_Equipment_Info;
-	description = "Мне нужно снаряжение!";
+	description = "I need better equipment!";
 };
 
 
@@ -246,12 +246,12 @@ func int DIA_Maleth_Equipment_Condition()
 
 func void DIA_Maleth_Equipment_Info()
 {
-	AI_Output(other,self,"DIA_Maleth_Equipment_15_00");	//Мне нужно снаряжение!
-	AI_Output(self,other,"DIA_Maleth_Equipment_08_01");	//Могу представить. Но я честно скажу тебе: у нас нет ничего, чем мы могли бы поделиться!
+	AI_Output(other,self,"DIA_Maleth_Equipment_15_00");	//I need better equipment!
+	AI_Output(self,other,"DIA_Maleth_Equipment_08_01");	//I can imagine. But I'll tell you right now: we don't have anything to give away!
 	if(!Npc_IsDead(Lobart))
 	{
-		AI_Output(self,other,"DIA_Maleth_Equipment_08_02");	//Хотя, если ты можешь заплатить, Лобарт продаст тебе кое-что.
-		AI_Output(self,other,"DIA_Maleth_Equipment_08_03");	//Ну, или ты можешь пойти к нему и спросить, нет ли у него какой-нибудь работы.
+		AI_Output(self,other,"DIA_Maleth_Equipment_08_02");	//If you can pay for what you want, Lobart will sell you something.
+		AI_Output(self,other,"DIA_Maleth_Equipment_08_03");	//Otherwise, go to him and ask him if he has work for you.
 	};
 };
 
@@ -262,7 +262,7 @@ instance DIA_Maleth_LOBART(C_Info)
 	nr = 3;
 	condition = DIA_Maleth_LOBART_Condition;
 	information = DIA_Maleth_LOBART_Info;
-	description = "Где мне найти Лобарта?";
+	description = "Where can I find Lobart?";
 };
 
 
@@ -279,9 +279,9 @@ func int DIA_Maleth_LOBART_Condition()
 
 func void DIA_Maleth_LOBART_Info()
 {
-	AI_Output(other,self,"DIA_Maleth_LOBART_15_00");	//Где мне найти Лобарта?
-	AI_Output(self,other,"DIA_Maleth_LOBART_08_01");	//На ферме, конечно же! Это ведь его ферма!
-	AI_Output(self,other,"DIA_Maleth_LOBART_08_02");	//И не пытайся надуть его! Он избил и вышвырнул с фермы уже много бездельников.
+	AI_Output(other,self,"DIA_Maleth_LOBART_15_00");	//Where can I find Lobart?
+	AI_Output(self,other,"DIA_Maleth_LOBART_08_01");	//Well, on the farm, of course! The farm belongs to him!
+	AI_Output(self,other,"DIA_Maleth_LOBART_08_02");	//And don't try messing with him! He's thrashed a lot of tramps and thrown them off his farm.
 };
 
 
@@ -321,7 +321,7 @@ instance DIA_Maleth_PROBLEME(C_Info)
 	nr = 30;
 	condition = DIA_Maleth_PROBLEME_Condition;
 	information = DIA_Maleth_PROBLEME_Info;
-	description = "Ничего нового в последнее время?";
+	description = "Any new developments in the last few days?";
 };
 
 
@@ -335,69 +335,69 @@ func int DIA_Maleth_PROBLEME_Condition()
 
 func void DIA_Maleth_PROBLEME_Info()
 {
-	AI_Output(other,self,"DIA_Maleth_PROBLEME_15_00");	//Ничего нового в последнее время?
-	AI_Output(self,other,"DIA_Maleth_PROBLEME_08_01");	//Просто иди по дороге в город.
-	AI_Output(self,other,"DIA_Maleth_PROBLEME_08_02");	//Если ты увидишь человека в черной рясе, ты поймешь, что нового.
+	AI_Output(other,self,"DIA_Maleth_PROBLEME_15_00");	//Any new developments in the last few days?
+	AI_Output(self,other,"DIA_Maleth_PROBLEME_08_01");	//Just go down the path to the city.
+	AI_Output(self,other,"DIA_Maleth_PROBLEME_08_02");	//If you run into a fellow with a black robe, then you'll know what's new.
 	Info_ClearChoices(DIA_Maleth_PROBLEME);
 	Info_AddChoice(DIA_Maleth_PROBLEME,Dialog_Back,DIA_Maleth_PROBLEME_Back);
-	Info_AddChoice(DIA_Maleth_PROBLEME,"Как твои овцы?",DIA_Maleth_PROBLEME_schafe);
-	Info_AddChoice(DIA_Maleth_PROBLEME,"Люди в черных рясах к вам еще не наведывались?",DIA_Maleth_PROBLEME_beidir);
+	Info_AddChoice(DIA_Maleth_PROBLEME,"How are your sheep?",DIA_Maleth_PROBLEME_schafe);
+	Info_AddChoice(DIA_Maleth_PROBLEME,"Have the black robes come to see you yet?",DIA_Maleth_PROBLEME_beidir);
 };
 
 func void DIA_Maleth_PROBLEME_beidir()
 {
-	AI_Output(other,self,"DIA_Maleth_PROBLEME_beidir_15_00");	//Люди в черных рясах к вам еще не наведывались?
-	AI_Output(self,other,"DIA_Maleth_PROBLEME_beidir_08_01");	//Да. Они были здесь несколько дней назад. Они выглядят так, как будто восстали из ада.
+	AI_Output(other,self,"DIA_Maleth_PROBLEME_beidir_15_00");	//Have the black robes come to see you yet?
+	AI_Output(self,other,"DIA_Maleth_PROBLEME_beidir_08_01");	//Yeah. They've been here for a few days. If you ask me they come straight from hell.
 };
 
 func void DIA_Maleth_PROBLEME_schafe()
 {
-	AI_Output(other,self,"DIA_Maleth_PROBLEME_schafe_15_00");	//Как твои овцы?
-	AI_Output(self,other,"DIA_Maleth_PROBLEME_schafe_08_01");	//(зло) Как будто это тебя интересует. У тебя свои проблемы.
-	Info_AddChoice(DIA_Maleth_PROBLEME,"Мои проблемы? Да что ты знаешь об этом?",DIA_Maleth_PROBLEME_schafe_probleme);
+	AI_Output(other,self,"DIA_Maleth_PROBLEME_schafe_15_00");	//How are your sheep?
+	AI_Output(self,other,"DIA_Maleth_PROBLEME_schafe_08_01");	//(angry) As if that would interest you at all. You have other problems.
+	Info_AddChoice(DIA_Maleth_PROBLEME,"My problems? What would you know about that?",DIA_Maleth_PROBLEME_schafe_probleme);
 };
 
 func void DIA_Maleth_PROBLEME_schafe_probleme()
 {
-	AI_Output(other,self,"DIA_Maleth_PROBLEME_schafe_probleme_15_00");	//Мои проблемы? Да что ты знаешь об этом?
+	AI_Output(other,self,"DIA_Maleth_PROBLEME_schafe_probleme_15_00");	//My problems? What would you know about that?
 	if((other.guild == GIL_MIL) || (other.guild == GIL_PAL))
 	{
-		AI_Output(self,other,"DIA_Maleth_PROBLEME_schafe_probleme_08_01");	//(резко) Ты служишь в городской страже или нет? Тогда сделай что-нибудь с этими ублюдками в черных рясах.
+		AI_Output(self,other,"DIA_Maleth_PROBLEME_schafe_probleme_08_01");	//(brusque) Do you belong to the city guard or not? Then do something about these black-robed bastards.
 	}
 	else if((other.guild == GIL_SLD) || (other.guild == GIL_DJG))
 	{
-		AI_Output(self,other,"DIA_Maleth_PROBLEME_schafe_probleme_08_02");	//(зло) Вы, грязные наемники, думаете только об одном: как переложить деньги других людей в свои карманы.
+		AI_Output(self,other,"DIA_Maleth_PROBLEME_schafe_probleme_08_02");	//(angry) You filthy mercenaries only think of one thing: how do I get other people's money into my pocket.
 	}
 	else if(other.guild == GIL_KDF)
 	{
-		AI_Output(self,other,"DIA_Maleth_PROBLEME_schafe_probleme_08_03");	//Вы, могущественные маги из монастыря, должны что-нибудь сделать с этими парнями в черных рясах.
+		AI_Output(self,other,"DIA_Maleth_PROBLEME_schafe_probleme_08_03");	//You noble lords from the monastery should do something about these hooded fellows.
 	};
 	Info_ClearChoices(DIA_Maleth_PROBLEME);
 	Info_AddChoice(DIA_Maleth_PROBLEME,Dialog_Back,DIA_Maleth_PROBLEME_Back);
-	Info_AddChoice(DIA_Maleth_PROBLEME,"Эй, полегче на поворотах, приятель.",DIA_Maleth_PROBLEME_schafe_probleme_drohen);
+	Info_AddChoice(DIA_Maleth_PROBLEME,"Hey, watch your mouth, buddy.",DIA_Maleth_PROBLEME_schafe_probleme_drohen);
 	if((other.guild == GIL_SLD) || (other.guild == GIL_DJG))
 	{
-		Info_AddChoice(DIA_Maleth_PROBLEME,"Что у тебя за проблемы?",DIA_Maleth_PROBLEME_schafe_probleme_geldher_auftrag);
+		Info_AddChoice(DIA_Maleth_PROBLEME,"What's your problem?",DIA_Maleth_PROBLEME_schafe_probleme_geldher_auftrag);
 	};
 };
 
 func void DIA_Maleth_PROBLEME_schafe_probleme_geldher_auftrag()
 {
-	AI_Output(other,self,"DIA_Maleth_PROBLEME_schafe_probleme_geldher_auftrag_15_00");	//Что у тебя за проблемы?
-	AI_Output(self,other,"DIA_Maleth_PROBLEME_schafe_probleme_geldher_auftrag_08_01");	//Всему виной это самодельное пойло, что Вино всучил мне несколько недель назад.
-	AI_Output(self,other,"DIA_Maleth_PROBLEME_schafe_probleme_geldher_auftrag_08_02");	//Я ничего не помню. Я знаю только, что мой посох с тех пор пропал.
-	AI_Output(other,self,"DIA_Maleth_PROBLEME_schafe_probleme_geldher_auftrag_15_03");	//И из-за этого ты так шумишь?
-	AI_Output(self,other,"DIA_Maleth_PROBLEME_schafe_probleme_geldher_auftrag_08_04");	//Тебе легко говорить, это же не твой посох пропал.
+	AI_Output(other,self,"DIA_Maleth_PROBLEME_schafe_probleme_geldher_auftrag_15_00");	//What's your problem?
+	AI_Output(self,other,"DIA_Maleth_PROBLEME_schafe_probleme_geldher_auftrag_08_01");	//I blame that moonshine rotgut Vino palmed off on me a few weeks ago.
+	AI_Output(self,other,"DIA_Maleth_PROBLEME_schafe_probleme_geldher_auftrag_08_02");	//I can hardly remember anything at all, man. I only know that my walking stick has been missing since then.
+	AI_Output(other,self,"DIA_Maleth_PROBLEME_schafe_probleme_geldher_auftrag_15_03");	//And that's what you're raising such a ruckus for?
+	AI_Output(self,other,"DIA_Maleth_PROBLEME_schafe_probleme_geldher_auftrag_08_04");	//That's easy for you to say, it doesn't belong to you.
 	Log_CreateTopic(TOPIC_MalethsGehstock,LOG_MISSION);
 	Log_SetTopicStatus(TOPIC_MalethsGehstock,LOG_RUNNING);
-	B_LogEntry(TOPIC_MalethsGehstock,"Малет напился в стельку и потерял свой посох. Насколько я знаю его, он никогда не уходил далеко от фермы Лобарта. Возможно, я найду этот посох где-нибудь неподалеку.");
+	B_LogEntry(TOPIC_MalethsGehstock,"Maleth told me there's a large camp of bandits in the woodlands west of Lobart's farm. I'll need to thoroughly search it.");
 	Info_ClearChoices(DIA_Maleth_PROBLEME);
 };
 
 func void DIA_Maleth_PROBLEME_schafe_probleme_drohen()
 {
-	AI_Output(other,self,"DIA_Maleth_PROBLEME_schafe_probleme_drohen_15_00");	//Эй, полегче на поворотах, приятель.
-	AI_Output(self,other,"DIA_Maleth_PROBLEME_schafe_probleme_drohen_08_01");	//Ты только и можешь, что болтать. Лучше всего тебе уйти.
+	AI_Output(other,self,"DIA_Maleth_PROBLEME_schafe_probleme_drohen_15_00");	//Hey, watch your mouth, buddy.
+	AI_Output(self,other,"DIA_Maleth_PROBLEME_schafe_probleme_drohen_08_01");	//All you can do is talk big. The best thing would be if you went away.
 };
 
 func void DIA_Maleth_PROBLEME_Back()
@@ -412,7 +412,7 @@ instance DIA_Maleth_GEHSTOCK(C_Info)
 	nr = 33;
 	condition = DIA_Maleth_GEHSTOCK_Condition;
 	information = DIA_Maleth_GEHSTOCK_Info;
-	description = "Я думаю, это твой посох.";
+	description = "I think this walking stick belongs to you.";
 };
 
 
@@ -429,35 +429,35 @@ func int DIA_Maleth_GEHSTOCK_Condition()
 
 func void DIA_Maleth_GEHSTOCK_Info()
 {
-	AI_Output(other,self,"DIA_Maleth_GEHSTOCK_15_00");	//Я думаю, это твой посох.
-	AI_Output(self,other,"DIA_Maleth_GEHSTOCK_08_01");	//Это невероятно! Я...
-	AI_Output(other,self,"DIA_Maleth_GEHSTOCK_15_02");	//Минуточку. Сначала заплати за него.
-	AI_Output(self,other,"DIA_Maleth_GEHSTOCK_08_03");	//Но... у меня почти ничего нет.
-	AI_Output(other,self,"DIA_Maleth_GEHSTOCK_15_04");	//Тогда придумай что-нибудь еще.
-	AI_Output(self,other,"DIA_Maleth_GEHSTOCK_08_05");	//Хорошо. Как насчет этого? Вчера я видел, как мимо пробежали бандиты с несколькими мешками золота.
-	AI_Output(self,other,"DIA_Maleth_GEHSTOCK_08_06");	//Если я скажу тебе, где они прячут свои сокровища, я получу мой посох назад?
+	AI_Output(other,self,"DIA_Maleth_GEHSTOCK_15_00");	//I think this walking stick belongs to you.
+	AI_Output(self,other,"DIA_Maleth_GEHSTOCK_08_01");	//That's terrific. I...
+	AI_Output(other,self,"DIA_Maleth_GEHSTOCK_15_02");	//Just a moment. First you pay for it.
+	AI_Output(self,other,"DIA_Maleth_GEHSTOCK_08_03");	//But... I don't have much.
+	AI_Output(other,self,"DIA_Maleth_GEHSTOCK_15_04");	//Then think of something else.
+	AI_Output(self,other,"DIA_Maleth_GEHSTOCK_08_05");	//Okay. How about this? Yesterday I saw some bandits run past with a few bags of gold.
+	AI_Output(self,other,"DIA_Maleth_GEHSTOCK_08_06");	//If I tell you where they keep their booty, can I have my walking stick back?
 	TOPIC_END_MalethsGehstock = TRUE;
 	B_GivePlayerXP(XP_FoundMalethsGehstock);
 	Info_ClearChoices(DIA_Maleth_GEHSTOCK);
-	Info_AddChoice(DIA_Maleth_GEHSTOCK,"Извини, мне это не интересно. Я хочу получить золото от тебя.",DIA_Maleth_GEHSTOCK_gold);
-	Info_AddChoice(DIA_Maleth_GEHSTOCK,"Хорошо.",DIA_Maleth_GEHSTOCK_ok);
+	Info_AddChoice(DIA_Maleth_GEHSTOCK,"Sorry, not interested. I want your gold.",DIA_Maleth_GEHSTOCK_gold);
+	Info_AddChoice(DIA_Maleth_GEHSTOCK,"All right.",DIA_Maleth_GEHSTOCK_ok);
 };
 
 func void DIA_Maleth_GEHSTOCK_ok()
 {
-	AI_Output(other,self,"DIA_Maleth_GEHSTOCK_ok_15_00");	//Хорошо.
+	AI_Output(other,self,"DIA_Maleth_GEHSTOCK_ok_15_00");	//All right.
 	B_GiveWeapon(other,self,ItMw_MalethsGehstock_MIS,1);
 	AI_EquipBestMeleeWeapon(self);
-	AI_Output(self,other,"DIA_Maleth_GEHSTOCK_ok_08_01");	//Ладно. Просто иди на запад, вон к тому лесу. Там ты увидишь ущелье.
-	AI_Output(self,other,"DIA_Maleth_GEHSTOCK_ok_08_02");	//В пещере внизу ты наверняка найдешь что-нибудь.
+	AI_Output(self,other,"DIA_Maleth_GEHSTOCK_ok_08_01");	//Okay. You just go west to that piece of woods over there. You'll find a ravine there.
+	AI_Output(self,other,"DIA_Maleth_GEHSTOCK_ok_08_02");	//You should find something in the cave there.
 	if(!Npc_IsDead(MalethsBandit))
 	{
-		B_LogEntry(TOPIC_MalethsGehstock,"Малет рассказал мне, что в пещере к западу от фермы Лобарта находится убежище бандитов.");
+		B_LogEntry(TOPIC_MalethsGehstock,"Maleth told me there's a large camp of bandits in the woodlands west of Lobart's farm. I'll need to thoroughly search it.");
 		CreateInvItems(MalethsBandit,ItMi_MalethsBanditGold,1);
 	}
 	else
 	{
-		B_LogEntry(TOPIC_MalethsGehstock,"Малет рассказал мне, что в пещере к западу от фермы Лобарта находится убежище бандитов. Нужно внимательно обыскать его.");
+		B_LogEntry(TOPIC_MalethsGehstock,"Maleth told me there's a large camp of bandits in the woodlands west of Lobart's farm. I'll need to thoroughly search it.");
 		Wld_InsertItem(ItMi_MalethsBanditGold,"FP_ITEM_FARM1_02");
 	};
 	Info_ClearChoices(DIA_Maleth_GEHSTOCK);
@@ -466,8 +466,8 @@ func void DIA_Maleth_GEHSTOCK_ok()
 
 func void DIA_Maleth_GEHSTOCK_gold()
 {
-	AI_Output(other,self,"DIA_Maleth_GEHSTOCK_gold_15_00");	//Извини, мне это не интересно. Я хочу получить золото от тебя.
-	AI_Output(self,other,"DIA_Maleth_GEHSTOCK_gold_08_01");	//Вот все, что у меня есть. Этого должно быть достаточно.
+	AI_Output(other,self,"DIA_Maleth_GEHSTOCK_gold_15_00");	//Sorry, not interested. I want your gold.
+	AI_Output(self,other,"DIA_Maleth_GEHSTOCK_gold_08_01");	//Here's everything I have. That has to be enough.
 	CreateInvItems(self,ItMi_Gold,35);
 	B_GiveInvItems(self,other,ItMi_Gold,35);
 	B_GiveWeapon(other,self,ItMw_MalethsGehstock_MIS,1);
@@ -483,7 +483,7 @@ instance DIA_Maleth_PERM3(C_Info)
 	condition = DIA_Maleth_PERM3_Condition;
 	information = DIA_Maleth_PERM3_Info;
 	permanent = TRUE;
-	description = "Смотри, не перетрудись.";
+	description = "Don't get all worked up.";
 };
 
 
@@ -497,8 +497,8 @@ func int DIA_Maleth_PERM3_Condition()
 
 func void DIA_Maleth_PERM3_Info()
 {
-	AI_Output(other,self,"DIA_Maleth_PERM3_15_00");	//Смотри, не перетрудись.
-	AI_Output(self,other,"DIA_Maleth_PERM3_08_01");	//(сердито) Проваливай.
+	AI_Output(other,self,"DIA_Maleth_PERM3_15_00");	//Don't get all worked up.
+	AI_Output(self,other,"DIA_Maleth_PERM3_08_01");	//(irritated) Beat it.
 	AI_StopProcessInfos(self);
 };
 

@@ -39,7 +39,7 @@ func void B_DaronSegen(var int gold)
 	};
 	if((MIS_Thorben_GetBlessings == LOG_RUNNING) && !C_GotAnyInnosBlessing())
 	{
-		B_LogEntry(TOPIC_Thorben,"Маг Огня Дарон благословил меня.");
+		B_LogEntry(TOPIC_Thorben,"Daron the Fire Magician has given me his blessing.");
 	};
 	Daron_Blessing = TRUE;
 };
@@ -76,10 +76,10 @@ func int DIA_Daron_Hallo_Condition()
 
 func void DIA_Daron_Hallo_Info()
 {
-	AI_Output(self,other,"DIA_Daron_Hallo_10_00");	//Что я могу сделать для тебя? Ты ищешь душевного комфорта?
+	AI_Output(self,other,"DIA_Daron_Hallo_10_00");	//What can I do for you? Are you seeking spiritual comfort?
 	if(other.guild != GIL_KDF)
 	{
-		AI_Output(self,other,"DIA_Daron_Hallo_10_01");	//Ты хочешь помолиться нашему владыке Инносу, или, может, хочешь пожертвовать золото его церкви?
+		AI_Output(self,other,"DIA_Daron_Hallo_10_01");	//Do you want to direct a prayer to our Lord Innos, or donate some gold for his church?
 	};
 };
 
@@ -90,7 +90,7 @@ instance DIA_Daron_Paladine(C_Info)
 	nr = 2;
 	condition = DIA_Daron_Paladine_Condition;
 	information = DIA_Daron_Paladine_Info;
-	description = "Мне нужно поговорить с паладинами. Ты можешь помочь мне в этом?";
+	description = "I need to talk to the paladins ...";
 };
 
 
@@ -104,18 +104,18 @@ func int DIA_Daron_Paladine_Condition()
 
 func void DIA_Daron_Paladine_Info()
 {
-	AI_Output(other,self,"DIA_Daron_Paladine_15_00");	//Мне нужно поговорить с паладинами. Ты можешь помочь мне в этом?
-	AI_Output(self,other,"DIA_Daron_Paladine_10_01");	//Ну, для этого ты должен иметь доступ в верхний квартал города. Однако входить туда позволено только гражданам и городской страже.
-	AI_Output(self,other,"DIA_Daron_Paladine_10_02");	//Ну и, конечно же, нам, магам Огня.
-	AI_Output(other,self,"DIA_Daron_Paladine_15_03");	//Как я могу стать магом Огня?
+	AI_Output(other,self,"DIA_Daron_Paladine_15_00");	//I need to talk to the paladins. Can you help me get to them?
+	AI_Output(self,other,"DIA_Daron_Paladine_10_01");	//Well, you need access to the upper end of town. However, this is allowed only to citizens and the city watch.
+	AI_Output(self,other,"DIA_Daron_Paladine_10_02");	//And, of course, to us Magicians of Fire.
+	AI_Output(other,self,"DIA_Daron_Paladine_15_03");	//How can I become a Fire Magician?
 	if(other.guild == GIL_NONE)
 	{
-		AI_Output(self,other,"DIA_Daron_Paladine_10_04");	//Ты должен вступить в наш орден в качестве послушника. А по прошествии некоторого времени, возможно, ты будешь принят в ряды магов.
-		AI_Output(self,other,"DIA_Daron_Paladine_10_05");	//Однако, этот путь долог, полон тяжелой работы и утомительного обучения.
+		AI_Output(self,other,"DIA_Daron_Paladine_10_04");	//You must join our order as a novice. When you have served for a time, perhaps you will be accepted into the ranks of the magicians.
+		AI_Output(self,other,"DIA_Daron_Paladine_10_05");	//However, the path to acceptance is long and full of work and study.
 	}
 	else
 	{
-		AI_Output(self,other,"DIA_Daron_Paladine_10_05_add");	//Путь долог, полон тяжелой работы и утомительного обучения.
+		AI_Output(self,other,"DIA_Daron_Paladine_10_05_add");	//The path to acceptance is long and full of work and study.
 	};
 };
 
@@ -126,7 +126,7 @@ instance DIA_Daron_AboutSegen(C_Info)
 	nr = 2;
 	condition = DIA_Daron_AboutSegen_Condition;
 	information = DIA_Daron_AboutSegen_Info;
-	description = "Я пришел, чтобы получить твое благословение!";
+	description = "I've come to get your blessing!";
 };
 
 
@@ -140,18 +140,18 @@ func int DIA_Daron_AboutSegen_Condition()
 
 func void DIA_Daron_AboutSegen_Info()
 {
-	AI_Output(other,self,"DIA_Daron_AboutSegen_15_00");	//Я пришел, чтобы получить твое благословение!
+	AI_Output(other,self,"DIA_Daron_AboutSegen_15_00");	//I've come to get your blessing!
 	if(Daron_Blessing == TRUE)
 	{
-		AI_Output(self,other,"DIA_Daron_AboutSegen_10_03");	//Но я уже дал тебе мое благословение, сын мой.
-		AI_Output(self,other,"DIA_Daron_AboutSegen_10_04");	//Ступай с Инносом, сын мой!
+		AI_Output(self,other,"DIA_Daron_AboutSegen_10_03");	//But I have already given you my blessing, my son.
+		AI_Output(self,other,"DIA_Daron_AboutSegen_10_04");	//Go with Innos, my son!
 	}
 	else
 	{
-		AI_Output(self,other,"DIA_Daron_AboutSegen_10_01");	//Это хорошо - тогда ты, вероятно, захочешь пожертвовать золото святой церкви Инноса, правда?
-		AI_Output(other,self,"DIA_Daron_AboutSegen_15_02");	//Вообще-то я хотел получить твое благословение, чтобы поступить в ученики к одному из мастеров в нижней части города...
-		AI_Output(self,other,"DIA_Daron_AboutSegen_10_05");	//Но, сын мой! Без скромного пожертвования церкви я не считаю для себя возможным благословить тебя.
-		AI_Output(self,other,"DIA_Daron_AboutSegen_10_06");	//Как еще могу я увериться в твоих добрых намерениях по отношению к святой церкви Инноса?
+		AI_Output(self,other,"DIA_Daron_AboutSegen_10_01");	//That's good, that's good - then you will probably want to donate gold to the holy church of Innos, won't you?
+		AI_Output(other,self,"DIA_Daron_AboutSegen_15_02");	//Actually, I wanted your blessing so I can sign on as an apprentice in the lower part of town ...
+		AI_Output(self,other,"DIA_Daron_AboutSegen_10_05");	//But, my son! Without a modest donation to the church, it is impossible for me to bless you.
+		AI_Output(self,other,"DIA_Daron_AboutSegen_10_06");	//How else can I be certain of your good intentions towards the holy church of Innos?
 	};
 };
 
@@ -162,7 +162,7 @@ instance DIA_Daron_Spenden(C_Info)
 	nr = 3;
 	condition = DIA_Daron_Spenden_Condition;
 	information = DIA_Daron_Spenden_Info;
-	description = "И какое пожертвование обычно считается достаточным?";
+	description = "So how much does a donation usually run to here?";
 };
 
 
@@ -176,37 +176,37 @@ func int DIA_Daron_Spenden_Condition()
 
 func void DIA_Daron_Spenden_Info()
 {
-	AI_Output(other,self,"DIA_Daron_Spenden_15_00");	//И какое пожертвование обычно считается достаточным?
-	AI_Output(self,other,"DIA_Daron_Spenden_10_01");	//Ну, это зависит от того, чем ты располагаешь. Давай посмотрим, что у тебя есть.
+	AI_Output(other,self,"DIA_Daron_Spenden_15_00");	//So how much does a donation usually run to here?
+	AI_Output(self,other,"DIA_Daron_Spenden_10_01");	//Well, that depends on what percentage you want to give. Let me see how much you brought.
 	AI_GotoNpc(self,hero);
-	AI_Output(self,other,"DIA_Daron_Spenden_10_02");	//(смотрит в кошелек с деньгами) М-м-м хмм...
+	AI_Output(self,other,"DIA_Daron_Spenden_10_02");	//(looking in money pouch) Mmmmh hmmm...
 	if(Npc_HasItems(other,ItMi_Gold) < 10)
 	{
-		AI_Output(self,other,"DIA_Daron_Spenden_10_03");	//Хм, ты ведь бедняк, да? Оставь себе то немногое, что у тебя есть.
+		AI_Output(self,other,"DIA_Daron_Spenden_10_03");	//Hm, you're a poor soul, aren't you? Keep the little you have.
 		if((MIS_Thorben_GetBlessings == LOG_RUNNING) && !C_GotAnyInnosBlessing())
 		{
-			B_LogEntry(TOPIC_Thorben,"Маг Огня Дарон не благословил меня. Мне кажется, это означает, что я должен пожертвовать ему немного золота. Без этого он не благословит меня.");
+			B_LogEntry(TOPIC_Thorben,"Daron the Fire Magician has given me his blessing.");
 		};
 	}
 	else
 	{
 		if(Npc_HasItems(other,ItMi_Gold) < 50)
 		{
-			AI_Output(self,other,"DIA_Daron_Spenden_10_04");	//Ну, ты не богат, но и не беден. 10 золотых для Инноса - мы живем скромной жизнью.
+			AI_Output(self,other,"DIA_Daron_Spenden_10_04");	//Well, you don't have much, but neither are you poor. 10 gold pieces for Innos - we live modestly.
 			B_GiveInvItems(other,self,ItMi_Gold,10);
 		}
 		else if(Npc_HasItems(other,ItMi_Gold) < 100)
 		{
-			AI_Output(self,other,"DIA_Daron_Spenden_10_05");	//У тебя больше 50 золотых монет. Пожертвуй 25 монет Инносу и получи мое благословение.
+			AI_Output(self,other,"DIA_Daron_Spenden_10_05");	//You have more than 50 gold coins. Donate 25 to Innos and receive his blessing.
 			B_GiveInvItems(other,self,ItMi_Gold,25);
 		}
 		else
 		{
-			AI_Output(self,other,"DIA_Daron_Spenden_10_06");	//У тебя больше ста золотых монет - Владыка говорит: 'Делись, если можешь'.
-			AI_Output(self,other,"DIA_Daron_Spenden_10_07");	//Церковь примет твое щедрое подношение.
+			AI_Output(self,other,"DIA_Daron_Spenden_10_06");	//You have more than a hundred gold pieces - the Lord says, give if you have.
+			AI_Output(self,other,"DIA_Daron_Spenden_10_07");	//The church accepts your generous donation.
 			B_GiveInvItems(other,self,ItMi_Gold,50);
 		};
-		AI_Output(self,other,"DIA_Daron_Spenden_10_08");	//Благословляю тебя от имени Инноса. Он несет в этот мир свет и справедливость.
+		AI_Output(self,other,"DIA_Daron_Spenden_10_08");	//I bless you in the name of Innos. For he is light and righteousness.
 		B_DaronSegen(0);
 		B_GivePlayerXP(XP_InnosSegen);
 	};
@@ -219,7 +219,7 @@ instance DIA_Daron_Woher(C_Info)
 	nr = 9;
 	condition = DIA_Daron_Woher_Condition;
 	information = DIA_Daron_Woher_Info;
-	description = "Откуда ты пришел?";
+	description = "Where do you come from?";
 };
 
 
@@ -233,11 +233,11 @@ func int DIA_Daron_Woher_Condition()
 
 func void DIA_Daron_Woher_Info()
 {
-	AI_Output(other,self,"DIA_Daron_Woher_15_00");	//Откуда ты пришел?
-	AI_Output(self,other,"DIA_Daron_Woher_10_01");	//Я пришел из монастыря магов, находящегося в горах.
+	AI_Output(other,self,"DIA_Daron_Woher_15_00");	//Where do you come from?
+	AI_Output(self,other,"DIA_Daron_Woher_10_01");	//I come from the monastery of the Magicians, which lies in the mountains.
 	if(other.guild == GIL_NONE)
 	{
-		AI_Output(self,other,"DIA_Daron_Woher_10_02");	//Мы принимаем к себе всех, кто чист сердцем и ощущает желание служить нашему всемогущему владыке Инносу.
+		AI_Output(self,other,"DIA_Daron_Woher_10_02");	//We accept everyone there who is pure of heart and feels the desire to serve our almighty Lord Innos.
 	};
 };
 
@@ -248,7 +248,7 @@ instance DIA_Daron_Innos(C_Info)
 	nr = 9;
 	condition = DIA_Daron_Innos_Condition;
 	information = DIA_Daron_Innos_Info;
-	description = "Расскажи мне об Инносе.";
+	description = "Tell me about Innos.";
 };
 
 
@@ -262,10 +262,10 @@ func int DIA_Daron_Innos_Condition()
 
 func void DIA_Daron_Innos_Info()
 {
-	AI_Output(other,self,"DIA_Daron_Innos_15_00");	//Расскажи мне об Инносе.
-	AI_Output(self,other,"DIA_Daron_Innos_10_01");	//Иннос, наш всемогущий владыка - наш свет и огонь.
-	AI_Output(self,other,"DIA_Daron_Innos_10_02");	//Он выбирал людей в качестве проводников своей воли на земле. Он дает им магию и законы.
-	AI_Output(self,other,"DIA_Daron_Innos_10_03");	//Мы говорим и действуем от его имени. Мы осуществляем правосудие согласно его воле и проповедуем его слово.
+	AI_Output(other,self,"DIA_Daron_Innos_15_00");	//Tell me about Innos.
+	AI_Output(self,other,"DIA_Daron_Innos_10_01");	//Innos, our almighty lord, is the light and the fire.
+	AI_Output(self,other,"DIA_Daron_Innos_10_02");	//He chose humans to be his tool, giving them magic and laws.
+	AI_Output(self,other,"DIA_Daron_Innos_10_03");	//We act in his name. We administer justice according to his will and preach his word.
 };
 
 
@@ -275,7 +275,7 @@ instance DIA_Daron_Kloster(C_Info)
 	nr = 10;
 	condition = DIA_Daron_Kloster_Condition;
 	information = DIA_Daron_Kloster_Info;
-	description = "Расскажи мне подробнее о монастыре.";
+	description = "Tell me more about the monastery.";
 };
 
 
@@ -289,10 +289,10 @@ func int DIA_Daron_Kloster_Condition()
 
 func void DIA_Daron_Kloster_Info()
 {
-	AI_Output(other,self,"DIA_Daron_Kloster_15_00");	//Расскажи мне подробнее о монастыре.
-	AI_Output(self,other,"DIA_Daron_Kloster_10_01");	//Мы обучаем наших студентов всем формам магии. Но сила магов Огня не ограничивается только магией.
-	AI_Output(self,other,"DIA_Daron_Kloster_10_02");	//Мы также хорошо разбираемся в искусстве алхимии и создании рун.
-	AI_Output(self,other,"DIA_Daron_Kloster_10_03");	//Еще мы делаем превосходное вино.
+	AI_Output(other,self,"DIA_Daron_Kloster_15_00");	//Tell me more about the monastery.
+	AI_Output(self,other,"DIA_Daron_Kloster_10_01");	//We instruct our students in all forms of magic. But the arts of the Magicians of Fire consist of more than these alone.
+	AI_Output(self,other,"DIA_Daron_Kloster_10_02");	//We are also well versed in the art of alchemy, and in the creation of powerful runes.
+	AI_Output(self,other,"DIA_Daron_Kloster_10_03");	//We also make an excellent wine.
 };
 
 
@@ -302,7 +302,7 @@ instance DIA_Daron_Stadt(C_Info)
 	nr = 99;
 	condition = DIA_Daron_Stadt_Condition;
 	information = DIA_Daron_Stadt_Info;
-	description = "А что ты делаешь в городе?";
+	description = "What are you doing in town?";
 };
 
 
@@ -316,9 +316,9 @@ func int DIA_Daron_Stadt_Condition()
 
 func void DIA_Daron_Stadt_Info()
 {
-	AI_Output(other,self,"DIA_Daron_Stadt_15_00");	//А что ты делаешь в городе?
-	AI_Output(self,other,"DIA_Daron_Stadt_10_01");	//Я просвещаю паладинов и поддерживаю горожан своими советами и ободряющими словами.
-	AI_Output(self,other,"DIA_Daron_Stadt_10_02");	//В эти тяжелые времена наш долг быть среди народа и помогать бедным.
+	AI_Output(other,self,"DIA_Daron_Stadt_15_00");	//What are you doing in town?
+	AI_Output(self,other,"DIA_Daron_Stadt_10_01");	//I have discussions with the paladins and support the citizens with my advice and helpful words.
+	AI_Output(self,other,"DIA_Daron_Stadt_10_02");	//Particularly in these difficult times, it is our duty to be there for the people and to help the poor.
 };
 
 
@@ -328,7 +328,7 @@ instance DIA_Addon_Daron_GuildHelp(C_Info)
 	nr = 5;
 	condition = DIA_Addon_Daron_GuildHelp_Condition;
 	information = DIA_Addon_Daron_GuildHelp_Info;
-	description = "Я слышал, у вас пропала ценная статуэтка.";
+	description = "I've heard rumors about a statuette...";
 };
 
 
@@ -369,60 +369,60 @@ func void DIA_Addon_Daron_GuildHelp_Info()
 	}
 	else if(MIS_Addon_Vatras_Go2Daron == LOG_RUNNING)
 	{
-		AI_Output(other,self,"DIA_Addon_Daron_GuildHelp_15_00");	//Я слышал, у вас пропала ценная статуэтка.
-		AI_Output(self,other,"DIA_Addon_Daron_GuildHelp_10_01");	//Неужели? Об этом знал только маг Воды Ватрас.
-		AI_Output(other,self,"DIA_Addon_Daron_GuildHelp_15_02");	//В чем проблема?
+		AI_Output(other,self,"DIA_Addon_Daron_GuildHelp_15_00");	//I heard rumors about a statuette you have supposedly lost.
+		AI_Output(self,other,"DIA_Addon_Daron_GuildHelp_10_01");	//Have you, now? You can only have heard that from Vatras the Water Mage.
+		AI_Output(other,self,"DIA_Addon_Daron_GuildHelp_15_02");	//What's the problem?
 	};
-	AI_Output(self,other,"DIA_Addon_Daron_GuildHelp_10_03");	//С континента в монастырь была отправлена драгоценная статуэтка. Но до нас она так и не дошла.
-	AI_Output(other,self,"DIA_Addon_Daron_GuildHelp_15_04");	//Корабль был ограблен?
-	AI_Output(self,other,"DIA_Addon_Daron_GuildHelp_10_05");	//Нет. Он в целости и сохранности прибыл в Хоринис. Я встретил его и забрал статуэтку.
-	AI_Output(self,other,"DIA_Addon_Daron_GuildHelp_10_06");	//Но когда я возвращался в монастырь, на меня напали гоблины и отобрали ее у меня.
-	AI_Output(self,other,"DIA_Addon_Daron_GuildHelp_10_07");	//(сердито) И не надо на меня так смотреть. Маги, к твоему сведению, тоже люди.
+	AI_Output(self,other,"DIA_Addon_Daron_GuildHelp_10_03");	//A very valuable statuette has been sent to the monastery from the mainland. But it never arrived at the monastery.
+	AI_Output(other,self,"DIA_Addon_Daron_GuildHelp_15_04");	//Has the ship been raided?
+	AI_Output(self,other,"DIA_Addon_Daron_GuildHelp_10_05");	//(ashamed) No. It got to Khorinis safe and sound, and I went to collect it there.
+	AI_Output(self,other,"DIA_Addon_Daron_GuildHelp_10_06");	//Then, when I was on my way to the monastery, a band of goblins got hold of it.
+	AI_Output(self,other,"DIA_Addon_Daron_GuildHelp_10_07");	//(angrily) Now don't you look at me that way. We magicians are only human, too, you know.
 	MIS_Addon_Vatras_Go2Daron = LOG_SUCCESS;
 	Info_ClearChoices(DIA_Addon_Daron_GuildHelp);
 	if(Hlp_IsValidNpc(Gobbo_DaronsStatuenKlauer))
 	{
 		if(Npc_HasItems(Gobbo_DaronsStatuenKlauer,ItMi_LostInnosStatue_Daron))
 		{
-			Info_AddChoice(DIA_Addon_Daron_GuildHelp,"Значит, сейчас она у гоблинов?",DIA_Addon_Daron_GuildHelp_gobbos);
+			Info_AddChoice(DIA_Addon_Daron_GuildHelp,"You said that the goblins have it now?",DIA_Addon_Daron_GuildHelp_gobbos);
 		};
 	};
-	Info_AddChoice(DIA_Addon_Daron_GuildHelp,"Где именно ты потерял статуэтку?",DIA_Addon_Daron_GuildHelp_wo);
-	Info_AddChoice(DIA_Addon_Daron_GuildHelp,"Ты не пытался вернуть статуэтку?",DIA_Addon_Daron_GuildHelp_wiederholen);
+	Info_AddChoice(DIA_Addon_Daron_GuildHelp,"Where was it that you lost that statuette?",DIA_Addon_Daron_GuildHelp_wo);
+	Info_AddChoice(DIA_Addon_Daron_GuildHelp,"Didn't you try to get that statuette back?",DIA_Addon_Daron_GuildHelp_wiederholen);
 };
 
 func void DIA_Addon_Daron_GuildHelp_wiederholen()
 {
-	AI_Output(other,self,"DIA_Addon_Daron_GuildHelp_wiederholen_15_00");	//Ты не пытался вернуть статуэтку?
-	AI_Output(self,other,"DIA_Addon_Daron_GuildHelp_wiederholen_10_01");	//Конечно, пытался! Я везде ее искал. Но увы, безрезультатно.
+	AI_Output(other,self,"DIA_Addon_Daron_GuildHelp_wiederholen_15_00");	//Didn't you try to get that statuette back?
+	AI_Output(self,other,"DIA_Addon_Daron_GuildHelp_wiederholen_10_01");	//Of course I did! I searched for it high and low. But to no avail.
 };
 
 func void DIA_Addon_Daron_GuildHelp_gobbos()
 {
-	AI_Output(other,self,"DIA_Addon_Daron_GuildHelp_gobbos_15_00");	//Значит, сейчас она у гоблинов?
-	AI_Output(self,other,"DIA_Addon_Daron_GuildHelp_gobbos_10_01");	//Когда она оказалась у них в руках, они скрылись в кустарнике.
-	AI_Output(self,other,"DIA_Addon_Daron_GuildHelp_gobbos_10_02");	//Больше я их не видел. Наверное, они живут в какой-нибудь пещере.
+	AI_Output(other,self,"DIA_Addon_Daron_GuildHelp_gobbos_15_00");	//You said that the goblins have it now?
+	AI_Output(self,other,"DIA_Addon_Daron_GuildHelp_gobbos_10_01");	//They stole it and made off into the underbrush with it.
+	AI_Output(self,other,"DIA_Addon_Daron_GuildHelp_gobbos_10_02");	//I never saw them again. They're probably holing up in some pit in the ground.
 };
 
 func void DIA_Addon_Daron_GuildHelp_wo()
 {
-	AI_Output(other,self,"DIA_Addon_Daron_GuildHelp_wo_15_00");	//Где именно ты потерял статуэтку?
-	AI_Output(self,other,"DIA_Addon_Daron_GuildHelp_wo_10_01");	//На пути в монастырь, неподалеку от таверны Орлана.
-	Info_AddChoice(DIA_Addon_Daron_GuildHelp,"Я услышал достаточно. Я найду статуэтку.",DIA_Addon_Daron_GuildHelp_auftrag);
-	Info_AddChoice(DIA_Addon_Daron_GuildHelp,"Таверна Орлана? Где она находится?",DIA_Addon_Daron_GuildHelp_woTaverne);
+	AI_Output(other,self,"DIA_Addon_Daron_GuildHelp_wo_15_00");	//Where was it that you lost that statuette?
+	AI_Output(self,other,"DIA_Addon_Daron_GuildHelp_wo_10_01");	//I was on my way to the monastery. Near Orlan's tavern.
+	Info_AddChoice(DIA_Addon_Daron_GuildHelp,"I've heard enough. I'll find the thing for you.",DIA_Addon_Daron_GuildHelp_auftrag);
+	Info_AddChoice(DIA_Addon_Daron_GuildHelp,"Orlan's tavern? Where would that be?",DIA_Addon_Daron_GuildHelp_woTaverne);
 };
 
 func void DIA_Addon_Daron_GuildHelp_woTaverne()
 {
-	AI_Output(other,self,"DIA_Addon_Daron_GuildHelp_woTaverne_15_00");	//Таверна Орлана? Где она находится?
-	AI_Output(self,other,"DIA_Addon_Daron_GuildHelp_woTaverne_10_01");	//Если ты выйдешь из города через эти ворота и пойдешь прямо по дороге, ты дойдешь до отдельно стоящего дома.
-	AI_Output(self,other,"DIA_Addon_Daron_GuildHelp_woTaverne_10_02");	//Это и есть таверна Орлана, 'Мертвая гарпия'.
+	AI_Output(other,self,"DIA_Addon_Daron_GuildHelp_woTaverne_15_00");	//Orlan's tavern? Where would that be?
+	AI_Output(self,other,"DIA_Addon_Daron_GuildHelp_woTaverne_10_01");	//If you leave the city by this gate here and simply follow the path, you'll come to a house that stands by itself.
+	AI_Output(self,other,"DIA_Addon_Daron_GuildHelp_woTaverne_10_02");	//That's Orlan's tavern. The 'Dead Harpy'.
 };
 
 func void DIA_Addon_Daron_GuildHelp_auftrag()
 {
-	AI_Output(other,self,"DIA_Addon_Daron_GuildHelp_auftrag_15_00");	//Я услышал достаточно. Я найду статуэтку.
-	AI_Output(self,other,"DIA_Addon_Daron_GuildHelp_auftrag_10_01");	//Да направит тебя Иннос, и да защитит он тебя от опасностей, подстерегающих тебя за воротами города.
+	AI_Output(other,self,"DIA_Addon_Daron_GuildHelp_auftrag_15_00");	//I've heard enough. I'll find the thing for you.
+	AI_Output(self,other,"DIA_Addon_Daron_GuildHelp_auftrag_10_01");	//May Innos guide you and protect you from the dangers that await you outside the city gates.
 	Info_ClearChoices(DIA_Addon_Daron_GuildHelp);
 	MIS_Addon_Daron_GetStatue = LOG_RUNNING;
 	if(other.guild == GIL_NONE)
@@ -440,8 +440,8 @@ func void DIA_Addon_Daron_GuildHelp_auftrag()
 
 func void B_DaronGivesReward()
 {
-	AI_Output(self,other,"DIA_Addon_Daron_ReturnedStatue_10_01");	//Это прекрасная новость! Да хранит тебя Иннос.
-	AI_Output(self,other,"DIA_Addon_Daron_ReturnedStatue_10_02");	//Прими вот это в знак моей благодарности.
+	AI_Output(self,other,"DIA_Addon_Daron_ReturnedStatue_10_01");	//That's good news. May Innos protect you.
+	AI_Output(self,other,"DIA_Addon_Daron_ReturnedStatue_10_02");	//Take this as a small token of my gratitude, son.
 	CreateInvItems(self,ItMi_Gold,150);
 	B_GiveInvItems(self,other,ItMi_Gold,150);
 	MIS_Addon_Daron_GetStatue = LOG_SUCCESS;
@@ -454,7 +454,7 @@ instance DIA_Addon_Daron_FoundStatue(C_Info)
 	nr = 5;
 	condition = DIA_Addon_Daron_FoundStatue_Condition;
 	information = DIA_Addon_Daron_FoundStatue_Info;
-	description = "Я нашел статуэтку.";
+	description = "I found your statuette.";
 };
 
 
@@ -471,7 +471,7 @@ func int DIA_Addon_Daron_FoundStatue_Condition()
 
 func void DIA_Addon_Daron_FoundStatue_Info()
 {
-	AI_Output(other,self,"DIA_Addon_Daron_FoundStatue_15_00");	//Я нашел статуэтку.
+	AI_Output(other,self,"DIA_Addon_Daron_FoundStatue_15_00");	//I found your statuette.
 	if(other.guild == GIL_KDF)
 	{
 		B_GiveInvItems(other,self,ItMi_LostInnosStatue_Daron,1);
@@ -481,16 +481,16 @@ func void DIA_Addon_Daron_FoundStatue_Info()
 	}
 	else
 	{
-		AI_Output(self,other,"DIA_Addon_Daron_FoundStatue_10_01");	//Хвала Инносу!
-		AI_Output(other,self,"DIA_Addon_Daron_FoundStatue_15_02");	//Что ты будешь с ней делать?
-		AI_Output(self,other,"DIA_Addon_Daron_FoundStatue_10_03");	//Я? Ничего. До сих пор она приносила мне лишь несчастья.
-		AI_Output(self,other,"DIA_Addon_Daron_FoundStatue_10_04");	//ТЫ отнесешь ее в монастырь, сынок.
+		AI_Output(self,other,"DIA_Addon_Daron_FoundStatue_10_01");	//Praise be to Innos!
+		AI_Output(other,self,"DIA_Addon_Daron_FoundStatue_15_02");	//What will you do with it now?
+		AI_Output(self,other,"DIA_Addon_Daron_FoundStatue_10_03");	//Nothing at all. It brought me nothing but bad luck.
+		AI_Output(self,other,"DIA_Addon_Daron_FoundStatue_10_04");	//YOU'll take it back to the monastery for me, son.
 		if(other.guild == GIL_NONE)
 		{
-			AI_Output(self,other,"DIA_Addon_Daron_FoundStatue_10_05");	//Конечно, тебя не пропустят внутрь, если ты не согласишься посвятить оставшуюся жизнь служению монастырю.
-			AI_Output(self,other,"DIA_Addon_Daron_FoundStatue_10_06");	//Но я уверен, что ты не откажешься. Ведь ты можешь оказать услугу МНЕ, верно?
+			AI_Output(self,other,"DIA_Addon_Daron_FoundStatue_10_05");	//Naturally, they won't let you in unless you dedicate the rest of your life to serving the monastery.
+			AI_Output(self,other,"DIA_Addon_Daron_FoundStatue_10_06");	//But I'm sure you won't mind doing that if it means you can be of service to ME, right?
 		};
-		AI_Output(self,other,"DIA_Addon_Daron_FoundStatue_10_07");	//Ступай, сынок! Да пребудет с тобой Иннос.
+		AI_Output(self,other,"DIA_Addon_Daron_FoundStatue_10_07");	//Go with Innos, my son!
 	};
 };
 
@@ -501,7 +501,7 @@ instance DIA_Addon_Daron_ReturnedStatue(C_Info)
 	nr = 5;
 	condition = DIA_Addon_Daron_ReturnedStatue_Condition;
 	information = DIA_Addon_Daron_ReturnedStatue_Info;
-	description = "Я отнес твою статуэтку в монастырь. Можешь быть спокоен.";
+	description = "I took your statuette to the monastery.";
 };
 
 
@@ -515,7 +515,7 @@ func int DIA_Addon_Daron_ReturnedStatue_Condition()
 
 func void DIA_Addon_Daron_ReturnedStatue_Info()
 {
-	AI_Output(other,self,"DIA_Addon_Daron_ReturnedStatue_15_00");	//Я отнес твою статуэтку в монастырь. Можешь быть спокоен.
+	AI_Output(other,self,"DIA_Addon_Daron_ReturnedStatue_15_00");	//I took your statuette to the monastery. So you can relax now.
 	B_DaronGivesReward();
 	B_GivePlayerXP(XP_Addon_ReportLostInnosStatue2Daron);
 };
@@ -527,7 +527,7 @@ instance DIA_Daron_arm(C_Info)
 	nr = 10;
 	condition = DIA_Daron_arm_Condition;
 	information = DIA_Daron_arm_Info;
-	description = "Я как раз бедный!";
+	description = "I am poor!";
 };
 
 
@@ -544,9 +544,9 @@ func int DIA_Daron_arm_Condition()
 
 func void DIA_Daron_arm_Info()
 {
-	AI_Output(other,self,"DIA_Daron_arm_15_00");	//Я как раз бедный!
-	AI_Output(self,other,"DIA_Daron_arm_10_01");	//Да, ты доведен до нищеты. Это неудивительно в эти тяжелые времена. Возьми это золото, надеюсь, оно поможет тебе.
-	AI_Output(self,other,"DIA_Daron_arm_10_02");	//Но ты должен найти себе работу, и тогда у тебя не будет недостатка в золоте. И ты сможешь пожертвовать это золото церкви Инноса, помня о том, как она помогала тебе.
+	AI_Output(other,self,"DIA_Daron_arm_15_00");	//I am poor!
+	AI_Output(self,other,"DIA_Daron_arm_10_01");	//So, you are impoverished. No wonder in these times. Take this gold, it should help you.
+	AI_Output(self,other,"DIA_Daron_arm_10_02");	//But you should look for work, then you will see how quickly gold comes to you. And then you may give to the church of Innos, as she has given to you.
 	B_GiveInvItems(self,other,ItMi_Gold,20);
 };
 
@@ -560,7 +560,7 @@ instance DIA_Daron_Spende(C_Info)
 	condition = DIA_Daron_Spende_Condition;
 	information = DIA_Daron_Spende_Info;
 	permanent = TRUE;
-	description = "Я хочу сделать пожертвование...";
+	description = "I want to make a donation ...";
 };
 
 
@@ -574,20 +574,20 @@ func int DIA_Daron_Spende_Condition()
 
 func void DIA_Daron_Spende_Info()
 {
-	AI_Output(other,self,"DIA_Daron_Spende_15_00");	//Я хочу сделать пожертвование...
+	AI_Output(other,self,"DIA_Daron_Spende_15_00");	//I want to make a donation...
 	if(Daron_Spende < 1000)
 	{
 		Info_ClearChoices(DIA_Daron_Spende);
-		Info_AddChoice(DIA_Daron_Spende,"Я должен еще подумать.",DIA_Daron_Spende_BACK);
-		Info_AddChoice(DIA_Daron_Spende,"Но у меня недостаточно золота...",DIA_Daron_Spende_NoGold);
-		Info_AddChoice(DIA_Daron_Spende,"(50 золотых)",DIA_Daron_Spende_50);
-		Info_AddChoice(DIA_Daron_Spende,"(100 золотых)",DIA_Daron_Spende_100);
-		Info_AddChoice(DIA_Daron_Spende,"(200 золотых)",DIA_Daron_Spende_200);
+		Info_AddChoice(DIA_Daron_Spende,"I'll think about it...",DIA_Daron_Spende_BACK);
+		Info_AddChoice(DIA_Daron_Spende,"But I didn't bring enough gold...",DIA_Daron_Spende_NoGold);
+		Info_AddChoice(DIA_Daron_Spende,"(50  gold)",DIA_Daron_Spende_50);
+		Info_AddChoice(DIA_Daron_Spende,"(100 gold)",DIA_Daron_Spende_100);
+		Info_AddChoice(DIA_Daron_Spende,"(200 gold)",DIA_Daron_Spende_200);
 	}
 	else
 	{
-		AI_Output(self,other,"DIA_Daron_Spende_10_01");	//Ты уже пожертвовал мне более 1000 золотых монет.
-		AI_Output(self,other,"DIA_Daron_Spende_10_02");	//Благословение Инноса всегда пребудет с тобой.
+		AI_Output(self,other,"DIA_Daron_Spende_10_01");	//You have donated more than 1000 gold pieces overall to me.
+		AI_Output(self,other,"DIA_Daron_Spende_10_02");	//The blessing of the Lord Innos is always with you.
 		B_DaronSegen(0);
 		DIA_Daron_Spende_permanent = TRUE;
 	};
@@ -596,8 +596,8 @@ func void DIA_Daron_Spende_Info()
 
 func void DIA_Daron_Spende_NoGold()
 {
-	AI_Output(other,self,"DIA_Daron_Spende_BACK_15_00");	//Но у меня недостаточно золота...
-	AI_Output(self,other,"DIA_Daron_Spende_BACK_10_01");	//Это не имеет значения, сын мой. Ты можешь принести пожертвование позже.
+	AI_Output(other,self,"DIA_Daron_Spende_BACK_15_00");	//But I didn't bring enough gold...
+	AI_Output(self,other,"DIA_Daron_Spende_BACK_10_01");	//That doesn't matter, my son. You can also donate as much as you want later.
 };
 
 func void DIA_Daron_Spende_BACK()
@@ -611,12 +611,12 @@ func void DIA_Daron_Spende_50()
 {
 	if(B_GiveInvItems(other,self,ItMi_Gold,50))
 	{
-		AI_Output(self,other,"DIA_Daron_Spende_50_10_00");	//Благословляю тебя от имени Инноса. Он несет в этот мир свет и справедливость.
+		AI_Output(self,other,"DIA_Daron_Spende_50_10_00");	//I bless you in the name of Innos. For he is light and righteousness.
 		B_DaronSegen(50);
 	}
 	else
 	{
-		AI_Output(self,other,"DIA_Daron_Spende_50_10_01");	//Ты можешь жертвовать несколько раз понемногу, если у тебя сейчас недостаточно золота.
+		AI_Output(self,other,"DIA_Daron_Spende_50_10_01");	//You can donate at any time if you have brought enough gold.
 	};
 	Info_ClearChoices(DIA_Daron_Spende);
 };
@@ -625,13 +625,13 @@ func void DIA_Daron_Spende_100()
 {
 	if(B_GiveInvItems(other,self,ItMi_Gold,100))
 	{
-		AI_Output(self,other,"DIA_Daron_Spende_100_10_00");	//Иннос, ты свет, озаряющий путь праведников.
-		AI_Output(self,other,"DIA_Daron_Spende_100_10_01");	//Я благословляю этого человека от твоего имени. Да будет твой свет сиять над ним вечно.
+		AI_Output(self,other,"DIA_Daron_Spende_100_10_00");	//Innos, you are the light which illuminates the path of the just.
+		AI_Output(self,other,"DIA_Daron_Spende_100_10_01");	//In your name, I bless this man. May your light shine upon him.
 		B_DaronSegen(100);
 	}
 	else
 	{
-		AI_Output(self,other,"DIA_Daron_Spende_100_10_02");	//Иннос говорит - если хочешь молиться, открой свою душу. А если ты хочешь пожертвовать, принеси свой дар.
+		AI_Output(self,other,"DIA_Daron_Spende_100_10_02");	//The Lord says - if you wish to pray, open your spirit. And if you wish to donate, bring your gift along.
 	};
 	Info_ClearChoices(DIA_Daron_Spende);
 };
@@ -640,13 +640,13 @@ func void DIA_Daron_Spende_200()
 {
 	if(B_GiveInvItems(other,self,ItMi_Gold,200))
 	{
-		AI_Output(self,other,"DIA_Daron_Spende_200_10_00");	//Иннос, благослови этого человека. Да будет твой свет сиять над ним вечно.
-		AI_Output(self,other,"DIA_Daron_Spende_200_10_01");	//Придай ему силы жить праведной жизнью.
+		AI_Output(self,other,"DIA_Daron_Spende_200_10_00");	//Innos, bless this man. Let your light shine upon him.
+		AI_Output(self,other,"DIA_Daron_Spende_200_10_01");	//Give him strength to behave justly.
 		B_DaronSegen(200);
 	}
 	else
 	{
-		AI_Output(self,other,"DIA_Daron_Spende_200_10_02");	//Если ты хочешь пожертвовать столько золота, оно у тебя должно хотя бы быть.
+		AI_Output(self,other,"DIA_Daron_Spende_200_10_02");	//If you want to donate that much gold, you should actually bring it, too.
 	};
 	Info_ClearChoices(DIA_Daron_Spende);
 };

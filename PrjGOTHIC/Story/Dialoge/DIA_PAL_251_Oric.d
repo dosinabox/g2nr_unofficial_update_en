@@ -16,7 +16,7 @@ instance DIA_Oric_HALLO(C_Info)
 	nr = 4;
 	condition = DIA_Oric_HALLO_Condition;
 	information = DIA_Oric_HALLO_Info;
-	description = "Каковы твои обязанности?";
+	description = "What's your job?";
 };
 
 
@@ -27,10 +27,10 @@ func int DIA_Oric_HALLO_Condition()
 
 func void DIA_Oric_HALLO_Info()
 {
-	AI_Output(other,self,"DIA_Oric_HALLO_15_00");	//Каковы твои обязанности?
-	AI_Output(self,other,"DIA_Oric_HALLO_11_01");	//Я офицер-стратег короля, и в настоящее время подчиняюсь достопочтенному командующему Гаронду.
-	AI_Output(self,other,"DIA_Oric_HALLO_11_02");	//Мы последние паладины, оставшиеся здесь, в замке. Все остальные ушли либо пали на поле боя.
-	AI_Output(self,other,"DIA_Oric_HALLO_11_03");	//Это наш долг, чтобы эта экспедиция завершилась успешно. И мы добьемся этого. Клянусь Инносом - мы добьемся этого.
+	AI_Output(other,self,"DIA_Oric_HALLO_15_00");	//What is your task?
+	AI_Output(self,other,"DIA_Oric_HALLO_11_01");	//I am a strategic officer of the king, and I currently answer to the honorable commander Garond.
+	AI_Output(self,other,"DIA_Oric_HALLO_11_02");	//We are the last of the paladins here in the castle. All the others have left or fallen.
+	AI_Output(self,other,"DIA_Oric_HALLO_11_03");	//It is now our responsibility to bring a good end to this expedition. And that we shall do. By Innos - that we shall do.
 };
 
 
@@ -40,7 +40,7 @@ instance DIA_Oric_Bruder(C_Info)
 	nr = 4;
 	condition = DIA_Oric_Bruder_Condition;
 	information = DIA_Oric_Bruder_Info;
-	description = "У меня есть известие для тебя.";
+	description = "I have a message for you.";
 };
 
 
@@ -54,12 +54,12 @@ func int DIA_Oric_Bruder_Condition()
 
 func void DIA_Oric_Bruder_Info()
 {
-	AI_Output(other,self,"DIA_Oric_Bruder_15_00");	//У меня есть известие для тебя.
-	AI_Output(self,other,"DIA_Oric_Bruder_11_01");	//Что за известие?
-	AI_Output(other,self,"DIA_Oric_Bruder_15_02");	//Твой брат мертв. Он погиб у Прохода.
-	AI_Output(self,other,"DIA_Oric_Bruder_11_03");	//(бормочет) ...мой брат...
-	AI_Output(self,other,"DIA_Oric_Bruder_11_04");	//Иннос подвергает меня суровым испытаниям. Но он погиб как его слуга...
-	AI_Output(self,other,"DIA_Oric_Bruder_11_05");	//Эта новость - стрела, пронзившая мое сердце. Я буду искать новые силы в молитвах.
+	AI_Output(other,self,"DIA_Oric_Bruder_15_00");	//I have a message for you.
+	AI_Output(self,other,"DIA_Oric_Bruder_11_01");	//What is it?
+	AI_Output(other,self,"DIA_Oric_Bruder_15_02");	//Your brother is dead. He got as far as the pass.
+	AI_Output(self,other,"DIA_Oric_Bruder_11_03");	//(murmurs) ... my brother ...
+	AI_Output(self,other,"DIA_Oric_Bruder_11_04");	//Innos puts me to a severe test. But he died as his servant ...
+	AI_Output(self,other,"DIA_Oric_Bruder_11_05");	//This news is like an arrow which pierces my heart. I shall seek new strength in prayer.
 	MIS_OricBruder = LOG_SUCCESS;
 	B_GivePlayerXP(XP_Ambient);
 };
@@ -71,7 +71,7 @@ instance DIA_Oric_ScoutMine(C_Info)
 	nr = 1;
 	condition = DIA_Oric_ScoutMine_Condition;
 	information = DIA_Oric_ScoutMine_Info;
-	description = "Я отправляюсь к шахтам.";
+	description = "I am to go to the mining sites.";
 };
 
 
@@ -85,11 +85,11 @@ func int DIA_Oric_ScoutMine_Condition()
 
 func void DIA_Oric_ScoutMine_Info()
 {
-	AI_Output(other,self,"DIA_Oric_ScoutMine_15_00");	//Я отправляюсь к шахтам.
-	AI_Output(self,other,"DIA_Oric_ScoutMine_11_01");	//Будь осторожен. Это нелегкая задача. Прежде всего, найди паладинов. Они возглавляют эти три группы.
+	AI_Output(other,self,"DIA_Oric_ScoutMine_15_00");	//I am to go to the mining sites.
+	AI_Output(self,other,"DIA_Oric_ScoutMine_11_01");	//This isn't going to be child's play, beware. First of all, seek out the paladins. They are leading the three groups.
 	if(!Npc_IsDead(Parcival))
 	{
-		AI_Output(self,other,"DIA_Oric_ScoutMine_11_02");	//Если тебе нужно больше информации, поговори с Парсивалем.
+		AI_Output(self,other,"DIA_Oric_ScoutMine_11_02");	//If you want to know more about it, speak to Parcival.
 	};
 };
 
@@ -101,7 +101,7 @@ instance DIA_Oric_Perm(C_Info)
 	condition = DIA_Oric_Perm_Condition;
 	information = DIA_Oric_Perm_Info;
 	permanent = TRUE;
-	description = "Как обстановка?";
+	description = "How are things?";
 };
 
 
@@ -115,19 +115,19 @@ func int DIA_Oric_Perm_Condition()
 
 func void DIA_Oric_Perm_Info()
 {
-	AI_Output(other,self,"DIA_Oric_Perm_15_00");	//Как обстановка?
+	AI_Output(other,self,"DIA_Oric_Perm_15_00");	//How's the situation?
 	if(MIS_ScoutMine == LOG_RUNNING)
 	{
-		AI_Output(self,other,"DIA_Oric_Perm_11_01");	//Ты должен найти старателей и выяснить, сколько у них руды. А там будет видно, как и когда мы сможем покинуть эту долину.
+		AI_Output(self,other,"DIA_Oric_Perm_11_01");	//You need to find all scrapers, plus the ore. Then we will figure out how we can leave this valley.
 	}
 	else if(MIS_ScoutMine == LOG_SUCCESS)
 	{
-		AI_Output(self,other,"DIA_Oric_Perm_11_02");	//Ситуация накалилась до предела. Но мы не отступим. Иннос всегда с нами. Он выведет нас из этой долины.
+		AI_Output(self,other,"DIA_Oric_Perm_11_02");	//The expedition has hit rock bottom. But we won't give up, for Innos is with us. He will lead us safely from the valley.
 	}
 	else
 	{
-		AI_Output(self,other,"DIA_Oric_Perm_11_03");	//Твое появление здесь вселяет в нас надежду.
-		AI_Output(self,other,"DIA_Oric_Perm_11_04");	//Ты нужен нам. Иди, поговори с Гарондом - он все объяснит тебе.
+		AI_Output(self,other,"DIA_Oric_Perm_11_03");	//Your appearance here is a sign of hope to us.
+		AI_Output(self,other,"DIA_Oric_Perm_11_04");	//We need you. Go talk to Garond - he will explain everything to you.
 	};
 };
 
@@ -138,7 +138,7 @@ instance DIA_Oric_IAmBack(C_Info)
 	nr = 4;
 	condition = DIA_Oric_IAmBack_Condition;
 	information = DIA_Oric_IAmBack_Info;
-	description = "Я уже вернулся.";
+	description = "I'm back already.";
 };
 
 
@@ -152,18 +152,18 @@ func int DIA_Oric_IAmBack_Condition()
 
 func void DIA_Oric_IAmBack_Info()
 {
-	AI_Output(other,self,"DIA_Oric_IAmBack_15_00");	//Я уже вернулся.
-	AI_Output(self,other,"DIA_Oric_IAmBack_11_01");	//Я уже не надеялся, что мы еще когда-нибудь увидим тебя после того, что произошло, когда ты был здесь несколько дней назад.
+	AI_Output(other,self,"DIA_Oric_IAmBack_15_00");	//I'm back already.
+	AI_Output(self,other,"DIA_Oric_IAmBack_11_01");	//I never thought we would see you here again, after that scene when you were here a few days ago.
 	if(other.guild == GIL_PAL)
 	{
-		AI_Output(self,other,"DIA_Oric_IAmBack_11_02");	//Я приветствую тебя от имени нашего ордена.
+		AI_Output(self,other,"DIA_Oric_IAmBack_11_02");	//I bid you welcome in the name of our order.
 	}
 	else if(other.guild == GIL_KDF)
 	{
-//		AI_Output(self,other,"DIA_Oric_IAmBack_11_03");	//Я вижу, ты стал высшим магом. Мое почтение.
-		AI_Output(self,other,"DIA_Oric_IAmBack_11_03");	//Я вижу, ты стал магом. Мое почтение.
+//		AI_Output(self,other,"DIA_Oric_IAmBack_11_03");	//I can see that you have been made a magician. My respects.
+		AI_Output(self,other,"DIA_Oric_IAmBack_11_03");	//I can see that you have been made a magician. My respects.
 	};
-	AI_Output(self,other,"DIA_Oric_IAmBack_11_04");	//Возможно, твое появление - добрый знак.
+	AI_Output(self,other,"DIA_Oric_IAmBack_11_04");	//Maybe your appearance is a good omen.
 };
 
 
@@ -173,7 +173,7 @@ instance DIA_Oric_CanHelp(C_Info)
 	nr = 4;
 	condition = DIA_Oric_CanHelp_Condition;
 	information = DIA_Oric_CanHelp_Info;
-	description = "Могу я чем-нибудь помочь?";
+	description = "Can I help?";
 };
 
 
@@ -187,46 +187,46 @@ func int DIA_Oric_CanHelp_Condition()
 
 func void DIA_Oric_CanHelp_Info()
 {
-	AI_Output(other,self,"DIA_Oric_CanHelp_15_00");	//Могу я чем-нибудь помочь?
-	AI_Output(self,other,"DIA_Oric_CanHelp_11_01");	//В настоящий момент, похоже, мы сделали все, что было возможно.
-	AI_Output(self,other,"DIA_Oric_CanHelp_11_02");	//Впрочем, есть кое-что. Кое-что очень важное, что ты мог бы сделать для нас за пределами этих стен.
-	AI_Output(self,other,"DIA_Oric_CanHelp_11_03");	//Мы планируем отрубить змею голову.
+	AI_Output(other,self,"DIA_Oric_CanHelp_15_00");	//Can I help?
+	AI_Output(self,other,"DIA_Oric_CanHelp_11_01");	//At the moment, we seem to have done everything which is possible from here.
+	AI_Output(self,other,"DIA_Oric_CanHelp_11_02");	//There is something, however. Something very important which you could do for us outside of these walls.
+	AI_Output(self,other,"DIA_Oric_CanHelp_11_03");	//We are planning to cut off the serpent's head.
 	Info_ClearChoices(DIA_Oric_CanHelp);
-	Info_AddChoice(DIA_Oric_CanHelp,"Я думаю, тебе лучше поискать кого-нибудь еще.",DIA_Oric_CanHelp_NotYourMan);
-	Info_AddChoice(DIA_Oric_CanHelp,"Что ты хочешь сказать этим?",DIA_Oric_CanHelp_WhatYouMean);
+	Info_AddChoice(DIA_Oric_CanHelp,"I think you should find somebody else. ",DIA_Oric_CanHelp_NotYourMan);
+	Info_AddChoice(DIA_Oric_CanHelp,"What do you mean by that?",DIA_Oric_CanHelp_WhatYouMean);
 };
 
 func void DIA_Oric_CanHelp_NotYourMan()
 {
-	AI_Output(other,self,"DIA_Oric_CanHelp_NotYourMan_15_00");	//Я думаю, тебе лучше поискать кого-нибудь еще.
-	AI_Output(self,other,"DIA_Oric_CanHelp_NotYourMan_11_01");	//Я не могу выделить ни одного человека - ты наша единственная надежда.
+	AI_Output(other,self,"DIA_Oric_CanHelp_NotYourMan_15_00");	//I think you should find somebody else.
+	AI_Output(self,other,"DIA_Oric_CanHelp_NotYourMan_11_01");	//I cannot spare a single man - you are our only hope.
 };
 
 func void DIA_Oric_CanHelp_WhatYouMean()
 {
-	AI_Output(other,self,"DIA_Oric_CanHelp_WhatYouMean_15_00");	//Что ты хочешь сказать этим?
-	AI_Output(self,other,"DIA_Oric_CanHelp_WhatYouMean_11_01");	//Мы знаем одного из их предводителей. Его зовут Хош-Пак.
-	AI_Output(self,other,"DIA_Oric_CanHelp_WhatYouMean_11_02");	//Он один из самых влиятельных шаманов орков.
-	AI_Output(other,self,"DIA_Oric_CanHelp_WhatYouMean_15_03");	//А какова в этом моя роль?
-	AI_Output(self,other,"DIA_Oric_CanHelp_WhatYouMean_11_04");	//Убей его.
+	AI_Output(other,self,"DIA_Oric_CanHelp_WhatYouMean_15_00");	//What do you mean by that?
+	AI_Output(self,other,"DIA_Oric_CanHelp_WhatYouMean_11_01");	//We know one of their leaders. His name is Hosh-Pak.
+	AI_Output(self,other,"DIA_Oric_CanHelp_WhatYouMean_11_02");	//He is one of the most influential shamans among the orcs.
+	AI_Output(other,self,"DIA_Oric_CanHelp_WhatYouMean_15_03");	//And what is my role?
+	AI_Output(self,other,"DIA_Oric_CanHelp_WhatYouMean_11_04");	//Kill him.
 	if(!Npc_IsDead(Hosh_Pak))
 	{
-		AI_Output(other,self,"DIA_Oric_CanHelp_WhatYouMean_15_05");	//Ты шутишь!?
+		AI_Output(other,self,"DIA_Oric_CanHelp_WhatYouMean_15_05");	//That's a joke!?
 	};
 	if(other.guild == GIL_PAL)
 	{
-		AI_Output(self,other,"DIA_Oric_CanHelp_WhatYouMean_11_06");	//Ты единственный, кого мы можем выделить для этого дела. Все остальные рыцари нужны здесь.
+		AI_Output(self,other,"DIA_Oric_CanHelp_WhatYouMean_11_06");	///You are the only one that we can spare. All the other knights are needed here.
 	}
 	else if(other.guild == GIL_KDF)
 	{
-		AI_Output(self,other,"DIA_Oric_CanHelp_WhatYouMean_11_07");	//Мне нелегко просить тебя об этом, Мастер. Но ты как нельзя лучше подходишь для этого задания.
+		AI_Output(self,other,"DIA_Oric_CanHelp_WhatYouMean_11_07");	//It is not easy for me to ask this of you, Master. But you would be the best choice for this assignment.
 	}
 	else
 	{
-		AI_Output(self,other,"DIA_Oric_CanHelp_WhatYouMean_11_08");	//Ты ведь хочешь помочь нам, разве нет? Ну, тогда...
+		AI_Output(self,other,"DIA_Oric_CanHelp_WhatYouMean_11_08");	//You want to help us, don't you? Well, then ...
 	};
-	AI_Output(self,other,"DIA_Oric_CanHelp_WhatYouMean_11_09");	//Палатка Хош-Пака находится за осадным кругом, на утесе к югу отсюда.
-	AI_Output(self,other,"DIA_Oric_CanHelp_WhatYouMean_11_10");	//Ее даже видно из этих окон.
+	AI_Output(self,other,"DIA_Oric_CanHelp_WhatYouMean_11_09");	//Hosh-Pak's tent is situated outside of the siege circle, on a cliff to the south of here.
+	AI_Output(self,other,"DIA_Oric_CanHelp_WhatYouMean_11_10");	//You can almost see it from one of the windows there.
 	OrikToldMissionChapter4 = TRUE;
 	Info_ClearChoices(DIA_Oric_CanHelp);
 };
@@ -238,7 +238,7 @@ instance DIA_Oric_NeedStuff(C_Info)
 	nr = 6;
 	condition = DIA_Oric_NeedStuff_Condition;
 	information = DIA_Oric_NeedStuff_Info;
-	description = "Мне нужно снаряжение.";
+	description = "I still need some equipment.";
 };
 
 
@@ -252,20 +252,20 @@ func int DIA_Oric_NeedStuff_Condition()
 
 func void DIA_Oric_NeedStuff_Info()
 {
-	AI_Output(other,self,"DIA_Oric_NeedStuff_15_00");	//Мне нужно снаряжение.
-	AI_Output(self,other,"DIA_Oric_NeedStuff_11_01");	//У нас мало что осталось, чем мы могли бы поделиться с тобой.
-	AI_Output(self,other,"DIA_Oric_NeedStuff_11_02");	//Ну, я могу предложить тебе вот это.
+	AI_Output(other,self,"DIA_Oric_NeedStuff_15_00");	//I still need some equipment.
+	AI_Output(self,other,"DIA_Oric_NeedStuff_11_01");	//We don't have much left that we could give you.
+	AI_Output(self,other,"DIA_Oric_NeedStuff_11_02");	//Well, I can offer you this.
 	Info_ClearChoices(DIA_Oric_NeedStuff);
-	Info_AddChoice(DIA_Oric_NeedStuff,"(выбрать эликсир ловкости)",DIA_Oric_NeedStuff_Dexterity);
-	Info_AddChoice(DIA_Oric_NeedStuff,"(выбрать эликсир силы)",DIA_Oric_NeedStuff_Strength);
-	Info_AddChoice(DIA_Oric_NeedStuff,"(выбрать 5 зелий чистой маны)",DIA_Oric_NeedStuff_Mana);
-	Info_AddChoice(DIA_Oric_NeedStuff,"(выбрать 5 зелий чистого здоровья)",DIA_Oric_NeedStuff_Health);
+	Info_AddChoice(DIA_Oric_NeedStuff,"or 1 elixir of dexterity",DIA_Oric_NeedStuff_Dexterity);
+	Info_AddChoice(DIA_Oric_NeedStuff,"or 1 elixir of strength",DIA_Oric_NeedStuff_Strength);
+	Info_AddChoice(DIA_Oric_NeedStuff,"or 3 mana elixirs",DIA_Oric_NeedStuff_Mana);
+	Info_AddChoice(DIA_Oric_NeedStuff,"3 elixirs of Healing",DIA_Oric_NeedStuff_Health);
 };
 
 func void DIA_Oric_NeedStuff_Health()
 {
-	AI_Output(other,self,"DIA_Oric_NeedStuff_Health_15_00");	//Я возьму эти лечебные зелья.
-	AI_Output(self,other,"DIA_Oric_NeedStuff_Health_11_01");	//Хороший выбор. Надеюсь, они помогут тебе.
+	AI_Output(other,self,"DIA_Oric_NeedStuff_Health_15_00");	//I'll take the healing potions.
+	AI_Output(self,other,"DIA_Oric_NeedStuff_Health_11_01");	//A good choice. May it be of benefit to you.
 	CreateInvItems(self,ItPo_Health_Addon_04,5);
 	B_GiveInvItems(self,other,ItPo_Health_Addon_04,5);
 	Info_ClearChoices(DIA_Oric_NeedStuff);
@@ -273,8 +273,8 @@ func void DIA_Oric_NeedStuff_Health()
 
 func void DIA_Oric_NeedStuff_Mana()
 {
-	AI_Output(other,self,"DIA_Oric_NeedStuff_Mana_15_00");	//Я возьму эти зелья маны.
-	AI_Output(self,other,"DIA_Oric_NeedStuff_Mana_11_01");	//Надеюсь, они помогут тебе. Да хранит тебя Иннос.
+	AI_Output(other,self,"DIA_Oric_NeedStuff_Mana_15_00");	//I'll take the mana potions.
+	AI_Output(self,other,"DIA_Oric_NeedStuff_Mana_11_01");	//I hope you can use them. May Innos protect you.
 	CreateInvItems(self,ItPo_Mana_Addon_04,5);
 	B_GiveInvItems(self,other,ItPo_Mana_Addon_04,5);
 	Info_ClearChoices(DIA_Oric_NeedStuff);
@@ -282,8 +282,8 @@ func void DIA_Oric_NeedStuff_Mana()
 
 func void DIA_Oric_NeedStuff_Strength()
 {
-	AI_Output(other,self,"DIA_Oric_NeedStuff_Strength_15_00");	//Я возьму эликсир силы.
-	AI_Output(self,other,"DIA_Oric_NeedStuff_Strength_11_01");	//Вот, он наверняка пригодится тебе. Я желаю тебе удачи.
+	AI_Output(other,self,"DIA_Oric_NeedStuff_Strength_15_00");	//I'll take the elixir of strength.
+	AI_Output(self,other,"DIA_Oric_NeedStuff_Strength_11_01");	//Here, this will certainly come in useful. I wish you luck.
 	CreateInvItems(self,ItPo_Perm_STR,1);
 	B_GiveInvItems(self,other,ItPo_Perm_STR,1);
 	Info_ClearChoices(DIA_Oric_NeedStuff);
@@ -291,8 +291,8 @@ func void DIA_Oric_NeedStuff_Strength()
 
 func void DIA_Oric_NeedStuff_Dexterity()
 {
-	AI_Output(other,self,"DIA_Oric_NeedStuff_Dexterity_15_00");	//Я возьму эликсир ловкости.
-	AI_Output(self,other,"DIA_Oric_NeedStuff_Dexterity_11_01");	//Пусть всегда твои стрелы летят точно в цель. Вот, держи.
+	AI_Output(other,self,"DIA_Oric_NeedStuff_Dexterity_15_00");	//I'll take the elixir of dexterity.
+	AI_Output(self,other,"DIA_Oric_NeedStuff_Dexterity_11_01");	//May your arrows never fail to hit their target. Here you are.
 	CreateInvItems(self,ItPo_Perm_DEX,1);
 	B_GiveInvItems(self,other,ItPo_Perm_DEX,1);
 	Info_ClearChoices(DIA_Oric_NeedStuff);
@@ -305,7 +305,7 @@ instance DIA_Oric_NoMurder(C_Info)
 	nr = 7;
 	condition = DIA_Oric_NoMurder_Condition;
 	information = DIA_Oric_NoMurder_Info;
-	description = "Я не буду убивать Хош-Пака таким подлым образом.";
+	description = "I shall not murder Hosh-Pak in such a cowardly fashion.";
 };
 
 
@@ -322,11 +322,11 @@ func int DIA_Oric_NoMurder_Condition()
 
 func void DIA_Oric_NoMurder_Info()
 {
-	AI_Output(other,self,"DIA_Oric_NoMurder_15_00");	//Я не буду убивать Хош-Пака таким подлым образом.
-	AI_Output(self,other,"DIA_Oric_NoMurder_11_01");	//Ты хотя бы представляешь себе, насколько тяжело наше положение?
-	AI_Output(self,other,"DIA_Oric_NoMurder_11_02");	//Нас осаждают превосходящие силы орков. Наши запасы уже на исходе.
-	AI_Output(self,other,"DIA_Oric_NoMurder_11_03");	//Если мы не сможем доставить эту руду на корабль, орки превратят в руины все наше королевство.
-	AI_Output(self,other,"DIA_Oric_NoMurder_11_04");	//Все, ради чего мы живем, пойдет прахом.
+	AI_Output(other,self,"DIA_Oric_NoMurder_15_00");	//I shall not murder Hosh-Pak in such a cowardly fashion.
+	AI_Output(self,other,"DIA_Oric_NoMurder_11_01");	//Can you even begin to imagine how bad our situation is?
+	AI_Output(self,other,"DIA_Oric_NoMurder_11_02");	//We are under siege by a superior army of orcs. Our supplies are nearly used up.
+	AI_Output(self,other,"DIA_Oric_NoMurder_11_03");	//If we do not succeed in getting the ore to the ship, the orcs are going to lay waste to the entire kingdom.
+	AI_Output(self,other,"DIA_Oric_NoMurder_11_04");	//Everything we stand for will be forgotten.
 };
 
 
@@ -336,7 +336,7 @@ instance DIA_Oric_WillHelp(C_Info)
 	nr = 5;
 	condition = DIA_Oric_WillHelp_Condition;
 	information = DIA_Oric_WillHelp_Info;
-	description = "Хорошо. Я убью Хош-Пака.";
+	description = "All right. I shall kill Hosh-Pak.";
 };
 
 
@@ -353,13 +353,13 @@ func int DIA_Oric_WillHelp_Condition()
 
 func void DIA_Oric_WillHelp_Info()
 {
-	AI_Output(other,self,"DIA_Oric_WillHelp_15_00");	//Хорошо. Я убью Хош-Пака.
-	AI_Output(self,other,"DIA_Oric_WillHelp_11_01");	//Я рад слышать это.
-	AI_Output(self,other,"DIA_Oric_WillHelp_11_02");	//Палатка Хош-Пака находится на небольшом утесе. Ты, должно быть, уже видел его раньше.
-	AI_Output(self,other,"DIA_Oric_WillHelp_11_03");	//Этот утес стоит неподалеку от дороги, ведущей к нашей шахте. В тени огромной горы.
+	AI_Output(other,self,"DIA_Oric_WillHelp_15_00");	//All right. I shall kill Hosh-Pak.
+	AI_Output(self,other,"DIA_Oric_WillHelp_11_01");	//I'm glad to hear that.
+	AI_Output(self,other,"DIA_Oric_WillHelp_11_02");	//Hosh-Pak's tent stands on a small cliff. You must have seen it before.
+	AI_Output(self,other,"DIA_Oric_WillHelp_11_03");	//It is not far from the path to our mine. Directly in the shadow of the big mountain.
 	Log_CreateTopic(TOPIC_KillHoshPak,LOG_MISSION);
 	Log_SetTopicStatus(TOPIC_KillHoshPak,LOG_RUNNING);
-	B_LogEntry(TOPIC_KillHoshPak,"Орик хочет, чтобы я убил шамана орков Хош-Пака. Его палатка находится на небольшом утесе недалеко от задней части замка.");
+	B_LogEntry(TOPIC_KillHoshPak,"Oric wants me to eliminate the orc shaman Hosh-Pak. His tent is on a small cliff not far from the back of the castle.");
 	MIS_KillHoshPak = LOG_RUNNING;
 };
 
@@ -370,7 +370,7 @@ instance DIA_Oric_HoshDead(C_Info)
 	nr = 8;
 	condition = DIA_Oric_HoshDead_Condition;
 	information = DIA_Oric_HoshDead_Info;
-	description = "Хош-Пак мертв!";
+	description = "Hosh-Pak is dead!";
 };
 
 
@@ -387,9 +387,9 @@ func int DIA_Oric_HoshDead_Condition()
 
 func void DIA_Oric_HoshDead_Info()
 {
-	AI_Output(other,self,"DIA_Oric_HoshDead_15_00");	//Хош-Пак мертв!
-	AI_Output(self,other,"DIA_Oric_HoshDead_11_01");	//Отлично, это обязательно посеет хаос в рядах орков. Может быть, у нас все еще есть какие-то шансы.
-	AI_Output(self,other,"DIA_Oric_HoshDead_11_02");	//Я думаю, это позволит нам получить передышку, по крайней мере, на неделю.
+	AI_Output(other,self,"DIA_Oric_HoshDead_15_00");	//Hosh-Pak is dead!
+	AI_Output(self,other,"DIA_Oric_HoshDead_11_01");	//Great, this is bound to unsettle the orcs. Maybe we do stand a chance after all.
+	AI_Output(self,other,"DIA_Oric_HoshDead_11_02");	//I think this is going to win us a reprieve of at least a week.
 	MIS_KillHoshPak = LOG_SUCCESS;
 	B_GivePlayerXP(XP_KillHosh_Pak);
 };
@@ -402,7 +402,7 @@ instance DIA_Oric_AnyNews(C_Info)
 	condition = DIA_Oric_AnyNews_Condition;
 	information = DIA_Oric_AnyNews_Info;
 	permanent = TRUE;
-	description = "Есть новости?";
+	description = "Any news?";
 };
 
 
@@ -416,22 +416,22 @@ func int DIA_Oric_AnyNews_Condition()
 
 func void DIA_Oric_AnyNews_Info()
 {
-	AI_Output(other,self,"DIA_Oric_AnyNews_15_00");	//Есть новости?
+	AI_Output(other,self,"DIA_Oric_AnyNews_15_00");	//Any news?
 	if(MIS_OCGateOpen == TRUE)
 	{
-		AI_Output(self,other,"DIA_Oric_AnyNews_11_01");	//Ты имеешь в виду, кроме того, что орки вторглись в замок?
+		AI_Output(self,other,"DIA_Oric_AnyNews_11_01");	//You mean, apart from the fact that the orcs have invaded us?
 	}
 	else if(Npc_KnowsInfo(other,DIA_Garond_AllDragonDead))
 	{
-		AI_Output(self,other,"DIA_Oric_AnyNews_11_02");	//Да. Ты наш герой. Уничтожить всех драконов разом - это воистину героический подвиг. Я потрясен!
+		AI_Output(self,other,"DIA_Oric_AnyNews_11_02");	//Yes. You're our hero. Getting rid of all the dragons at once is no mean feat, I should say.
 	}
 	else if(MIS_KillHoshPak == LOG_SUCCESS)
 	{
-		AI_Output(self,other,"DIA_Oric_AnyNews_11_03");	//Орки, похоже, выбиты из колеи смертью Хош-Пака.
+		AI_Output(self,other,"DIA_Oric_AnyNews_11_03");	//The orcs seem to be unsettled by Hosh-Pak's death.
 	}
 	else
 	{
-		AI_Output(self,other,"DIA_Oric_AnyNews_11_04");	//Орков становится все больше и больше. Мне это не нравится.
+		AI_Output(self,other,"DIA_Oric_AnyNews_11_04");	//The orcs are becoming more and more numerous. This is not good.
 	};
 };
 
@@ -450,7 +450,7 @@ instance DIA_Oric_DragonPlettBericht(C_Info)
 	condition = DIA_Oric_DragonPlettBericht_Condition;
 	information = DIA_Oric_DragonPlettBericht_Info;
 	permanent = TRUE;
-	description = "Мне нужна информация о драконах.";
+	description = "I need more information about the dragons.";
 };
 
 
@@ -464,40 +464,40 @@ func int DIA_Oric_DragonPlettBericht_Condition()
 
 func void DIA_Oric_DragonPlettBericht_Info()
 {
-	AI_Output(other,self,"DIA_Oric_DragonPlettBericht_15_00");	//Мне нужна информация о драконах.
+	AI_Output(other,self,"DIA_Oric_DragonPlettBericht_15_00");	//I need more information about the dragons.
 	if(MIS_KilledDragons == 1)
 	{
-		AI_Output(other,self,"DIA_Oric_DragonPlettBericht_15_01");	//Я уже убил одного из них. Ты можешь сказать мне, где нужно искать других?
+		AI_Output(other,self,"DIA_Oric_DragonPlettBericht_15_01");	//I've already killed one of them. Can you tell me where to look for the others?
 	}
 	else if(MIS_KilledDragons != 0)
 	{
-		AI_Output(other,self,"DIA_Oric_DragonPlettBericht_15_02");	//У меня есть чувство, что я пока нашел не всех драконов. Может, я что-то упустил?
+		AI_Output(other,self,"DIA_Oric_DragonPlettBericht_15_02");	//I have this feeling that I didn't get to all the dragons yet. Maybe I overlooked something?
 	};
 	if(((Oric_DragonCounter < MIS_KilledDragons) || (Oric_FirstQuestion == FALSE)) && ((Oric_SwampdragonInfo_OneTime == FALSE) || (Oric_RockdragonInfo_OneTime == FALSE) || (Oric_FiredragonInfo_OneTime == FALSE) || (Oric_IcedragonInfo_OneTime == FALSE)))
 	{
 		if(!Npc_IsDead(SwampDragon) && (Oric_SwampdragonInfo_OneTime == FALSE))
 		{
-			AI_Output(self,other,"DIA_Oric_DragonPlettBericht_11_03");	//Несколько дней назад к западу от нашего замка появилось большое болото. Это довольно подозрительно, так тебе не кажется?
-			B_LogEntry(TOPIC_DRACHENJAGD,"Орик дал мне повод к размышлению: за последние несколько дней к западу от замка образовалось большое болото. Он считает это очень подозрительным.");
+			AI_Output(self,other,"DIA_Oric_DragonPlettBericht_11_03");	//A rather large swamp has developed in the last couple of days to the west of the old castle. That's rather suspicious, wouldn't you say?
+			B_LogEntry(TOPIC_DRACHENJAGD,"According to Oric, the ice region in the west could be the home of a dragon.");
 			Oric_SwampdragonInfo_OneTime = TRUE;
 		}
 		else if(!Npc_IsDead(RockDragon) && (Oric_RockdragonInfo_OneTime == FALSE))
 		{
-			AI_Output(self,other,"DIA_Oric_DragonPlettBericht_11_04");	//На юге находится крепость в скалах, далеко за вулканом.
-			AI_Output(self,other,"DIA_Oric_DragonPlettBericht_11_05");	//Наши разведчики докладывают, что эта крепость хорошо охраняется. Может быть, один из них скрывается там.
-			B_LogEntry(TOPIC_DRACHENJAGD,"Разведчики паладинов сообщили Орику, что крепость в скалах за вулканом на юге хорошо охраняется. Орик подозревает, что дракон находится там.");
+			AI_Output(self,other,"DIA_Oric_DragonPlettBericht_11_04");	//There is a rock fortress to the south, far behind the volcano.
+			AI_Output(self,other,"DIA_Oric_DragonPlettBericht_11_05");	//Our spies have reported that the fortress is heavily guarded. Maybe one of them is hiding out there.
+			B_LogEntry(TOPIC_DRACHENJAGD,"According to Oric, the ice region in the west could be the home of a dragon.");
 			Oric_RockdragonInfo_OneTime = TRUE;
 		}
 		else if(!Npc_IsDead(FireDragon) && (Oric_FiredragonInfo_OneTime == FALSE))
 		{
-			AI_Output(self,other,"DIA_Oric_DragonPlettBericht_11_06");	//После прошлого нападения драконов, один из них, по слухам, полетел в направлении вулкана на юге. Тебе стоит поискать его там.
-			B_LogEntry(TOPIC_DRACHENJAGD,"По-видимому, последнего дракона, нападавшего на замок в Долине Рудников, видели неподалеку от вулкана.");
+			AI_Output(self,other,"DIA_Oric_DragonPlettBericht_11_06");	//Following the last attack by the dragons, one of them is said to have disappeared near the volcano in the south. You should look for it there.
+			B_LogEntry(TOPIC_DRACHENJAGD,"According to Oric, the ice region in the west could be the home of a dragon.");
 			Oric_FiredragonInfo_OneTime = TRUE;
 		}
 		else if(!Npc_IsDead(IceDragon) && (Oric_IcedragonInfo_OneTime == FALSE))
 		{
-			AI_Output(self,other,"DIA_Oric_DragonPlettBericht_11_07");	//На западе находится обширная ледяная долина. Я не удивлюсь, если один из драконов скрывается там.
-			B_LogEntry(TOPIC_DRACHENJAGD,"Согласно информации, полученной от Орика, заснеженный район на западе может быть логовом дракона.");
+			AI_Output(self,other,"DIA_Oric_DragonPlettBericht_11_07");	//There is a vast region of ice to the west. It wouldn't surprise me if one of the dragons were hiding out there.
+			B_LogEntry(TOPIC_DRACHENJAGD,"According to Oric, the ice region in the west could be the home of a dragon.");
 			Oric_IcedragonInfo_OneTime = TRUE;
 		};
 		Oric_DragonCounter = MIS_KilledDragons;
@@ -505,7 +505,7 @@ func void DIA_Oric_DragonPlettBericht_Info()
 	}
 	else
 	{
-		AI_Output(self,other,"DIA_Oric_DragonPlettBericht_11_08");	//В настоящий момент мне нечего сказать тебе.
+		AI_Output(self,other,"DIA_Oric_DragonPlettBericht_11_08");	//At the moment, alas, I've got nothing for you.
 	};
 };
 

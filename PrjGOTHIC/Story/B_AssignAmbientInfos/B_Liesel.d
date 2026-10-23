@@ -16,7 +16,7 @@ instance DIA_Liesel_Hallo(C_Info)
 	nr = 1;
 	condition = DIA_Liesel_Hallo_Condition;
 	information = DIA_Liesel_Hallo_Info;
-	description = "Здравствуй, овечка.";
+	description = "Hello!";
 };
 
 
@@ -30,7 +30,7 @@ func int DIA_Liesel_Hallo_Condition()
 
 func void DIA_Liesel_Hallo_Info()
 {
-	AI_Output(other,self,"DIA_Liesel_Hallo_15_00");	//Здравствуй... (прочищает горло) овечка.
+	AI_Output(other,self,"DIA_Liesel_Hallo_15_00");	//Hello... (clears his throat) ... sheep.
 	B_LieselMaeh();
 };
 
@@ -42,7 +42,7 @@ instance DIA_Liesel_KommMit(C_Info)
 	condition = DIA_Liesel_KommMit_Condition;
 	information = DIA_Liesel_KommMit_Info;
 	permanent = TRUE;
-	description = "Пойдем со мной!";
+	description = "Come with me!";
 };
 
 
@@ -56,7 +56,7 @@ func int DIA_Liesel_KommMit_Condition()
 
 func void DIA_Liesel_KommMit_Info()
 {
-	AI_Output(other,self,"DIA_Liesel_KommMit_15_00");	//Пойдем со мной!
+	AI_Output(other,self,"DIA_Liesel_KommMit_15_00");	//Come with me!
 	B_LieselMaeh();
 	self.aivar[AIV_PARTYMEMBER] = TRUE;
 	AI_StopProcessInfos(self);
@@ -71,7 +71,7 @@ instance DIA_Liesel_WarteHier(C_Info)
 	condition = DIA_Liesel_WarteHier_Condition;
 	information = DIA_Liesel_WarteHier_Info;
 	permanent = TRUE;
-	description = "Подожди здесь!";
+	description = "Wait here!";
 };
 
 

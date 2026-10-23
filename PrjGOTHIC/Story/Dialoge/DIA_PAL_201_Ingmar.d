@@ -46,16 +46,16 @@ func void DIA_Ingmar_Hallo_Info()
 {
 	if(MIS_OLDWORLD == FALSE)
 	{
-		AI_Output(self,other,"DIA_Ingmar_Hallo_06_03");	//Я думал, ты пришел поговорить с лордом Хагеном. Так иди же к нему.
+		AI_Output(self,other,"DIA_Ingmar_Hallo_06_03");	//I thought you had come to talk to Lord Hagen. So you should go ahead and do that.
 	}
 	else if(MIS_OLDWORLD == LOG_RUNNING)
 	{
-		AI_Output(self,other,"DIA_Ingmar_Hallo_06_00");	//Согласно полученным мной сообщениям, Долина Рудников - опасное место.
-		AI_Output(self,other,"DIA_Ingmar_Hallo_06_01");	//Позаботься о своем снаряжении, прежде чем отправляться туда.
+		AI_Output(self,other,"DIA_Ingmar_Hallo_06_00");	//According to the reports I have received, the Valley of Mines is a dangerous place.
+		AI_Output(self,other,"DIA_Ingmar_Hallo_06_01");	//Make sure to equip yourself well before you leave.
 	}
 	else
 	{
-		AI_Output(self,other,"DIA_Ingmar_Hallo_06_02");	//Обстановка в Долине Рудников очень тревожит меня. Но мы разработаем план, чтобы преодолеть все опасности и вытащить наших парней оттуда вместе с рудой.
+		AI_Output(self,other,"DIA_Ingmar_Hallo_06_02");	//The situation in the Valley of Mines is quite worrying. But we shall develop plans to get rid of the dangers and get our boys out of there along with the ore.
 		DIA_Ingmar_Hallo_permanent = TRUE;
 	};
 };
@@ -67,7 +67,7 @@ instance DIA_Ingmar_Krieg(C_Info)
 	nr = 99;
 	condition = DIA_Ingmar_Krieg_Condition;
 	information = DIA_Ingmar_Krieg_Info;
-	description = "Как дела на материке?";
+	description = "How is the situation on the mainland.";
 };
 
 
@@ -78,10 +78,10 @@ func int DIA_Ingmar_Krieg_Condition()
 
 func void DIA_Ingmar_Krieg_Info()
 {
-	AI_Output(other,self,"DIA_Ingmar_Krieg_15_00");	//Как дела на материке?
-	AI_Output(self,other,"DIA_Ingmar_Krieg_06_01");	//Война еще не выиграна, хотя королевские войска уже теснят орков.
-	AI_Output(self,other,"DIA_Ingmar_Krieg_06_02");	//Но мелкие отряды орков появляются то здесь, то там, пытаясь рассредоточить нашу армию.
-	AI_Output(self,other,"DIA_Ingmar_Krieg_06_03");	//Они сражаются без мужества и без веры, и поэтому в конце концов мы обязательно победим.
+	AI_Output(other,self,"DIA_Ingmar_Krieg_15_00");	//How is the situation on the mainland.
+	AI_Output(self,other,"DIA_Ingmar_Krieg_06_01");	//The war isn't won yet, although the royal troops are already driving back the orcs.
+	AI_Output(self,other,"DIA_Ingmar_Krieg_06_02");	//But small bands of orcs are gathering in many places, trying to scatter our army.
+	AI_Output(self,other,"DIA_Ingmar_Krieg_06_03");	//They fight without honor and without faith - and therefore we shall prevail in the end.
 };
 
 
@@ -92,7 +92,7 @@ instance DIA_Ingmar_CanTeach(C_Info)
 	condition = DIA_Ingmar_CanTeach_Condition;
 	information = DIA_Ingmar_CanTeach_Info;
 	permanent = TRUE;
-	description = "Ты можешь научить меня чему-нибудь?";
+	description = "Can you teach me?";
 };
 
 
@@ -106,17 +106,17 @@ func int DIA_Ingmar_CanTeach_Condition()
 
 func void DIA_Ingmar_CanTeach_Info()
 {
-	AI_Output(other,self,"DIA_Ingmar_CanTeach_15_00");	//Ты можешь научить меня чему-нибудь?
+	AI_Output(other,self,"DIA_Ingmar_CanTeach_15_00");	//Can you teach me?
 	if(other.guild == GIL_PAL)
 	{
-		AI_Output(self,other,"DIA_Ingmar_CanTeach_06_01");	//Я могу научить тебя как стать сильнее, чтобы ты мог эффективнее действовать своим оружием.
+		AI_Output(self,other,"DIA_Ingmar_CanTeach_06_01");	//I can teach you how to fortify your arms in order to wield your weapons more effectively.
 		Ingmar_TeachSTR = TRUE;
 		Log_CreateTopic(TOPIC_CityTeacher,LOG_NOTE);
-		B_LogEntry(TOPIC_CityTeacher,"Паладин Ингмар может помочь мне стать сильнее.");
+		B_LogEntry(TOPIC_CityTeacher,"The paladin Ingmar can help me to become stronger.");
 	}
 	else
 	{
-		AI_Output(self,other,"DIA_Ingmar_CanTeach_06_02");	//Я обучаю только последователей нашего ордена.
+		AI_Output(self,other,"DIA_Ingmar_CanTeach_06_02");	//I only instruct the followers of our Order.
 	};
 };
 
@@ -127,7 +127,7 @@ func void B_BuildLearnDialog_Ingmar()
 	Info_AddChoice(DIA_Ingmar_Teach,Dialog_Back,DIA_Ingmar_Teach_BACK);
 	if(RealAttributeValue(ATR_STRENGTH) >= T_MAX)
 	{
-		AI_Output(self,other,"DIA_Ingmar_Teach_06_00");	//Ты и так силен как тролль. Мне нечему учить тебя.
+		AI_Output(self,other,"DIA_Ingmar_Teach_06_00");	//You are as strong as a troll. There is nothing more I can teach you.
 	}
 	else
 	{
@@ -143,7 +143,7 @@ instance DIA_Ingmar_Teach(C_Info)
 	condition = DIA_Ingmar_Teach_Condition;
 	information = DIA_Ingmar_Teach_Info;
 	permanent = TRUE;
-	description = "Я хочу стать сильнее.";
+	description = "I want to get stronger.";
 };
 
 
@@ -157,7 +157,7 @@ func int DIA_Ingmar_Teach_Condition()
 
 func void DIA_Ingmar_Teach_Info()
 {
-	AI_Output(other,self,"DIA_Ingmar_Teach_15_00");	//Я хочу стать сильнее.
+	AI_Output(other,self,"DIA_Ingmar_Teach_15_00");	//I want to become stronger.
 	B_BuildLearnDialog_Ingmar();
 };
 
@@ -188,7 +188,7 @@ instance DIA_Ingmar_ORKELITE(C_Info)
 	nr = 40;
 	condition = DIA_Ingmar_ORKELITE_Condition;
 	information = DIA_Ingmar_ORKELITE_Info;
-	description = "Орки готовят массированное наступление.";
+	description = "The orcs are planning a major offensive.";
 };
 
 
@@ -213,53 +213,53 @@ func int DIA_Ingmar_ORKELITE_Condition()
 
 func void DIA_Ingmar_ORKELITE_Info()
 {
-	AI_Output(other,self,"DIA_Ingmar_ORKELITE_15_00");	//Орки готовят массированное наступление.
-	AI_Output(self,other,"DIA_Ingmar_ORKELITE_06_01");	//Да ну? Ну что ж, это очень интересно. А откуда тебе это известно?
+	AI_Output(other,self,"DIA_Ingmar_ORKELITE_15_00");	//The orcs are planning a major offensive.
+	AI_Output(self,other,"DIA_Ingmar_ORKELITE_06_01");	//Indeed. Well, that's very interesting. And how can you claim to know this?
 	if(AntiPaladinTalkCount > 0)
 	{
-		AI_Output(other,self,"DIA_Ingmar_ORKELITE_15_02");	//Я говорил с ними.
+		AI_Output(other,self,"DIA_Ingmar_ORKELITE_15_02");	//I have talked to them.
 	};
-	AI_Output(other,self,"DIA_Ingmar_ORKELITE_15_03");	//Их лидеры появились в этой местности.
-	AI_Output(self,other,"DIA_Ingmar_ORKELITE_06_04");	//Ммм. Это не похоже на типичную стратегию орков.
+	AI_Output(other,self,"DIA_Ingmar_ORKELITE_15_03");	//Some of their leaders are haunting this area.
+	AI_Output(self,other,"DIA_Ingmar_ORKELITE_06_04");	//Mmh. That doesn't sound like a typical Orc strategy.
 	if(TOPIC_END_OrcElite == FALSE)
 	{
 		Log_CreateTopic(TOPIC_OrcElite,LOG_MISSION);
 		Log_SetTopicStatus(TOPIC_OrcElite,LOG_RUNNING);
 	};
-	B_LogEntry(TOPIC_OrcElite,"Ингмар был очень заинтересован историей о вторжении орков.");
+	B_LogEntry(TOPIC_OrcElite,"According to Ingmar, I should find the orcish colonel in a cave somewhere near Lobart's farm. Ingmar wants me to find him and eliminate him.");
 	MIS_KillOrkOberst = LOG_RUNNING;
 	Info_ClearChoices(DIA_Ingmar_ORKELITE);
-	Info_AddChoice(DIA_Ingmar_ORKELITE,"Тебе нужно найти способ избавить нас от них.",DIA_Ingmar_ORKELITE_loswerden);
-	Info_AddChoice(DIA_Ingmar_ORKELITE,"Что нам делать теперь?",DIA_Ingmar_ORKELITE_wasTun);
-	Info_AddChoice(DIA_Ingmar_ORKELITE,"Что это значит?",DIA_Ingmar_ORKELITE_wieso);
+	Info_AddChoice(DIA_Ingmar_ORKELITE,"You had better come up with a way to get rid of them.",DIA_Ingmar_ORKELITE_loswerden);
+	Info_AddChoice(DIA_Ingmar_ORKELITE,"What should we do now?",DIA_Ingmar_ORKELITE_wasTun);
+	Info_AddChoice(DIA_Ingmar_ORKELITE,"What does that mean?",DIA_Ingmar_ORKELITE_wieso);
 };
 
 func void DIA_Ingmar_ORKELITE_loswerden()
 {
-	AI_Output(other,self,"DIA_Ingmar_ORKELITE_loswerden_15_00");	//Тебе нужно найти способ избавить нас от них.
-	AI_Output(self,other,"DIA_Ingmar_ORKELITE_loswerden_06_01");	//Было бы неплохо, если бы у нас была более подробная информация. Я пошлю кого-нибудь разведать окрестности.
+	AI_Output(other,self,"DIA_Ingmar_ORKELITE_loswerden_15_00");	//You had better come up with a way to get rid of them.
+	AI_Output(self,other,"DIA_Ingmar_ORKELITE_loswerden_06_01");	//It would suffice if we had more information. I shall send somebody to scout out the surroundings.
 	Info_ClearChoices(DIA_Ingmar_ORKELITE);
 };
 
 func void DIA_Ingmar_ORKELITE_wieso()
 {
-	AI_Output(other,self,"DIA_Ingmar_ORKELITE_wieso_15_00");	//Что это значит?
-	AI_Output(self,other,"DIA_Ingmar_ORKELITE_wieso_06_01");	//Если то, что ты говоришь, правда, это означает, что они надеются ослабить нас изнутри, нанеся удар своими лучшими воинами.
-	AI_Output(self,other,"DIA_Ingmar_ORKELITE_wieso_06_02");	//Обычно каждую орду орков возглавляет один предводитель. Крайне редко можно встретить двоих или больше вместе.
-	AI_Output(self,other,"DIA_Ingmar_ORKELITE_wieso_06_03");	//На это есть причина. Их лидеры - ядро их атакующей стратегии, и обычно окружены простыми воинами-орками.
-	AI_Output(self,other,"DIA_Ingmar_ORKELITE_wieso_06_04");	//Поэтому очень трудно подобраться к кому-нибудь из них, не пробившись через орду не менее чем из 30 воинов.
-	B_LogEntry(TOPIC_OrcElite,"Ингмар сказал, что к предводителям орков очень тяжело подобраться. Мне следует быть предельно осторожным.");
+	AI_Output(other,self,"DIA_Ingmar_ORKELITE_wieso_15_00");	//What does that mean?
+	AI_Output(self,other,"DIA_Ingmar_ORKELITE_wieso_06_01");	//If what you say is right, that means that they hope to weaken us from the inside by attacking with their best warriors.
+	AI_Output(self,other,"DIA_Ingmar_ORKELITE_wieso_06_02");	//Usually, there is one warlord leading each horde of orc fighters. You rarely see two or more of them together.
+	AI_Output(self,other,"DIA_Ingmar_ORKELITE_wieso_06_03");	//They do this for a reason. Their leaders form the core of their attack strategy and are usually surrounded by the orc warriors.
+	AI_Output(self,other,"DIA_Ingmar_ORKELITE_wieso_06_04");	//Thus, it is really hard to get close to any of them without having to fight your way through a horde of at least 30 warriors.
+	B_LogEntry(TOPIC_OrcElite,"According to Ingmar, I should find the orcish colonel in a cave somewhere near Lobart's farm. Ingmar wants me to find him and eliminate him.");
 };
 
 func void DIA_Ingmar_ORKELITE_wasTun()
 {
-	AI_Output(other,self,"DIA_Ingmar_ORKELITE_wasTun_15_00");	//Что нам делать теперь?
-	AI_Output(self,other,"DIA_Ingmar_ORKELITE_wasTun_06_01");	//Когда они встречаются в таком количестве, это обычно диверсионная группа, возглавляемая старшим по званию.
-	AI_Output(self,other,"DIA_Ingmar_ORKELITE_wasTun_06_02");	//Этот высокопоставленный предводитель устраивает себе штаб-квартиру в одной из пещер, откуда направляет свои войска в бой.
-	AI_Output(self,other,"DIA_Ingmar_ORKELITE_wasTun_06_03");	//Если бы мы смогли добраться до этого военачальника орков, мы получили бы решающее преимущество.
-	AI_Output(self,other,"DIA_Ingmar_ORKELITE_wasTun_06_04");	//Военачальник орков обычно предпочитает находиться в непосредственной близости от своих врагов. Я бы посоветовал поискать его пещеру где-нибудь неподалеку от города.
-	AI_Output(self,other,"DIA_Ingmar_ORKELITE_wasTun_06_05");	//Несколько орков было замечено у фермы Лобарта. Может быть, тебе попробовать начать поиски именно оттуда?
-	B_LogEntry(TOPIC_OrcElite,"Согласно Ингмару, я должен найти полковника орков в пещере где-то неподалеку от фермы Лобарта. Ингмар хочет, чтобы я убил его.");
+	AI_Output(other,self,"DIA_Ingmar_ORKELITE_wasTun_15_00");	//What should we do now?
+	AI_Output(self,other,"DIA_Ingmar_ORKELITE_wasTun_06_01");	//When they are seen in numbers like this, they usually form a raiding patrol led by the highest among them.
+	AI_Output(self,other,"DIA_Ingmar_ORKELITE_wasTun_06_02");	//This highest warlord establishes the headquarters and withdraws to some cave from where he sends his troops into battle.
+	AI_Output(self,other,"DIA_Ingmar_ORKELITE_wasTun_06_03");	//If we could get hold of this leader, it would give us a decisive advantage.
+	AI_Output(self,other,"DIA_Ingmar_ORKELITE_wasTun_06_04");	//An orc leader usually likes to hang out in the vicinity of his enemies. It would be advisable to look for his cave somewhere not too far from the city.
+	AI_Output(self,other,"DIA_Ingmar_ORKELITE_wasTun_06_05");	//Some orcs have been spotted near Lobart's farm. Maybe that's where you should begin your search.
+	B_LogEntry(TOPIC_OrcElite,"According to Ingmar, I should find the orcish colonel in a cave somewhere near Lobart's farm. Ingmar wants me to find him and eliminate him.");
 	Info_ClearChoices(DIA_Ingmar_ORKELITE);
 };
 
@@ -270,7 +270,7 @@ instance DIA_Ingmar_HAUPTQUARTIER(C_Info)
 	nr = 41;
 	condition = DIA_Ingmar_HAUPTQUARTIER_Condition;
 	information = DIA_Ingmar_HAUPTQUARTIER_Info;
-	description = "Я смог найти штаб-квартиру орков. Их военачальник пал.";
+	description = "I have been able to find the headquarters of the orcs.";
 };
 
 
@@ -287,10 +287,10 @@ func int DIA_Ingmar_HAUPTQUARTIER_Condition()
 
 func void DIA_Ingmar_HAUPTQUARTIER_Info()
 {
-	AI_Output(other,self,"DIA_Ingmar_HAUPTQUARTIER_15_00");	//Я смог найти штаб-квартиру орков. Их военачальник пал.
-	AI_Output(self,other,"DIA_Ingmar_HAUPTQUARTIER_06_01");	//Это отличные новости. Теперь орки некоторое время будут пребывать в растерянности.
-	AI_Output(self,other,"DIA_Ingmar_HAUPTQUARTIER_06_02");	//Это неплохо. Если бы у нас было побольше рыцарей вроде тебя, за исход грядущей битвы можно было бы не волноваться.
-	AI_Output(self,other,"DIA_Ingmar_HAUPTQUARTIER_06_03");	//Вот. Возьми это золото. Надеюсь, оно поможет тебе купить хорошее снаряжение.
+	AI_Output(other,self,"DIA_Ingmar_HAUPTQUARTIER_15_00");	//I have been able to find the headquarters of the orcs. Their chief warlord has fallen.
+	AI_Output(self,other,"DIA_Ingmar_HAUPTQUARTIER_06_01");	//This is great news. That will keep the orcs busy for a while.
+	AI_Output(self,other,"DIA_Ingmar_HAUPTQUARTIER_06_02");	//Not bad, that. If we had more knights of your kind, the upcoming battle would be a piece of cake.
+	AI_Output(self,other,"DIA_Ingmar_HAUPTQUARTIER_06_03");	//Here. Take our gold and use it towards your equipment.
 	CreateInvItems(self,ItMi_Gold,300);
 	B_GiveInvItems(self,other,ItMi_Gold,300);
 	MIS_KillOrkOberst = LOG_SUCCESS;

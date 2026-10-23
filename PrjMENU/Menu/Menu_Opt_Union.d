@@ -29,8 +29,8 @@ instance MENU_OPT_UNION(C_MENU_DEF)
 instance MENUITEM_UNION_REMOVEKEYS(C_MENU_ITEM_DEF)
 {
 	backpic = MENU_ITEM_BACK_PIC;
-	text[0] = "Удалять ключи";
-	text[1] = "Удалять использованные ключи из инвентаря";
+	text[0] = "Remove keys";
+	text[1] = "Remove used keys from inventory";
 	posx = 700;
 	posy = MENU_START_Y;
 	dimx = 4400;
@@ -58,8 +58,8 @@ instance MENUITEM_UNION_REMOVEKEYS_CHOICE(C_MENU_ITEM_DEF)
 instance MENUITEM_UNION_FASTFOOD(C_MENU_ITEM_DEF)
 {
 	backpic = MENU_ITEM_BACK_PIC;
-	text[0] = "Быстрая еда";
-	text[1] = "SHIFT + ДЕЙСТВИЕ для ускоренной анимации еды и питья";
+	text[0] = "Fast food";
+	text[1] = "SHIFT + ACTION to speed up eating process";
 	posx = 700;
 	posy = MENU_START_Y + MENU_STEP_Y;
 	dimx = 4400;
@@ -87,8 +87,8 @@ instance MENUITEM_UNION_FASTFOOD_CHOICE(C_MENU_ITEM_DEF)
 instance MENUITEM_UNION_MOVELOG(C_MENU_ITEM_DEF)
 {
 	backpic = MENU_ITEM_BACK_PIC;
-	text[0] = "Обратный дневник";
-	text[1] = "Новые записи в дневнике выше старых";
+	text[0] = "Reversed diary";
+	text[1] = "New diary entries are written above the old ones";
 	posx = 700;
 	posy = MENU_START_Y + (MENU_STEP_Y * 2);
 	dimx = 4400;
@@ -116,8 +116,8 @@ instance MENUITEM_UNION_MOVELOG_CHOICE(C_MENU_ITEM_DEF)
 instance MENUITEM_UNION_JUMPBACKNOTURN(C_MENU_ITEM_DEF)
 {
 	backpic = MENU_ITEM_BACK_PIC;
-	text[0] = "Фокус при отскоке";
-	text[1] = "Переключение камеры на ближайшую цель при отскоке";
+	text[0] = "Backstep focus";
+	text[1] = "Switch target to closes one while backstepping";
 	posx = 700;
 	posy = MENU_START_Y + (MENU_STEP_Y * 3);
 	dimx = 4400;
@@ -145,8 +145,8 @@ instance MENUITEM_UNION_JUMPBACKNOTURN_CHOICE(C_MENU_ITEM_DEF)
 instance MENUITEM_UNION_STRAFENOTURN(C_MENU_ITEM_DEF)
 {
 	backpic = MENU_ITEM_BACK_PIC;
-	text[0] = "Фокус при стрейфе";
-	text[1] = "Стрейф только вокруг ближайшей цели";
+	text[0] = "Strafe focus";
+	text[1] = "Strafe only around nearest target";
 	posx = 700;
 	posy = MENU_START_Y + (MENU_STEP_Y * 4);
 	dimx = 4400;

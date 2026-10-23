@@ -16,7 +16,7 @@ instance DIA_Addon_Farim_Hallo(C_Info)
 	nr = 5;
 	condition = DIA_Addon_Farim_Hallo_Condition;
 	information = DIA_Addon_Farim_Hallo_Info;
-	description = "Ты рыбак?";
+	description = "You're a fisherman?";
 };
 
 
@@ -27,16 +27,16 @@ func int DIA_Addon_Farim_Hallo_Condition()
 
 func void DIA_Addon_Farim_Hallo_Info()
 {
-	AI_Output(other,self,"DIA_Addon_Farim_Hallo_15_00");	//Ты рыбак?
-	AI_Output(self,other,"DIA_Addon_Farim_Hallo_11_01");	//Интересно, как ты догадался?
-	AI_Output(self,other,"DIA_Addon_Farim_Hallo_11_02");	//Не мог бы ты оставить меня в покое?
+	AI_Output(other,self,"DIA_Addon_Farim_Hallo_15_00");	//You're a fisherman?
+	AI_Output(self,other,"DIA_Addon_Farim_Hallo_11_01");	//(cynically) Now how did you ever guess that?
+	AI_Output(self,other,"DIA_Addon_Farim_Hallo_11_02");	//Can't you simply leave me alone?
 	if(VisibleGuild(other) == GIL_MIL)
 	{
-		AI_Output(self,other,"DIA_Addon_Farim_Landstreicher_Add_11_02");	//Не принимай это на свой счет, но в последнее время от ополчения у меня одни неприятности.
+		AI_Output(self,other,"DIA_Addon_Farim_Landstreicher_Add_11_02");	//Don't take it personally, but I haven't been too happy with the militia lately.
 	}
 	else
 	{
-		AI_Output(self,other,"DIA_Addon_Farim_Landstreicher_Add_11_03");	//Не принимай на свой счет. Просто в последнее время у меня неприятности с ополчением.
+		AI_Output(self,other,"DIA_Addon_Farim_Landstreicher_Add_11_03");	//Don't take it personally, but I haven't been too happy lately. It's that militia.
 	};
 };
 
@@ -47,7 +47,7 @@ instance DIA_Addon_Farim_MilizProbs(C_Info)
 	nr = 5;
 	condition = DIA_Addon_Farim_MilizProbs_Condition;
 	information = DIA_Addon_Farim_MilizProbs_Info;
-	description = "Неприятности с ополчением?";
+	description = "Trouble with the militia?";
 };
 
 
@@ -61,25 +61,25 @@ func int DIA_Addon_Farim_MilizProbs_Condition()
 
 func void DIA_Addon_Farim_MilizProbs_Info()
 {
-	AI_Output(other,self,"DIA_Addon_Farim_MilizProbs_15_00");	//Неприятности с ополчением?
+	AI_Output(other,self,"DIA_Addon_Farim_MilizProbs_15_00");	//Trouble with the militia?
 	if((VisibleGuild(other) != GIL_MIL) && (VisibleGuild(other) != GIL_PAL))
 	{
-		AI_Output(self,other,"DIA_Addon_Farim_MilizProbs_11_01");	//Эти подонки приходят ко мне и забирают все, что им вздумается.
+		AI_Output(self,other,"DIA_Addon_Farim_MilizProbs_11_01");	//Those bastards keep coming here and taking whatever they want.
 	};
-	AI_Output(self,other,"DIA_Addon_Farim_MilizProbs_11_02");	//На прошлой неделе они забрали весь мой улов. Сказали, что он пойдет на благое дело.
-	AI_Output(self,other,"DIA_Addon_Farim_MilizProbs_11_03");	//Я, конечно, понимаю, что после того, как фермеры прекратили торговать с городом, все выкручиваются, как могут.
-	AI_Output(self,other,"DIA_Addon_Farim_MilizProbs_11_04");	//Иногда им не хватает еды. Неудивительно, что они забирают мою рыбу.
-	AI_Output(self,other,"DIA_Addon_Farim_MilizProbs_11_05");	//Но если они продолжат так поступать, мне самому нечего будет есть.
+	AI_Output(self,other,"DIA_Addon_Farim_MilizProbs_11_02");	//Last week they made off with my entire catch. 'It's for a good cause,' they said.
+	AI_Output(self,other,"DIA_Addon_Farim_MilizProbs_11_03");	//I know that everybody's got to fend for himself since the farmers have stopped trading.
+	AI_Output(self,other,"DIA_Addon_Farim_MilizProbs_11_04");	//And, of course, sometimes people just go hungry. Small wonder that they're snatching the fish from right under my nose.
+	AI_Output(self,other,"DIA_Addon_Farim_MilizProbs_11_05");	//But if they keep doing this, I won't even have enough to feed myself.
 	Info_ClearChoices(DIA_Addon_Farim_MilizProbs);
-	Info_AddChoice(DIA_Addon_Farim_MilizProbs,"Отдай мне всю свою рыбу.",DIA_Addon_Farim_MilizProbs_klauen);
-	Info_AddChoice(DIA_Addon_Farim_MilizProbs,"Может быть, я смогу тебе помочь.",DIA_Addon_Farim_MilizProbs_helfen);
-	Info_AddChoice(DIA_Addon_Farim_MilizProbs,"Ты рассказывал об этом паладинам?",DIA_Addon_Farim_MilizProbs_paladine);
+	Info_AddChoice(DIA_Addon_Farim_MilizProbs,"Give me all your fish.",DIA_Addon_Farim_MilizProbs_klauen);
+	Info_AddChoice(DIA_Addon_Farim_MilizProbs,"Maybe I can help you.",DIA_Addon_Farim_MilizProbs_helfen);
+	Info_AddChoice(DIA_Addon_Farim_MilizProbs,"Have you talked to the paladins about this?",DIA_Addon_Farim_MilizProbs_paladine);
 };
 
 func void DIA_Addon_Farim_MilizProbs_paladine()
 {
-	AI_Output(other,self,"DIA_Addon_Farim_MilizProbs_paladine_15_00");	//Ты рассказывал об этом паладинам?
-	AI_Output(self,other,"DIA_Addon_Farim_MilizProbs_paladine_11_01");	//Ты шутишь? Ты действительно думаешь, что их заинтересует, что у какого-то бедняка возникли проблемы с ополчением?
+	AI_Output(other,self,"DIA_Addon_Farim_MilizProbs_paladine_15_00");	//Have you talked to the paladins about this?
+	AI_Output(self,other,"DIA_Addon_Farim_MilizProbs_paladine_11_01");	//(laughs) Are you joking? Do you really think they'd be interested if a poor devil like me has his problems with the militia?
 };
 
 
@@ -87,27 +87,27 @@ var int Farim_PissedOff;
 
 func void DIA_Addon_Farim_MilizProbs_klauen()
 {
-	AI_Output(other,self,"DIA_Addon_Farim_MilizProbs_klauen_15_00");	//Отдай мне всю свою рыбу.
-	AI_Output(self,other,"DIA_Addon_Farim_MilizProbs_klauen_11_01");	//(сердито) Я так и знал! Ты просто очередной подонок.
+	AI_Output(other,self,"DIA_Addon_Farim_MilizProbs_klauen_15_00");	//Give me all your fish.
+	AI_Output(self,other,"DIA_Addon_Farim_MilizProbs_klauen_11_01");	//(angrily) I just KNEW it. Another of those scumbags.
 	if((VisibleGuild(other) == GIL_MIL) || (VisibleGuild(other) == GIL_PAL))
 	{
-		AI_Output(self,other,"DIA_Addon_Farim_MilizProbs_klauen_11_02");	//Боюсь, ты опоздал. Здесь уже побывали твои друзья, которые все забрали.
+		AI_Output(self,other,"DIA_Addon_Farim_MilizProbs_klauen_11_02");	//You're too late, I'm afraid. Your friends were here yesterday, and they took everything.
 	};
-	AI_Output(self,other,"DIA_Addon_Farim_MilizProbs_klauen_11_04");	//Думаю, тебе лучше уйти.
+	AI_Output(self,other,"DIA_Addon_Farim_MilizProbs_klauen_11_04");	//Well. I guess you had better leave now.
 	Farim_PissedOff = TRUE;
 	Info_ClearChoices(DIA_Addon_Farim_MilizProbs);
 };
 
 func void DIA_Addon_Farim_MilizProbs_helfen()
 {
-	AI_Output(other,self,"DIA_Addon_Farim_MilizProbs_helfen_15_00");	//Может быть, я смогу тебе помочь.
-	AI_Output(self,other,"DIA_Addon_Farim_MilizProbs_helfen_11_02");	//Не знаю... Полагаю, тут нужен кто-нибудь, имеющий влияние на ополчение или паладинов.
-	AI_Output(self,other,"DIA_Addon_Farim_MilizProbs_helfen_11_03");	//Хотя вряд ли паладины будут покупать у меня рыбу.
-	AI_Output(other,self,"DIA_Addon_Farim_MilizProbs_helfen_15_04");	//Я посмотрю, что можно сделать.
+	AI_Output(other,self,"DIA_Addon_Farim_MilizProbs_helfen_15_00");	//Maybe I can help you.
+	AI_Output(self,other,"DIA_Addon_Farim_MilizProbs_helfen_11_02");	//I don't know. I suppose you'd have to know somebody from the militia who has connections to the paladins.
+	AI_Output(self,other,"DIA_Addon_Farim_MilizProbs_helfen_11_03");	//The paladins will hardly buy the fish from me.
+	AI_Output(other,self,"DIA_Addon_Farim_MilizProbs_helfen_15_04");	//I shall see what I can do.
 	Info_ClearChoices(DIA_Addon_Farim_MilizProbs);
 	Log_CreateTopic(TOPIC_Addon_FarimsFish,LOG_MISSION);
 	Log_SetTopicStatus(TOPIC_Addon_FarimsFish,LOG_RUNNING);
-	B_LogEntry(TOPIC_Addon_FarimsFish,"У рыбака Фарима проблемы с ополчением. Они забирают у него столько рыбы, что ему не хватает на жизнь. Чтобы помочь ему, я должен поговорить с кем-нибудь, имеющим влияние среди ополчения или паладинов.");
+	B_LogEntry(TOPIC_Addon_FarimsFish,"Farim the fisher has a problem with the militia. They take so much fish from him that he doesn't have enough to live on. I should find someone in the militia with influence on the paladins who can help him.");
 	MIS_Addon_Farim_PaladinFisch = LOG_RUNNING;
 };
 
@@ -118,7 +118,7 @@ instance DIA_Addon_Farim_MartinHelps(C_Info)
 	nr = 5;
 	condition = DIA_Addon_Farim_MartinHelps_Condition;
 	information = DIA_Addon_Farim_MartinHelps_Info;
-	description = "Я знаю, как решить твои проблемы с ополчением.";
+	description = "I know how to resolve your trouble with the militia.";
 };
 
 
@@ -132,25 +132,25 @@ func int DIA_Addon_Farim_MartinHelps_Condition()
 
 func void DIA_Addon_Farim_MartinHelps_Info()
 {
-	AI_Output(other,self,"DIA_Addon_Farim_MartinHelps_15_00");	//Я знаю, как решить твои проблемы с ополчением.
-	AI_Output(self,other,"DIA_Addon_Farim_MartinHelps_11_01");	//И как же?
-	AI_Output(other,self,"DIA_Addon_Farim_MartinHelps_15_02");	//Я бываю здесь слишком редко, чтобы постоянно присматривать за твоей рыбой.
-	AI_Output(other,self,"DIA_Addon_Farim_MartinHelps_15_03");	//Но я знаю кое-кого, кто может тебе помочь.
-	AI_Output(other,self,"DIA_Addon_Farim_MartinHelps_15_04");	//Мартин, интендант паладинов, хочет выслушать твою историю об ополчении и рыбе.
-	AI_Output(self,other,"DIA_Addon_Farim_MartinHelps_11_05");	//Думаешь, он сможет сделать так, чтобы люди из ополчения оставили меня в покое?
-	AI_Output(other,self,"DIA_Addon_Farim_MartinHelps_15_06");	//Он так сказал.
+	AI_Output(other,self,"DIA_Addon_Farim_MartinHelps_15_00");	//I know how to resolve your trouble with the militia.
+	AI_Output(self,other,"DIA_Addon_Farim_MartinHelps_11_01");	//And how would that be?
+	AI_Output(other,self,"DIA_Addon_Farim_MartinHelps_15_02");	//I'm not here often enough to keep a constant vigil on your fish.
+	AI_Output(other,self,"DIA_Addon_Farim_MartinHelps_15_03");	//But I know somebody who can do just that.
+	AI_Output(other,self,"DIA_Addon_Farim_MartinHelps_15_04");	//Martin, the provisions master of the paladins, wants to hear your story about the militia and the fish.
+	AI_Output(self,other,"DIA_Addon_Farim_MartinHelps_11_05");	//And you think he can make the militia leave me alone?
+	AI_Output(other,self,"DIA_Addon_Farim_MartinHelps_15_06");	//At least that's what he said.
 	MIS_Addon_Farim_PaladinFisch = LOG_SUCCESS;
 	if(Npc_HasItems(self,ItMi_Aquamarine))
 	{
-		AI_Output(self,other,"DIA_Addon_Farim_MartinHelps_11_07");	//Отлично! Спасибо тебе. Мне нечем тебе заплатить... Хотя постой...
-		AI_Output(self,other,"DIA_Addon_Farim_MartinHelps_11_08");	//Я нашел этот странный камень на одном из островов у побережья Хориниса.
-		AI_Output(self,other,"DIA_Addon_Farim_MartinHelps_11_09");	//Не думаю, что он очень ценный, но такой человек, как ты, наверняка найдет ему применение.
+		AI_Output(self,other,"DIA_Addon_Farim_MartinHelps_11_07");	//Great. Thank you. I cannot give you much. But wait...
+		AI_Output(self,other,"DIA_Addon_Farim_MartinHelps_11_08");	//I found this strange blue stone on one of the islands off the coast of Khorinis.
+		AI_Output(self,other,"DIA_Addon_Farim_MartinHelps_11_09");	//I don't think it's worth a whole lot, but someone like you will certainly find a use for it.
 		B_GiveInvItems(self,other,ItMi_Aquamarine,1);
 		B_GivePlayerXP(XP_Addon_Farim_PaladinFisch);
 	}
 	else
 	{
-		AI_Output(self,other,"DIA_Addon_Farim_MartinHelps_11_07_add");	//Отлично! Мне нечем тебе заплатить... Спасибо тебе...
+		AI_Output(self,other,"DIA_Addon_Farim_MartinHelps_11_07_add");	//Great. I cannot give you much, but thank you.
 		B_GivePlayerXP(XP_Addon_Farim_PaladinFisch / 2);
 	};
 };
@@ -162,7 +162,7 @@ instance DIA_Addon_Farim_Landstreicher(C_Info)
 	nr = 5;
 	condition = DIA_Addon_Farim_Landstreicher_Condition;
 	information = DIA_Addon_Farim_Landstreicher_Info;
-	description = "Ты знаешь что-нибудь о пропавших людях?";
+	description = "Can you tell me something about the missing people?";
 };
 
 
@@ -176,11 +176,11 @@ func int DIA_Addon_Farim_Landstreicher_Condition()
 
 func void DIA_Addon_Farim_Landstreicher_Info()
 {
-	AI_Output(other,self,"DIA_Addon_Farim_Landstreicher_15_01");	//Ты знаешь что-нибудь о пропавших людях?
-	AI_Output(self,other,"DIA_Addon_Farim_Landstreicher_11_02");	//Мой друг Вильям встречался с какими-то подозрительными типами. И к чему это его привело?
+	AI_Output(other,self,"DIA_Addon_Farim_Landstreicher_15_01");	//Can you tell me something about the missing people?
+	AI_Output(self,other,"DIA_Addon_Farim_Landstreicher_11_02");	//My friend William started hanging out with a bunch of shady characters. And where did it get him?
 	if(ToldFarimAboutDeadWilliam == FALSE)
 	{
-		AI_Output(self,other,"DIA_Addon_Farim_Landstreicher_11_03");	//Однажды он просто не пришел на работу. Больше я его не видел.
+		AI_Output(self,other,"DIA_Addon_Farim_Landstreicher_11_03");	//One day he simply didn't show up for work, and that's the last we saw of him.
 	};
 	SCKnowsFarimAsWilliamsFriend = TRUE;
 };
@@ -194,7 +194,7 @@ instance DIA_Addon_Farim_William(C_Info)
 	nr = 5;
 	condition = DIA_Addon_Farim_William_Condition;
 	information = DIA_Addon_Farim_William_Info;
-	description = "Пропал твой приятель Вильям?";
+	description = "Your buddy William has disappeared?";
 };
 
 
@@ -208,9 +208,9 @@ func int DIA_Addon_Farim_William_Condition()
 
 func void DIA_Addon_Farim_William_Info()
 {
-	AI_Output(other,self,"DIA_Addon_Farim_William_15_00");	//Пропал твой приятель Вильям?
-	AI_Output(self,other,"DIA_Addon_Farim_William_11_01");	//Именно так. Он был рыбаком, но на мой взгляд он слишком зазнался.
-	AI_Output(self,other,"DIA_Addon_Farim_William_11_02");	//Ему следовало держаться подальше от этой шайки.
+	AI_Output(other,self,"DIA_Addon_Farim_William_15_00");	//Your buddy William has disappeared?
+	AI_Output(self,other,"DIA_Addon_Farim_William_11_01");	//So he has. He's a fisherman, but a little too big for his boots, I should add.
+	AI_Output(self,other,"DIA_Addon_Farim_William_11_02");	//He should have stayed well away from that bunch.
 	self.flags = 0;
 	Farim_Day = Wld_GetDay();
 	if(!Npc_KnowsInfo(other,DIA_Addon_Garvell_MissingPeopleMore))
@@ -223,87 +223,87 @@ func void DIA_Addon_Farim_William_Info()
 		B_LogEntry(TOPIC_Addon_MissingPeople,LogText_Addon_WilliamMissing);
 	};
 	Info_ClearChoices(DIA_Addon_Farim_William);
-	Info_AddChoice(DIA_Addon_Farim_William,"Но что это были за люди?",DIA_Addon_Farim_William_typen);
+	Info_AddChoice(DIA_Addon_Farim_William,"What bastards would those be?",DIA_Addon_Farim_William_typen);
 	if(!Npc_HasItems(other,ItWr_Addon_William_01) && (FoundDeadWilliam == FALSE))
 	{
-		Info_AddChoice(DIA_Addon_Farim_William,"Думаю, он еще появится.",DIA_Addon_Farim_William_auftauchen);
+		Info_AddChoice(DIA_Addon_Farim_William,"He'll surface again.",DIA_Addon_Farim_William_auftauchen);
 	}
 	else
 	{
-		Info_AddChoice(DIA_Addon_Farim_William,"Он мертв.",DIA_Addon_Farim_WilliamReport_Dead);
+		Info_AddChoice(DIA_Addon_Farim_William,"He's dead.",DIA_Addon_Farim_WilliamReport_Dead);
 		FoundDeadWilliam = TRUE;
 	};
-	Info_AddChoice(DIA_Addon_Farim_William,"Чем он занимался?",DIA_Addon_Farim_William_WasGemacht);
-	Info_AddChoice(DIA_Addon_Farim_William,"Когда ты видел Вильяма в последний раз?",DIA_Addon_Farim_William_WannWeg);
+	Info_AddChoice(DIA_Addon_Farim_William,"What's he been up to?",DIA_Addon_Farim_William_WasGemacht);
+	Info_AddChoice(DIA_Addon_Farim_William,"When did you last see him?",DIA_Addon_Farim_William_WannWeg);
 };
 
 func void DIA_Addon_Farim_William_WasGemacht()
 {
-	AI_Output(other,self,"DIA_Addon_Farim_William_WasGemacht_15_00");	//Чем он занимался?
-	AI_Output(self,other,"DIA_Addon_Farim_William_WasGemacht_11_01");	//У него были какие-то темные делишки с этими жуликами.
-	AI_Output(self,other,"DIA_Addon_Farim_William_WasGemacht_11_02");	//Думаю, он продавал им контрабанду.
+	AI_Output(other,self,"DIA_Addon_Farim_William_WasGemacht_15_00");	//What's he been up to?
+	AI_Output(self,other,"DIA_Addon_Farim_William_WasGemacht_11_01");	//William had some shady dealings with those crooks.
+	AI_Output(self,other,"DIA_Addon_Farim_William_WasGemacht_11_02");	//I think it was all about contraband that he sold to the bastards.
 };
 
 func void DIA_Addon_Farim_William_typen()
 {
-	AI_Output(other,self,"DIA_Addon_Farim_William_typen_15_00");	//Но что это были за люди?
-	AI_Output(self,other,"DIA_Addon_Farim_William_typen_11_01");	//Я не знаю ни кто они, ни что им было нужно в Хоринисе.
-	AI_Output(self,other,"DIA_Addon_Farim_William_typen_11_02");	//Могу только сказать тебе, где они встречались с Вильямом.
-	AI_Output(self,other,"DIA_Addon_Farim_William_typen_11_03");	//Я один раз увидел его, когда рыбачил в заливе.
-	Info_AddChoice(DIA_Addon_Farim_William,"Где именно находится это место?",DIA_Addon_Farim_William_Wo);
+	AI_Output(other,self,"DIA_Addon_Farim_William_typen_15_00");	//What bastards would those be?
+	AI_Output(self,other,"DIA_Addon_Farim_William_typen_11_01");	//I don't know who they are or what their business is here in Khorinis.
+	AI_Output(self,other,"DIA_Addon_Farim_William_typen_11_02");	//I only know the place where they met up with William.
+	AI_Output(self,other,"DIA_Addon_Farim_William_typen_11_03");	//I just happened to see William there when I was fishing in the bay.
+	Info_AddChoice(DIA_Addon_Farim_William,"Where exactly is that meeting place?",DIA_Addon_Farim_William_Wo);
 };
 
 func void DIA_Addon_Farim_William_Wo()
 {
-	AI_Output(other,self,"DIA_Addon_Farim_William_Wo_15_00");	//Где именно находится это место?
-	AI_Output(self,other,"DIA_Addon_Farim_William_Wo_11_01");	//К северу отсюда есть небольшая бухта.
-	AI_Output(self,other,"DIA_Addon_Farim_William_Wo_11_02");	//Туда можно приплыть самому или на лодке.
-	AI_Output(self,other,"DIA_Addon_Farim_William_Wo_11_03");	//На берегу этой бухты расположен небольшой рыбацкий лагерь. Там-то я их и видел.
+	AI_Output(other,self,"DIA_Addon_Farim_William_Wo_15_00");	//Where exactly is that meeting place?
+	AI_Output(self,other,"DIA_Addon_Farim_William_Wo_11_01");	//There's a bay opposite the harbor, north of here.
+	AI_Output(self,other,"DIA_Addon_Farim_William_Wo_11_02");	//You can only reach it by boat, or swim.
+	AI_Output(self,other,"DIA_Addon_Farim_William_Wo_11_03");	//There's a beach there, and a small fishing camp. That's where I saw them.
 	if(MIS_Addon_Vatras_WhereAreMissingPeople != LOG_SUCCESS)
 	{
 		Log_CreateTopic(TOPIC_Addon_WhoStolePeople,LOG_MISSION);
 		Log_SetTopicStatus(TOPIC_Addon_WhoStolePeople,LOG_RUNNING);
 	};
-	B_LogEntry(TOPIC_Addon_WhoStolePeople,"Рыбак Фарим пожаловался мне, что пропал его приятель Вильям. Фарим рассказал, что Вильям встречался с какими-то головорезами на пляже к северу от гавани.");
-	Info_AddChoice(DIA_Addon_Farim_William,"Я услышал все, что хотел знать.",DIA_Addon_Farim_William_Tschau);
+	B_LogEntry(TOPIC_Addon_WhoStolePeople,"The fisherman Farim laments the loss of his pal William. Farim says that William frequently met with some cutthroats in a bay north of the harbor.");
+	Info_AddChoice(DIA_Addon_Farim_William,"I think I've heard enough.",DIA_Addon_Farim_William_Tschau);
 };
 
 func void DIA_Addon_Farim_William_WannWeg()
 {
-	AI_Output(other,self,"DIA_Addon_Farim_William_WannWeg_15_00");	//Когда ты видел Вильяма в последний раз?
-	AI_Output(self,other,"DIA_Addon_Farim_William_WannWeg_11_01");	//Несколько дней назад.
+	AI_Output(other,self,"DIA_Addon_Farim_William_WannWeg_15_00");	//When did you last see him?
+	AI_Output(self,other,"DIA_Addon_Farim_William_WannWeg_11_01");	//Only a few days ago.
 	if(!Npc_HasItems(other,ItWr_Addon_William_01) && (FoundDeadWilliam == FALSE))
 	{
-		Info_AddChoice(DIA_Addon_Farim_William,"Может быть, он просто ушел в море рыбачить?",DIA_Addon_Farim_William_Fischen);
+		Info_AddChoice(DIA_Addon_Farim_William,"Maybe he just went out to sea to fish?",DIA_Addon_Farim_William_Fischen);
 	};
 };
 
 func void DIA_Addon_Farim_William_Fischen()
 {
-	AI_Output(other,self,"DIA_Addon_Farim_William_Fischen_15_00");	//Может быть, он просто ушел в море рыбачить?
-	AI_Output(self,other,"DIA_Addon_Farim_William_Fischen_11_01");	//Не похоже. Его лодка стоит на якоре в гавани.
+	AI_Output(other,self,"DIA_Addon_Farim_William_Fischen_15_00");	//Maybe he just went out to sea to fish?
+	AI_Output(self,other,"DIA_Addon_Farim_William_Fischen_11_01");	//That's not very likely. His boat is still moored in the harbor.
 };
 
 func void DIA_Addon_Farim_William_auftauchen()
 {
-	AI_Output(other,self,"DIA_Addon_Farim_William_auftauchen_15_00");	//Думаю, он еще появится.
-	AI_Output(self,other,"DIA_Addon_Farim_William_auftauchen_11_01");	//Вряд ли. Его не было слишком долго.
-	AI_Output(self,other,"DIA_Addon_Farim_William_auftauchen_11_02");	//Боюсь, через некоторое время его тело прибьет к берегу волнами.
+	AI_Output(other,self,"DIA_Addon_Farim_William_auftauchen_15_00");	//He'll surface again.
+	AI_Output(self,other,"DIA_Addon_Farim_William_auftauchen_11_01");	//I don't think so. He's been gone for too long already.
+	AI_Output(self,other,"DIA_Addon_Farim_William_auftauchen_11_02");	//I'm afraid that I'll be dragging his body from the sea at some point.
 };
 
 func void DIA_Addon_Farim_William_Tschau()
 {
-	AI_Output(other,self,"DIA_Addon_Farim_William_Tschau_15_00");	//Я услышал все, что хотел знать.
-	AI_Output(self,other,"DIA_Addon_Farim_William_Tschau_11_01");	//Тебе не стоит беспокоиться. Не думаю, что ты его найдешь.
+	AI_Output(other,self,"DIA_Addon_Farim_William_Tschau_15_00");	//I think I've heard enough.
+	AI_Output(self,other,"DIA_Addon_Farim_William_Tschau_11_01");	//Spare yourself the effort. I don't believe you'll find him.
 	Info_ClearChoices(DIA_Addon_Farim_William);
 };
 
 func void DIA_Addon_Farim_WilliamReport_Dead()
 {
-	AI_Output(other,self,"DIA_Addon_Farim_Add_15_02");	//Он мертв.
-	AI_Output(self,other,"DIA_Addon_Farim_Add_11_03");	//(вздыхает) Так я и думал.
-	AI_Output(self,other,"DIA_Addon_Farim_Add_11_04");	//Что ж, спасибо, что рассказал.
-	AI_Output(self,other,"DIA_Addon_Farim_Add_11_05");	//(вздыхает) Пойду-ка я в кабак и пропью его долю из нашего последнего улова. Он бы хотел, чтобы я так поступил...
+	AI_Output(other,self,"DIA_Addon_Farim_Add_15_02");	//He's dead.
+	AI_Output(self,other,"DIA_Addon_Farim_Add_11_03");	//(sighs) Yeah, that's what I'd been expecting.
+	AI_Output(self,other,"DIA_Addon_Farim_Add_11_04");	//Thanks for coming back here to tell me.
+	AI_Output(self,other,"DIA_Addon_Farim_Add_11_05");	//I'll go down to the pub and drink up his share of our last catch - that's what he would have wanted...
 	FoundDeadWilliam = TRUE;
 	ToldFarimAboutDeadWilliam = TRUE;
 	AI_StopProcessInfos(self);
@@ -317,7 +317,7 @@ instance DIA_Addon_Farim_Perm(C_Info)
 	condition = DIA_Addon_Farim_Perm_Condition;
 	information = DIA_Addon_Farim_Perm_Info;
 	permanent = TRUE;
-	description = "Как клюет?";
+	description = "So, how are the fish biting?";
 };
 
 
@@ -331,14 +331,14 @@ func int DIA_Addon_Farim_Perm_Condition()
 
 func void DIA_Addon_Farim_Perm_Info()
 {
-	AI_Output(other,self,"DIA_Addon_Farim_Perm_15_00");	//Как клюет?
+	AI_Output(other,self,"DIA_Addon_Farim_Perm_15_00");	//So, how are the fish biting?
 	if(Farim_PissedOff == TRUE)
 	{
-		AI_Output(self,other,"DIA_Addon_Farim_Perm_11_01");	//Прекрати изображать интерес.
+		AI_Output(self,other,"DIA_Addon_Farim_Perm_11_01");	//Stop pretending you're interested.
 	}
 	else
 	{
-		AI_Output(self,other,"DIA_Addon_Farim_Perm_11_02");	//Бывало и получше. Выжить сейчас сложно, а вот погибнуть - проще простого.
+		AI_Output(self,other,"DIA_Addon_Farim_Perm_11_02");	//I've seen better times. Too little to live on, too much to die.
 	};
 };
 
@@ -370,8 +370,8 @@ func int DIA_Addon_Farim_WilliamReport_Condition()
 
 func void DIA_Addon_Farim_WilliamReport_Info()
 {
-	AI_Output(self,other,"DIA_Addon_Farim_Add_11_01");	//А, это снова ты!
-	AI_Output(self,other,"DIA_Addon_Farim_Add_11_02");	//Есть какие-нибудь новости о Вильяме?
+	AI_Output(self,other,"DIA_Addon_Farim_Add_11_01");	//There you are again!
+	AI_Output(self,other,"DIA_Addon_Farim_Add_11_02");	//Have you heard news of my buddy William, then?
 	DIA_Addon_Farim_WilliamReport_Dead();
 };
 

@@ -16,7 +16,7 @@ instance DIA_Ehnim_HALLO(C_Info)
 	nr = 3;
 	condition = DIA_Ehnim_HALLO_Condition;
 	information = DIA_Ehnim_HALLO_Info;
-	description = "Кто ты?";
+	description = "Who are you?";
 };
 
 
@@ -27,12 +27,12 @@ func int DIA_Ehnim_HALLO_Condition()
 
 func void DIA_Ehnim_HALLO_Info()
 {
-	AI_Output(other,self,"DIA_Ehnim_HALLO_15_00");	//Кто ты?
-	AI_Output(self,other,"DIA_Ehnim_HALLO_12_01");	//Меня зовут Эним. Я работаю здесь.
+	AI_Output(other,self,"DIA_Ehnim_HALLO_15_00");	//Who are you?
+	AI_Output(self,other,"DIA_Ehnim_HALLO_12_01");	//My name is Ehnim. I'm one of the field hands.
 	if(!C_NpcIsDown(Egill))
 	{
-		AI_Output(self,other,"DIA_Ehnim_HALLO_12_02");	//А коротышка вон там - мой брат Эгилл.
-		AI_Output(self,other,"DIA_Ehnim_HALLO_12_03");	//Мы работаем здесь, на ферме Акила, уже несколько лет.
+		AI_Output(self,other,"DIA_Ehnim_HALLO_12_02");	//And the half-pint over there is my brother Egill.
+		AI_Output(self,other,"DIA_Ehnim_HALLO_12_03");	//We've been working here on the farm for Akil for several years.
 	};
 };
 
@@ -43,7 +43,7 @@ instance DIA_Ehnim_FELDARBEIT(C_Info)
 	nr = 4;
 	condition = DIA_Ehnim_FELDARBEIT_Condition;
 	information = DIA_Ehnim_FELDARBEIT_Info;
-	description = "Как идет работа?";
+	description = "How's the field work going?";
 };
 
 
@@ -57,9 +57,9 @@ func int DIA_Ehnim_FELDARBEIT_Condition()
 
 func void DIA_Ehnim_FELDARBEIT_Info()
 {
-	AI_Output(other,self,"DIA_Ehnim_FELDARBEIT_15_00");	//Как идет работа?
-	AI_Output(self,other,"DIA_Ehnim_FELDARBEIT_12_01");	//Ты хочешь помочь? Тут есть еще одна мотыга. Бери ее и выходи в поле.
-	AI_Output(self,other,"DIA_Ehnim_FELDARBEIT_12_02");	//Нужно только быть осторожным, чтобы полевые хищники не подкрались к тебе незаметно. Они сожрут тебя, даже моргнуть не успеешь.
+	AI_Output(other,self,"DIA_Ehnim_FELDARBEIT_15_00");	//How's the field work going?
+	AI_Output(self,other,"DIA_Ehnim_FELDARBEIT_12_01");	//Do you want to help? There's another hoe back there. Grab it and then head for the field.
+	AI_Output(self,other,"DIA_Ehnim_FELDARBEIT_12_02");	//You just have to make sure the field raiders don't surprise you. They'll tear your arm right off with one bite.
 };
 
 
@@ -69,7 +69,7 @@ instance DIA_Ehnim_FELDRAEUBER(C_Info)
 	nr = 5;
 	condition = DIA_Ehnim_FELDRAEUBER_Condition;
 	information = DIA_Ehnim_FELDRAEUBER_Info;
-	description = "Почему вы ничего не делаете с этими полевыми хищниками?";
+	description = "Why don't you do anything about the field raiders?";
 };
 
 
@@ -83,8 +83,8 @@ func int DIA_Ehnim_FELDRAEUBER_Condition()
 
 func void DIA_Ehnim_FELDRAEUBER_Info()
 {
-	AI_Output(other,self,"DIA_Ehnim_FELDRAEUBER_15_00");	//Почему вы ничего не делаете с этими полевыми хищниками?
-	AI_Output(self,other,"DIA_Ehnim_FELDRAEUBER_12_01");	//Я убил их столько, что уже сбился со счета. Но проблема в том, что на место убитых приходят новые.
+	AI_Output(other,self,"DIA_Ehnim_FELDRAEUBER_15_00");	//Why don't you do anything about the field raiders?
+	AI_Output(self,other,"DIA_Ehnim_FELDRAEUBER_12_01");	//I've killed more of them than I can count. The only problem is, they keep coming back.
 };
 
 
@@ -94,7 +94,7 @@ instance DIA_Ehnim_STREIT1(C_Info)
 	nr = 6;
 	condition = DIA_Ehnim_STREIT1_Condition;
 	information = DIA_Ehnim_STREIT1_Info;
-	description = "Твой брат сказал мне то же самое.";
+	description = "Your brother told me the same.";
 };
 
 
@@ -111,9 +111,9 @@ func int DIA_Ehnim_STREIT1_Condition()
 
 func void DIA_Ehnim_STREIT1_Info()
 {
-	AI_Output(other,self,"DIA_Ehnim_STREIT1_15_00");	//Твой брат сказал мне то же самое.
-	AI_Output(self,other,"DIA_Ehnim_STREIT1_12_01");	//Что? Этот трус? Да он всегда исчезает, как только эти твари хотя бы приблизятся к нашей земле.
-	AI_Output(self,other,"DIA_Ehnim_STREIT1_12_02");	//Ему не стоит нести такую чушь.
+	AI_Output(other,self,"DIA_Ehnim_STREIT1_15_00");	//Your brother told me the same.
+	AI_Output(self,other,"DIA_Ehnim_STREIT1_12_01");	//What? That goldbricker? He always disappears just as soon as the beasts come onto our land.
+	AI_Output(self,other,"DIA_Ehnim_STREIT1_12_02");	//He shouldn't be talking such nonsense.
 };
 
 
@@ -123,7 +123,7 @@ instance DIA_Ehnim_STREIT3(C_Info)
 	nr = 7;
 	condition = DIA_Ehnim_STREIT3_Condition;
 	information = DIA_Ehnim_STREIT3_Info;
-	description = "Твой брат думает, что ты хвастун.";
+	description = "Your brother thinks you're a braggart.";
 };
 
 
@@ -140,10 +140,10 @@ func int DIA_Ehnim_STREIT3_Condition()
 
 func void DIA_Ehnim_STREIT3_Info()
 {
-	AI_Output(other,self,"DIA_Ehnim_STREIT3_15_00");	//Твой брат думает, что ты хвастун.
-	AI_Output(self,other,"DIA_Ehnim_STREIT3_12_01");	//Что? У него действительно хватило мужества сказать это?
-	AI_Output(self,other,"DIA_Ehnim_STREIT3_12_02");	//Ему лучше следить за своим языком, а то мне придется опять преподать ему урок.
-	AI_Output(self,other,"DIA_Ehnim_STREIT3_12_03");	//Иди, и скажи ему это.
+	AI_Output(other,self,"DIA_Ehnim_STREIT3_15_00");	//Your brother thinks you're a braggart.
+	AI_Output(self,other,"DIA_Ehnim_STREIT3_12_01");	//What? He's actually got the nerve to say that?
+	AI_Output(self,other,"DIA_Ehnim_STREIT3_12_02");	//He'd better watch out or I'll teach him a lesson.
+	AI_Output(self,other,"DIA_Ehnim_STREIT3_12_03");	//Go and tell him that.
 	AI_StopProcessInfos(self);
 };
 
@@ -155,7 +155,7 @@ instance DIA_Ehnim_STREIT5(C_Info)
 	condition = DIA_Ehnim_STREIT5_Condition;
 	information = DIA_Ehnim_STREIT5_Info;
 	permanent = TRUE;
-	description = "Я думаю, вам двоим нужно просто остыть.";
+	description = "I think the two of you should just relax.";
 };
 
 
@@ -172,18 +172,18 @@ func int DIA_Ehnim_STREIT5_Condition()
 
 func void DIA_Ehnim_STREIT5_Info()
 {
-	AI_Output(other,self,"DIA_Ehnim_STREIT5_15_00");	//Я думаю, вам двоим нужно просто остыть.
-	AI_Output(self,other,"DIA_Ehnim_STREIT5_12_01");	//Этот ублюдок не отказался от своих слов, я прав?
-	AI_Output(self,other,"DIA_Ehnim_STREIT5_12_02");	//Я ему пасть порву. Скажи ему это.
+	AI_Output(other,self,"DIA_Ehnim_STREIT5_15_00");	//I think the two of you should just relax.
+	AI_Output(self,other,"DIA_Ehnim_STREIT5_12_01");	//The bastard didn't give in, am I right?
+	AI_Output(self,other,"DIA_Ehnim_STREIT5_12_02");	//I'll tear out his guts. Tell him that.
 	Info_ClearChoices(DIA_Ehnim_STREIT5);
-	Info_AddChoice(DIA_Ehnim_STREIT5,"Делай, что хочешь. А я ухожу.",DIA_Ehnim_STREIT5_gehen);
-	Info_AddChoice(DIA_Ehnim_STREIT5,"Почему ты не скажешь ему это сам?",DIA_Ehnim_STREIT5_Attack);
+	Info_AddChoice(DIA_Ehnim_STREIT5,"Do whatever you want. I'm leaving.",DIA_Ehnim_STREIT5_gehen);
+	Info_AddChoice(DIA_Ehnim_STREIT5,"Why don't you tell him yourself?",DIA_Ehnim_STREIT5_Attack);
 };
 
 func void DIA_Ehnim_STREIT5_Attack()
 {
-	AI_Output(other,self,"DIA_Ehnim_STREIT5_Attack_15_00");	//Почему ты не скажешь ему это сам?
-	AI_Output(self,other,"DIA_Ehnim_STREIT5_Attack_12_01");	//Сейчас пойду и сделаю это.
+	AI_Output(other,self,"DIA_Ehnim_STREIT5_Attack_15_00");	//Why don't you tell him yourself?
+	AI_Output(self,other,"DIA_Ehnim_STREIT5_Attack_12_01");	//I'll do that.
 	DIA_Ehnim_STREIT5_noPerm = TRUE;
 	B_GivePlayerXP(XP_EgillEhnimStreit);
 	AI_StopProcessInfos(self);
@@ -193,8 +193,8 @@ func void DIA_Ehnim_STREIT5_Attack()
 
 func void DIA_Ehnim_STREIT5_gehen()
 {
-	AI_Output(other,self,"DIA_Ehnim_STREIT5_gehen_15_00");	//Делай, что хочешь. А я ухожу.
-	AI_Output(self,other,"DIA_Ehnim_STREIT5_gehen_12_01");	//Да, уходи отсюда.
+	AI_Output(other,self,"DIA_Ehnim_STREIT5_gehen_15_00");	//Do whatever you want. I'm leaving.
+	AI_Output(self,other,"DIA_Ehnim_STREIT5_gehen_12_01");	//Yeah, just slink off quietly.
 	AI_StopProcessInfos(self);
 };
 
@@ -226,7 +226,7 @@ func int DIA_Ehnim_PERMKAP1_Condition()
 
 func void DIA_Ehnim_PERMKAP1_Info()
 {
-	AI_Output(self,other,"DIA_Ehnim_PERMKAP1_12_00");	//Тебе мало того, что ты натворил? Я думаю, тебе лучше уйти.
+	AI_Output(self,other,"DIA_Ehnim_PERMKAP1_12_00");	//Do you want to cause even more trouble? I think it would be better if you left now.
 	AI_StopProcessInfos_Pickpocket();
 };
 
@@ -250,40 +250,40 @@ func int DIA_Ehnim_MoleRatFett_Condition()
 
 func void DIA_Ehnim_MoleRatFett_Info()
 {
-	AI_Output(self,other,"DIA_Ehnim_MoleRatFett_12_00");	//Ты ВСЕ ЕЩЕ здесь?
-	AI_Output(other,self,"DIA_Ehnim_MoleRatFett_15_01");	//Ну да. Все еще ссоритесь?
-	AI_Output(self,other,"DIA_Ehnim_MoleRatFett_12_02");	//Не твое дело. Забудь об этом. Скажи, ты не был недавно на ферме Лобарта?
-	AI_Output(other,self,"DIA_Ehnim_MoleRatFett_15_03");	//Может быть. А что?
-	AI_Output(self,other,"DIA_Ehnim_MoleRatFett_12_04");	//Ох, ничего такого. Я просто хотел поговорить с Вино о его винокурне.
+	AI_Output(self,other,"DIA_Ehnim_MoleRatFett_12_00");	//You're STILL here.
+	AI_Output(other,self,"DIA_Ehnim_MoleRatFett_15_01");	//Obviously. Still miffed?
+	AI_Output(self,other,"DIA_Ehnim_MoleRatFett_12_02");	//Never mind, forget about it. Say, have you been to Lobart's farm lately?
+	AI_Output(other,self,"DIA_Ehnim_MoleRatFett_15_03");	//Maybe. Why?
+	AI_Output(self,other,"DIA_Ehnim_MoleRatFett_12_04");	//Oh, nothing important. I just wanted to talk to Vino again about his still.
 	Info_ClearChoices(DIA_Ehnim_MoleRatFett);
-	Info_AddChoice(DIA_Ehnim_MoleRatFett,"У меня сейчас нет времени на это.",DIA_Ehnim_MoleRatFett_nein);
-	Info_AddChoice(DIA_Ehnim_MoleRatFett,"Винокурня? Какая винокурня?",DIA_Ehnim_MoleRatFett_was);
+	Info_AddChoice(DIA_Ehnim_MoleRatFett,"I've got no time right now.",DIA_Ehnim_MoleRatFett_nein);
+	Info_AddChoice(DIA_Ehnim_MoleRatFett,"Still? What still?",DIA_Ehnim_MoleRatFett_was);
 	if(Npc_IsDead(Vino))
 	{
-		Info_AddChoice(DIA_Ehnim_MoleRatFett,"Вино мертв.",DIA_Ehnim_MoleRatFett_tot);
+		Info_AddChoice(DIA_Ehnim_MoleRatFett,"Vino is dead.",DIA_Ehnim_MoleRatFett_tot);
 	};
 };
 
 func void DIA_Ehnim_MoleRatFett_tot()
 {
-	AI_Output(other,self,"DIA_Ehnim_MoleRatFett_tot_15_00");	//Вино мертв.
-	AI_Output(self,other,"DIA_Ehnim_MoleRatFett_tot_12_01");	//О боже. Ужас-то какой.
+	AI_Output(other,self,"DIA_Ehnim_MoleRatFett_tot_15_00");	//Vino is dead.
+	AI_Output(self,other,"DIA_Ehnim_MoleRatFett_tot_12_01");	//Oh dear. Well. That's that, then.
 	Ehnim_KnowsVinoIsDead = TRUE;
 };
 
 func void DIA_Ehnim_MoleRatFett_was()
 {
-	AI_Output(other,self,"DIA_Ehnim_MoleRatFett_was_15_00");	//Винокурня? Какая винокурня?
-	AI_Output(self,other,"DIA_Ehnim_MoleRatFett_was_12_01");	//Ох. Мне, наверное, не стоило говорить об этом. Вино всегда так трепетно относился к этому своему маленькому секрету.
-	AI_Output(self,other,"DIA_Ehnim_MoleRatFett_was_12_02");	//Ну ладно, все равно уже я проболтался. В лесу, неподалеку от фермы, Вино устроил секретную винокурню.
-	AI_Output(self,other,"DIA_Ehnim_MoleRatFett_was_12_03");	//Несколько дней назад он попросил меня дать ему что-нибудь, чтобы смазать механизм решетки, установленной там.
-	AI_Output(self,other,"DIA_Ehnim_MoleRatFett_was_12_04");	//Последнее время шли дожди, и она заржавела. Лебедку заклинило, и он не может поднять решетку.
+	AI_Output(other,self,"DIA_Ehnim_MoleRatFett_was_15_00");	//Still? What still?
+	AI_Output(self,other,"DIA_Ehnim_MoleRatFett_was_12_01");	//Oh. I probably shouldn't have said that. Vino's always been very particular about his little secret.
+	AI_Output(self,other,"DIA_Ehnim_MoleRatFett_was_12_02");	//Whatever, now I've let it slip out anyway. Back in the woods, Vino set up a secret still.
+	AI_Output(self,other,"DIA_Ehnim_MoleRatFett_was_12_03");	//A while ago, he asked me to get him something to grease his portcullis with.
+	AI_Output(self,other,"DIA_Ehnim_MoleRatFett_was_12_04");	//It's rained a lot recently and the thing rusted shut on him. Now the winch is stuck and no one can get in any more. What a mess.
 	if(FoundVinosKellerei == FALSE)
 	{
 		Log_CreateTopic(TOPIC_FoundVinosKellerei,LOG_MISSION);
 		Log_SetTopicStatus(TOPIC_FoundVinosKellerei,LOG_RUNNING);
-		B_LogEntry(TOPIC_FoundVinosKellerei,"Эним рассказал мне, что Вино содержит секретный винокуренный завод в лесу около фермы Акила. Но механизм, открывающий решетку, заклинило, и починить его можно только смазав шестеренки жиром крысокрота.");
-		Info_AddChoice(DIA_Ehnim_MoleRatFett,"И? Ты достал смазку?",DIA_Ehnim_MoleRatFett_was_Fett);
+		B_LogEntry(TOPIC_FoundVinosKellerei,"Ehnim told me Vino's got a secret still in the wood near Akil's farm. But the mechanism that opens the door is stuck and can only be operated using molerat fat.");
+		Info_AddChoice(DIA_Ehnim_MoleRatFett,"And? Have you got the grease?",DIA_Ehnim_MoleRatFett_was_Fett);
 	}
 	else
 	{
@@ -293,9 +293,9 @@ func void DIA_Ehnim_MoleRatFett_was()
 
 func void DIA_Ehnim_MoleRatFett_was_Fett()
 {
-	AI_Output(other,self,"DIA_Ehnim_MoleRatFett_was_Fett_15_00");	//И? Ты достал смазку?
-	AI_Output(self,other,"DIA_Ehnim_MoleRatFett_was_Fett_12_01");	//Да, конечно. Самую лучшую. Жир крысокрота. Потрясающая вещь, скажу я тебе. Ее используют даже для смазки корабельных пушек.
-	Info_AddChoice(DIA_Ehnim_MoleRatFett,"Продай мне этого жира.",DIA_Ehnim_MoleRatFett_was_Fett_habenwill);
+	AI_Output(other,self,"DIA_Ehnim_MoleRatFett_was_Fett_15_00");	//And? Have you got the grease?
+	AI_Output(self,other,"DIA_Ehnim_MoleRatFett_was_Fett_12_01");	//Yeah, sure. The best there is. Molerat fat. Terrible stuff, let me tell you. It's even used to grease ship's cannons.
+	Info_AddChoice(DIA_Ehnim_MoleRatFett,"Sell me the grease.",DIA_Ehnim_MoleRatFett_was_Fett_habenwill);
 };
 
 
@@ -303,38 +303,38 @@ var int Ehnim_MoleRatFettOffer;
 
 func void DIA_Ehnim_MoleRatFett_was_Fett_habenwill()
 {
-	AI_Output(other,self,"DIA_Ehnim_MoleRatFett_was_Fett_habenwill_15_00");	//Продай мне этого жира.
-	AI_Output(self,other,"DIA_Ehnim_MoleRatFett_was_Fett_habenwill_12_01");	//Это обойдется тебе недешево, приятель. Он очень редко встречается в этой части страны.
-	AI_Output(other,self,"DIA_Ehnim_MoleRatFett_was_Fett_habenwill_15_02");	//Сколько?
-	AI_Output(self,other,"DIA_Ehnim_MoleRatFett_was_Fett_habenwill_12_03");	//Ммм. 100 золотых?
+	AI_Output(other,self,"DIA_Ehnim_MoleRatFett_was_Fett_habenwill_15_00");	//Sell me the grease.
+	AI_Output(self,other,"DIA_Ehnim_MoleRatFett_was_Fett_habenwill_12_01");	//That won't be cheap, mate. It's damn rare in this part of the country.
+	AI_Output(other,self,"DIA_Ehnim_MoleRatFett_was_Fett_habenwill_15_02");	//How much?
+	AI_Output(self,other,"DIA_Ehnim_MoleRatFett_was_Fett_habenwill_12_03");	//Mmh. 100 gold coins?
 	Ehnim_MoleRatFettOffer = 100;
 	Info_ClearChoices(DIA_Ehnim_MoleRatFett);
-	Info_AddChoice(DIA_Ehnim_MoleRatFett,"Это слишком много.",DIA_Ehnim_MoleRatFett_was_Fett_habenwill_zuviel);
-	Info_AddChoice(DIA_Ehnim_MoleRatFett,"Договорились.",DIA_Ehnim_MoleRatFett_was_Fett_habenwill_ja);
+	Info_AddChoice(DIA_Ehnim_MoleRatFett,"That's too much.",DIA_Ehnim_MoleRatFett_was_Fett_habenwill_zuviel);
+	Info_AddChoice(DIA_Ehnim_MoleRatFett,"It's a deal.",DIA_Ehnim_MoleRatFett_was_Fett_habenwill_ja);
 };
 
 func void DIA_Ehnim_MoleRatFett_was_Fett_habenwill_ja()
 {
-	AI_Output(other,self,"DIA_Ehnim_MoleRatFett_was_Fett_habenwill_ja_15_00");	//Договорились.
+	AI_Output(other,self,"DIA_Ehnim_MoleRatFett_was_Fett_habenwill_ja_15_00");	//It's a deal.
 	if(B_GiveInvItems(other,self,ItMi_Gold,Ehnim_MoleRatFettOffer))
 	{
-		AI_Output(self,other,"DIA_Ehnim_MoleRatFett_was_Fett_habenwill_ja_12_01");	//Хорошо. Вот, держи.
+		AI_Output(self,other,"DIA_Ehnim_MoleRatFett_was_Fett_habenwill_ja_12_01");	//All right. Here you go.
 		if(Npc_HasItems(self,ItMi_Moleratlubric_MIS))
 		{
 			B_GiveInvItems(self,other,ItMi_Moleratlubric_MIS,1);
 			if(Ehnim_KnowsVinoIsDead == FALSE)
 			{
-				AI_Output(self,other,"DIA_Ehnim_MoleRatFett_was_Fett_habenwill_ja_12_02");	//(себе под нос) Вино убьет меня за это.
+				AI_Output(self,other,"DIA_Ehnim_MoleRatFett_was_Fett_habenwill_ja_12_02");	//(to himself) Oh dear. Vino's going to kill me.
 			};
 			AI_StopProcessInfos(self);
 		}
 		else
 		{
-			AI_Output(self,other,"DIA_Ehnim_MoleRatFett_was_Fett_habenwill_ja_12_03");	//Черт, и куда же она подевалась? Что за досада. Извини. Похоже, у меня ее не осталось. Вот, возьми свои деньги назад.
+			AI_Output(self,other,"DIA_Ehnim_MoleRatFett_was_Fett_habenwill_ja_12_03");	//Damnit, where did it go? What a bloody nuisance. Well, sorry. Obviously, I don't have it any more. Here's your dough back.
 			B_GiveInvItems(self,other,ItMi_Gold,Ehnim_MoleRatFettOffer);
 			if(!C_NpcIsDown(Egill))
 			{
-				AI_Output(self,other,"DIA_Ehnim_MoleRatFett_was_Fett_habenwill_ja_12_04");	//Готов поклясться, это проделки моего брата. Вот ублюдок.
+				AI_Output(self,other,"DIA_Ehnim_MoleRatFett_was_Fett_habenwill_ja_12_04");	//I bet this is my brother's doing again. That bastard.
 				AI_StopProcessInfos(self);
 				other.aivar[AIV_INVINCIBLE] = FALSE;
 				B_Attack(self,Egill,AR_NONE,0);
@@ -347,32 +347,32 @@ func void DIA_Ehnim_MoleRatFett_was_Fett_habenwill_ja()
 	}
 	else
 	{
-		AI_Output(self,other,"DIA_Ehnim_MoleRatFett_was_Fett_habenwill_ja_12_05");	//Так вообще-то не поступают. Сначала ты договариваешься о сделке, а затем оказывается, что у тебя даже нет денег! Уходи, я не хочу тебя видеть!
+		AI_Output(self,other,"DIA_Ehnim_MoleRatFett_was_Fett_habenwill_ja_12_05");	//Now isn't that swell. First you make a big deal of it and then you don't even have the money. Just beat it.
 		AI_StopProcessInfos(self);
 	};
 };
 
 func void DIA_Ehnim_MoleRatFett_was_Fett_habenwill_zuviel()
 {
-	AI_Output(other,self,"DIA_Ehnim_MoleRatFett_was_Fett_habenwill_zuviel_15_00");	//Это слишком много.
-	AI_Output(self,other,"DIA_Ehnim_MoleRatFett_was_Fett_habenwill_zuviel_12_01");	//Хорошо, хорошо. 70 золотых. Но это моя последняя цена.
+	AI_Output(other,self,"DIA_Ehnim_MoleRatFett_was_Fett_habenwill_zuviel_15_00");	//That's too much.
+	AI_Output(self,other,"DIA_Ehnim_MoleRatFett_was_Fett_habenwill_zuviel_12_01");	//Okay, okay. 70 gold coins, then. But that's my final offer.
 	Ehnim_MoleRatFettOffer = 70;
 	Info_ClearChoices(DIA_Ehnim_MoleRatFett);
-	Info_AddChoice(DIA_Ehnim_MoleRatFett,"Это все равно слишком много.",DIA_Ehnim_MoleRatFett_was_Fett_habenwill_zuviel_immernoch);
-	Info_AddChoice(DIA_Ehnim_MoleRatFett,"Договорились.",DIA_Ehnim_MoleRatFett_was_Fett_habenwill_ja);
+	Info_AddChoice(DIA_Ehnim_MoleRatFett,"That's still too much.",DIA_Ehnim_MoleRatFett_was_Fett_habenwill_zuviel_immernoch);
+	Info_AddChoice(DIA_Ehnim_MoleRatFett,"It's a deal.",DIA_Ehnim_MoleRatFett_was_Fett_habenwill_ja);
 };
 
 func void DIA_Ehnim_MoleRatFett_was_Fett_habenwill_zuviel_immernoch()
 {
-	AI_Output(other,self,"DIA_Ehnim_MoleRatFett_was_immernoch_15_00");	//Это все равно слишком много.
-	AI_Output(self,other,"DIA_Ehnim_MoleRatFett_was_immernoch_12_01");	//(сердито) Тогда забудь об этом. Прощай.
+	AI_Output(other,self,"DIA_Ehnim_MoleRatFett_was_immernoch_15_00");	//That's still too much.
+	AI_Output(self,other,"DIA_Ehnim_MoleRatFett_was_immernoch_12_01");	//(angry) Then forget about it. Have a nice day.
 	AI_StopProcessInfos(self);
 };
 
 func void DIA_Ehnim_MoleRatFett_nein()
 {
-	AI_Output(other,self,"DIA_Ehnim_MoleRatFett_nein_15_00");	//У меня сейчас нет времени на это.
-	AI_Output(self,other,"DIA_Ehnim_MoleRatFett_nein_12_01");	//Тогда не буду отвлекать тебя, парень.
+	AI_Output(other,self,"DIA_Ehnim_MoleRatFett_nein_15_00");	//I've got no time right now.
+	AI_Output(self,other,"DIA_Ehnim_MoleRatFett_nein_12_01");	//Don't let me keep you, man.
 	AI_StopProcessInfos(self);
 };
 
@@ -397,7 +397,7 @@ func int DIA_Ehnim_PERMKAP3_Condition()
 
 func void DIA_Ehnim_PERMKAP3_Info()
 {
-	AI_Output(self,other,"DIA_Ehnim_PERMKAP3_12_00");	//У меня нет времени на тебя.
+	AI_Output(self,other,"DIA_Ehnim_PERMKAP3_12_00");	//I don't have any time now.
 	AI_StopProcessInfos_Pickpocket();
 };
 

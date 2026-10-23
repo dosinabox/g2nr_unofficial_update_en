@@ -19,7 +19,7 @@ func void DIA_Fenia_EXIT_Info()
 {
 	if((VisibleGuild(other) == GIL_KDF) || (VisibleGuild(other) == GIL_KDW))
 	{
-		AI_Output(self,other,"DIA_Fenia_EXIT_17_01");	//Удачной тебе дороги, о, достопочтенный маг.
+		AI_Output(self,other,"DIA_Fenia_EXIT_17_01");	//Have a safe trip, honorable magician.
 	};
 	B_EquipTrader(self);
 	AI_StopProcessInfos(self);
@@ -48,12 +48,12 @@ func void DIA_Fenia_Hallo_Info()
 {
 	if((other.guild == GIL_NONE) || (other.guild == GIL_NOV))
 	{
-		AI_Output(self,other,"DIA_Fenia_Hallo_17_00");	//Ты выглядишь уставшим. Давно не спал, да?
-		AI_Output(other,self,"DIA_Fenia_Hallo_15_01");	//Слишком давно, я бы сказал.
+		AI_Output(self,other,"DIA_Fenia_Hallo_17_00");	//You look a little worse for wear. Haven't slept in a long time, have you?
+		AI_Output(other,self,"DIA_Fenia_Hallo_15_01");	//Too long, I should say.
 	};
-	AI_Output(self,other,"DIA_Fenia_Hallo_17_02");	//Подойди поближе, не робей. У меня ты найдешь все, что тебе нужно!
+	AI_Output(self,other,"DIA_Fenia_Hallo_17_02");	//Come on, step closer. With me, you'll find what you're looking for!
 	Log_CreateTopic(TOPIC_CityTrader,LOG_NOTE);
-	B_LogEntry(TOPIC_CityTrader,"Феня торгует едой по пути в гавань.");
+	B_LogEntry(TOPIC_CityTrader,"Fenia sells food on the way to the harbor.");
 };
 
 
@@ -81,7 +81,7 @@ func int DIA_Fenia_Hallo_Pal_Condition()
 
 func void DIA_Fenia_Hallo_Pal_Info()
 {
-	AI_Output(self,other,"DIA_Fenia_EXIT_17_00");	//Приветствую, мистер паладин.
+	AI_Output(self,other,"DIA_Fenia_EXIT_17_00");	//Have a nice day, Mr. Paladin.
 };
 
 
@@ -109,7 +109,7 @@ func int DIA_Fenia_HANDELN_Condition()
 
 func void DIA_Fenia_HANDELN_Info()
 {
-	AI_Output(other,self,"DIA_Fenia_HANDELN_15_00");	//Покажи мне свои товары.
+	AI_Output(other,self,"DIA_Fenia_HANDELN_15_00");	//Show me your wares.
 	if((MIS_Baltram_ScoutAkil == LOG_FAILED) && (Fenia_ItemsGiven_Paket == FALSE))
 	{
 		CreateInvItems(self,ItFo_Cheese,5);
@@ -130,7 +130,7 @@ instance DIA_Fenia_Infos(C_Info)
 	nr = 10;
 	condition = DIA_Fenia_Infos_Condition;
 	information = DIA_Fenia_Infos_Info;
-	description = "Ты сказала, что у тебя есть все, что мне нужно. Это включает информацию?";
+	description = "You said that you've got what I need. Does that include information?";
 };
 
 
@@ -144,8 +144,8 @@ func int DIA_Fenia_Infos_Condition()
 
 func void DIA_Fenia_Infos_Info()
 {
-	AI_Output(other,self,"DIA_Fenia_Infos_15_00");	//Ты сказала, что у тебя есть все, что мне нужно. Это включает информацию?
-	AI_Output(self,other,"DIA_Fenia_Infos_17_01");	//Конечно. Что ты хочешь узнать?
+	AI_Output(other,self,"DIA_Fenia_Infos_15_00");	//You said that you've got what I need. Does that include information?
+	AI_Output(self,other,"DIA_Fenia_Infos_17_01");	//But of course. What is it you want to know?
 };
 
 
@@ -155,7 +155,7 @@ instance DIA_Fenia_MoreTraders(C_Info)
 	nr = 11;
 	condition = DIA_Fenia_MoreTraders_Condition;
 	information = DIA_Fenia_MoreTraders_Info;
-	description = "Есть здесь, в порту, другие торговцы?";
+	description = "Are there any other traders here at the harbor?";
 };
 
 
@@ -169,13 +169,13 @@ func int DIA_Fenia_MoreTraders_Condition()
 
 func void DIA_Fenia_MoreTraders_Info()
 {
-	AI_Output(other,self,"DIA_Fenia_Infos_haendler_15_00");	//Есть здесь, в порту, другие торговцы?
-	AI_Output(self,other,"DIA_Fenia_Infos_haendler_17_01");	//Если ты пойдешь налево вдоль причала, то увидишь Халвора, моего мужа. Он торгует рыбой.
-	AI_Output(self,other,"DIA_Fenia_Infos_haendler_17_02");	//А если ты пойдешь в другую сторону, там живет Ибрагим, картограф.
+	AI_Output(other,self,"DIA_Fenia_Infos_haendler_15_00");	//Are there any other traders here at the harbor?
+	AI_Output(self,other,"DIA_Fenia_Infos_haendler_17_01");	//If you keep to the left at the quay, you'll find Halvor, my husband. He sells fish.
+	AI_Output(self,other,"DIA_Fenia_Infos_haendler_17_02");	//On the other side, there's Brahim, the cartographer.
 	if(Brahim_Trade == FALSE)
 	{
 		Log_CreateTopic(TOPIC_CityTrader,LOG_NOTE);
-		B_LogEntry(TOPIC_CityTrader,"Ибрагим рисует карты и продает их в гавани.");
+		B_LogEntry(TOPIC_CityTrader,"Fenia sells food on the way to the harbor.");
 		Brahim_Trade = TRUE;
 	};
 };
@@ -187,7 +187,7 @@ instance DIA_Fenia_OV(C_Info)
 	nr = 13;
 	condition = DIA_Fenia_OV_Condition;
 	information = DIA_Fenia_OV_Info;
-	description = "Ты знаешь кого-нибудь из верхнего квартала?";
+	description = "Do you know anyone from the upper quarter?";
 };
 
 
@@ -204,8 +204,8 @@ func int DIA_Fenia_OV_Condition()
 
 func void DIA_Fenia_OV_Info()
 {
-	AI_Output(other,self,"DIA_Fenia_Infos_oberesViertel_15_00");	//Ты знаешь кого-нибудь из верхнего квартала?
-	AI_Output(self,other,"DIA_Fenia_Infos_oberesViertel_17_01");	//(смеется) Если бы я кого-нибудь там знала, я бы здесь не стояла, малыш.
+	AI_Output(other,self,"DIA_Fenia_Infos_oberesViertel_15_00");	//Do you know anyone from the upper quarter?
+	AI_Output(self,other,"DIA_Fenia_Infos_oberesViertel_17_01");	//(laughs) If I knew anyone up there I wouldn't be standing here, my boy.
 };
 
 
@@ -215,7 +215,7 @@ instance DIA_Fenia_Interesting(C_Info)
 	nr = 14;
 	condition = DIA_Fenia_Interesting_Condition;
 	information = DIA_Fenia_Interesting_Info;
-	description = "На что интересное стоит обратить внимание в порту?";
+	description = "What interesting things are there to see around the harbor?";
 };
 
 
@@ -229,14 +229,14 @@ func int DIA_Fenia_Interesting_Condition()
 
 func void DIA_Fenia_Interesting_Info()
 {
-	AI_Output(other,self,"DIA_Fenia_Infos_interessantes_15_00");	//На что интересное стоит обратить внимание в порту?
-	AI_Output(self,other,"DIA_Fenia_Infos_interessantes_17_01");	//Ну... Если ты ищешь приключений, иди в кабак Кардифа у причала. Там всегда что-нибудь затевается.
+	AI_Output(other,self,"DIA_Fenia_Infos_interessantes_15_00");	//What interesting things are there to see about the harbor?
+	AI_Output(self,other,"DIA_Fenia_Infos_interessantes_17_01");	//Well. If you're looking for some action, go on down to Kardif's pub at the quay. There's always something brewing there.
 	if(!Npc_IsDead(Moe))
 	{
-		AI_Output(self,other,"DIA_Fenia_Infos_interessantes_17_02");	//Ты вряд ли пропустишь его. Парень, стоящий перед входом туда, обязательно привлечет твое внимание к нему.
+		AI_Output(self,other,"DIA_Fenia_Infos_interessantes_17_02");	//You can hardly miss it. The guy standing by the entrance there will certainly draw your attention to it.
 	};
-	AI_Output(self,other,"DIA_Fenia_Infos_interessantes_17_03");	//Кроме того, в порту стоит большой корабль паладинов. Королевская военная галера. На это действительно стоит посмотреть.
-	AI_Output(self,other,"DIA_Fenia_Infos_interessantes_17_04");	//Ты увидишь ее, если пойдешь влево вдоль причала, а затем пройдешь под большой скалой.
+	AI_Output(self,other,"DIA_Fenia_Infos_interessantes_17_03");	//Besides that, there's the large ship of the paladins. The King's stately war galley. That one's really worth seeing.
+	AI_Output(self,other,"DIA_Fenia_Infos_interessantes_17_04");	//You'll find it if you keep left at the quay and then pass under the high rock face.
 };
 
 
@@ -246,7 +246,7 @@ instance DIA_Fenia_Aufregend(C_Info)
 	nr = 15;
 	condition = DIA_Fenia_Aufregend_Condition;
 	information = DIA_Fenia_Aufregend_Info;
-	description = "Ничего интересного не было?";
+	description = "Has anything exciting happened here lately?";
 };
 
 
@@ -260,13 +260,13 @@ func int DIA_Fenia_Aufregend_Condition()
 
 func void DIA_Fenia_Aufregend_Info()
 {
-	AI_Output(other,self,"DIA_Fenia_Add_15_00");	//Ничего интересного не было?
+	AI_Output(other,self,"DIA_Fenia_Add_15_00");	//Has anything exciting happened lately?
 	if(MIS_Bosper_Bogen != LOG_SUCCESS)
 	{
-		AI_Output(self,other,"DIA_Fenia_Add_17_01");	//Было. И совсем недавно.
+		AI_Output(self,other,"DIA_Fenia_Add_17_01");	//You could say so. It wasn't that long ago.
 	};
-	AI_Output(self,other,"DIA_Fenia_Add_17_02");	//Здесь пробежал вор. Он, похоже, украл лук где-то в нижней части города.
-	AI_Output(self,other,"DIA_Fenia_Add_17_03");	//Конечно, как всегда ополчение прибыло слишком поздно.
-	AI_Output(self,other,"DIA_Fenia_Add_17_04");	//Ему удалось сбежать от них - он прыгнул в море и был таков.
+	AI_Output(self,other,"DIA_Fenia_Add_17_02");	//A thief ran by here. He must have stolen a bow in the lower part of the city.
+	AI_Output(self,other,"DIA_Fenia_Add_17_03");	//Of course, the militia came way too late, like always.
+	AI_Output(self,other,"DIA_Fenia_Add_17_04");	//He got away from them - just jumped into the harbor, and he was gone.
 };
 

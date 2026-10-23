@@ -1,7 +1,7 @@
 
 instance PIR_1393_Addon_InExtremo_Unicorn(Npc_Default)
 {
-	name[0] = "Единорог";
+	name[0] = "Unicorn";
 	guild = GIL_NONE;
 	id = 1393;
 	voice = 4;

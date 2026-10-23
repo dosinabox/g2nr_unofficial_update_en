@@ -1,7 +1,7 @@
 
 instance VLK_406_Herold(Npc_Default)
 {
-	name[0] = "Глашатай";
+	name[0] = "Herold";
 	guild = GIL_VLK;
 	id = 406;
 	voice = 4;

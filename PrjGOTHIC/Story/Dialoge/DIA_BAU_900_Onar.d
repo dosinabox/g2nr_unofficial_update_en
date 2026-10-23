@@ -41,8 +41,8 @@ func int DIA_Onar_Hallo_Condition()
 
 func void DIA_Onar_Hallo_Info()
 {
-	AI_Output(self,other,"DIA_Onar_Hallo_14_00");	//Кто пустил тебя сюда?!
-	AI_Output(self,other,"DIA_Onar_Hallo_14_01");	//Что ты делаешь на моей ферме?!
+	AI_Output(self,other,"DIA_Onar_Hallo_14_00");	//Who let you in here?!
+	AI_Output(self,other,"DIA_Onar_Hallo_14_01");	//What are you doing here on my farm?!
 };
 
 
@@ -53,7 +53,7 @@ instance DIA_Onar_PERM(C_Info)
 	condition = DIA_Onar_PERM_Condition;
 	information = DIA_Onar_PERM_Info;
 	permanent = TRUE;
-	description = "Здесь все в порядке, на твоей ферме?";
+	description = "Everything all right here on the farm?";
 };
 
 
@@ -64,29 +64,29 @@ func int DIA_Onar_PERM_Condition()
 
 func void DIA_Onar_PERM_Info()
 {
-	AI_Output(other,self,"DIA_Onar_PERM_15_00");	//Здесь все в порядке, на твоей ферме?
+	AI_Output(other,self,"DIA_Onar_PERM_15_00");	//Everything all right here on the farm?
 	if(other.guild == GIL_SLD)
 	{
-		AI_Output(self,other,"DIA_Onar_PERM_14_02");	//Очень надеюсь, что да! В конце концов, именно за это я тебе и плачу!
-		AI_Output(self,other,"DIA_Onar_PERM_14_03");	//Тебе лучше пойти, поговорить с Торлофом, может быть, у него есть работа для тебя.
+		AI_Output(self,other,"DIA_Onar_PERM_14_02");	//I certainly hope so! That's what I'm paying you for after all!
+		AI_Output(self,other,"DIA_Onar_PERM_14_03");	//You had better go to Torlof and ask him if he has work for you.
 	}
 	else if(other.guild == GIL_DJG)
 	{
-		AI_Output(self,other,"DIA_Onar_PERM_14_04");	//Да, конечно. Ты можешь идти, охотиться на своих драконов.
+		AI_Output(self,other,"DIA_Onar_PERM_14_04");	//Yeah, sure. You just go and hunt your dragons.
 	}
 	else if((VisibleGuild(other) == GIL_NOV) || (VisibleGuild(other) == GIL_KDF))
 	{
-		AI_Output(self,other,"DIA_Onar_PERM_14_05");	//Вам, лицемерным ублюдкам из монастыря, сюда вход закрыт!
+		AI_Output(self,other,"DIA_Onar_PERM_14_05");	//You sanctimonious bastards from the monastery aren't welcome here!
 		AI_StopProcessInfos(self);
 	}
 	else if((VisibleGuild(other) == GIL_MIL) || (VisibleGuild(other) == GIL_PAL))
 	{
-		AI_Output(self,other,"DIA_Onar_PERM_14_06");	//Наше гостеприимство не распространяется на войска короля.
+		AI_Output(self,other,"DIA_Onar_PERM_14_06");	//Our hospitality does not extend to the troops of the king.
 		AI_StopProcessInfos(self);
 	}
 	else
 	{
-		AI_Output(self,other,"DIA_Onar_PERM_14_01");	//Я не понимаю, какое тебе до этого может быть дело. Ты не работаешь здесь!
+		AI_Output(self,other,"DIA_Onar_PERM_14_01");	//I don't see how that's any of your business. You don't belong on the farm!
 		AI_StopProcessInfos(self);
 	};
 };
@@ -98,7 +98,7 @@ instance DIA_Onar_Work(C_Info)
 	nr = 2;
 	condition = DIA_Onar_Work_Condition;
 	information = DIA_Onar_Work_Info;
-	description = "Я хочу работать на тебя!";
+	description = "I want to work for you!";
 };
 
 
@@ -112,10 +112,10 @@ func int DIA_Onar_Work_Condition()
 
 func void DIA_Onar_Work_Info()
 {
-	AI_Output(other,self,"DIA_Onar_Work_15_00");	//Я хочу работать на тебя!
-	AI_Output(self,other,"DIA_Onar_Work_14_01");	//Мне сейчас не нужны рабочие.
-	AI_Output(self,other,"DIA_Onar_Work_14_02");	//Мои люди прекрасно со всем справляются.
-	AI_Output(self,other,"DIA_Onar_Work_14_03");	//Тебе нечего делать в моем доме, убирайся!
+	AI_Output(other,self,"DIA_Onar_Work_15_00");	//I want to work for you!
+	AI_Output(self,other,"DIA_Onar_Work_14_01");	//I don't need a farmhand right now.
+	AI_Output(self,other,"DIA_Onar_Work_14_02");	//My people see to everything else.
+	AI_Output(self,other,"DIA_Onar_Work_14_03");	//You have no business here in the house, so get out!
 	AI_StopProcessInfos(self);
 };
 
@@ -154,7 +154,7 @@ instance DIA_Onar_Aufstand(C_Info)
 	nr = 3;
 	condition = DIA_Onar_Aufstand_Condition;
 	information = DIA_Onar_Aufstand_Info;
-	description = "Ты противостоишь городу, как я слышал?";
+	description = "You're revolting against the city, or so I've heard?";
 };
 
 
@@ -165,12 +165,12 @@ func int DIA_Onar_Aufstand_Condition()
 
 func void DIA_Onar_Aufstand_Info()
 {
-	AI_Output(other,self,"DIA_Onar_Aufstand_15_00");	//Ты противостоишь городу, как я слышал?
-	AI_Output(self,other,"DIA_Onar_Aufstand_14_01");	//А теперь послушай ты. Я унаследовал эту ферму и эту землю от своего отца.
-	AI_Output(self,other,"DIA_Onar_Aufstand_14_02");	//А он унаследовал ее от СВОЕГО отца.
-	AI_Output(self,other,"DIA_Onar_Aufstand_14_03");	//Я не позволю этому жадному идиоту, называющему себя королем, разорить меня только для того, чтобы накормить свои бесполезные армии.
-	AI_Output(self,other,"DIA_Onar_Aufstand_14_04");	//Война с орками длится уже целую вечность. И к чему мы пришли? Мы стоим на грани поражения.
-	AI_Output(self,other,"DIA_Onar_Aufstand_14_05");	//Нет, я предпочитаю оборонять свою ферму самостоятельно! Деньги, что я сберегу таким образом, пойдут на оплату моей собственной армии.
+	AI_Output(other,self,"DIA_Onar_Aufstand_15_00");	//You're revolting against the city, or so I've heard?
+	AI_Output(self,other,"DIA_Onar_Aufstand_14_01");	//Now listen up. I inherited this farm and this land from my father.
+	AI_Output(self,other,"DIA_Onar_Aufstand_14_02");	//And he inherited it from HIS father.
+	AI_Output(self,other,"DIA_Onar_Aufstand_14_03");	//I'm not going to allow that greedy imbecile of a king to make off with all that just in order to feed his useless armies.
+	AI_Output(self,other,"DIA_Onar_Aufstand_14_04");	//The war with the orcs has been going on forever. And where do we stand? On the edge of defeat.
+	AI_Output(self,other,"DIA_Onar_Aufstand_14_05");	//No - I prefer to defend my farm myself! The money that I save this way can pay for my own army.
 };
 
 
@@ -180,7 +180,7 @@ instance DIA_Onar_WegenPepe(C_Info)
 	nr = 4;
 	condition = DIA_Onar_WegenPepe_Condition;
 	information = DIA_Onar_WegenPepe_Info;
-	description = "Можешь благодарить Буллко, у тебя стало на несколько овец меньше.";
+	description = "Thanks to Bullco, you now have a few sheep less.";
 };
 
 
@@ -194,11 +194,11 @@ func int DIA_Onar_WegenPepe_Condition()
 
 func void DIA_Onar_WegenPepe_Info()
 {
-	AI_Output(other,self,"DIA_Onar_WegenPepe_15_00");	//Можешь благодарить Буллко, у тебя стало на несколько овец меньше.
-	AI_Output(self,other,"DIA_Onar_WegenPepe_14_01");	//О чем это ты говоришь? Кто такой Буллко?
-	AI_Output(other,self,"DIA_Onar_WegenPepe_15_02");	//Один из наемников.
-	AI_Output(self,other,"DIA_Onar_WegenPepe_14_03");	//Какое мне до этого дело? Если он притронулся к моим овцам, он будет отвечать перед Ли.
-	AI_Output(self,other,"DIA_Onar_WegenPepe_14_04");	//Зачем ты отвлекаешь меня по таким пустякам?
+	AI_Output(other,self,"DIA_Onar_WegenPepe_15_00");	//Thanks to Bullco, you now have a few sheep less.
+	AI_Output(self,other,"DIA_Onar_WegenPepe_14_01");	//What are you talking about? Who is Bullco?
+	AI_Output(other,self,"DIA_Onar_WegenPepe_15_02");	//One of the mercenaries.
+	AI_Output(self,other,"DIA_Onar_WegenPepe_14_03");	//How would that interest me? If he's been after my sheep, he'll have to answer to Lee.
+	AI_Output(self,other,"DIA_Onar_WegenPepe_14_04");	//So why are you bugging me with such trivial details?
 };
 
 
@@ -208,7 +208,7 @@ instance DIA_Onar_WegenSekob(C_Info)
 	nr = 5;
 	condition = DIA_Onar_WegenSekob_Condition;
 	information = DIA_Onar_WegenSekob_Info;
-	description = "Я пришел по поводу ренты Секоба...";
+	description = "I've come about Sekob's rent ...";
 };
 
 
@@ -222,22 +222,22 @@ func int DIA_Onar_WegenSekob_Condition()
 
 func void DIA_Onar_WegenSekob_Info()
 {
-	AI_Output(other,self,"DIA_Onar_WegenSekob_15_00");	//Я пришел по поводу ренты Секоба...
+	AI_Output(other,self,"DIA_Onar_WegenSekob_15_00");	//I've come about Sekob's rent ...
 	if((other.guild == GIL_SLD) || (other.guild == GIL_DJG))
 	{
-		AI_Output(self,other,"DIA_Onar_WegenSekob_14_01");	//Что, черт возьми, тебе нужно здесь? Отнеси деньги Торлофу.
+		AI_Output(self,other,"DIA_Onar_WegenSekob_14_01");	//What the hell do you want here? Take the money to Torlof.
 	}
 	else if(other.guild == GIL_NONE)
 	{
-		AI_Output(self,other,"DIA_Onar_WegenSekob_14_02");	//Какого дьявола ты лезешь в это дело?
-		AI_Output(other,self,"DIA_Onar_WegenSekob_15_03");	//Я хочу стать наемником. Собрать ренту - это мое испытание.
+		AI_Output(self,other,"DIA_Onar_WegenSekob_14_02");	//How the devil would that be YOUR business?
+		AI_Output(other,self,"DIA_Onar_WegenSekob_15_03");	//I want to become a mercenary. Collecting the rent is my test.
 		Onar_WegenSldWerden = TRUE;
 	};
-	AI_Output(other,self,"DIA_Onar_WegenSekob_15_04");	//Но у Секоба нет денег. Я даже пытался выбить их из него.
-	AI_Output(other,self,"DIA_Onar_WegenSekob_15_05");	//Он сказал, что это из-за плохого урожая...
-	AI_Output(self,other,"DIA_Onar_WegenSekob_14_06");	//(вопит) Ты безмозглый кретин! Ты что, думаешь, он носит деньги с собой? Он их где-то прячет!
-	AI_Output(self,other,"DIA_Onar_WegenSekob_14_07");	//Да ты знаешь, сколько дождей было в этот год? Плохой урожай! Надо же!
-	AI_Output(self,other,"DIA_Onar_WegenSekob_14_08");	//Иди, и найди способ выбить из него эти деньги.
+	AI_Output(other,self,"DIA_Onar_WegenSekob_15_04");	//But Sekob has no money. I even beat him up.
+	AI_Output(other,self,"DIA_Onar_WegenSekob_15_05");	//He said it was because of the poor harvest ...
+	AI_Output(self,other,"DIA_Onar_WegenSekob_14_06");	//(yelling) You nitwit! Did you think he just carries that money around? He's hidden it somewhere!
+	AI_Output(self,other,"DIA_Onar_WegenSekob_14_07");	//Do you know how much rain we have here? Bad harvest my ass.
+	AI_Output(self,other,"DIA_Onar_WegenSekob_14_08");	//Go and beat that money out of him somehow.
 	Onar_WegenSekob = TRUE;
 };
 
@@ -248,7 +248,7 @@ instance DIA_Onar_LeeSentMe(C_Info)
 	nr = 6;
 	condition = DIA_Onar_LeeSentMe_Condition;
 	information = DIA_Onar_LeeSentMe_Info;
-	description = "Меня послал Ли. Я хочу работать в качестве наемника!";
+	description = "Lee sent me. I want to work here as a mercenary!";
 };
 
 
@@ -262,19 +262,19 @@ func int DIA_Onar_LeeSentMe_Condition()
 
 func void DIA_Onar_LeeSentMe_Info()
 {
-	AI_Output(other,self,"DIA_Onar_LeeSentMe_15_00");	//Меня послал Ли. Я хочу работать в качестве наемника!
-	AI_Output(self,other,"DIA_Onar_LeeSentMe_14_01");	//Он уже говорил со мной.
+	AI_Output(other,self,"DIA_Onar_LeeSentMe_15_00");	//Lee sent me. I want to work here as a mercenary!
+	AI_Output(self,other,"DIA_Onar_LeeSentMe_14_01");	//He has already talked to me.
 	if(Onar_WegenSldWerden == TRUE)
 	{
-		AI_Output(self,other,"DIA_Onar_LeeSentMe_14_02");	//При нашей первой встрече у меня сложилось о тебе не самое лучшее мнение.
-		AI_Output(self,other,"DIA_Onar_LeeSentMe_14_03");	//Но раз Ли полагает, что ты справишься, я, пожалуй, дам тебе шанс.
+		AI_Output(self,other,"DIA_Onar_LeeSentMe_14_02");	//I already didn't think much of you the first time you asked me.
+		AI_Output(self,other,"DIA_Onar_LeeSentMe_14_03");	//But if Lee thinks you'll do, then I'm willing to give you a chance.
 	};
-	AI_Output(self,other,"DIA_Onar_LeeSentMe_14_04");	//В конце концов, он отвечает за тебя. Так что приступай к своим обязанностям.
-	AI_Output(self,other,"DIA_Onar_LeeSentMe_14_05");	//Но не выводи меня из себя! Оставь фермеров и служанок в покое, и даже не думай стащить что-нибудь, понятно?
-	AI_Output(self,other,"DIA_Onar_LeeSentMe_14_06");	//А что касается всего остального, поговори с Ли.
-	AI_Output(self,other,"DIA_Onar_LeeSentMe_14_07");	//А нам с тобой нужно обсудить только твое жалование.
+	AI_Output(self,other,"DIA_Onar_LeeSentMe_14_04");	//He's the one responsible for you. So, suit yourself.
+	AI_Output(self,other,"DIA_Onar_LeeSentMe_14_05");	//But no fooling around here! Leave the farmers and the maids alone and, above all, don't nab anything, capisce?
+	AI_Output(self,other,"DIA_Onar_LeeSentMe_14_06");	//For everything else, talk to Lee.
+	AI_Output(self,other,"DIA_Onar_LeeSentMe_14_07");	//All WE need to discuss now is your pay.
 	Onar_Approved = TRUE;
-	B_LogEntry(TOPIC_BecomeSLD,"Онар дал мне свое одобрение. Теперь ничто не препятствует моему вступлению в ряды наемников.");
+	B_LogEntry(TOPIC_BecomeSLD,"Onar has given me his approval. Now nothing can stop me joining the mercenaries.");
 };
 
 
@@ -284,7 +284,7 @@ var int Onar_StopPayingDJG;
 
 func void B_Onar_StopPayingDJG()
 {
-	AI_Output(self,other,"DIA_Onar_CollectGold_14_01");	//Я плачу наемникам, а не охотникам на драконов.
+	AI_Output(self,other,"DIA_Onar_CollectGold_14_01");	//I pay for mercenaries, not dragon hunters.
 	Onar_StopPayingDJG = TRUE;
 };
 
@@ -307,7 +307,7 @@ instance DIA_Onar_HowMuch(C_Info)
 	nr = 7;
 	condition = DIA_Onar_HowMuch_Condition;
 	information = DIA_Onar_HowMuch_Info;
-	description = "Так что насчет моего жалования?";
+	description = "So how about my pay?";
 };
 
 
@@ -321,35 +321,35 @@ func int DIA_Onar_HowMuch_Condition()
 
 func void DIA_Onar_HowMuch_Info()
 {
-	AI_Output(other,self,"DIA_Onar_HowMuch_15_00");	//Так что насчет моего жалования?
+	AI_Output(other,self,"DIA_Onar_HowMuch_15_00");	//So how about my pay?
 	if(other.guild == GIL_DJG)
 	{
 		B_Onar_StopPayingDJG();
 	}
 	else
 	{
-		AI_Output(self,other,"DIA_Onar_HowMuch_14_01");	//Так, посмотрим...
+		AI_Output(self,other,"DIA_Onar_HowMuch_14_01");	//Well, let's see ...
 		Onar_SOLD_Gold = 50;
 		if(Onar_WegenSldWerden == TRUE)
 		{
-			AI_Output(self,other,"DIA_Onar_HowMuch_14_02");	//Я не самого лучшего мнения о тебе.
+			AI_Output(self,other,"DIA_Onar_HowMuch_14_02");	//I don't think too much of you.
 		};
 		if(Onar_WegenSekob == TRUE)
 		{
-			AI_Output(self,other,"DIA_Onar_HowMuch_14_03");	//Ты не отличаешься особой сообразительностью. Это очевидно после твоих похождений к Секобу.
+			AI_Output(self,other,"DIA_Onar_HowMuch_14_03");	//You're not the sharpest knife in the drawer. That's obvious from that thing with Sekob.
 			Onar_SOLD_Gold -= 10;
 		};
 		if((ABSOLUTIONLEVEL_Farm > 1) || ((B_GetGreatestPetzCrime(self) > CRIME_NONE) && (ABSOLUTIONLEVEL_Farm > 0)))
 		{
-			AI_Output(self,other,"DIA_Onar_HowMuch_14_04");	//Ты уже неоднократно создавал проблемы здесь, на ферме.
+			AI_Output(self,other,"DIA_Onar_HowMuch_14_04");	//You've already caused trouble here on the farm more than once.
 			Onar_SOLD_Gold -= 10;
 		};
 		if(Npc_KnowsInfo(other,DIA_Onar_WegenPepe) && ((Onar_WegenSekob == TRUE) || (Onar_WegenSldWerden == TRUE)))
 		{
-			AI_Output(self,other,"DIA_Onar_HowMuch_14_05");	//И ты постоянно допекаешь меня всяким вздором.
+			AI_Output(self,other,"DIA_Onar_HowMuch_14_05");	//And you're constantly after me with all kinds of bullshit.
 			Onar_SOLD_Gold -= 10;
 		};
-		AI_Output(self,other,"DIA_Onar_HowMuch_14_06");	//Дай мне подумать...
+		AI_Output(self,other,"DIA_Onar_HowMuch_14_06");	//Let me think ...
 		B_Say_Gold(self,other,Onar_SOLD_Gold);
 		if(Onar_SOLD_Gold <= 30)
 		{
@@ -357,41 +357,41 @@ func void DIA_Onar_HowMuch_Info()
 		};
 		Onar_SOLD_Day = Wld_GetDay();
 		Onar_SOLD_XP = other.exp;
-		AI_Output(self,other,"DIA_Onar_HowMuch_14_07");	//Что скажешь?
+		AI_Output(self,other,"DIA_Onar_HowMuch_14_07");	//What do you say?
 		Info_ClearChoices(DIA_Onar_HowMuch);
-		Info_AddChoice(DIA_Onar_HowMuch,"Хорошо!",DIA_Onar_HowMuch_Ok);
-		Info_AddChoice(DIA_Onar_HowMuch,"Здесь не все...",DIA_Onar_HowMuch_More);
-		Info_AddChoice(DIA_Onar_HowMuch,"В день?",DIA_Onar_HowMuch_PerDay);
+		Info_AddChoice(DIA_Onar_HowMuch,"Sounds all right!",DIA_Onar_HowMuch_Ok);
+		Info_AddChoice(DIA_Onar_HowMuch,"That's not a whole lot ...",DIA_Onar_HowMuch_More);
+		Info_AddChoice(DIA_Onar_HowMuch,"Per day?",DIA_Onar_HowMuch_PerDay);
 	};
 };
 
 func void DIA_Onar_HowMuch_PerDay()
 {
-	AI_Output(other,self,"DIA_Onar_HowMuch_PerDay_15_00");	//В день?
-	//AI_Output(self,other,"DIA_Onar_HowMuch_PerDay_14_01");	//Кем ты себя возомнил? В неделю! Да и этого для тебя много.
+	AI_Output(other,self,"DIA_Onar_HowMuch_PerDay_15_00");	//Per day?
+	//AI_Output(self,other,"DIA_Onar_HowMuch_PerDay_14_01");	//What did you think? Per week? You're really none too bright.
 	AI_Output(self,other,"DIA_Onar_HowMuch_PerDay_14_01_add");	//Нет. В неделю! (смеется)
 };
 
 func void DIA_Onar_HowMuch_More()
 {
-	AI_Output(other,self,"DIA_Onar_HowMuch_More_15_00");	//Здесь не все...
+	AI_Output(other,self,"DIA_Onar_HowMuch_More_15_00");	//That's not a whole lot ...
 	if(Onar_SOLD_Gold >= 50)
 	{
 		AI_Output(self,other,"DIA_Onar_HowMuch_More_14_01_add");	//Кем ты себя возомнил?
 	}
 	else
 	{
-		AI_Output(self,other,"DIA_Onar_HowMuch_More_14_01");	//Конечно, но ты можешь поработать на меня совсем бесплатно, если хочешь.
+		AI_Output(self,other,"DIA_Onar_HowMuch_More_14_01");	//Of course, you're welcome to work for me for free instead.
 	};
-	AI_Output(self,other,"DIA_Onar_HowMuch_More_14_02");	//Это все, что ты получишь!
+	AI_Output(self,other,"DIA_Onar_HowMuch_More_14_02");	//Anyway, this is all you'll get!
 	B_Onar_Payment_Log();
 	Info_ClearChoices(DIA_Onar_HowMuch);
 };
 
 func void DIA_Onar_HowMuch_Ok()
 {
-	AI_Output(other,self,"DIA_Onar_HowMuch_Ok_15_00");	//Хорошо!
-	AI_Output(self,other,"DIA_Onar_HowMuch_Ok_14_01");	//Я тоже так думаю. А теперь иди, поговори с Ли.
+	AI_Output(other,self,"DIA_Onar_HowMuch_Ok_15_00");	//Sounds all right!
+	AI_Output(self,other,"DIA_Onar_HowMuch_Ok_14_01");	//I think so too. Now go see Lee.
 	B_Onar_Payment_Log();
 	Info_ClearChoices(DIA_Onar_HowMuch);
 };
@@ -404,7 +404,7 @@ instance DIA_Onar_CollectGold(C_Info)
 	condition = DIA_Onar_CollectGold_Condition;
 	information = DIA_Onar_CollectGold_Info;
 	permanent = TRUE;
-	description = "Заплати мне мое жалование!";
+	description = "Pay me my wages!";
 };
 
 
@@ -418,39 +418,39 @@ func int DIA_Onar_CollectGold_Condition()
 
 func void DIA_Onar_CollectGold_Info()
 {
-	AI_Output(other,self,"DIA_Onar_CollectGold_15_00");	//Заплати мне мое жалование!
+	AI_Output(other,self,"DIA_Onar_CollectGold_15_00");	//Pay me my wages!
 	if(other.guild == GIL_DJG)
 	{
 		B_Onar_StopPayingDJG();
 	}
 	else if(Torlof_TheOtherMission_TooLate == TRUE)
 	{
-		AI_Output(self,other,"DIA_Onar_CollectGold_14_02");	//Ты плохо справляешься со своими поручениями!
-		AI_Output(self,other,"DIA_Onar_CollectGold_14_03");	//Я спросил Торлофа, как у тебя идут дела. И он сказал мне, что на выполнение работы у тебя уходит целая вечность.
-		AI_Output(self,other,"DIA_Onar_CollectGold_14_04");	//Я не собираюсь платить лодырям.
-		AI_Output(self,other,"DIA_Onar_CollectGold_14_05");	//Теперь ты должен отработать несколько недель без оплаты! Может быть, тогда ты усвоишь этот урок.
+		AI_Output(self,other,"DIA_Onar_CollectGold_14_02");	//You don't take care of the assignments given to you!
+		AI_Output(self,other,"DIA_Onar_CollectGold_14_03");	//I have asked Torlof how you're doing. And he says that it takes you forever to complete a job.
+		AI_Output(self,other,"DIA_Onar_CollectGold_14_04");	//I don't waste money on layabouts.
+		AI_Output(self,other,"DIA_Onar_CollectGold_14_05");	//You'll go a few weeks without pay for now! Maybe you'll learn your lesson then.
 	}
 	else if(B_GetGreatestPetzCrime(self) > CRIME_NONE)
 	{
-		AI_Output(self,other,"DIA_Onar_CollectGold_14_06");	//Я слышал, что ты устроил заварушку. Сначала пойди к Ли и урегулируй этот вопрос.
+		AI_Output(self,other,"DIA_Onar_CollectGold_14_06");	//I've heard that you messed up. First go to Lee and settle the matter.
 	}
 	else if(Wld_GetDay() == Onar_SOLD_Day)
 	{
-		AI_Output(self,other,"DIA_Onar_CollectGold_14_07");	//Ты что, совсем выжил из ума?
-		AI_Output(self,other,"DIA_Onar_CollectGold_14_08");	//Ты должен поработать у меня хотя бы день. Ты получишь свое жалование завтра.
+		AI_Output(self,other,"DIA_Onar_CollectGold_14_07");	//Are you out of your mind?
+		AI_Output(self,other,"DIA_Onar_CollectGold_14_08");	//First work for me for a day. You'll get your next pay tomorrow then.
 	}
 	else if(C_DaysSinceEvent(Onar_SOLD_Day,2))
 	{
 		if(C_DaysSinceEvent(Onar_SOLD_Day,3))
 		{
-			AI_Output(self,other,"DIA_Onar_CollectGold_14_10");	//Где ты был последние пару дней?
+			AI_Output(self,other,"DIA_Onar_CollectGold_14_10");	//Where have you been for the last couple of days?
 		}
 		else
 		{
-			AI_Output(self,other,"DIA_Onar_CollectGold_14_09");	//Где ты был вчера?
+			AI_Output(self,other,"DIA_Onar_CollectGold_14_09");	//Where were you yesterday?
 		};
-		AI_Output(self,other,"DIA_Onar_CollectGold_14_11");	//Да ты здесь даже не появлялся!
-		AI_Output(self,other,"DIA_Onar_CollectGold_14_12");	//Кто знает, где ты шлялся.
+		AI_Output(self,other,"DIA_Onar_CollectGold_14_11");	//You never showed up here.
+		AI_Output(self,other,"DIA_Onar_CollectGold_14_12");	//Who knows where you've been hanging out.
 		Onar_SOLD_Day = Wld_GetDay();
 		Onar_SOLD_XP = other.exp;
 	}
@@ -458,17 +458,17 @@ func void DIA_Onar_CollectGold_Info()
 	{
 		if(other.exp > (Onar_SOLD_XP + 200))
 		{
-			AI_Output(self,other,"DIA_Onar_CollectGold_14_13");	//(сокрушенно) Ох, ладно. Вот твое жалование.
-			AI_Output(self,other,"DIA_Onar_HowMuch_PerDay_14_02");	//Давай, подойди сюда и забери свои деньги.
-			AI_Output(self,other,"DIA_Onar_HowMuch_PerDay_14_03");	//Я не собираюсь подносить их тебе.
+			AI_Output(self,other,"DIA_Onar_CollectGold_14_13");	//(contritely) Oh well. Here's your pay.
+			AI_Output(self,other,"DIA_Onar_HowMuch_PerDay_14_02");	//So move your butt over here and come get your money.
+			AI_Output(self,other,"DIA_Onar_HowMuch_PerDay_14_03");	//I'm not going to carry it after you.
 			B_GiveInvItems(self,other,ItMi_Gold,Onar_SOLD_Gold);
 			B_Say_Gold(self,other,Onar_SOLD_Gold);
 			TotalOnarGoldTaken += Onar_SOLD_Gold;
 		}
 		else
 		{
-			AI_Output(self,other,"DIA_Onar_CollectGold_14_14");	//Что? Да ты же ничего не делал, только спал и слонялся из угла в угол!
-			AI_Output(self,other,"DIA_Onar_CollectGold_14_15");	//Я не собираюсь платить за это!
+			AI_Output(self,other,"DIA_Onar_CollectGold_14_14");	//What? You've done nothing but hang around all day when you didn't sleep!
+			AI_Output(self,other,"DIA_Onar_CollectGold_14_15");	//I'm not paying you for that!
 		};
 		Onar_SOLD_Day = Wld_GetDay();
 		Onar_SOLD_XP = other.exp;
@@ -482,7 +482,7 @@ instance DIA_Onar_MariaGold(C_Info)
 	nr = 9;
 	condition = DIA_Onar_MariaGold_Condition;
 	information = DIA_Onar_MariaGold_Info;
-	description = "Мария думает, что я получаю недостаточно.";
+	description = "Maria thinks that I'm not getting enough.";
 };
 
 
@@ -496,14 +496,14 @@ func int DIA_Onar_MariaGold_Condition()
 
 func void DIA_Onar_MariaGold_Info()
 {
-	AI_Output(other,self,"DIA_Onar_MariaGold_15_00");	//Мария думает, что я получаю недостаточно.
-	AI_Output(self,other,"DIA_Onar_MariaGold_14_01");	//Что?
-	AI_Output(other,self,"DIA_Onar_MariaGold_15_02");	//Она сказала, что ты должен платить мне больше.
-	AI_Output(self,other,"DIA_Onar_MariaGold_14_03");	//(ворчливо) Эта баба сует свой нос во все щели.
-	AI_Output(self,other,"DIA_Onar_MariaGold_14_04");	//Она сказала сколько?
-	AI_Output(other,self,"DIA_Onar_MariaGold_15_05");	//Нет.
-	AI_Output(self,other,"DIA_Onar_MariaGold_14_06");	//Хорошо, начиная со следующего жалования, ты будешь получать на 10 монет больше.
-	AI_Output(self,other,"DIA_Onar_MariaGold_14_07");	//Но ни монетой больше, понятно?
+	AI_Output(other,self,"DIA_Onar_MariaGold_15_00");	//Maria thinks that I'm not getting enough.
+	AI_Output(self,other,"DIA_Onar_MariaGold_14_01");	//What?
+	AI_Output(other,self,"DIA_Onar_MariaGold_15_02");	//She said you should pay me better.
+	AI_Output(self,other,"DIA_Onar_MariaGold_14_03");	//(griping) That woman has to stick her nose into everything.
+	AI_Output(self,other,"DIA_Onar_MariaGold_14_04");	//Did she say how much?
+	AI_Output(other,self,"DIA_Onar_MariaGold_15_05");	//No.
+	AI_Output(self,other,"DIA_Onar_MariaGold_14_06");	//All right, beginning with your next pay you'll get an extra 10 gold pieces.
+	AI_Output(self,other,"DIA_Onar_MariaGold_14_07");	//But not a coin more, understood?
 	Onar_SOLD_Gold += 10;
 };
 
@@ -517,7 +517,7 @@ instance DIA_Onar_WannaSheep(C_Info)
 	condition = DIA_Onar_WannaSheep_Condition;
 	information = DIA_Onar_WannaSheep_Info;
 	permanent = TRUE;
-	description = "Я хочу купить овцу!";
+	description = "I want to buy a sheep!";
 };
 
 
@@ -531,15 +531,15 @@ func int DIA_Onar_WannaSheep_Condition()
 
 func void DIA_Onar_WannaSheep_Info()
 {
-	AI_Output(other,self,"DIA_Onar_WannaSheep_15_00");	//Я хочу купить овцу!
-	AI_Output(self,other,"DIA_Onar_WannaSheep_14_01");	//А что ты тогда здесь делаешь? Ты где-то видишь здесь овцу?
-	AI_Output(other,self,"DIA_Onar_WannaSheep_15_02");	//Я...
-	AI_Output(self,other,"DIA_Onar_WannaSheep_14_03");	//Если ты хочешь купить овцу, иди на пастбище. Оно находится справа от моего дома.
-	AI_Output(self,other,"DIA_Onar_WannaSheep_14_04");	//Пепе продаст тебе одну.
+	AI_Output(other,self,"DIA_Onar_WannaSheep_15_00");	//I want to buy a sheep!
+	AI_Output(self,other,"DIA_Onar_WannaSheep_14_01");	//What are you doing here then? See a sheep anywhere?
+	AI_Output(other,self,"DIA_Onar_WannaSheep_15_02");	//I ...
+	AI_Output(self,other,"DIA_Onar_WannaSheep_14_03");	//If you want to buy a sheep, go out the pasture. It's to the right of my house.
+	AI_Output(self,other,"DIA_Onar_WannaSheep_14_04");	//Have Pepe sell you one.
 	if(Npc_IsDead(Pepe))
 	{
-		AI_Output(other,self,"DIA_Onar_WannaSheep_15_05");	//Боюсь, что Пепе мертв.
-		AI_Output(self,other,"DIA_Onar_WannaSheep_14_06");	//Ох! В таком случае... оставь 200 золота мне, и сам выбери себе овцу на пастбище.
+		AI_Output(other,self,"DIA_Onar_WannaSheep_15_05");	//Pepe is dead, I'm afraid.
+		AI_Output(self,other,"DIA_Onar_WannaSheep_14_06");	//Oh! In that case... leave 200 gold pieces here with me, and go get yourself a sheep from the pasture.
 		Onar_SellSheep = TRUE;
 	};
 };
@@ -552,7 +552,7 @@ instance DIA_Onar_BuyLiesel(C_Info)
 	condition = DIA_Onar_BuyLiesel_Condition;
 	information = DIA_Onar_BuyLiesel_Info;
 	permanent = TRUE;
-	description = "Вот, держи, 200 золотых монет. Дай мне овцу.";
+	description = "Here you are, 200 gold pieces. Give me a sheep.";
 };
 
 
@@ -566,17 +566,17 @@ func int DIA_Onar_BuyLiesel_Condition()
 
 func void DIA_Onar_BuyLiesel_Info()
 {
-	AI_Output(other,self,"DIA_Onar_BuyLiesel_15_00");	//Вот, держи, 200 золотых монет. Дай мне овцу.
+	AI_Output(other,self,"DIA_Onar_BuyLiesel_15_00");	//Here you are, 200 gold pieces. Give me a sheep.
 	if(B_GiveInvItems(other,self,ItMi_Gold,200))
 	{
-		AI_Output(self,other,"DIA_Onar_BuyLiesel_14_01");	//Ты можешь сам выбрать себе овцу на пастбище.
-		AI_Output(self,other,"DIA_Onar_BuyLiesel_14_02");	//Одна из них обязательно пойдет за тобой. Большинство моих овец отзываются на имя Бетси.
+		AI_Output(self,other,"DIA_Onar_BuyLiesel_14_01");	//You can get yourself one from the pasture.
+		AI_Output(self,other,"DIA_Onar_BuyLiesel_14_02");	//One or the other of those sheep is bound to follow you. Most of them answer to the name of Betsy.
 		AI_StopProcessInfos(self);
 		Wld_InsertNpc(Follow_Sheep,"NW_BIGFARM_SHEEP2_02");
 	}
 	else
 	{
-		AI_Output(self,other,"DIA_Onar_BuyLiesel_14_03");	//У тебя нет столько золота! Не трать понапрасну мое драгоценное время.
+		AI_Output(self,other,"DIA_Onar_BuyLiesel_14_03");	//You don't even have that much gold. Don't waste my precious time.
 	};
 };
 

@@ -127,7 +127,7 @@ instance PC_Common(C_Info)
 	condition = PC_Common_Condition;
 	information = PC_Common_Info;
 	permanent = TRUE;
-	description = "Выковать обычное оружие";
+	description = "Forge regular weapons";
 };
 
 
@@ -152,7 +152,7 @@ instance PC_Ore(C_Info)
 	condition = PC_Ore_Condition;
 	information = PC_Ore_Info;
 	permanent = TRUE;
-	description = "Выковать рудное оружие";
+	description = "Forge ore weapons";
 };
 
 

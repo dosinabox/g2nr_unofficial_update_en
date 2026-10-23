@@ -30,18 +30,18 @@ func int DIA_Attila_Hallo_Condition()
 
 func void DIA_Attila_Hallo_Info()
 {
-	AI_Output(self,other,"DIA_Attila_Hallo_09_00");	//(спокойно) Ах, наконец. Я ждал тебя, чужеземец.
+	AI_Output(self,other,"DIA_Attila_Hallo_09_00");	//(quietly) Ah - finally. I've been waiting for you, stranger.
 	Info_ClearChoices(DIA_Attila_Hallo);
-	Info_AddChoice(DIA_Attila_Hallo,"Что тебе нужно от меня?",DIA_Attila_Hallo_Was);
-	Info_AddChoice(DIA_Attila_Hallo,"Кто ты?",DIA_Attila_Hallo_Wer);
+	Info_AddChoice(DIA_Attila_Hallo,"What do you want from me?",DIA_Attila_Hallo_Was);
+	Info_AddChoice(DIA_Attila_Hallo,"Who are you?",DIA_Attila_Hallo_Wer);
 	B_GivePlayerXP(XP_Attila_MetHim);
 };
 
 func void B_Attila_WhoAreYou()
 {
-	AI_Output(other,self,"DIA_Attila_Hallo_Wer_15_00");	//Кто ты?
-	AI_Output(self,other,"DIA_Attila_Hallo_Wer_09_01");	//Меня зовут Аттила... но разве мое имя важно? Наши имена ничего не значат.
-	AI_Output(self,other,"DIA_Attila_Hallo_Wer_09_02");	//Ты это должен знать, чужеземец. (тихо смеется)
+	AI_Output(other,self,"DIA_Attila_Hallo_Wer_15_00");	//Who are you?
+	AI_Output(self,other,"DIA_Attila_Hallo_Wer_09_01");	//I'm called Attila... but is my name important? Our names are meaningless.
+	AI_Output(self,other,"DIA_Attila_Hallo_Wer_09_02");	//You should know that best, stranger. (laughs quietly)
 };
 
 func void DIA_Attila_Hallo_Wer()
@@ -51,106 +51,106 @@ func void DIA_Attila_Hallo_Wer()
 	Info_ClearChoices(DIA_Attila_Hallo);
 	if(Knows_Attila_Was == FALSE)
 	{
-		Info_AddChoice(DIA_Attila_Hallo,"Что тебе нужно от меня?",DIA_Attila_Hallo_Was);
+		Info_AddChoice(DIA_Attila_Hallo,"What do you want from me?",DIA_Attila_Hallo_Was);
 	};
-	Info_AddChoice(DIA_Attila_Hallo,"К чему весь этот фарс?",DIA_Attila_Hallo_Theater);
+	Info_AddChoice(DIA_Attila_Hallo,"What's this farce about?",DIA_Attila_Hallo_Theater);
 };
 
 func void DIA_Attila_Hallo_Was()
 {
-	AI_Output(other,self,"DIA_Attila_Hallo_Was_15_00");	//Что тебе нужно от меня?
-	AI_Output(self,other,"DIA_Attila_Hallo_Was_09_01");	//Я здесь, чтобы объяснить тебе несколько вещей. И кроме этого, я собираюсь убить тебя.
+	AI_Output(other,self,"DIA_Attila_Hallo_Was_15_00");	//What do you want from me?
+	AI_Output(self,other,"DIA_Attila_Hallo_Was_09_01");	//I'm here to explain a few things to you. And afterwards, I'm going to kill you.
 	Knows_Attila_Was = TRUE;
 	Info_ClearChoices(DIA_Attila_Hallo);
 	if(Knows_Attila_Wer == FALSE)
 	{
-		Info_AddChoice(DIA_Attila_Hallo,"Кто ты?",DIA_Attila_Hallo_Wer);
+		Info_AddChoice(DIA_Attila_Hallo,"Who are you?",DIA_Attila_Hallo_Wer);
 	};
-	Info_AddChoice(DIA_Attila_Hallo,"Кто платит тебе за это?",DIA_Attila_Hallo_Auftrag);
-	Info_AddChoice(DIA_Attila_Hallo,"К чему весь этот фарс?",DIA_Attila_Hallo_Theater);
+	Info_AddChoice(DIA_Attila_Hallo,"Who pays you for this?",DIA_Attila_Hallo_Auftrag);
+	Info_AddChoice(DIA_Attila_Hallo,"What's this farce about?",DIA_Attila_Hallo_Theater);
 };
 
 func void DIA_Attila_Hallo_Theater()
 {
-	AI_Output(other,self,"DIA_Attila_Hallo_Theater_15_00");	//К чему весь этот фарс?
-	AI_Output(self,other,"DIA_Attila_Hallo_Theater_09_01");	//Ты не должен умереть в неведении. Считай это проявлением уважения к приговоренным.
+	AI_Output(other,self,"DIA_Attila_Hallo_Theater_15_00");	//What's this farce about?
+	AI_Output(self,other,"DIA_Attila_Hallo_Theater_09_01");	//You shouldn't die ignorant at the end of your journey. Consider it a final show of respect to the condemned.
 	Info_ClearChoices(DIA_Attila_Hallo);
-	Info_AddChoice(DIA_Attila_Hallo,"Я, пожалуй, пойду.",DIA_Attila_Hallo_Ende);
-	Info_AddChoice(DIA_Attila_Hallo,"Кто платит тебе за это?",DIA_Attila_Hallo_Auftrag);
-	Info_AddChoice(DIA_Attila_Hallo,"Почему ты хочешь убить меня?",DIA_Attila_Hallo_Warum);
+	Info_AddChoice(DIA_Attila_Hallo,"I'm going to leave now (END)",DIA_Attila_Hallo_Ende);
+	Info_AddChoice(DIA_Attila_Hallo,"Who pays you for this?",DIA_Attila_Hallo_Auftrag);
+	Info_AddChoice(DIA_Attila_Hallo,"Why do you want to kill me?",DIA_Attila_Hallo_Warum);
 };
 
 func void DIA_Attila_Hallo_Ende()
 {
-	AI_Output(other,self,"DIA_Attila_Hallo_Ende_15_00");	//Я, пожалуй, пойду.
-	AI_Output(self,other,"DIA_Attila_Hallo_Ende_09_01");	//Боюсь... я не могу позволить тебе этого. Смирись. Пришло время умереть.
+	AI_Output(other,self,"DIA_Attila_Hallo_Ende_15_00");	//I'm going to leave now ...
+	AI_Output(self,other,"DIA_Attila_Hallo_Ende_09_01");	//I'm afraid ... I can't allow that. Resign yourself to it. It is time to die.
 	AI_DrawWeapon(self);
 	Info_ClearChoices(DIA_Attila_Hallo);
-	Info_AddChoice(DIA_Attila_Hallo,"Кто платит тебе за это?",DIA_Attila_Hallo_Auftrag);
-	Info_AddChoice(DIA_Attila_Hallo,"Почему ты хочешь убить меня?",DIA_Attila_Hallo_Warum);
+	Info_AddChoice(DIA_Attila_Hallo,"Who pays you for this?",DIA_Attila_Hallo_Auftrag);
+	Info_AddChoice(DIA_Attila_Hallo,"Why do you want to kill me?",DIA_Attila_Hallo_Warum);
 };
 
 func void DIA_Attila_Hallo_Auftrag()
 {
-	AI_Output(other,self,"DIA_Attila_Hallo_Auftrag_15_00");	//Кто платит тебе за это?
-	AI_Output(self,other,"DIA_Attila_Hallo_Auftrag_09_01");	//Мои хозяева стараются работать в тени, как и я.
-	AI_Output(self,other,"DIA_Attila_Hallo_Auftrag_09_02");	//В условиях моего контракта записано, что я не имею права разглашать ни их имя, ни их резиденцию.
+	AI_Output(other,self,"DIA_Attila_Hallo_Auftrag_15_00");	//Who pays you for this?
+	AI_Output(self,other,"DIA_Attila_Hallo_Auftrag_09_01");	//My employers work out of the public view, as do I.
+	AI_Output(self,other,"DIA_Attila_Hallo_Auftrag_09_02");	//A condition of my contract is that I name neither their names nor their residences.
 	Info_ClearChoices(DIA_Attila_Hallo);
-	Info_AddChoice(DIA_Attila_Hallo,"Почему ты хочешь убить меня?",DIA_Attila_Hallo_Warum);
+	Info_AddChoice(DIA_Attila_Hallo,"Why do you want to kill me?",DIA_Attila_Hallo_Warum);
 };
 
 func void DIA_Attila_Hallo_Warum()
 {
-	AI_Output(other,self,"DIA_Attila_Hallo_Warum_15_00");	//Почему ты хочешь убить меня?
+	AI_Output(other,self,"DIA_Attila_Hallo_Warum_15_00");	//Why do you want to kill me?
 	if(Halvor_Ausgeliefert == TRUE)
 	{
-		AI_Output(self,other,"DIA_Attila_Hallo_Warum_09_01");	//Ты сдал Халвора. Теперь он сидит в тюрьме. Так не пойдет.
+		AI_Output(self,other,"DIA_Attila_Hallo_Warum_09_01");	//You blew the whistle on Halvor. Now he's sitting in jail. That was not part of the plan.
 	}
 	else if(Betrayal_Halvor == TRUE)
 	{
-		AI_Output(self,other,"DIA_Attila_Hallo_Warum_09_01_add");	//Ты сдал Халвора. Так не пойдет.
+		AI_Output(self,other,"DIA_Attila_Hallo_Warum_09_01_add");	//You blew the whistle on Halvor. That was not part of the plan.
 	};
 	if(Rengaru_InKnast == TRUE)
 	{
-		AI_Output(self,other,"DIA_Attila_Hallo_Warum_09_02");	//Ты продал Ренгару ополчению. Он всего лишь мелкий воришка, но тебе не следовало делать этого.
+		AI_Output(self,other,"DIA_Attila_Hallo_Warum_09_02");	//You sold Rengaru to the city. He is only a petty thief, but you shouldn't have done that.
 	};
 	if(Nagur_Ausgeliefert == TRUE)
 	{
-		AI_Output(self,other,"DIA_Attila_Hallo_Warum_09_03");	//Нагур попал за решетку по твоей вине. Кое-кому кажется, что это непростительная ошибка.
+		AI_Output(self,other,"DIA_Attila_Hallo_Warum_09_03");	//Nagur is behind bars because of your interference. An unforgivable mistake, as some see it.
 	};
 	if((Betrayal_Halvor == FALSE) && (Rengaru_InKnast == FALSE) && (Nagur_Ausgeliefert == FALSE))
 	{
 		B_Say(self,other,"$DIEENEMY");
 	};
-	AI_Output(self,other,"DIA_Attila_Hallo_Warum_09_04");	//Мои хозяева недовольны этим. Чтобы не дать тебе совершить еще одну ошибку, они послали меня.
+	AI_Output(self,other,"DIA_Attila_Hallo_Warum_09_04");	//My employers are not exactly pleased about it. To prevent you from making yet another mistake, they have sent me.
 	Info_ClearChoices(DIA_Attila_Hallo);
-	Info_AddChoice(DIA_Attila_Hallo,"Я могу дать тебе золото - много золота.",DIA_Attila_Hallo_Gold);
+	Info_AddChoice(DIA_Attila_Hallo,"I can give you gold ...",DIA_Attila_Hallo_Gold);
 	if(!Npc_HasReadiedWeapon(other))
 	{
-		Info_AddChoice(DIA_Attila_Hallo,"Дай мне хотя бы вынуть свое оружие.",DIA_Attila_Hallo_Attacke);
+		Info_AddChoice(DIA_Attila_Hallo,"Let me at least draw my weapon.",DIA_Attila_Hallo_Attacke);
 	};
 };
 
 func void DIA_Attila_Hallo_Gold()
 {
-	AI_Output(other,self,"DIA_Attila_Hallo_Gold_15_00");	//Я могу дать тебе золото - много золота.
-	AI_Output(self,other,"DIA_Attila_Hallo_Gold_09_01");	//Тщетно. Я не за этим сюда пришел. Единственная цена, которую ты заплатишь - твоя жизнь. И заплатишь ты ее прямо сейчас.
+	AI_Output(other,self,"DIA_Attila_Hallo_Gold_15_00");	//I can give you gold - a lot of gold.
+	AI_Output(self,other,"DIA_Attila_Hallo_Gold_09_01");	//Futile. That's not why I have come. The only price that you will pay is your life. And right now.
 	AI_StopProcessInfos(self);
 	B_Attack(self,other,AR_NONE,1);
 };
 
 func void DIA_Attila_Hallo_Attacke()
 {
-	AI_Output(other,self,"DIA_Attila_Hallo_Attacke_15_00");	//Дай мне хотя бы вынуть свое оружие.
+	AI_Output(other,self,"DIA_Attila_Hallo_Attacke_15_00");	//Let me at least draw my weapon.
 	if(Npc_HasEquippedWeapon(other) || Npc_HasReadiedWeapon(other))
 	{
-		AI_Output(self,other,"DIA_Attila_Hallo_Attacke_09_01");	//Хорошо, приготовься к своей последней битве.
+		AI_Output(self,other,"DIA_Attila_Hallo_Attacke_09_01");	//Good, then prepare for your last battle.
 		AI_StopProcessInfos(self);
 		B_Attack(self,other,AR_NONE,1);
 	}
 	else
 	{
-		AI_Output(self,other,"DIA_Attila_Hallo_Attacke_09_02");	//Да у тебя нет никакого оружия на поясе. У тебя осталось очень мало времени, чужеземец. Смерть уже близко.
+		AI_Output(self,other,"DIA_Attila_Hallo_Attacke_09_02");	//You're not even wearing one on your belt. You don't have much time left, stranger. Your death awaits you.
 		AI_StopProcessInfos(self);
 		B_Attack(self,other,AR_NONE,2);
 	};
@@ -177,13 +177,13 @@ func int DIA_Attila_Willkommen_Condition()
 
 func void DIA_Attila_Willkommen_Info()
 {
-	AI_Output(self,other,"DIA_Attila_Willkommen_09_00");	//Ах, наконец. Я ждал тебя, чужеземец.
+	AI_Output(self,other,"DIA_Attila_Willkommen_09_00");	//Ah - finally. I've been waiting for you, stranger.
 	B_GivePlayerXP(XP_Attila_Friend);
-	AI_Output(other,self,"DIA_Attila_Willkommen_15_01");	//Кто ты и что тебе нужно от меня?
-	AI_Output(self,other,"DIA_Attila_Willkommen_09_02");	//Это неважно. Важно лишь то, что ты делал. Ты оставался лояльным - даже если ты сам не знал об этом.
-	AI_Output(self,other,"DIA_Attila_Willkommen_09_03");	//Некоторые покровители прослышали про твою лояльность. И они дают тебе шанс. Так используй его.
-	AI_Output(other,self,"DIA_Attila_Willkommen_15_04");	//Эй, просто скажи мне кто они.
-	AI_Output(self,other,"DIA_Attila_Willkommen_09_05");	//У меня есть для тебя подарок. А все остальное в твоих руках, чужеземец. (тихо смеется)
+	AI_Output(other,self,"DIA_Attila_Willkommen_15_01");	//Who are you, and what do you want from me?
+	AI_Output(self,other,"DIA_Attila_Willkommen_09_02");	//That isn't important. What is important is what you've done. You have remained loyal - even if you weren't aware of it.
+	AI_Output(self,other,"DIA_Attila_Willkommen_09_03");	//Some benefactors have become aware of your loyalty. And they are offering you a chance. So use it.
+	AI_Output(other,self,"DIA_Attila_Willkommen_15_04");	//Hey, just tell me why you're here.
+	AI_Output(self,other,"DIA_Attila_Willkommen_09_05");	//I have a gift for you. Everything else is up to you, stranger. (laughs quietly)
 	B_GiveInvItems(self,other,ItKe_ThiefGuildKey_MIS,1);
 	Attila_Key = TRUE;
 	self.aivar[AIV_DropDeadAndKill] = FALSE;
@@ -214,8 +214,8 @@ func int DIA_Attila_NachSchluessel_Condition()
 
 func void DIA_Attila_NachSchluessel_Info()
 {
-	AI_Output(self,other,"DIA_Attila_NachSchluessel_09_00");	//Моя задача выполнена - пока.
-	AI_Output(self,other,"DIA_Attila_NachSchluessel_09_01");	//Но кто знает, может, наши пути опять пересекутся...
+	AI_Output(self,other,"DIA_Attila_NachSchluessel_09_00");	//My task is done - for now.
+	AI_Output(self,other,"DIA_Attila_NachSchluessel_09_01");	//But who knows, perhaps our paths will cross again...
 	AI_StopProcessInfos_Pickpocket();
 };
 
@@ -226,7 +226,7 @@ instance DIA_Attila_Wer(C_Info)
 	nr = 1;
 	condition = DIA_Attila_Wer_Condition;
 	information = DIA_Attila_Wer_Info;
-	description = "Кто ты?";
+	description = "Who are you?";
 };
 
 

@@ -16,7 +16,7 @@ instance DIA_Morgahard_HALLO(C_Info)
 	nr = 3;
 	condition = DIA_Morgahard_HALLO_Condition;
 	information = DIA_Morgahard_HALLO_Info;
-	description = "Ты Моргахард.";
+	description = "You are Morgahard.";
 };
 
 
@@ -27,40 +27,40 @@ func int DIA_Morgahard_HALLO_Condition()
 
 func void DIA_Morgahard_HALLO_Info()
 {
-	AI_Output(other,self,"DIA_Morgahard_HALLO_15_00");	//Ты Моргахард.
-	AI_Output(self,other,"DIA_Morgahard_HALLO_07_01");	//Откуда ты знаешь мое имя?
-	AI_Output(other,self,"DIA_Morgahard_HALLO_15_02");	//Тебя ищет судья. Ты сбежал из тюрьмы.
-	AI_Output(other,self,"DIA_Morgahard_HALLO_15_03");	//Что ты сделал такого? Украл его бумажник?
-	AI_Output(self,other,"DIA_Morgahard_HALLO_07_04");	//Не его. Губернатора. По его наводке.
-	AI_Output(self,other,"DIA_Morgahard_HALLO_07_05");	//А после того, как мы напали на губернатора, он не захотел делиться награбленным с нами и посадил нас за решетку.
-	AI_Output(self,other,"DIA_Morgahard_HALLO_07_06");	//Нам не хотелось болтаться на виселице, поэтому мы сбежали.
-	AI_Output(self,other,"DIA_Morgahard_HALLO_07_07");	//Мы думали, что нас здесь не найдут. Но похоже, мы ошибались.
-	B_LogEntry(TOPIC_RichterLakai,"Я нашел Моргахарда, главаря бродяг.");
+	AI_Output(other,self,"DIA_Morgahard_HALLO_15_00");	//You are Morgahard.
+	AI_Output(self,other,"DIA_Morgahard_HALLO_07_01");	//How come you know my name?
+	AI_Output(other,self,"DIA_Morgahard_HALLO_15_02");	//The judge is looking for you. You fled from his jail.
+	AI_Output(other,self,"DIA_Morgahard_HALLO_15_03");	//What did you do, then? Steal his wallet?
+	AI_Output(self,other,"DIA_Morgahard_HALLO_07_04");	//Not his. The governor's. And on his behalf, too.
+	AI_Output(self,other,"DIA_Morgahard_HALLO_07_05");	//After we attacked the governor, he didn't want to share the booty with us and had us arrested.
+	AI_Output(self,other,"DIA_Morgahard_HALLO_07_06");	//We didn't want to wind up on the gallows, so we fled.
+	AI_Output(self,other,"DIA_Morgahard_HALLO_07_07");	//We thought they'd never catch us that way. That seems to have been a mistake.
+	B_LogEntry(TOPIC_RichterLakai,"Morgahard gave me the judge's assignment. This piece of paper definitely proves that the judge had Governor Larius robbed. I think this is just the kind of thing Lee wanted me to find.");
 	SCFoundMorgahard = TRUE;
 	B_GivePlayerXP(XP_FoundMorgahard);
 	Info_ClearChoices(DIA_Morgahard_HALLO);
-	Info_AddChoice(DIA_Morgahard_HALLO,"Хватит хныкать. Доставай свое оружие. Мы положим этому конец.",DIA_Morgahard_HALLO_attack);
-	Info_AddChoice(DIA_Morgahard_HALLO,"Что мы можем сделать с судьей?",DIA_Morgahard_HALLO_richter);
-	Info_AddChoice(DIA_Morgahard_HALLO,"Судья приказал мне убить тебя.",DIA_Morgahard_HALLO_tot);
+	Info_AddChoice(DIA_Morgahard_HALLO,"Stop whining and draw your weapon.",DIA_Morgahard_HALLO_attack);
+	Info_AddChoice(DIA_Morgahard_HALLO,"What can we do against the judge?",DIA_Morgahard_HALLO_richter);
+	Info_AddChoice(DIA_Morgahard_HALLO,"The judge ordered me to kill you.",DIA_Morgahard_HALLO_tot);
 };
 
 func void DIA_Morgahard_HALLO_tot()
 {
-	AI_Output(other,self,"DIA_Morgahard_HALLO_tot_15_00");	//Судья приказал мне убить тебя.
-	AI_Output(self,other,"DIA_Morgahard_HALLO_tot_07_01");	//Да, конечно. За этим ты и пришел, да?
+	AI_Output(other,self,"DIA_Morgahard_HALLO_tot_15_00");	//The judge ordered me to kill you.
+	AI_Output(self,other,"DIA_Morgahard_HALLO_tot_07_01");	//Yeah, sure. That's why you're here, isn't it?
 };
 
 func void DIA_Morgahard_HALLO_richter()
 {
-	AI_Output(other,self,"DIA_Morgahard_HALLO_richter_15_00");	//Что мы можем сделать с судьей?
-	AI_Output(self,other,"DIA_Morgahard_HALLO_richter_07_01");	//Ничего. Он засел в верхнем квартале города как паук в паутине. Неприкосновенный.
-	AI_Output(other,self,"DIA_Morgahard_HALLO_richter_15_02");	//Я бы так не сказал. Нам нужно доказательство его вины в деле губернатора.
-	AI_Output(self,other,"DIA_Morgahard_HALLO_richter_07_03");	//Доказательство, говоришь? У меня есть оно. Но кто послушает беглого преступника?
-	AI_Output(other,self,"DIA_Morgahard_HALLO_richter_15_04");	//Дай мне это доказательство, и я позабочусь, чтобы за вами больше никто не охотился.
-	AI_Output(self,other,"DIA_Morgahard_HALLO_richter_07_05");	//Ты уверен? Хорошо. Вот, возьми это письмо. Оно подписано судьей.
+	AI_Output(other,self,"DIA_Morgahard_HALLO_richter_15_00");	//What can we do against the judge?
+	AI_Output(self,other,"DIA_Morgahard_HALLO_richter_07_01");	//Nothing at all. He sits up there in the upper end of town like a spider in its web, untouchable.
+	AI_Output(other,self,"DIA_Morgahard_HALLO_richter_15_02");	//I wouldn't say that. We'd only need some proof of his guilt in the matter concerning the governor.
+	AI_Output(self,other,"DIA_Morgahard_HALLO_richter_07_03");	//Proof, you say? I have that. But who would listen to a convicted criminal?
+	AI_Output(other,self,"DIA_Morgahard_HALLO_richter_15_04");	//Give me your proof, and I'll see to it that no one will hunt you again.
+	AI_Output(self,other,"DIA_Morgahard_HALLO_richter_07_05");	//Are you sure? All right. Here, take this letter. It bears the judge's signature.
 	B_GiveInvItems(self,other,ItWr_RichterKomproBrief_MIS,1);
-	AI_Output(self,other,"DIA_Morgahard_HALLO_richter_07_06");	//Если это и не снимет с меня вину, оно позволит доказать, что судья был соучастником в этом деле.
-	B_LogEntry(TOPIC_RichterLakai,"Моргахард передал мне бумагу с приказом судьи. Этот клочок бумаги доказывает, что судья ограбил губернатора Лариуса. Я думаю, это именно то, что хотел найти Ли.");
+	AI_Output(self,other,"DIA_Morgahard_HALLO_richter_07_06");	//Even if it doesn't change my guilt, it should be enough to confirm that he was an accomplice in the business.
+	B_LogEntry(TOPIC_RichterLakai,"Morgahard gave me the judge's assignment. This piece of paper definitely proves that the judge had Governor Larius robbed. I think this is just the kind of thing Lee wanted me to find.");
 	AI_StopProcessInfos(self);
 };
 
@@ -69,8 +69,8 @@ var int MorgahardSucked;
 
 func void DIA_Morgahard_HALLO_attack()
 {
-	AI_Output(other,self,"DIA_Morgahard_HALLO_attack_15_00");	//Хватит хныкать. Доставай свое оружие. Мы положим этому конец.
-	AI_Output(self,other,"DIA_Morgahard_HALLO_attack_07_01");	//Отлично. Мне все равно нечего терять.
+	AI_Output(other,self,"DIA_Morgahard_HALLO_attack_15_00");	//Stop whining and draw your weapon. We'll put an end to this now.
+	AI_Output(self,other,"DIA_Morgahard_HALLO_attack_07_01");	//Suits me fine. I've got nothing left to lose anyway.
 	MorgahardSucked = TRUE;
 	AI_StopProcessInfos(self);
 	B_Attack(self,other,AR_SuddenEnemyInferno,1);
@@ -98,7 +98,7 @@ func int DIA_Morgahard_Perm_Condition()
 
 func void DIA_Morgahard_Perm_Info()
 {
-	AI_Output(self,other,"DIA_Morgahard_Perm_07_00");	//А этот подлец судья... Я еще увижу его болтающимся на виселице.
+	AI_Output(self,other,"DIA_Morgahard_Perm_07_00");	//That swine of a judge - I'll see him swing some day.
 	AI_StopProcessInfos_Pickpocket();
 };
 
@@ -124,7 +124,7 @@ func int DIA_Morgahard_Perm2_Condition()
 
 func void DIA_Morgahard_Perm2_Info()
 {
-	AI_Output(self,other,"DIA_Morgahard_Perm2_07_00");	//Почему бы тебе просто не исчезнуть?
+	AI_Output(self,other,"DIA_Morgahard_Perm2_07_00");	//Why don't you just disappear?
 	AI_StopProcessInfos_Pickpocket();
 };
 

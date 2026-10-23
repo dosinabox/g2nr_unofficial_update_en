@@ -35,14 +35,14 @@ func void DIA_Joe_Hallo_Info()
 		AI_Standup(self);
 		B_TurnToNpc(self,other);
 	};
-	AI_Output(self,other,"DIA_Joe_Hallo_10_00");	//Эй, спасибо, парень. Действительно, огромное спасибо. Я уж думал, мне никогда не выбраться отсюда...
+	AI_Output(self,other,"DIA_Joe_Hallo_10_00");	//Hey, thanks, man, I mean, thank you, really. There I was thinking I'd never get out of here...
 	TOPIC_END_Joe = TRUE;
 	B_GivePlayerXP(XP_Ambient * 4);
-	AI_Output(other,self,"DIA_Joe_Hallo_15_01");	//Что ты делаешь ЗДЕСЬ?
-	AI_Output(self,other,"DIA_Joe_Hallo_10_02");	//Я оказался взаперти. Дверь была открыта, и я хотел просто пошарить там - но как только я зашел внутрь, пришел стражник и запер эту чертову дверь.
-	AI_Output(self,other,"DIA_Joe_Hallo_10_03");	//Я попал в дурацкое положение - и был бы очень благодарен, если бы все это осталось между нами.
-	AI_Output(other,self,"DIA_Joe_Hallo_15_04");	//Понимаю. Да уж, тут действительно нечем гордиться.
-	AI_Output(self,other,"DIA_Joe_Hallo_10_05");	//Я сейчас был бы не прочь что-нибудь выпить.
+	AI_Output(other,self,"DIA_Joe_Hallo_15_01");	//What are you doing HERE?
+	AI_Output(self,other,"DIA_Joe_Hallo_10_02");	//I got locked in. The door was open and all I wanted was to have a little looksee - but as soon as I was inside, the watch came and locked the damn door.
+	AI_Output(self,other,"DIA_Joe_Hallo_10_03");	//This is somewhat embarrassing - I'd be very grateful if it could remain just between you and me.
+	AI_Output(other,self,"DIA_Joe_Hallo_15_04");	//I understand, that wasn't exactly something to be proud of.
+	AI_Output(self,other,"DIA_Joe_Hallo_10_05");	//I think I need a drink now.
 	AI_StopProcessInfos(self);
 	Npc_ExchangeRoutine(self,"START");
 };
@@ -55,7 +55,7 @@ instance DIA_Joe_Perm(C_Info)
 	condition = DIA_Joe_Perm_Condition;
 	information = DIA_Joe_Perm_Info;
 	permanent = TRUE;
-	description = "Все в порядке?";
+	description = "Everything all right?";
 };
 
 
@@ -69,8 +69,8 @@ func int DIA_Joe_Perm_Condition()
 
 func void DIA_Joe_Perm_Info()
 {
-	AI_Output(other,self,"DIA_Joe_Perm_15_00");	//Все в порядке?
-	AI_Output(self,other,"DIA_Joe_Perm_10_01");	//Спасибо, что освободил меня.
+	AI_Output(other,self,"DIA_Joe_Perm_15_00");	//Everything all right?
+	AI_Output(self,other,"DIA_Joe_Perm_10_01");	//Thanks for setting me free.
 	AI_StopProcessInfos(self);
 };
 
@@ -96,8 +96,8 @@ func int DIA_Joe_Sign_Condition()
 func void DIA_Joe_Sign_Info()
 {
 	AI_PlayAni(other,"T_YES");
-	AI_Output(self,other,"DIA_Joe_Sign_10_00");	//Эй, привет - у нас есть общие друзья. И я хотел бы выразить свою благодарность за спасение.
-	AI_Output(self,other,"DIA_Joe_Sign_10_01");	//Вот, возьми эти отмычки - я уверен, они пригодятся тебе.
+	AI_Output(self,other,"DIA_Joe_Sign_10_00");	//Hey, what do you know - we have mutual friends. In that case, let me express my gratitude for being rescued.
+	AI_Output(self,other,"DIA_Joe_Sign_10_01");	//Here, take these lock picks - I'm sure you'll find them useful.
 	AI_WaitTillEnd(other,self);
 	B_GiveInvItems(self,other,ItKe_Lockpick,5);
 	AI_StopProcessInfos(self);

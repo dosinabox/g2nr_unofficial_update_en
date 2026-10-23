@@ -17,9 +17,9 @@ func void B_LaresTellAboutKDW1()
 {
 	if(LaresToldAboutKDW1 == FALSE)
 	{
-		AI_Output(self,other,"DIA_Addon_Lares_ArrivedPortalInter1_teil2_09_00");	//Мы, ребята из бывшего Нового Лагеря, сохранили хорошие отношения с магами Воды.
-		AI_Output(self,other,"DIA_Addon_Lares_ArrivedPortalInter1_teil2_09_01");	//Даже Ли готов защищать магов Воды от любой опасности, если только это будет в его силах.
-		AI_Output(self,other,"DIA_Addon_Lares_ArrivedPortalInter1_teil2_09_02");	//Чтобы поддерживать связь с магами, я практически постоянно нахожусь в городе, работая вместе с Ватрасом.
+		AI_Output(self,other,"DIA_Addon_Lares_ArrivedPortalInter1_teil2_09_00");	//We lads from the former New Camp still have good relations with the Water Mages.
+		AI_Output(self,other,"DIA_Addon_Lares_ArrivedPortalInter1_teil2_09_01");	//Even Lee will still protect the Water Mages against any danger today if it is within his power.
+		AI_Output(self,other,"DIA_Addon_Lares_ArrivedPortalInter1_teil2_09_02");	//To keep up the contact with the Water Mages, I'm in town most of the time, working together with Vatras.
 		LaresToldAboutKDW1 = TRUE;
 	};
 };
@@ -28,35 +28,35 @@ func void B_LaresTellAboutKDW2()
 {
 	if(LaresToldAboutKDW2 == FALSE)
 	{
-		AI_Output(self,other,"DIA_Addon_Lares_ArrivedPortalInter2_09_00");	//Маги Воды полностью погружены в работу. Они уже несколько недель раскапывают какие-то руины на северо-востоке. Никто не знает, что они пытаются там найти.
-		AI_Output(self,other,"DIA_Addon_Lares_ArrivedPortalInter2_09_01");	//Все началось с землетрясений, таких, какие бывали в худшие дни Барьера.
-		AI_Output(self,other,"DIA_Addon_Lares_ArrivedPortalInter2_09_02");	//Из-под земли появились ужасные каменные создания, убивающие каждого, кто подходил к ним ближе, чем на тридцать метров.
-		AI_Output(self,other,"DIA_Addon_Lares_ArrivedPortalInter2_09_03");	//Маги Воды взяли ситуацию в свои руки и уничтожили монстров. А теперь они проводят раскопки, пытаясь найти объяснение этим странным событиям.
-		AI_Output(self,other,"DIA_Addon_Lares_ArrivedPortalInter2_09_04");	//Но ты скоро сам все увидишь.
+		AI_Output(self,other,"DIA_Addon_Lares_ArrivedPortalInter2_09_00");	//The Water Mages are all beside themselves. They've been digging at an excavation site in the north-east for weeks. It's anybody's guess what they're trying to find there.
+		AI_Output(self,other,"DIA_Addon_Lares_ArrivedPortalInter2_09_01");	//It all started when the earth began trembling like it did in the worst times of the Barrier.
+		AI_Output(self,other,"DIA_Addon_Lares_ArrivedPortalInter2_09_02");	//Horrible stone creatures emerged from the ground, slaying everyone who went within 100 feet of them.
+		AI_Output(self,other,"DIA_Addon_Lares_ArrivedPortalInter2_09_03");	//The Water Mages took the matter in hand and destroyed those hostile invaders. And now they're digging down there, searching for an explanation for these strange events.
+		AI_Output(self,other,"DIA_Addon_Lares_ArrivedPortalInter2_09_04");	//But you will soon see for yourself.
 		Log_CreateTopic(TOPIC_Addon_KDW,LOG_MISSION);
 		Log_SetTopicStatus(TOPIC_Addon_KDW,LOG_RUNNING);
-		B_LogEntry(TOPIC_Addon_KDW,"Ларес рассказал мне о раскопках магов Воды. Маги занимаются расследованием необычных событий, происходящих в последнее время - странных землетрясений и появления из-под земли загадочных каменных существ.");
+		B_LogEntry(TOPIC_Addon_KDW,"Lares handed me this ornament. He wants me to give it to Saturas the Water Mage.");
 		LaresToldAboutKDW2 = TRUE;
 	};
 };
 
 func void B_SCForgotSaturas()
 {
-	AI_Output(other,self,"DIA_Addon_Lares_ArrivedPortalInter1_wer_15_00");	//Сатурас? Кто это такой?
-	AI_Output(self,other,"DIA_Addon_Lares_ArrivedPortalInter1_wer_09_01");	//Он был главным у магов Воды в Новом Лагере в Долине Рудников, когда Барьер еще не был разрушен.
-	AI_Output(self,other,"DIA_Addon_Lares_ArrivedPortalInter1_wer_09_02");	//Мы с Ли тогда заключили с магами Воды союз.
+	AI_Output(other,self,"DIA_Addon_Lares_ArrivedPortalInter1_wer_15_00");	//Saturas? Who is that?
+	AI_Output(self,other,"DIA_Addon_Lares_ArrivedPortalInter1_wer_09_01");	//He was the head of the Water Mages in the New Camp, back in the Valley of Mines when the Barrier was still around us all.
+	AI_Output(self,other,"DIA_Addon_Lares_ArrivedPortalInter1_wer_09_02");	//Lee and I had made a pact with the Water Mages back then. Together, we were strong enough to hold up against the Old Camp.
 };
 
 func void B_SCRememberSaturas()
 {
-	AI_Output(other,self,"DIA_Addon_Lares_ArrivedPortalInter1_ja_15_00");	//Конечно. Он был предводителем магов Воды в Новом Лагере.
+	AI_Output(other,self,"DIA_Addon_Lares_ArrivedPortalInter1_ja_15_00");	//Certainly. He was the leader of the Water Mages in the New Camp.
 };
 
 func void DIA_Addon_Lares_Patch_WhereTo()
 {
 	B_LaresTellAboutKDW1();
 	B_LaresTellAboutKDW2();
-	AI_Output(self,other,"DIA_Addon_Lares_ArrivedPortal_09_04");	//Да, и еще одно. Не стоит бродить по округе с этим орнаментом. Сразу же отправляйся к Сатурасу.
+	AI_Output(self,other,"DIA_Addon_Lares_ArrivedPortal_09_04");	//And one more thing: Don't even think about strolling around for long with this ornament. Go DIRECTLY to Saturas.
 	B_GiveInvItems(self,other,ItMi_Ornament_Addon_Vatras,1);
 };
 
@@ -66,7 +66,7 @@ instance DIA_Addon_Lares_Patch(C_Info)
 	nr = 99;
 	condition = DIA_Addon_Lares_Patch_Condition;
 	information = DIA_Addon_Lares_Patch_Info;
-	description = "Я могу отнести орнамент!";
+	description = "I can take the ornament there for you!";
 };
 
 
@@ -83,13 +83,13 @@ func int DIA_Addon_Lares_Patch_Condition()
 
 func void DIA_Addon_Lares_Patch_Info()
 {
-	AI_Output(other,self,"DIA_Addon_Lares_OrnamentBringJob_15_00");	//Я могу отнести орнамент!
-	AI_Output(self,other,"DIA_Addon_Lares_ArrivedPortalInter1_09_01");	//Орнамент, который ты мне отдал, нужно отнести Сатурасу. Ты же помнишь Сатураса, не так ли?
+	AI_Output(other,self,"DIA_Addon_Lares_OrnamentBringJob_15_00");	//I can take the ornament there for you!
+	AI_Output(self,other,"DIA_Addon_Lares_ArrivedPortalInter1_09_01");	//We are now going to take this ornament that you brought me back to Saturas. You remember Saturas, don't you?
 	if(LaresToldAboutKDW1 == FALSE)
 	{
 		Info_ClearChoices(DIA_Addon_Lares_Patch);
-		Info_AddChoice(DIA_Addon_Lares_Patch,"Конечно.",DIA_Addon_Lares_Patch_ja);
-		Info_AddChoice(DIA_Addon_Lares_Patch,"Сатурас? Кто это такой?",DIA_Addon_Lares_Patch_wer);
+		Info_AddChoice(DIA_Addon_Lares_Patch,"Sure.",DIA_Addon_Lares_Patch_ja);
+		Info_AddChoice(DIA_Addon_Lares_Patch,"Saturas? Who is that?",DIA_Addon_Lares_Patch_wer);
 	}
 	else
 	{
@@ -133,24 +133,24 @@ func int DIA_Addon_Lares_HaltsMaul_Condition()
 
 func void DIA_Addon_Lares_HaltsMaul_Info()
 {
-	AI_Output(self,other,"DIA_Addon_Lares_HaltsMaul_09_01");	//Увидимся позже, в гавани.
+	AI_Output(self,other,"DIA_Addon_Lares_HaltsMaul_09_01");	//I'll see you later, down at the harbor.
 	AI_StopProcessInfos(self);
 };
 
 
 func void B_Lares_Comment_MIL()
 {
-	AI_Output(self,other,"DIA_Lares_OtherGuild_09_01");	//(смеется) Со смеху помереть можно - бывший каторжник в ополчении...
+	AI_Output(self,other,"DIA_Lares_OtherGuild_09_01");	//(laughs) I'm gonna laugh myself sick - a former convict in the militia...
 };
 
 func void B_Lares_Comment_PAL()
 {
-	AI_Output(self,other,"DIA_Lares_OtherGuild_09_02");	//Так, теперь ты один из паладинов короля!
+	AI_Output(self,other,"DIA_Lares_OtherGuild_09_02");	//So now you're one of the King's paladins!
 };
 
 func void B_Lares_Comment_SLD()
 {
-	AI_Output(self,other,"DIA_Addon_Lares_OtherGuild_09_00");	//Я слышал, тебя приняли в ряды наемников Ли?
+	AI_Output(self,other,"DIA_Addon_Lares_OtherGuild_09_00");	//I heard that you have been accepted to join Lee.
 };
 
 instance DIA_Lares_HALLO(C_Info)
@@ -173,7 +173,7 @@ func int DIA_Lares_HALLO_Condition()
 
 func void DIA_Lares_HALLO_Info()
 {
-	AI_Output(self,other,"DIA_Lares_HALLO_09_00");	//Я, должно быть, сошел с ума! Что ты делаешь здесь?
+	AI_Output(self,other,"DIA_Lares_HALLO_09_00");	//I must be crazy, what are you doing here?
 	if(CityPassGranted == FALSE)
 	{
 		B_GivePlayerXP(500);
@@ -182,8 +182,8 @@ func void DIA_Lares_HALLO_Info()
 	{
 		if((CityPassGranted == FALSE) && (B_GetLaresLocation() == LOC_NW_CITY))
 		{
-			AI_Output(self,other,"DIA_Lares_HALLO_09_01");	//Ты что, ПРИПЛЫЛ сюда?
-			AI_Output(self,other,"DIA_Lares_HALLO_09_02");	//(смеется) Это единственный способ миновать стражу у городских ворот.
+			AI_Output(self,other,"DIA_Lares_HALLO_09_01");	//Did you SWIM here?
+			AI_Output(self,other,"DIA_Lares_HALLO_09_02");	//(laughs) That's one way to get past the guards at the city gate.
 		};
 		Lares_FirstMetAsGuildless = TRUE;
 	}
@@ -197,59 +197,59 @@ func void DIA_Lares_HALLO_Info()
 	}
 	else if((other.guild == GIL_NOV) || (other.guild == GIL_KDF))
 	{
-		AI_Output(self,other,"DIA_Lares_OtherGuild_09_06_add");	//Я слышал, ты поступил в монастырь.
+		AI_Output(self,other,"DIA_Lares_OtherGuild_09_06_add");	//I heard you entered the monastery.
 	}
 	else if(other.guild == GIL_SLD)
 	{
 		B_Lares_Comment_SLD();
 	};
 	Info_ClearChoices(DIA_Lares_HALLO);
-	Info_AddChoice(DIA_Lares_HALLO,"Мы уже встречались раньше?",DIA_Lares_HALLO_NO);
-	Info_AddChoice(DIA_Lares_HALLO,"Эй, Ларес, старый пройдоха! А как ты попал сюда?",DIA_Lares_HALLO_YES);
+	Info_AddChoice(DIA_Lares_HALLO,"Have we met before?",DIA_Lares_HALLO_NO);
+	Info_AddChoice(DIA_Lares_HALLO,"Hey, Lares, you old scoundrel...",DIA_Lares_HALLO_YES);
 };
 
 func void DIA_Lares_HALLO_NO()
 {
-	AI_Output(other,self,"DIA_Lares_HALLO_NO_15_00");	//Мы уже встречались раньше?
-	AI_Output(self,other,"DIA_Lares_HALLO_NO_09_01");	//Парень, ты что, не помнишь меня? Мы были вместе в Новом Лагере.
-	AI_Output(self,other,"DIA_Lares_HALLO_NO_09_02");	//Не говоря уже о шахте... Эй, мы знатно повеселились там. Ты помнишь Ли?
+	AI_Output(other,self,"DIA_Lares_HALLO_NO_15_00");	//Have we met before?
+	AI_Output(self,other,"DIA_Lares_HALLO_NO_09_01");	//Man, don't you remember me? I used to hang around in the New Camp.
+	AI_Output(self,other,"DIA_Lares_HALLO_NO_09_02");	//The list for the mine... Man, we had a lot of fun. Do you remember Lee?
 	Info_ClearChoices(DIA_Lares_HALLO);
-	Info_AddChoice(DIA_Lares_HALLO,"Конечно же, я помню Ли!",DIA_Lares_HALLO_LEE);
-	Info_AddChoice(DIA_Lares_HALLO,"Ли?",DIA_Lares_HALLO_NOIDEA);
+	Info_AddChoice(DIA_Lares_HALLO,"Of course I remember Lee!",DIA_Lares_HALLO_LEE);
+	Info_AddChoice(DIA_Lares_HALLO,"Lee ...?",DIA_Lares_HALLO_NOIDEA);
 };
 
 func void DIA_Lares_HALLO_YES()
 {
-	AI_Output(other,self,"DIA_Lares_HALLO_YES_15_00");	//Эй, Ларес, старый пройдоха! А как ты попал сюда?
-	AI_Output(self,other,"DIA_Lares_HALLO_YES_09_01");	//Я смог выбраться из Долины Рудников вместе с Ли и другими парнями.
-	AI_Output(self,other,"DIA_Lares_HALLO_YES_09_02");	//Ты ведь помнишь Ли?
+	AI_Output(other,self,"DIA_Lares_HALLO_YES_15_00");	//Hey, Lares, you old scoundrel, how did you get here?
+	AI_Output(self,other,"DIA_Lares_HALLO_YES_09_01");	//I was able to escape the Valley of Mines just in time, together with Lee and some of the other boys.
+	AI_Output(self,other,"DIA_Lares_HALLO_YES_09_02");	//You remember Lee, don't you?
 	Info_ClearChoices(DIA_Lares_HALLO);
-	Info_AddChoice(DIA_Lares_HALLO,"Конечно же, я помню Ли!",DIA_Lares_HALLO_LEE);
-	Info_AddChoice(DIA_Lares_HALLO,"Ли?",DIA_Lares_HALLO_NOIDEA);
+	Info_AddChoice(DIA_Lares_HALLO,"Of course I remember Lee!",DIA_Lares_HALLO_LEE);
+	Info_AddChoice(DIA_Lares_HALLO,"Lee ...?",DIA_Lares_HALLO_NOIDEA);
 };
 
 func void B_Lares_AboutLee()
 {
-	AI_Output(self,other,"B_Lares_AboutLee_09_00");	//Я выбрался из колонии вместе с ним. Сразу после того, как Барьер был уничтожен.
+	AI_Output(self,other,"B_Lares_AboutLee_09_00");	//I got out of the colony with him then. Just after the Barrier was destroyed.
 	if((other.guild != GIL_SLD) && (other.guild != GIL_DJG))
 	{
-		AI_Output(self,other,"B_Lares_AboutLee_09_01");	//Он и его парни сейчас на ферме лендлорда Онара.
-		AI_Output(self,other,"B_Lares_AboutLee_09_02");	//Он договорился с этим фермером. Ли с парнями защищает ферму, а Онар кормит их за это.
+		AI_Output(self,other,"B_Lares_AboutLee_09_01");	//He and his boys are now on the farm of Onar the landowner.
+		AI_Output(self,other,"B_Lares_AboutLee_09_02");	//He made a deal with the farmer. He and his boys defend the farm, and Onar feeds them in return.
 	};
-	AI_Output(self,other,"DIA_Lares_WhyInCity_09_03");	//А зачем ТЫ пришел в город?
+	AI_Output(self,other,"DIA_Lares_WhyInCity_09_03");	//Why did YOU come to the city?
 };
 
 func void DIA_Lares_HALLO_LEE()
 {
-	AI_Output(other,self,"DIA_Lares_HALLO_LEE_15_00");	//Конечно же, я помню Ли!
+	AI_Output(other,self,"DIA_Lares_HALLO_LEE_15_00");	//Of course I remember Lee!
 	B_Lares_AboutLee();
 	Info_ClearChoices(DIA_Lares_HALLO);
 };
 
 func void DIA_Lares_HALLO_NOIDEA()
 {
-	AI_Output(other,self,"DIA_Lares_HALLO_NOIDEA_15_00");	//Ли?
-	AI_Output(self,other,"DIA_Lares_HALLO_NOIDEA_09_01");	//Тебе, похоже, многое пришлось пережить. Ли был предводителем наемников в Новом Лагере.
+	AI_Output(other,self,"DIA_Lares_HALLO_NOIDEA_15_00");	//Lee ...?
+	AI_Output(self,other,"DIA_Lares_HALLO_NOIDEA_09_01");	//You've been through a lot, huh? Lee was the leader of the mercenaries in the New Camp.
 	B_Lares_AboutLee();
 	Info_ClearChoices(DIA_Lares_HALLO);
 };
@@ -261,7 +261,7 @@ instance DIA_Lares_AboutGorn(C_Info)
 	nr = 98;
 	condition = DIA_Lares_AboutGorn_Condition;
 	information = DIA_Lares_AboutGorn_Info;
-	description = "Горн сказал тебе обо мне? Что произошло с ним?";
+	description = "Gorn told you about me? What happend to him?";
 };
 
 
@@ -275,8 +275,8 @@ func int DIA_Lares_AboutGorn_Condition()
 
 func void DIA_Lares_AboutGorn_Info()
 {
-	AI_Output(other,self,"DIA_Lee_AboutGorn_15_00");	//Горн сказал тебе обо мне? Что произошло с ним?
-	AI_Output(self,other,"DIA_Dexter_Wo_09_01");	//Я думаю, он где-то в Долине Рудников.
+	AI_Output(other,self,"DIA_Lee_AboutGorn_15_00");	//Gorn told you about me? What happend to him?
+	AI_Output(self,other,"DIA_Dexter_Wo_09_01");	//I think he's somewhere in the Valley of Mines.
 };
 
 
@@ -286,7 +286,7 @@ instance DIA_Addon_Lares_Vatras(C_Info)
 	nr = 1;
 	condition = DIA_Addon_Lares_Vatras_Condition;
 	information = DIA_Addon_Lares_Vatras_Info;
-	description = "Меня послал Ватрас. Он сказал, что если мне понадобится помощь, я могу обратиться к тебе.";
+	description = "Vatras sent me.";
 };
 
 
@@ -300,10 +300,10 @@ func int DIA_Addon_Lares_Vatras_Condition()
 
 func void DIA_Addon_Lares_Vatras_Info()
 {
-	AI_Output(other,self,"DIA_Addon_Lares_Vatras_15_00");	//Меня послал Ватрас. Он сказал, что если мне понадобится помощь, я могу обратиться к тебе.
-	AI_Output(self,other,"DIA_Addon_Lares_Vatras_09_01");	//(удивленно) Итак, ты уже повидался с Ватрасом. Должно быть, ты произвел на него впечатление.
-	AI_Output(self,other,"DIA_Addon_Lares_Vatras_09_02");	//Иначе он не назвал бы тебе мое имя. Особенно сейчас, когда повсюду пропадают люди.
-	AI_Output(self,other,"DIA_Addon_Lares_Vatras_09_03");	//Итак, что тебе нужно?
+	AI_Output(other,self,"DIA_Addon_Lares_Vatras_15_00");	//Vatras sent me. He told me to come to you when I needed help.
+	AI_Output(self,other,"DIA_Addon_Lares_Vatras_09_01");	//(astonished) So you've already been to see Vatras. You must have made a lasting impression on him.
+	AI_Output(self,other,"DIA_Addon_Lares_Vatras_09_02");	//Otherwise he certainly wouldn't have volunteered my name. Especially not since the matter with those missing people still hasn't been resolved.
+	AI_Output(self,other,"DIA_Addon_Lares_Vatras_09_03");	//Tell me what you need.
 	Lares_RangerHelp = TRUE;
 	if(GregLocation == Greg_Farm1)
 	{
@@ -321,7 +321,7 @@ instance DIA_Addon_Lares_WhatAreYouGuys(C_Info)
 	nr = 6;
 	condition = DIA_Addon_Lares_WhatAreYouGuys_Condition;
 	information = DIA_Addon_Lares_WhatAreYouGuys_Info;
-	description = "Что у вас за дела с Ватрасом?";
+	description = "So what's your business with Vatras?";
 };
 
 
@@ -335,17 +335,17 @@ func int DIA_Addon_Lares_WhatAreYouGuys_Condition()
 
 func void DIA_Addon_Lares_WhatAreYouGuys_Info()
 {
-	AI_Output(other,self,"DIA_Addon_Lares_WhatAreYouGuys_15_00");	//Что у вас за дела с Ватрасом?
-	AI_Output(self,other,"DIA_Addon_Lares_WhatAreYouGuys_09_01");	//Я заключил с магами Воды небольшое соглашение. Понимаешь?
-	AI_Output(other,self,"DIA_Addon_Lares_WhatAreYouGuys_15_02");	//Что за соглашение?
-	AI_Output(self,other,"DIA_Addon_Lares_WhatAreYouGuys_09_03");	//Мы на них работаем, а они заботятся о том, чтобы из-за нашего прошлого в колонии у нас не было проблем.
-	AI_Output(other,self,"DIA_Addon_Lares_WhatAreYouGuys_15_04");	//Ты говоришь о 'Кольце Воды'?
-	AI_Output(self,other,"DIA_Addon_Lares_WhatAreYouGuys_09_05");	//Ты слышал о нем?
-	AI_Output(other,self,"DIA_Addon_Lares_WhatAreYouGuys_15_06");	//Да, мне сказал Ватрас.
-	AI_Output(self,other,"DIA_Addon_Lares_WhatAreYouGuys_09_07");	//Что ж, ты сам ответил на свой вопрос.
+	AI_Output(other,self,"DIA_Addon_Lares_WhatAreYouGuys_15_00");	//So what's your business with Vatras?
+	AI_Output(self,other,"DIA_Addon_Lares_WhatAreYouGuys_09_01");	//I've got this little agreement with the Water Mages, you see.
+	AI_Output(other,self,"DIA_Addon_Lares_WhatAreYouGuys_15_02");	//What kind of an agreement?
+	AI_Output(self,other,"DIA_Addon_Lares_WhatAreYouGuys_09_03");	//We work for them, and they see to it that our past in the penal colony doesn't get us into trouble.
+	AI_Output(other,self,"DIA_Addon_Lares_WhatAreYouGuys_15_04");	//You're talking about the 'Ring of Water'?
+	AI_Output(self,other,"DIA_Addon_Lares_WhatAreYouGuys_09_05");	//You've heard of it?
+	AI_Output(other,self,"DIA_Addon_Lares_WhatAreYouGuys_15_06");	//Vatras told me about it.
+	AI_Output(self,other,"DIA_Addon_Lares_WhatAreYouGuys_09_07");	//You might have mentioned that right away.
 	Log_CreateTopic(TOPIC_Addon_RingOfWater,LOG_MISSION);
 	Log_SetTopicStatus(TOPIC_Addon_RingOfWater,LOG_RUNNING);
-	B_LogEntry(TOPIC_Addon_RingOfWater,"Ларес принадлежит к 'Кольцу Воды'.");
+	B_LogEntry(TOPIC_Addon_RingOfWater,"I was given my armor during the secret meeting in Orlan's tavern. Now I am supposed to go see Vatras who will set me my first task as a member of the 'Ring'.");
 };
 
 
@@ -355,7 +355,7 @@ instance DIA_Addon_Lares_Ranger(C_Info)
 	nr = 5;
 	condition = DIA_Addon_Lares_Ranger_Condition;
 	information = DIA_Addon_Lares_Ranger_Info;
-	description = "Расскажи мне о 'Кольце Воды'.";
+	description = "Tell me more about the 'Ring of Water'.";
 };
 
 
@@ -369,14 +369,14 @@ func int DIA_Addon_Lares_Ranger_Condition()
 
 func void DIA_Addon_Lares_Ranger_Info()
 {
-	AI_Output(other,self,"DIA_Addon_Lares_Ranger_15_00");	//Расскажи мне о 'Кольце Воды'.
-	AI_Output(self,other,"DIA_Addon_Lares_Ranger_09_01");	//Кольцо для магов Воды - то же самое, что паладины для магов Огня.
-	AI_Output(self,other,"DIA_Addon_Lares_Ranger_09_02");	//Но в отличие от паладинов, мы действуем тайно.
-	AI_Output(self,other,"DIA_Addon_Lares_Ranger_09_03");	//Кольцо - это могучее оружие в битвах с силами Зла, угрожающими Хоринису.
-	AI_Output(self,other,"DIA_Addon_Lares_Ranger_09_04");	//Но сила Кольца основывается на том, что имена его членов хранятся в тайне.
-	AI_Output(self,other,"DIA_Addon_Lares_Ranger_09_05");	//Поэтому помалкивай об этом!
-	AI_Output(other,self,"DIA_Addon_Lares_Ranger_15_06");	//Конечно.
-	B_LogEntry(TOPIC_Addon_RingOfWater,"Члены общества Кольца для магов Воды - все равно, что паладины для магов Огня. Но братство действует тайно. Его члены не выдают себя, и никто не знает его истинную силу.");
+	AI_Output(other,self,"DIA_Addon_Lares_Ranger_15_00");	//Tell me more about the 'Ring of Water'.
+	AI_Output(self,other,"DIA_Addon_Lares_Ranger_09_01");	//The 'Ring' is to the Water Mages what the paladins are to the Fire Magicians.
+	AI_Output(self,other,"DIA_Addon_Lares_Ranger_09_02");	//But, unlike the paladins, we operate in the background.
+	AI_Output(self,other,"DIA_Addon_Lares_Ranger_09_03");	//The 'Ring' is a mighty weapon in the battle against the dangers that threaten the people of Khorinis.
+	AI_Output(self,other,"DIA_Addon_Lares_Ranger_09_04");	//But this only works as long as we keep the identity of all those secret who belong to the 'Ring of Water'.
+	AI_Output(self,other,"DIA_Addon_Lares_Ranger_09_05");	//So keep this to yourself!
+	AI_Output(other,self,"DIA_Addon_Lares_Ranger_15_06");	//Sure.
+	B_LogEntry(TOPIC_Addon_RingOfWater,"I was given my armor during the secret meeting in Orlan's tavern. Now I am supposed to go see Vatras who will set me my first task as a member of the 'Ring'.");
 };
 
 
@@ -386,7 +386,7 @@ instance DIA_Addon_Lares_WannaBeRanger(C_Info)
 	nr = 2;
 	condition = DIA_Addon_Lares_WannaBeRanger_Condition;
 	information = DIA_Addon_Lares_WannaBeRanger_Info;
-	description = "Я хочу присоединиться к Кольцу Воды...";
+	description = "I want to join the 'Ring of Water' ...";
 };
 
 
@@ -400,45 +400,45 @@ func int DIA_Addon_Lares_WannaBeRanger_Condition()
 
 func void DIA_Addon_Lares_WannaBeRanger_Info()
 {
-	AI_Output(other,self,"DIA_Addon_Lares_WannaBeRanger_15_00");	//Я хочу присоединиться к Кольцу Воды...
-	AI_Output(self,other,"DIA_Addon_Lares_WannaBeRanger_09_01");	//Я не против. Но решение о том, можешь ли ты вступить в наши ряды, должны принять маги.
+	AI_Output(other,self,"DIA_Addon_Lares_WannaBeRanger_15_00");	//I want to join the 'Ring of Water' ...
+	AI_Output(self,other,"DIA_Addon_Lares_WannaBeRanger_09_01");	//That's fine with me. But the decision about whether you will be accepted or not lies with the Water Mages alone.
 	if(!Npc_KnowsInfo(other,DIA_Addon_Vatras_HowToJoin))
 	{
 		B_LogEntry(TOPIC_Addon_RingOfWater,LogText_Addon_KDWRight);
 	};
 	Info_ClearChoices(DIA_Addon_Lares_WannaBeRanger);
-	Info_AddChoice(DIA_Addon_Lares_WannaBeRanger,"Понимаю.",DIA_Addon_Lares_WannaBeRanger_BACK);
-	Info_AddChoice(DIA_Addon_Lares_WannaBeRanger,"А что это значит - быть членом вашего общества?",DIA_Addon_Lares_WannaBeRanger_HowIsIt);
-	Info_AddChoice(DIA_Addon_Lares_WannaBeRanger,"Что ты сделал для того, чтобы произвести впечатление на магов Воды?",DIA_Addon_Lares_WannaBeRanger_AboutYou);
+	Info_AddChoice(DIA_Addon_Lares_WannaBeRanger,"I see.",DIA_Addon_Lares_WannaBeRanger_BACK);
+	Info_AddChoice(DIA_Addon_Lares_WannaBeRanger,"What's it like to belong to the 'Ring'?",DIA_Addon_Lares_WannaBeRanger_HowIsIt);
+	Info_AddChoice(DIA_Addon_Lares_WannaBeRanger,"What did you do to impress the Water Mages?",DIA_Addon_Lares_WannaBeRanger_AboutYou);
 };
 
 func void DIA_Addon_Lares_WannaBeRanger_BACK()
 {
-	AI_Output(other,self,"DIA_Addon_Lares_WannaBeRanger_BACK_15_00");	//Понимаю.
+	AI_Output(other,self,"DIA_Addon_Lares_WannaBeRanger_BACK_15_00");	//I see.
 	Info_ClearChoices(DIA_Addon_Lares_WannaBeRanger);
 };
 
 func void DIA_Addon_Lares_WannaBeRanger_AboutYou()
 {
-	AI_Output(other,self,"DIA_Addon_Lares_WannaBeRanger_AboutYou_15_00");	//Что ты сделал для того, чтобы произвести впечатление на магов Воды?
-	AI_Output(self,other,"DIA_Addon_Lares_WannaBeRanger_AboutYou_09_01");	//Я защищал их все то время, пока мы жили за Барьером.
-	AI_Output(self,other,"DIA_Addon_Lares_WannaBeRanger_AboutYou_09_02");	//(улыбается) И у них есть множество причин быть мне благодарными.
+	AI_Output(other,self,"DIA_Addon_Lares_WannaBeRanger_AboutYou_15_00");	//What did you do to impress the Water Mages?
+	AI_Output(self,other,"DIA_Addon_Lares_WannaBeRanger_AboutYou_09_01");	//I protected them for a long time when we were still living with the Barrier.
+	AI_Output(self,other,"DIA_Addon_Lares_WannaBeRanger_AboutYou_09_02");	//(smiles) And they have plenty of reason to be grateful to me.
 };
 
 func void DIA_Addon_Lares_WannaBeRanger_HowIsIt()
 {
-	AI_Output(other,self,"DIA_Addon_Lares_WannaBeRanger_HowIsIt_15_00");	//А что это значит - быть членом вашего общества?
-	AI_Output(self,other,"DIA_Addon_Lares_WannaBeRanger_HowIsIt_09_01");	//Мы не похожи на остальные сообщества Хориниса, к которым ты можешь присоединиться.
-	AI_Output(self,other,"DIA_Addon_Lares_WannaBeRanger_HowIsIt_09_02");	//Когда ты становишься одним из нас, мы не даем тебе поручения, выполнить которые ты не готов.
-	AI_Output(self,other,"DIA_Addon_Lares_WannaBeRanger_HowIsIt_09_03");	//Единственное, что требуется от тебя с самого начала - молчание.
-	AI_Output(self,other,"DIA_Addon_Lares_WannaBeRanger_HowIsIt_09_04");	//Мы действуем тайно и не хотим, чтобы посторонние знали о наших действиях.
-	AI_Output(self,other,"DIA_Addon_Lares_WannaBeRanger_HowIsIt_09_05");	//Мы будем наблюдать за тобой. Все остальное ты узнаешь со временем.
+	AI_Output(other,self,"DIA_Addon_Lares_WannaBeRanger_HowIsIt_15_00");	//What's it like to belong to the 'Ring'?
+	AI_Output(self,other,"DIA_Addon_Lares_WannaBeRanger_HowIsIt_09_01");	//We are very different from the usual communities you can join here in Khorinis.
+	AI_Output(self,other,"DIA_Addon_Lares_WannaBeRanger_HowIsIt_09_02");	//Once you're one of us, we're not going to ask anything of you that you are not ready to do.
+	AI_Output(self,other,"DIA_Addon_Lares_WannaBeRanger_HowIsIt_09_03");	//The only thing we truly require of you is to keep quiet.
+	AI_Output(self,other,"DIA_Addon_Lares_WannaBeRanger_HowIsIt_09_04");	//We work in secret and do not want to let outsiders know who our members are.
+	AI_Output(self,other,"DIA_Addon_Lares_WannaBeRanger_HowIsIt_09_05");	//We shall keep an eye on you. Everything else remains to be seen.
 };
 
 func void B_Lares_Geheimtreffen()
 {
-	AI_Output(self,other,"DIA_Addon_Lares_RingBack_09_07");	//Скоро в таверне Орлана состоится собрание членов общества.
-	AI_Output(self,other,"DIA_Addon_Lares_RingBack_09_08");	//Приходи туда, и ты получишь свое снаряжение.
+	AI_Output(self,other,"DIA_Addon_Lares_RingBack_09_07");	//We are going to have a secret meeting soon in Orlan's tavern.
+	AI_Output(self,other,"DIA_Addon_Lares_RingBack_09_08");	//Meet us there as soon as you can. We'll give you your gear there.
 };
 
 
@@ -448,7 +448,7 @@ instance DIA_Addon_Lares_RingBack(C_Info)
 	nr = 5;
 	condition = DIA_Addon_Lares_RingBack_Condition;
 	information = DIA_Addon_Lares_RingBack_Info;
-	description = "Я стал членом общества Кольца Воды.";
+	description = "I now belong to the 'Ring of Water'.";
 };
 
 
@@ -469,26 +469,26 @@ func int DIA_Addon_Lares_RingBack_Condition()
 
 func void DIA_Addon_Lares_RingBack_Info()
 {
-	AI_Output(other,self,"DIA_Addon_Lares_RingBack_15_00");	//Я стал членом общества Кольца Воды.
+	AI_Output(other,self,"DIA_Addon_Lares_RingBack_15_00");	//I now belong to the 'Ring of Water'.
 	if((Lares_GotRingBack == FALSE) && (SC_GotLaresRing == TRUE))
 	{
-		AI_Output(self,other,"DIA_Addon_Lares_RingBack_09_01");	//Прекрасно. Я могу получить обратно свое кольцо?
+		AI_Output(self,other,"DIA_Addon_Lares_RingBack_09_01");	//Great. So can I have my aquamarine ring back?
 		if(B_GiveInvItems(other,self,ItRi_Ranger_Lares_Addon,1))
 		{
-			AI_Output(other,self,"DIA_Addon_Lares_RingBack_15_02");	//Конечно, вот оно.
-			AI_Output(self,other,"DIA_Addon_Lares_RingBack_09_03");	//Надеюсь, тебе оно пригодилось. Я рад, что ты стал одним из нас.
+			AI_Output(other,self,"DIA_Addon_Lares_RingBack_15_02");	//Sure. Here it is.
+			AI_Output(self,other,"DIA_Addon_Lares_RingBack_09_03");	//I hope it proved useful to you. I'm glad to know you're one of us now.
 			Lares_GotRingBack = TRUE;
 			B_GivePlayerXP(XP_Ambient);
 		}
 		else
 		{
-			AI_Output(other,self,"DIA_Addon_Lares_RingBack_15_04");	//Хм-м... Оно у меня не с собой.
-			AI_Output(self,other,"DIA_Addon_Lares_RingBack_09_05");	//Постарайся вернуть его поскорее! Оно мне нужно.
+			AI_Output(other,self,"DIA_Addon_Lares_RingBack_15_04");	//Hmm. I don't have it on me right now.
+			AI_Output(self,other,"DIA_Addon_Lares_RingBack_09_05");	//Don't mess around with it! I still need it.
 		};
 	};
-	AI_Output(self,other,"DIA_Addon_Lares_RingBack_09_06");	//Наверное, тебе хочется поскорее получить снаряжение? Слушай меня внимательно.
+	AI_Output(self,other,"DIA_Addon_Lares_RingBack_09_06");	//I guess you want your gear now. So pay attention.
 	B_Lares_Geheimtreffen();
-	B_LogEntry(TOPIC_Addon_RingOfWater,"Ларес пригласил меня на тайную встречу Кольца Воды в таверне Орлана.");
+	B_LogEntry(TOPIC_Addon_RingOfWater,"I was given my armor during the secret meeting in Orlan's tavern. Now I am supposed to go see Vatras who will set me my first task as a member of the 'Ring'.");
 	MIS_Addon_Lares_ComeToRangerMeeting = LOG_RUNNING;
 };
 
@@ -499,7 +499,7 @@ instance DIA_Addon_Lares_RingBack2(C_Info)
 	nr = 5;
 	condition = DIA_Addon_Lares_RingBack2_Condition;
 	information = DIA_Addon_Lares_RingBack2_Info;
-	description = "Вот твое кольцо.";
+	description = "Here's your aquamarine ring.";
 };
 
 
@@ -516,9 +516,9 @@ func int DIA_Addon_Lares_RingBack2_Condition()
 
 func void DIA_Addon_Lares_RingBack2_Info()
 {
-	AI_Output(other,self,"DIA_Addon_Lares_RingBack2_15_00");	//Вот твое кольцо.
+	AI_Output(other,self,"DIA_Addon_Lares_RingBack2_15_00");	//Here's your aquamarine ring.
 	B_GiveInvItems(other,self,ItRi_Ranger_Lares_Addon,1);
-	AI_Output(self,other,"DIA_Addon_Lares_RingBack2_09_01");	//Замечательно. Я боялся, что ты его потерял.
+	AI_Output(self,other,"DIA_Addon_Lares_RingBack2_09_01");	//Good for you. I thought you'd lost it.
 	if(CurrentLevel == NEWWORLD_ZEN)
 	{
 		B_GivePlayerXP(XP_Ambient);
@@ -599,7 +599,7 @@ func int DIA_Addon_Lares_Geduld_Condition()
 
 func void DIA_Addon_Lares_Geduld_Info()
 {
-	AI_Output(self,other,"DIA_Addon_Lares_Geduld_09_01");	//Тебе придется немного подождать. Еще не все собрались.
+	AI_Output(self,other,"DIA_Addon_Lares_Geduld_09_01");	//You need to wait a little longer. Everyone's not here yet.
 	AI_StopProcessInfos(self);
 };
 
@@ -629,35 +629,35 @@ func int DIA_Addon_Lares_GetRangerArmor_Condition()
 
 func void DIA_Addon_Lares_GetRangerArmor_Info()
 {
-	AI_Output(self,other,"DIA_Addon_Lares_GetRangerArmor_09_00");	//Итак, мой юный друг, мы собрались здесь, чтобы отпраздновать твое вступление в общество Кольца Воды.
-	AI_Output(self,other,"DIA_Addon_Lares_GetRangerArmor_09_01");	//Люди, которые сейчас здесь присутствуют, будут присматривать за тобой.
-	AI_Output(self,other,"DIA_Addon_Lares_GetRangerArmor_09_02");	//Конечно же, здесь не все члены общества, так что будь внимателен.
-	AI_Output(self,other,"DIA_Addon_Lares_GetRangerArmor_09_03");	//Нам будет известно как о твоих действиях на благо Кольца, так и обо всех проступках.
-	AI_Output(self,other,"DIA_Addon_Lares_GetRangerArmor_09_04");	//А теперь прими от братства эти доспехи.
+	AI_Output(self,other,"DIA_Addon_Lares_GetRangerArmor_09_00");	//All right, my young friend. We have come together here to celebrate your admission to the 'Ring of Water'.
+	AI_Output(self,other,"DIA_Addon_Lares_GetRangerArmor_09_01");	//The boys who are present here will keep an eye out for you from today on.
+	AI_Output(self,other,"DIA_Addon_Lares_GetRangerArmor_09_02");	//Of course, there are others who also belong to the 'Ring of Water', so be careful.
+	AI_Output(self,other,"DIA_Addon_Lares_GetRangerArmor_09_03");	//Whether you do us a service or mess things up - we are going to learn about it.
+	AI_Output(self,other,"DIA_Addon_Lares_GetRangerArmor_09_04");	//Here, take the armor of our community.
 	if(Lares_ArmorComment == FALSE)
 	{
-		AI_Output(self,other,"DIA_Addon_Lares_ArrivedPortalInter1_teil2_09_03_add");	//Члены общества Кольца Воды носили такую броню еще до войны с орками.
+		AI_Output(self,other,"DIA_Addon_Lares_ArrivedPortalInter1_teil2_09_03_add");	//The members of the Ring of Water have been wearing such armor since before the orc wars.
 		Lares_ArmorComment = TRUE;
 	};
 	AI_WaitTillEnd(other,self);
 	B_GiveArmor(ITAR_RANGER_Addon);
-	AI_Output(self,other,"DIA_Addon_Lares_GetRangerArmor_09_05");	//Носи их с гордостью! Но никогда не надевай их в городе или каком-либо другом населенном месте.
-	AI_Output(self,other,"DIA_Addon_Lares_GetRangerArmor_09_06");	//Помни: наши имена должны оставаться в тайне. Никто не должен знать, что мы являемся членами общества.
-	AI_Output(self,other,"DIA_Addon_Lares_GetRangerArmor_09_07");	//Болтать о Кольце Воды запрещено. Это наше главное правило. Запомни его.
-	AI_Output(self,other,"DIA_Addon_Lares_GetRangerArmor_09_08");	//Вопросы есть?
+	AI_Output(self,other,"DIA_Addon_Lares_GetRangerArmor_09_05");	//Wear it with pride, but never in town or in other inhabited areas.
+	AI_Output(self,other,"DIA_Addon_Lares_GetRangerArmor_09_06");	//Remember, we must not be exposed. Nobody must therefore be told who the members of the 'Ring of Water' are.
+	AI_Output(self,other,"DIA_Addon_Lares_GetRangerArmor_09_07");	//Nobody talks about the 'Ring of Water'. That's our foremost rule. Stick to it.
+	AI_Output(self,other,"DIA_Addon_Lares_GetRangerArmor_09_08");	//Any more questions?
 	MIS_Addon_Lares_ComeToRangerMeeting = LOG_SUCCESS;
 	B_GivePlayerXP(XP_Ambient);
 	Info_ClearChoices(DIA_Addon_Lares_GetRangerArmor);
-	Info_AddChoice(DIA_Addon_Lares_GetRangerArmor,"Я должен идти.",DIA_Addon_Lares_GetRangerArmor_end);
-	Info_AddChoice(DIA_Addon_Lares_GetRangerArmor,"Как вы можете помочь мне?",DIA_Addon_Lares_GetRangerArmor_Learn);
-	Info_AddChoice(DIA_Addon_Lares_GetRangerArmor,"Что насчет оружия?",DIA_Addon_Lares_GetRangerArmor_weapons);
+	Info_AddChoice(DIA_Addon_Lares_GetRangerArmor,"I've got to go.",DIA_Addon_Lares_GetRangerArmor_end);
+	Info_AddChoice(DIA_Addon_Lares_GetRangerArmor,"What kind of help can I get from you?",DIA_Addon_Lares_GetRangerArmor_Learn);
+	Info_AddChoice(DIA_Addon_Lares_GetRangerArmor,"What about weapons, then?",DIA_Addon_Lares_GetRangerArmor_weapons);
 };
 
 func void DIA_Addon_Lares_GetRangerArmor_weapons()
 {
-	AI_Output(other,self,"DIA_Addon_Lares_GetRangerArmor_weapons_15_00");	//Что насчет оружия?
-	AI_Output(self,other,"DIA_Addon_Lares_GetRangerArmor_weapons_09_01");	//Традиционное оружие членов братства Кольца - боевой посох, однако каждый может использовать то оружие, которое ему нравится.
-	AI_Output(self,other,"DIA_Addon_Lares_GetRangerArmor_weapons_09_02");	//Вот один из наших посохов. Я так и не смог им овладеть, но, может быть, тебе он пригодится.
+	AI_Output(other,self,"DIA_Addon_Lares_GetRangerArmor_weapons_15_00");	//What about weapons, then?
+	AI_Output(self,other,"DIA_Addon_Lares_GetRangerArmor_weapons_09_01");	//The weapon of the 'Ring' is the quarterstaff, but everyone uses whatever arms he is most comfortable with.
+	AI_Output(self,other,"DIA_Addon_Lares_GetRangerArmor_weapons_09_02");	//Here's one of our staffs. I never really figured out how to use it, but maybe you can handle the thing.
 	CreateInvItems(self,ItMw_RangerStaff_Addon,1);
 	B_GiveInvItems(self,other,ItMw_RangerStaff_Addon,1);
 };
@@ -665,14 +665,14 @@ func void DIA_Addon_Lares_GetRangerArmor_weapons()
 func void DIA_Addon_Lares_GetRangerArmor_end()
 {
 	B_MakeRangerReadyToLeaveMeetingALL();
-	AI_Output(other,self,"DIA_Addon_Lares_GetRangerArmor_end_15_00");	//Я должен идти.
-	AI_Output(self,other,"DIA_Addon_Lares_GetRangerArmor_end_09_01");	//Прекрасно, мы не будем тебя задерживать.
-	AI_Output(self,other,"DIA_Addon_Lares_GetRangerArmor_end_09_02");	//Отправляйся к Ватрасу и попроси его дать тебе твое первое задание.
+	AI_Output(other,self,"DIA_Addon_Lares_GetRangerArmor_end_15_00");	//I've got to go.
+	AI_Output(self,other,"DIA_Addon_Lares_GetRangerArmor_end_09_01");	//Fine, then don't let us keep you.
+	AI_Output(self,other,"DIA_Addon_Lares_GetRangerArmor_end_09_02");	//Now go directly to Vatras and have him give you your first task.
 	B_StopLookAt(self);
 	AI_AlignToWP(self);
-	AI_Output(self,other,"DIA_Addon_Lares_GetRangerArmor_end_09_03");	//Братья! Пришло время вернуться к нашей работе.
-	AI_Output(self,other,"DIA_Addon_Lares_GetRangerArmor_end_09_04");	//Нападения бандитов все еще продолжаются. Мы должны ликвидировать эту угрозу.
-	AI_Output(self,other,"DIA_Addon_Lares_GetRangerArmor_end_09_05");	//Да сохранит Аданос равновесие нашего мира.
+	AI_Output(self,other,"DIA_Addon_Lares_GetRangerArmor_end_09_03");	//Brothers of the 'Ring'. Let us now return to our duties.
+	AI_Output(self,other,"DIA_Addon_Lares_GetRangerArmor_end_09_04");	//The bandit attacks are still going on. We must see to it that this menace is stopped.
+	AI_Output(self,other,"DIA_Addon_Lares_GetRangerArmor_end_09_05");	//Adanos, preserve the balance of this world.
 	if(!Npc_IsDead(Orlan) && (ClassicMeleeWeaponsTraders == FALSE))
 	{
 		CreateInvItem(Orlan,ItMw_Addon_Stab03);
@@ -684,37 +684,37 @@ func void DIA_Addon_Lares_GetRangerArmor_end()
 
 func void DIA_Addon_Lares_GetRangerArmor_weiter()
 {
-	B_LogEntry(TOPIC_Addon_RingOfWater,"На встрече в таверне Орлана я получил свою броню Кольца Воды. Теперь я должен встретиться с Ватрасом, который даст мне мое первое задание.");
+	B_LogEntry(TOPIC_Addon_RingOfWater,"I was given my armor during the secret meeting in Orlan's tavern. Now I am supposed to go see Vatras who will set me my first task as a member of the 'Ring'.");
 	AI_StopProcessInfos(self);
 	B_RangerMeetingParking();
 };
 
 func void DIA_Addon_Lares_GetRangerArmor_Learn()
 {
-	AI_Output(other,self,"DIA_Addon_Lares_GetRangerArmor_Learn_15_00");	//Как вы можете помочь мне?
-	AI_Output(self,other,"DIA_Addon_Lares_GetRangerArmor_Learn_09_01");	//Я могу сделать тебя более ловким.
+	AI_Output(other,self,"DIA_Addon_Lares_GetRangerArmor_Learn_15_00");	//What kind of help can I get from you?
+	AI_Output(self,other,"DIA_Addon_Lares_GetRangerArmor_Learn_09_01");	//I can show you how to become more dexterous.
 	if(!Npc_IsDead(Cord))
 	{
-		AI_Output(self,other,"DIA_Addon_Lares_GetRangerArmor_Learn_09_02");	//Если тебе нужно улучшить свое мастерство ближнего боя, поговори с Кордом. Он мастер клинка.
+		AI_Output(self,other,"DIA_Addon_Lares_GetRangerArmor_Learn_09_02");	//If you need help with wielding close-combat weapons, talk to Cord. He is a master of the blade.
 		Cord_RangerHelp_Fight = TRUE;
 	};
 	if(!Npc_IsDead(Gaan))
 	{
-		AI_Output(self,other,"DIA_Addon_Lares_GetRangerArmor_Learn_09_03");	//Гаан научит тебя правильно разделывать животных.
+		AI_Output(self,other,"DIA_Addon_Lares_GetRangerArmor_Learn_09_03");	//Gaan will gladly show you the proper way to gut animals.
 	};
 	if(!Npc_IsDead(Martin))
 	{
-		AI_Output(self,other,"DIA_Addon_Lares_GetRangerArmor_Learn_09_04");	//Мартину есть что рассказать тебе о паладинах.
+		AI_Output(self,other,"DIA_Addon_Lares_GetRangerArmor_Learn_09_04");	//Martin can tell you a lot about the paladins.
 	};
 	if(!Npc_IsDead(Cavalorn))
 	{
-		AI_Output(self,other,"DIA_Addon_Lares_GetRangerArmor_Learn_09_05");	//Кавалорн может научить тебя красться, сражаться одноручным оружием и стрелять из лука.
+		AI_Output(self,other,"DIA_Addon_Lares_GetRangerArmor_Learn_09_05");	//Cavalorn will teach you sneaking, one-handed combat and archery.
 	};
 	if(!Npc_IsDead(Orlan))
 	{
-		AI_Output(self,other,"DIA_Addon_Lares_GetRangerArmor_Learn_09_06");	//У Орлана всегда найдется для тебя теплая комната и мягкая кровать.
+		AI_Output(self,other,"DIA_Addon_Lares_GetRangerArmor_Learn_09_06");	//Orlan will always have a warm chamber and a bed waiting for you.
 	};
-	AI_Output(self,other,"DIA_Addon_Lares_GetRangerArmor_Learn_09_07");	//А во всем, что касается магии, ты можешь положиться на Ватраса.
+	AI_Output(self,other,"DIA_Addon_Lares_GetRangerArmor_Learn_09_07");	//And for anything related to magic, talk to Vatras.
 };
 
 
@@ -724,7 +724,7 @@ instance DIA_Addon_Lares_Teleportstation(C_Info)
 	nr = 5;
 	condition = DIA_Addon_Lares_Teleportstation_Condition;
 	information = DIA_Addon_Lares_Teleportstation_Info;
-	description = "Тебе доводилось пользоваться телепортами?";
+	description = "Have you ever used a teleporter stone?";
 };
 
 
@@ -741,16 +741,16 @@ func int DIA_Addon_Lares_Teleportstation_Condition()
 
 func void DIA_Addon_Lares_Teleportstation_Info()
 {
-	AI_Output(other,self,"DIA_Addon_Lares_Teleportstation_15_00");	//Тебе доводилось пользоваться телепортами?
-	AI_Output(self,other,"DIA_Addon_Lares_Teleportstation_09_01");	//Нет, но я о них слышал. Маги Воды сами пока не уверены в их надежности.
-	AI_Output(other,self,"DIA_Addon_Lares_Teleportstation_15_02");	//Я уже проходил через телепорт.
-	AI_Output(self,other,"DIA_Addon_Lares_Teleportstation_09_03");	//(смеется) Ну конечно! Ты же вообще ничего не боишься, не так ли?
-	AI_Output(self,other,"DIA_Addon_Lares_Teleportstation_09_04");	//Ну что ж, если тебе не страшно ими пользоваться, попроси трактирщика Орлана впустить тебя в его пещеру.
-	AI_Output(self,other,"DIA_Addon_Lares_Teleportstation_09_05");	//В ней спрятан один из телепортов магов Воды. Пещера находится неподалеку от его таверны.
+	AI_Output(other,self,"DIA_Addon_Lares_Teleportstation_15_00");	//Have you ever used a teleporter stone?
+	AI_Output(self,other,"DIA_Addon_Lares_Teleportstation_09_01");	//No, but I've heard of them. The Water Mages aren't too sure about those things yet.
+	AI_Output(other,self,"DIA_Addon_Lares_Teleportstation_15_02");	//I've given it a try.
+	AI_Output(self,other,"DIA_Addon_Lares_Teleportstation_09_03");	//(laughs) Of course you have. You're not afraid of anything, are you?
+	AI_Output(self,other,"DIA_Addon_Lares_Teleportstation_09_04");	//Well. If you want to use the things, go ask Orlan the pub-owner whether he'll let you into his boarded-up cave.
+	AI_Output(self,other,"DIA_Addon_Lares_Teleportstation_09_05");	//I think he has hidden one of the teleporter stones for the Water Mages near his tavern.
 	AI_Output(self,other,"DIA_Addon_Lares_Teleportstation_09_06");	//Выходи через восточные городские ворота и иди по дороге прямо. Не промахнешься.
 	if(!Npc_KnowsInfo(other,DIA_Addon_Orlan_Teleportstein))
 	{
-		B_LogEntry(TOPIC_Addon_TeleportsNW,"Ларес рассказал мне, что неподалеку от таверны Орлана спрятан телепорт.");
+		B_LogEntry(TOPIC_Addon_TeleportsNW,"Lares told me that Orlan has hidden a teleporter stone near his tavern.");
 	};
 };
 
@@ -761,7 +761,7 @@ instance DIA_Addon_Lares_Ornament(C_Info)
 	nr = 2;
 	condition = DIA_Addon_Lares_Ornament_Condition;
 	information = DIA_Addon_Lares_Ornament_Info;
-	description = "Ватрас просил передать тебе этот орнамент.";
+	description = "Vatras gave me this ornament for you.";
 };
 
 
@@ -778,16 +778,16 @@ func int DIA_Addon_Lares_Ornament_Condition()
 
 func void DIA_Addon_Lares_Ornament_Info()
 {
-	AI_Output(other,self,"DIA_Addon_Lares_Ornament_15_00");	//Ватрас просил передать тебе этот орнамент. Он сказал, что его нужно отнести назад.
+	AI_Output(other,self,"DIA_Addon_Lares_Ornament_15_00");	//Vatras gave me this ornament to bring to you. He said it is to be taken back.
 	B_GiveInvItems(other,self,ItMi_Ornament_Addon_Vatras,1);
-	AI_Output(self,other,"DIA_Addon_Lares_Ornament_09_01");	//(вздыхает) Ну конечно! Как всегда, работа достается мне. Я так и знал.
-	AI_Output(self,other,"DIA_Addon_Lares_Ornament_09_02");	//Теперь мне придется тащиться через пол-острова, чтобы отдать эту штуковину магам Воды.
+	AI_Output(self,other,"DIA_Addon_Lares_Ornament_09_01");	//(sighs) Of course. It's up to me, as usual. I might have known.
+	AI_Output(self,other,"DIA_Addon_Lares_Ornament_09_02");	//I'll have to walk halfway across the island to take it back to the Water Mages.
 };
 
 
 func void B_LaresCantGoToPlaces()
 {
-	AI_Output(self,other,"DIA_Addon_Lares_OrnamentBringJob_09_02");	//Но сейчас я не могу уйти. Я должен наблюдать за гаванью.
+	AI_Output(self,other,"DIA_Addon_Lares_OrnamentBringJob_09_02");	//Only, I can't leave here at the moment. I need to keep an eye on the harbor.
 };
 
 instance DIA_Addon_Lares_OrnamentBringJob(C_Info)
@@ -796,7 +796,7 @@ instance DIA_Addon_Lares_OrnamentBringJob(C_Info)
 	nr = 2;
 	condition = DIA_Addon_Lares_OrnamentBringJob_Condition;
 	information = DIA_Addon_Lares_OrnamentBringJob_Info;
-	description = "Я могу отнести орнамент!";
+	description = "I can take the ornament there for you!";
 };
 
 
@@ -810,13 +810,13 @@ func int DIA_Addon_Lares_OrnamentBringJob_Condition()
 
 func void DIA_Addon_Lares_OrnamentBringJob_Info()
 {
-	AI_Output(other,self,"DIA_Addon_Lares_OrnamentBringJob_15_00");	//Я могу отнести орнамент!
-	AI_Output(self,other,"DIA_Addon_Lares_OrnamentBringJob_09_01");	//(задумчиво) Хм-м... Нет, лучше я займусь этим сам. Впрочем, ты можешь пойти со мной.
+	AI_Output(other,self,"DIA_Addon_Lares_OrnamentBringJob_15_00");	//I can take the ornament there for you!
+	AI_Output(self,other,"DIA_Addon_Lares_OrnamentBringJob_09_01");	//(pensively) Mmh. I think I had better take it there myself. But you could come with me.
 	if(Lares_CanBringScToPlaces == FALSE)
 	{
 		B_LaresCantGoToPlaces();
 	};
-	B_LogEntry(TOPIC_Addon_KDW,"Я передал Ларесу орнамент Ватраса. Он хочет отнести его магам Воды и просит меня сопровождать его.");
+	B_LogEntry(TOPIC_Addon_KDW,"Lares handed me this ornament. He wants me to give it to Saturas the Water Mage.");
 	MIS_Addon_Lares_Ornament2Saturas = LOG_RUNNING;
 };
 
@@ -828,7 +828,7 @@ instance DIA_Addon_Lares_YourMission(C_Info)
 	condition = DIA_Addon_Lares_YourMission_Condition;
 	information = DIA_Addon_Lares_YourMission_Info;
 	permanent = TRUE;
-	description = "Чем именно ты занимаешься в порту?";
+	description = "What exactly do you do here at the harbor?";
 };
 
 
@@ -842,29 +842,29 @@ func int DIA_Addon_Lares_YourMission_Condition()
 
 func void DIA_Addon_Lares_YourMission_Info()
 {
-	AI_Output(other,self,"DIA_Addon_Lares_YourMission_15_00");	//Чем именно ты занимаешься в порту?
+	AI_Output(other,self,"DIA_Addon_Lares_YourMission_15_00");	//What exactly do you do here at the harbor?
 	if(!Npc_KnowsInfo(other,DIA_Addon_Lares_WhatAreYouGuys))
 	{
-		AI_Output(self,other,"DIA_Addon_Lares_YourMission_09_01");	//Я не могу тебе сказать.
-		AI_Output(self,other,"DIA_Addon_Lares_YourMission_09_02");	//Ватрас меня убьет...
+		AI_Output(self,other,"DIA_Addon_Lares_YourMission_09_01");	//I can't talk about that.
+		AI_Output(self,other,"DIA_Addon_Lares_YourMission_09_02");	//Vatras would have my head ...
 	}
 	else
 	{
-		AI_Output(self,other,"DIA_Addon_Lares_YourMission_09_03");	//Я делаю то, что делаем мы все. Выполняю задание, которое дали мне маги Воды.
-		AI_Output(self,other,"DIA_Addon_Lares_YourMission_09_04");	//Некоторые из пропавших людей были рыбаками. Они пропали вместе со своими лодками.
-		AI_Output(self,other,"DIA_Addon_Lares_YourMission_09_05");	//Поэтому я нахожусь здесь и наблюдаю за гаванью. Если что-то еще произойдет, я это замечу.
+		AI_Output(self,other,"DIA_Addon_Lares_YourMission_09_03");	//I'm doing what we all do. I fulfill the tasks the Water Mages give me.
+		AI_Output(self,other,"DIA_Addon_Lares_YourMission_09_04");	//Some of the missing people where fishermen. They disappeared along with their boats.
+		AI_Output(self,other,"DIA_Addon_Lares_YourMission_09_05");	//That's why I'm standing here, watching the harbor. Maybe something will happen yet.
 		if((Lares_CanBringScToPlaces == FALSE) && (Kapitel < 3))
 		{
-			AI_Output(self,other,"DIA_Addon_Lares_YourMission_09_06");	//Но ты можешь мне помочь.
-			AI_Output(self,other,"DIA_Addon_Lares_YourMission_09_07");	//Я дам тебе свое аквамариновое кольцо. Оно показывает, что его обладатель принадлежит к Кольцу Воды.
+			AI_Output(self,other,"DIA_Addon_Lares_YourMission_09_06");	//But you could help me.
+			AI_Output(self,other,"DIA_Addon_Lares_YourMission_09_07");	//Listen. I shall give you my aquamarine ring. It signifies that the bearer belongs to the 'Ring of Water'.
 			CreateInvItems(self,ItRi_Ranger_Lares_Addon,1);
 			B_GiveInvItems(self,other,ItRi_Ranger_Lares_Addon,1);
 			SC_GotLaresRing = TRUE;
-			AI_Output(self,other,"DIA_Addon_Lares_YourMission_09_08");	//Если ты будешь носить мое кольцо, то членам братства будет ясно, что ты действуешь от моего имени.
-			AI_Output(self,other,"DIA_Addon_Lares_YourMission_09_09");	//Найди кого-нибудь, кто сменит меня, чтобы я смог отнести орнамент.
-			AI_Output(self,other,"DIA_Addon_Lares_YourMission_09_10");	//На рынке постоянно дежурит кто-нибудь из наших. Но я не знаю, чья сейчас смена.
-			AI_Output(self,other,"DIA_Addon_Lares_YourMission_09_11");	//Тебе лучше поговорить со всеми, кто там стоит. Когда наш человек увидит аквамариновое кольцо, он сам тебе откроется.
-			AI_Output(self,other,"DIA_Addon_Lares_YourMission_09_12");	//Скажи ему, что мне нужен кто-то, кто сменит меня в порту.
+			AI_Output(self,other,"DIA_Addon_Lares_YourMission_09_08");	//If you wear my ring, the rest of us will know that you're acting on my behalf.
+			AI_Output(self,other,"DIA_Addon_Lares_YourMission_09_09");	//Get someone to take over my duties so that I can take the ornament back.
+			AI_Output(self,other,"DIA_Addon_Lares_YourMission_09_10");	//One of us is always keeping an eye on the marketplace. But I don't know whose turn it is.
+			AI_Output(self,other,"DIA_Addon_Lares_YourMission_09_11");	//You had better go talk to all those standing around there. Once the right man sees my aquamarine ring on you, he will let you know.
+			AI_Output(self,other,"DIA_Addon_Lares_YourMission_09_12");	//Tell him to see to it that somebody else takes over here at the harbor.
 			Log_CreateTopic(TOPIC_Addon_BringRangerToLares,LOG_MISSION);
 			Log_SetTopicStatus(TOPIC_Addon_BringRangerToLares,LOG_RUNNING);
 			B_LogEntries(TOPIC_Addon_BringRangerToLares,"Ларес хочет покинуть гавань. Я должен пройтись по рынку, надев аквамариновое кольцо, и попробовать найти кого-то, кто займет место Лареса.");
@@ -886,7 +886,7 @@ instance DIA_Addon_Lares_BaltramAbloese(C_Info)
 	nr = 5;
 	condition = DIA_Addon_Lares_BaltramAbloese_Condition;
 	information = DIA_Addon_Lares_BaltramAbloese_Info;
-	description = "Я говорил с Бальтрамом. Он найдет тебе замену.";
+	description = "I have talked to Baltram.";
 };
 
 
@@ -900,10 +900,10 @@ func int DIA_Addon_Lares_BaltramAbloese_Condition()
 
 func void DIA_Addon_Lares_BaltramAbloese_Info()
 {
-	AI_Output(other,self,"DIA_Addon_Lares_BaltramAbloese_15_00");	//Я говорил с Бальтрамом. Он найдет тебе замену.
+	AI_Output(other,self,"DIA_Addon_Lares_BaltramAbloese_15_00");	//I have talked to Baltram. He will find someone to relieve you.
 	if(Kapitel < 3)
 	{
-		AI_Output(self,other,"DIA_Addon_Lares_BaltramAbloese_09_01");	//Очень хорошо! В таком случае, мы можем отправляться.
+		AI_Output(self,other,"DIA_Addon_Lares_BaltramAbloese_09_01");	//Ah. Very good. Then we can finally leave here.
 	}
 	else
 	{
@@ -911,14 +911,14 @@ func void DIA_Addon_Lares_BaltramAbloese_Info()
 	};
 	if(SC_IsRanger == FALSE)
 	{
-		AI_Output(self,other,"DIA_Addon_Lares_BaltramAbloese_09_02");	//Мое кольцо пока можешь оставить себе.
+		AI_Output(self,other,"DIA_Addon_Lares_BaltramAbloese_09_02");	//You had better keep my aquamarine ring for now.
 		if(Npc_KnowsInfo(other,DIA_Addon_Lares_WannaBeRanger))
 		{
-			AI_Output(self,other,"DIA_Addon_Lares_BaltramAbloese_09_03");	//(улыбается) Думаю, оно тебе еще поможет.
+			AI_Output(self,other,"DIA_Addon_Lares_BaltramAbloese_09_03");	//(smiles) I assume it will come in handy for you.
 		}
 		else
 		{
-			AI_Output(self,other,"DIA_Addon_Lares_BaltramAbloese_09_04");	//(улыбается) Кто знает, может, ты решишь стать одним из нас...
+			AI_Output(self,other,"DIA_Addon_Lares_BaltramAbloese_09_04");	//(smiles) Who knows, you might want to join us ...
 		};
 	};
 	Lares_CanBringScToPlaces = TRUE;
@@ -936,7 +936,7 @@ instance DIA_Addon_Lares_PeopleMissing(C_Info)
 	condition = DIA_Addon_Lares_PeopleMissing_Condition;
 	information = DIA_Addon_Lares_PeopleMissing_Info;
 	permanent = TRUE;
-	description = "Насчет пропавших людей...";
+	description = "About those missing people...";
 };
 
 
@@ -950,21 +950,21 @@ func int DIA_Addon_Lares_PeopleMissing_Condition()
 
 func void DIA_Addon_Lares_PeopleMissing_Info()
 {
-	AI_Output(other,self,"DIA_Addon_Lares_PeopleMissing_15_00");	//Насчет пропавших людей...
+	AI_Output(other,self,"DIA_Addon_Lares_PeopleMissing_15_00");	//About those missing people ...
 	Info_ClearChoices(DIA_Addon_Lares_PeopleMissing);
 	Info_AddChoice(DIA_Addon_Lares_PeopleMissing,Dialog_Back,DIA_Addon_Lares_PeopleMissing_BACK);
 	if(MissingPeopleReturnedHome == TRUE)
 	{
-		Info_AddChoice(DIA_Addon_Lares_PeopleMissing,"Мне удалось спасти некоторых из похищенных людей.",DIA_Addon_Lares_PeopleMissing_SAVED);
+		Info_AddChoice(DIA_Addon_Lares_PeopleMissing,"I've been able to rescue some of the missing people.",DIA_Addon_Lares_PeopleMissing_SAVED);
 	}
 	else if((MIS_Lares_BringRangerToMe != FALSE) && (SCKnowsMissingPeopleAreInAddonWorld == TRUE) && (MissingPeopleReturnedHome == FALSE))
 	{
-		Info_AddChoice(DIA_Addon_Lares_PeopleMissing,"Я знаю, что случилось с пропавшими людьми!",DIA_Addon_Lares_PeopleMissing_Success);
+		Info_AddChoice(DIA_Addon_Lares_PeopleMissing,"I know what became of the missing people.",DIA_Addon_Lares_PeopleMissing_Success);
 	}
 	else
 	{
-		Info_AddChoice(DIA_Addon_Lares_PeopleMissing,"Разве этим делом не должно заниматься ополчение?",DIA_Addon_Lares_PeopleMissing_MIL);
-		Info_AddChoice(DIA_Addon_Lares_PeopleMissing,"Расскажи мне, что тебе известно.",DIA_Addon_Lares_PeopleMissing_TellMe);
+		Info_AddChoice(DIA_Addon_Lares_PeopleMissing,"Isn't this a case for the militia?",DIA_Addon_Lares_PeopleMissing_MIL);
+		Info_AddChoice(DIA_Addon_Lares_PeopleMissing,"Tell me what you know.",DIA_Addon_Lares_PeopleMissing_TellMe);
 	};
 };
 
@@ -975,11 +975,11 @@ func void DIA_Addon_Lares_PeopleMissing_BACK()
 
 func void DIA_Addon_Lares_PeopleMissing_TellMe()
 {
-	AI_Output(other,self,"DIA_Addon_Lares_PeopleMissing_TellMe_15_00");	//Расскажи мне, что тебе известно.
-	AI_Output(self,other,"DIA_Addon_Lares_PeopleMissing_TellMe_09_01");	//Первым пропал Вильям, один из городских рыбаков. В один прекрасный день он просто не вернулся из плаванья.
-	AI_Output(self,other,"DIA_Addon_Lares_PeopleMissing_TellMe_09_02");	//Сначала мы подумали, что его вместе с его лодкой просто сожрали морские чудовища.
-	AI_Output(self,other,"DIA_Addon_Lares_PeopleMissing_TellMe_09_03");	//Но через некоторое время начали пропадать другие люди, как горожане, так и жители предместий.
-	AI_Output(self,other,"DIA_Addon_Lares_PeopleMissing_TellMe_09_04");	//Найти пока никого не удалось. Похоже на то, что нам остается только ждать, пока кто-нибудь не наткнется на какую-нибудь улику.
+	AI_Output(other,self,"DIA_Addon_Lares_PeopleMissing_TellMe_15_00");	//Tell me what you know.
+	AI_Output(self,other,"DIA_Addon_Lares_PeopleMissing_TellMe_09_01");	//The first was William, one of the fishermen here in Khorinis. One day, he simply didn't return.
+	AI_Output(self,other,"DIA_Addon_Lares_PeopleMissing_TellMe_09_02");	//At first we thought that one of those sea monsters out there had eaten him and his boat for breakfast.
+	AI_Output(self,other,"DIA_Addon_Lares_PeopleMissing_TellMe_09_03");	//But not too long afterwards, other people started disappearing from the town and the surroundings. Pretty random events, though.
+	AI_Output(self,other,"DIA_Addon_Lares_PeopleMissing_TellMe_09_04");	//Everyone's at a loss so far. The way it looks, we'll just have to wait until we finally stumble across a clue.
 	if(SC_HearedAboutMissingPeople == FALSE)
 	{
 		Log_CreateTopic(TOPIC_Addon_WhoStolePeople,LOG_MISSION);
@@ -997,28 +997,28 @@ func void DIA_Addon_Lares_PeopleMissing_TellMe()
 
 func void DIA_Addon_Lares_PeopleMissing_MIL()
 {
-	AI_Output(other,self,"DIA_Addon_Lares_PeopleMissing_MIL_15_00");	//Разве этим делом не должно заниматься ополчение?
-	AI_Output(self,other,"DIA_Addon_Lares_PeopleMissing_MIL_09_01");	//На мой взгляд, ополчение здесь довольно бесполезно.
-	AI_Output(self,other,"DIA_Addon_Lares_PeopleMissing_MIL_09_02");	//Люди пропадали безо всяких следов. Нет, ополчению здесь не справиться.
+	AI_Output(other,self,"DIA_Addon_Lares_PeopleMissing_MIL_15_00");	//Isn't this a case for the militia?
+	AI_Output(self,other,"DIA_Addon_Lares_PeopleMissing_MIL_09_01");	//The militia is pretty useless, if you ask me.
+	AI_Output(self,other,"DIA_Addon_Lares_PeopleMissing_MIL_09_02");	//They're never going to clear this up. The missing people have just vanished into thin air.
 };
 
 func void DIA_Addon_Lares_PeopleMissing_Success()
 {
-	AI_Output(other,self,"DIA_Addon_Lares_PeopleMissing_Success_15_00");	//Я знаю, что случилось с пропавшими людьми!
-	AI_Output(self,other,"DIA_Addon_Lares_PeopleMissing_Success_09_01");	//(удивленно) Действительно?
-	AI_Output(other,self,"DIA_Addon_Lares_PeopleMissing_Success_15_02");	//Их похитил бывший рудный барон Ворон.
-	AI_Output(self,other,"DIA_Addon_Lares_PeopleMissing_Success_09_03");	//Ты уверен? В таком случае мы должны освободить их.
-	AI_Output(other,self,"DIA_Addon_Lares_PeopleMissing_Success_15_04");	//Я над этим работаю.
-	AI_Output(self,other,"DIA_Addon_Lares_PeopleMissing_Success_09_05");	//Очень хорошо. И не забывай, если тебе понадобится моя помощь...
-	AI_Output(other,self,"DIA_Addon_Lares_PeopleMissing_Success_15_06");	//... то я знаю, где тебя найти. Все понятно.
+	AI_Output(other,self,"DIA_Addon_Lares_PeopleMissing_Success_15_00");	//I know what has become of all the missing people!
+	AI_Output(self,other,"DIA_Addon_Lares_PeopleMissing_Success_09_01");	//(surprised) Really.
+	AI_Output(other,self,"DIA_Addon_Lares_PeopleMissing_Success_15_02");	//The former ore baron Raven had them kidnapped.
+	AI_Output(self,other,"DIA_Addon_Lares_PeopleMissing_Success_09_03");	//Are you sure? Then we need to get them out of there.
+	AI_Output(other,self,"DIA_Addon_Lares_PeopleMissing_Success_15_04");	//I'm working on it.
+	AI_Output(self,other,"DIA_Addon_Lares_PeopleMissing_Success_09_05");	//All right. But you know, whenever you need my help...
+	AI_Output(other,self,"DIA_Addon_Lares_PeopleMissing_Success_15_06");	//...then I'll know where to find you. Understood.
 	Lares_CanBringScToPlaces = TRUE;
 	Info_ClearChoices(DIA_Addon_Lares_PeopleMissing);
 };
 
 func void DIA_Addon_Lares_PeopleMissing_SAVED()
 {
-	AI_Output(other,self,"DIA_Addon_Lares_PeopleMissing_SAVED_15_00");	//Мне удалось спасти некоторых из похищенных людей.
-	AI_Output(self,other,"DIA_Addon_Lares_PeopleMissing_SAVED_09_01");	//Я знал, что ты справишься. Теперь я наконец-то смогу заняться своими делами.
+	AI_Output(other,self,"DIA_Addon_Lares_PeopleMissing_SAVED_15_00");	//I've been able to rescue some of the missing people.
+	AI_Output(self,other,"DIA_Addon_Lares_PeopleMissing_SAVED_09_01");	//I knew you'd succeed. Then I can finally go about my own business now.
 	Lares_PeopleMissing_PERM = TRUE;
 	Lares_CanBringScToPlaces = TRUE;
 	B_GivePlayerXP(XP_Ambient);
@@ -1037,7 +1037,7 @@ instance DIA_Addon_Lares_RangerHelp(C_Info)
 	condition = DIA_Addon_Lares_RangerHelp_Condition;
 	information = DIA_Addon_Lares_RangerHelp_Info;
 	permanent = TRUE;
-	description = "Мне нужна твоя помощь.";
+	description = "I need your help.";
 };
 
 
@@ -1058,64 +1058,64 @@ func int DIA_Addon_Lares_RangerHelp_Condition()
 
 func void DIA_Addon_Lares_RangerHelp_Info()
 {
-	AI_Output(other,self,"DIA_Addon_Lares_RangerHelp_15_00");	//Мне нужна твоя помощь.
-	AI_Output(self,other,"DIA_Addon_Lares_RangerHelp_09_01");	//Что именно тебе нужно?
+	AI_Output(other,self,"DIA_Addon_Lares_RangerHelp_15_00");	//I need your help.
+	AI_Output(self,other,"DIA_Addon_Lares_RangerHelp_09_01");	//And what exactly were you thinking of?
 	Info_ClearChoices(DIA_Addon_Lares_RangerHelp);
 	Info_AddChoice(DIA_Addon_Lares_RangerHelp,Dialog_Back,DIA_Addon_Lares_RangerHelp_nix);
 	if(!Npc_IsDead(Moe))
 	{
 		if(Npc_IsInState(Moe,ZS_Attack))
 		{
-			Info_AddChoice(DIA_Addon_Lares_RangerHelp,"Этот парень мне надоедает...",DIA_Addon_Lares_RangerHelp_Moe);
+			Info_AddChoice(DIA_Addon_Lares_RangerHelp,"That guy is pestering me!",DIA_Addon_Lares_RangerHelp_Moe);
 		};
 	};
 	if((DIA_Addon_Lares_RangerHelp_gilde_OneTime_Waffe == FALSE) && (Lares_RangerHelp == TRUE))
 	{
-		Info_AddChoice(DIA_Addon_Lares_RangerHelp,"Мне нужно лучшее оружие.",DIA_Addon_Lares_RangerHelp_waffe);
+		Info_AddChoice(DIA_Addon_Lares_RangerHelp,"I need a better weapon.",DIA_Addon_Lares_RangerHelp_waffe);
 	};
 	if((DIA_Addon_Lares_RangerHelp_gilde_OneTime_ruestung == FALSE) && (Lares_RangerHelp == TRUE))
 	{
-		Info_AddChoice(DIA_Addon_Lares_RangerHelp,"Как насчет лучшей брони?",DIA_Addon_Lares_RangerHelp_ruestung);
+		Info_AddChoice(DIA_Addon_Lares_RangerHelp,"What about some better armor?",DIA_Addon_Lares_RangerHelp_ruestung);
 	};
 	if((DIA_Addon_Lares_RangerHelp_gilde_OneTime_geld == FALSE) && (Lares_RangerHelp == TRUE))
 	{
-		Info_AddChoice(DIA_Addon_Lares_RangerHelp,"Мне нужны деньги.",DIA_Addon_Lares_RangerHelp_geld);
+		Info_AddChoice(DIA_Addon_Lares_RangerHelp,"I need some money.",DIA_Addon_Lares_RangerHelp_geld);
 	};
 };
 
 func void DIA_Addon_Lares_RangerHelp_ruestung()
 {
-	AI_Output(other,self,"DIA_Addon_Lares_RangerHelp_ruestung_15_00");	//Как насчет лучшей брони?
-	AI_Output(self,other,"DIA_Addon_Lares_RangerHelp_ruestung_09_01");	//Хм-м. Броню продает Маттео. Но он сдерет с тебя за нее три шкуры.
-	AI_Output(self,other,"DIA_Addon_Lares_RangerHelp_ruestung_09_02");	//Но ты можешь получить доспехи бесплатно, если, конечно, ты не против того, чтобы немного нарушить закон...
-	AI_Output(other,self,"DIA_Addon_Lares_RangerHelp_ruestung_15_03");	//Что ты имеешь в виду?
-	AI_Output(self,other,"DIA_Addon_Lares_RangerHelp_ruestung_09_04");	//Рядом с домом Маттео есть небольшой открытый склад. Но все находящиеся там товары были конфискованы ополчением.
+	AI_Output(other,self,"DIA_Addon_Lares_RangerHelp_ruestung_15_00");	//What about some better armor?
+	AI_Output(self,other,"DIA_Addon_Lares_RangerHelp_ruestung_09_01");	//Mmh. Matteo sells armor. But he'll probably charge you an arm and a leg for it.
+	AI_Output(self,other,"DIA_Addon_Lares_RangerHelp_ruestung_09_02");	//There is a way you could get it cheaper, though, if you don't mind pulling a fast one on the militia ...
+	AI_Output(other,self,"DIA_Addon_Lares_RangerHelp_ruestung_15_03");	//What do you mean?
+	AI_Output(self,other,"DIA_Addon_Lares_RangerHelp_ruestung_09_04");	//There's a storage area next to Matteo's house. But all the merchandise has been confiscated by the militia.
 	if(!Npc_IsDead(Zuris))
 	{
-		AI_Output(self,other,"DIA_Addon_Lares_RangerHelp_ruestung_09_05");	//Отправляйся на рынок и купи у Зуриса заклинание сна. Оно позволит тебе усыпить охранника.
+		AI_Output(self,other,"DIA_Addon_Lares_RangerHelp_ruestung_09_05");	//Go to Zuris at the marketplace and get yourself a sleeping spell. Then you send the guards off to dreamland.
 		if(!Npc_HasItems(other,ItSc_Sleep) && !Npc_HasItems(Zuris,ItSc_Sleep))
 		{
 			CreateInvItem(Zuris,ItSc_Sleep);
 		};
 	};
-	AI_Output(self,other,"DIA_Addon_Lares_RangerHelp_ruestung_09_06");	//Уверен, что среди вещей Маттео ты найдешь себе достойную броню...
+	AI_Output(self,other,"DIA_Addon_Lares_RangerHelp_ruestung_09_06");	//I'm sure you'll find some decent armor among Matteo's stock ...
 	DIA_Addon_Lares_RangerHelp_gilde_OneTime_ruestung = TRUE;
 };
 
 func void DIA_Addon_Lares_RangerHelp_waffe()
 {
-	AI_Output(other,self,"DIA_Addon_Lares_RangerHelp_waffe_15_00");	//Мне нужно лучшее оружие.
-	AI_Output(self,other,"DIA_Addon_Lares_RangerHelp_waffe_09_01");	//Боюсь, что тут я тебе помочь не могу. Почему бы тебе не сходить на рынок?
+	AI_Output(other,self,"DIA_Addon_Lares_RangerHelp_waffe_15_00");	//I need a better weapon.
+	AI_Output(self,other,"DIA_Addon_Lares_RangerHelp_waffe_09_01");	//There's nothing I can do about that, I'm afraid. Have you tried the marketplace?
 	DIA_Addon_Lares_RangerHelp_gilde_OneTime_Waffe = TRUE;
 };
 
 func void DIA_Addon_Lares_RangerHelp_geld()
 {
-	AI_Output(other,self,"DIA_Addon_Lares_RangerHelp_geld_15_00");	//Мне нужны деньги.
+	AI_Output(other,self,"DIA_Addon_Lares_RangerHelp_geld_15_00");	//I need some money.
 	if(!Npc_IsDead(Lehmar))
 	{
-		AI_Output(self,other,"DIA_Addon_Lares_RangerHelp_geld_09_01");	//А кому они не нужны? Извини, но я сам поиздержался. Впрочем, ростовщик Лемар кое-чем мне обязан.
-		AI_Output(self,other,"DIA_Addon_Lares_RangerHelp_geld_09_02");	//Отправляйся к нему и одолжи столько, сколько тебе нужно. Об остальном я позабочусь. Дом Лемара находится на границе порта и нижнего квартала города.
+		AI_Output(self,other,"DIA_Addon_Lares_RangerHelp_geld_09_01");	//Don't we all? Sorry, but I have none to give you. But Lehmar the moneylender still owes me a favor.
+		AI_Output(self,other,"DIA_Addon_Lares_RangerHelp_geld_09_02");	//Go to him and borrow whatever money you need. I'll take care of the rest. You'll find Lehmar in the harbor district, where it borders on the lower part of town.
 	}
 	else
 	{
@@ -1132,8 +1132,8 @@ func void DIA_Addon_Lares_RangerHelp_nix()
 
 func void DIA_Addon_Lares_RangerHelp_Moe()
 {
-	AI_Output(other,self,"DIA_Addon_Lares_Moe_15_00");	//Этот парень мне надоедает...
-	AI_Output(self,other,"DIA_Addon_Lares_Moe_09_01");	//Ничего, это пройдет...
+	AI_Output(other,self,"DIA_Addon_Lares_Moe_15_00");	//That guy is pestering me ...
+	AI_Output(self,other,"DIA_Addon_Lares_Moe_09_01");	//Not for long ...
 	AI_StopProcessInfos(self);
 	other.aivar[AIV_INVINCIBLE] = FALSE;
 	B_Attack(self,Moe,AR_GuardStopsFight,0);
@@ -1146,7 +1146,7 @@ instance DIA_Lares_Paladine(C_Info)
 	nr = 4;
 	condition = DIA_Lares_Paladine_Condition;
 	information = DIA_Lares_Paladine_Info;
-	description = "Мне во что бы то ни стало нужно поговорить с паладинами!";
+	description = "I must talk to the paladins, by any means!";
 };
 
 
@@ -1163,30 +1163,30 @@ func int DIA_Lares_Paladine_Condition()
 
 func void DIA_Lares_Paladine_Info()
 {
-	AI_Output(other,self,"DIA_Lares_Paladine_15_00");	//Мне во что бы то ни стало нужно поговорить с паладинами!
-	AI_Output(self,other,"DIA_Lares_Paladine_09_01");	//Что тебе нужно от них?
-	AI_Output(other,self,"DIA_Lares_Paladine_15_02");	//У них есть амулет, Глаз Инноса. Я должен заполучить его.
+	AI_Output(other,self,"DIA_Lares_Paladine_15_00");	//I must talk to the paladins, by all means!
+	AI_Output(self,other,"DIA_Lares_Paladine_09_01");	//What do you want from THEM?
+	AI_Output(other,self,"DIA_Lares_Paladine_15_02");	//They've got a powerful amulet, the Eye of Innos. I need to have it.
 	if(other.guild == GIL_NONE)
 	{
-		AI_Output(self,other,"DIA_Lares_Paladine_09_03");	//И ты думаешь, они отдадут его тебе? Тебе никогда не попасть в верхний квартал города.
+		AI_Output(self,other,"DIA_Lares_Paladine_09_03");	//And you think they'll give it to you? You'll never get into the upper end of town.
 	}
 	else
 	{
-		AI_Output(self,other,"DIA_Lares_Paladine_09_03_add");	//И ты думаешь, они отдадут его тебе?
+		AI_Output(self,other,"DIA_Lares_Paladine_09_03_add");	//And you think they'll give it to you?
 	};
 	if(!Npc_KnowsInfo(other,DIA_Addon_Lares_Vatras))
 	{
-		AI_Output(other,self,"DIA_Lares_Paladine_15_04");	//Я что-нибудь придумаю.
+		AI_Output(other,self,"DIA_Lares_Paladine_15_04");	//I'll find a way somehow.
 		if(other.guild == GIL_NONE)
 		{
-			AI_Output(self,other,"DIA_Lares_Paladine_09_05");	//Конечно, если ты сможешь снискать уважение горожан или станешь мальчиком на побегушках в ополчении...
-			AI_Output(other,self,"DIA_Lares_Alternative_15_00");	//У меня есть выбор?
-			AI_Output(self,other,"DIA_Lares_Alternative_09_01");	//На твоем месте я бы пошел на ферму Онара и поговорил с Ли.
-			AI_Output(self,other,"DIA_Lares_Alternative_09_02");	//Я уверен, он найдет способ попасть в верхний квартал.
+			AI_Output(self,other,"DIA_Lares_Paladine_09_05");	//Sure, if you want to ingratiate yourself with the citizens or play errand boy for the militia...
+			AI_Output(other,self,"DIA_Lares_Alternative_15_00");	//Do I have a choice?
+			AI_Output(self,other,"DIA_Lares_Alternative_09_01");	//If I were you, I'd go to Onar's farm and talk to Lee.
+			AI_Output(self,other,"DIA_Lares_Alternative_09_02");	//I'm sure we'll find a way to get you into the upper end of town.
 		}
 		else
 		{
-			AI_Output(self,other,"DIA_Addon_Lares_RangerHelp_waffe_09_01_add");	//Боюсь, что тут я тебе помочь не могу.
+			AI_Output(self,other,"DIA_Addon_Lares_RangerHelp_waffe_09_01_add");	//There's nothing I can do about that, I'm afraid.
 		};
 	};
 };
@@ -1198,7 +1198,7 @@ instance DIA_Lares_WhyPalHere(C_Info)
 	nr = 4;
 	condition = DIA_Lares_WhyPalHere_Condition;
 	information = DIA_Lares_WhyPalHere_Info;
-	description = "Ты знаешь, зачем паладины прибыли сюда?";
+	description = "Do you know why the paladins are here?";
 };
 
 
@@ -1215,9 +1215,9 @@ func int DIA_Lares_WhyPalHere_Condition()
 
 func void DIA_Lares_WhyPalHere_Info()
 {
-	AI_Output(other,self,"DIA_Lares_WhyPalHere_15_00");	//Ты знаешь, зачем паладины прибыли сюда?
-	AI_Output(self,other,"DIA_Lares_WhyPalHere_09_01");	//Никто точно не знает этого... Большинство думает, что из-за орков, но мне кажется, причина совсем в другом.
-	AI_Output(self,other,"DIA_Lares_WhyPalHere_09_02");	//Скорее всего, это имеет отношение к старой колонии.
+	AI_Output(other,self,"DIA_Lares_WhyPalHere_15_00");	//Do you know why the paladins are here?
+	AI_Output(self,other,"DIA_Lares_WhyPalHere_09_01");	//Nobody knows for sure ... Lots of people think it's because of the orcs, but I think there's another reason.
+	AI_Output(self,other,"DIA_Lares_WhyPalHere_09_02");	//It probably has something to do with the old penal colony.
 };
 
 
@@ -1229,11 +1229,11 @@ func void B_LaresOffersWayToOnar()
 	{
 		if(Lares_CanBringScToPlaces == FALSE)
 		{
-			AI_Output(self,other,"DIA_Addon_Lares_WegZumHof_09_01");	//Если хочешь, я могу тебя проводить.
+			AI_Output(self,other,"DIA_Addon_Lares_WegZumHof_09_01");	//I can take you there if you want.
 		}
 		else
 		{
-			AI_Output(self,other,"DIA_Lares_WegZumHof_09_01");	//Я могу отвести тебя туда, если хочешь. Я все равно уже слишком долго здесь ошиваюсь.
+			AI_Output(self,other,"DIA_Lares_WegZumHof_09_01");	//I can take you there if you want.
 		};
 		Lares_WayToOnar = TRUE;
 	};
@@ -1246,7 +1246,7 @@ instance DIA_Addon_Lares_Gilde(C_Info)
 	condition = DIA_Addon_Lares_Gilde_Condition;
 	information = DIA_Addon_Lares_Gilde_Info;
 	permanent = TRUE;
-	description = "Ватрас сказал, что ты можешь помочь мне присоединиться к одному из сообществ.";
+	description = "Vatras said you could help me join a community.";
 };
 
 
@@ -1260,38 +1260,38 @@ func int DIA_Addon_Lares_Gilde_Condition()
 
 func void DIA_Addon_Lares_Gilde_Info()
 {
-	AI_Output(other,self,"DIA_Addon_Lares_Gilde_15_00");	//Ватрас сказал, что ты можешь помочь мне присоединиться к одному из сообществ.
-	AI_Output(self,other,"DIA_Addon_Lares_Gilde_09_01");	//(смеется) Что, устал быть человеком второго сорта?
-	AI_Output(self,other,"DIA_Addon_Lares_Gilde_09_02");	//Ладно, я все понимаю.
-	AI_Output(self,other,"DIA_Addon_Lares_Gilde_09_03");	//Если ты хочешь присоединиться к Ли, я могу использовать свое влияние среди наемников.
-	AI_Output(self,other,"DIA_Addon_Lares_Gilde_09_04");	//Уверен, что мы также сможем найти быстрый способ определить тебя в монастырь.
-	AI_Output(self,other,"DIA_Addon_Lares_Gilde_09_05");	//Но проще всего, конечно, тебе будет вступить в ряды ополчения.
-	AI_Output(self,other,"DIA_Addon_Lares_Gilde_09_06");	//Итак, что ты предпочитаешь?
+	AI_Output(other,self,"DIA_Addon_Lares_Gilde_15_00");	//Vatras said you could help me join a community.
+	AI_Output(self,other,"DIA_Addon_Lares_Gilde_09_01");	//(laughs) Getting tired of being the underdog, are you?
+	AI_Output(self,other,"DIA_Addon_Lares_Gilde_09_02");	//All right. I see your point.
+	AI_Output(self,other,"DIA_Addon_Lares_Gilde_09_03");	//I can exert my influence with the mercenaries if you want to join Lee.
+	AI_Output(self,other,"DIA_Addon_Lares_Gilde_09_04");	//And I'm sure we can find a way to get you into the monastery soon.
+	AI_Output(self,other,"DIA_Addon_Lares_Gilde_09_05");	//But the easiest thing would certainly be for you to join the militia.
+	AI_Output(self,other,"DIA_Addon_Lares_Gilde_09_06");	//Which community do you prefer?
 	Info_ClearChoices(DIA_Addon_Lares_Gilde);
-	Info_AddChoice(DIA_Addon_Lares_Gilde,"Мне нужно подумать...",DIA_Addon_Lares_Gilde_BACK);
-	Info_AddChoice(DIA_Addon_Lares_Gilde,"Магов Огня.",DIA_Addon_Lares_Gilde_KDF);
-	Info_AddChoice(DIA_Addon_Lares_Gilde,"Наемников.",DIA_Addon_Lares_Gilde_SLD);
-	Info_AddChoice(DIA_Addon_Lares_Gilde,"Ополчение.",DIA_Addon_Lares_Gilde_MIL);
+	Info_AddChoice(DIA_Addon_Lares_Gilde,"I'll think about it...",DIA_Addon_Lares_Gilde_BACK);
+	Info_AddChoice(DIA_Addon_Lares_Gilde,"The Fire Magicians.",DIA_Addon_Lares_Gilde_KDF);
+	Info_AddChoice(DIA_Addon_Lares_Gilde,"The mercenaries.",DIA_Addon_Lares_Gilde_SLD);
+	Info_AddChoice(DIA_Addon_Lares_Gilde,"The militia.",DIA_Addon_Lares_Gilde_MIL);
 };
 
 func void DIA_Addon_Lares_Gilde_BACK()
 {
-	AI_Output(other,self,"DIA_Addon_Lares_Gilde_BACK_15_00");	//Мне нужно подумать...
+	AI_Output(other,self,"DIA_Addon_Lares_Gilde_BACK_15_00");	//I'll have to think about it ...
 	Info_ClearChoices(DIA_Addon_Lares_Gilde);
 };
 
 func void DIA_Addon_Lares_Gilde_SLD()
 {
-	AI_Output(other,self,"DIA_Addon_Lares_Gilde_SLD_15_00");	//Наемников.
-	AI_Output(self,other,"DIA_Addon_Lares_Gilde_SLD_09_01");	//Я уверен, что Ли тебя примет.
-	AI_Output(self,other,"DIA_Addon_Lares_Gilde_SLD_Add_09_01");	//Но сначала тебе придется пройти испытание.
-	AI_Output(self,other,"DIA_Addon_Lares_Gilde_SLD_09_02");	//Отправляйся на ферму Онара и поговори с Кордом.
-	AI_Output(self,other,"DIA_Addon_Lares_Gilde_SLD_Add_09_02");	//Он поможет тебе.
-	AI_Output(self,other,"DIA_Addon_Lares_Gilde_SLD_09_03");	//Скажи ему, что ты 'под моим крылом'. Он тебя поймет.
+	AI_Output(other,self,"DIA_Addon_Lares_Gilde_SLD_15_00");	//The mercenaries.
+	AI_Output(self,other,"DIA_Addon_Lares_Gilde_SLD_09_01");	//I'm sure that Lee will accept you.
+	AI_Output(self,other,"DIA_Addon_Lares_Gilde_SLD_Add_09_01");	//But first you're going to have to pass a test.
+	AI_Output(self,other,"DIA_Addon_Lares_Gilde_SLD_09_02");	//Go and talk to Cord on Onar's farm.
+	AI_Output(self,other,"DIA_Addon_Lares_Gilde_SLD_Add_09_02");	//He can help you with your test.
+	AI_Output(self,other,"DIA_Addon_Lares_Gilde_SLD_09_03");	//Tell him that you 'reside beneath my wing'. He'll understand.
 	if(Npc_KnowsInfo(other,DIA_Addon_Cord_YouAreRanger))
 	{
-		AI_Output(other,self,"DIA_Addon_Lares_Gilde_SLD_15_00_add");	//Я поговорил с ним.
-		AI_Output(self,other,"DIA_Lares_OtherGuild_09_03");	//(лукаво) Только ты мог провернуть такое...
+		AI_Output(other,self,"DIA_Addon_Lares_Gilde_SLD_15_00_add");	//I've talked to him.
+		AI_Output(self,other,"DIA_Lares_OtherGuild_09_03");	//(mischievously) Only you could pull something like that...
 		B_GivePlayerXP(100);
 	}
 	else
@@ -1299,7 +1299,7 @@ func void DIA_Addon_Lares_Gilde_SLD()
 		B_LaresOffersWayToOnar();
 		Log_CreateTopic(TOPIC_Addon_RangerHelpSLD,LOG_MISSION);
 		Log_SetTopicStatus(TOPIC_Addon_RangerHelpSLD,LOG_RUNNING);
-		B_LogEntry(TOPIC_Addon_RangerHelpSLD,"Ларес сказал, что наемник Корд может сделать мою жизнь среди наемников проще.");
+		B_LogEntry(TOPIC_Addon_RangerHelpSLD,"Lares said that Cord the mercenary could make life on the landowner's farm easier for me.");
 	};
 	RangerHelp_gildeSLD = TRUE;
 	Info_ClearChoices(DIA_Addon_Lares_Gilde);
@@ -1307,27 +1307,27 @@ func void DIA_Addon_Lares_Gilde_SLD()
 
 func void DIA_Addon_Lares_Gilde_MIL()
 {
-	AI_Output(other,self,"DIA_Addon_Lares_Gilde_MIL_15_00");	//Ополчение.
-	AI_Output(self,other,"DIA_Addon_Lares_Gilde_MIL_09_01");	//(весело) Я так понимаю, тебе это понравится. Следить за соблюдением законов, в то же время обчищая кошельки горожан.
-	AI_Output(self,other,"DIA_Addon_Lares_Gilde_MIL_09_02");	//Паладины устроили в гавани склад своих запасов. Их интендант - мой хороший друг.
-	AI_Output(self,other,"DIA_Addon_Lares_Gilde_MIL_09_03");	//Думаю, он сможет тебе помочь. Его зовут Мартин.
+	AI_Output(other,self,"DIA_Addon_Lares_Gilde_MIL_15_00");	//The militia.
+	AI_Output(self,other,"DIA_Addon_Lares_Gilde_MIL_09_01");	//(amused) Yes. I can imagine you'd like that, eh? Read the law to other people while you're pocketing their purses.
+	AI_Output(self,other,"DIA_Addon_Lares_Gilde_MIL_09_02");	//The paladins have set up their provisions store by the harbor. Their provisions master is a good friend of mine.
+	AI_Output(self,other,"DIA_Addon_Lares_Gilde_MIL_09_03");	//Maybe he can do something for you. His name is Martin.
 	Log_CreateTopic(TOPIC_Addon_RangerHelpMIL,LOG_MISSION);
 	Log_SetTopicStatus(TOPIC_Addon_RangerHelpMIL,LOG_RUNNING);
-	B_LogEntry(TOPIC_Addon_RangerHelpMIL,"Ларес говорит, что интендант Мартин может помочь мне быстро присоединиться к ополчению. Обычно Мартина можно найти в гавани, где он занимается припасами паладинов.");
+	B_LogEntry(TOPIC_Addon_RangerHelpMIL,"Lares said that Martin the provision master will help me join the militia sooner. He is usually found at the harbor where the paladins have their provisions store.");
 	RangerHelp_gildeMIL = TRUE;
 	Info_ClearChoices(DIA_Addon_Lares_Gilde);
 };
 
 func void DIA_Addon_Lares_Gilde_KDF()
 {
-	AI_Output(other,self,"DIA_Addon_Lares_Gilde_KDF_15_00");	//Магов Огня.
-	AI_Output(self,other,"DIA_Addon_Lares_Gilde_KDF_09_01");	//(смеется) Уверен, Ватрас не предвидел твой выбор. Иначе бы он не послал тебя ко мне.
-	AI_Output(self,other,"DIA_Addon_Lares_Gilde_KDF_09_02");	//Путь в послушники требует денег.
-	AI_Output(self,other,"DIA_Addon_Lares_Gilde_KDF_09_03");	//Если ты не заплатишь, тебя просто не пустят в монастырь.
-	AI_Output(self,other,"DIA_Addon_Lares_Gilde_KDF_09_04");	//Единственный, кто может тут тебе помочь - это сам Ватрас. Так что поговори с ним.
+	AI_Output(other,self,"DIA_Addon_Lares_Gilde_KDF_15_00");	//The Fire Magicians.
+	AI_Output(self,other,"DIA_Addon_Lares_Gilde_KDF_09_01");	//(laughs) I bet Vatras didn't foresee that, or he wouldn't have sent you to me.
+	AI_Output(self,other,"DIA_Addon_Lares_Gilde_KDF_09_02");	//Joining the monastery is expensive.
+	AI_Output(self,other,"DIA_Addon_Lares_Gilde_KDF_09_03");	//Those boys won't even let you in unless you pay them a tribute.
+	AI_Output(self,other,"DIA_Addon_Lares_Gilde_KDF_09_04");	//And the only one who could do anything about that is Vatras himself. You had better talk to him again about this.
 	Log_CreateTopic(TOPIC_Addon_RangerHelpKDF,LOG_MISSION);
 	Log_SetTopicStatus(TOPIC_Addon_RangerHelpKDF,LOG_RUNNING);
-	B_LogEntry(TOPIC_Addon_RangerHelpKDF,"Ларес сказал, что Ватрас знает легкий способ попасть в монастырь.");
+	B_LogEntry(TOPIC_Addon_RangerHelpKDF,"Lares said that Vatras knows an easy way to get into the monastery.");
 	RangerHelp_gildeKDF = TRUE;
 	Info_ClearChoices(DIA_Addon_Lares_Gilde);
 };
@@ -1383,27 +1383,27 @@ func void DIA_Lares_AboutSLD_SLD()
 
 func void DIA_Lares_AboutSLD_WhyNotYou()
 {
-	AI_Output(other,self,"DIA_Lares_WhyInCity_15_00");	//А почему ТЫ не с Ли и наемниками?
-	AI_Output(self,other,"DIA_Lares_WhyInCity_09_01");	//Я с ними! Просто я сейчас не на ферме.
-	AI_Output(self,other,"DIA_Lares_WhyInCity_09_02");	//Можно сказать, я их аванпост в городе. Мы не хотим, чтобы корабль уплыл без нас.
+	AI_Output(other,self,"DIA_Lares_WhyInCity_15_00");	//Why aren't YOU with Lee and his mercenaries?
+	AI_Output(self,other,"DIA_Lares_WhyInCity_09_01");	//But I am! Just not on the farm.
+	AI_Output(self,other,"DIA_Lares_WhyInCity_09_02");	//You could say I'm our outpost in the city. We don't want the ship to sail without us.
 	Lares_WorkForLee = TRUE;
 	Info_AddChoice(DIA_Lares_AboutSLD,"О каком корабле ты говоришь?",DIA_Lares_AboutSLD_Schiff);
 };
 
 func void DIA_Lares_AboutSLD_Schiff()
 {
-	AI_Output(other,self,"DIA_Lares_Schiff_15_00");	//О каком корабле ты говоришь?
-	AI_Output(self,other,"DIA_Lares_Schiff_09_01");	//Он стоит в гавани порта, за утесами. Ли и часть его людей очень хотят убраться отсюда.
-	AI_Output(self,other,"DIA_Lares_Schiff_09_02");	//Но это может занять некоторое время...
-	AI_Output(other,self,"DIA_Lares_Schiff_15_03");	//Почему?
-	AI_Output(self,other,"DIA_Lares_Schiff_09_04");	//Тебе лучше спросить об этом Ли, если встретишь его... У него есть план.
+	AI_Output(other,self,"DIA_Lares_Schiff_15_00");	//What ship were you talking about?
+	AI_Output(self,other,"DIA_Lares_Schiff_09_01");	//It's on the open sea harbor, behind the cliffs. Lee and a few of his people really want to get away from here.
+	AI_Output(self,other,"DIA_Lares_Schiff_09_02");	//But that could take a while...
+	AI_Output(other,self,"DIA_Lares_Schiff_15_03");	//Why?
+	AI_Output(self,other,"DIA_Lares_Schiff_09_04");	//You'd better ask Lee about that, if you meet him ... He's got plans.
 	B_LaresOffersWayToOnar();
 };
 
 func void DIA_Lares_AboutSLD_WayToOnar()
 {
-	AI_Output(other,self,"DIA_Lares_WegZumHof_15_00");	//Как мне найти ферму лендлорда?
-	AI_Output(self,other,"DIA_Addon_Lares_WegZumHof_09_00");	//Это довольно просто. Ты выходишь из города через восточные ворота, а затем следуешь по дороге на восток.
+	AI_Output(other,self,"DIA_Lares_WegZumHof_15_00");	//How do I find the landowner's farm?
+	AI_Output(self,other,"DIA_Addon_Lares_WegZumHof_09_00");	//It's quite simple. You leave the seaport by the east gate, and then follow the path towards the east.
 	B_LaresOffersWayToOnar();
 };
 
@@ -1413,7 +1413,7 @@ instance DIA_Lares_GuildOfThieves(C_Info)
 	nr = 14;
 	condition = DIA_Lares_GuildOfThieves_Condition;
 	information = DIA_Lares_GuildOfThieves_Info;
-	description = "Ты знаешь что-нибудь о городской гильдии воров?";
+	description = "Do you know anything about a thieves' guild in town?";
 };
 
 
@@ -1427,10 +1427,10 @@ func int DIA_Lares_GuildOfThieves_Condition()
 
 func void DIA_Lares_GuildOfThieves_Info()
 {
-	AI_Output(other,self,"DIA_Lares_GuildOfThieves_15_00");	//Ты знаешь что-нибудь о городской гильдии воров?
-	AI_Output(self,other,"DIA_Lares_GuildOfThieves_09_01");	//Ну и вопросы ты задаешь...
-	AI_Output(self,other,"DIA_Lares_GuildOfThieves_09_02");	//Конечно, здесь есть гильдия воров. Как и в любом большом городе.
-	AI_Output(self,other,"DIA_Lares_GuildOfThieves_09_03");	//И каждый более-менее стоящий вор, вероятно, как-то связан с ними.
+	AI_Output(other,self,"DIA_Lares_GuildOfThieves_15_00");	//Do you know anything about a thieves' guild in town?
+	AI_Output(self,other,"DIA_Lares_GuildOfThieves_09_01");	//The questions you ask ...
+	AI_Output(self,other,"DIA_Lares_GuildOfThieves_09_02");	//Of course, there's a thieves' guild here. Just like in every big city.
+	AI_Output(self,other,"DIA_Lares_GuildOfThieves_09_03");	//And every petty pickpocket or fence is probably connected to it somehow.
 };
 
 
@@ -1440,7 +1440,7 @@ instance DIA_Lares_WhereGuildOfThieves(C_Info)
 	nr = 15;
 	condition = DIA_Lares_WhereGuildOfThieves_Condition;
 	information = DIA_Lares_WhereGuildOfThieves_Info;
-	description = "Ты знаешь, где мне найти гильдию воров?";
+	description = "Do you know where I can find the thieves' guild?";
 };
 
 
@@ -1454,13 +1454,13 @@ func int DIA_Lares_WhereGuildOfThieves_Condition()
 
 func void DIA_Lares_WhereGuildOfThieves_Info()
 {
-	AI_Output(other,self,"DIA_Lares_WhereGuildOfThieves_15_00");	//Ты знаешь, где мне найти гильдию воров?
-	AI_Output(self,other,"DIA_Lares_WhereGuildOfThieves_09_01");	//(смеется) Не обижайся, но даже если бы знал, не сказал бы.
-	AI_Output(self,other,"DIA_Lares_WhereGuildOfThieves_09_02");	//Эти люди обычно ОЧЕНЬ жестко реагируют на такие вещи.
-	AI_Output(self,other,"DIA_Lares_WhereGuildOfThieves_09_03");	//Если ты собираешься связаться с ними, тебе нужно быть поосторожнее.
+	AI_Output(other,self,"DIA_Lares_WhereGuildOfThieves_15_00");	//Do you know where I can find the thieves' guild?
+	AI_Output(self,other,"DIA_Lares_WhereGuildOfThieves_09_01");	//(laughs) No offense, but even if I knew, I wouldn't tell you anything.
+	AI_Output(self,other,"DIA_Lares_WhereGuildOfThieves_09_02");	//These people usually react VERY sensitively to things like that.
+	AI_Output(self,other,"DIA_Lares_WhereGuildOfThieves_09_03");	//If you want to get involved with them, you should be very careful.
 	if((other.guild == GIL_NONE) || (other.guild == GIL_NOV) || (other.guild == GIL_SLD) || (other.guild == GIL_DJG))
 	{
-		AI_Output(self,other,"DIA_Lares_WegZumHof_09_02");	//Ополчение в гавани бывает редко, но все же не стоит рисковать и вызывать их подозрения...
+		AI_Output(self,other,"DIA_Lares_WegZumHof_09_02");	//There's usually no militia here in the herbor, but I can't risk one of them getting suspicious.
 	};
 };
 
@@ -1471,7 +1471,7 @@ instance DIA_Lares_GotKey(C_Info)
 	nr = 16;
 	condition = DIA_Lares_GotKey_Condition;
 	information = DIA_Lares_GotKey_Info;
-	description = "Я нашел здесь этот ключ. Он весь изъеден морской водой...";
+	description = "I've got this key here. It's been corroded by sea salt ...";
 };
 
 
@@ -1488,10 +1488,10 @@ func int DIA_Lares_GotKey_Condition()
 
 func void DIA_Lares_GotKey_Info()
 {
-	AI_Output(other,self,"DIA_Lares_GotKey_15_00");	//Я нашел здесь этот ключ. Он весь изъеден морской водой...
-	AI_Output(self,other,"DIA_Lares_GotKey_09_01");	//И?
-	AI_Output(other,self,"DIA_Lares_GotKey_15_02");	//Я думаю, он приведет меня к логову воровской гильдии...
-	AI_Output(self,other,"DIA_Lares_GotKey_09_03");	//Ну, это может быть ключ от канализации.
+	AI_Output(other,self,"DIA_Lares_GotKey_15_00");	//I've got this key here. It's been corroded by sea salt ...
+	AI_Output(self,other,"DIA_Lares_GotKey_09_01");	//So?
+	AI_Output(other,self,"DIA_Lares_GotKey_15_02");	//I think it will lead me to the hideout of the thieves' guild ...
+	AI_Output(self,other,"DIA_Lares_GotKey_09_03");	//Well, it could be the key to the sewers.
 };
 
 
@@ -1501,7 +1501,7 @@ instance DIA_Lares_Kanalisation(C_Info)
 	nr = 17;
 	condition = DIA_Lares_Kanalisation_Condition;
 	information = DIA_Lares_Kanalisation_Info;
-	description = "Где мне найти канализацию?";
+	description = "Where can I find the sewers?";
 };
 
 
@@ -1515,8 +1515,8 @@ func int DIA_Lares_Kanalisation_Condition()
 
 func void DIA_Lares_Kanalisation_Info()
 {
-	AI_Output(other,self,"DIA_Lares_Kanalisation_15_00");	//Где мне найти канализацию?
-	AI_Output(self,other,"DIA_Lares_Kanalisation_09_01");	//Насколько я знаю... канализации обычно выходят в океан.
+	AI_Output(other,self,"DIA_Lares_Kanalisation_15_00");	//Where can I find the sewers?
+	AI_Output(self,other,"DIA_Lares_Kanalisation_09_01");	//What do I know... they usually empty into the ocean.
 };
 
 
@@ -1547,31 +1547,31 @@ func void DIA_Lares_OtherGuild_Info()
 	{
 		if(other.guild == GIL_MIL)
 		{
-			AI_Output(self,other,"DIA_Lares_OtherGuild_09_00");	//Теперь ты в ополчении!
+			AI_Output(self,other,"DIA_Lares_OtherGuild_09_00");	//You're in the militia now!
 			B_Lares_Comment_MIL();
 		}
 		else
 		{
-			AI_Output(self,other,"DIA_Lares_OtherGuild_09_09");	//Я слышал, ты был принят.
+			AI_Output(self,other,"DIA_Lares_OtherGuild_09_09");	//I heard you got accepted.
 			B_Lares_Comment_PAL();
 		};
-		AI_Output(self,other,"DIA_Lares_OtherGuild_09_03");	//(лукаво) Только ты мог провернуть такое...
+		AI_Output(self,other,"DIA_Lares_OtherGuild_09_03");	//(mischievously) Only you could pull something like that...
 		if(Lares_WorkForLee == TRUE)
 		{
-			AI_Output(self,other,"DIA_Lares_OtherGuild_09_04");	//(озабоченно) Ты ведь никому не расскажешь, что я работаю на Ли, правда?
-			AI_Output(other,self,"DIA_Lares_OtherGuild_15_05");	//Ты же знаешь меня...
+			AI_Output(self,other,"DIA_Lares_OtherGuild_09_04");	//(concerned) You won't blow the whistle on me about working for Lee, will you?
+			AI_Output(other,self,"DIA_Lares_OtherGuild_15_05");	//But you know me ...
 		};
 	}
 	else if((other.guild == GIL_KDF) || (other.guild == GIL_NOV))
 	{
-		AI_Output(self,other,"DIA_Lares_OtherGuild_09_06");	//Я не понимаю. Ты поступил в монастырь. Как там тебе?
-		AI_Output(other,self,"DIA_Lares_OtherGuild_15_07");	//По-разному.
-		AI_Output(self,other,"DIA_Lares_OtherGuild_09_08");	//Представляю.
+		AI_Output(self,other,"DIA_Lares_OtherGuild_09_06");	//I don't get it. You entered the monastery. What's it like there?
+		AI_Output(other,self,"DIA_Lares_OtherGuild_15_07");	//Different.
+		AI_Output(self,other,"DIA_Lares_OtherGuild_09_08");	//I can imagine.
 	}
 	else if((other.guild == GIL_SLD) || (other.guild == GIL_DJG))
 	{
 		B_Lares_Comment_SLD();
-		AI_Output(self,other,"DIA_Lares_OtherGuild_09_10");	//Поздравляю.
+		AI_Output(self,other,"DIA_Lares_OtherGuild_09_10");	//Congratulations.
 	};
 	AI_StopProcessInfos(self);
 };
@@ -1583,7 +1583,7 @@ instance DIA_Addon_Lares_Forest(C_Info)
 	nr = 9;
 	condition = DIA_Addon_Lares_Forest_Condition;
 	information = DIA_Addon_Lares_Forest_Info;
-	description = "Ты можешь проводить меня через восточный лес?";
+	description = "Can you help me get through the thick woods in the east?";
 };
 
 
@@ -1597,17 +1597,17 @@ func int DIA_Addon_Lares_Forest_Condition()
 
 func void DIA_Addon_Lares_Forest_Info()
 {
-	AI_Output(other,self,"DIA_Addon_Lares_RangerHelp_Forest_15_00");	//Ты можешь проводить меня через восточный лес?
+	AI_Output(other,self,"DIA_Addon_Lares_RangerHelp_Forest_15_00");	//Can you help me get through the thick woods in the east?
 	if(Kapitel < 3)
 	{
-		AI_Output(self,other,"DIA_Addon_Lares_RangerHelp_Forest_09_01");	//Конечно. Но что тебе там нужно?
+		AI_Output(self,other,"DIA_Addon_Lares_RangerHelp_Forest_09_01");	//Okay. But what do you want to go there for?
 	};
-	AI_Output(other,self,"DIA_Addon_Lares_RangerHelp_Forest_15_02");	//Нефариус поручил мне найти недостающие орнаменты.
-	AI_Output(other,self,"DIA_Addon_Lares_RangerHelp_Forest_15_03");	//Одно из указанных им мест находится как раз в этом лесу.
+	AI_Output(other,self,"DIA_Addon_Lares_RangerHelp_Forest_15_02");	//Nefarius ordered me to find more ornaments.
+	AI_Output(other,self,"DIA_Addon_Lares_RangerHelp_Forest_15_03");	//One of the places where I'm supposed to look is in the middle of the woods.
 	if(Kapitel < 3)
 	{
-		AI_Output(self,other,"DIA_Addon_Lares_RangerHelp_Forest_09_04");	//Понимаю. Пока тебе идти туда одному было бы слишком опасно.
-		AI_Output(self,other,"DIA_Addon_Lares_RangerHelp_Forest_09_05");	//Хорошо. Когда ты будешь готов отправляться, скажи.
+		AI_Output(self,other,"DIA_Addon_Lares_RangerHelp_Forest_09_04");	//I see. And that's still too dangerous for you alone, right?
+		AI_Output(self,other,"DIA_Addon_Lares_RangerHelp_Forest_09_05");	//No problem. Let me know when you want to leave.
 		RangerHelp_OrnamentForest = TRUE;
 	}
 	else
@@ -1619,7 +1619,7 @@ func void DIA_Addon_Lares_Forest_Info()
 
 func void DIA_Lares_GoNow_GoingConditions()
 {
-	AI_Output(self,other,"DIA_Lares_GoNow_09_01");	//Пошли... Иди за мной.
+	AI_Output(self,other,"DIA_Lares_GoNow_09_01");	//Then let's go... Follow me.
 	AI_StopProcessInfos(self);
 	Lares_Distracted = FALSE;
 	Lares_Guide_Day = Wld_GetDay();
@@ -1632,8 +1632,8 @@ func void DIA_Lares_GoNow_GoingConditions()
 
 func void DIA_Addon_Lares_InfoOutsideTheCity1()
 {
-	AI_Output(self,other,"DIA_Addon_Lares_ArrivedPortalInter1_09_00");	//Теперь, когда мы покинули город и нас не могут подслушать, я хочу тебе кое-что рассказать.
-	AI_Output(self,other,"DIA_Addon_Lares_ArrivedPortalInter1_09_01");	//Орнамент, который ты мне отдал, нужно отнести Сатурасу. Ты же помнишь Сатураса, не так ли?
+	AI_Output(self,other,"DIA_Addon_Lares_ArrivedPortalInter1_09_00");	//Now that we're no longer in town and cannot be overheard, let me tell you a little more.
+	AI_Output(self,other,"DIA_Addon_Lares_ArrivedPortalInter1_09_01");	//We are now going to take this ornament that you brought me back to Saturas. You remember Saturas, don't you?
 };
 
 func void DIA_Addon_Lares_InfoOutsideTheCity2()
@@ -1642,12 +1642,12 @@ func void DIA_Addon_Lares_InfoOutsideTheCity2()
 	B_MakeRangerReadyForMeeting(self);
 	if(Lares_ArmorComment == FALSE)
 	{
-		AI_Output(self,other,"DIA_Addon_Lares_ArrivedPortalInter1_teil2_09_03");	//А такие доспехи выдают маги Воды каждому из нас. Члены общества Кольца Воды носили такую броню еще до войны с орками.
+		AI_Output(self,other,"DIA_Addon_Lares_ArrivedPortalInter1_teil2_09_03");	//And this is the armor that is issued to each of us by the Water Mages. The members of the Ring of Water have been wearing such armor since before the orc wars.
 		Lares_ArmorComment = TRUE;
 	};
-	AI_Output(other,self,"DIA_Addon_Lares_ArrivedPortalInter1_teil2_15_04");	//А как ко всему этому относится Кавалорн? Насколько я знаю, в Новом Лагере он ничем таким не занимался.
-	AI_Output(self,other,"DIA_Addon_Lares_ArrivedPortalInter1_teil2_09_05");	//Ты прав. Но наше сообщество растет, и даже я не знаю, сколько членов оно сейчас насчитывает.
-	AI_Output(self,other,"DIA_Addon_Lares_ArrivedPortalInter1_teil2_09_06");	//Но нам нужно идти. Когда мы отойдем подальше от города, мы сможем поговорить еще.
+	AI_Output(other,self,"DIA_Addon_Lares_ArrivedPortalInter1_teil2_15_04");	//What is Cavalorn's part in this? He wasn't a follower of the New Camp as far as I know.
+	AI_Output(self,other,"DIA_Addon_Lares_ArrivedPortalInter1_teil2_09_05");	//You are right, our community has grown. Even I do not know how many there are by now.
+	AI_Output(self,other,"DIA_Addon_Lares_ArrivedPortalInter1_teil2_09_06");	//But let us move on. I want to get further away from the city. We can talk more about it later.
 };
 
 func void B_StartLaresGuideToPortal()
@@ -1672,7 +1672,7 @@ instance DIA_Lares_GoNow(C_Info)
 	condition = DIA_Lares_GoNow_Condition;
 	information = DIA_Lares_GoNow_Info;
 	permanent = TRUE;
-	description = "Хорошо, пошли.";
+	description = "OK, let's go.";
 };
 
 
@@ -1702,10 +1702,10 @@ func int DIA_Lares_GoNow_Condition()
 
 func void DIA_Lares_GoNow_Info()
 {
-	AI_Output(other,self,"DIA_Lares_GoNow_15_00");	//Хорошо, пошли.
+	AI_Output(other,self,"DIA_Lares_GoNow_15_00");	//OK, let's go.
 	if(Lares_CanBringScToPlaces == FALSE)
 	{
-		AI_Output(self,other,"DIA_Addon_Lares_GoNow_09_03");	//Я не могу уйти отсюда, пока мы не узнаем больше о пропавших людях или пока меня кто-нибудь не сменит.
+		AI_Output(self,other,"DIA_Addon_Lares_GoNow_09_03");	//I cannot leave here until we know more about the missing people, or someone else takes over my duties.
 	}
 	else if(MIS_Addon_Lares_ComeToRangerMeeting == LOG_RUNNING)
 	{
@@ -1713,27 +1713,27 @@ func void DIA_Lares_GoNow_Info()
 	}
 	else
 	{
-		AI_Output(self,other,"DIA_Addon_Lares_GoNow_09_04");	//Куда?
+		AI_Output(self,other,"DIA_Addon_Lares_GoNow_09_04");	//Where?
 		Info_ClearChoices(DIA_Lares_GoNow);
 		Info_AddChoice(DIA_Lares_GoNow,Dialog_Back,DIA_Lares_GoNow_warte);
 		if((Lares_WayToOnar == TRUE) && (LaresGuide_ZuOnar != 2))
 		{
-			Info_AddChoice(DIA_Lares_GoNow,"На ферму Онара.",DIA_Lares_GoNow_Onar);
+			Info_AddChoice(DIA_Lares_GoNow,"To Onar's farm.",DIA_Lares_GoNow_Onar);
 		};
 		if((MIS_Addon_Lares_Ornament2Saturas == LOG_RUNNING) && (LaresGuide_ZumPortal != 8))
 		{
-			Info_AddChoice(DIA_Lares_GoNow,"Давай вернем орнамент Ватраса.",DIA_Lares_GoNow_Maya);
+			Info_AddChoice(DIA_Lares_GoNow,"Let us take Vatras' ornament back.",DIA_Lares_GoNow_Maya);
 		};
 		if((RangerHelp_OrnamentForest == TRUE) && (LaresGuide_OrnamentForest != 3))
 		{
-			Info_AddChoice(DIA_Lares_GoNow,"В лес на востоке.",DIA_Lares_GoNow_Forest);
+			Info_AddChoice(DIA_Lares_GoNow,"To the dense forest in the east.",DIA_Lares_GoNow_Forest);
 		};
 	};
 };
 
 func void DIA_Lares_GoNow_Maya()
 {
-	AI_Output(other,self,"DIA_Addon_Lares_GoNow_Maya_15_00");	//Давай вернем орнамент Ватраса.
+	AI_Output(other,self,"DIA_Addon_Lares_GoNow_Maya_15_00");	//Let us take Vatras' ornament back.
 	if(B_GetLaresLocation() == LOC_NW_CITY)
 	{
 		LaresGuide_ZumPortal = 1;
@@ -1772,7 +1772,7 @@ func void DIA_Lares_GoNow_Maya_ja()
 
 func void DIA_Lares_GoNow_Onar()
 {
-	AI_Output(other,self,"DIA_Addon_Lares_GoNow_Onar_15_00");	//На ферму Онара.
+	AI_Output(other,self,"DIA_Addon_Lares_GoNow_Onar_15_00");	//To Onar's farm.
 	LaresGuide_ZuOnar = 1;
 	Npc_ExchangeRoutine(self,"GUIDE");
 	DIA_Lares_GoNow_GoingConditions();
@@ -1780,7 +1780,7 @@ func void DIA_Lares_GoNow_Onar()
 
 func void DIA_Lares_GoNow_Forest()
 {
-	AI_Output(other,self,"DIA_Addon_Lares_GoNow_Forest_15_00");	//В лес на востоке.
+	AI_Output(other,self,"DIA_Addon_Lares_GoNow_Forest_15_00");	//To the dense forest in the east.
 	LaresGuide_OrnamentForest = 1;
 	Npc_ExchangeRoutine(self,"GUIDEMEDIUMWALD1");
 	DIA_Lares_GoNow_GoingConditions();
@@ -1798,38 +1798,38 @@ func void B_LaresDistractionCheck()
 	{
 		if(C_NpcIsNearWP(self,"NW_TAVERNE_BIGFARM_05"))
 		{
-			AI_Output(self,other,"DIA_Lares_GUIDE_09_00");	//Пришли.
+			AI_Output(self,other,"DIA_Lares_GUIDE_09_00");	//So, here we are.
 		}
 		else if(C_NpcIsNearWP(self,"NW_TROLLAREA_RUINS_41") || C_NpcIsNearWP(self,"NW_FOREST_PATH_62"))
 		{
-			AI_Output(self,other,"DIA_Addon_Lares_ArrivedPortal_09_00");	//Мы на месте.
+			AI_Output(self,other,"DIA_Addon_Lares_ArrivedPortal_09_00");	//We're here.
 		}
 		else if(Lares_Distracted == TRUE)
 		{
 			if(LaresGuide_ZumPortal == 3)
 			{
-				AI_Output(self,other,"DIA_Addon_Lares_ArrivedPortalInterWeiter2_09_00");	//Не отвлекай меня.
+				AI_Output(self,other,"DIA_Addon_Lares_ArrivedPortalInterWeiter2_09_00");	//Don't you break down on me now.
 			}
 			else
 			{
-				AI_Output(self,other,"DIA_Addon_Lares_ArrivedPortalInterWeiter_09_00");	//В чем дело? Почему ты задерживаешься?
+				AI_Output(self,other,"DIA_Addon_Lares_ArrivedPortalInterWeiter_09_00");	//What's wrong? Are you still holding up?
 			};
 		}
 		else
 		{
 			if(LaresGuide_ZumPortal == 3)
 			{
-				AI_Output(self,other,"DIA_Addon_Lares_GetRangerArmor_09_08");	//Вопросы есть?
+				AI_Output(self,other,"DIA_Addon_Lares_GetRangerArmor_09_08");	//Any more questions?
 			}
 			else if(!C_NpcIsNearWP(self,"NW_CITY_TO_FARM2_04"))
 			{
-				AI_Output(self,other,"DIA_Addon_Lares_ArrivedPortalInterWeiter3_09_00");	//Ты идешь дальше?
+				AI_Output(self,other,"DIA_Addon_Lares_ArrivedPortalInterWeiter3_09_00");	//Can you still go on?
 			};
 		};
 	}
 	else
 	{
-		AI_Output(self,other,"DIA_Lares_GUIDE_09_01");	//Вот ты где. А я уж начал думать, что тебя загрызли волки.
+		AI_Output(self,other,"DIA_Lares_GUIDE_09_01");	//So there you are. I was beginning to think you'd been eaten by wolves.
 	};
 };
 
@@ -1857,8 +1857,8 @@ func int DIA_Lares_GUIDE_Condition()
 func void DIA_Lares_GUIDE_Info()
 {
 	B_LaresDistractionCheck();
-	AI_Output(self,other,"DIA_Lares_GUIDE_09_02");	//Что ж, оставшуюся часть пути ты сможешь пройти сам. А мне нужно возвращаться в город...
-	AI_Output(self,other,"DIA_Lares_GUIDE_09_03");	//Просто пойдешь по этой дороге. Но помни - сумей постоять за себя, не нарушай закон и все будет в порядке.
+	AI_Output(self,other,"DIA_Lares_GUIDE_09_02");	//So, the rest of the way you can manage alone. I have to get back to the city, I've got a few things to take care of...
+	AI_Output(self,other,"DIA_Lares_GUIDE_09_03");	//Just follow this road here, and remember - stand up for yourself and don't take any crap, and it'll be smooth sailing.
 	Knows_Taverne = TRUE;
 	AI_StopProcessInfos(self);
 	self.aivar[AIV_PARTYMEMBER] = FALSE;
@@ -1895,8 +1895,8 @@ func void DIA_Addon_Lares_ArrivedPortalInter1_Info()
 	{
 		DIA_Addon_Lares_InfoOutsideTheCity1();
 		Info_ClearChoices(DIA_Addon_Lares_ArrivedPortalInter1);
-		Info_AddChoice(DIA_Addon_Lares_ArrivedPortalInter1,"Конечно.",DIA_Addon_Lares_ArrivedPortalInter1_ja);
-		Info_AddChoice(DIA_Addon_Lares_ArrivedPortalInter1,"Сатурас? Кто это такой?",DIA_Addon_Lares_ArrivedPortalInter1_wer);
+		Info_AddChoice(DIA_Addon_Lares_ArrivedPortalInter1,"Sure.",DIA_Addon_Lares_ArrivedPortalInter1_ja);
+		Info_AddChoice(DIA_Addon_Lares_ArrivedPortalInter1,"Saturas? Who is that?",DIA_Addon_Lares_ArrivedPortalInter1_wer);
 	}
 	else
 	{
@@ -1925,8 +1925,8 @@ var int LaresKnowsErolProblem;
 
 func void B_TellLaresAboutErolProblem()
 {
-	AI_Output(other,self,"DIA_Addon_Lares_ArrivedPortalInterWeiter_15_01");	//У этого парня проблемы с бандитами.
-	AI_Output(self,other,"DIA_Addon_Lares_ArrivedPortalInterWeiter_09_02");	//Бедняга. К сожалению, сейчас у нас нет на него времени.
+	AI_Output(other,self,"DIA_Addon_Lares_ArrivedPortalInterWeiter_15_01");	//That fellow over there has problems with bandits.
+	AI_Output(self,other,"DIA_Addon_Lares_ArrivedPortalInterWeiter_09_02");	//(snidely) Too bad for him, but we don't have time for that now.
 	LaresKnowsErolProblem = TRUE;
 };
 
@@ -2100,7 +2100,7 @@ func int DIA_Addon_Lares_ArrivedPortalInterWeiter4_Condition()
 
 func void DIA_Addon_Lares_ArrivedPortalInterWeiter4_Info()
 {
-	AI_Output(self,other,"DIA_Addon_Lares_ArrivedPortalInterWeiter4_09_00");	//Очень хорошо. Здесь может быть опасно.
+	AI_Output(self,other,"DIA_Addon_Lares_ArrivedPortalInterWeiter4_09_00");	//Right. It could get dangerous here.
 	B_StartOtherRoutine(BridgeBandit,"INTERCEPT");
 	LaresGuide_ZumPortal = 7;
 };
@@ -2131,14 +2131,14 @@ func void DIA_Addon_Lares_ArrivedPortal_Info()
 {
 	B_MakeRangerReadyToLeaveMeeting(self);
 	B_LaresDistractionCheck();
-	AI_Output(self,other,"DIA_Addon_Lares_ArrivedPortal_09_01");	//Возьми орнамент. Маги Воды должны быть где-то внизу. Отнеси орнамент им.
+	AI_Output(self,other,"DIA_Addon_Lares_ArrivedPortal_09_01");	//Here, take the ornament. The Water Mages must be in there somewhere. Take it to them.
 	AI_WaitTillEnd(other,self);
 	B_GiveInvItems(self,other,ItMi_Ornament_Addon_Vatras,1);
-	AI_Output(self,other,"DIA_Addon_Lares_ArrivedPortal_09_02");	//Если внизу ты встретишь каких-нибудь диких зверей, с которыми не сможешь справиться, беги к Сатурасу.
-	AI_Output(self,other,"DIA_Addon_Lares_ArrivedPortal_09_03");	//Он с ними разберется. Ну а мне нужно возвращаться.
-	AI_Output(self,other,"DIA_Addon_Lares_ArrivedPortal_09_04");	//Да, и еще одно. Не стоит бродить по округе с этим орнаментом. Сразу же отправляйся к Сатурасу.
-	AI_Output(self,other,"DIA_Addon_Lares_ArrivedPortal_09_05");	//До встречи.
-	B_LogEntry(TOPIC_Addon_KDW,"Ларес дал мне этот орнамент. Он хочет, чтобы я передал его магу Воды Сатурасу.");
+	AI_Output(self,other,"DIA_Addon_Lares_ArrivedPortal_09_02");	//If you should meet any beasts down in that hole in the ground that look like they're too much for you, flee forward to Saturas.
+	AI_Output(self,other,"DIA_Addon_Lares_ArrivedPortal_09_03");	//He'll take care of the beasts for you. I need to go back.
+	AI_Output(self,other,"DIA_Addon_Lares_ArrivedPortal_09_04");	//And one more thing: Don't even think about strolling around for long with this ornament. Go DIRECTLY to Saturas.
+	AI_Output(self,other,"DIA_Addon_Lares_ArrivedPortal_09_05");	//See you.
+	B_LogEntry(TOPIC_Addon_KDW,"Lares handed me this ornament. He wants me to give it to Saturas the Water Mage.");
 	AI_StopProcessInfos(self);
 	self.aivar[AIV_PARTYMEMBER] = FALSE;
 	Npc_ExchangeRoutine(self,"START");
@@ -2176,10 +2176,10 @@ func void DIA_Addon_Lares_Albern_Info()
 {
 	if(B_GetLaresLocation() == LOC_NW_CITY)
 	{
-		AI_Output(self,other,"DIA_Canthar_WhatOffer_Price_09_05");	//Ну что, договорились?
+		AI_Output(self,other,"DIA_Canthar_WhatOffer_Price_09_05");	//Do we have a deal?
 		DIA_Common_NoNotYet();
 	};
-	AI_Output(self,other,"DIA_Addon_Lares_Albern_09_00");	//(строго) Прекрати паясничать! Немедленно отнеси орнамент Сатурасу!
+	AI_Output(self,other,"DIA_Addon_Lares_Albern_09_00");	//(strictly) Stop goofing off! Take that ornament to Saturas already!
 	AI_StopProcessInfos(self);
 };
 
@@ -2211,24 +2211,24 @@ func void DIA_Addon_Lares_GOFORESTPRE_Info()
 	B_LaresDistractionCheck();
 	if(Ornament_Switched_Forest == TRUE)
 	{
-		AI_Output(self,other,"DIA_Addon_Lares_GOFORESTPRE_09_00");	//Ты все еще хочешь пойти со мной в лес?
+		AI_Output(self,other,"DIA_Addon_Lares_GOFORESTPRE_09_00");	//Do you still want to go into the woods with me?
 	}
 	else
 	{
-		AI_Output(self,other,"DIA_Addon_Lares_GOFORESTPRE_09_01");	//Ты уже подумал о походе в лес? Ты действительно хочешь туда направиться?
+		AI_Output(self,other,"DIA_Addon_Lares_GOFORESTPRE_09_01");	//Have you thought about going into the woods? Do you really want to do that?
 	};
 	Lares_Distracted = FALSE;
 	Lares_Guide_Day = Wld_GetDay();
 	Info_ClearChoices(DIA_Addon_Lares_GOFORESTPRE);
-	Info_AddChoice(DIA_Addon_Lares_GOFORESTPRE,"Нет, можешь идти.",DIA_Addon_Lares_GOFORESTPRE_nein);
-	Info_AddChoice(DIA_Addon_Lares_GOFORESTPRE,"Да.",DIA_Addon_Lares_GOFORESTPRE_ja);
+	Info_AddChoice(DIA_Addon_Lares_GOFORESTPRE,"No. You can go.",DIA_Addon_Lares_GOFORESTPRE_nein);
+	Info_AddChoice(DIA_Addon_Lares_GOFORESTPRE,"Yes.",DIA_Addon_Lares_GOFORESTPRE_ja);
 };
 
 func void DIA_Addon_Lares_GOFORESTPRE_ja()
 {
 	B_MakeRangerReadyForMeeting(self);
 	DIA_Common_Yes();
-	AI_Output(self,other,"DIA_Addon_Lares_GOFORESTPRE_ja_09_01");	//Прекрасно, друг мой. В таком случае, следуй за мной. Здесь может быть небезопасно.
+	AI_Output(self,other,"DIA_Addon_Lares_GOFORESTPRE_ja_09_01");	//All right, my friend. Then follow me. This is going to be gross.
 	AI_StopProcessInfos(self);
 	Npc_ExchangeRoutine(self,"GUIDEMEDIUMWALD2");
 	LaresGuide_OrnamentForest = 2;
@@ -2236,8 +2236,8 @@ func void DIA_Addon_Lares_GOFORESTPRE_ja()
 
 func void DIA_Addon_Lares_GOFORESTPRE_nein()
 {
-	AI_Output(other,self,"DIA_Addon_Lares_GOFORESTPRE_nein_15_00");	//Нет, можешь идти.
-	AI_Output(self,other,"DIA_Addon_Lares_GOFORESTPRE_nein_09_01");	//Я так понимаю, проблема решилась сама собой? Ладно, увидимся позже.
+	AI_Output(other,self,"DIA_Addon_Lares_GOFORESTPRE_nein_15_00");	//No. You can go.
+	AI_Output(self,other,"DIA_Addon_Lares_GOFORESTPRE_nein_09_01");	//I guess the matter has taken care of itself? All right. See you.
 	AI_StopProcessInfos(self);
 	Npc_ExchangeRoutine(self,"START");
 	LaresGuide_OrnamentForest = 3;
@@ -2289,7 +2289,7 @@ func void DIA_Addon_Lares_GOFOREST_Info()
 	if(Ornament_Switched_Forest == TRUE)
 	{
 		B_MakeRangerReadyToLeaveMeeting(self);
-		AI_Output(self,other,"DIA_Addon_Lares_GOFOREST_09_00");	//Ну вот. Дальше ты дойдешь сам. А я отправляюсь обратно.
+		AI_Output(self,other,"DIA_Addon_Lares_GOFOREST_09_00");	//There. You should be able to do the rest by yourself. I'm headed back, then.
 		AI_StopProcessInfos(self);
 		self.aivar[AIV_PARTYMEMBER] = FALSE;
 		Npc_ExchangeRoutine(self,"START");
@@ -2297,7 +2297,7 @@ func void DIA_Addon_Lares_GOFOREST_Info()
 	}
 	else
 	{
-		AI_Output(self,other,"DIA_Addon_Lares_GOFOREST_09_01");	//Поторопись! Я не хочу оставаться здесь дольше, чем необходимо.
+		AI_Output(self,other,"DIA_Addon_Lares_GOFOREST_09_01");	//Hurry up. I don't want to stay here any longer than I have to.
 		AI_StopProcessInfos(self);
 	};
 };
@@ -2310,7 +2310,7 @@ instance DIA_Addon_Lares_PortalInterWEITER(C_Info)
 	condition = DIA_Addon_Lares_PortalInterWEITER_Condition;
 	information = DIA_Addon_Lares_PortalInterWEITER_Info;
 	permanent = TRUE;
-	description = "Двигаемся дальше.";
+	description = "Let's move on.";
 };
 
 
@@ -2324,24 +2324,24 @@ func int DIA_Addon_Lares_PortalInterWEITER_Condition()
 
 func void DIA_Addon_Lares_PortalInterWEITER_Info()
 {
-	AI_Output(other,self,"DIA_Addon_Lares_PortalInterWEITER_15_02");	//Двигаемся дальше.
+	AI_Output(other,self,"DIA_Addon_Lares_PortalInterWEITER_15_02");	//Let's move on.
 	Lares_Distracted = FALSE;
 	Lares_Guide_Day = Wld_GetDay();
 	if(LaresGuide_ZumPortal == 7)
 	{
-		AI_Output(self,other,"DIA_Addon_Lares_PortalInterWEITER_09_03");	//Отойди немного назад.
+		AI_Output(self,other,"DIA_Addon_Lares_PortalInterWEITER_09_03");	//Keep back a little.
 	}
 	else
 	{
-		AI_Output(self,other,"DIA_Addon_Lares_PortalInterWEITER_09_04");	//Держись ко мне поближе.
+		AI_Output(self,other,"DIA_Addon_Lares_PortalInterWEITER_09_04");	//Stay close behind me.
 	};
 	if(LaresGuide_ZumPortal == 4)
 	{
-		AI_Output(other,self,"DIA_Addon_Lares_PortalInterWEITER_15_00");	//Прекрати болтать.
+		AI_Output(other,self,"DIA_Addon_Lares_PortalInterWEITER_15_00");	//Stop blabbing.
 	}
 	else if(LaresGuide_ZumPortal == 6)
 	{
-		AI_Output(other,self,"DIA_Addon_Lares_PortalInterWEITER_15_01");	//(раздраженно) Да, да.
+		AI_Output(other,self,"DIA_Addon_Lares_PortalInterWEITER_15_01");	//(irritated) Yeah, yeah.
 	};
 	AI_StopProcessInfos(self);
 	if(LaresGuide_ZumPortal == 2)
@@ -2407,7 +2407,7 @@ instance DIA_Lares_DEX(C_Info)
 	nr = 20;
 	condition = DIA_Lares_DEX_Condition;
 	information = DIA_Lares_DEX_Info;
-	description = "Ты можешь научить меня чему-нибудь?";
+	description = "Can you teach me something?";
 };
 
 
@@ -2418,13 +2418,13 @@ func int DIA_Lares_DEX_Condition()
 
 func void DIA_Lares_DEX_Info()
 {
-	AI_Output(other,self,"DIA_Lares_DEX_15_00");	//Ты можешь научить меня чему-нибудь?
-	AI_Output(self,other,"DIA_Addon_Lares_DEX_Add_09_01");	//Конечно. Я могу помочь тебе стать более сильным и ловким.
+	AI_Output(other,self,"DIA_Lares_DEX_15_00");	//Can you teach me something?
+	AI_Output(self,other,"DIA_Addon_Lares_DEX_Add_09_01");	//Sure. I can help you become stronger and more dexterous if you like.
 	Lares_TeachDEX = TRUE;
 	if(DIA_Kardif_Lernen_permanent == FALSE)
 	{
 		Log_CreateTopic(TOPIC_CityTeacher,LOG_NOTE);
-		B_LogEntry(TOPIC_CityTeacher,"Ларес может помочь мне повысить мою ловкость и силу.");
+		B_LogEntry(TOPIC_CityTeacher,"Lares can help me become stronger and more dextrous.");
 	};
 };
 
@@ -2449,7 +2449,7 @@ instance DIA_Lares_TEACH(C_Info)
 	condition = DIA_Lares_TEACH_Condition;
 	information = DIA_Lares_TEACH_Info;
 	permanent = TRUE;
-	description = "Тренируй меня.";
+	description = "Teach me something.";
 };
 
 
@@ -2463,7 +2463,7 @@ func int DIA_Lares_TEACH_Condition()
 
 func void DIA_Lares_TEACH_Info()
 {
-	AI_Output(other,self,"DIA_Addon_Lares_Teach_15_00");	//Тренируй меня.
+	AI_Output(other,self,"DIA_Addon_Lares_Teach_15_00");	//Teach me something.
 	Lares_MerkeDEX = ATR_Training[ATR_DEXTERITY];
 	Lares_MerkeSTR = ATR_Training[ATR_STRENGTH];
 	B_BuildLearnDialog_Lares();
@@ -2473,11 +2473,11 @@ func void DIA_Lares_TEACH_BACK()
 {
 	if(ATR_Training[ATR_DEXTERITY] > Lares_MerkeDEX)
 	{
-		AI_Output(self,other,"DIA_Lares_TEACH_BACK_09_00");	//Ты уже стал более ловким.
+		AI_Output(self,other,"DIA_Lares_TEACH_BACK_09_00");	//You've already gotten more dexterous.
 	};
 	if(ATR_Training[ATR_STRENGTH] > Lares_MerkeSTR)
 	{
-		AI_Output(self,other,"DIA_Addon_Lares_TEACH_BACK_Add_09_00");	//(оценивающе) Очень хорошо. Ты стал сильнее.
+		AI_Output(self,other,"DIA_Addon_Lares_TEACH_BACK_Add_09_00");	//(appraisingly). Good. Your strength has increased.
 	};
 	Info_ClearChoices(DIA_Lares_TEACH);
 };
@@ -2523,7 +2523,7 @@ instance DIA_Lares_AnyNews(C_Info)
 	condition = DIA_Lares_AnyNews_Condition;
 	information = DIA_Lares_AnyNews_Info;
 	permanent = TRUE;
-	description = "Есть новости?";
+	description = "Any news?";
 };
 
 
@@ -2537,15 +2537,15 @@ func int DIA_Lares_AnyNews_Condition()
 
 func void DIA_Lares_AnyNews_Info()
 {
-	AI_Output(other,self,"DIA_Lares_AnyNews_15_00");	//Есть новости?
+	AI_Output(other,self,"DIA_Lares_AnyNews_15_00");	//Any news?
 	if(MIS_RescueBennet == LOG_SUCCESS)
 	{
 		if(Lares_AnyNews_OneTime == FALSE)
 		{
-			AI_Output(self,other,"DIA_Lares_AnyNews_09_01");	//Основные новости связаны с тобой. Беннета отпустили, и он возвращается на ферму.
+			AI_Output(self,other,"DIA_Lares_AnyNews_09_01");	//You're responsible for the best news yourself. They've let Bennet go again, he's back at the farm.
 			if(!Npc_KnowsInfo(other,DIA_Bennet_Present))
 			{
-				AI_Output(self,other,"DIA_Lares_AnyNews_09_02");	//Иди к нему, я думаю, он хочет отблагодарить тебя лично.
+				AI_Output(self,other,"DIA_Lares_AnyNews_09_02");	//Go to him, I think he'd like to thank you himself.
 			};
 			Lares_AnyNews_OneTime = TRUE;
 		}
@@ -2556,23 +2556,23 @@ func void DIA_Lares_AnyNews_Info()
 	}
 	else
 	{
-		AI_Output(self,other,"DIA_Lares_AnyNews_09_03");	//Можно сказать и так. Паладины арестовали Беннета, нашего кузнеца.
+		AI_Output(self,other,"DIA_Lares_AnyNews_09_03");	//You could say so. The paladins have arrested Bennet, our smith.
 		if(MIS_RescueBennet == LOG_RUNNING)
 		{
-			AI_Output(other,self,"DIA_Lares_AnyNews_15_04");	//Я слышал. Нечистое это дело.
-			AI_Output(self,other,"DIA_Lares_AnyNews_09_05");	//Ну, ты сам все понимаешь.
+			AI_Output(other,self,"DIA_Lares_AnyNews_15_04");	//So I've heard. That's a bad business.
+			AI_Output(self,other,"DIA_Lares_AnyNews_09_05");	//You can say that again.
 		}
 		else
 		{
-			AI_Output(other,self,"DIA_Lares_AnyNews_15_06");	//Как это случилось?
-			AI_Output(self,other,"DIA_Lares_AnyNews_09_07");	//Беннет пришел в город за покупками. Но вернуться ему было не суждено.
+			AI_Output(other,self,"DIA_Lares_AnyNews_15_06");	//How did that happen?
+			AI_Output(self,other,"DIA_Lares_AnyNews_09_07");	//Bennet went to town to buy supplies. Well, he never came back.
 			MIS_RescueBennet = LOG_RUNNING;
 			Log_CreateTopic(TOPIC_RescueBennet,LOG_MISSION);
 			Log_SetTopicStatus(TOPIC_RescueBennet,LOG_RUNNING);
-			B_LogEntry(TOPIC_RescueBennet,"Кузнец Беннет арестован паладинами в городе.");
+			B_LogEntry(TOPIC_RescueBennet,"Bennet the blacksmith was arrested by the paladins in Khorinis.");
 			if(Hodges_isAlive_Kap3 == TRUE)
 			{
-				AI_Output(self,other,"DIA_Lares_AnyNews_09_08");	//Если хочешь узнать больше, расспроси Ходжеса, он был в городе вместе с Беннетом.
+				AI_Output(self,other,"DIA_Lares_AnyNews_09_08");	//If you want to learn more, you should ask Hodges, he was in the city with Bennet.
 				if(!Npc_KnowsInfo(other,DIA_Hodges_BennetsCrime))
 				{
 					Log_AddEntry(TOPIC_RescueBennet,"Чтобы узнать больше, мне надо поговорить с его учеником Ходжесом.");
@@ -2589,7 +2589,7 @@ instance DIA_Lares_NewsAboutBennet(C_Info)
 	nr = 6;
 	condition = DIA_Lares_NewsAboutBennet_Condition;
 	information = DIA_Lares_NewsAboutBennet_Info;
-	description = "Есть новости о Беннете?";
+	description = "Any news of Bennet?";
 };
 
 
@@ -2603,11 +2603,11 @@ func int DIA_Lares_NewsAboutBennet_Condition()
 
 func void DIA_Lares_NewsAboutBennet_Info()
 {
-	AI_Output(other,self,"DIA_Lares_NewsAboutBennet_15_00");	//Есть новости о Беннете?
-	AI_Output(self,other,"DIA_Lares_NewsAboutBennet_09_01");	//Его увели в казармы и бросили там за решетку.
-	AI_Output(other,self,"DIA_Lares_NewsAboutBennet_15_02");	//Как нам вызволить его оттуда?
-	AI_Output(self,other,"DIA_Lares_NewsAboutBennet_09_03");	//Пока у меня нет никаких идей. Я не могу пробраться в его камеру и поговорить с ним.
-	AI_Output(self,other,"DIA_Lares_NewsAboutBennet_09_04");	//Все, что мне остается - это держать ушки на макушке, может, мне удастся что-то узнать.
+	AI_Output(other,self,"DIA_Lares_NewsAboutBennet_15_00");	//Any news of Bennet?
+	AI_Output(self,other,"DIA_Lares_NewsAboutBennet_09_01");	//They seem to have taken him to the barracks and tossed him into the dungeon.
+	AI_Output(other,self,"DIA_Lares_NewsAboutBennet_15_02");	//How can we get him out of there?
+	AI_Output(self,other,"DIA_Lares_NewsAboutBennet_09_03");	//I don't have any ideas so far. I can't get to his cell to talk to him.
+	AI_Output(self,other,"DIA_Lares_NewsAboutBennet_09_04");	//All I can do is keep my ears open, but there isn't much to learn around here.
 };
 
 
@@ -2617,7 +2617,7 @@ instance DIA_Lares_Kap4_PERM(C_Info)
 	nr = 6;
 	condition = DIA_Lares_Kap4_PERM_Condition;
 	information = DIA_Lares_Kap4_PERM_Info;
-	description = "Почему ты не охотишься на драконов?";
+	description = "Why aren't you out hunting dragons?";
 };
 
 
@@ -2631,9 +2631,9 @@ func int DIA_Lares_Kap4_PERM_Condition()
 
 func void DIA_Lares_Kap4_PERM_Info()
 {
-	AI_Output(other,self,"DIA_Lares_Kap4_PERM_15_00");	//Почему ты не охотишься на драконов?
-	AI_Output(self,other,"DIA_Lares_Kap4_PERM_09_01");	//Это не по мне. Пусть этим занимаются другие.
-	AI_Output(self,other,"DIA_Lares_Kap4_PERM_09_02");	//Нет уж, спасибо. Чистый морской воздух - это все, что мне сейчас нужно.
+	AI_Output(other,self,"DIA_Lares_Kap4_PERM_15_00");	//Why aren't you out hunting dragons?
+	AI_Output(self,other,"DIA_Lares_Kap4_PERM_09_01");	//That's not my kind of thing, I'll leave that to the others.
+	AI_Output(self,other,"DIA_Lares_Kap4_PERM_09_02");	//Nah, nah. Fresh sea air - that's what I need now.
 };
 
 
@@ -2644,7 +2644,7 @@ instance DIA_Lares_KnowWhereEnemy(C_Info)
 	condition = DIA_Lares_KnowWhereEnemy_Condition;
 	information = DIA_Lares_KnowWhereEnemy_Info;
 	permanent = TRUE;
-	description = "Ты не хочешь покинуть этот остров?";
+	description = "Would you want to leave this island?";
 };
 
 
@@ -2658,12 +2658,12 @@ func int DIA_Lares_KnowWhereEnemy_Condition()
 
 func void DIA_Lares_KnowWhereEnemy_Info()
 {
-	AI_Output(other,self,"DIA_Lares_KnowWhereEnemy_15_00");	//Ты не хочешь покинуть этот остров?
-	AI_Output(self,other,"DIA_Lares_KnowWhereEnemy_09_01");	//Это самое большое мое желание. А что ты задумал?
-	AI_Output(other,self,"DIA_Lares_KnowWhereEnemy_15_02");	//Я выяснил, где скрывается повелитель драконов. Он на острове, недалеко отсюда.
-	AI_Output(other,self,"DIA_Lares_KnowWhereEnemy_15_03");	//Я собираюсь избавиться от него раз и навсегда.
-	AI_Output(self,other,"DIA_Lares_KnowWhereEnemy_09_04");	//Звучит заманчиво. Если я тебе нужен, ты можешь на меня рассчитывать.
-	AI_Output(self,other,"DIA_Lares_KnowWhereEnemy_09_05");	//Тебе не нужен учитель ловкости или боя одноручным оружием в твоем путешествии?
+	AI_Output(other,self,"DIA_Lares_KnowWhereEnemy_15_00");	//Would you fancy leaving this island?
+	AI_Output(self,other,"DIA_Lares_KnowWhereEnemy_09_01");	//More than anything. What have you got in mind?
+	AI_Output(other,self,"DIA_Lares_KnowWhereEnemy_15_02");	//I found out where the leader of the dragons is hiding. He's on an island, not far from here.
+	AI_Output(other,self,"DIA_Lares_KnowWhereEnemy_15_03");	//I intend to get rid of him for good.
+	AI_Output(self,other,"DIA_Lares_KnowWhereEnemy_09_04");	//Sounds like a blast. If you can use me, I'm in.
+	AI_Output(self,other,"DIA_Lares_KnowWhereEnemy_09_05");	//Couldn't you use a teacher for dexterity or combat with one-handed weapons on your journey?
 	if(SCToldLaresHeKnowWhereEnemy == FALSE)
 	{
 		B_LogEntry(TOPIC_Crew,"Если я возьму с собой Лареса, то он сможет помочь мне с одноручным оружием и повысить мою ловкость.");
@@ -2671,28 +2671,28 @@ func void DIA_Lares_KnowWhereEnemy_Info()
 	};
 	if(Crewmember_Count >= Max_Crew)
 	{
-		AI_Output(other,self,"DIA_Lares_KnowWhereEnemy_15_06");	//Корабль уже полон, но я вернусь к тебе, если что-то изменится.
+		AI_Output(other,self,"DIA_Lares_KnowWhereEnemy_15_06");	//The ship's already full, but I'll get back to you if there is a change.
 	}
 	else
 	{
 		Info_ClearChoices(DIA_Lares_KnowWhereEnemy);
-		Info_AddChoice(DIA_Lares_KnowWhereEnemy,"Я ценю твое предложение, но вынужден отказать тебе.",DIA_Lares_KnowWhereEnemy_No);
-		Info_AddChoice(DIA_Lares_KnowWhereEnemy,"Я знал, что могу положиться на тебя.",DIA_Lares_KnowWhereEnemy_Yes);
+		Info_AddChoice(DIA_Lares_KnowWhereEnemy,"I have no use for you.",DIA_Lares_KnowWhereEnemy_No);
+		Info_AddChoice(DIA_Lares_KnowWhereEnemy,"I knew I could rely on you.",DIA_Lares_KnowWhereEnemy_Yes);
 	};
 };
 
 func void DIA_Lares_KnowWhereEnemy_Yes()
 {
-	AI_Output(other,self,"DIA_Lares_KnowWhereEnemy_Yes_15_00");	//Я знал, что могу положиться на тебя.
-	AI_Output(other,self,"DIA_Lares_KnowWhereEnemy_Yes_15_01");	//Встретимся у корабля.
-	AI_Output(self,other,"DIA_Lares_KnowWhereEnemy_Yes_09_02");	//Ты человек действия - это мне нравится. Увидимся позже.
+	AI_Output(other,self,"DIA_Lares_KnowWhereEnemy_Yes_15_00");	//I knew I could rely on you.
+	AI_Output(other,self,"DIA_Lares_KnowWhereEnemy_Yes_15_01");	//We're all going to meet at the ship.
+	AI_Output(self,other,"DIA_Lares_KnowWhereEnemy_Yes_09_02");	//A man of action, that's what I like. See you later.
 	B_JoinShip(self);
 };
 
 func void DIA_Lares_KnowWhereEnemy_No()
 {
-	AI_Output(other,self,"DIA_Lares_KnowWhereEnemy_No_15_00");	//Я ценю твое предложение, но вынужден отказать тебе.
-	AI_Output(self,other,"DIA_Lares_KnowWhereEnemy_No_09_01");	//Ты должен понять, что ты хочешь. Если захочешь вернуться к этому вопросу, ты знаешь, где меня найти.
+	AI_Output(other,self,"DIA_Lares_KnowWhereEnemy_No_15_00");	//I appreciate your offer, but I have no use for you.
+	AI_Output(self,other,"DIA_Lares_KnowWhereEnemy_No_09_01");	//You must know what you want. If you want to talk about it later, you know where to find me.
 	if(other.guild == GIL_DJG)
 	{
 		Lares_IsOnBoard = LOG_OBSOLETE;
@@ -2712,7 +2712,7 @@ instance DIA_Lares_LeaveMyShip(C_Info)
 	condition = DIA_Lares_LeaveMyShip_Condition;
 	information = DIA_Lares_LeaveMyShip_Info;
 	permanent = TRUE;
-	description = "Будет лучше, если ты не поплывешь со мной.";
+	description = "It's better if you don't come along.";
 };
 
 
@@ -2726,8 +2726,8 @@ func int DIA_Lares_LeaveMyShip_Condition()
 
 func void DIA_Lares_LeaveMyShip_Info()
 {
-	AI_Output(other,self,"DIA_Lares_LeaveMyShip_15_00");	//Будет лучше, если ты не поплывешь со мной.
-	AI_Output(self,other,"DIA_Lares_LeaveMyShip_09_01");	//Как знаешь, но в будущем думай, что ты обещаешь и кому.
+	AI_Output(other,self,"DIA_Lares_LeaveMyShip_15_00");	//It's better if you don't come along.
+	AI_Output(self,other,"DIA_Lares_LeaveMyShip_09_01");	//As you like, but in the future, think about what you promise to whom.
 	if(other.guild == GIL_DJG)
 	{
 		Lares_IsOnBoard = LOG_OBSOLETE;
@@ -2748,7 +2748,7 @@ instance DIA_Lares_StillNeedYou(C_Info)
 	condition = DIA_Lares_StillNeedYou_Condition;
 	information = DIA_Lares_StillNeedYou_Info;
 	permanent = TRUE;
-	description = "Ты все еще заинтересован в месте на корабле?";
+	description = "Are you still interested in the voyage?";
 };
 
 
@@ -2762,17 +2762,17 @@ func int DIA_Lares_StillNeedYou_Condition()
 
 func void DIA_Lares_StillNeedYou_Info()
 {
-	AI_Output(other,self,"DIA_Lares_StillNeedYou_15_00");	//Ты все еще заинтересован в месте на корабле?
+	AI_Output(other,self,"DIA_Lares_StillNeedYou_15_00");	//Are you still interested in the voyage?
 	if(Lares_IsOnBoard == LOG_OBSOLETE)
 	{
-		AI_Output(self,other,"DIA_Lares_StillNeedYou_09_01");	//Обычно я не позволяю людям так обращаться со мной, но так как ты - один из нас, на этот раз я тебя прощу.
-		AI_Output(self,other,"DIA_Lares_StillNeedYou_09_02");	//Встретимся на корабле.
+		AI_Output(self,other,"DIA_Lares_StillNeedYou_09_01");	//Normally, I don't let people treat me like that, but since you're one of us, I'll let you get away with it this time.
+		AI_Output(self,other,"DIA_Lares_StillNeedYou_09_02");	//We'll meet on the ship.
 		B_JoinShip(self);
 	}
 	else
 	{
-		AI_Output(self,other,"DIA_Lares_StillNeedYou_09_03");	//Не обижайся, но я думаю, ты был прав.
-		AI_Output(self,other,"DIA_Lares_StillNeedYou_09_04");	//Мне лучше остаться здесь.
+		AI_Output(self,other,"DIA_Lares_StillNeedYou_09_03");	//Don't take it personally, but I think you were right.
+		AI_Output(self,other,"DIA_Lares_StillNeedYou_09_04");	//It's better if I stay here.
 		AI_StopProcessInfos(self);
 	};
 };

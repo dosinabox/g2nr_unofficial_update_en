@@ -58,7 +58,7 @@ func void B_Hokurn_WineComment()
 {
 	if((Hokurn_WineGiven == TRUE) && (Hokurn_WineComment == FALSE))
 	{
-		AI_Output(self,other,"DIA_Hokurn_WhereDragon_Booze_01_01");	//За хорошее вино я готов сразиться со всеми драконами мира.
+		AI_Output(self,other,"DIA_Hokurn_WhereDragon_Booze_01_01");	//I'd fight every dragon in the world for a fine vintage.
 		Hokurn_WineComment = TRUE;
 	};
 };
@@ -117,13 +117,13 @@ func void B_GiveDrinkToHokurn()
 	};
 	if(HokurnGetsDrink == FALSE)
 	{
-		AI_Output(self,other,"B_Hokurn_Sauf_01_00");	//(рыгает) Ох, какое блаженство!
+		AI_Output(self,other,"B_Hokurn_Sauf_01_00");	//(burps) Ha, that hit the spot.
 		B_Hokurn_WineComment();
-		AI_Output(self,other,"B_Hokurn_Sauf_01_01");	//Теперь я опять могу размышлять здраво. Что я могу сделать для тебя?
+		AI_Output(self,other,"B_Hokurn_Sauf_01_01");	//So, now I can think clearly again. What can I do for you?
 	}
 	else
 	{
-		AI_Output(self,other,"DIA_Hokurn_DrinkAndLearn_01_01");	//Мне стало гораздо лучше. Я теперь готов ко всему.
+		AI_Output(self,other,"DIA_Hokurn_DrinkAndLearn_01_01");	//I'm feeling a lot better. I'm ready for anything.
 		B_Hokurn_WineComment();
 	};
 	HokurnLastDrink = B_GetDayPlus();
@@ -161,40 +161,40 @@ func int DIA_Hokurn_Hello_Condition()
 
 func void DIA_Hokurn_Hello_Info()
 {
-	AI_Output(self,other,"DIA_Hokurn_Hello_01_00");	//У тебя не найдется чего-нибудь выпить?
-	AI_Output(other,self,"DIA_Hokurn_Hello_15_01");	//Полагаю, вода тебе не подойдет.
-	AI_Output(self,other,"DIA_Hokurn_Hello_01_02");	//Нет, черт побери! Мне нужно что-нибудь алкогольное, чтобы я, наконец, мог избавиться от этой проклятой головной боли.
-	AI_Output(self,other,"DIA_Hokurn_Hello_01_03");	//Когда мне долго не удается промочить горло, мой череп раскалывается и мне кажется, что он вот-вот взорвется.
+	AI_Output(self,other,"DIA_Hokurn_Hello_01_00");	//Do you have anything to drink?
+	AI_Output(other,self,"DIA_Hokurn_Hello_15_01");	//I assume that it's not water you want.
+	AI_Output(self,other,"DIA_Hokurn_Hello_01_02");	//No, damnit!! I need something alcoholic so I can finally get rid of these damned headaches.
+	AI_Output(self,other,"DIA_Hokurn_Hello_01_03");	//When I haven't had anything to drink for a while, my skull feels like it's going to explode at any moment.
 	Info_ClearChoices(DIA_Hokurn_Hello);
-	Info_AddChoice(DIA_Hokurn_Hello,"Я ничем не могу помочь тебе.",DIA_Hokurn_Hello_No);
+	Info_AddChoice(DIA_Hokurn_Hello,"There's nothing I can give you.",DIA_Hokurn_Hello_No);
 	if(C_GotDrinkForHokurn())
 	{
-		Info_AddChoice(DIA_Hokurn_Hello,"Вот, возьми это.",DIA_Hokurn_Hello_Yes);
+		Info_AddChoice(DIA_Hokurn_Hello,"Here, take this.",DIA_Hokurn_Hello_Yes);
 	};
 };
 
 func void DIA_Hokurn_Hello_No()
 {
-	AI_Output(other,self,"DIA_Hokurn_Hello_No_15_00");	//Я ничем не могу помочь тебе.
-	AI_Output(self,other,"DIA_Hokurn_Hello_No_01_01");	//Тогда проваливай!
+	AI_Output(other,self,"DIA_Hokurn_Hello_No_15_00");	//There's nothing I can give you.
+	AI_Output(self,other,"DIA_Hokurn_Hello_No_01_01");	//Then scram!
 	Info_ClearChoices(DIA_Hokurn_Hello);
 	Info_AddChoice(DIA_Hokurn_Hello,Dialog_Ende,DIA_Hokurn_Hello_END);
-	Info_AddChoice(DIA_Hokurn_Hello,"Еще одно...",DIA_Hokurn_Hello_ASK1);
+	Info_AddChoice(DIA_Hokurn_Hello,"One more thing...",DIA_Hokurn_Hello_ASK1);
 };
 
 func void DIA_Hokurn_Hello_ASK1()
 {
-	AI_Output(other,self,"DIA_Hokurn_Hello_ASK1_15_00");	//Еще одно...
-	AI_Output(self,other,"DIA_Hokurn_Hello_ASK1_01_01");	//(ревет) Ты что, не понял меня? УБИРАЙСЯ!!!
+	AI_Output(other,self,"DIA_Hokurn_Hello_ASK1_15_00");	//One more thing...
+	AI_Output(self,other,"DIA_Hokurn_Hello_ASK1_01_01");	//(bellows) Didn't you understand me? PISS OFF!!!
 	Info_ClearChoices(DIA_Hokurn_Hello);
 	Info_AddChoice(DIA_Hokurn_Hello,Dialog_Ende,DIA_Hokurn_Hello_END);
-	Info_AddChoice(DIA_Hokurn_Hello,"Это важно.",DIA_Hokurn_Hello_ASK2);
+	Info_AddChoice(DIA_Hokurn_Hello,"It's important.",DIA_Hokurn_Hello_ASK2);
 };
 
 func void DIA_Hokurn_Hello_ASK2()
 {
-	AI_Output(other,self,"DIA_Hokurn_Hello_ASK2_15_00");	//Это важно.
-	AI_Output(self,other,"DIA_Hokurn_Hello_ASK2_01_01");	//(ревет) Ты сам напросился!
+	AI_Output(other,self,"DIA_Hokurn_Hello_ASK2_15_00");	//It's important.
+	AI_Output(self,other,"DIA_Hokurn_Hello_ASK2_01_01");	//(bellows) You asked for it.
 	Info_ClearChoices(DIA_Hokurn_Hello);
 	AI_StopProcessInfos(self);
 	B_Attack(self,other,AR_NONE,1);
@@ -208,7 +208,7 @@ func void DIA_Hokurn_Hello_END()
 
 func void DIA_Hokurn_Hello_Yes()
 {
-	AI_Output(other,self,"DIA_Hokurn_Hello_Yes_15_00");	//Вот, возьми это.
+	AI_Output(other,self,"DIA_Hokurn_Hello_Yes_15_00");	//Here, take this.
 	B_GiveDrinkToHokurn();
 	Info_ClearChoices(DIA_Hokurn_Hello);
 };
@@ -221,7 +221,7 @@ instance DIA_Hokurn_Drink(C_Info)
 	condition = DIA_Hokurn_Drink_Condition;
 	information = DIA_Hokurn_Drink_Info;
 	permanent = TRUE;
-	description = "Я принес тебе выпивку.";
+	description = "I brought you something to drink.";
 };
 
 
@@ -238,8 +238,8 @@ func int DIA_Hokurn_Drink_Condition()
 
 func void DIA_Hokurn_Drink_Info()
 {
-	AI_Output(other,self,"DIA_Hokurn_Drink_15_00");	//Я принес тебе выпивку.
-	AI_Output(self,other,"DIA_Hokurn_Drink_01_01");	//(жадно) Давай сюда!!!
+	AI_Output(other,self,"DIA_Hokurn_Drink_15_00");	//I brought you something to drink.
+	AI_Output(self,other,"DIA_Hokurn_Drink_01_01");	//(greedy) Gimme!!
 	B_GiveDrinkToHokurn();
 };
 
@@ -251,7 +251,7 @@ instance DIA_Hokurn_Question(C_Info)
 	condition = DIA_Hokurn_Question_Condition;
 	information = DIA_Hokurn_Question_Info;
 	permanent = TRUE;
-	description = "Мне нужна кое-какая информация.";
+	description = "I need some information.";
 };
 
 
@@ -265,9 +265,9 @@ func int DIA_Hokurn_Question_Condition()
 
 func void DIA_Hokurn_Question_Info()
 {
-	AI_Output(other,self,"DIA_Hokurn_Question_15_00");	//Мне нужна кое-какая информация.
-	AI_Output(self,other,"DIA_Hokurn_Question_01_01");	//(раздраженно) Я думал, ты меня понял. Я говорю только с друзьями.
-	AI_Output(self,other,"DIA_Hokurn_Question_01_02");	//А друзья всегда делятся со мной выпивкой. Понял? Теперь проваливай!
+	AI_Output(other,self,"DIA_Hokurn_Question_15_00");	//I need some information.
+	AI_Output(self,other,"DIA_Hokurn_Question_01_01");	//(annoyed) I thought you understood me. I only talk to friends.
+	AI_Output(self,other,"DIA_Hokurn_Question_01_02");	//And friends offer you something to drink. Got it? Now scram!
 	AI_StopProcessInfos(self);
 };
 
@@ -280,7 +280,7 @@ instance DIA_Hokurn_Learn(C_Info)
 	nr = 6;
 	condition = DIA_Hokurn_Learn_Condition;
 	information = DIA_Hokurn_Learn_Info;
-	description = "Я ищу человека, который мог бы научить меня чему-нибудь.";
+	description = "I'm looking for someone who can teach me something.";
 };
 
 
@@ -294,10 +294,10 @@ func int DIA_Hokurn_Learn_Condition()
 
 func void DIA_Hokurn_Learn_Info()
 {
-	AI_Output(other,self,"DIA_Hokurn_Learn_15_00");	//Я ищу человека, который мог бы научить меня чему-нибудь.
+	AI_Output(other,self,"DIA_Hokurn_Learn_15_00");	//I'm looking for someone who can teach me something.
 	if(VisibleGuild(other) == GIL_KDF)
 	{
-		AI_Output(self,other,"DIA_Hokurn_Teach_01_03");	//Что ты понимаешь. Даже маги не чуждаются оружия ближнего боя.
+		AI_Output(self,other,"DIA_Hokurn_Teach_01_03");	//What do you know. Even magicians use close combat weapons.
 	};
 	if((RealTalentValue(NPC_TALENT_1H) >= TeachLimit_1H_Hokurn) && (RealTalentValue(NPC_TALENT_2H) >= TeachLimit_2H_Hokurn))
 	{
@@ -307,37 +307,37 @@ func void DIA_Hokurn_Learn_Info()
 	}
 	else
 	{
-		AI_Output(self,other,"DIA_Hokurn_Learn_01_01");	//Я мог бы обучить тебя некоторым вещам. Я лучший боец на многие мили вокруг.
-		AI_Output(self,other,"DIA_Hokurn_Learn_01_02");	//Так как мы друзья, я сделаю тебе скидку. Это будет стоить 300 золотых монет.
+		AI_Output(self,other,"DIA_Hokurn_Learn_01_01");	//I could teach you a few things. I'm the best fighter for miles around.
+		AI_Output(self,other,"DIA_Hokurn_Learn_01_02");	//Since we're friends, I'll give you a special price. 300 gold pieces.
 		Log_CreateTopic(TOPIC_OutTeacher,LOG_NOTE);
-		B_LogEntry(TOPIC_OutTeacher,"Охотник на драконов Хокарн сможет обучить меня различным боевым приемам.");
+		B_LogEntry(TOPIC_OutTeacher,"Hokurn the dragon hunter can train me as a fighter.");
 		Info_ClearChoices(DIA_Hokurn_Learn);
-		Info_AddChoice(DIA_Hokurn_Learn,"Это для меня слишком дорого.",DIA_Hokurn_Learn_TooExpensive);
+		Info_AddChoice(DIA_Hokurn_Learn,"That's too expensive for me.",DIA_Hokurn_Learn_TooExpensive);
 		if(Npc_HasItems(other,ItMi_Gold) >= 300)
 		{
-			Info_AddChoice(DIA_Hokurn_Learn,"Хорошо, вот деньги.",DIA_Hokurn_Learn_OK);
+			Info_AddChoice(DIA_Hokurn_Learn,"All right, here's the money.",DIA_Hokurn_Learn_OK);
 		};
 	};
 };
 
 func void DIA_Hokurn_Learn_TooExpensive()
 {
-	AI_Output(other,self,"DIA_Hokurn_Learn_TooExpensive_15_00");	//Это для меня слишком дорого.
-	AI_Output(self,other,"DIA_Hokurn_Learn_TooExpensive_01_01");	//Слишком дорого? Это меньше, чем любой другой запросил бы на моем месте.
-	AI_Output(self,other,"DIA_Hokurn_Learn_TooExpensive_01_02");	//Ну, сам подумай.
+	AI_Output(other,self,"DIA_Hokurn_Learn_TooExpensive_15_00");	//That's too expensive for me.
+	AI_Output(self,other,"DIA_Hokurn_Learn_TooExpensive_01_01");	//Too expensive? That's less than anyone else in my place would charge.
+	AI_Output(self,other,"DIA_Hokurn_Learn_TooExpensive_01_02");	//Think about it.
 	Info_ClearChoices(DIA_Hokurn_Learn);
 };
 
 func void B_Hokurn_TeachPlayer()
 {
 	B_GiveInvItems(other,self,ItMi_Gold,300);
-	AI_Output(self,other,"DIA_Hokurn_PayTeacher_01_01");	//Ты не пожалеешь!
+	AI_Output(self,other,"DIA_Hokurn_PayTeacher_01_01");	//You won't be sorry!
 	Hokurn_TeachPlayer = TRUE;
 };
 
 func void DIA_Hokurn_Learn_OK()
 {
-	AI_Output(other,self,"DIA_Hokurn_Learn_OK_15_00");	//Хорошо, вот деньги.
+	AI_Output(other,self,"DIA_Hokurn_Learn_OK_15_00");	//Deal. Here's the money!
 	B_Hokurn_TeachPlayer();
 	Info_ClearChoices(DIA_Hokurn_Learn);
 };
@@ -350,7 +350,7 @@ instance DIA_Hokurn_PayTeacher(C_Info)
 	condition = DIA_Hokurn_PayTeacher_Condition;
 	information = DIA_Hokurn_PayTeacher_Info;
 	permanent = TRUE;
-	description = "Вот твои деньги. Я хочу, чтобы ты обучил меня.";
+	description = "Here's your money. I want to be trained.";
 };
 
 
@@ -367,7 +367,7 @@ func int DIA_Hokurn_PayTeacher_Condition()
 
 func void DIA_Hokurn_PayTeacher_Info()
 {
-	AI_Output(other,self,"DIA_Hokurn_PayTeacher_15_00");	//Вот твои деньги. Я хочу, чтобы ты обучил меня.
+	AI_Output(other,self,"DIA_Hokurn_PayTeacher_15_00");	//Here's your money. I want to be trained.
 	if((RealTalentValue(NPC_TALENT_1H) >= TeachLimit_1H_Hokurn) && (RealTalentValue(NPC_TALENT_2H) >= TeachLimit_2H_Hokurn))
 	{
 		B_Say(self,other,"$NOLEARNYOUREBETTER");
@@ -388,7 +388,7 @@ instance DIA_Hokurn_DrinkAndLearn(C_Info)
 	condition = DIA_Hokurn_DrinkAndLearn_Condition;
 	information = DIA_Hokurn_DrinkAndLearn_Info;
 	permanent = TRUE;
-	description = "Вот, держи выпивку.";
+	description = "Here's something to drink for you.";
 };
 
 
@@ -405,7 +405,7 @@ func int DIA_Hokurn_DrinkAndLearn_Condition()
 
 func void DIA_Hokurn_DrinkAndLearn_Info()
 {
-	AI_Output(other,self,"DIA_Hokurn_DrinkAndLearn_15_00");	//Вот, держи выпивку.
+	AI_Output(other,self,"DIA_Hokurn_DrinkAndLearn_15_00");	//Here's something to drink for you.
 	B_GiveDrinkToHokurn();
 };
 
@@ -415,7 +415,7 @@ var int DIA_Hokurn_TeachState_2H;
 
 func void B_Hokurn_TeachedEnough()
 {
-	AI_Output(self,other,"B_Hokurn_TeachedEnough_01_00");	//Тебе больше не нужен учитель в этом виде боевого искусства.
+	AI_Output(self,other,"B_Hokurn_TeachedEnough_01_00");	//You don't need a teacher for this discipline any more.
 };
 
 func void B_BuildLearnDialog_Hokurn()
@@ -483,7 +483,7 @@ instance DIA_Hokurn_Teach(C_Info)
 	condition = DIA_Hokurn_Teach_Condition;
 	information = DIA_Hokurn_Teach_Info;
 	permanent = TRUE;
-	description = "Давай начнем обучение.";
+	description = "Let's start with the training.";
 };
 
 
@@ -497,7 +497,7 @@ func int DIA_Hokurn_Teach_Condition()
 
 func void DIA_Hokurn_Teach_Info()
 {
-	AI_Output(other,self,"DIA_Hokurn_Teach_15_00");	//Давай начнем обучение.
+	AI_Output(other,self,"DIA_Hokurn_Teach_15_00");	//Let's start with the training.
 	if(self.aivar[AIV_RefuseService] == TRUE)
 	{
 		B_Say(self,other,"$NOTNOW");
@@ -505,10 +505,10 @@ func void DIA_Hokurn_Teach_Info()
 	}
 	else if(HokurnLastDrink < Wld_GetDay())
 	{
-		AI_Output(self,other,"DIA_Hokurn_Teach_01_01");	//Сначала принеси мне что-нибудь выпить!
+		AI_Output(self,other,"DIA_Hokurn_Teach_01_01");	//First bring me something to drink!
 		if(VisibleGuild(other) == GIL_PAL)
 		{
-			AI_Output(self,other,"DIA_Hokurn_Teach_01_02");	//А потом посмотрим, что можно выжать из твоих ржавых паладинских костей, ха?
+			AI_Output(self,other,"DIA_Hokurn_Teach_01_02");	//Then we'll see what we can get out of your rusty paladin bones, hey?
 		};
 	}
 	else
@@ -561,7 +561,7 @@ instance DIA_Hokurn_StayHere(C_Info)
 	nr = 5;
 	condition = DIA_Hokurn_StayHere_Condition;
 	information = DIA_Hokurn_StayHere_Info;
-	description = "Кстати, а что ты вообще здесь делаешь?";
+	description = "What are you doing here anyway?";
 };
 
 
@@ -575,9 +575,9 @@ func int DIA_Hokurn_StayHere_Condition()
 
 func void DIA_Hokurn_StayHere_Info()
 {
-	AI_Output(other,self,"DIA_Hokurn_StayHere_15_00");	//Кстати, а что ты вообще здесь делаешь?
-	AI_Output(self,other,"DIA_Hokurn_StayHere_01_01");	//Если честно, понятия не имею, что мы делаем здесь и когда все начнется.
-	AI_Output(self,other,"DIA_Hokurn_StayHere_01_02");	//И пока у меня есть выпивка, меня это совершенно не волнует.
+	AI_Output(other,self,"DIA_Hokurn_StayHere_15_00");	//What are you doing here anyway?
+	AI_Output(self,other,"DIA_Hokurn_StayHere_01_01");	//I don't have any idea what we're doing here or when it'll start.
+	AI_Output(self,other,"DIA_Hokurn_StayHere_01_02");	//And I don't care as long as I have enough to drink.
 };
 
 
@@ -588,7 +588,7 @@ instance DIA_Hokurn_WhereDragon(C_Info)
 	condition = DIA_Hokurn_WhereDragon_Condition;
 	information = DIA_Hokurn_WhereDragon_Info;
 	permanent = TRUE;
-	description = "Ты знаешь, где находятся драконы?";
+	description = "Do you know where the dragons are then?";
 };
 
 
@@ -602,57 +602,57 @@ func int DIA_Hokurn_WhereDragon_Condition()
 
 func void DIA_Hokurn_WhereDragon_Info()
 {
-	AI_Output(other,self,"DIA_Hokurn_WhereDragon_15_00");	//Ты знаешь, где находятся драконы?
-	AI_Output(self,other,"DIA_Hokurn_WhereDragon_01_01");	//А что я получу за то, что скажу это тебе?
+	AI_Output(other,self,"DIA_Hokurn_WhereDragon_15_00");	//Do you know where the dragons are then?
+	AI_Output(self,other,"DIA_Hokurn_WhereDragon_01_01");	//What's in it for me, if I tell you?
 	Info_ClearChoices(DIA_Hokurn_WhereDragon);
-	Info_AddChoice(DIA_Hokurn_WhereDragon,"Ничего, я сам их найду.",DIA_Hokurn_WhereDragon_FindMyself);
-	Info_AddChoice(DIA_Hokurn_WhereDragon,"Я был бы не прочь заплатить тебе за эту информацию.",DIA_Hokurn_WhereDragon_Gold);
+	Info_AddChoice(DIA_Hokurn_WhereDragon,"Nothing, I'm looking for them myself.",DIA_Hokurn_WhereDragon_FindMyself);
+	Info_AddChoice(DIA_Hokurn_WhereDragon,"I'd be willing to pay you for that information.",DIA_Hokurn_WhereDragon_Gold);
 	if((Hokurn_WineComment == TRUE) && (Npc_HasItems(other,ItFo_Wine) || Npc_HasItems(other,ItFo_DarkWine)))
 	{
-		Info_AddChoice(DIA_Hokurn_WhereDragon,"Вот твое вино.",DIA_Hokurn_WhereDragon_GiveDrink);
+		Info_AddChoice(DIA_Hokurn_WhereDragon,"I've got a bottle of gin!",DIA_Hokurn_WhereDragon_GiveDrink);
 	}
 	else if(Npc_HasItems(other,ItFo_Booze))
 	{
 		if(Hokurn_BoozeGiven == TRUE)
 		{
-			Info_AddChoice(DIA_Hokurn_WhereDragon,"У меня есть еще одна бутылочка джина!",DIA_Hokurn_WhereDragon_GiveDrink);
+			Info_AddChoice(DIA_Hokurn_WhereDragon,"I've got a bottle of gin!",DIA_Hokurn_WhereDragon_GiveDrink);
 		}
 		else
 		{
-			Info_AddChoice(DIA_Hokurn_WhereDragon,"У меня есть бутылочка джина!",DIA_Hokurn_WhereDragon_GiveDrink);
+			Info_AddChoice(DIA_Hokurn_WhereDragon,"I've got a bottle of gin!",DIA_Hokurn_WhereDragon_GiveDrink);
 		};
 	};
 };
 
 func void DIA_Hokurn_WhereDragon_FindMyself()
 {
-	AI_Output(other,self,"DIA_Hokurn_WhereDragon_FindMyself_15_00");	//Ничего, я сам их найду.
-	AI_Output(self,other,"DIA_Hokurn_WhereDragon_FindMyself_01_01");	//Тебе лучше быть поосторожнее. Впереди тебя ждет много кровопролитных боев.
+	AI_Output(other,self,"DIA_Hokurn_WhereDragon_FindMyself_15_00");	//Nothing, I'm looking for them myself.
+	AI_Output(self,other,"DIA_Hokurn_WhereDragon_FindMyself_01_01");	//You'd better watch out. You've got a hell of a fight in front of you.
 	Info_ClearChoices(DIA_Hokurn_WhereDragon);
 };
 
 func void DIA_Hokurn_WhereDragon_Gold()
 {
-	AI_Output(other,self,"DIA_Hokurn_WhereDragon_Gold_15_00");	//Я был бы не прочь заплатить тебе за эту информацию.
-	AI_Output(self,other,"DIA_Hokurn_WhereDragon_Gold_01_01");	//Заплатить мне? Хмм. Хорошо, я продам тебе эту информацию за 200 золотых монет.
+	AI_Output(other,self,"DIA_Hokurn_WhereDragon_Gold_15_00");	//I'd be willing to pay you for that information.
+	AI_Output(self,other,"DIA_Hokurn_WhereDragon_Gold_01_01");	//Pay me? Hmm. I'll give you the information for 200 gold pieces.
 	Info_ClearChoices(DIA_Hokurn_WhereDragon);
-	Info_AddChoice(DIA_Hokurn_WhereDragon,"Это слишком много!",DIA_Hokurn_WhereDragon_TooMuch);
+	Info_AddChoice(DIA_Hokurn_WhereDragon,"Too much!",DIA_Hokurn_WhereDragon_TooMuch);
 	if(Npc_HasItems(other,ItMi_Gold) >= 200)
 	{
-		Info_AddChoice(DIA_Hokurn_WhereDragon,"Договорились. Вот твои деньги!",DIA_Hokurn_WhereDragon_OK);
+		Info_AddChoice(DIA_Hokurn_WhereDragon,"Deal. Here's the money!",DIA_Hokurn_WhereDragon_OK);
 	};
 };
 
 func void DIA_Hokurn_WhereDragon_TooMuch()
 {
-	AI_Output(other,self,"DIA_Hokurn_WhereDragon_TooMuch_15_00");	//Это слишком много!
-	AI_Output(self,other,"DIA_Hokurn_WhereDragon_TooMuch_01_01");	//Тогда забудь об этом.
+	AI_Output(other,self,"DIA_Hokurn_WhereDragon_TooMuch_15_00");	//Too much!
+	AI_Output(self,other,"DIA_Hokurn_WhereDragon_TooMuch_01_01");	//Then forget it.
 	Info_ClearChoices(DIA_Hokurn_WhereDragon);
 };
 
 func void DIA_Hokurn_WhereDragon_OK()
 {
-	AI_Output(other,self,"DIA_Hokurn_WhereDragon_OK_15_00");	//Договорились. Вот твои деньги!
+	AI_Output(other,self,"DIA_Hokurn_WhereDragon_OK_15_00");	//Deal. Here's the money!
 	B_GiveInvItems(other,self,ItMi_Gold,200);
 	HokurnTellsDragon = TRUE;
 	Info_ClearChoices(DIA_Hokurn_WhereDragon);
@@ -660,8 +660,8 @@ func void DIA_Hokurn_WhereDragon_OK()
 
 func void B_HokurnGiveMeThat()
 {
-	AI_Output(self,other,"DIA_Hokurn_WhereDragon_Booze_01_02");	//Договорились. Давай мне эту бутылку!
-	AI_Output(self,other,"DIA_Hokurn_WhereDragon_Booze_01_03");	//Я припасу ее на черный день.
+	AI_Output(self,other,"DIA_Hokurn_WhereDragon_Booze_01_02");	//Agreed. Give me the bottle!
+	AI_Output(self,other,"DIA_Hokurn_WhereDragon_Booze_01_03");	//I'll keep that for a rainy day.
 };
 
 func void DIA_Hokurn_WhereDragon_GiveDrink()
@@ -684,11 +684,11 @@ func void DIA_Hokurn_WhereDragon_GiveDrink()
 	{
 		if(Hokurn_BoozeGiven == TRUE)
 		{
-			AI_Output(other,self,"DIA_Hokurn_WhereDragon_Booze_15_00");	//У меня есть еще одна бутылочка джина!
+			AI_Output(other,self,"DIA_Hokurn_WhereDragon_Booze_15_00");	//I've still got a bottle of gin!
 		}
 		else
 		{
-			AI_Output(other,self,"DIA_Hokurn_WhereDragon_Booze_15_00_add");	//У меня есть бутылочка джина!
+			AI_Output(other,self,"DIA_Hokurn_WhereDragon_Booze_15_00_add");	//I've got a bottle of gin!
 		};
 		B_HokurnGiveMeThat();
 		B_GiveInvItems(other,self,ItFo_Booze,1);
@@ -705,7 +705,7 @@ instance DIA_Hokurn_Dragon(C_Info)
 	condition = DIA_Hokurn_Dragon_Condition;
 	information = DIA_Hokurn_Dragon_Info;
 	permanent = TRUE;
-	description = "Хорошо, теперь скажи, где все эти драконы?";
+	description = "All right, now, where are those dragons?";
 };
 
 
@@ -719,12 +719,12 @@ func int DIA_Hokurn_Dragon_Condition()
 
 func void DIA_Hokurn_Dragon_Info()
 {
-	AI_Output(other,self,"DIA_Hokurn_Dragon_15_00");	//Хорошо, теперь скажи, где все эти драконы?
-	AI_Output(self,other,"DIA_Hokurn_Dragon_01_01");	//Ну, если честно, я не могу сказать тебе ничего определенного, но я слышал, что всего должно быть четыре дракона.
+	AI_Output(other,self,"DIA_Hokurn_Dragon_15_00");	//All right, now, where are those dragons?
+	AI_Output(self,other,"DIA_Hokurn_Dragon_01_01");	//Naturally, I can't tell you anything precise, but I've heard that there are supposed to be four dragons.
 	if(FireDragonIsDead == FALSE)
 	{
-		AI_Output(self,other,"DIA_Hokurn_Dragon_01_02");	//Прошлой ночью над самой высокой горой мы видели багровое свечение.
-		AI_Output(self,other,"DIA_Hokurn_Dragon_01_03");	//Готов поклясться своей матерью, что если ты ищешь драконов, одного из них ты найдешь там.
+		AI_Output(self,other,"DIA_Hokurn_Dragon_01_02");	//We've seen a red glow over the highest mountain at night.
+		AI_Output(self,other,"DIA_Hokurn_Dragon_01_03");	//I swear by my mother, if you're looking for a dragon, then you'll definitely find one there.
 	};
 };
 
@@ -736,7 +736,7 @@ instance DIA_Hokurn_AllDragonsDead(C_Info)
 	condition = DIA_Hokurn_AllDragonsDead_Condition;
 	information = DIA_Hokurn_AllDragonsDead_Info;
 	permanent = TRUE;
-	description = "Я убил всех драконов.";
+	description = "I've killed all the dragons.";
 };
 
 
@@ -750,7 +750,7 @@ func int DIA_Hokurn_AllDragonsDead_Condition()
 
 func void DIA_Hokurn_AllDragonsDead_Info()
 {
-	AI_Output(other,self,"DIA_Hokurn_AllDragonsDead_15_00");	//Я убил всех драконов.
-	AI_Output(self,other,"DIA_Hokurn_AllDragonsDead_01_01");	//Иди, рассказывай сказки кому-нибудь другому.
+	AI_Output(other,self,"DIA_Hokurn_AllDragonsDead_15_00");	//I've killed all the dragons.
+	AI_Output(self,other,"DIA_Hokurn_AllDragonsDead_01_01");	//Take a hike and tell your fairy tales to someone else.
 };
 

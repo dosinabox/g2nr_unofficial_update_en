@@ -20,7 +20,7 @@ func void DIA_Addon_Senyan_EXIT_Info()
 	DIA_Common_SeeYou();
 	if(MIS_Senyan_Erpressung == LOG_RUNNING)
 	{
-		AI_Output(self,other,"DIA_Addon_Senyan_EXIT_12_00");	//Ты знаешь, что тебе нужно сделать...
+		AI_Output(self,other,"DIA_Addon_Senyan_EXIT_12_00");	//You know what you have to do...
 	}
 	else
 	{
@@ -32,8 +32,8 @@ func void DIA_Addon_Senyan_EXIT_Info()
 
 func void B_Senyan_Attack()
 {
-	AI_Output(self,other,"DIA_Addon_Senyan_Attack_12_00");	//(насмехаясь) Тогда зачем ты мне еще нужен, тунеядец?
-	AI_Output(self,other,"DIA_Addon_Senyan_Attack_12_01");	//(зовет) Эй, ребята, посмотрите, кто у нас здесь!
+	AI_Output(self,other,"DIA_Addon_Senyan_Attack_12_00");	//(sneering) Then what do I still need you for, you bum?
+	AI_Output(self,other,"DIA_Addon_Senyan_Attack_12_01");	//(calls) Hey, people, look who we have here!
 	Senyan_Called = TRUE;
 	MIS_Senyan_Erpressung = LOG_OBSOLETE;
 	B_CheckLog();
@@ -43,11 +43,11 @@ func void B_Senyan_Attack()
 
 func void B_Senyan_Erpressung()
 {
-	AI_Output(other,self,"DIA_Addon_Senyan_Erpressung_15_00");	//Сколько ты хочешь?
-	AI_Output(self,other,"DIA_Addon_Senyan_Erpressung_12_01");	//(играя обиду) О, нет, не надо, пожалуйста. Я не хочу вымогать у тебя деньги. Я даже и не мечтал об этом.
-	AI_Output(other,self,"DIA_Addon_Senyan_Erpressung_15_02");	//Тогда что тебе нужно?
-	AI_Output(self,other,"DIA_Addon_Senyan_Erpressung_12_03");	//Недавно кто-то хотел убрать Эстебана. Но напоролся на телохранителей.
-	AI_Output(self,other,"DIA_Addon_Senyan_Erpressung_12_04");	//Пойди к Эстебану и поговори с ним. Потом возвращайся.
+	AI_Output(other,self,"DIA_Addon_Senyan_Erpressung_15_00");	//How much do you want?
+	AI_Output(self,other,"DIA_Addon_Senyan_Erpressung_12_01");	//(playing hurt) Oh, no, please. I don't want to extort gold from you. I wouldn't dream of it.
+	AI_Output(other,self,"DIA_Addon_Senyan_Erpressung_15_02");	//Then what do you want?
+	AI_Output(self,other,"DIA_Addon_Senyan_Erpressung_12_03");	//Recently somebody tried to get Esteban out of the way. But he ran into the bodyguards.
+	AI_Output(self,other,"DIA_Addon_Senyan_Erpressung_12_04");	//Go to Esteban and talk to him. Afterwards we'll talk again.
 	Log_CreateTopic(TOPIC_Addon_Senyan,LOG_MISSION);
 	Log_SetTopicStatus(TOPIC_Addon_Senyan,LOG_RUNNING);
 	B_LogEntry(TOPIC_Addon_Senyan,"Сеньян узнал меня. Ему известно, кто я такой. Он хочет использовать меня для каких-то своих целей. Но сначала я должен поговорить с Эстебаном.");
@@ -76,7 +76,7 @@ func int DIA_Addon_Senyan_Hi_Condition()
 
 func void DIA_Addon_Senyan_Hi_Info()
 {
-	AI_Output(self,other,"DIA_Addon_BDT_1084_Senyan_Hi_12_00");	//А! Кто это у нас здесь?
+	AI_Output(self,other,"DIA_Addon_BDT_1084_Senyan_Hi_12_00");	//Ah! Who have we here then?
 	if(Npc_IsDead(Esteban))
 	{
 		AI_StopProcessInfos(self);
@@ -85,12 +85,12 @@ func void DIA_Addon_Senyan_Hi_Info()
 	else
 	{
 		B_ReadFakeItem(self,other,FakeHeroFace,1);
-		AI_Output(self,other,"DIA_Addon_BDT_1084_Senyan_Hi_12_01");	//Ну-ка, ну-ка. Вот ты где. У меня для тебя есть хорошие новости и плохие новости.
+		AI_Output(self,other,"DIA_Addon_BDT_1084_Senyan_Hi_12_01");	//Looky, looky. There you are. I've got good news and bad news for you.
 		Npc_ExchangeRoutine(self,"BAR");
 		Senyan_Contact = TRUE;
 		Info_ClearChoices(DIA_Addon_BDT_1084_Senyan_Hi);
-		Info_AddChoice(DIA_Addon_BDT_1084_Senyan_Hi,"Сначала - хорошие.",DIA_Addon_BDT_1084_Senyan_Hi_good);
-		Info_AddChoice(DIA_Addon_BDT_1084_Senyan_Hi,"Сначала расскажи мне плохие новости.",DIA_Addon_BDT_1084_Senyan_Hi_bad);
+		Info_AddChoice(DIA_Addon_BDT_1084_Senyan_Hi,"And what's the good news?",DIA_Addon_BDT_1084_Senyan_Hi_good);
+		Info_AddChoice(DIA_Addon_BDT_1084_Senyan_Hi,"And what's the bad news?",DIA_Addon_BDT_1084_Senyan_Hi_bad);
 	};
 };
 
@@ -98,16 +98,16 @@ func void DIA_Addon_BDT_1084_Senyan_Hi_good()
 {
 	if(Senyan_Msg == FALSE)
 	{
-		AI_Output(other,self,"DIA_Addon_BDT_1084_Senyan_Hi_good_15_00");	//Сначала - хорошие.
+		AI_Output(other,self,"DIA_Addon_BDT_1084_Senyan_Hi_good_15_00");	//I want to hear the good news first.
 		Senyan_Msg = TRUE;
 	}
 	else
 	{
-		AI_Output(other,self,"DIA_Addon_BDT_1084_Senyan_Hi_good_15_01");	//А что за хорошие новости?
+		AI_Output(other,self,"DIA_Addon_BDT_1084_Senyan_Hi_good_15_01");	//And what's the good news?
 	};
-	AI_Output(self,other,"DIA_Addon_BDT_1084_Senyan_Hi_good_12_02");	//Ну, я не знаю, как тебе это удалось, но ты нажил себе парочку влиятельных врагов.
-	AI_Output(self,other,"DIA_Addon_BDT_1084_Senyan_Hi_good_12_03");	//Можешь считать, что тебе повезло - никто, кроме меня, тебя не узнал.
-	AI_Output(self,other,"DIA_Addon_BDT_1084_Senyan_Hi_good_12_04");	//А я человек понимающий и дружелюбный.
+	AI_Output(self,other,"DIA_Addon_BDT_1084_Senyan_Hi_good_12_02");	//Well, I don't really know why, but you've made yourself a couple of powerful enemies.
+	AI_Output(self,other,"DIA_Addon_BDT_1084_Senyan_Hi_good_12_03");	//You can count yourself lucky that I recognized you and no one else.
+	AI_Output(self,other,"DIA_Addon_BDT_1084_Senyan_Hi_good_12_04");	//Because I am understanding and sociable.
 	Senyan_Good = TRUE;
 	Info_ClearChoices(DIA_Addon_BDT_1084_Senyan_Hi);
 	if(Senyan_Bad == TRUE)
@@ -116,7 +116,7 @@ func void DIA_Addon_BDT_1084_Senyan_Hi_good()
 	}
 	else
 	{
-		Info_AddChoice(DIA_Addon_BDT_1084_Senyan_Hi,"А что там с плохими новостями?",DIA_Addon_BDT_1084_Senyan_Hi_bad);
+		Info_AddChoice(DIA_Addon_BDT_1084_Senyan_Hi,"And what's the bad news?",DIA_Addon_BDT_1084_Senyan_Hi_bad);
 	};
 };
 
@@ -124,18 +124,18 @@ func void DIA_Addon_BDT_1084_Senyan_Hi_bad()
 {
 	if(Senyan_Msg == FALSE)
 	{
-		AI_Output(other,self,"DIA_Addon_BDT_1084_Senyan_Hi_bad_15_00");	//Сначала расскажи мне плохие новости.
+		AI_Output(other,self,"DIA_Addon_BDT_1084_Senyan_Hi_bad_15_00");	//First tell me the bad news.
 		Senyan_Msg = TRUE;
 	}
 	else
 	{
-		AI_Output(other,self,"DIA_Addon_BDT_1084_Senyan_Hi_bad_15_01");	//А что там с плохими новостями?
+		AI_Output(other,self,"DIA_Addon_BDT_1084_Senyan_Hi_bad_15_01");	//And what's the bad news?
 	};
-	AI_Output(self,other,"DIA_Addon_BDT_1084_Senyan_Hi_bad_12_02");	//Тебя ищет Ворон. И его охрана. Вообще-то все бандиты ищут тебя...
-	AI_Output(self,other,"DIA_Addon_BDT_1084_Senyan_Hi_bad_12_03");	//И если они найдут тебя, они убьют тебя.
-	AI_Output(other,self,"DIA_Addon_BDT_1084_Senyan_Hi_bad_15_04");	//Многие уже пытались.
-	AI_Output(self,other,"DIA_Addon_BDT_1084_Senyan_Hi_bad_12_05");	//Значит, ты дерешься не хуже, чем плетешь интриги. Прийти в лагерь в таких доспехах, это...
-	AI_Output(self,other,"DIA_Addon_BDT_1084_Senyan_Hi_bad_12_06");	//...все равно что прийти к волкам, будучи овцой. Твоя жизнь висит на волоске, сын риска.
+	AI_Output(self,other,"DIA_Addon_BDT_1084_Senyan_Hi_bad_12_02");	//Raven is looking for you. So are his guards. Actually, all the bandits are looking for you...
+	AI_Output(self,other,"DIA_Addon_BDT_1084_Senyan_Hi_bad_12_03");	//And if they find you, they'll kill you.
+	AI_Output(other,self,"DIA_Addon_BDT_1084_Senyan_Hi_bad_15_04");	//A lot of people have already tried that.
+	AI_Output(self,other,"DIA_Addon_BDT_1084_Senyan_Hi_bad_12_05");	//Then your combat skills are as good as your craftiness. Coming into the camp with some of our armor is like...
+	AI_Output(self,other,"DIA_Addon_BDT_1084_Senyan_Hi_bad_12_06");	//...the sheep coming to the wolves. Your life is hanging by a thin thread, son of danger.
 	Senyan_Bad = TRUE;
 	Info_ClearChoices(DIA_Addon_BDT_1084_Senyan_Hi);
 	if(Senyan_Good == TRUE)
@@ -144,7 +144,7 @@ func void DIA_Addon_BDT_1084_Senyan_Hi_bad()
 	}
 	else
 	{
-		Info_AddChoice(DIA_Addon_BDT_1084_Senyan_Hi,"А что за хорошие новости?",DIA_Addon_BDT_1084_Senyan_Hi_good);
+		Info_AddChoice(DIA_Addon_BDT_1084_Senyan_Hi,"And what's the good news?",DIA_Addon_BDT_1084_Senyan_Hi_good);
 	};
 };
 
@@ -156,7 +156,7 @@ instance DIA_Addon_Senyan_unterwegs(C_Info)
 	condition = DIA_Addon_Senyan_unterwegs_Condition;
 	information = DIA_Addon_Senyan_unterwegs_Info;
 	permanent = TRUE;
-	description = "По поводу Эстебана...";
+	description = "About Esteban...";
 };
 
 
@@ -173,10 +173,10 @@ func int DIA_Addon_Senyan_unterwegs_Condition()
 
 func void DIA_Addon_Senyan_unterwegs_Info()
 {
-	AI_Output(other,self,"DIA_Addon_Senyan_unterwegs_15_00");	//По поводу Эстебана...
-	AI_Output(self,other,"DIA_Addon_Senyan_unterwegs_12_01");	//Ты уже поговорил с ним?
-	AI_Output(other,self,"DIA_Addon_Senyan_unterwegs_15_02");	//Еще нет.
-	AI_Output(self,other,"DIA_Addon_Senyan_unterwegs_12_03");	//Тогда тебе следует сделать это поскорее.
+	AI_Output(other,self,"DIA_Addon_Senyan_unterwegs_15_00");	//About Esteban...
+	AI_Output(self,other,"DIA_Addon_Senyan_unterwegs_12_01");	//Have you already talked to him?
+	AI_Output(other,self,"DIA_Addon_Senyan_unterwegs_15_02");	//Not yet.
+	AI_Output(self,other,"DIA_Addon_Senyan_unterwegs_12_03");	//Well, you should do that soon.
 	AI_StopProcessInfos(self);
 };
 
@@ -187,7 +187,7 @@ instance DIA_Addon_Senyan_Attentat(C_Info)
 	nr = 2;
 	condition = DIA_Addon_Senyan_Attentat_Condition;
 	information = DIA_Addon_Senyan_Attentat_Info;
-	description = "Я поговорил с Эстебаном.";
+	description = "I've talked to Esteban.";
 };
 
 
@@ -204,32 +204,32 @@ func int DIA_Addon_Senyan_Attentat_Condition()
 
 func void DIA_Addon_Senyan_Attentat_Info()
 {
-	AI_Output(other,self,"DIA_Addon_Senyan_Attentat_15_00");	//Я поговорил с Эстебаном.
-	AI_Output(self,other,"DIA_Addon_Senyan_Attentat_12_01");	//И он сказал тебе о нападении?
-	AI_Output(other,self,"DIA_Addon_Senyan_Attentat_15_02");	//Он сказал мне найти того, кто послал убийцу. Ты что-нибудь знаешь про это?
-	AI_Output(self,other,"DIA_Addon_Senyan_Attentat_12_03");	//Не больше тебя. Я тоже его ищу. И тут начинается самое интересное.
-	AI_Output(other,self,"DIA_Addon_Senyan_Attentat_15_04");	//Да?
-	AI_Output(self,other,"DIA_Addon_Senyan_Attentat_12_05");	//Я хочу, чтобы ты выполнил свое задание. Чтобы ты нашел предателя.
-	AI_Output(self,other,"DIA_Addon_Senyan_Attentat_12_06");	//(холодно) И когда ты его найдешь - ты убьешь его для меня.
-	AI_Output(self,other,"DIA_Addon_Senyan_Attentat_12_07");	//А я заберу награду.
-	AI_Output(self,other,"DIA_Addon_Senyan_Attentat_12_08");	//У меня объявление о твоем розыске - не забывай об этом. Выполняй свою работу и сделай ее хорошо. Сам понимаешь, что может случиться в ином случае.
+	AI_Output(other,self,"DIA_Addon_Senyan_Attentat_15_00");	//I've talked to Esteban.
+	AI_Output(self,other,"DIA_Addon_Senyan_Attentat_12_01");	//And did he tell you about the attack?
+	AI_Output(other,self,"DIA_Addon_Senyan_Attentat_15_02");	//He ordered me to find out who sent the assassin. Do you know anything about that?
+	AI_Output(self,other,"DIA_Addon_Senyan_Attentat_12_03");	//No more than you do. I'm also on the hunt for the guy behind it. And now we come to the interesting part.
+	AI_Output(other,self,"DIA_Addon_Senyan_Attentat_15_04");	//Let's hear it.
+	AI_Output(self,other,"DIA_Addon_Senyan_Attentat_12_05");	//I want you to do your job well. I want you to find the traitor.
+	AI_Output(self,other,"DIA_Addon_Senyan_Attentat_12_06");	//(coldly) And when you have found him - I want you to kill him for me.
+	AI_Output(self,other,"DIA_Addon_Senyan_Attentat_12_07");	//Then I will pocket the reward.
+	AI_Output(self,other,"DIA_Addon_Senyan_Attentat_12_08");	//I have your wanted poster - don't forget that. Do your job and do it well. You can figure out will happen otherwise.
 	Info_ClearChoices(DIA_Addon_Senyan_Attentat);
-	Info_AddChoice(DIA_Addon_Senyan_Attentat,"Не то чтобы у меня был выбор...",DIA_Addon_Senyan_Attentat_JA);
-	Info_AddChoice(DIA_Addon_Senyan_Attentat,"Забудь об этом!",DIA_Addon_Senyan_Attentat_NO);
+	Info_AddChoice(DIA_Addon_Senyan_Attentat,"I guess I've got no choice...",DIA_Addon_Senyan_Attentat_JA);
+	Info_AddChoice(DIA_Addon_Senyan_Attentat,"Forget it!",DIA_Addon_Senyan_Attentat_NO);
 };
 
 func void DIA_Addon_Senyan_Attentat_NO()
 {
-	AI_Output(other,self,"DIA_Addon_Senyan_Attentat_NO_15_00");	//Забудь об этом!
+	AI_Output(other,self,"DIA_Addon_Senyan_Attentat_NO_15_00");	//Forget it!
 	Info_ClearChoices(DIA_Addon_Senyan_Attentat);
 	B_Senyan_Attack();
 };
 
 func void DIA_Addon_Senyan_Attentat_JA()
 {
-	AI_Output(other,self,"DIA_Addon_Senyan_Attentat_JA_15_00");	//Мм-м, не то чтобы у меня был выбор...
-	AI_Output(self,other,"DIA_Addon_Senyan_Attentat_JA_12_01");	//Я знал, что мы сможем договориться.
-	AI_Output(self,other,"DIA_Addon_Senyan_Attentat_JA_12_02");	//(хитро) Когда ты выполнишь свою работу - и выполнишь ее хорошо - и выяснишь, кто виноват, мы убьем тупицу вместе. А теперь иди!
+	AI_Output(other,self,"DIA_Addon_Senyan_Attentat_JA_15_00");	//I don't really have a choice...
+	AI_Output(self,other,"DIA_Addon_Senyan_Attentat_JA_12_01");	//I knew we would come to an agreement.
+	AI_Output(self,other,"DIA_Addon_Senyan_Attentat_JA_12_02");	//(curtly) When you find out who the guy is - we'll kill the tick together. And now beat it!
 	MIS_Senyan_Erpressung = LOG_RUNNING;
 	Info_ClearChoices(DIA_Addon_Senyan_Attentat);
 	B_LogEntry(TOPIC_Addon_Senyan,"Сеньян хочет, чтобы я нашел виновного и убил его. После этого я получу свою награду.");
@@ -242,7 +242,7 @@ instance DIA_Addon_Senyan_ChangePlan(C_Info)
 	nr = 3;
 	condition = DIA_Addon_Senyan_ChangePlan_Condition;
 	information = DIA_Addon_Senyan_ChangePlan_Info;
-	description = "Я передумал. Мы больше не работаем вместе!";
+	description = "I've changed my mind. We aren't working together any more!";
 };
 
 
@@ -256,7 +256,7 @@ func int DIA_Addon_Senyan_ChangePlan_Condition()
 
 func void DIA_Addon_Senyan_ChangePlan_Info()
 {
-	AI_Output(other,self,"DIA_Addon_Senyan_ChangePlan_15_00");	//Я передумал. Мы больше не работаем вместе!
+	AI_Output(other,self,"DIA_Addon_Senyan_ChangePlan_15_00");	//I've changed my mind. We aren't working together any more!
 	B_Senyan_Attack();
 };
 
@@ -292,7 +292,7 @@ func int DIA_Addon_Senyan_derbe_Condition()
 
 func void DIA_Addon_Senyan_derbe_Info()
 {
-	AI_Output(self,other,"DIA_Addon_BDT_1084_Senyan_derbe_12_00");	//(в ярости) Ты не выполнил наше соглашение!
+	AI_Output(self,other,"DIA_Addon_BDT_1084_Senyan_derbe_12_00");	//(furious) You haven't kept our agreement.
 	B_Senyan_Attack();
 };
 

@@ -30,7 +30,7 @@ func int DIA_Gorn_DI_First_Condition()
 
 func void DIA_Gorn_DI_First_Info()
 {
-	AI_Output(self,other,"INTRO_DiegoGorn_12_04");	//Земля!
+	AI_Output(self,other,"INTRO_DiegoGorn_12_04");	//The ground!
 };
 
 
@@ -41,7 +41,7 @@ instance DIA_Gorn_DI_Hallo(C_Info)
 	condition = DIA_Gorn_DI_Hallo_Condition;
 	information = DIA_Gorn_DI_Hallo_Info;
 	permanent = TRUE;
-	description = "Все тип-топ?";
+	description = "Everything ship-shape?";
 };
 
 
@@ -55,14 +55,14 @@ func int DIA_Gorn_DI_Hallo_Condition()
 
 func void DIA_Gorn_DI_Hallo_Info()
 {
-	AI_Output(other,self,"DIA_Gorn_DI_Hallo_15_00");	//Все тип-топ?
+	AI_Output(other,self,"DIA_Gorn_DI_Hallo_15_00");	//Everything ship-shape?
 	if(OrkSturmDI == FALSE)
 	{
-		AI_Output(self,other,"DIA_Gorn_DI_Hallo_12_01");	//Пока да. Помни, я хочу действовать.
+		AI_Output(self,other,"DIA_Gorn_DI_Hallo_12_01");	//Up to now. Remember, I want to see some action.
 	}
 	else
 	{
-		AI_Output(self,other,"DIA_Gorn_DI_Hallo_12_02");	//Там еще есть орки? Пришли их ко мне. Я как раз немного разогрелся.
+		AI_Output(self,other,"DIA_Gorn_DI_Hallo_12_02");	//Are there more orcs up there? Send them to me. I just got warmed up.
 	};
 };
 
@@ -98,7 +98,7 @@ instance DIA_Gorn_DI_Teach(C_Info)
 	condition = DIA_Gorn_DI_Teach_Condition;
 	information = DIA_Gorn_DI_Teach_Info;
 	permanent = TRUE;
-	description = "Я хочу потренироваться.";
+	description = "I need training.";
 };
 
 
@@ -112,22 +112,22 @@ func int DIA_Gorn_DI_Teach_Condition()
 
 func void DIA_Gorn_DI_Teach_Info()
 {
-	AI_Output(other,self,"DIA_Gorn_DI_Teach_15_00");	//Я хочу потренироваться.
+	AI_Output(other,self,"DIA_Gorn_DI_Teach_15_00");	//I need training.
 	if(VisibleTalentValue(NPC_TALENT_2H) < TeachLimit_2H_Gorn)
 	{
 		if(DIA_Gorn_DI_Teacher_Comment == 0)
 		{
-			AI_Output(self,other,"DIA_Gorn_DI_Teach_12_01");	//Это не помешает.
+			AI_Output(self,other,"DIA_Gorn_DI_Teach_12_01");	//Can't hurt.
 			DIA_Gorn_DI_Teacher_Comment = 1;
 		}
 		else if(DIA_Gorn_DI_Teacher_Comment == 1)
 		{
-			AI_Output(self,other,"DIA_Gorn_DI_Teach_2H_1_12_00");	//Да уж. Когда-то ты был лучше.
+			AI_Output(self,other,"DIA_Gorn_DI_Teach_2H_1_12_00");	//Well. You used to be better than that.
 			DIA_Gorn_DI_Teacher_Comment = 2;
 		}
 		else if(DIA_Gorn_DI_Teacher_Comment == 2)
 		{
-			AI_Output(self,other,"DIA_Gorn_DI_Teach_2H_5_12_00");	//Оружие нужно держать выше. Даже слепой легко пробьет твою защиту своей тростью.
+			AI_Output(self,other,"DIA_Gorn_DI_Teach_2H_5_12_00");	//You have to hold your weapon higher. A blind man could get through your guard with his cane.
 			DIA_Gorn_DI_Teacher_Comment = 0;
 		};
 	};
@@ -164,7 +164,7 @@ instance DIA_Gorn_DI_UndeadDragonDead(C_Info)
 	condition = DIA_Gorn_DI_UndeadDragonDead_Condition;
 	information = DIA_Gorn_DI_UndeadDragonDead_Info;
 	permanent = TRUE;
-	description = "Ты все это время был на корабле?";
+	description = "You stayed with the ship?";
 };
 
 
@@ -178,24 +178,24 @@ func int DIA_Gorn_DI_UndeadDragonDead_Condition()
 
 func void DIA_Gorn_DI_UndeadDragonDead_Info()
 {
-	AI_Output(other,self,"DIA_Gorn_DI_UndeadDragonDead_15_00");	//Ты все это время был на корабле?
-	AI_Output(self,other,"DIA_Gorn_DI_UndeadDragonDead_12_01");	//Конечно. Только представь, чтоб мы делали, если бы он пропал.
+	AI_Output(other,self,"DIA_Gorn_DI_UndeadDragonDead_15_00");	//You stayed with the ship?
+	AI_Output(self,other,"DIA_Gorn_DI_UndeadDragonDead_12_01");	//Sure I did. Just imagine what we'd do if it weren't there any more.
 	if((other.guild == GIL_DJG) && (DIA_Gorn_DI_UndeadDragonDead_OneTime == FALSE))
 	{
-		AI_Output(self,other,"DIA_Gorn_DI_UndeadDragonDead_12_02");	//А что случилось?
-		AI_Output(other,self,"DIA_Gorn_DI_UndeadDragonDead_15_03");	//Ничего. Я собираюсь отправляться домой.
-		AI_Output(self,other,"DIA_Gorn_DI_UndeadDragonDead_12_04");	//(смеется) Домой? А где это? Насколько я знаю, у тебя нет дома.
-		AI_Output(self,other,"DIA_Gorn_DI_UndeadDragonDead_12_05");	//Хочешь предложение? Мы ворвемся в первую же попавшуюся таверну и напьемся до бессознательного состояния.
-		AI_Output(other,self,"DIA_Gorn_DI_UndeadDragonDead_15_06");	//Ммм. Может быть.
-		AI_Output(self,other,"DIA_Gorn_DI_UndeadDragonDead_12_07");	//Эй, расслабься, дружище. Все кончено.
+		AI_Output(self,other,"DIA_Gorn_DI_UndeadDragonDead_12_02");	//Now what happens?
+		AI_Output(other,self,"DIA_Gorn_DI_UndeadDragonDead_15_03");	//Nothing more. I want to go home.
+		AI_Output(self,other,"DIA_Gorn_DI_UndeadDragonDead_12_04");	//(laughs) Home? Where's that? As far as I know, there's no such thing for you.
+		AI_Output(self,other,"DIA_Gorn_DI_UndeadDragonDead_12_05");	//Let me make a suggestion. We storm the next tavern and drink ourselves senseless.
+		AI_Output(other,self,"DIA_Gorn_DI_UndeadDragonDead_15_06");	//Mmh. Maybe.
+		AI_Output(self,other,"DIA_Gorn_DI_UndeadDragonDead_12_07");	//Hey, come off it, man. It's over.
 	};
-	AI_Output(self,other,"DIA_Gorn_DI_UndeadDragonDead_12_10");	//Здесь нам больше нечего делать. Скажи капитану, чтобы поднимал якорь.
+	AI_Output(self,other,"DIA_Gorn_DI_UndeadDragonDead_12_10");	//There's nothing left here for us. Tell the captain to clear the ship.
 	if(Npc_KnowsInfo(other,DIA_Biff_DI_UNDEADDRGDEAD))
 	{
-		AI_Output(self,other,"DIA_Gorn_DI_UndeadDragonDead_12_08");	//Кто-то должен сказать об этом Биффу, иначе он сгниет на этом острове.
+		AI_Output(self,other,"DIA_Gorn_DI_UndeadDragonDead_12_08");	//Somebody still needs to tell Biff, otherwise he'll rot on this island.
 		if(!Npc_IsDead(Biff_DI))
 		{
-			AI_Output(other,self,"DIA_Gorn_DI_UndeadDragonDead_15_09");	//Он будет здесь вовремя.
+			AI_Output(other,self,"DIA_Gorn_DI_UndeadDragonDead_15_09");	//He'll be here in time.
 		};
 	};
 	AI_StopProcessInfos(self);

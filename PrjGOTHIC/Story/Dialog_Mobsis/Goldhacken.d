@@ -171,7 +171,7 @@ instance PC_Goldhacken_Addon_Hour(C_Info)
 	condition = PC_Goldhacken_Addon_Hour_Condition;
 	information = PC_Goldhacken_Addon_Hour_Info;
 	permanent = TRUE;
-	description = "(ударить несильно)";
+	description = "(just chop a little)";
 };
 
 
@@ -245,7 +245,7 @@ instance PC_Goldhacken_Addon_TSchlag(C_Info)
 	condition = PC_Goldhacken_Addon_TSchlag_Condition;
 	information = PC_Goldhacken_Addon_TSchlag_Info;
 	permanent = TRUE;
-	description = "(ударить изо всех сил)";
+	description = "(give it a really good whack)";
 };
 
 
@@ -293,7 +293,7 @@ instance PC_Goldhacken_Addon_Chance(C_Info)
 	condition = PC_Goldhacken_Addon_Chance_Condition;
 	information = PC_Goldhacken_Addon_Chance_Info;
 	permanent = TRUE;
-	description = "(проверить свой навык)";
+	description = "(assess own ability)";
 };
 
 

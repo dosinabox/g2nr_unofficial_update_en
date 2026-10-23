@@ -27,7 +27,7 @@ instance DIA_Ulf_Hallo(C_Info)
 	nr = 2;
 	condition = DIA_Ulf_Hallo_Condition;
 	information = DIA_Ulf_Hallo_Info;
-	description = "Что ты делаешь здесь?";
+	description = "What are you doing here?";
 };
 
 
@@ -41,16 +41,16 @@ func int DIA_Ulf_Hallo_Condition()
 
 func void DIA_Ulf_Hallo_Info()
 {
-	AI_Output(other,self,"DIA_Ulf_Hallo_15_00");	//Что ты делаешь здесь?
+	AI_Output(other,self,"DIA_Ulf_Hallo_15_00");	//What are you doing here?
 	if(other.guild == GIL_PAL)
 	{
-		AI_Output(self,other,"DIA_Ulf_Hallo_03_01");	//Если тебе интересно это знать, я выполняю задание монастыря.
+		AI_Output(self,other,"DIA_Ulf_Hallo_03_01");	//I'm trying to fulfill the tasks the monastery has set me to your satisfaction.
 	}
 	else
 	{
-		AI_Output(self,other,"DIA_Ulf_Hallo_03_02");	//Я послушник в монастыре. Я выполняю задания магов, а также паладинов.
+		AI_Output(self,other,"DIA_Ulf_Hallo_03_02");	//I am a novice from the monastery. I run errands for the magicians and also the paladins.
 	};
-	AI_Output(self,other,"DIA_Ulf_Hallo_03_03");	//Я доставил трем трактирщикам города вино из монастыря.
+	AI_Output(self,other,"DIA_Ulf_Hallo_03_03");	//I have provided the three innkeepers in the city with wine from the monastery.
 };
 
 
@@ -60,7 +60,7 @@ instance DIA_Ulf_Wirte(C_Info)
 	nr = 3;
 	condition = DIA_Ulf_Wirte_Condition;
 	information = DIA_Ulf_Wirte_Info;
-	description = "Кто эти трое трактирщиков?";
+	description = "Who are the three innkeepers?";
 };
 
 
@@ -74,9 +74,9 @@ func int DIA_Ulf_Wirte_Condition()
 
 func void DIA_Ulf_Wirte_Info()
 {
-	AI_Output(other,self,"DIA_Ulf_Wirte_15_00");	//Кто эти трое трактирщиков?
-	AI_Output(self,other,"DIA_Ulf_Wirte_03_01");	//Один из них - вот этот добрый человек за прилавком.
-	AI_Output(self,other,"DIA_Ulf_Wirte_03_02");	//Также еще Корагон - хозяин таверны на храмовой площади, и Кардиф - владелец бара в портовом районе.
+	AI_Output(other,self,"DIA_Ulf_Wirte_15_00");	//Who are the three innkeepers?
+	AI_Output(self,other,"DIA_Ulf_Wirte_03_01");	//One of them is the good man here behind the bar.
+	AI_Output(self,other,"DIA_Ulf_Wirte_03_02");	//Then there is Caragon, who has his tavern on the temple square, and Kardif, the owner of the pub in the harbor district.
 };
 
 
@@ -86,7 +86,7 @@ instance DIA_Ulf_Kloster(C_Info)
 	nr = 3;
 	condition = DIA_Ulf_Kloster_Condition;
 	information = DIA_Ulf_Kloster_Info;
-	description = "Что ты можешь рассказать мне о монастыре?";
+	description = "What can you tell me about the monastery?";
 };
 
 
@@ -100,9 +100,9 @@ func int DIA_Ulf_Kloster_Condition()
 
 func void DIA_Ulf_Kloster_Info()
 {
-	AI_Output(other,self,"DIA_Ulf_Kloster_15_00");	//Что ты можешь рассказать мне о монастыре?
-	AI_Output(self,other,"DIA_Ulf_Kloster_03_01");	//Мы, послушники, ищем просвещение в молитвах Инносу и изучении принципов веры под руководством магов.
-	AI_Output(self,other,"DIA_Ulf_Kloster_03_02");	//Мы служим им так же, как служим Инносу, и готовим себя к единению с Огнем.
+	AI_Output(other,self,"DIA_Ulf_Kloster_15_00");	//What can you tell me about the monastery?
+	AI_Output(self,other,"DIA_Ulf_Kloster_03_01");	//We novices seek enlightenment in prayer to Innos and learn the principles of faith from the magicians.
+	AI_Output(self,other,"DIA_Ulf_Kloster_03_02");	//We serve them as we serve Innos and prepare ourselves for the union with the Fire.
 };
 
 
@@ -112,7 +112,7 @@ instance DIA_Ulf_Bringen(C_Info)
 	nr = 4;
 	condition = DIA_Ulf_Bringen_Condition;
 	information = DIA_Ulf_Bringen_Info;
-	description = "Отведи меня в монастырь.";
+	description = "Take me to the monastery.";
 };
 
 
@@ -126,12 +126,12 @@ func int DIA_Ulf_Bringen_Condition()
 
 func void DIA_Ulf_Bringen_Info()
 {
-	AI_Output(other,self,"DIA_Ulf_Bringen_15_00");	//Отведи меня в монастырь.
-	AI_Output(self,other,"DIA_Ulf_Bringen_03_01");	//Забудь об этом. Ты знаешь, сколько различных злобных тварей встретилось мне по пути?
-	AI_Output(self,other,"DIA_Ulf_Bringen_03_02");	//Когда я думаю обо всех этих кровавых мухах, волках и гоблинах, я рад, что мне больше не нужно жить здесь.
-	AI_Output(self,other,"DIA_Ulf_Bringen_03_03");	//Кроме того, тебя все равно не пустят в монастырь.
-	AI_Output(other,self,"DIA_Ulf_Bringen_15_04");	//Почему?
-	AI_Output(self,other,"DIA_Ulf_Bringen_03_05");	//Вход в монастырь разрешен только магам, паладинам и послушникам.
+	AI_Output(other,self,"DIA_Ulf_Bringen_15_00");	//Take me to the monastery.
+	AI_Output(self,other,"DIA_Ulf_Bringen_03_01");	//Forget it. Do you know how many creatures I had to evade on the way?
+	AI_Output(self,other,"DIA_Ulf_Bringen_03_02");	//When I think of all those bloodflies, wolves and goblins, I'm glad that I don't have to leave here any more.
+	AI_Output(self,other,"DIA_Ulf_Bringen_03_03");	//Besides, you can't enter the monastery anyway.
+	AI_Output(other,self,"DIA_Ulf_Bringen_15_04");	//Why not?
+	AI_Output(self,other,"DIA_Ulf_Bringen_03_05");	//Entrance is only permitted to magicians, paladins and novices.
 };
 
 
@@ -141,7 +141,7 @@ instance DIA_Ulf_Aufnahme(C_Info)
 	nr = 3;
 	condition = DIA_Ulf_Aufnahme_Condition;
 	information = DIA_Ulf_Aufnahme_Info;
-	description = "А как мне стать послушником?";
+	description = "How can I become a novice?";
 };
 
 
@@ -155,10 +155,10 @@ func int DIA_Ulf_Aufnahme_Condition()
 
 func void DIA_Ulf_Aufnahme_Info()
 {
-	AI_Output(other,self,"DIA_Ulf_Aufnahme_15_00");	//А как мне стать послушником?
-	AI_Output(self,other,"DIA_Ulf_Aufnahme_03_01");	//Если человек чувствует глубокое желание...
-	AI_Output(other,self,"DIA_Ulf_Aufnahme_15_02");	//Эй! Просто скажи мне, каковы условия.
-	AI_Output(self,other,"DIA_Ulf_Aufnahme_03_03");	//Ты должен принести дары. Овцу и...
+	AI_Output(other,self,"DIA_Ulf_Aufnahme_15_00");	//How can I become a novice?
+	AI_Output(self,other,"DIA_Ulf_Aufnahme_03_01");	//If a man feels the deep desire...
+	AI_Output(other,self,"DIA_Ulf_Aufnahme_15_02");	//Hey - just tell me what the conditions are.
+	AI_Output(self,other,"DIA_Ulf_Aufnahme_03_03");	//You need the offerings. A sheep and...
 	B_Say_Gold(self,other,Summe_Kloster);
 	B_KlosterTributInfo();
 };
@@ -170,7 +170,7 @@ instance DIA_Ulf_Gold(C_Info)
 	nr = 8;
 	condition = DIA_Ulf_Gold_Condition;
 	information = DIA_Ulf_Gold_Info;
-	description = "Как мне раздобыть такую огромную сумму?";
+	description = "How am I supposed to get that much gold?";
 };
 
 
@@ -184,8 +184,8 @@ func int DIA_Ulf_Gold_Condition()
 
 func void DIA_Ulf_Gold_Info()
 {
-	AI_Output(other,self,"DIA_Ulf_Gold_15_00");	//Как мне раздобыть такую огромную сумму?
-	AI_Output(self,other,"DIA_Ulf_Gold_03_01");	//Так как очевидно, что ты не знаешь никого, кто бы мог заплатить за тебя, тебе просто нужно заработать ее.
+	AI_Output(other,self,"DIA_Ulf_Gold_15_00");	//How am I supposed to get that much gold?
+	AI_Output(self,other,"DIA_Ulf_Gold_03_01");	//Since you obviously don't know anyone who would pay that for you, you'll simply have to go to work.
 };
 
 
@@ -195,7 +195,7 @@ instance DIA_Ulf_Schaf(C_Info)
 	nr = 9;
 	condition = DIA_Ulf_Schaf_Condition;
 	information = DIA_Ulf_Schaf_Info;
-	description = "А где я могу найти овцу?";
+	description = "Where can I find a sheep?";
 };
 
 
@@ -209,8 +209,8 @@ func int DIA_Ulf_Schaf_Condition()
 
 func void DIA_Ulf_Schaf_Info()
 {
-	AI_Output(other,self,"DIA_Ulf_Schaf_15_00");	//А где я могу найти овцу?
-	AI_Output(self,other,"DIA_Ulf_Schaf_03_01");	//У фермеров, конечно же. Но ты не получишь ее даром.
+	AI_Output(other,self,"DIA_Ulf_Schaf_15_00");	//Where can I find a sheep?
+	AI_Output(self,other,"DIA_Ulf_Schaf_03_01");	//From the farmers, of course. But you won't get one for nothing.
 	B_LogEntry(TOPIC_Kloster,"Я могу раздобыть овцу у фермеров.");
 };
 
@@ -238,13 +238,13 @@ func int DIA_Ulf_Suche_Condition()
 
 func void DIA_Ulf_Suche_Info()
 {
-	AI_Output(self,other,"DIA_Ulf_Suche_03_00");	//Эй, ты знаешь новости?
-	AI_Output(other,self,"DIA_Ulf_Suche_15_01");	//Ты был избран.
-	AI_Output(self,other,"DIA_Ulf_Suche_03_02");	//Точно. Я как раз хотел посидеть, попить холодного пива, когда из-за угла вышел Дарон и сказал мне, что я был избран.
-	AI_Output(self,other,"DIA_Ulf_Suche_03_03");	//Кто бы мог подумать? Воля Инноса непостижима. А что привело тебя сюда?
-	AI_Output(other,self,"DIA_Ulf_Suche_15_04");	//Я потребовал прохождения Испытания Огнем.
-	AI_Output(self,other,"DIA_Ulf_Suche_03_05");	//Это невозможно! Похоже, мужества у тебя хватит на десятерых. Это значит, что ты тоже будешь искать 'то, что верующий находит в конце пути'?
-	AI_Output(other,self,"DIA_Ulf_Suche_15_06");	//Похоже на это.
+	AI_Output(self,other,"DIA_Ulf_Suche_03_00");	//Hey, do you know what happened?
+	AI_Output(other,self,"DIA_Ulf_Suche_15_01");	//You have been chosen.
+	AI_Output(self,other,"DIA_Ulf_Suche_03_02");	//Right. Just as I was about to have a cool sip of beer - Daron comes around the corner and tells me that I've been chosen.
+	AI_Output(self,other,"DIA_Ulf_Suche_03_03");	//Who would have thought? The will of Innos is unfathomable. And what brings you here?
+	AI_Output(other,self,"DIA_Ulf_Suche_15_04");	//I have demanded the Test of Fire.
+	AI_Output(self,other,"DIA_Ulf_Suche_03_05");	//It's not possible?! Boy, you are damned brave. Does that mean that you will also seek 'that which the believer finds behind the path'?
+	AI_Output(other,self,"DIA_Ulf_Suche_15_06");	//Looks like it.
 };
 
 
@@ -254,7 +254,7 @@ instance DIA_Ulf_Rausgefunden(C_Info)
 	nr = 9;
 	condition = DIA_Ulf_Rausgefunden_Condition;
 	information = DIA_Ulf_Rausgefunden_Info;
-	description = "Ты еще ничего не нашел?";
+	description = "Have you found out anything yet?";
 };
 
 
@@ -271,10 +271,10 @@ func int DIA_Ulf_Rausgefunden_Condition()
 
 func void DIA_Ulf_Rausgefunden_Info()
 {
-	AI_Output(other,self,"DIA_Ulf_Rausgefunden_15_00");	//Ты еще ничего не нашел?
-	AI_Output(self,other,"DIA_Ulf_Rausgefunden_03_01");	//Ну, я пытался идти за Агоном - но я потерял его.
-	AI_Output(self,other,"DIA_Ulf_Rausgefunden_03_02");	//И что же теперь? Что они говорят? Следуй знакам Инноса. Но я не понимаю эту загадку с путем...
-	AI_Output(self,other,"DIA_Ulf_Rausgefunden_03_03");	//Так что я продолжу свои поиски.
+	AI_Output(other,self,"DIA_Ulf_Rausgefunden_15_00");	//Have you found out anything yet?
+	AI_Output(self,other,"DIA_Ulf_Rausgefunden_03_01");	//Well, I just followed Agon - but in the meantime I lost him.
+	AI_Output(self,other,"DIA_Ulf_Rausgefunden_03_02");	//And now... what do they say? Follow the signs of Innos. But I don't understand that bit with the path ...
+	AI_Output(self,other,"DIA_Ulf_Rausgefunden_03_03");	//So what, I'll keep searching.
 	AI_StopProcessInfos(self);
 	Npc_ExchangeRoutine(self,"FOLLOW");
 };
@@ -286,7 +286,7 @@ instance DIA_Ulf_Folgen(C_Info)
 	nr = 9;
 	condition = DIA_Ulf_Folgen_Condition;
 	information = DIA_Ulf_Folgen_Info;
-	description = "Эй, ты что, идешь за мной?";
+	description = "Hey, are you following me?";
 };
 
 
@@ -300,8 +300,8 @@ func int DIA_Ulf_Folgen_Condition()
 
 func void DIA_Ulf_Folgen_Info()
 {
-	AI_Output(other,self,"DIA_Ulf_Folgen_15_00");	//Эй, ты что, идешь за мной?
-	AI_Output(self,other,"DIA_Ulf_Folgen_03_01");	//Чушь. Просто я случайно иду в том же направлении, что и ты.
+	AI_Output(other,self,"DIA_Ulf_Folgen_15_00");	//Hey, are you following me?
+	AI_Output(self,other,"DIA_Ulf_Folgen_03_01");	//Nonsense. I just happen to be going the same direction as you.
 	AI_StopProcessInfos(self);
 };
 
@@ -312,7 +312,7 @@ instance DIA_Ulf_Stop(C_Info)
 	nr = 9;
 	condition = DIA_Ulf_Stop_Condition;
 	information = DIA_Ulf_Stop_Info;
-	description = "Хватит бегать за мной!";
+	description = "Stop running after me!";
 };
 
 
@@ -326,8 +326,8 @@ func int DIA_Ulf_Stop_Condition()
 
 func void DIA_Ulf_Stop_Info()
 {
-	AI_Output(other,self,"DIA_Ulf_Stop_15_00");	//Хватит бегать за мной!
-	AI_Output(self,other,"DIA_Ulf_Stop_03_01");	//Я не иду за тобой. Но, пожалуйста, если тебе так кажется - я пойду другой дорогой.
+	AI_Output(other,self,"DIA_Ulf_Stop_15_00");	//Stop running after me!
+	AI_Output(self,other,"DIA_Ulf_Stop_03_01");	//I'm not following you. But please, if that's what you think - then I'll take a different path now.
 	AI_StopProcessInfos(self);
 	Npc_ExchangeRoutine(self,"SUCHE");
 };
@@ -356,38 +356,38 @@ func int DIA_Ulf_Abrechnung_Condition()
 
 func void DIA_Ulf_Abrechnung_Info()
 {
-	AI_Output(self,other,"DIA_Ulf_Abrechnung_03_00");	//Мы опять встретились. Я много размышлял. Я верю, что желание стать магом сильно во мне.
-	AI_Output(other,self,"DIA_Ulf_Abrechnung_15_01");	//Ох - не делай этого...
-	AI_Output(self,other,"DIA_Ulf_Abrechnung_03_02");	//У меня нет выбора. Жизнь послушника не по мне.
-	AI_Output(self,other,"DIA_Ulf_Abrechnung_03_03");	//Я должен стать магом. Тогда сразу все станет хорошо. И теперь я заберу то, что должно принадлежать мне.
-	AI_Output(self,other,"DIA_Ulf_Abrechnung_03_04");	//Ты хочешь сказать последнее слово?
+	AI_Output(self,other,"DIA_Ulf_Abrechnung_03_00");	//So we meet again. I've been thinking, you know. I believe that the desire to be a magician is strong in me.
+	AI_Output(other,self,"DIA_Ulf_Abrechnung_15_01");	//Oh man - don't do that...
+	AI_Output(self,other,"DIA_Ulf_Abrechnung_03_02");	//I have no choice. A novice's life is not for me.
+	AI_Output(self,other,"DIA_Ulf_Abrechnung_03_03");	//I just have to be a magician. Then everything will go well with me. And now I shall take what I'm entitled to.
+	AI_Output(self,other,"DIA_Ulf_Abrechnung_03_04");	//Do you have any last words?
 	Info_ClearChoices(DIA_Ulf_Abrechnung);
-	Info_AddChoice(DIA_Ulf_Abrechnung,"Прекрати, я не хочу убивать тебя.",DIA_Ulf_Abrechnung_Lass);
-	Info_AddChoice(DIA_Ulf_Abrechnung,"Ты, возможно, что-то не понимаешь - мне нужно вернуться в монастырь.",DIA_Ulf_Abrechnung_Schnell);
-	Info_AddChoice(DIA_Ulf_Abrechnung,"У тебя нет ничего покурить?",DIA_Ulf_Abrechnung_Rauch);
+	Info_AddChoice(DIA_Ulf_Abrechnung,"Cut it out, I don't want to kill you.",DIA_Ulf_Abrechnung_Lass);
+	Info_AddChoice(DIA_Ulf_Abrechnung,"Let's get straight down to it - I need to get back to the monastery.",DIA_Ulf_Abrechnung_Schnell);
+	Info_AddChoice(DIA_Ulf_Abrechnung,"Have you got anything to smoke?",DIA_Ulf_Abrechnung_Rauch);
 };
 
 func void DIA_Ulf_Abrechnung_Lass()
 {
-	AI_Output(other,self,"DIA_Ulf_Abrechnung_Lass_15_00");	//Прекрати, я не хочу убивать тебя.
-	AI_Output(self,other,"DIA_Ulf_Abrechnung_Lass_03_01");	//Чушь. Ты же знаешь, что у тебя нет ни единого шанса против меня! Сражайся!
+	AI_Output(other,self,"DIA_Ulf_Abrechnung_Lass_15_00");	//Cut it out, I don't want to kill you.
+	AI_Output(self,other,"DIA_Ulf_Abrechnung_Lass_03_01");	//Big talk. But you know you don't have a chance against me! Let's go!
 	AI_StopProcessInfos(self);
 	B_Attack(self,other,AR_KILL,0);
 };
 
 func void DIA_Ulf_Abrechnung_Schnell()
 {
-	AI_Output(other,self,"DIA_Ulf_Abrechnung_Schnell_15_00");	//Ты, возможно, что-то не понимаешь - мне нужно вернуться в монастырь.
-	AI_Output(self,other,"DIA_Ulf_Abrechnung_Schnell_03_01");	//Тебе больше никуда не нужно идти!
+	AI_Output(other,self,"DIA_Ulf_Abrechnung_Schnell_15_00");	//Let's get straight down to it - I need to go back to the monastery.
+	AI_Output(self,other,"DIA_Ulf_Abrechnung_Schnell_03_01");	//You're not going anywhere ever again!
 	AI_StopProcessInfos(self);
 	B_Attack(self,other,AR_KILL,0);
 };
 
 func void DIA_Ulf_Abrechnung_Rauch()
 {
-	AI_Output(other,self,"DIA_Ulf_Abrechnung_Rauch_15_00");	//У тебя нет ничего покурить?
-	AI_Output(self,other,"DIA_Ulf_Abrechnung_Rauch_03_01");	//Тебе повезло. Как раз у меня кое-что есть.
-	AI_Output(self,other,"DIA_Ulf_Abrechnung_Rauch_03_02");	//Давай, закурим.
+	AI_Output(other,self,"DIA_Ulf_Abrechnung_Rauch_15_00");	//Have you got anything to smoke?
+	AI_Output(self,other,"DIA_Ulf_Abrechnung_Rauch_03_01");	//You're lucky. I've actually got something right here.
+	AI_Output(self,other,"DIA_Ulf_Abrechnung_Rauch_03_02");	//Let's get it over with.
 	B_GiveInvItems(self,other,ItMi_Joint,1);
 	CreateInvItems(self,ItMi_Joint,1);
 	B_UseItem(self,ItMi_Joint);
@@ -424,8 +424,8 @@ func int DIA_Ulf_Troll_Condition()
 
 func void DIA_Ulf_Troll_Info()
 {
-	AI_Output(self,other,"DIA_Ulf_Troll_03_00");	//Эй, ты действительно думаешь, что мы идем правильной дорогой? Тролль живет здесь.
-	AI_Output(self,other,"DIA_Ulf_Troll_03_01");	//Я думаю, нам нужно идти в другую сторону.
+	AI_Output(self,other,"DIA_Ulf_Troll_03_00");	//Hey, do you really think we're going the right way? A troll lives back there somewhere.
+	AI_Output(self,other,"DIA_Ulf_Troll_03_01");	//I think I'd rather look in a different direction.
 	AI_StopProcessInfos(self);
 	Npc_ExchangeRoutine(self,"WAIT");
 };

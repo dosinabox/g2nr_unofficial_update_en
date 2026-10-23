@@ -18,7 +18,7 @@ func void DIA_BDT_1013_BANDIT_FIRSTEXIT_Info()
 {
 	if((BDT_1013_Friend == TRUE) && !Npc_IsDead(Ambusher_1014) && !Npc_IsDead(Ambusher_1015))
 	{
-		AI_Output(self,other,"DIA_BDT_1013_BANDIT_FIRSTEXIT_01_00");	//На твоем месте я бы не ходил в эту пещеру - мои приятели, что живут там, сдерут с тебя шкуру живьем.
+		AI_Output(self,other,"DIA_BDT_1013_BANDIT_FIRSTEXIT_01_00");	//I wouldn't go into the cave up here if I were you - my buddies in there will tan your hide. And they know something about fighting.
 	};
 	AI_StopProcessInfos(self);
 };
@@ -66,100 +66,100 @@ func int DIA_BDT_1013_BANDIT_WHERE_Condition()
 
 func void DIA_BDT_1013_BANDIT_WHERE_Info()
 {
-	AI_Output(self,other,"DIA_BDT_1013_BANDIT_WHERE_01_00");	//Эй - откуда ты такой взялся, а?
+	AI_Output(self,other,"DIA_BDT_1013_BANDIT_WHERE_01_00");	//Hey - where do you come from, hm?
 	Info_ClearChoices(DIA_BDT_1013_BANDIT_WHERE);
-	Info_AddChoice(DIA_BDT_1013_BANDIT_WHERE,"Я спустился с гор.",DIA_BDT_1013_BANDIT_WHERE_Mountain);
-	Info_AddChoice(DIA_BDT_1013_BANDIT_WHERE,"Я пришел от Ксардаса...",DIA_BDT_1013_BANDIT_WHERE_Xardas);
+	Info_AddChoice(DIA_BDT_1013_BANDIT_WHERE,"I've come from the mountains.",DIA_BDT_1013_BANDIT_WHERE_Mountain);
+	Info_AddChoice(DIA_BDT_1013_BANDIT_WHERE,"I've come from Xardas...",DIA_BDT_1013_BANDIT_WHERE_Xardas);
 };
 
 func void DIA_BDT_1013_BANDIT_WHERE_Mountain()
 {
-	AI_Output(other,self,"DIA_BDT_1013_BANDIT_WHERE_MOUNTAIN_15_00");	//Я спустился с гор.
-	AI_Output(self,other,"DIA_BDT_1013_BANDIT_WHERE_MOUNTAIN_01_01");	//Точно. Ты спустился с гор. И это плохо для тебя.
+	AI_Output(other,self,"DIA_BDT_1013_BANDIT_WHERE_MOUNTAIN_15_00");	//I've come from the mountains.
+	AI_Output(self,other,"DIA_BDT_1013_BANDIT_WHERE_MOUNTAIN_01_01");	//Exactly. You come from the mountains. And that is bad for you.
 	B_ReadFakeItem(self,other,FakeHeroFace,1);
-	AI_Output(self,other,"DIA_BDT_1013_BANDIT_WHERE_MOUNTAIN_01_02");	//Очень плохо.
-	AI_Output(self,other,"DIA_BDT_1013_BANDIT_WHERE_MOUNTAIN_01_03");	//Тебя ищут - целая куча плохих парней.
-	AI_Output(self,other,"DIA_BDT_1013_BANDIT_WHERE_MOUNTAIN_01_04");	//Есть человек, с которым тебе просто необходимо переговорить. Иди за мной!
+	AI_Output(self,other,"DIA_BDT_1013_BANDIT_WHERE_MOUNTAIN_01_02");	//Very bad.
+	AI_Output(self,other,"DIA_BDT_1013_BANDIT_WHERE_MOUNTAIN_01_03");	//They're looking for you - a whole bunch of evil guys.
+	AI_Output(self,other,"DIA_BDT_1013_BANDIT_WHERE_MOUNTAIN_01_04");	//There's someone here you absolutely have to talk to. Follow me!
 	Info_ClearChoices(DIA_BDT_1013_BANDIT_WHERE);
-	Info_AddChoice(DIA_BDT_1013_BANDIT_WHERE,"Может быть, позже...",DIA_BDT_1013_BANDIT_WHERE_Later);
-	Info_AddChoice(DIA_BDT_1013_BANDIT_WHERE,"Кто ищет меня?",DIA_BDT_1013_BANDIT_WHERE_Who);
-	Info_AddChoice(DIA_BDT_1013_BANDIT_WHERE,"Хорошо! Ты идешь первым!",DIA_BDT_1013_BANDIT_WHERE_Yes);
+	Info_AddChoice(DIA_BDT_1013_BANDIT_WHERE,"Maybe later...",DIA_BDT_1013_BANDIT_WHERE_Later);
+	Info_AddChoice(DIA_BDT_1013_BANDIT_WHERE,"Who's looking for me?",DIA_BDT_1013_BANDIT_WHERE_Who);
+	Info_AddChoice(DIA_BDT_1013_BANDIT_WHERE,"Fine! You go first!",DIA_BDT_1013_BANDIT_WHERE_Yes);
 };
 
 func void DIA_BDT_1013_BANDIT_WHERE_Xardas()
 {
-	AI_Output(other,self,"DIA_BDT_1013_BANDIT_WHERE_XARDAS_15_00");	//Я пришел от Ксардаса...
-	AI_Output(self,other,"DIA_BDT_1013_BANDIT_WHERE_XARDAS_01_01");	//Это тот старый маг? Он называет себя Ксардасом... Браго это будет интересно...
+	AI_Output(other,self,"DIA_BDT_1013_BANDIT_WHERE_XARDAS_15_00");	//I've come from Xardas...
+	AI_Output(self,other,"DIA_BDT_1013_BANDIT_WHERE_XARDAS_01_01");	//Is that the old sorcerer? He's called Xardas? Hmm, Brago will be interested ...
 	AI_StopProcessInfos(self);
 	B_Attack(self,other,AR_SuddenEnemyInferno,1);
 };
 
 func void DIA_BDT_1013_BANDIT_WHERE_Yes()
 {
-	AI_Output(other,self,"DIA_BDT_1013_BANDIT_WHERE_YES_15_00");	//Хорошо! Ты идешь первым!
-	AI_Output(self,other,"DIA_BDT_1013_BANDIT_WHERE_YES_01_01");	//Просто следуй за мной, пещера находится вон там.
+	AI_Output(other,self,"DIA_BDT_1013_BANDIT_WHERE_YES_15_00");	//Fine! You go first!
+	AI_Output(self,other,"DIA_BDT_1013_BANDIT_WHERE_YES_01_01");	//Then just follow me, the cave is right up here.
 	AI_StopProcessInfos(self);
 	Npc_ExchangeRoutine(self,"AMBUSH");
 };
 
 func void DIA_BDT_1013_BANDIT_WHERE_Who()
 {
-	AI_Output(other,self,"DIA_BDT_1013_BANDIT_WHERE_WHO_15_00");	//Кто ищет меня?
-	AI_Output(self,other,"DIA_BDT_1013_BANDIT_WHERE_WHO_01_01");	//За тобой охотится половина Хориниса, а ты хочешь сказать мне, что ничего не знаешь об этом?
-	AI_Output(self,other,"DIA_BDT_1013_BANDIT_WHERE_WHO_01_02");	//Ах! Понимаю! Ты не хочешь говорить мне об этом, хм? Хорошо - это твое дело.
-	AI_Output(self,other,"DIA_BDT_1013_BANDIT_WHERE_WHO_01_03");	//Так ты идешь или нет?
+	AI_Output(other,self,"DIA_BDT_1013_BANDIT_WHERE_WHO_15_00");	//Who's looking for me?
+	AI_Output(self,other,"DIA_BDT_1013_BANDIT_WHERE_WHO_01_01");	//Half of Khorinis is after you, and you're trying to tell me that you don't know anything about it?
+	AI_Output(self,other,"DIA_BDT_1013_BANDIT_WHERE_WHO_01_02");	//Ah! I see! You just don't want to talk to me about it, hm? All right - it's your business.
+	AI_Output(self,other,"DIA_BDT_1013_BANDIT_WHERE_WHO_01_03");	//So, you coming or not?
 	Info_ClearChoices(DIA_BDT_1013_BANDIT_WHERE);
-	Info_AddChoice(DIA_BDT_1013_BANDIT_WHERE,"Может быть, позже...",DIA_BDT_1013_BANDIT_WHERE_Later);
-	Info_AddChoice(DIA_BDT_1013_BANDIT_WHERE,"С кем я должен поговорить?",DIA_BDT_1013_BANDIT_WHERE_TalkPartner);
-	Info_AddChoice(DIA_BDT_1013_BANDIT_WHERE,"Хорошо! Ты идешь первым!",DIA_BDT_1013_BANDIT_WHERE_Yes);
+	Info_AddChoice(DIA_BDT_1013_BANDIT_WHERE,"Maybe later...",DIA_BDT_1013_BANDIT_WHERE_Later);
+	Info_AddChoice(DIA_BDT_1013_BANDIT_WHERE,"Who should I talk to?",DIA_BDT_1013_BANDIT_WHERE_TalkPartner);
+	Info_AddChoice(DIA_BDT_1013_BANDIT_WHERE,"Fine! You go first!",DIA_BDT_1013_BANDIT_WHERE_Yes);
 };
 
 func void DIA_BDT_1013_BANDIT_WHERE_TalkPartner()
 {
-	AI_Output(other,self,"DIA_BDT_1013_BANDIT_WHERE_TALKPARTNER_15_00");	//С кем я должен поговорить?
-	AI_Output(self,other,"DIA_BDT_1013_BANDIT_WHERE_TALKPARTNER_01_01");	//С нашим главарем. Его зовут Браго. Он лучше все тебе объяснит, чем я.
-	AI_Output(self,other,"DIA_BDT_1013_BANDIT_WHERE_TALKPARTNER_01_02");	//Ну что ты - мы идем?
+	AI_Output(other,self,"DIA_BDT_1013_BANDIT_WHERE_TALKPARTNER_15_00");	//Who should I talk to?
+	AI_Output(self,other,"DIA_BDT_1013_BANDIT_WHERE_TALKPARTNER_01_01");	//To my leader. His name is Brago. He can explain everything to you better than I can.
+	AI_Output(self,other,"DIA_BDT_1013_BANDIT_WHERE_TALKPARTNER_01_02");	//So, what about it - are we going?
 	Info_ClearChoices(DIA_BDT_1013_BANDIT_WHERE);
-	Info_AddChoice(DIA_BDT_1013_BANDIT_WHERE,"Может быть, позже...",DIA_BDT_1013_BANDIT_WHERE_Later);
-	Info_AddChoice(DIA_BDT_1013_BANDIT_WHERE,"Откуда мне знать, что это не ловушка?",DIA_BDT_1013_BANDIT_WHERE_NoTrap);
-	Info_AddChoice(DIA_BDT_1013_BANDIT_WHERE,"Хорошо! Ты идешь первым!",DIA_BDT_1013_BANDIT_WHERE_Yes);
+	Info_AddChoice(DIA_BDT_1013_BANDIT_WHERE,"Maybe later...",DIA_BDT_1013_BANDIT_WHERE_Later);
+	Info_AddChoice(DIA_BDT_1013_BANDIT_WHERE,"How do I know this isn't a trap?",DIA_BDT_1013_BANDIT_WHERE_NoTrap);
+	Info_AddChoice(DIA_BDT_1013_BANDIT_WHERE,"Fine! You go first!",DIA_BDT_1013_BANDIT_WHERE_Yes);
 };
 
 func void DIA_BDT_1013_BANDIT_WHERE_NoTrap()
 {
-	AI_Output(other,self,"DIA_BDT_1013_BANDIT_WHERE_NOTRAP_15_00");	//Откуда мне знать, что это не ловушка?
-	AI_Output(self,other,"DIA_BDT_1013_BANDIT_WHERE_NOTRAP_01_01");	//Знаешь, я уже устал от тебя. Если тебе не нужна моя помощь, можешь просто идти в город, пусть там тебя посадят за решетку!
-	AI_Output(self,other,"DIA_BDT_1013_BANDIT_WHERE_NOTRAP_01_02");	//Либо ты сейчас идешь со мной, либо забудь о том, что я тебе говорил!
+	AI_Output(other,self,"DIA_BDT_1013_BANDIT_WHERE_NOTRAP_15_00");	//How do I know this isn't a trap?
+	AI_Output(self,other,"DIA_BDT_1013_BANDIT_WHERE_NOTRAP_01_01");	//You know, I'm getting tired of you. If you don't want my help, then just go to the city and let them put you behind bars!
+	AI_Output(self,other,"DIA_BDT_1013_BANDIT_WHERE_NOTRAP_01_02");	//You come with me NOW or you forget about it, see?
 	Info_ClearChoices(DIA_BDT_1013_BANDIT_WHERE);
-	Info_AddChoice(DIA_BDT_1013_BANDIT_WHERE,"Может быть, позже...",DIA_BDT_1013_BANDIT_WHERE_Later);
-	Info_AddChoice(DIA_BDT_1013_BANDIT_WHERE,"Полегче, приятель! Кое-кто уже пытался провести меня...",DIA_BDT_1013_BANDIT_WHERE_Damals);
-	Info_AddChoice(DIA_BDT_1013_BANDIT_WHERE,"Хорошо! Ты идешь первым!",DIA_BDT_1013_BANDIT_WHERE_Yes);
+	Info_AddChoice(DIA_BDT_1013_BANDIT_WHERE,"Maybe later...",DIA_BDT_1013_BANDIT_WHERE_Later);
+	Info_AddChoice(DIA_BDT_1013_BANDIT_WHERE,"Easy, my friend! Someone else already tried to trick me...",DIA_BDT_1013_BANDIT_WHERE_Damals);
+	Info_AddChoice(DIA_BDT_1013_BANDIT_WHERE,"Fine! You go first!",DIA_BDT_1013_BANDIT_WHERE_Yes);
 };
 
 func void DIA_BDT_1013_BANDIT_WHERE_Damals()
 {
-	AI_Output(other,self,"DIA_BDT_1013_BANDIT_WHERE_DAMALS_15_00");	//Полегче, приятель! Кое-кто уже пытался провести меня...
-	AI_Output(self,other,"DIA_BDT_1013_BANDIT_WHERE_DAMALS_01_01");	//Ох?
-	AI_Output(other,self,"DIA_BDT_1013_BANDIT_WHERE_DAMALS_15_02");	//Этот парень предложил, чтобы мы вместе нашли амулет и поделили доход.
-	AI_Output(other,self,"DIA_BDT_1013_BANDIT_WHERE_DAMALS_15_03");	//А когда мы достигли нашей цели, он со своими дружками напал на меня.
-	AI_Output(self,other,"DIA_BDT_1013_BANDIT_WHERE_DAMALS_01_04");	//Похоже, ты просто связался с плохими людьми - и где это было?
+	AI_Output(other,self,"DIA_BDT_1013_BANDIT_WHERE_DAMALS_15_00");	//Easy, my friend! Someone else already tried to trick me...
+	AI_Output(self,other,"DIA_BDT_1013_BANDIT_WHERE_DAMALS_01_01");	//Oh?
+	AI_Output(other,self,"DIA_BDT_1013_BANDIT_WHERE_DAMALS_15_02");	//This guy suggested that we should get an amulet together, and share the profit.
+	AI_Output(other,self,"DIA_BDT_1013_BANDIT_WHERE_DAMALS_15_03");	//Once we had reached our goal, he and his friends attacked me.
+	AI_Output(self,other,"DIA_BDT_1013_BANDIT_WHERE_DAMALS_01_04");	//It sounds as though you got involved with the wrong people - where was that?
 	Info_ClearChoices(DIA_BDT_1013_BANDIT_WHERE);
-	Info_AddChoice(DIA_BDT_1013_BANDIT_WHERE,"Это не так уж важно.",DIA_BDT_1013_BANDIT_WHERE_NotImportant);
-	Info_AddChoice(DIA_BDT_1013_BANDIT_WHERE,"Я был заключенным в горнодобывающей колонии.",DIA_BDT_1013_BANDIT_WHERE_Prisoner);
+	Info_AddChoice(DIA_BDT_1013_BANDIT_WHERE,"That's not important.",DIA_BDT_1013_BANDIT_WHERE_NotImportant);
+	Info_AddChoice(DIA_BDT_1013_BANDIT_WHERE,"I was a convict in the mining colony.",DIA_BDT_1013_BANDIT_WHERE_Prisoner);
 };
 
 func void DIA_BDT_1013_BANDIT_WHERE_Prisoner()
 {
-	AI_Output(other,self,"DIA_BDT_1013_BANDIT_WHERE_PRISONER_15_00");	//Я был заключенным в горнодобывающей колонии.
-	AI_Output(self,other,"DIA_BDT_1013_BANDIT_WHERE_PRISONER_01_01");	//(потрясенно) Ты пришел из-за Барьера? Парень, тогда мы были там вместе.
-	AI_Output(other,self,"DIA_BDT_1013_BANDIT_WHERE_PRISONER_15_02");	//Я не знаю тебя...
-	AI_Output(self,other,"DIA_BDT_1013_BANDIT_WHERE_PRISONER_01_03");	//Я был шахтером в Старом Лагере. Я оттуда почти никогда не выходил.
-	AI_Output(self,other,"DIA_BDT_1013_BANDIT_WHERE_PRISONER_01_04");	//(заговорщицки) Но сейчас важнее то, что у тебя большие проблемы!
-	AI_Output(self,other,"DIA_BDT_1013_BANDIT_WHERE_PRISONER_01_05");	//Кто-то назначил кругленькую сумму за твою голову. И раздал несколько постеров с твоей физиономией!
-	AI_Output(self,other,"DIA_BDT_1013_BANDIT_WHERE_PRISONER_01_06");	//На твоем месте я был бы очень, очень осторожным. Среди нас есть люди, которые за деньги готовы убить свою собственную мать.
-	AI_Output(self,other,"DIA_BDT_1013_BANDIT_WHERE_PRISONER_01_07");	//Но я думаю, что мы, бывшие заключенные из колонии, должны держаться вместе!
-	AI_Output(other,self,"DIA_BDT_1013_BANDIT_WHERE_PRISONER_15_08");	//Тогда я должен сказать тебе большое спасибо...
-	AI_Output(self,other,"DIA_BDT_1013_BANDIT_WHERE_PRISONER_01_09");	//Пустяки. Просто постарайся остаться в живых.
+	AI_Output(other,self,"DIA_BDT_1013_BANDIT_WHERE_PRISONER_15_00");	//I was a convict in the mining colony.
+	AI_Output(self,other,"DIA_BDT_1013_BANDIT_WHERE_PRISONER_01_01");	//(amazed) You come from behind the Barrier? Man, then we were there together.
+	AI_Output(other,self,"DIA_BDT_1013_BANDIT_WHERE_PRISONER_15_02");	//I don't know you ...
+	AI_Output(self,other,"DIA_BDT_1013_BANDIT_WHERE_PRISONER_01_03");	//I was a digger in the Old Camp. I didn't have much to do with the whole thing.
+	AI_Output(self,other,"DIA_BDT_1013_BANDIT_WHERE_PRISONER_01_04");	//(conspiratorially) But what is more important now - you are in big trouble!
+	AI_Output(self,other,"DIA_BDT_1013_BANDIT_WHERE_PRISONER_01_05");	//Someone has put a pretty price on your head. And he's handed out a few posters - with your mug on them!
+	AI_Output(self,other,"DIA_BDT_1013_BANDIT_WHERE_PRISONER_01_06");	//If I were you, then I would be very - very - careful. There are people with us who would kill their own mother for gold.
+	AI_Output(self,other,"DIA_BDT_1013_BANDIT_WHERE_PRISONER_01_07");	//But I think we boys from the penal colony ought to stick together!
+	AI_Output(other,self,"DIA_BDT_1013_BANDIT_WHERE_PRISONER_15_08");	//Then I guess I had better thank you now ...
+	AI_Output(self,other,"DIA_BDT_1013_BANDIT_WHERE_PRISONER_01_09");	//It's nothing. Just make sure you stay alive.
 	BDT_1013_Friend = TRUE;
 	B_SetAttitude(self,ATT_FRIENDLY);
 	self.npcType = NPCTYPE_FRIEND;
@@ -169,17 +169,17 @@ func void DIA_BDT_1013_BANDIT_WHERE_Prisoner()
 
 func void DIA_BDT_1013_BANDIT_WHERE_NotImportant()
 {
-	AI_Output(other,self,"DIA_BDT_1013_BANDIT_WHERE_NOTIMPORTANT_15_00");	//Это не так уж важно.
-	AI_Output(self,other,"DIA_BDT_1013_BANDIT_WHERE_NOTIMPORTANT_01_01");	//Как знаешь. Так как, ты идешь или нет?
+	AI_Output(other,self,"DIA_BDT_1013_BANDIT_WHERE_NOTIMPORTANT_15_00");	//That's not important.
+	AI_Output(self,other,"DIA_BDT_1013_BANDIT_WHERE_NOTIMPORTANT_01_01");	//Suit yourself. So, are we going now, or not?
 	Info_ClearChoices(DIA_BDT_1013_BANDIT_WHERE);
-	Info_AddChoice(DIA_BDT_1013_BANDIT_WHERE,"Может быть, позже...",DIA_BDT_1013_BANDIT_WHERE_Later);
-	Info_AddChoice(DIA_BDT_1013_BANDIT_WHERE,"Хорошо! Ты идешь первым!",DIA_BDT_1013_BANDIT_WHERE_Yes);
+	Info_AddChoice(DIA_BDT_1013_BANDIT_WHERE,"Maybe later...",DIA_BDT_1013_BANDIT_WHERE_Later);
+	Info_AddChoice(DIA_BDT_1013_BANDIT_WHERE,"Fine! You go first!",DIA_BDT_1013_BANDIT_WHERE_Yes);
 };
 
 func void DIA_BDT_1013_BANDIT_WHERE_Later()
 {
-	AI_Output(other,self,"DIA_BDT_1013_BANDIT_WHERE_LATER_15_00");	//Может быть, позже...
-	AI_Output(self,other,"DIA_BDT_1013_BANDIT_WHERE_LATER_01_01");	//Позже не будет, приятель!
+	AI_Output(other,self,"DIA_BDT_1013_BANDIT_WHERE_LATER_15_00");	//Maybe later...
+	AI_Output(self,other,"DIA_BDT_1013_BANDIT_WHERE_LATER_01_01");	//There won't be a later for you, pal!
 	AI_StopProcessInfos(self);
 	B_Attack(self,other,AR_SuddenEnemyInferno,1);
 };
@@ -210,12 +210,12 @@ func void DIA_1013_BANDIT_AMBUSH_Info()
 {
 	if(!C_NpcIsDown(Ambusher_1014) && !C_NpcIsDown(Ambusher_1015))
 	{
-		AI_Output(self,other,"DIA_1013_BANDIT_AMBUSH_01_01");	//Эй, парни, посмотрите, кто у нас здесь...
+		AI_Output(self,other,"DIA_1013_BANDIT_AMBUSH_01_01");	//Hey people, look who I have here...
 		AI_StopProcessInfos(self);
 	}
 	else
 	{
-		AI_Output(self,other,"DIA_1013_BANDIT_AMBUSH_01_00");	//Тебе не стоило идти за мной...
+		AI_Output(self,other,"DIA_1013_BANDIT_AMBUSH_01_00");	//It was really stupid of you to follow me...
 		AI_StopProcessInfos(self);
 		B_Attack(self,other,AR_SuddenEnemyInferno,1);
 	};
@@ -228,7 +228,7 @@ instance DIA_1013_BANDIT_NAME(C_Info)
 	nr = 1;
 	condition = DIA_1013_BANDIT_NAME_Condition;
 	information = DIA_1013_BANDIT_NAME_Info;
-	description = "Кто назначил цену за мою голову?";
+	description = "Who's the fellow who pays the bounty?";
 };
 
 
@@ -242,10 +242,10 @@ func int DIA_1013_BANDIT_NAME_Condition()
 
 func void DIA_1013_BANDIT_NAME_Info()
 {
-	AI_Output(other,self,"DIA_1013_BANDIT_NAME_15_00");	//Кто назначил цену за мою голову?
-	AI_Output(self,other,"DIA_1013_BANDIT_NAME_01_01");	//Я этого не знаю, только один из нас видел его.
-	AI_Output(other,self,"DIA_1013_BANDIT_NAME_15_02");	//И кто это?
-	AI_Output(self,other,"DIA_1013_BANDIT_NAME_01_03");	//Эй, послушай - я действительно не могу сказать тебе это. Кто знает, как все выйдет...
+	AI_Output(other,self,"DIA_1013_BANDIT_NAME_15_00");	//Who's the fellow who pays the bounty?
+	AI_Output(self,other,"DIA_1013_BANDIT_NAME_01_01");	//That I don't know, there's only one of us who knows him.
+	AI_Output(other,self,"DIA_1013_BANDIT_NAME_15_02");	//And who would that be?
+	AI_Output(self,other,"DIA_1013_BANDIT_NAME_01_03");	//Hey, man - I really can't tell you that. You know how it goes...
 	if(MIS_Steckbriefe == FALSE)
 	{
 		Log_CreateTopic(TOPIC_Bandits,LOG_MISSION);
@@ -262,7 +262,7 @@ instance DIA_1013_BANDIT_DEXTER(C_Info)
 	nr = 1;
 	condition = DIA_1013_BANDIT_DEXTER_Condition;
 	information = DIA_1013_BANDIT_DEXTER_Info;
-	description = "10 золотых монет за имя того, кто назначил цену за мою голову.";
+	description = "10 gold pieces for the name of the guy who raised the bounty.";
 };
 
 
@@ -276,25 +276,25 @@ func int DIA_1013_BANDIT_DEXTER_Condition()
 
 func void DIA_1013_BANDIT_DEXTER_Info()
 {
-	AI_Output(other,self,"DIA_1013_BANDIT_DEXTER_15_00");	//10 золотых монет за имя того, кто назначил цену за мою голову.
-	AI_Output(self,other,"DIA_1013_BANDIT_DEXTER_01_01");	//Ох, я действительно не могу сказать...
-	AI_Output(other,self,"DIA_1013_BANDIT_DEXTER_15_02");	//Выкладывай, живее!
-	AI_Output(self,other,"DIA_1013_BANDIT_DEXTER_01_03");	//(делает глубокий вдох) Ох, парень! Хорошо. Его зовут Декстер. Около большой фермы есть крутая скала.
-	AI_Output(self,other,"DIA_1013_BANDIT_DEXTER_01_04");	//На ней сторожевая башня и несколько шахт. Он устроил свое логово где-то там.
+	AI_Output(other,self,"DIA_1013_BANDIT_DEXTER_15_00");	//10 gold pieces for the name of the guy who raised the bounty.
+	AI_Output(self,other,"DIA_1013_BANDIT_DEXTER_01_01");	//Oh, man, I really can't do that...
+	AI_Output(other,self,"DIA_1013_BANDIT_DEXTER_15_02");	//Spit it out already!
+	AI_Output(self,other,"DIA_1013_BANDIT_DEXTER_01_03");	//(takes a deep breath) Oh man! All right. His name is Dexter. Near the big farm there's a steep rock.
+	AI_Output(self,other,"DIA_1013_BANDIT_DEXTER_01_04");	//There's a watch tower up there, and a few mines. He has his hideout somewhere nearby.
 	if(MIS_Steckbriefe != LOG_SUCCESS)
 	{
 		B_LogEntry(TOPIC_Bandits,"Главаря бандитов зовут Декстер. Он скрывается в шахте около поместья лендлорда.");
 	};
 	if(B_GiveInvItems(other,self,ItMi_Gold,10))
 	{
-		AI_Output(other,self,"DIA_1013_BANDIT_DEXTER_15_05");	//Видишь, это было не так уж и сложно. Вот твое золото.
+		AI_Output(other,self,"DIA_1013_BANDIT_DEXTER_15_05");	//See, that wasn't so hard. Here's your gold.
 	}
 	else
 	{
 		DIA_Common_NotEven10Gold();
-		AI_Output(self,other,"DIA_1013_BANDIT_DEXTER_01_07");	//Что?! Я... Ох, забудь об этом, я сам виноват. Не нужно было называть тебе имя, пока я не увидел золота...
+		AI_Output(self,other,"DIA_1013_BANDIT_DEXTER_01_07");	//What?! I... Oh - forget it - it's my own fault. I shouldn't have told you the name before I saw the gold...
 	};
-	AI_Output(self,other,"DIA_1013_BANDIT_DEXTER_01_08");	//Только никому не говори, что это я назвал тебе его.
+	AI_Output(self,other,"DIA_1013_BANDIT_DEXTER_01_08");	//And just don't tell them who told you.
 	Ranger_SCKnowsDexter = TRUE;
 };
 
@@ -305,7 +305,7 @@ instance DIA_1013_BANDIT_PIC(C_Info)
 	nr = 2;
 	condition = DIA_1013_BANDIT_PIC_Condition;
 	information = DIA_1013_BANDIT_PIC_Info;
-	description = "Могу я взять эту картинку?";
+	description = "Can I have the picture?";
 };
 
 
@@ -319,8 +319,8 @@ func int DIA_1013_BANDIT_PIC_Condition()
 
 func void DIA_1013_BANDIT_PIC_Info()
 {
-	AI_Output(other,self,"DIA_1013_BANDIT_PIC_15_00");	//Могу я взять эту картинку?
-	AI_Output(self,other,"DIA_1013_BANDIT_PIC_01_01");	//Конечно (ухмыляется) - ведь на ней ТВОЯ рожа.
+	AI_Output(other,self,"DIA_1013_BANDIT_PIC_15_00");	//Can I have the picture?
+	AI_Output(self,other,"DIA_1013_BANDIT_PIC_01_01");	//Sure (grins) - after all, it's YOUR mug on there.
 	B_GiveInvItems(self,other,ItWr_Poster_MIS,1);
 	B_ReadFakeItem(other,self,FakeHeroFace,1);
 };
@@ -332,7 +332,7 @@ instance DIA_1013_BANDIT_FromMaleth(C_Info)
 	nr = 3;
 	condition = DIA_1013_BANDIT_FromMaleth_Condition;
 	information = DIA_1013_BANDIT_FromMaleth_Info;
-	description = "Меня послал один из фермеров у города...";
+	description = "One of the farmers outside of town sent me...";
 };
 
 
@@ -346,18 +346,18 @@ func int DIA_1013_BANDIT_FromMaleth_Condition()
 
 func void DIA_1013_BANDIT_FromMaleth_Info()
 {
-	AI_Output(other,self,"DIA_1013_BANDIT_FromMaleth_15_00");	//Меня послал один из фермеров у города...
-	AI_Output(self,other,"DIA_1013_BANDIT_FromMaleth_01_01");	//Что? Фермеры знают об этом укрытии?
-	AI_Output(other,self,"DIA_1013_BANDIT_FromMaleth_15_02");	//Они заметили пропажу овцы.
+	AI_Output(other,self,"DIA_1013_BANDIT_FromMaleth_15_00");	//One of the farmers outside of town sent me...
+	AI_Output(self,other,"DIA_1013_BANDIT_FromMaleth_01_01");	//What? The farmers know the hideout?
+	AI_Output(other,self,"DIA_1013_BANDIT_FromMaleth_15_02");	//They have noticed the missing sheep.
 	if(Npc_IsDead(Ambusher_1014) && Npc_IsDead(Ambusher_1015))
 	{
-		AI_Output(self,other,"DIA_1013_BANDIT_FromMaleth_01_03");	//Черт! Ну, тогда мне стоит поискать другое место. Если они найдут это логово пустым, может быть, они прекратят искать меня.
+		AI_Output(self,other,"DIA_1013_BANDIT_FromMaleth_01_03");	//Damn! Well, then I'll have to move. If they find the hideout empty, maybe they won't keep looking for me.
 	}
 	else
 	{
-		AI_Output(other,self,"DIA_1013_BANDIT_FromMaleth_15_04");	//Он хочет, чтобы вы все были мертвы...
-		AI_Output(self,other,"DIA_1013_BANDIT_FromMaleth_01_05");	//Подожди - ты ведь не сделаешь этого со мной, правда, ведь я помог тебе?
-		AI_Output(self,other,"DIA_1013_BANDIT_FromMaleth_01_06");	//Иди туда и расправься с другими, если ты так жаждешь крови - а я сваливаю отсюда!
+		AI_Output(other,self,"DIA_1013_BANDIT_FromMaleth_15_04");	//He wants to see you all dead...
+		AI_Output(self,other,"DIA_1013_BANDIT_FromMaleth_01_05");	//Wait - you're not going do me in, are you - after I helped you?
+		AI_Output(self,other,"DIA_1013_BANDIT_FromMaleth_01_06");	//Go on in and bump off the others if you're that eager to see blood - I'm staying out of it!
 	};
 	BDT_1013_Away = TRUE;
 	B_GivePlayerXP(XP_BanditWeg);
@@ -381,7 +381,7 @@ instance DIA_1013_BANDIT_FromCavalorn(C_Info)
 	nr = 3;
 	condition = DIA_1013_BANDIT_FromCavalorn_Condition;
 	information = DIA_1013_BANDIT_FromCavalorn_Info;
-	description = "Похоже, у тебя скоро будут проблемы!";
+	description = "There's bound to be a lot of trouble here before long!";
 };
 
 
@@ -395,10 +395,10 @@ func int DIA_1013_BANDIT_FromCavalorn_Condition()
 
 func void DIA_1013_BANDIT_FromCavalorn_Info()
 {
-	AI_Output(other,self,"DIA_ADDON_1013_BANDIT_FromCavalorn_15_00");	//Похоже, у тебя скоро будут проблемы!
-	AI_Output(self,other,"DIA_ADDON_1013_BANDIT_FromCavalorn_01_01");	//Что такое?
-	AI_Output(other,self,"DIA_ADDON_1013_BANDIT_FromCavalorn_15_02");	//Сюда направляется парень по имени Кавалорн.
-	AI_Output(self,other,"DIA_ADDON_1013_BANDIT_FromCavalorn_01_03");	//Проклятье! Он все еще жив? Я сматываюсь отсюда...
+	AI_Output(other,self,"DIA_ADDON_1013_BANDIT_FromCavalorn_15_00");	//There's bound to be a lot of trouble here before long!
+	AI_Output(self,other,"DIA_ADDON_1013_BANDIT_FromCavalorn_01_01");	//What's up?
+	AI_Output(other,self,"DIA_ADDON_1013_BANDIT_FromCavalorn_15_02");	//A guy named Cavalorn is coming to get you!
+	AI_Output(self,other,"DIA_ADDON_1013_BANDIT_FromCavalorn_01_03");	//Rats! He's still alive? I'm outta here.
 	BDT_1013_Away = TRUE;
 	B_GivePlayerXP(XP_BanditWeg);
 	AI_StopProcessInfos(self);
@@ -424,7 +424,7 @@ instance DIA_1013_BANDIT_PERM(C_Info)
 	condition = DIA_1013_BANDIT_PERM_Condition;
 	information = DIA_1013_BANDIT_PERM_Info;
 	permanent = TRUE;
-	description = "Есть что-нибудь еще, что может заинтересовать меня?";
+	description = "Is there anything else that might interest me?";
 };
 
 
@@ -438,16 +438,16 @@ func int DIA_1013_BANDIT_PERM_Condition()
 
 func void DIA_1013_BANDIT_PERM_Info()
 {
-	AI_Output(other,self,"DIA_1013_BANDIT_PERM_15_00");	//Есть что-нибудь еще, что может заинтересовать меня?
+	AI_Output(other,self,"DIA_1013_BANDIT_PERM_15_00");	//Is there anything else that might interest me?
 	if(BDT_1013_Gossip == FALSE)
 	{
-		AI_Output(self,other,"DIA_1013_BANDIT_PERM_01_01");	//Ты имеешь в виду эту местность? Если хочешь остаться в живых, тебе лучше держаться дороги.
-		AI_Output(self,other,"DIA_1013_BANDIT_PERM_01_02");	//Чем дальше ты заходишь в глушь, тем опаснее там находиться.
+		AI_Output(self,other,"DIA_1013_BANDIT_PERM_01_01");	//You mean about the area here? If you want to stay alive, stay on the paths.
+		AI_Output(self,other,"DIA_1013_BANDIT_PERM_01_02");	//The farther you go into the wilderness, the more dangerous it is.
 		BDT_1013_Gossip = TRUE;
 	}
 	else
 	{
-		AI_Output(self,other,"DIA_1013_BANDIT_PERM_01_03");	//Я сказал тебе все, что мог.
+		AI_Output(self,other,"DIA_1013_BANDIT_PERM_01_03");	//I've told you everything I can.
 	};
 };
 

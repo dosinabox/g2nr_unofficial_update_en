@@ -16,7 +16,7 @@ instance DIA_Addon_Miguel_Hi(C_Info)
 	nr = 1;
 	condition = DIA_Addon_Miguel_Hi_Condition;
 	information = DIA_Addon_Miguel_Hi_Info;
-	description = "Что ты здесь делаешь?";
+	description = "What are you doing here?";
 };
 
 
@@ -27,19 +27,19 @@ func int DIA_Addon_Miguel_Hi_Condition()
 
 func void DIA_Addon_Miguel_Hi_Info()
 {
-	AI_Output(other,self,"DIA_Addon_Miguel_Hi_15_00");	//Что ты здесь делаешь?
+	AI_Output(other,self,"DIA_Addon_Miguel_Hi_15_00");	//What are you doing here?
 	if(Wld_IsTime(6,0,22,0))
 	{
-		AI_Output(other,self,"DIA_Addon_Miguel_Hi_15_01");	//Ищешь что-нибудь?
-		AI_Output(self,other,"DIA_Addon_Miguel_Hi_11_02");	//Растения. Я ищу растения.
+		AI_Output(other,self,"DIA_Addon_Miguel_Hi_15_01");	//Are you looking for something?
+		AI_Output(self,other,"DIA_Addon_Miguel_Hi_11_02");	//Plants - I'm looking for plants.
 	}
 	else
 	{
-		AI_Output(self,other,"DIA_Addon_Miguel_Hi_11_03");	//Обычно я ищу растения.
+		AI_Output(self,other,"DIA_Addon_Miguel_Hi_11_03");	//Usually, I look for plants.
 	};
-	AI_Output(self,other,"DIA_Addon_Miguel_Hi_11_04");	//Большинство из них можно использовать.
-	AI_Output(self,other,"DIA_Addon_Miguel_Hi_11_05");	//Многие растения имеют лечебные свойства, а из болотной травы получаются отличные косяки.
-	AI_Output(self,other,"DIA_Addon_Miguel_Hi_11_06");	//До того, как я попал за Барьер, я работал алхимиком.
+	AI_Output(self,other,"DIA_Addon_Miguel_Hi_11_04");	//Most of the stuff that grows here can be used for something.
+	AI_Output(self,other,"DIA_Addon_Miguel_Hi_11_05");	//Many plants have healing properties and you can smoke swampweed reefers.
+	AI_Output(self,other,"DIA_Addon_Miguel_Hi_11_06");	//Before my time behind the Barrier I worked as an alchemist.
 };
 
 
@@ -49,7 +49,7 @@ instance DIA_Addon_Miguel_Story(C_Info)
 	nr = 2;
 	condition = DIA_Addon_Miguel_Story_Condition;
 	information = DIA_Addon_Miguel_Story_Info;
-	description = "А почему ты оказался за Барьером?";
+	description = "Why did they put you behind the Barrier?";
 };
 
 
@@ -63,11 +63,11 @@ func int DIA_Addon_Miguel_Story_Condition()
 
 func void DIA_Addon_Miguel_Story_Info()
 {
-	AI_Output(other,self,"DIA_Addon_Miguel_Story_15_00");	//А почему ты оказался за Барьером?
-	AI_Output(self,other,"DIA_Addon_Miguel_Story_11_01");	//Я много работал над зельями, воздействующими на разум.
-	AI_Output(self,other,"DIA_Addon_Miguel_Story_11_02");	//Однажды вечером мой начальник Игнац выпил результат моего 'эксперимента' вместо своего вина.
-	AI_Output(self,other,"DIA_Addon_Miguel_Story_11_03");	//Это сделало его... э-э... непредсказуемым на некоторое время, и с тех пор он немного не в себе.
-	AI_Output(self,other,"DIA_Addon_Miguel_Story_11_04");	//(фальшиво) За это маги бросили меня за Барьер. 'Исследования запрещенных знаний' - вот как они это назвали.
+	AI_Output(other,self,"DIA_Addon_Miguel_Story_15_00");	//Why did they put you behind the Barrier?
+	AI_Output(self,other,"DIA_Addon_Miguel_Story_11_01");	//I worked with mind-altering potions a lot.
+	AI_Output(self,other,"DIA_Addon_Miguel_Story_11_02");	//One evening, my master Ignaz drank my 'experiment' instead of his wine.
+	AI_Output(self,other,"DIA_Addon_Miguel_Story_11_03");	//That rendered him temporarily... eh... unpredictable, and since then he's been somewhat confused.
+	AI_Output(self,other,"DIA_Addon_Miguel_Story_11_04");	//(snidely) The mages had me thrown behind the Barrier for that. 'Research into forbidden knowledge' they called it.
 };
 
 
@@ -77,7 +77,7 @@ instance DIA_Addon_Miguel_Lager(C_Info)
 	nr = 3;
 	condition = DIA_Addon_Miguel_Lager_Condition;
 	information = DIA_Addon_Miguel_Lager_Info;
-	description = "Расскажи мне про лагерь.";
+	description = "What can you tell me about the camp?";
 };
 
 
@@ -88,9 +88,9 @@ func int DIA_Addon_Miguel_Lager_Condition()
 
 func void DIA_Addon_Miguel_Lager_Info()
 {
-	AI_Output(other,self,"DIA_Addon_Miguel_Lager_15_00");	//Расскажи мне про лагерь.
-	AI_Output(self,other,"DIA_Addon_Miguel_Lager_11_01");	//Я знаю немного. Сам я никогда там не был.
-	AI_Output(self,other,"DIA_Addon_Miguel_Lager_11_02");	//Только люди Ворона были там с самого начала. Все остальные, те, кто пришел позже, как я, должны ждать, пока им не понадобятся новые люди.
+	AI_Output(other,self,"DIA_Addon_Miguel_Lager_15_00");	//What can you tell me about the camp?
+	AI_Output(self,other,"DIA_Addon_Miguel_Lager_11_01");	//Not much. I have never been in there myself.
+	AI_Output(self,other,"DIA_Addon_Miguel_Lager_11_02");	//Only Raven's people were there from the beginning. All the others who came later, like me, have to wait until they need new people.
 };
 
 
@@ -100,7 +100,7 @@ instance DIA_Addon_Miguel_WhereFrom(C_Info)
 	nr = 4;
 	condition = DIA_Addon_Miguel_WhereFrom_Condition;
 	information = DIA_Addon_Miguel_WhereFrom_Info;
-	description = "Откуда ты пришел?";
+	description = "Where did you come from?";
 };
 
 
@@ -114,10 +114,10 @@ func int DIA_Addon_Miguel_WhereFrom_Condition()
 
 func void DIA_Addon_Miguel_WhereFrom_Info()
 {
-	AI_Output(other,self,"DIA_Addon_Miguel_WhereFrom_15_00");	//Откуда ты пришел?
-	AI_Output(self,other,"DIA_Addon_Miguel_WhereFrom_11_01");	//Ну, оттуда же, откуда и ты, я думаю. С пиратами. Через море.
-	AI_Output(self,other,"DIA_Addon_Miguel_WhereFrom_11_02");	//Мы находимся на острове. Здесь нет другой связи с материком.
-	AI_Output(other,self,"DIA_Addon_Miguel_WhereFrom_15_03");	//(задумчиво) Верно.
+	AI_Output(other,self,"DIA_Addon_Miguel_WhereFrom_15_00");	//Where did you come from?
+	AI_Output(self,other,"DIA_Addon_Miguel_WhereFrom_11_01");	//Well, the same way as you I suppose. With the pirates. Over the sea.
+	AI_Output(self,other,"DIA_Addon_Miguel_WhereFrom_11_02");	//The valley here is completely cut off. There's no connection over land.
+	AI_Output(other,self,"DIA_Addon_Miguel_WhereFrom_15_03");	//(thoughtfully) Right.
 };
 
 
@@ -127,7 +127,7 @@ instance DIA_Addon_Miguel_Angefordert(C_Info)
 	nr = 4;
 	condition = DIA_Addon_Miguel_Angefordert_Condition;
 	information = DIA_Addon_Miguel_Angefordert_Info;
-	description = "Когда им бывают нужны новые люди?";
+	description = "When do they need new people?";
 };
 
 
@@ -141,12 +141,12 @@ func int DIA_Addon_Miguel_Angefordert_Condition()
 
 func void DIA_Addon_Miguel_Angefordert_Info()
 {
-	AI_Output(other,self,"DIA_Addon_Miguel_Angefordert_15_00");	//Когда им бывают нужны новые люди?
-	AI_Output(self,other,"DIA_Addon_Miguel_Angefordert_11_01");	//Ну, когда они кого-нибудь теряют.
-	AI_Output(self,other,"DIA_Addon_Miguel_Angefordert_11_02");	//Если рудокопа съедает краулер, утраченного работника заменяют одним из нас.
-	AI_Output(self,other,"DIA_Addon_Miguel_Angefordert_11_03");	//Иногда они и сами друг друга убивают. Но в последнее время с этим полегче.
-	AI_Output(self,other,"DIA_Addon_Miguel_Angefordert_11_04");	//Ворон каким-то образом установил контроль над шахтой так, чтобы все сразу не могли туда попасть.
-	AI_Output(self,other,"DIA_Addon_Miguel_Angefordert_11_05");	//Но я не знаю, что именно он сделал. Я никогда не был внутри.
+	AI_Output(other,self,"DIA_Addon_Miguel_Angefordert_15_00");	//When do they need new people?
+	AI_Output(self,other,"DIA_Addon_Miguel_Angefordert_11_01");	//Well, when they're missing some in there.
+	AI_Output(self,other,"DIA_Addon_Miguel_Angefordert_11_02");	//If a digger gets himself eaten by a minecrawler, they let one of us replace him.
+	AI_Output(self,other,"DIA_Addon_Miguel_Angefordert_11_03");	//Sometimes they also kill each other. But they've been better about that lately.
+	AI_Output(self,other,"DIA_Addon_Miguel_Angefordert_11_04");	//Raven has controlled the access to the mine somehow, so that not everyone can get in at the same time.
+	AI_Output(self,other,"DIA_Addon_Miguel_Angefordert_11_05");	//But I don't know exactly how that works. I've never been inside.
 };
 
 
@@ -156,7 +156,7 @@ instance DIA_Addon_Miguel_Fortuno(C_Info)
 	nr = 6;
 	condition = DIA_Addon_Miguel_Fortuno_Condition;
 	information = DIA_Addon_Miguel_Fortuno_Info;
-	description = "У Фортуно не все в порядке с головой, он мог бы выпить зелье и вернуть себе память.";
+	description = "About Fortuno...";
 };
 
 
@@ -173,15 +173,15 @@ func int DIA_Addon_Miguel_Fortuno_Condition()
 
 func void DIA_Addon_Miguel_Fortuno_Info()
 {
-	AI_Output(other,self,"DIA_Addon_Miguel_Fortuno_15_00");	//У Фортуно не все в порядке с головой, он мог бы выпить зелье и вернуть себе память.
-	AI_Output(self,other,"DIA_Addon_Miguel_Fortuno_11_01");	//Фортуно? Это слуга Ворона, да?
-	AI_Output(other,self,"DIA_Addon_Miguel_Fortuno_15_02");	//Он был им. Теперь он просто чурбан. И это ошибка Ворона.
-	AI_Output(self,other,"DIA_Addon_Miguel_Fortuno_11_03");	//Ворона? Хм, до сих пор я думал о нем лучше. М-м, ну ладно. Но здесь, в болоте, я не могу сварить зелье.
-	AI_Output(other,self,"DIA_Addon_Miguel_Fortuno_15_04");	//Я могу сварить зелье. В лагере есть стол алхимика. Мне нужен только рецепт.
-	AI_Output(self,other,"DIA_Addon_Miguel_Fortuno_11_05");	//Будь осторожен с этим рецептом. Это зелье может быть опасно.
+	AI_Output(other,self,"DIA_Addon_Miguel_Fortuno_15_00");	//Fortuno is pretty confused and could use a potion to restore his memory.
+	AI_Output(self,other,"DIA_Addon_Miguel_Fortuno_11_01");	//Fortuno? That's Raven's servant, no?
+	AI_Output(other,self,"DIA_Addon_Miguel_Fortuno_15_02");	//He was. Now he's just a wreck. And it's Raven's fault.
+	AI_Output(self,other,"DIA_Addon_Miguel_Fortuno_11_03");	//Raven? Until now, I thought a lot of him. Hm, all right. But here in the swamp, I can't brew any potions.
+	AI_Output(other,self,"DIA_Addon_Miguel_Fortuno_15_04");	//I could brew the potion. There's an alchemist's bench in the camp. I just need the recipe.
+	AI_Output(self,other,"DIA_Addon_Miguel_Fortuno_11_05");	//Be careful with this recipe. Brewing this potion is dangerous.
 	B_GiveInvItems(self,other,ItWr_Addon_MCELIXIER_01,1);
-	AI_Output(self,other,"DIA_Addon_Miguel_Fortuno_11_06");	//Если ты как-то не так его сваришь, или возьмешь не тот ингредиент, он может быть смертельным.
-	AI_Output(other,self,"DIA_Addon_Miguel_Fortuno_15_07");	//Я буду осторожен.
+	AI_Output(self,other,"DIA_Addon_Miguel_Fortuno_11_06");	//If something goes wrong in the brewing or one of the ingredients isn't right, the potion will be deadly.
+	AI_Output(other,self,"DIA_Addon_Miguel_Fortuno_15_07");	//I'll be careful.
 	B_LogEntry(TOPIC_Addon_Fortuno,"Мигель дал мне рецепт зелья, которое вернет Фортуно память. Но я должен быть уверен во всех ингредиентах, иначе у меня получится смертельный яд.");
 };
 
@@ -192,7 +192,7 @@ instance DIA_Addon_Miguel_BRAU(C_Info)
 	nr = 7;
 	condition = DIA_Addon_Miguel_BRAU_Condition;
 	information = DIA_Addon_Miguel_BRAU_Info;
-	description = "Ты можешь научить меня кое-чему?";
+	description = "Can you teach me something?";
 };
 
 
@@ -206,9 +206,9 @@ func int DIA_Addon_Miguel_BRAU_Condition()
 
 func void DIA_Addon_Miguel_BRAU_Info()
 {
-	AI_Output(other,self,"DIA_Addon_Miguel_BRAU_15_00");	//Ты можешь научить меня кое-чему?
-	AI_Output(self,other,"DIA_Addon_Miguel_BRAU_11_01");	//У меня нет времени. Мне нужно зарабатывать золото. И пока я не могу попасть в лагерь, я живу, продавая растения.
-	AI_Output(self,other,"DIA_Addon_Miguel_BRAU_11_02");	//Но если тебе нужны зелья, у меня пока еще есть несколько.
+	AI_Output(other,self,"DIA_Addon_Miguel_BRAU_15_00");	//Can you teach me something?
+	AI_Output(self,other,"DIA_Addon_Miguel_BRAU_11_01");	//No time. I am here to get gold. And as long as I can't get into the camp, I make a living by selling my herbs.
+	AI_Output(self,other,"DIA_Addon_Miguel_BRAU_11_02");	//But if you need a few potions, I still have some.
 	Log_CreateTopic(TOPIC_Addon_BDT_Trader,LOG_NOTE);
 	B_LogEntry(TOPIC_Addon_BDT_Trader,"У Мигеля я могу покупать зелья и травы.");
 };

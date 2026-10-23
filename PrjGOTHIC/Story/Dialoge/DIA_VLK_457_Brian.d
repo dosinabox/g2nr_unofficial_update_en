@@ -30,7 +30,7 @@ func int DIA_Brian_HALLO_Condition()
 
 func void DIA_Brian_HALLO_Info()
 {
-	AI_Output(self,other,"DIA_Brian_HALLO_04_00");	//Ты недавно в городе, да? Я Брайан! Ученик мастера Гарада.
+	AI_Output(self,other,"DIA_Brian_HALLO_04_00");	//New in the city, huh? I'm Brian! I'm Master Harad's apprentice.
 };
 
 
@@ -40,7 +40,7 @@ instance DIA_Brian_AboutLehrling(C_Info)
 	nr = 1;
 	condition = DIA_Brian_AboutLehrling_Condition;
 	information = DIA_Brian_AboutLehrling_Info;
-	description = "Каково это, быть учеником кузнеца?";
+	description = "What's it like to be the smith's apprentice?";
 };
 
 
@@ -61,11 +61,11 @@ func int DIA_Brian_AboutLehrling_Condition()
 
 func void DIA_Brian_AboutLehrling_Info()
 {
-	AI_Output(other,self,"DIA_Brian_AboutLehrling_15_00");	//Каково это, быть учеником кузнеца?
-	AI_Output(self,other,"DIA_Brian_AboutLehrling_04_01");	//Почему ты спрашиваешь? Ты хочешь стать моим преемником?
+	AI_Output(other,self,"DIA_Brian_AboutLehrling_15_00");	//What's it like to be the smith's apprentice?
+	AI_Output(self,other,"DIA_Brian_AboutLehrling_04_01");	//Why do you ask? Do you want to be my successor?
 	DIA_Common_Maybe();
-	AI_Output(self,other,"DIA_Brian_AboutLehrling_04_03");	//Почему бы и нет? Я почти закончил свое обучение и собираюсь вскоре покинуть город.
-	AI_Output(self,other,"DIA_Brian_AboutLehrling_04_04");	//Но не из-за Гарада. Он хороший мастер, я многому научился у него.
+	AI_Output(self,other,"DIA_Brian_AboutLehrling_04_03");	//Why not ... I'm almost done with my apprenticeship, and then I'm going to leave the city.
+	AI_Output(self,other,"DIA_Brian_AboutLehrling_04_04");	//But not because of Harad. He is a good master - I have learned a lot from him.
 };
 
 
@@ -75,7 +75,7 @@ instance DIA_Brian_WhyLeave(C_Info)
 	nr = 1;
 	condition = DIA_Brian_WhyLeave_Condition;
 	information = DIA_Brian_WhyLeave_Info;
-	description = "Почему ты хочешь покинуть город?";
+	description = "Why do you want to leave the town?";
 };
 
 
@@ -89,11 +89,11 @@ func int DIA_Brian_WhyLeave_Condition()
 
 func void DIA_Brian_WhyLeave_Info()
 {
-	AI_Output(other,self,"DIA_Brian_WhyLeave_15_00");	//Почему ты хочешь покинуть город?
-	AI_Output(self,other,"DIA_Brian_WhyLeave_04_00");	//Потому что люди здесь действуют мне на нервы! А особенно остальные мастера.
-	AI_Output(self,other,"DIA_Brian_WhyLeave_04_01");	//Я еще не забыл, чего это стоило - стать учеником Гарада.
-	AI_Output(self,other,"DIA_Brian_WhyLeave_04_02");	//Каждый из этих шутников был готов вставить свою шпильку.
-	AI_Output(self,other,"DIA_Brian_WhyLeave_04_03");	//Я хочу сам решать, кого могу, а кого не могу брать в ученики.
+	AI_Output(other,self,"DIA_Brian_WhyLeave_15_00");	//Why do you want to leave the town?
+	AI_Output(self,other,"DIA_Brian_WhyLeave_04_00");	//Because the people here are getting on my nerves! Above all the other masters.
+	AI_Output(self,other,"DIA_Brian_WhyLeave_04_01");	//I still remember what a fuss it was getting accepted as an apprentice with Harad.
+	AI_Output(self,other,"DIA_Brian_WhyLeave_04_02");	//Really, every one of those jokers had something to say about it.
+	AI_Output(self,other,"DIA_Brian_WhyLeave_04_03");	//I want to decide for myself who I can or can't take as an apprentice.
 };
 
 
@@ -103,7 +103,7 @@ instance DIA_Brian_OtherMasters(C_Info)
 	nr = 1;
 	condition = DIA_Brian_OtherMasters_Condition;
 	information = DIA_Brian_OtherMasters_Info;
-	description = "А кто здесь другие мастера?";
+	description = "Who are the other masters?";
 };
 
 
@@ -117,13 +117,13 @@ func int DIA_Brian_OtherMasters_Condition()
 
 func void DIA_Brian_OtherMasters_Info()
 {
-	AI_Output(other,self,"DIA_Brian_Add_15_00");	//А кто здесь другие мастера?
-	AI_Output(self,other,"DIA_Brian_Add_04_01");	//Ну, это плотник Торбен, мастер-лучник Боспер, алхимик Константино и Маттео.
-	AI_Output(self,other,"DIA_Brian_Add_04_02");	//Он продает доспехи, но, в первую очередь, он торговец.
+	AI_Output(other,self,"DIA_Brian_Add_15_00");	//Who are the other masters?
+	AI_Output(self,other,"DIA_Brian_Add_04_01");	//Well, there's Thorben the carpenter, Bosper the bowyer, Constantino the alchemist and Matteo.
+	AI_Output(self,other,"DIA_Brian_Add_04_02");	//He sells armor, but first of all he's a merchant.
 	if(MIS_Jack_NewLighthouseOfficer != LOG_SUCCESS)
 	{
-		AI_Output(self,other,"DIA_Brian_Add_04_03");	//У каждого мастера есть свой дом на этой улице.
-		AI_Output(self,other,"DIA_Brian_Add_04_04");	//А лавка Константино находится в подземном проходе, ведущем к храму.
+		AI_Output(self,other,"DIA_Brian_Add_04_03");	//All the masters have their houses here on the street.
+		AI_Output(self,other,"DIA_Brian_Add_04_04");	//And Constantino's shop is in the underpass to the temple.
 	};
 };
 
@@ -134,7 +134,7 @@ instance DIA_Brian_AboutHarad(C_Info)
 	nr = 2;
 	condition = DIA_Brian_AboutHarad_Condition;
 	information = DIA_Brian_AboutHarad_Info;
-	description = "Расскажи мне о мастере Гараде.";
+	description = "Tell me more about Master Harad.";
 };
 
 
@@ -151,11 +151,11 @@ func int DIA_Brian_AboutHarad_Condition()
 
 func void DIA_Brian_AboutHarad_Info()
 {
-	AI_Output(other,self,"DIA_Brian_AboutHarad_15_00");	//Расскажи мне о мастере Гараде.
-	AI_Output(self,other,"DIA_Brian_AboutHarad_04_01");	//Он сейчас не в лучшем расположении духа.
-	AI_Output(self,other,"DIA_Brian_AboutHarad_04_02");	//Несколько дней назад пришли паладины и приказали ему ковать мечи для них.
-	AI_Output(self,other,"DIA_Brian_AboutHarad_04_03");	//Они даже запретили ему продавать мечи кому-либо еще.
-	AI_Output(self,other,"DIA_Brian_AboutHarad_04_04");	//Теперь он, как раб, работает дни и ночи напролет, чтобы как можно быстрее закончить свою работу.
+	AI_Output(other,self,"DIA_Brian_AboutHarad_15_00");	//Tell me more about Master Harad.
+	AI_Output(self,other,"DIA_Brian_AboutHarad_04_01");	//He's not in a very good mood right now.
+	AI_Output(self,other,"DIA_Brian_AboutHarad_04_02");	//A few days ago, the paladins came and ordered him to forge some swords for them.
+	AI_Output(self,other,"DIA_Brian_AboutHarad_04_03");	//They've even forbidden him to sell swords to anyone else.
+	AI_Output(self,other,"DIA_Brian_AboutHarad_04_04");	//Now he slaves day and night to finish the job as quickly as possible.
 };
 
 
@@ -165,7 +165,7 @@ instance DIA_Brian_NEEDWEAPONS(C_Info)
 	nr = 4;
 	condition = DIA_Brian_NEEDWEAPONS_Condition;
 	information = DIA_Brian_NEEDWEAPONS_Info;
-	description = "Могу я купить оружие у тебя?";
+	description = "Can I buy weapons from you?";
 };
 
 
@@ -176,13 +176,13 @@ func int DIA_Brian_NEEDWEAPONS_Condition()
 
 func void DIA_Brian_NEEDWEAPONS_Info()
 {
-	AI_Output(other,self,"DIA_Brian_NEEDWEAPONS_15_00");	//Могу я купить оружие у тебя?
-	AI_Output(self,other,"DIA_Brian_NEEDWEAPONS_04_01");	//Нет. Я всего лишь помощник.
+	AI_Output(other,self,"DIA_Brian_NEEDWEAPONS_15_00");	//Can I buy weapons from you?
+	AI_Output(self,other,"DIA_Brian_NEEDWEAPONS_04_01");	//Not really. I'm merely an assistant.
 	if(MIS_Jack_NewLighthouseOfficer != LOG_SUCCESS)
 	{
-		AI_Output(self,other,"DIA_Brian_NEEDWEAPONS_04_02");	//Оружие, которое делается в этой кузнице, забирает ополчение. Они уносят его к башням, где оно хранится.
+		AI_Output(self,other,"DIA_Brian_NEEDWEAPONS_04_02");	//The weapons that are made in this smithy are collected by the militia and taken to the towers, where they are stored.
 	};
-	AI_Output(self,other,"DIA_Brian_NEEDWEAPONS_04_03");	//Но во всем остальном, что касается кузнечного дела, я могу помочь.
+	AI_Output(self,other,"DIA_Brian_NEEDWEAPONS_04_03");	//But if it has anything to do with forging, maybe I can help you.
 };
 
 
@@ -195,7 +195,7 @@ instance DIA_Brian_WASKAUFEN(C_Info)
 	condition = DIA_Brian_WASKAUFEN_Condition;
 	information = DIA_Brian_WASKAUFEN_Info;
 	permanent = TRUE;
-	description = "Что я могу купить у тебя?";
+	description = "What can I get from you?";
 	trade = TRUE;
 };
 
@@ -210,26 +210,26 @@ func int DIA_Brian_WASKAUFEN_Condition()
 
 func void DIA_Brian_WASKAUFEN_Info()
 {
-	AI_Output(other,self,"DIA_Brian_WASKAUFEN_15_00");	//Что я могу купить у тебя?
+	AI_Output(other,self,"DIA_Brian_WASKAUFEN_15_00");	//What can I get from you?
 	if(Npc_IsDead(Harad))
 	{
-		AI_Output(self,other,"DIA_Brian_WASKAUFEN_04_01");	//Если у меня еще есть парочка лишних стальных болванок, ты можешь взять их. Боюсь, что это все.
+		AI_Output(self,other,"DIA_Brian_WASKAUFEN_04_01");	//If I still have a couple of steel billets, you're welcome to them. That's all, I'm afraid.
 		if(MIS_Jack_NewLighthouseOfficer != LOG_SUCCESS)
 		{
-			AI_Output(self,other,"DIA_Brian_WASKAUFEN_04_02");	//С тех пор, как Гарада больше нет здесь, ополчение глаз с меня не спускает.
-			AI_Output(self,other,"DIA_Brian_WASKAUFEN_04_03");	//Мне не позволено продолжать работать в кузнице. Они боятся, что я все распродам и свалю.
+			AI_Output(self,other,"DIA_Brian_WASKAUFEN_04_02");	//Since Harad isn't here any more, the militia is keeping an eye on me.
+			AI_Output(self,other,"DIA_Brian_WASKAUFEN_04_03");	//I'm not allowed to continue running the smithy. They're afraid I'll just sell the whole thing and skedaddle.
 		};
 	}
 	else
 	{
-		AI_Output(self,other,"DIA_Brian_WASKAUFEN_04_05");	//Я могу продать тебе стальные заготовки.
+		AI_Output(self,other,"DIA_Brian_WASKAUFEN_04_05");	//I can sell you some steel billets.
 	};
 	if(Brian_Trade_Einmal == FALSE)
 	{
 		if(MIS_Jack_NewLighthouseOfficer != LOG_SUCCESS)
 		{
 			Log_CreateTopic(TOPIC_CityTrader,LOG_NOTE);
-			B_LogEntry(TOPIC_CityTrader,"Брайан, подмастерье Гарада, продает стальные заготовки.");
+			B_LogEntry(TOPIC_CityTrader,"Brian, Harad's assistant, sells steel billets.");
 		}
 		else
 		{
@@ -253,7 +253,7 @@ instance DIA_Brian_RepairNecklace(C_Info)
 	nr = 8;
 	condition = DIA_Brian_RepairNecklace_Condition;
 	information = DIA_Brian_RepairNecklace_Info;
-	description = "Ты можешь ремонтировать ювелирные изделия?";
+	description = "Can you repair jewelry?";
 };
 
 
@@ -274,11 +274,11 @@ func int DIA_Brian_RepairNecklace_Condition()
 
 func void DIA_Brian_RepairNecklace_Info()
 {
-	AI_Output(other,self,"DIA_Brian_RepairNecklace_15_00");	//Ты можешь ремонтировать ювелирные изделия?
-	AI_Output(self,other,"DIA_Brian_RepairNecklace_04_02");	//Ювелирные изделия? Тебе лучше обратиться к мастеру.
+	AI_Output(other,self,"DIA_Brian_RepairNecklace_15_00");	//Can you repair jewelry?
+	AI_Output(self,other,"DIA_Brian_RepairNecklace_04_02");	//Jewelry? You'll have to ask the master.
 	if(MIS_Jack_NewLighthouseOfficer != LOG_SUCCESS)
 	{
-		AI_Output(self,other,"DIA_Brian_RepairNecklace_04_01");	//Я всего лишь помощник, я радуюсь, когда мне позволяют сделать хотя бы кинжал.
+		AI_Output(self,other,"DIA_Brian_RepairNecklace_04_01");	//I'm just an assistant, I'm glad if I'm even allowed to make a dagger.
 	};
 	MIS_SCKnowsInnosEyeIsBroken = TRUE;
 };
@@ -290,7 +290,7 @@ instance DIA_Brian_NEWLIGHTHOUSEOFFICER(C_Info)
 	nr = 51;
 	condition = DIA_Brian_NEWLIGHTHOUSEOFFICER_Condition;
 	information = DIA_Brian_NEWLIGHTHOUSEOFFICER_Info;
-	description = "Я слышал, ты интересовался маяком старого Джека.";
+	description = "I heard that you are interested in Jack's old lighthouse.";
 };
 
 
@@ -304,12 +304,12 @@ func int DIA_Brian_NEWLIGHTHOUSEOFFICER_Condition()
 
 func void DIA_Brian_NEWLIGHTHOUSEOFFICER_Info()
 {
-	AI_Output(other,self,"DIA_Brian_NEWLIGHTHOUSEOFFICER_15_00");	//Я слышал, ты интересовался маяком старого Джека.
-	AI_Output(other,self,"DIA_Brian_NEWLIGHTHOUSEOFFICER_15_01");	//Джек собирается выйти в море. Но ему не на кого оставить маяк.
-	AI_Output(self,other,"DIA_Brian_NEWLIGHTHOUSEOFFICER_04_02");	//Но Джек должен понимать, что в его отсутствие я превращу маяк в кузницу.
-	AI_Output(other,self,"DIA_Brian_NEWLIGHTHOUSEOFFICER_15_03");	//Это проблема?
-	AI_Output(self,other,"DIA_Brian_NEWLIGHTHOUSEOFFICER_04_04");	//(смеется) Не для меня. Мне все равно не заполучить кузницу Гарада. Я уже выбросил эту мысль из головы.
-	AI_Output(self,other,"DIA_Brian_NEWLIGHTHOUSEOFFICER_04_05");	//Согласен. Встретимся у Джека.
+	AI_Output(other,self,"DIA_Brian_NEWLIGHTHOUSEOFFICER_15_00");	//I heard that you are interested in Jack's old lighthouse.
+	AI_Output(other,self,"DIA_Brian_NEWLIGHTHOUSEOFFICER_15_01");	//Jack is considering going back to sea. But his lighthouse would be unguarded then.
+	AI_Output(self,other,"DIA_Brian_NEWLIGHTHOUSEOFFICER_04_02");	//But it should be clear to Jack that I'll make a smithy out of his lighthouse when he isn't there.
+	AI_Output(other,self,"DIA_Brian_NEWLIGHTHOUSEOFFICER_15_03");	//Is that a problem?
+	AI_Output(self,other,"DIA_Brian_NEWLIGHTHOUSEOFFICER_04_04");	//(laughs) Not to me. I won't get Harad's smithy anyway. I've put that thought right out of my head.
+	AI_Output(self,other,"DIA_Brian_NEWLIGHTHOUSEOFFICER_04_05");	//Agreed. We'll meet at Jack's.
 	MIS_Jack_NewLighthouseOfficer = LOG_SUCCESS;
 	B_DeletePetzCrime(self);
 	B_SetGuild(self,GIL_NONE);
@@ -326,7 +326,7 @@ instance DIA_Brian_LIGHTHOUSEFREE(C_Info)
 	condition = DIA_Brian_LIGHTHOUSEFREE_Condition;
 	information = DIA_Brian_LIGHTHOUSEFREE_Info;
 	permanent = TRUE;
-	description = "И, что скажешь?";
+	description = "So, what do you say?";
 };
 
 
@@ -344,6 +344,6 @@ func int DIA_Brian_LIGHTHOUSEFREE_Condition()
 func void DIA_Brian_LIGHTHOUSEFREE_Info()
 {
 	DIA_Common_SoWhatYouSay();
-	AI_Output(self,other,"DIA_Brian_LIGHTHOUSEFREE_04_01");	//Боже, какой бардак. Джек не узнает это место, когда я все здесь устрою как надо.
+	AI_Output(self,other,"DIA_Brian_LIGHTHOUSEFREE_04_01");	//Lawdy, what a mess. Jack won't recognize the place when I'm done with it.
 };
 

@@ -27,54 +27,54 @@ func int DIA_MiltenOW_Hello_Condition()
 
 func void DIA_MiltenOW_Hello_Info()
 {
-	AI_Output(self,other,"DIA_MiltenOW_Hello_03_00");	//Посмотрите, кто вернулся! Наш герой из-за Барьера!
+	AI_Output(self,other,"DIA_MiltenOW_Hello_03_00");	//Look who has returned! Our hero from the barrier!
 	Info_ClearChoices(DIA_MiltenOW_Hello);
-	Info_AddChoice(DIA_MiltenOW_Hello,"Рад видеть тебя, Милтен. Ты все еще здесь или здесь опять?",DIA_MiltenOW_Hello_YES);
-	Info_AddChoice(DIA_MiltenOW_Hello,"Я должен знать тебя?",DIA_MiltenOW_Hello_NO);
+	Info_AddChoice(DIA_MiltenOW_Hello,"Good to see you, Milten.",DIA_MiltenOW_Hello_YES);
+	Info_AddChoice(DIA_MiltenOW_Hello,"Do I know you?",DIA_MiltenOW_Hello_NO);
 };
 
 func void B_Milten_GornDiegoLester()
 {
-	AI_Output(self,other,"DIA_MiltenOW_Hello_NO_03_02");	//Ты помнишь Горна, Диего и Лестера?
+	AI_Output(self,other,"DIA_MiltenOW_Hello_NO_03_02");	//Do you remember Gorn, Diego and Lester?
 };
 
 func void DIA_MiltenOW_Hello_YES()
 {
-	AI_Output(other,self,"DIA_MiltenOW_Hello_YES_15_00");	//Рад видеть тебя, Милтен. Ты все еще здесь или здесь опять?
-	AI_Output(self,other,"DIA_MiltenOW_Hello_YES_03_01");	//Опять. После того, как Барьер рухнул, я вступил в монастырь магов Огня.
-	AI_Output(self,other,"DIA_MiltenOW_Hello_YES_03_02");	//Но когда стало ясно, что паладины хотят отправиться сюда, мой опыт и знание этих мест оказались весьма полезными.
-	AI_Output(self,other,"DIA_MiltenOW_Hello_YES_03_03");	//Поэтому было решено доверить мне эту священную миссию обеспечения магической поддержки этой экспедиции.
+	AI_Output(other,self,"DIA_MiltenOW_Hello_YES_15_00");	//Good to see you, Milten. Are you still here, or here again?
+	AI_Output(self,other,"DIA_MiltenOW_Hello_YES_03_01");	//Again. After the Barrier collapsed I entered the monastery of the Magicians of Fire.
+	AI_Output(self,other,"DIA_MiltenOW_Hello_YES_03_02");	//But once it was clear that the paladins wanted to come here, my experience and knowledge of the place proved to be quite useful.
+	AI_Output(self,other,"DIA_MiltenOW_Hello_YES_03_03");	//So they decided then and there to entrust me with the holy mission of providing magical support to this expedition.
 	B_Milten_GornDiegoLester();
 	Info_ClearChoices(DIA_MiltenOW_Hello);
-	Info_AddChoice(DIA_MiltenOW_Hello,"Конечно же, я помню парней.",DIA_MiltenOW_Hello_Friends);
-	Info_AddChoice(DIA_MiltenOW_Hello,"Эти имена ни о чем мне не говорят.",DIA_MiltenOW_Hello_Forget);
+	Info_AddChoice(DIA_MiltenOW_Hello,"So what is there to report?",DIA_MiltenOW_Hello_Friends);
+	Info_AddChoice(DIA_MiltenOW_Hello,"Those names don't ring a bell at all.",DIA_MiltenOW_Hello_Forget);
 };
 
 func void DIA_MiltenOW_Hello_NO()
 {
-	AI_Output(other,self,"DIA_MiltenOW_Hello_NO_15_00");	//Я должен знать тебя?
-	AI_Output(self,other,"DIA_MiltenOW_Hello_NO_03_01");	//Ты через многое прошел, да?
+	AI_Output(other,self,"DIA_MiltenOW_Hello_NO_15_00");	//Am I supposed to know them?
+	AI_Output(self,other,"DIA_MiltenOW_Hello_NO_03_01");	//You've been through a lot, huh?
 	B_Milten_GornDiegoLester();
 	Info_ClearChoices(DIA_MiltenOW_Hello);
-	Info_AddChoice(DIA_MiltenOW_Hello,"Конечно же, я помню парней.",DIA_MiltenOW_Hello_Friends);
-	Info_AddChoice(DIA_MiltenOW_Hello,"Эти имена ни о чем мне не говорят.",DIA_MiltenOW_Hello_Forget);
+	Info_AddChoice(DIA_MiltenOW_Hello,"So what is there to report?",DIA_MiltenOW_Hello_Friends);
+	Info_AddChoice(DIA_MiltenOW_Hello,"Those names don't ring a bell at all.",DIA_MiltenOW_Hello_Forget);
 };
 
 func void DIA_MiltenOW_Hello_Friends()
 {
-	AI_Output(other,self,"DIA_MiltenOW_Hello_Friends_15_00");	//Конечно же, я помню парней.
-	AI_Output(self,other,"DIA_MiltenOW_Hello_Friends_03_01");	//Ну, Горн и Диего не ушли далеко. Их подобрали паладины здесь, в долине.
+	AI_Output(other,self,"DIA_MiltenOW_Hello_Friends_15_00");	//Of course I remember the boys.
+	AI_Output(self,other,"DIA_MiltenOW_Hello_Friends_03_01");	//Well, Gorn and Diego didn't get far. They were picked up by the paladins here in the valley.
 	B_MiltenTalkAboutLester();
-	AI_Output(self,other,"DIA_MiltenOW_Hello_Friends_03_05");	//Ну, а у меня нет ничего хорошего.
+	AI_Output(self,other,"DIA_MiltenOW_Hello_Friends_03_05");	//Well, I have nothing pleasant to report.
 	Knows_Diego = TRUE;
 	Info_ClearChoices(DIA_MiltenOW_Hello);
 };
 
 func void DIA_MiltenOW_Hello_Forget()
 {
-	AI_Output(other,self,"DIA_MiltenOW_Hello_Forget_15_00");	//Эти имена ни о чем мне не говорят.
-	AI_Output(self,other,"DIA_MiltenOW_Hello_Forget_03_01");	//Ты многое забыл, да? Что ж, оставим прошлое в покое и посвятим себя делам нынешних дней.
-	AI_Output(self,other,"DIA_MiltenOW_Hello_Forget_03_02");	//Хотя у меня и нет приятных новостей.
+	AI_Output(other,self,"DIA_MiltenOW_Hello_Forget_15_00");	//Those names don't ring a bell at all.
+	AI_Output(self,other,"DIA_MiltenOW_Hello_Forget_03_01");	//You have forgotten a great deal, haven't you? Well, let's leave the past in peace and devote ourselves to the here and now.
+	AI_Output(self,other,"DIA_MiltenOW_Hello_Forget_03_02");	//Even if there isn't anything pleasant to report.
 	Info_ClearChoices(DIA_MiltenOW_Hello);
 };
 
@@ -85,7 +85,7 @@ instance DIA_MiltenOW_Bericht(C_Info)
 	nr = 3;
 	condition = DIA_MiltenOW_Bericht_Condition;
 	information = DIA_MiltenOW_Bericht_Info;
-	description = "Как здесь обстоят дела?";
+	description = "So what is there to report?";
 };
 
 
@@ -99,12 +99,12 @@ func int DIA_MiltenOW_Bericht_Condition()
 
 func void DIA_MiltenOW_Bericht_Info()
 {
-	AI_Output(other,self,"DIA_MiltenOW_Bericht_15_00");	//Как здесь обстоят дела?
-	AI_Output(self,other,"DIA_MiltenOW_Bericht_03_01");	//Паладины пришли сюда, чтобы добывать магическую руду.
-	AI_Output(self,other,"DIA_MiltenOW_Bericht_03_02");	//Но из-за всех этих нападений драконов и орков, я сомневаюсь, что паладины уйдут отсюда с рудой.
-	AI_Output(self,other,"DIA_MiltenOW_Bericht_03_03");	//Нет, клянусь Инносом - я чувствую присутствие чего-то темного... какого-то Зла, оно разрастается здесь. Что-то темное поднимается от этой долины.
-	AI_Output(self,other,"DIA_MiltenOW_Bericht_03_04");	//Мы заплатили высокую цену за уничтожение Спящего. Разрушение Барьера погубило и это место.
-	AI_Output(self,other,"DIA_MiltenOW_Bericht_03_05");	//Мы можем считать себя счастливчиками, если нам удастся пережить все это.
+	AI_Output(other,self,"DIA_MiltenOW_Bericht_15_00");	//So what is there to report?
+	AI_Output(self,other,"DIA_MiltenOW_Bericht_03_01");	//The paladins came here with the intention of getting the magic ore.
+	AI_Output(self,other,"DIA_MiltenOW_Bericht_03_02");	//But with the dragon attacks and the orcs - I can't imagine the paladins will march out of here with the ore.
+	AI_Output(self,other,"DIA_MiltenOW_Bericht_03_03");	//No, by Innos - I feel the presence of something dark ... something evil, growing here. Something that emanates from this valley.
+	AI_Output(self,other,"DIA_MiltenOW_Bericht_03_04");	//We paid a high price for the annihilation of the Sleeper. The destruction of the Barrier has ruined this place as well.
+	AI_Output(self,other,"DIA_MiltenOW_Bericht_03_05");	//We can all count ourselves lucky if we survive this.
 };
 
 
@@ -114,7 +114,7 @@ instance DIA_MiltenOW_Erz(C_Info)
 	nr = 4;
 	condition = DIA_MiltenOW_Erz_Condition;
 	information = DIA_MiltenOW_Erz_Info;
-	description = "Сколько руды удалось добыть?";
+	description = "How much ore have you stored away so far?";
 };
 
 
@@ -128,10 +128,10 @@ func int DIA_MiltenOW_Erz_Condition()
 
 func void DIA_MiltenOW_Erz_Info()
 {
-	AI_Output(other,self,"DIA_MiltenOW_Erz_15_00");	//Сколько руды удалось добыть?
-	AI_Output(self,other,"DIA_MiltenOW_Erz_03_01");	//Сколько руды? Ни одного ящика! У нас уже давно нет вестей от старателей.
-	AI_Output(self,other,"DIA_MiltenOW_Erz_03_02");	//Я не удивлюсь, если они все давно мертвы. А нас атакуют драконы и осаждают орки!
-	AI_Output(self,other,"DIA_MiltenOW_Erz_03_03");	//Эта экспедиция обернулась полным провалом.
+	AI_Output(other,self,"DIA_MiltenOW_Erz_15_00");	//How much ore have you stored away so far?
+	AI_Output(self,other,"DIA_MiltenOW_Erz_03_01");	//How much ore ... ? Not one chest! We haven't had contact with the scrapers for some time.
+	AI_Output(self,other,"DIA_MiltenOW_Erz_03_02");	//It wouldn't amaze me if they were all long dead. And we are being attacked by dragons and besieged by orcs!
+	AI_Output(self,other,"DIA_MiltenOW_Erz_03_03");	//This expedition is a complete disaster.
 };
 
 
@@ -141,7 +141,7 @@ instance DIA_MiltenOW_Wo(C_Info)
 	nr = 5;
 	condition = DIA_MiltenOW_Wo_Condition;
 	information = DIA_MiltenOW_Wo_Info;
-	description = "А где сейчас Горн и Диего?";
+	description = "Where are Gorn and Diego now?";
 };
 
 
@@ -155,18 +155,18 @@ func int DIA_MiltenOW_Wo_Condition()
 
 func void DIA_MiltenOW_Wo_Info()
 {
-	AI_Output(other,self,"DIA_MiltenOW_Wo_Forget_15_00");	//А где сейчас Горн и Диего?
+	AI_Output(other,self,"DIA_MiltenOW_Wo_Forget_15_00");	//Where are Gorn and Diego now?
 	if(MIS_RescueGorn != LOG_SUCCESS)
 	{
-		AI_Output(self,other,"DIA_MiltenOW_Wo_Forget_03_01");	//Ну, Горн сидит здесь, в темнице, за то, что сопротивлялся аресту.
+		AI_Output(self,other,"DIA_MiltenOW_Wo_Forget_03_01");	//Well, Gorn is sitting here in the dungeon - because he resisted arrest.
 	}
 	else
 	{
-		AI_Output(self,other,"DIA_MiltenNW_FourFriends_03_01");	//Горн, похоже, ничуть не изменился после заключения в тюрьме Гаронда.
+		AI_Output(self,other,"DIA_MiltenNW_FourFriends_03_01");	//Gorn seems to have coped with his stay in Garond's dungeon very well.
 	};
 	if(!Npc_IsDead(Parcival))
 	{
-		AI_Output(self,other,"DIA_MiltenOW_Wo_Forget_03_02");	//Диего прикрепили к отряду старателей. Спроси паладина Парсиваля, он отправлял этот отряд.
+		AI_Output(self,other,"DIA_MiltenOW_Wo_Forget_03_02");	//They assigned Diego to a troop of scrapers - ask the paladin Parcival, he assembled the groups.
 	}
 	else
 	{
@@ -186,7 +186,7 @@ instance DIA_MiltenOW_Gorn(C_Info)
 	nr = 5;
 	condition = DIA_MiltenOW_Gorn_Condition;
 	information = DIA_MiltenOW_Gorn_Info;
-	description = "Пойдем, освободим Горна!";
+	description = "Let's go and free Gorn!";
 };
 
 
@@ -200,14 +200,14 @@ func int DIA_MiltenOW_Gorn_Condition()
 
 func void DIA_MiltenOW_Gorn_Info()
 {
-	AI_Output(other,self,"DIA_MiltenOW_Gorn_15_00");	//Пойдем, освободим Горна!
-	AI_Output(self,other,"DIA_MiltenOW_Gorn_03_01");	//Ну... проблема заключается в том, что Горн - осужденный заключенный.
-	AI_Output(self,other,"DIA_MiltenOW_Gorn_03_02");	//Но если нам повезет, Гаронд согласится на сделку и мы сможем купить Горну свободу.
-	AI_Output(other,self,"DIA_MiltenOW_Gorn_15_03");	//Да, может быть...
-	AI_Output(self,other,"DIA_MiltenOW_Gorn_03_04");	//Держи меня в курсе.
+	AI_Output(other,self,"DIA_MiltenOW_Gorn_15_00");	//Let's go and free Gorn!
+	AI_Output(self,other,"DIA_MiltenOW_Gorn_03_01");	//Well, the problem in this matter is that Gorn is a convicted prisoner.
+	AI_Output(self,other,"DIA_MiltenOW_Gorn_03_02");	//But if we're lucky, Garond will agree on a deal, and we can buy his freedom.
+	AI_Output(other,self,"DIA_MiltenOW_Gorn_15_03");	//Yes, maybe ...
+	AI_Output(self,other,"DIA_MiltenOW_Gorn_03_04");	//Keep me in the picture.
 	Log_CreateTopic(TOPIC_RescueGorn,LOG_MISSION);
 	Log_SetTopicStatus(TOPIC_RescueGorn,LOG_RUNNING);
-	B_LogEntry(TOPIC_RescueGorn,"Командующий Гаронд посадил Горна в тюрьму. Возможно, с ним можно договориться и нам удастся вытащить беднягу.");
+	B_LogEntry(TOPIC_RescueGorn,"The former south gate is to the right of the orc's ram. Gorn's gold is somewhere around there.");
 };
 
 
@@ -217,7 +217,7 @@ instance DIA_MiltenOW_Preis(C_Info)
 	nr = 5;
 	condition = DIA_MiltenOW_Preis_Condition;
 	information = DIA_MiltenOW_Preis_Info;
-	description = "Гаронд хочет 1000 золотых монет за Горна.";
+	description = "Garond wants 1000 gold pieces for Gorn.";
 };
 
 
@@ -231,10 +231,10 @@ func int DIA_MiltenOW_Preis_Condition()
 
 func void DIA_MiltenOW_Preis_Info()
 {
-	AI_Output(other,self,"DIA_MiltenOW_Preis_15_00");	//Гаронд хочет 1000 золотых монет за Горна.
-	AI_Output(self,other,"DIA_MiltenOW_Preis_03_01");	//Немаленькая сумма. Я могу пожертвовать 250 монет.
+	AI_Output(other,self,"DIA_MiltenOW_Preis_15_00");	//Garond wants 1000 gold pieces for Gorn.
+	AI_Output(self,other,"DIA_MiltenOW_Preis_03_01");	//A nice sum. I can chip in 250 gold pieces.
 	B_GiveInvItems(self,other,ItMi_Gold,250);
-	B_LogEntry(TOPIC_RescueGorn,"Милтен дал мне 250 золотых, чтобы я заплатил за освобождение Горна.");
+	B_LogEntry(TOPIC_RescueGorn,"The former south gate is to the right of the orc's ram. Gorn's gold is somewhere around there.");
 };
 
 
@@ -244,7 +244,7 @@ instance DIA_MiltenOW_Mehr(C_Info)
 	nr = 5;
 	condition = DIA_MiltenOW_Mehr_Condition;
 	information = DIA_MiltenOW_Mehr_Info;
-	description = "Мне нужно больше золота, чтобы купить свободу Горна.";
+	description = "I need more gold to buy Gorn's freedom.";
 };
 
 
@@ -258,12 +258,12 @@ func int DIA_MiltenOW_Mehr_Condition()
 
 func void DIA_MiltenOW_Mehr_Info()
 {
-	AI_Output(other,self,"DIA_MiltenOW_Mehr_15_00");	//Мне нужно больше золота, чтобы купить свободу Горна.
-	AI_Output(self,other,"DIA_MiltenOW_Mehr_03_01");	//Добыть еще золота... Хм... Диего мог бы помочь, но его здесь нет.
-	AI_Output(self,other,"DIA_MiltenOW_Mehr_03_02");	//Может, Горн припрятал где-нибудь золото для себя. Нужно выяснить это.
-	AI_Output(self,other,"DIA_MiltenOW_Mehr_03_03");	//Я напишу ему записку - вот, попробуй передать ее в темницу.
+	AI_Output(other,self,"DIA_MiltenOW_Mehr_15_00");	//I need more gold to buy Gorn's freedom.
+	AI_Output(self,other,"DIA_MiltenOW_Mehr_03_01");	//Getting more gold ... hm. Diego knows a lot about that - but he isn't here.
+	AI_Output(self,other,"DIA_MiltenOW_Mehr_03_02");	//Maybe Gorn has some gold hidden somewhere himself - we should find out.
+	AI_Output(self,other,"DIA_MiltenOW_Mehr_03_03");	//I'll write him a note - here, try to smuggle it into the dungeon.
 	B_GiveInvItems(self,other,ItWr_LetterForGorn_MIS,1);
-	B_LogEntry(TOPIC_RescueGorn,"Милтен дал мне записку для Горна. Если я смогу пробраться в тюрьму, возможно, Горн сможет сообщить, не припрятал ли он где-нибудь немного золота.");
+	B_LogEntry(TOPIC_RescueGorn,"The former south gate is to the right of the orc's ram. Gorn's gold is somewhere around there.");
 };
 
 
@@ -273,7 +273,7 @@ instance DIA_MiltenOW_Equipment(C_Info)
 	nr = 5;
 	condition = DIA_MiltenOW_Equipment_Condition;
 	information = DIA_MiltenOW_Equipment_Info;
-	description = "Ты можешь обеспечить меня снаряжением? Гаронд попросил меня отправиться в шахты.";
+	description = "Can you give me some equipment?";
 };
 
 
@@ -287,8 +287,8 @@ func int DIA_MiltenOW_Equipment_Condition()
 
 func void DIA_MiltenOW_Equipment_Info()
 {
-	AI_Output(other,self,"DIA_MiltenOW_Equipmentt_15_00");	//Ты можешь обеспечить меня снаряжением? Гаронд попросил меня отправиться в шахты.
-	AI_Output(self,other,"DIA_MiltenOW_Equipment_03_01");	//И где я, по-твоему, возьму его? Единственное, что я могу тебе дать - это ценный рунный камень.
+	AI_Output(other,self,"DIA_MiltenOW_Equipmentt_15_00");	//Can you give me some equipment? Garond has asked me to go to the mining sites.
+	AI_Output(self,other,"DIA_MiltenOW_Equipment_03_01");	//Where am I supposed to get that? The only thing I can give you is a valuable runestone.
 	B_GiveInvItems(self,other,ItMi_RuneBlank,1);
 };
 
@@ -299,7 +299,7 @@ instance DIA_MiltenOW_Versteck(C_Info)
 	nr = 1;
 	condition = DIA_MiltenOW_Versteck_Condition;
 	information = DIA_MiltenOW_Versteck_Info;
-	description = "Я получил ответ от Горна. Он говорит, что его золото находится у южных ворот.";
+	description = "I got an answer from Gorn ...";
 };
 
 
@@ -316,12 +316,12 @@ func int DIA_MiltenOW_Versteck_Condition()
 
 func void DIA_MiltenOW_Versteck_Info()
 {
-	AI_Output(other,self,"DIA_MiltenOW_Versteck_15_00");	//Я получил ответ от Горна. Он говорит, что его золото находится у южных ворот.
-	AI_Output(self,other,"DIA_MiltenOW_Versteck_03_01");	//(с горечью) Бывших южных ворот, ты хочешь сказать. Дракон превратил их в развалины.
-	AI_Output(other,self,"DIA_MiltenOW_Versteck_15_02");	//Как мне добраться туда?
-	AI_Output(self,other,"DIA_MiltenOW_Versteck_03_03");	//Это неподалеку от тарана орков. Южные ворота были справа от него.
-	AI_Output(self,other,"DIA_MiltenOW_Versteck_03_04");	//Это будет непросто - так что постарайся сделать все побыстрее и не привлекая внимания врага.
-	B_LogEntry(TOPIC_RescueGorn,"Бывшие южные ворота находятся справа от тарана орков. Золото Горна спрятано где-то там.");
+	AI_Output(other,self,"DIA_MiltenOW_Versteck_15_00");	//I got an answer from Gorn. He says the gold is at the south gate.
+	AI_Output(self,other,"DIA_MiltenOW_Versteck_03_01");	//(bitter) Former south gate, you mean to say. The dragon has reduced it to rubble.
+	AI_Output(other,self,"DIA_MiltenOW_Versteck_15_02");	//How do I get there?
+	AI_Output(self,other,"DIA_MiltenOW_Versteck_03_03");	//That is near the orcs' ram. The south gate was to the right of that.
+	AI_Output(self,other,"DIA_MiltenOW_Versteck_03_04");	//It won't be easy - so keep your head down and hurry.
+	B_LogEntry(TOPIC_RescueGorn,"The former south gate is to the right of the orc's ram. Gorn's gold is somewhere around there.");
 };
 
 
@@ -331,7 +331,7 @@ instance DIA_MiltenOW_Frei(C_Info)
 	nr = 5;
 	condition = DIA_MiltenOW_Frei_Condition;
 	information = DIA_MiltenOW_Frei_Info;
-	description = "Я освободил Горна.";
+	description = "I have freed Gorn.";
 };
 
 
@@ -345,8 +345,8 @@ func int DIA_MiltenOW_Frei_Condition()
 
 func void DIA_MiltenOW_Frei_Info()
 {
-	AI_Output(other,self,"DIA_MiltenOW_Frei_15_00");	//Я освободил Горна.
-	AI_Output(self,other,"DIA_MiltenOW_Frei_03_01");	//Хорошо. Теперь мы можем подумать о том, что делать дальше.
+	AI_Output(other,self,"DIA_MiltenOW_Frei_15_00");	//I have freed Gorn.
+	AI_Output(self,other,"DIA_MiltenOW_Frei_03_01");	//Good. Then we should think about what happens next.
 };
 
 
@@ -356,7 +356,7 @@ instance DIA_MiltenOW_Lehren(C_Info)
 	nr = 9;
 	condition = DIA_MiltenOW_Lehren_Condition;
 	information = DIA_MiltenOW_Lehren_Info;
-	description = "Ты можешь научить меня чему-нибудь?";
+	description = "Can you teach me something?";
 };
 
 
@@ -370,9 +370,9 @@ func int DIA_MiltenOW_Lehren_Condition()
 
 func void DIA_MiltenOW_Lehren_Info()
 {
-	AI_Output(other,self,"DIA_MiltenOW_Lehren_15_00");	//Ты можешь научить меня чему-нибудь?
-	AI_Output(self,other,"DIA_MiltenOW_Lehren_03_01");	//Я могу обучить тебя магии из второго круга, или я могу помочь повысить твою магическую энергию.
-	AI_Output(self,other,"DIA_MiltenOW_Lehren_03_02");	//Если ты готов повысить свою энергию, я могу обучить тебя.
+	AI_Output(other,self,"DIA_MiltenOW_Lehren_15_00");	//Can you teach me something?
+	AI_Output(self,other,"DIA_MiltenOW_Lehren_03_01");	//I can instruct you in some magic from the second Circle of Magic, or I can help you to increase your magic power.
+	AI_Output(self,other,"DIA_MiltenOW_Lehren_03_02");	//If you feel ready to increase your power, then I can instruct you.
 };
 
 
@@ -429,14 +429,14 @@ func int DIA_MiltenOW_TeachCircle2_Condition()
 
 func void DIA_MiltenOW_TeachCircle2_Info()
 {
-	AI_Output(other,self,"DIA_Milten_Add_15_00");	//Обучи меня второму Кругу магии!
-	AI_Output(self,other,"DIA_Milten_Add_03_01");	//Это обычно привилегия учителей нашего ордена.
-	AI_Output(self,other,"DIA_Milten_Add_03_02");	//Но я думаю, что в твоем случае мы можем сделать исключение...
+	AI_Output(other,self,"DIA_Milten_Add_15_00");	//Teach me the second Circle of Magic!
+	AI_Output(self,other,"DIA_Milten_Add_03_01");	//This is normally the privilege of the teachers of our order.
+	AI_Output(self,other,"DIA_Milten_Add_03_02");	//But I think that, in this case, we can make an exception ...
 	if(B_TeachMagicCircle(self,other,2))
 	{
-		AI_Output(self,other,"DIA_Milten_Add_03_03");	//Я не уверен, что помню все эти официальные и торжественные слова...
-		AI_Output(self,other,"DIA_Milten_Add_03_04");	//Войди во второй Круг. Э-э... он покажет тебе направление, но твои дела формируют путь...
-		AI_Output(self,other,"DIA_Milten_Add_03_05");	//Я думаю, ты понимаешь, о чем все это...
+		AI_Output(self,other,"DIA_Milten_Add_03_03");	//I don't know if I quite remember the official words ...
+		AI_Output(self,other,"DIA_Milten_Add_03_04");	//Enter now the second Circle. Er... It will show you the way - but your deeds form the path - or something along those lines ...
+		AI_Output(self,other,"DIA_Milten_Add_03_05");	//I think you understand what this is about...
 	};
 };
 
@@ -448,7 +448,7 @@ instance DIA_MiltenOW_Teach(C_Info)
 	condition = DIA_MiltenOW_Teach_Condition;
 	information = DIA_MiltenOW_Teach_Info;
 	permanent = TRUE;
-	description = "Я хочу изучить новые заклинания.";
+	description = "I want to learn some new spells.";
 };
 
 
@@ -465,7 +465,7 @@ func void DIA_MiltenOW_Teach_Info()
 	DIA_Common_WantToLearnNewRunes();
 	if(Npc_GetTalentSkill(other,NPC_TALENT_MAGE) == 0)
 	{
-		AI_Output(self,other,"DIA_MiltenOW_Teach_03_01");	//Ты все еще не достиг второго Круга магии. Я ничему не могу научить тебя.
+		AI_Output(self,other,"DIA_MiltenOW_Teach_03_01");	//You still haven't reached the second Circle of Magic. I can't teach you anything.
 	}
 	else
 	{
@@ -536,7 +536,7 @@ func void B_BuildLearnDialog_Milten_OW()
 {
 	if(RealAttributeValue(ATR_MANA_MAX) >= T_MED)
 	{
-		AI_Output(self,other,"DIA_MiltenOW_Mana_03_00");	//Твоя магическая энергия велика. Слишком велика, чтобы я мог увеличить ее.
+		AI_Output(self,other,"DIA_MiltenOW_Mana_03_00");	//Your magic power is great. Too great for me to be able to help you to increase it.
 		Milten_OW_TeachMANA_NoPerm = TRUE;
 	}
 	else
@@ -555,7 +555,7 @@ instance DIA_MiltenOW_Mana(C_Info)
 	condition = DIA_MiltenOW_Mana_Condition;
 	information = DIA_MiltenOW_Mana_Info;
 	permanent = TRUE;
-	description = "Я хочу повысить мои магические способности.";
+	description = "I want to increase my magic powers.";
 };
 
 
@@ -569,7 +569,7 @@ func int DIA_MiltenOW_Mana_Condition()
 
 func void DIA_MiltenOW_Mana_Info()
 {
-	AI_Output(other,self,"DIA_MiltenOW_Mana_15_00");	//Я хочу повысить мои магические способности.
+	AI_Output(other,self,"DIA_MiltenOW_Mana_15_00");	//I want to increase my magic powers.
 	B_BuildLearnDialog_Milten_OW();
 };
 
@@ -601,7 +601,7 @@ instance DIA_MiltenOW_Perm(C_Info)
 	condition = DIA_MiltenOW_Perm_Condition;
 	information = DIA_MiltenOW_Perm_Info;
 	permanent = TRUE;
-	description = "А какие у тебя здесь обязанности?";
+	description = "What's your job here?";
 };
 
 
@@ -615,9 +615,9 @@ func int DIA_MiltenOW_Perm_Condition()
 
 func void DIA_MiltenOW_Perm_Info()
 {
-	AI_Output(other,self,"DIA_MiltenOW_Perm_15_00");	//А какие у тебя здесь обязанности?
-	AI_Output(self,other,"DIA_MiltenOW_Perm_03_01");	//Изначально... Я должен был проверять магическую руду. Но она здесь редко попадала мне в руки.
-	AI_Output(self,other,"DIA_MiltenOW_Perm_03_02");	//И теперь я сосредоточился на изучении алхимии.
+	AI_Output(other,self,"DIA_MiltenOW_Perm_15_00");	//What is your task here?
+	AI_Output(self,other,"DIA_MiltenOW_Perm_03_01");	//Originally, I was supposed to assay the magic ore. But we haven't seen much of that so far.
+	AI_Output(self,other,"DIA_MiltenOW_Perm_03_02");	//Now I'm concentrating on the study of alchemy.
 };
 
 
@@ -628,7 +628,7 @@ instance DIA_MiltenOW_Plan(C_Info)
 	condition = DIA_MiltenOW_Plan_Condition;
 	information = DIA_MiltenOW_Plan_Info;
 	permanent = TRUE;
-	description = "И что ты планируешь делать дальше?";
+	description = "What are your plans?";
 };
 
 
@@ -642,11 +642,11 @@ func int DIA_MiltenOW_Plan_Condition()
 
 func void DIA_MiltenOW_Plan_Info()
 {
-	AI_Output(other,self,"DIA_MiltenOW_Plan_15_00");	//И что ты планируешь делать дальше?
-	AI_Output(self,other,"DIA_MiltenOW_Plan_03_01");	//Я вернусь. Подожду еще немного, и теперь, когда Горн свободен, я могу отправиться в путь вместе с ним.
-	AI_Output(self,other,"DIA_MiltenOW_Plan_03_02");	//Крайне важно, чтобы Пирокар узнал о ситуации здесь.
-	AI_Output(other,self,"DIA_MiltenOW_Plan_15_03");	//Ну, если ты так считаешь.
-	AI_Output(self,other,"DIA_MiltenOW_Plan_03_04");	//Я надеюсь, что лорд Хаген поймет, какая угроза исходит от этой долины. Не хочется думать, что произойдет, если орки пройдут через Проход.
-	AI_Output(other,self,"DIA_MiltenOW_Plan_15_05");	//Ну, тогда удачного путешествия.
+	AI_Output(other,self,"DIA_MiltenOW_Plan_15_00");	//What are your plans?
+	AI_Output(self,other,"DIA_MiltenOW_Plan_03_01");	//I shall return. I will wait for a while, but now that Gorn is free, I can take off together with him.
+	AI_Output(self,other,"DIA_MiltenOW_Plan_03_02");	//It is more than necessary that Pyrokar learns of the situation here.
+	AI_Output(other,self,"DIA_MiltenOW_Plan_15_03");	//If you think so.
+	AI_Output(self,other,"DIA_MiltenOW_Plan_03_04");	//I hope that Lord Hagen will recognize the threat that emanates from this valley. Not to think of what will happen if the orcs come over the pass.
+	AI_Output(other,self,"DIA_MiltenOW_Plan_15_05");	//Well, then, have a safe trip.
 };
 

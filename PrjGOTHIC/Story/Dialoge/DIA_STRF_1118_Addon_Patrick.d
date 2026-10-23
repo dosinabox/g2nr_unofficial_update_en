@@ -16,7 +16,7 @@ instance DIA_Addon_Patrick_Hi(C_Info)
 	nr = 2;
 	condition = DIA_Addon_Patrick_Hi_Condition;
 	information = DIA_Addon_Patrick_Hi_Info;
-	description = "Меня послали маги Воды. Я пришел, чтобы освободить вас.";
+	description = "I've been sent by the Water Mages. I've come to free you.";
 };
 
 
@@ -27,47 +27,47 @@ func int DIA_Addon_Patrick_Hi_Condition()
 
 func void DIA_Addon_Patrick_Hi_Info()
 {
-	AI_Output(other,self,"DIA_Addon_Patrick_Hi_15_00");	//Меня послали маги Воды. Я пришел, чтобы освободить вас.
-	AI_Output(self,other,"DIA_Addon_Patrick_Hi_07_01");	//Правда? А почему я должен тебе верить?
-	AI_Output(other,self,"DIA_Addon_Patrick_Hi_15_02");	//Ты хочешь отсюда выбраться или нет?
-	AI_Output(self,other,"DIA_Addon_Patrick_Hi_07_03");	//Конечно, хочу, но...
-	AI_Output(other,self,"DIA_Addon_Patrick_Hi_15_04");	//Меня послал Ватрас. Если и это тебя не убедит, можешь оставаться гнить в этой дыре.
-	AI_Output(self,other,"DIA_Addon_Patrick_Hi_07_05");	//Хорошо, хорошо, я тебе верю.
-	AI_Output(other,self,"DIA_Addon_Patrick_Hi_15_06");	//Неужели? Надо же, это случилось быстрее, чем я думал. Хорошо, а теперь нам нужен план.
-	AI_Output(self,other,"DIA_Addon_Patrick_Hi_07_07");	//Попытка побега будет слишком рискованной. Вильям уже попытался. Теперь он мертв...
-	AI_Output(self,other,"DIA_Addon_Patrick_Hi_07_08");	//Пленники - в основном крестьяне. Они мне доверяют, но на побег не осмелятся.
+	AI_Output(other,self,"DIA_Addon_Patrick_Hi_15_00");	//I've been sent by the Water Mages. I've come to free you.
+	AI_Output(self,other,"DIA_Addon_Patrick_Hi_07_01");	//(warily) Really? And why should I believe you?
+	AI_Output(other,self,"DIA_Addon_Patrick_Hi_15_02");	//Do you want to get out of here, or not?
+	AI_Output(self,other,"DIA_Addon_Patrick_Hi_07_03");	//Of course I want to get out - but ...
+	AI_Output(other,self,"DIA_Addon_Patrick_Hi_15_04");	//Vatras sent me. If that's not enough for you, you can all rot in this hole for all I care.
+	AI_Output(self,other,"DIA_Addon_Patrick_Hi_07_05");	//(hastily) All right, I believe you.
+	AI_Output(other,self,"DIA_Addon_Patrick_Hi_15_06");	//(baffled) Really? Wow, that went faster than I thought. Okay, now all we need is a plan.
+	AI_Output(self,other,"DIA_Addon_Patrick_Hi_07_07");	//Trying to flee poses a great risk. William tried, and he bought it.
+	AI_Output(self,other,"DIA_Addon_Patrick_Hi_07_08");	//The prisoners are peasants and workers - they trust me, but they won't dare to mount an escape.
 	if(FoundDeadWilliam == FALSE)
 	{
 		Log_CreateTopic(TOPIC_Addon_MissingPeople,LOG_MISSION);
 		Log_SetTopicStatus(TOPIC_Addon_MissingPeople,LOG_RUNNING);
-		B_LogEntry(TOPIC_Addon_MissingPeople,"Патрик сказал мне, что один из рабов по имени Вильям погиб при попытке бегства.");
+		B_LogEntry(TOPIC_Addon_MissingPeople,"Patrick tole me that one of the slaves called William died while attempting to escape.");
 		FoundDeadWilliam = TRUE;
 	};
 	Info_ClearChoices(DIA_Addon_Patrick_Hi);
-	Info_AddChoice(DIA_Addon_Patrick_Hi,"Как ты себе это представляешь? Я должен убедить Ворона освободить вас?",DIA_Addon_Patrick_Hi_Raven);
-	Info_AddChoice(DIA_Addon_Patrick_Hi,"Мне нужно перебить всех бандитов до единого?",DIA_Addon_Patrick_Hi_Kill);
+	Info_AddChoice(DIA_Addon_Patrick_Hi,"What do you want me to do - get you a pardon from Raven?",DIA_Addon_Patrick_Hi_Raven);
+	Info_AddChoice(DIA_Addon_Patrick_Hi,"Will I have to kill all the bandits before you'll budge at all?",DIA_Addon_Patrick_Hi_Kill);
 };
 
 func void B_Say_Patrick_Plan()
 {
-	AI_Output(self,other,"DIA_Addon_Patrick_Plan_07_00");	//Так что выход у нас один.
-	AI_Output(self,other,"DIA_Addon_Patrick_Plan_07_01");	//Ты должен сделать так, чтобы стражники пропустили нас. Тогда мы уйдем.
-	AI_Output(other,self,"DIA_Addon_Patrick_Plan_15_02");	//Ладно, я позабочусь об этом. Скажи остальным, чтобы они готовились.
-	B_LogEntry(TOPIC_Addon_Sklaven,"Рабы не осмелятся на побег. Я должен найти мирный способ вывести их из лагеря.");
+	AI_Output(self,other,"DIA_Addon_Patrick_Plan_07_00");	//But that can't be the plan.
+	AI_Output(self,other,"DIA_Addon_Patrick_Plan_07_01");	//Just see to it that the guards don't attack us, and then we'll get out of here.
+	AI_Output(other,self,"DIA_Addon_Patrick_Plan_15_02");	//Okay, I'll handle that. Tell the others to get ready.
+	B_LogEntry(TOPIC_Addon_Sklaven,"The slaves will not dare attempt to escape. I have to find a way to let them leave the camp unmolested.");
 };
 
 func void DIA_Addon_Patrick_Hi_Raven()
 {
-	AI_Output(other,self,"DIA_Addon_Patrick_Hi_Raven_15_00");	//Как ты себе это представляешь? Я должен убедить Ворона освободить вас?
-	AI_Output(self,other,"DIA_Addon_Patrick_Hi_Raven_07_01");	//(усмехается) Неплохая мысль.
+	AI_Output(other,self,"DIA_Addon_Patrick_Hi_Raven_15_00");	//What do you want me to do - get you a pardon from Raven?
+	AI_Output(self,other,"DIA_Addon_Patrick_Hi_Raven_07_01");	//(grinning) Not a bad idea.
 	B_Say_Patrick_Plan();
 	Info_ClearChoices(DIA_Addon_Patrick_Hi);
 };
 
 func void DIA_Addon_Patrick_Hi_Kill()
 {
-	AI_Output(other,self,"DIA_Addon_Patrick_Hi_Kill_15_00");	//Мне нужно перебить всех бандитов до единого?
-	AI_Output(self,other,"DIA_Addon_Patrick_Hi_Kill_07_01");	//(испуганно) Хм. Это было бы безумием!
+	AI_Output(other,self,"DIA_Addon_Patrick_Hi_Kill_15_00");	//Will I have to kill all the bandits before you'll budge at all?
+	AI_Output(self,other,"DIA_Addon_Patrick_Hi_Kill_07_01");	//(scared) But that would be insane!
 	B_Say_Patrick_Plan();
 	Info_ClearChoices(DIA_Addon_Patrick_Hi);
 };
@@ -169,7 +169,7 @@ instance DIA_Addon_Patrick_Killer(C_Info)
 	nr = 2;
 	condition = DIA_Addon_Patrick_Killer_Condition;
 	information = DIA_Addon_Patrick_Killer_Info;
-	description = "Я разобрался с охранником. Вы можете идти.";
+	description = "The guard is done for, you can go now.";
 };
 
 
@@ -186,8 +186,8 @@ func int DIA_Addon_Patrick_Killer_Condition()
 
 func void DIA_Addon_Patrick_Killer_Info()
 {
-	AI_Output(other,self,"DIA_Addon_Patrick_Killer_15_00");	//Я разобрался с охранником. Вы можете идти.
-	AI_Output(self,other,"DIA_Addon_Patrick_Killer_07_01");	//А что с нами будет, когда мы покинем шахту? Оставшиеся охранники нас перебьют. Нет, это слишком рискованно.
+	AI_Output(other,self,"DIA_Addon_Patrick_Killer_15_00");	//The guard is done for, you can go now.
+	AI_Output(self,other,"DIA_Addon_Patrick_Killer_07_01");	//And what happens once we leave the mine? The other guards will slaughter us then. No, that's too risky.
 };
 
 
@@ -198,7 +198,7 @@ instance DIA_Addon_Patrick_Hoehle(C_Info)
 	condition = DIA_Addon_Patrick_Hoehle_Condition;
 	information = DIA_Addon_Patrick_Hoehle_Info;
 	permanent = TRUE;
-	description = "Вы не хотите уйти отсюда?";
+	description = "Don't you want to leave?";
 };
 
 
@@ -215,7 +215,7 @@ func int DIA_Addon_Patrick_Hoehle_Condition()
 
 func void DIA_Addon_Patrick_Hoehle_Info()
 {
-	AI_Output(other,self,"DIA_Addon_Patrick_Hoehle_15_00");	//Вы не хотите уйти отсюда?
-	AI_Output(self,other,"DIA_Addon_Patrick_Hoehle_07_01");	//Конечно, хотим. Но мы ждем подходящего момента.
+	AI_Output(other,self,"DIA_Addon_Patrick_Hoehle_15_00");	//Don't you want to leave?
+	AI_Output(self,other,"DIA_Addon_Patrick_Hoehle_07_01");	//Of course we do. We're only waiting for the right moment.
 };
 

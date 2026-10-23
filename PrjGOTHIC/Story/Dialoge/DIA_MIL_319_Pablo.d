@@ -32,38 +32,38 @@ func int DIA_Pablo_WANTED_Condition()
 
 func void DIA_Pablo_WANTED_Info()
 {
-	AI_Output(self,other,"DIA_Pablo_WANTED_12_00");	//Эй, ты, подожди - мне кажется, я тебя знаю.
-	AI_Output(other,self,"DIA_Pablo_WANTED_15_01");	//Что тебе нужно?
-	AI_Output(self,other,"DIA_Pablo_WANTED_12_02");	//Я где-то уже видел твое лицо... ах - точно!
+	AI_Output(self,other,"DIA_Pablo_WANTED_12_00");	//Hey you, wait - you look familiar to me.
+	AI_Output(other,self,"DIA_Pablo_WANTED_15_01");	//What do you want?
+	AI_Output(self,other,"DIA_Pablo_WANTED_12_02");	//I've seen your face before somewhere... ah - right!
 	B_ReadFakeItem(self,other,FakeHeroFace,1);
-	AI_Output(self,other,"DIA_Pablo_WANTED_12_03");	//Вот - мы нашли этот листок у одного из бандитов, на которых наткнулись несколько дней назад - рисунок очень похож на тебя.
+	AI_Output(self,other,"DIA_Pablo_WANTED_12_03");	//Here - we found this picture on some bandits we picked up a few days ago - it looks a lot like you.
 	B_GiveInvItems(self,other,ItWr_Poster_MIS,1);
 	B_ReadFakeItem(other,self,FakeHeroFace,1);
-	AI_Output(self,other,"DIA_Pablo_WANTED_12_04");	//По-видимому, эти парни искали тебя.
+	AI_Output(self,other,"DIA_Pablo_WANTED_12_04");	//Apparently, those guys were looking for you.
 	B_PlayerEnteredCity();
 	Info_ClearChoices(DIA_Pablo_WANTED);
-	Info_AddChoice(DIA_Pablo_WANTED,"Нет, боюсь, что ты ошибаешься. Со мной все в порядке...",DIA_Pablo_WANTED_NOTHING);
-	Info_AddChoice(DIA_Pablo_WANTED,"Хм, я сам бы об этом никогда не догадался.",DIA_Pablo_WANTED_IRONY);
+	Info_AddChoice(DIA_Pablo_WANTED,"No, you've got to be mistaken.",DIA_Pablo_WANTED_NOTHING);
+	Info_AddChoice(DIA_Pablo_WANTED,"Gee, I'd never have thought of that myself.",DIA_Pablo_WANTED_IRONY);
 };
 
 func void DIA_Pablo_WANTED_NOTHING()
 {
-	AI_Output(other,self,"DIA_Pablo_WANTED_NOTHING_15_00");	//Нет, боюсь, что ты ошибаешься. Со мной все в порядке...
-	AI_Output(self,other,"DIA_Pablo_WANTED_NOTHING_12_01");	//Как скажешь, чужеземец.
-	AI_Output(self,other,"DIA_Pablo_Add_12_00");	//Но если это все же ТВОЯ физиономия - и если у тебя возникнут проблемы - постарайся решать их за городом. Здесь и без того трудностей хватает.
-	AI_Output(self,other,"DIA_Pablo_WANTED_NOTHING_12_03");	//А чужаки, которые приносят в город проблемы, долго здесь не задерживаются - надеюсь, я ясно выразился.
+	AI_Output(other,self,"DIA_Pablo_WANTED_NOTHING_15_00");	//No, you've got to be mistaken. Everything's fine with me ...
+	AI_Output(self,other,"DIA_Pablo_WANTED_NOTHING_12_01");	//Whatever you say, stranger.
+	AI_Output(self,other,"DIA_Pablo_Add_12_00");	//But if that happens to be YOUR mug after all - and if you have some problems - keep them outside of this town. Things are difficult enough here as it is.
+	AI_Output(self,other,"DIA_Pablo_WANTED_NOTHING_12_03");	//And strangers who bring trouble into the city don't stay here long - I hope I make myself clear.
 	Pablo_belogen = TRUE;
 	AI_StopProcessInfos(self);
 };
 
 func void DIA_Pablo_WANTED_IRONY()
 {
-	AI_Output(other,self,"DIA_Pablo_WANTED_IRONY_15_00");	//Хм, я сам бы об этом никогда не догадался.
-	AI_Output(self,other,"DIA_Pablo_WANTED_IRONY_12_01");	//Очень смешно... что этим парням было нужно от тебя?
-	AI_Output(other,self,"DIA_Pablo_Add_15_01");	//Спроси их сам. Они ведь сидят у вас за решеткой, разве нет?
-	AI_Output(self,other,"DIA_Pablo_WANTED_IRONY_12_03");	//Нет - они мертвы.
-	AI_Output(other,self,"DIA_Pablo_WANTED_IRONY_15_04");	//Ну, тогда мы никогда этого не узнаем.
-	AI_Output(self,other,"DIA_Pablo_Add_12_02");	//Если у тебя какие-то проблемы - иди и поговори с лордом Андрэ. Возможно, он сможет помочь. Ты найдешь его в казармах.
+	AI_Output(other,self,"DIA_Pablo_WANTED_IRONY_15_00");	//Gee, I'd never have thought of that myself.
+	AI_Output(self,other,"DIA_Pablo_WANTED_IRONY_12_01");	//Very funny... what did those fellows want from you?
+	AI_Output(other,self,"DIA_Pablo_Add_15_01");	//Ask them yourself. You've got them safely locked up, haven't you?
+	AI_Output(self,other,"DIA_Pablo_WANTED_IRONY_12_03");	//No - they're dead.
+	AI_Output(other,self,"DIA_Pablo_WANTED_IRONY_15_04");	//I guess we'll never know, then.
+	AI_Output(self,other,"DIA_Pablo_Add_12_02");	//If you're in some kind of trouble - go talk to Lord Andre. Maybe he can help you. You'll find him in the barracks.
 	AI_StopProcessInfos(self);
 };
 
@@ -74,7 +74,7 @@ instance DIA_Pablo_Banditen(C_Info)
 	nr = 3;
 	condition = DIA_Pablo_Banditen_Condition;
 	information = DIA_Pablo_Banditen_Info;
-	description = "Что ты знаешь об этих бандитах?";
+	description = "What do you know about the bandits?";
 };
 
 
@@ -95,16 +95,16 @@ func void DIA_Pablo_Banditen_Info()
 {
 	if(Npc_KnowsInfo(other,DIA_Pablo_WANTED))
 	{
-		AI_Output(other,self,"DIA_Pablo_Add_15_03");	//Что ты знаешь об этих бандитах?
+		AI_Output(other,self,"DIA_Pablo_Add_15_03");	//What do you know about the bandits?
 	}
 	else
 	{
 		DIA_Common_WhatDoYouKnowAboutBandits();
 	};
-	AI_Output(self,other,"DIA_Pablo_Add_12_04");	//Все они пришли из этой чертовой колонии. Но затем разделились на несколько групп.
-	AI_Output(self,other,"DIA_Pablo_Add_12_05");	//Часть из них устроили себе логово в горах, а другие присоединились к Онару, лендлорду.
-	AI_Output(self,other,"DIA_Pablo_Add_12_06");	//Но больше всего проблем доставляют бандиты около города.
-	AI_Output(self,other,"DIA_Pablo_Add_12_07");	//Вот почему ни один из торговцев даже носа не высовывает за городские ворота.
+	AI_Output(self,other,"DIA_Pablo_Add_12_04");	//They've all come from that blasted mining colony. But there are several splinter groups.
+	AI_Output(self,other,"DIA_Pablo_Add_12_05");	//Some have holed up in the mountains, and others have joined up with Onar, the landowner.
+	AI_Output(self,other,"DIA_Pablo_Add_12_06");	//But it's the bandits outside of town who cause the most problems.
+	AI_Output(self,other,"DIA_Pablo_Add_12_07");	//They're the reason that none of the merchants venture beyond the city gates now.
 };
 
 
@@ -114,7 +114,7 @@ instance DIA_Pablo_HakonBandits(C_Info)
 	nr = 3;
 	condition = DIA_Pablo_HakonBandits_Condition;
 	information = DIA_Pablo_HakonBandits_Info;
-	description = "Что ты знаешь о бандитах, ограбивших торговца Хакона?";
+	description = "What do you know about the bandits who robbed Hakon the merchant?";
 };
 
 
@@ -128,23 +128,23 @@ func int DIA_Pablo_HakonBandits_Condition()
 
 func void DIA_Pablo_HakonBandits_Info()
 {
-	AI_Output(other,self,"DIA_Pablo_Add_15_20");	//Что ты знаешь о бандитах, ограбивших торговца Хакона?
-	AI_Output(self,other,"DIA_Pablo_Add_12_21");	//Ох, ЭТО дело... Не напоминай мне...
-	AI_Output(self,other,"DIA_Pablo_Add_12_22");	//Насколько я знаю, именно они ответственны за большинство нападений на торговцев.
-	AI_Output(self,other,"DIA_Pablo_Banditen_12_01");	//Эти крысы уползли в свою нору и больше не высовываются оттуда.
-	AI_Output(self,other,"DIA_Pablo_Banditen_12_02");	//Как-то нам даже удалось выследить их и погнаться за ними. Но нам пришлось прервать погоню в лесу у города.
-	AI_Output(self,other,"DIA_Pablo_Banditen_12_03");	//Там бродит слишком много всяких зверей и это слишком опасно.
+	AI_Output(other,self,"DIA_Pablo_Add_15_20");	//What do you know about the bandits who robbed Hakon the merchant?
+	AI_Output(self,other,"DIA_Pablo_Add_12_21");	//Oh, THAT matter. Don't remind me...
+	AI_Output(self,other,"DIA_Pablo_Add_12_22");	//As far as we know, they're responsible for a lot of the attacks on merchants.
+	AI_Output(self,other,"DIA_Pablo_Banditen_12_01");	//Those rats have crawled into their holes and don't dare come out again.
+	AI_Output(self,other,"DIA_Pablo_Banditen_12_02");	//Once, we were able to track them down and follow them. But we broke off pursuit in the woods outside the city.
+	AI_Output(self,other,"DIA_Pablo_Banditen_12_03");	//There's too many beasts roaming around there, it's much too dangerous.
 	if(MIS_HakonBandits == LOG_RUNNING)
 	{
-		B_LogEntry(TOPIC_HakonBanditen,"Бандиты, ограбившие Хакона, скрываются где-то в лесу неподалеку от города.");
+		B_LogEntry(TOPIC_HakonBanditen,"The bandits who robbed Hakon are hiding in some woodlands near the town.");
 	};
 	if((Pablo_AndreMelden == FALSE) && (Halvor_Ausgeliefert == FALSE))
 	{
-		AI_Output(self,other,"DIA_Pablo_Add_12_23");	//Но есть кое-что еще...
-		AI_Output(self,other,"DIA_Pablo_Banditen_12_04");	//Часть украденных товаров всплыла в Хоринисе.
-		AI_Output(other,self,"DIA_Pablo_Banditen_15_05");	//Это означает, что они имеют возможность контрабандой доставлять товары в город и продавать их...
-		AI_Output(self,other,"DIA_Pablo_Banditen_12_06");	//Да, мы подозреваем, что у них есть свой человек в городе. Но нам пока не удалось поймать его.
-		AI_Output(self,other,"DIA_Pablo_Banditen_12_07");	//Если тебе удастся выяснить что-нибудь об этом деле, помни, что лорд Андрэ назначил награду за голову этого скупщика краденного.
+		AI_Output(self,other,"DIA_Pablo_Add_12_23");	//But there's one more thing...
+		AI_Output(self,other,"DIA_Pablo_Banditen_12_04");	//A few of the stolen goods have shown up in Khorinis.
+		AI_Output(other,self,"DIA_Pablo_Banditen_15_05");	//This means that they know how they can smuggle the wares into town and sell them ...
+		AI_Output(self,other,"DIA_Pablo_Banditen_12_06");	//Yeah, we suspect they have a fence in the city. But we haven't been able to catch the guy yet.
+		AI_Output(self,other,"DIA_Pablo_Banditen_12_07");	//If you find out anything about the business, remember Lord Andre has posted a bounty for the fence.
 		SC_KnowsCitySmuggler = TRUE;
 		Log_AddEntry(TOPIC_HakonBanditen,"Эти бандиты, вероятно, состоят в сговоре с кем-то из городских дельцов. Лорд Андрэ назначил награду за голову этого дельца.");
 	};
@@ -157,7 +157,7 @@ instance DIA_Pablo_MyBandits(C_Info)
 	nr = 4;
 	condition = DIA_Pablo_MyBandits_Condition;
 	information = DIA_Pablo_MyBandits_Info;
-	description = "А откуда пришли бандиты, у которых нашли листок с моим изображением?";
+	description = "Where did the bandits who had my wanted poster come from?";
 };
 
 
@@ -171,22 +171,22 @@ func int DIA_Pablo_MyBandits_Condition()
 
 func void DIA_Pablo_MyBandits_Info()
 {
-	AI_Output(other,self,"DIA_Pablo_Add_15_08");	//А откуда пришли бандиты, у которых нашли листок с моим изображением?
+	AI_Output(other,self,"DIA_Pablo_Add_15_08");	//Where did the bandits who had my wanted poster come from?
 	if(Pablo_belogen == TRUE)
 	{
-		AI_Output(self,other,"DIA_Pablo_Add_12_09");	//А-ГА! Так это все же ТВОЯ физиономия там. А почему ты сразу это не признал, а?
-		AI_Output(self,other,"DIA_Pablo_Add_12_10");	//(требовательно) За что тебя разыскивают?
-		AI_Output(other,self,"DIA_Pablo_Add_15_11");	//Я не знаю - честно!
-		AI_Output(self,other,"DIA_Pablo_Add_12_12");	//Да, да. Конечно. Я хочу, чтобы ты кое-что понял. Если бы я думал, что ты был сообщником этих бандитов, ты бы уже отдыхал за решеткой.
-		AI_Output(self,other,"DIA_Pablo_Add_12_13");	//Но все же, мне лучше доложить об этом инциденте лорду Андрэ...
-		AI_Output(self,other,"DIA_Pablo_Add_12_14");	//Но - отвечая на твой вопрос...
+		AI_Output(self,other,"DIA_Pablo_Add_12_09");	//A-HA! So it IS your mug after all. Why didn't you admit that right away, huh?
+		AI_Output(self,other,"DIA_Pablo_Add_12_10");	//(demanding) What are you wanted for?
+		AI_Output(other,self,"DIA_Pablo_Add_15_11");	//I don't know - honest!
+		AI_Output(self,other,"DIA_Pablo_Add_12_12");	//Yeah, yeah. I know. Let me tell you something. If I thought you were in cahoots with these bandits, you'd already be cooling your heels in the slammer, understood?
+		AI_Output(self,other,"DIA_Pablo_Add_12_13");	//Still, I had better report this incident to Lord Andre...
+		AI_Output(self,other,"DIA_Pablo_Add_12_14");	//But - to answer your question...
 		Pablo_AndreMelden = TRUE;
 	};
-	AI_Output(self,other,"DIA_Pablo_Add_12_15");	//Мы нашли их неподалеку от поместья лендлорда.
-	AI_Output(self,other,"DIA_Pablo_Add_12_16");	//Но они были не похожи на людей Онара.
-	AI_Output(self,other,"DIA_Pablo_Add_12_17");	//Я думаю, они были частью банды, которая засела в горах около фермы Онара.
-	AI_Output(self,other,"DIA_Pablo_Add_12_18");	//Но если ты захочешь отправиться туда, позволь мне тебя предупредить. Эти головорезы могут сделать котлету из кого угодно!
-	AI_Output(other,self,"DIA_Pablo_Add_15_19");	//Я запомню это.
+	AI_Output(self,other,"DIA_Pablo_Add_12_15");	//We picked them up near the landowner's place.
+	AI_Output(self,other,"DIA_Pablo_Add_12_16");	//But they don't look like Onar's people.
+	AI_Output(self,other,"DIA_Pablo_Add_12_17");	//I think they're part of a smaller group which has holed up in the mountains near Onar's farm.
+	AI_Output(self,other,"DIA_Pablo_Add_12_18");	//But if you intend to go there, let me warn you. Those cutthroats make short work of everyone!
+	AI_Output(other,self,"DIA_Pablo_Add_15_19");	//I'll remember that.
 	if(MIS_Steckbriefe == LOG_RUNNING)
 	{
 		B_LogEntry(TOPIC_Bandits,"Ополчение нашло бандитов с объявлением о моем розыске неподалеку от поместья Онара. Похоже, что они из банды, которая засела там в горах.");
@@ -201,7 +201,7 @@ instance DIA_Pablo_Perm(C_Info)
 	condition = DIA_Pablo_Perm_Condition;
 	information = DIA_Pablo_Perm_Info;
 	permanent = TRUE;
-	description = "Как обстановка?";
+	description = "How are things?";
 };
 
 
@@ -212,47 +212,47 @@ func int DIA_Pablo_Perm_Condition()
 
 func void DIA_Pablo_Perm_Info()
 {
-	AI_Output(other,self,"DIA_Pablo_Perm_15_00");	//Как обстановка?
+	AI_Output(other,self,"DIA_Pablo_Perm_15_00");	//How's the situation?
 	if(Kapitel == 3)
 	{
 		if(MIS_RescueBennet != LOG_SUCCESS)
 		{
 			if((other.guild == GIL_MIL) || (other.guild == GIL_PAL))
 			{
-				AI_Output(self,other,"DIA_Pablo_Perm_12_01");	//Я всегда говорил, что этим наемникам нельзя доверять.
-				AI_Output(self,other,"DIA_Pablo_Perm_12_02");	//Пришло время преподать этому сброду урок. Беннет не мог провернуть все это в одиночку.
+				AI_Output(self,other,"DIA_Pablo_Perm_12_01");	//I've always said that these mercenaries can't be trusted.
+				AI_Output(self,other,"DIA_Pablo_Perm_12_02");	//It's high time we taught that scum a lesson. Bennet didn't think this up all by himself.
 			}
 			else if(other.guild == GIL_KDF)
 			{
-				AI_Output(self,other,"DIA_Pablo_Perm_12_03");	//Я глубоко потрясен убийством достопочтенного паладина Лотара.
-				AI_Output(self,other,"DIA_Pablo_Perm_12_04");	//Но я знаю, что церковь подберет справедливое наказание для этого злодея.
+				AI_Output(self,other,"DIA_Pablo_Perm_12_03");	//I am deeply shaken by the murder of the honorable paladin Lothar.
+				AI_Output(self,other,"DIA_Pablo_Perm_12_04");	//But I know that the church will find a just punishment for the villain.
 			}
 			else
 			{
-				AI_Output(self,other,"DIA_Pablo_Perm_12_05");	//Что ты тут ошиваешься? Если ты собираешься освободить своего дружка наемника, лучше тебе забыть об этом.
+				AI_Output(self,other,"DIA_Pablo_Perm_12_05");	//What are you doing roaming around here? If you're trying to free your mercenary friend, you can just forget it.
 			};
 		}
 		else
 		{
-			AI_Output(self,other,"DIA_Pablo_Perm_12_06");	//Это тревожит меня. Теперь они пытаются стравить нас друг с другом.
-			AI_Output(self,other,"DIA_Pablo_Perm_12_07");	//Если бы тебе не удалось найти настоящего убийцу, оркам даже не пришлось бы ничего делать.
+			AI_Output(self,other,"DIA_Pablo_Perm_12_06");	//It's pathetic. Now they're stirring us up against each other.
+			AI_Output(self,other,"DIA_Pablo_Perm_12_07");	//If you hadn't managed to find the real culprit for the murder, the orcs wouldn't have had to lift a finger.
 		};
 	}
 	else if(Kapitel == 5)
 	{
-		AI_Output(self,other,"DIA_Pablo_Perm_12_08");	//Я не знаю, что будет с нами, если паладины уйдут отсюда.
+		AI_Output(self,other,"DIA_Pablo_Perm_12_08");	//I'm worried about what will happen if the paladins leave now.
 	}
 	else if(other.guild == GIL_KDF)
 	{
-		AI_Output(self,other,"DIA_Pablo_Perm_12_09");	//Ты можешь рассчитывать на нас, мы сделаем все возможное, чтобы этот город не превратился в притон для бандитов.
+		AI_Output(self,other,"DIA_Pablo_Perm_12_09");	//You can count on us, we will use every available means to make sure that this city doesn't degenerate into a sink of iniquity.
 	}
 	else if((other.guild == GIL_SLD) || (other.guild == GIL_DJG))
 	{
-		AI_Output(self,other,"DIA_Pablo_Perm_12_10");	//Постарайся вести себя как подобает. Мы глаз не спускаем с таких как ты.
+		AI_Output(self,other,"DIA_Pablo_Perm_12_10");	//Just mind your step here. We watch rogues like you very closely around here.
 	}
 	else
 	{
-		AI_Output(self,other,"DIA_Pablo_Perm_12_11");	//Пока все спокойно. Только бандиты у города доставляют нам небольшие проблемы.
+		AI_Output(self,other,"DIA_Pablo_Perm_12_11");	//At the moment it's quiet. Only the bandits outside the city are causing us problems.
 	};
 };
 

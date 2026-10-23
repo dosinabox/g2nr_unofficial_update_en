@@ -81,7 +81,7 @@ instance PC_Booze_Start(C_Info)
 	condition = PC_Booze_Start_Condition;
 	information = PC_Booze_Start_Info;
 	permanent = TRUE;
-	description = "Перегнать алкоголь";
+	description = "Distill booze";
 };
 
 
@@ -142,7 +142,7 @@ instance PC_Booze_Lou(C_Info)
 	condition = PC_Booze_Lou_Condition;
 	information = PC_Booze_Lou_Info;
 	permanent = TRUE;
-	description = "'Молот Лу' (1 вода, 2 репы, 1 болотная трава, 1 зуб болотной акулы, 1 ром)";
+	description = "'Lou's Hammer' (1 water, 2 turnips, 1 swampweed, 1 swampshark tooth and 1 rum)";
 };
 
 
@@ -183,7 +183,7 @@ instance PC_Booze_Schlaf(C_Info)
 	condition = PC_Booze_Schlaf_Condition;
 	information = PC_Booze_Schlaf_Info;
 	permanent = TRUE;
-	description = "Двойной 'Молот Лу' (1 'Молот Лу', 1 ром)";
+	description = "'Lou's Double Hammer' (1 'Lou's Hammer' and 1 rom)";
 };
 
 
@@ -221,7 +221,7 @@ instance PC_Booze_SchnellerHering(C_Info)
 	condition = PC_Booze_SchnellerHering_Condition;
 	information = PC_Booze_SchnellerHering_Info;
 	permanent = TRUE;
-	description = "'Быстрая селедка' (1 вода, 1 ром, 1 рыба, 1 снеппер-трава)";
+	description = "'Hasty Herring' (1 water, 1 rum, 1 fish and 1 snapperweed)";
 };
 
 
@@ -268,7 +268,7 @@ instance PC_Charge_InnosEye(C_Info)
 	condition = PC_Charge_InnosEye_Condition;
 	information = PC_Charge_InnosEye_Info;
 	permanent = TRUE;
-	description = "Зарядить Глаз Инноса";
+	description = "Recharge the Eye of Innos";
 };
 
 
@@ -324,7 +324,7 @@ instance PC_Mana_Start(C_Info)
 	condition = PC_Mana_Start_Condition;
 	information = PC_Mana_Start_Info;
 	permanent = TRUE;
-	description = "Сварить зелье маны";
+	description = "Brew mana potions";
 };
 
 
@@ -541,7 +541,7 @@ instance PC_Health_Start(C_Info)
 	condition = PC_Health_Start_Condition;
 	information = PC_Health_Start_Info;
 	permanent = TRUE;
-	description = "Сварить лечебное зелье";
+	description = "Brew healing potions";
 };
 
 
@@ -758,7 +758,7 @@ instance PC_Special_Start(C_Info)
 	condition = PC_Special_Start_Condition;
 	information = PC_Special_Start_Info;
 	permanent = TRUE;
-	description = "Сварить особое зелье";
+	description = "Brew special potions";
 };
 
 
@@ -1203,7 +1203,7 @@ instance PC_Tabak_Start(C_Info)
 	condition = PC_Tabak_Start_Condition;
 	information = PC_Tabak_Start_Info;
 	permanent = TRUE;
-	description = "Смешать табак или свернуть косяк";
+	description = "Blend tobacco and roll reefers";
 };
 
 
@@ -1253,7 +1253,7 @@ instance PC_ItMi_Joint(C_Info)
 	condition = PC_ItMi_Joint_Condition;
 	information = PC_ItMi_Joint_Info;
 	permanent = TRUE;
-	description = "Косяк из болотной травы (1 болотная трава)";
+	description = "Process swampweed (1 stalk)";
 };
 
 
@@ -1293,7 +1293,7 @@ instance PC_ItMi_Addon_Joint_01(C_Info)
 	condition = PC_ItMi_Addon_Joint_01_Condition;
 	information = PC_ItMi_Addon_Joint_01_Info;
 	permanent = TRUE;
-	description = "'Зеленый послушник' (2 болотные травы, 1 луговой горец)";
+	description = "'Green Novice' (2 swampweed herbs, 1 meadow knotweed)";
 };
 
 
@@ -1334,7 +1334,7 @@ instance PC_ItMi_Tabak(C_Info)
 	condition = PC_ItMi_Tabak_Condition;
 	information = PC_ItMi_Tabak_Info;
 	permanent = TRUE;
-	description = "Смешать табак...";
+	description = "Blend tobacco...";
 };
 
 
@@ -1352,19 +1352,19 @@ func void PC_ItMi_Tabak_Info()
 	Info_AddChoice(PC_ItMi_Tabak,Dialog_Back,PC_ItMi_Tabak_BACK);
 	if(Npc_HasItems(self,ItFo_Honey))
 	{
-		Info_AddChoice(PC_ItMi_Tabak,"... с медом",PC_ItMi_Tabak_Honey);
+		Info_AddChoice(PC_ItMi_Tabak,"... with honey",PC_ItMi_Tabak_Honey);
 	};
 	if(Npc_HasItems(self,ItPl_SwampHerb))
 	{
-		Info_AddChoice(PC_ItMi_Tabak,"... с болотной травой",PC_ItMi_Tabak_Swampherb);
+		Info_AddChoice(PC_ItMi_Tabak,"... with swampweed",PC_ItMi_Tabak_Swampherb);
 	};
 	if(Npc_HasItems(self,ItPl_Mushroom_01))
 	{
-		Info_AddChoice(PC_ItMi_Tabak,"... с черным грибом",PC_ItMi_Tabak_Mushroom_01);
+		Info_AddChoice(PC_ItMi_Tabak,"... with murky mushroom",PC_ItMi_Tabak_Mushroom_01);
 	};
 	if(Npc_HasItems(self,ItFo_Apple))
 	{
-		Info_AddChoice(PC_ItMi_Tabak,"... с яблоком",PC_ItMi_Tabak_Double);
+		Info_AddChoice(PC_ItMi_Tabak,"... with an apple",PC_ItMi_Tabak_Double);
 	};
 };
 

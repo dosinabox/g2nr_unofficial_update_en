@@ -15,10 +15,10 @@ func int C_Lee_ReadyToGiveRune()
 
 func void B_Lee_Teleport()
 {
-	AI_Output(self,other,"DIA_Lee_Add_04_07");	//Я нашел это в старой часовне.
+	AI_Output(self,other,"DIA_Lee_Add_04_07");	//I found this in the old chapel.
 	B_GiveInvItems(self,other,ItRu_TeleportFarm,1);
-	AI_Output(self,other,"DIA_Lee_Add_04_08");	//Это магическая руна. Я думаю, она может в любое время перенести тебя сюда, на ферму.
-	AI_Output(self,other,"DIA_Lee_Add_04_09");	//Я подумал, что ты сможешь пользоваться ей.
+	AI_Output(self,other,"DIA_Lee_Add_04_08");	//It's a magic rune. I think it will teleport you straight back here to the farm.
+	AI_Output(self,other,"DIA_Lee_Add_04_09");	//I thought you might be able to use it.
 	Lee_Teleport = TRUE;
 };
 
@@ -28,7 +28,7 @@ func void B_Lee_Sends_To_Buster()
 {
 	if(((Kapitel == 3) || (Kapitel == 4)) && (Lee_Sends_To_Buster == FALSE) && !Npc_IsDead(Buster) && !Npc_KnowsInfo(other,DIA_Buster_SHADOWBEASTS) && ((other.guild == GIL_SLD) || (other.guild == GIL_DJG)))
 	{
-		AI_Output(self,other,"DIA_Lee_DoAboutBennet_04_07");	//Ох, да. Чуть не забыл... Бастер хочет поболтать с тобой. Он не говорит мне, о чем. Может, стоит найти его?
+		AI_Output(self,other,"DIA_Lee_DoAboutBennet_04_07");	//Oh, yes. Before I forget ... Buster wants to talk to you. He wouldn't tell me what it was about. Maybe you should go see him!
 		Lee_Sends_To_Buster = TRUE;
 	};
 };
@@ -66,17 +66,17 @@ func void DIA_Lee_EXIT_Info()
 
 func void DIA_Lee_PayForCrimesNow()
 {
-	AI_Output(other,self,"DIA_Lee_PETZMASTER_PayNow_15_00");	//Я хочу заплатить штраф!
+	AI_Output(other,self,"DIA_Lee_PETZMASTER_PayNow_15_00");	//I want to pay the penalty!
 	B_GiveInvItems(other,self,ItMi_Gold,Lee_Schulden);
-	AI_Output(self,other,"DIA_Lee_PETZMASTER_PayNow_04_01");	//Хорошо! Я прослежу, чтобы эти деньги дошли до Онара. Можешь считать эту проблему забытой.
+	AI_Output(self,other,"DIA_Lee_PETZMASTER_PayNow_04_01");	//Good! I'll see to it that Onar gets the money. You can consider the matter forgotten.
 	B_GrantPersonalAbsolution(self);
 };
 
 func void DIA_Lee_PayForCrimesLater()
 {
-	AI_Output(other,self,"DIA_Lee_PETZMASTER_PayLater_15_00");	//У меня нет столько золота!
-	AI_Output(self,other,"DIA_Lee_PETZMASTER_PayLater_04_01");	//Тогда добудь его и поскорее.
-	AI_Output(self,other,"DIA_Lee_PETZMASTER_PayLater_04_02");	//Но я не думаю, что ты сможешь украсть его здесь, на ферме. Если тебя поймают, тебе так просто не отвертеться.
+	AI_Output(other,self,"DIA_Lee_PETZMASTER_PayLater_15_00");	//I don't have enough gold!
+	AI_Output(self,other,"DIA_Lee_PETZMASTER_PayLater_04_01");	//Then go get it as soon as possible.
+	AI_Output(self,other,"DIA_Lee_PETZMASTER_PayLater_04_02");	//But just don't think you can steal it here on the farm. If you get caught, things will be even worse for you.
 	Lee_LastPetzCounter = B_GetTotalPetzCounter(self);
 	Lee_LastPetzCrime = B_GetGreatestPetzCrime(self);
 	AI_StopProcessInfos(self);
@@ -86,7 +86,7 @@ func void DIA_Lee_BuildCrimesDialog()
 {
 	Info_ClearChoices(DIA_Lee_PMSchulden);
 	Info_AddChoice(DIA_Lee_PMSchulden,"У меня нет столько золота!",DIA_Lee_PMSchulden_PayForCrimesLater);
-	Info_AddChoice(DIA_Lee_PMSchulden,"Сколько там нужно?",DIA_Lee_PMSchulden_HowMuchAgain);
+	Info_AddChoice(DIA_Lee_PMSchulden,"How much was that again?",DIA_Lee_PMSchulden_HowMuchAgain);
 	if(Npc_HasItems(other,ItMi_Gold) >= Lee_Schulden)
 	{
 		Info_AddChoice(DIA_Lee_PMSchulden,"Я хочу заплатить штраф!",DIA_Lee_PMSchulden_PayForCrimesNow);
@@ -107,7 +107,7 @@ func void DIA_Lee_PMSchulden_PayForCrimesLater()
 
 func void DIA_Lee_PMSchulden_HowMuchAgain()
 {
-	AI_Output(other,self,"DIA_Lee_PMSchulden_HowMuchAgain_15_00");	//Сколько там нужно?
+	AI_Output(other,self,"DIA_Lee_PMSchulden_HowMuchAgain_15_00");	//How much was that again?
 	B_Say_Gold(self,other,Lee_Schulden);
 	DIA_Lee_BuildCrimesDialog();
 };
@@ -139,16 +139,16 @@ func void DIA_Lee_PMSchulden_Info()
 	var int diff;
 	if(B_GetGreatestPetzCrime(self) != CRIME_NONE)
 	{
-		AI_Output(self,other,"DIA_Lee_PMSchulden_04_00");	//Ты здесь, чтобы принести деньги Онару?
+		AI_Output(self,other,"DIA_Lee_PMSchulden_04_00");	//Are you here to bring the money for Onar?
 	};
 	if(B_GetTotalPetzCounter(self) > Lee_LastPetzCounter)
 	{
-		AI_Output(self,other,"DIA_Lee_PMSchulden_04_01");	//Я уже сказал тебе, что не надо творить глупости здесь.
-		AI_Output(self,other,"DIA_Lee_PMSchulden_04_02");	//Онар узнал, что ты успел заслужить себе дурную славу здесь.
+		AI_Output(self,other,"DIA_Lee_PMSchulden_04_01");	//I already told you not to do anything stupid here.
+		AI_Output(self,other,"DIA_Lee_PMSchulden_04_02");	//Onar has heard that you've earned yourself quite a record in the meanwhile.
 		if(Lee_Schulden < 1000)
 		{
-			AI_Output(self,other,"DIA_Lee_PMSchulden_04_03");	//Ну и естественно, он теперь хочет больше денег.
-			AI_Output(other,self,"DIA_Lee_PMAdd_15_00");	//Сколько?
+			AI_Output(self,other,"DIA_Lee_PMSchulden_04_03");	//Accordingly, he wants more money now.
+			AI_Output(other,self,"DIA_Lee_PMAdd_15_00");	//How much?
 			diff = B_GetTotalPetzCounter(self) - Lee_LastPetzCounter;
 			if(diff > 0)
 			{
@@ -162,40 +162,40 @@ func void DIA_Lee_PMSchulden_Info()
 		}
 		else
 		{
-			AI_Output(self,other,"DIA_Lee_PMSchulden_04_04");	//Я думал, ты умнее.
+			AI_Output(self,other,"DIA_Lee_PMSchulden_04_04");	//I thought you were smarter than that.
 		};
 	}
 	else if(B_GetGreatestPetzCrime(self) < Lee_LastPetzCrime)
 	{
-		AI_Output(self,other,"DIA_Lee_PMSchulden_04_05");	//Теперь хорошие новости для тебя.
+		AI_Output(self,other,"DIA_Lee_PMSchulden_04_05");	//Then I have good news for you.
 		if(Lee_LastPetzCrime == CRIME_MURDER)
 		{
-			AI_Output(self,other,"DIA_Lee_PMSchulden_04_06");	//Неожиданно не осталось никого, кто видел, как ты совершил убийство.
+			AI_Output(self,other,"DIA_Lee_PMSchulden_04_06");	//Suddenly, there is no one left who saw you commit murder.
 		};
 		if((Lee_LastPetzCrime == CRIME_THEFT) || ((Lee_LastPetzCrime > CRIME_THEFT) && (B_GetGreatestPetzCrime(self) < CRIME_THEFT)))
 		{
-			AI_Output(self,other,"DIA_Lee_PMSchulden_04_07");	//Никто теперь не может подтвердить, что видел, как ты воруешь.
+			AI_Output(self,other,"DIA_Lee_PMSchulden_04_07");	//None of the people will now testify that they saw you stealing.
 		};
 		if((Lee_LastPetzCrime == CRIME_ATTACK) || ((Lee_LastPetzCrime > CRIME_ATTACK) && (B_GetGreatestPetzCrime(self) < CRIME_ATTACK)))
 		{
-			AI_Output(self,other,"DIA_Lee_PMSchulden_04_08");	//Не осталось никого, кто видел бы, как ты избил одного из фермеров.
+			AI_Output(self,other,"DIA_Lee_PMSchulden_04_08");	//There is no one left who SAW how you beat up one of the farmers.
 		};
 		if(B_GetGreatestPetzCrime(self) == CRIME_NONE)
 		{
-			AI_Output(self,other,"DIA_Lee_PMSchulden_04_09");	//Похоже, что все обвинения против тебя растворились в воздухе.
+			AI_Output(self,other,"DIA_Lee_PMSchulden_04_09");	//Apparently, all the charges against you have dissolved into thin air.
 		};
-		AI_Output(self,other,"DIA_Lee_PMSchulden_04_10");	//Да уж, скажу тебе, это способ избавиться от подобных проблем.
+		AI_Output(self,other,"DIA_Lee_PMSchulden_04_10");	//That's one way of getting around problems like that.
 		if(B_GetGreatestPetzCrime(self) == CRIME_NONE)
 		{
-			AI_Output(self,other,"DIA_Lee_PMSchulden_04_11");	//Как бы то ни было, тебе больше не нужно платить.
-			AI_Output(self,other,"DIA_Lee_PMSchulden_04_12");	//Но будь осторожнее в будущем.
+			AI_Output(self,other,"DIA_Lee_PMSchulden_04_11");	//In any case, you no longer have to pay.
+			AI_Output(self,other,"DIA_Lee_PMSchulden_04_12");	//But mind your step in future.
 			B_GrantPersonalAbsolution(self);
 		}
 		else
 		{
-			AI_Output(self,other,"DIA_Lee_PMSchulden_04_13");	//Ясно одно: ты должен, тем не менее, заплатить штраф полностью.
+			AI_Output(self,other,"DIA_Lee_PMSchulden_04_13");	//One thing is clear: You must, nevertheless, pay your fines in full.
 			B_Say_Gold(self,other,Lee_Schulden);
-			AI_Output(self,other,"DIA_Lee_PMSchulden_04_14");	//Так как насчет этого?
+			AI_Output(self,other,"DIA_Lee_PMSchulden_04_14");	//So, what about it?
 		};
 	};
 	if(B_GetGreatestPetzCrime(self) != CRIME_NONE)
@@ -243,60 +243,60 @@ func void DIA_Lee_PETZMASTER_Info()
 	{
 		if(other.guild == GIL_NONE)
 		{
-			AI_Output(self,other,"DIA_Lee_PETZMASTER_04_00");	//Какого дьявола тебя позволили пустить сюда? (удивленно) Это ТЫ новичок, от которого одни проблемы?
+			AI_Output(self,other,"DIA_Lee_PETZMASTER_04_00");	//Who the devil let YOU in here - (surprised) - YOU are the new fellow who has been causing trouble?
 			Lee_FirstMetAsGuildless = TRUE;
 		}
 		else
 		{
 			AI_Output(self,other,"DIA_Lee_Hallo_04_00_add");	//Какого дьявола тебя позволили пустить сюда? (удивленно) Что ты делаешь здесь?
 		};
-		AI_Output(self,other,"DIA_Lee_PETZMASTER_04_01");	//Я слышал от Горна, что ты все еще жив. Но что ты придешь сюда... А, ладно...
+		AI_Output(self,other,"DIA_Lee_PETZMASTER_04_01");	//I had heard from Gorn that you were still alive, but that you would come here ... anyway ...
 	};
 	if(B_GetGreatestPetzCrime(self) == CRIME_MURDER)
 	{
-		AI_Output(self,other,"DIA_Lee_PETZMASTER_04_02");	//Хорошо, что ты все же пришел ко мне, пока твои дела не стали совсем паршивыми.
-		AI_Output(self,other,"DIA_Lee_PETZMASTER_04_03");	//Наемники - крутые парни, и фермеры здесь тоже могут постоять за себя, но ты не можешь просто так убивать людей.
+		AI_Output(self,other,"DIA_Lee_PETZMASTER_04_02");	//It is good that you have come to me before everything becomes even worse for you.
+		AI_Output(self,other,"DIA_Lee_PETZMASTER_04_03");	//The mercenaries are tough lads and the farmers here aren't exactly squeamish, but you can't just go around killing people.
 		Lee_Schulden = B_GetTotalPetzCounter(self) * 50 + 500;
 		if((PETZCOUNTER_Farm_Theft + PETZCOUNTER_Farm_Attack + PETZCOUNTER_Farm_Sheepkiller) > 0)
 		{
-			AI_Output(self,other,"DIA_Lee_PETZMASTER_04_04");	//Не говоря уже о других твоих преступлениях здесь.
+			AI_Output(self,other,"DIA_Lee_PETZMASTER_04_04");	//To say nothing of the other mischief you've done here.
 		};
-		AI_Output(self,other,"DIA_Lee_PETZMASTER_04_05");	//Я могу помочь тебе выбраться из этого дерьма.
-		AI_Output(self,other,"DIA_Lee_PETZMASTER_04_06");	//Это обойдется тебе в кругленькую сумму, впрочем. Онар жадный человек, и только если ОН закроет на все это глаза, вопрос можно будет считать улаженным.
+		AI_Output(self,other,"DIA_Lee_PETZMASTER_04_05");	//I can help you get out of this mess with a clean slate.
+		AI_Output(self,other,"DIA_Lee_PETZMASTER_04_06");	//It's gonna cost you, though. Onar is a greedy man, and only if HE turns a blind eye will the matter be forgotten.
 	}
 	else if(B_GetGreatestPetzCrime(self) == CRIME_THEFT)
 	{
-		AI_Output(self,other,"DIA_Lee_PETZMASTER_04_07");	//Хорошо, что ты пришел. Я слышал, что ты что-то украл.
+		AI_Output(self,other,"DIA_Lee_PETZMASTER_04_07");	//It's a good thing you've come. I have heard that you stole something here.
 		if(PETZCOUNTER_Farm_Attack > 0)
 		{
-			AI_Output(self,other,"DIA_Lee_PETZMASTER_04_08");	//И вышиб дух из нескольких фермеров.
+			AI_Output(self,other,"DIA_Lee_PETZMASTER_04_08");	//And knocked the farmers around.
 		};
 		if(PETZCOUNTER_Farm_Sheepkiller > 0)
 		{
-			AI_Output(self,other,"DIA_Lee_PETZMASTER_04_09");	//И убил несколько овец.
+			AI_Output(self,other,"DIA_Lee_PETZMASTER_04_09");	//AND killed a few sheep.
 		};
-		AI_Output(self,other,"DIA_Lee_PETZMASTER_04_10");	//Ты не можешь просто так творить подобное здесь. В таких случаях Онар настаивает, чтобы я наказывал преступников деньгами.
-		AI_Output(self,other,"DIA_Lee_PETZMASTER_04_11");	//Это означает: ты платишь, он набивает себе карман, но, по крайней мере, об этом деле можно будет забыть.
+		AI_Output(self,other,"DIA_Lee_PETZMASTER_04_10");	//You just can't pull that kind of thing around here. In such cases, Onar insists that I bring the culprit to account.
+		AI_Output(self,other,"DIA_Lee_PETZMASTER_04_11");	//That means: you pay, and he pockets the cash - but then at least the matter is forgotten.
 		Lee_Schulden = B_GetTotalPetzCounter(self) * 50;
 	}
 	else if(B_GetGreatestPetzCrime(self) == CRIME_ATTACK)
 	{
-		AI_Output(self,other,"DIA_Lee_PETZMASTER_04_12");	//Если ты обвиняешься в дуэли с наемником, это одно...
-		AI_Output(self,other,"DIA_Lee_PETZMASTER_04_13");	//Но если ты избил фермера, они сразу бегут к Онару. И он ожидает определенных действий от меня.
+		AI_Output(self,other,"DIA_Lee_PETZMASTER_04_12");	//If you get involved in a duel with the mercenaries, that's one thing ...
+		AI_Output(self,other,"DIA_Lee_PETZMASTER_04_13");	//But if you beat up a farmer, they run straight to Onar. And he expects me to do something.
 		if(PETZCOUNTER_Farm_Sheepkiller > 0)
 		{
-			AI_Output(self,other,"DIA_Lee_PETZMASTER_04_14");	//Не говоря уже о том, что он приходит в бешенство, когда кто-то убивает овцу.
+			AI_Output(self,other,"DIA_Lee_PETZMASTER_04_14");	//Not to mention that he isn't exactly thrilled when someone kills his sheep.
 		};
-		AI_Output(self,other,"DIA_Lee_PETZMASTER_04_15");	//Ты должен заплатить штраф. Твои деньги переходят в карман Онару, но это единственный способ решить проблему.
+		AI_Output(self,other,"DIA_Lee_PETZMASTER_04_15");	//You'll have to pay a penalty. Onar pockets the money himself as a rule - but it's the only way to settle the matter.
 		Lee_Schulden = B_GetTotalPetzCounter(self) * 50;
 	}
 	else if(B_GetGreatestPetzCrime(self) == CRIME_SHEEPKILLER)
 	{
-		AI_Output(self,other,"DIA_Lee_PETZMASTER_04_16");	//Онар ожидает от меня, что я буду защищать его ферму. Включая его овец.
-		AI_Output(self,other,"DIA_Lee_PETZMASTER_04_17");	//Тебе придется заплатить ему компенсацию!
+		AI_Output(self,other,"DIA_Lee_PETZMASTER_04_16");	//Onar expects me to protect his farm. And that includes his sheep.
+		AI_Output(self,other,"DIA_Lee_PETZMASTER_04_17");	//You will have to pay him compensation!
 		Lee_Schulden = 100;
 	};
-	AI_Output(other,self,"DIA_Lee_PETZMASTER_15_18");	//Сколько?
+	AI_Output(other,self,"DIA_Lee_PETZMASTER_15_18");	//How much?
 	if(Lee_Schulden > 1000)
 	{
 		Lee_Schulden = 1000;
@@ -331,11 +331,11 @@ func int DIA_Lee_Hallo_Condition()
 
 func void DIA_Lee_Hallo_Info()
 {
-	AI_Output(self,other,"DIA_Lee_Hallo_04_00");	//Какого дьявола тебя позволили пустить сюда? (удивленно) Что ты делаешь здесь? Я думал, ты мертв!
-	AI_Output(other,self,"DIA_Lee_Hallo_15_01");	//С чего ты так думал?
-	AI_Output(self,other,"DIA_Lee_Hallo_04_02");	//Горн сказал мне, что это ты разрушил Барьер.
-	AI_Output(other,self,"DIA_Lee_Hallo_15_03");	//Да, это действительно был я.
-	AI_Output(self,other,"DIA_Lee_Hallo_04_04");	//Никогда бы не подумал, что человек может выжить после всего этого. Что привело тебя сюда? Ты же здесь не просто так...
+	AI_Output(self,other,"DIA_Lee_Hallo_04_00");	//Who the devil let YOU in here - (surprised) - What are you doing here? I thought you were dead!
+	AI_Output(other,self,"DIA_Lee_Hallo_15_01");	//What makes you think that?
+	AI_Output(self,other,"DIA_Lee_Hallo_04_02");	//Gorn told me that it was you who brought down the Barrier.
+	AI_Output(other,self,"DIA_Lee_Hallo_15_03");	//Yes, that was me all right.
+	AI_Output(self,other,"DIA_Lee_Hallo_04_04");	//I never would have thought that a man could survive something like that. What brings you here? You aren't here without a reason ...
 	if(other.guild == GIL_NONE)
 	{
 		Lee_FirstMetAsGuildless = TRUE;
@@ -349,7 +349,7 @@ instance DIA_Lee_Paladine(C_Info)
 	nr = 2;
 	condition = DIA_Lee_Paladine_Condition;
 	information = DIA_Lee_Paladine_Info;
-	description = "Мне крайне необходимо поговорить с паладинами в городе.";
+	description = "I absolutely must talk to the paladins in town ...";
 };
 
 
@@ -363,14 +363,14 @@ func int DIA_Lee_Paladine_Condition()
 
 func void DIA_Lee_Paladine_Info()
 {
-	AI_Output(other,self,"DIA_Lee_Paladine_15_00");	//Мне крайне необходимо поговорить с паладинами в городе. Ты не мог бы помочь мне добраться до них?
-	AI_Output(self,other,"DIA_Lee_Paladine_04_01");	//(недоверчиво) Какие у тебя могут быть дела с паладинами?
-	AI_Output(other,self,"DIA_Lee_Paladine_15_02");	//Это долгая история...
-	AI_Output(self,other,"DIA_Lee_Paladine_04_03");	//У меня есть время.
-	AI_Output(other,self,"DIA_Lee_Paladine_15_04");	//(вздыхает) Ксардас дал мне задание. Он хочет, чтобы я заполучил мощный амулет, Глаз Инноса.
-	AI_Output(self,other,"DIA_Lee_Paladine_04_05");	//Значит, ты все еще в союзе с этим некромантом. Понятно. А этот амулет находится у паладинов, да?
-	AI_Output(other,self,"DIA_Lee_Paladine_15_06");	//Насколько я знаю, да.
-	AI_Output(self,other,"DIA_Lee_Paladine_04_07");	//Я могу помочь тебе добраться до паладинов. Но сначала ты должен стать одним из нас.
+	AI_Output(other,self,"DIA_Lee_Paladine_15_00");	//I absolutely must talk to the paladins in town. Can you help me get to them?
+	AI_Output(self,other,"DIA_Lee_Paladine_04_01");	//(distrustful) What's your business with the paladins?
+	AI_Output(other,self,"DIA_Lee_Paladine_15_02");	//That's a long story ...
+	AI_Output(self,other,"DIA_Lee_Paladine_04_03");	//I've got time.
+	AI_Output(other,self,"DIA_Lee_Paladine_15_04");	//(sighs) Xardas sent me on a mission. He wants me to obtain a powerful amulet, the Eye of Innos.
+	AI_Output(self,other,"DIA_Lee_Paladine_04_05");	//So you're still allied with that necromancer. I see. And the paladins have this amulet?
+	AI_Output(other,self,"DIA_Lee_Paladine_15_06");	//As far as I know - yes.
+	AI_Output(self,other,"DIA_Lee_Paladine_04_07");	//I can help you get to the paladins. But first you need to become one of us.
 };
 
 
@@ -380,7 +380,7 @@ instance DIA_Lee_PaladineHOW(C_Info)
 	nr = 3;
 	condition = DIA_Lee_PaladineHOW_Condition;
 	information = DIA_Lee_PaladineHOW_Info;
-	description = "Как ты можешь помочь мне добраться до паладинов?";
+	description = "How can you help me get to the paladins?";
 };
 
 
@@ -397,9 +397,9 @@ func int DIA_Lee_PaladineHOW_Condition()
 
 func void DIA_Lee_PaladineHOW_Info()
 {
-	AI_Output(other,self,"DIA_Lee_PaladineHOW_15_00");	//Как ты можешь помочь мне добраться до паладинов?
-	AI_Output(self,other,"DIA_Lee_PaladineHOW_04_01");	//Доверяй мне. У меня есть план. Я думаю, ты как раз подходишь для него...
-	AI_Output(self,other,"DIA_Lee_PaladineHOW_04_02");	//Я сведу тебя с паладинами, а ты окажешь мне услугу. Но сначала присоединись к нам!
+	AI_Output(other,self,"DIA_Lee_PaladineHOW_15_00");	//How can you help me get to the paladins?
+	AI_Output(self,other,"DIA_Lee_PaladineHOW_04_01");	//Trust me. I've got a plan. I think you're the right man for it ...
+	AI_Output(self,other,"DIA_Lee_PaladineHOW_04_02");	//I'll take you to the paladins and you'll do me a favor. But first, join us!
 };
 
 
@@ -409,7 +409,7 @@ instance DIA_Lee_LeesPlan(C_Info)
 	nr = 4;
 	condition = DIA_Lee_LeesPlan_Condition;
 	information = DIA_Lee_LeesPlan_Info;
-	description = "А чем ты здесь занимаешься?";
+	description = "What exactly are you doing here?";
 };
 
 
@@ -423,27 +423,27 @@ func int DIA_Lee_LeesPlan_Condition()
 
 func void DIA_Lee_LeesPlan_Info()
 {
-	AI_Output(other,self,"DIA_Lee_LeesPlan_15_00");	//А чем ты здесь занимаешься?
-	AI_Output(self,other,"DIA_Lee_LeesPlan_04_01");	//Это просто: я делаю все возможное, чтобы мы все смогли убраться с этого острова.
+	AI_Output(other,self,"DIA_Lee_LeesPlan_15_00");	//What exactly are you doing here?
+	AI_Output(self,other,"DIA_Lee_LeesPlan_04_01");	//Quite simple: I'm gonna see to it that we all get off this island.
 	if(MIS_Lee_Friedensangebot != LOG_SUCCESS)
 	{
-		AI_Output(self,other,"DIA_Lee_LeesPlan_04_02");	//Онар нанял нас для защиты его фермы, и именно этим мы и намерены заниматься.
-		AI_Output(self,other,"DIA_Lee_LeesPlan_04_03");	//Но наша награда - нечто большее, чем просто плата за работу. Помогая фермерам, мы отрезаем город от провизии.
-		AI_Output(self,other,"DIA_Lee_LeesPlan_04_04");	//А чем меньше паладины едят, тем скорее они прислушаются, когда, наконец, я сделаю им предложение о мире.
+		AI_Output(self,other,"DIA_Lee_LeesPlan_04_02");	//Onar hired us to defend his farm, and that's exactly what we're gonna do.
+		AI_Output(self,other,"DIA_Lee_LeesPlan_04_03");	//But our reward is more than just our pay. By helping the farmers, we cut the city off from its provisions.
+		AI_Output(self,other,"DIA_Lee_LeesPlan_04_04");	//And the less the paladins have to eat, the sooner they'll listen when I finally make them an offer of peace.
 		if((other.guild == GIL_MIL) || (other.guild == GIL_PAL))
 		{
-			AI_Output(self,other,"DIA_Lee_LeesPlan_04_05");	//Плохо только, что тебе пришлось присоединиться именно к ним.
+			AI_Output(self,other,"DIA_Lee_LeesPlan_04_05");	//Too bad that you had to join up with them of all people.
 		};
 		if(MIS_Lee_Friedensangebot == FALSE)
 		{
-			AI_Output(other,self,"DIA_Lee_LeesPlan_15_06");	//Что за предложение ты хочешь сделать?
+			AI_Output(other,self,"DIA_Lee_LeesPlan_15_06");	//What is your offer going to look like?
 			if((other.guild == GIL_NONE) || (other.guild == GIL_SLD))
 			{
-				AI_Output(self,other,"DIA_Lee_LeesPlan_04_07");	//Естественно, условием будет наше помилование и свободный путь на материк. Ты все узнаешь, когда придет время.
+				AI_Output(self,other,"DIA_Lee_LeesPlan_04_07");	//Essentially, it will be about our pardons and free passage to the mainland. You'll learn more when the time comes.
 			}
 			else
 			{
-				AI_Output(self,other,"DIA_Lee_LeesPlan_04_07_add");	//Естественно, условием будет наше помилование и свободный путь на материк.
+				AI_Output(self,other,"DIA_Lee_LeesPlan_04_07_add");	//Essentially, it will be about our pardons and free passage to the mainland.
 			};
 		};
 	};
@@ -456,7 +456,7 @@ instance DIA_Lee_WannaJoin(C_Info)
 	nr = 5;
 	condition = DIA_Lee_WannaJoin_Condition;
 	information = DIA_Lee_WannaJoin_Info;
-	description = "Я хочу присоединиться к вам!";
+	description = "I want to join you!";
 };
 
 
@@ -470,10 +470,10 @@ func int DIA_Lee_WannaJoin_Condition()
 
 func void DIA_Lee_WannaJoin_Info()
 {
-	AI_Output(other,self,"DIA_Lee_WannaJoin_15_00");	//Я хочу присоединиться к вам!
-	AI_Output(self,other,"DIA_Lee_WannaJoin_04_01");	//Я надеялся, что ты скажешь это! Нам здесь нужны каждые надежные руки.
-	AI_Output(self,other,"DIA_Lee_WannaJoin_04_02");	//От последних наемников, что я нанял, не было никакого толку, одни проблемы!
-	AI_Output(self,other,"DIA_Lee_WannaJoin_04_03");	//В принципе, ты можешь приступать прямо сейчас. Но, правда, есть парочка вопросов, которые нужно урегулировать, но, я думаю, это не будет проблемой...
+	AI_Output(other,self,"DIA_Lee_WannaJoin_15_00");	//I want to join you!
+	AI_Output(self,other,"DIA_Lee_WannaJoin_04_01");	//I'd hoped you'd say that! I can use every able man here.
+	AI_Output(self,other,"DIA_Lee_WannaJoin_04_02");	//The last mercenaries I accepted have done nothing but stir up trouble!
+	AI_Output(self,other,"DIA_Lee_WannaJoin_04_03");	//In principle, you can start right away. Well, first there's one or two things that we need to get straight, but it's no big deal ...
 };
 
 
@@ -483,7 +483,7 @@ instance DIA_Lee_ClearWhat(C_Info)
 	nr = 6;
 	condition = DIA_Lee_ClearWhat_Condition;
 	information = DIA_Lee_ClearWhat_Info;
-	description = "Что нужно 'урегулировать', прежде чем я смогу присоединиться к вам?";
+	description = "What do I have to 'get straight' before I can join you?";
 };
 
 
@@ -497,15 +497,15 @@ func int DIA_Lee_ClearWhat_Condition()
 
 func void DIA_Lee_ClearWhat_Info()
 {
-	AI_Output(other,self,"DIA_Lee_ClearWhat_15_00");	//Что нужно 'урегулировать', прежде чем я смогу присоединиться к вам?
-	AI_Output(self,other,"DIA_Lee_ClearWhat_04_01");	//Нас нанимает Онар, лендлорд. Ты можешь находиться на ферме только с его одобрения.
-	AI_Output(self,other,"DIA_Lee_ClearWhat_04_02");	//Также, дело еще в наших парнях. Я смогу принять тебя, только если большинство наемников согласится, что ты можешь присоединиться к нам.
-	AI_Output(self,other,"DIA_Lee_ClearWhat_04_03");	//Но не ходи к Онару, пока все не будет улажено. Он очень раздражительный тип...
+	AI_Output(other,self,"DIA_Lee_ClearWhat_15_00");	//What do I have to 'get straight' before I can join you?
+	AI_Output(self,other,"DIA_Lee_ClearWhat_04_01");	//Onar, the landowner, is the one who employs us. You can only stay on the farm with his approval.
+	AI_Output(self,other,"DIA_Lee_ClearWhat_04_02");	//And then there's the boys. I can only accept you if a majority of the mercenaries agree that you join us.
+	AI_Output(self,other,"DIA_Lee_ClearWhat_04_03");	//But don't go to Onar before everything is straightened out. He's a very impatient fellow...
 	SCKnowsSLDVotes = TRUE;
 	SLD_Aufnahme = LOG_RUNNING;
 	Log_CreateTopic(TOPIC_BecomeSLD,LOG_MISSION);
 	Log_SetTopicStatus(TOPIC_BecomeSLD,LOG_RUNNING);
-	B_LogEntry(TOPIC_BecomeSLD,"Чтобы быть принятым в ряды наемников, я должен получить одобрение Онара, после того, как заручусь одобрением наемников.");
+	B_LogEntry(TOPIC_BecomeSLD,"All I need now is Onar's approval.");
 };
 
 
@@ -536,7 +536,7 @@ func void DIA_Lee_OtherSLD_Info()
 	AI_Output(self,other,"DIA_Lee_OtherSLD_04_04");	//Он расскажет тебе обо всем, что тебе нужно знать.
 	Log_CreateTopic(TOPIC_BecomeSLD,LOG_MISSION);
 	Log_SetTopicStatus(TOPIC_BecomeSLD,LOG_RUNNING);
-	B_LogEntry(TOPIC_BecomeSLD,"Чтобы быть принятым в ряды наемников, я должен пройти испытание Торлофа и заслужить уважение остальных наемников.");
+	B_LogEntry(TOPIC_BecomeSLD,"All I need now is Onar's approval.");
 };
 
 
@@ -546,7 +546,7 @@ instance DIA_Addon_Lee_Ranger(C_Info)
 	nr = 2;
 	condition = DIA_Addon_Lee_Ranger_Condition;
 	information = DIA_Addon_Lee_Ranger_Info;
-	description = "Что ты знаешь о Кольце Воды?";
+	description = "What do you know about the 'Ring of Water'?";
 };
 
 
@@ -560,13 +560,13 @@ func int DIA_Addon_Lee_Ranger_Condition()
 
 func void DIA_Addon_Lee_Ranger_Info()
 {
-	AI_Output(other,self,"DIA_Addon_Lee_Ranger_15_00");	//Что ты знаешь о Кольце Воды?
-	AI_Output(self,other,"DIA_Addon_Lee_Ranger_04_01");	//(смеется) Я так и знал! Тебе просто необходимо всюду сунуть свой нос!
-	AI_Output(other,self,"DIA_Addon_Lee_Ranger_15_02");	//Ну давай, говори.
-	AI_Output(self,other,"DIA_Addon_Lee_Ranger_04_03");	//Сказать я могу немного. Я знаю, что это тайное общество существует и что управляют им маги Воды.
-	AI_Output(self,other,"DIA_Addon_Lee_Ranger_04_04");	//Я больше не связан соглашением с магами Воды, которое мы заключили с ними в те времена, когда еще стоял Барьер.
-	AI_Output(self,other,"DIA_Addon_Lee_Ranger_04_05");	//Конечно, если я могу чем-то им помочь, я это делаю. Но большую часть времени я занят своими делами. Ни на что другое времени не остается.
-	AI_Output(self,other,"DIA_Addon_Lee_Ranger_04_06");	//Если ты хочешь узнать об этом обществе больше, поговори с Кордом. Насколько я знаю, он один из них.
+	AI_Output(other,self,"DIA_Addon_Lee_Ranger_15_00");	//What do you know about the 'Ring of Water'?
+	AI_Output(self,other,"DIA_Addon_Lee_Ranger_04_01");	//(laughs) I might have known. You just have to mingle in everything, don't you?
+	AI_Output(other,self,"DIA_Addon_Lee_Ranger_15_02");	//Come on, tell me.
+	AI_Output(self,other,"DIA_Addon_Lee_Ranger_04_03");	//I'm only marginally involved in this. I know that this secret guild exists here and that the Water Mages are behind it.
+	AI_Output(self,other,"DIA_Addon_Lee_Ranger_04_04");	//Since the fall of the Barrier, I am no longer bound to the agreement that I came to with the Water Mages back then.
+	AI_Output(self,other,"DIA_Addon_Lee_Ranger_04_05");	//Of course, I still help when I can. But most of the time, I have my own problems and barely any time for other things.
+	AI_Output(self,other,"DIA_Addon_Lee_Ranger_04_06");	//If you want to know more about it, you should probably talk to Cord. He's one of them, as far as I know.
 	SC_KnowsCordAsRangerFromLee = TRUE;
 };
 
@@ -582,7 +582,7 @@ instance DIA_Lee_JoinNOW(C_Info)
 	condition = DIA_Lee_JoinNOW_Condition;
 	information = DIA_Lee_JoinNOW_Info;
 	permanent = TRUE;
-	description = "Я готов присоединиться к вам!";
+	description = "I'm ready to join you!";
 };
 
 
@@ -596,32 +596,32 @@ func int DIA_Lee_JoinNOW_Condition()
 
 func void DIA_Lee_JoinNOW_Info()
 {
-	AI_Output(other,self,"DIA_Lee_JoinNOW_15_00");	//Я готов присоединиться к вам!
+	AI_Output(other,self,"DIA_Lee_JoinNOW_15_00");	//I'm ready to join you!
 	if(Lee_ProbeOK == FALSE)
 	{
 		if((MIS_Torlof_HolPachtVonSekob != LOG_SUCCESS) && (MIS_Torlof_BengarMilizKlatschen != LOG_SUCCESS))
 		{
-			AI_Output(self,other,"DIA_Lee_JoinNOW_04_01");	//Сначала ты должен пройти испытание Торлофа.
+			AI_Output(self,other,"DIA_Lee_JoinNOW_04_01");	//Not before you have passed Torlof's test.
 		}
 		else
 		{
-			AI_Output(self,other,"DIA_Lee_JoinNOW_04_02");	//Так ты прошел испытание Торлофа?
-			AI_Output(other,self,"DIA_Lee_JoinNOW_15_03");	//Да.
-			AI_Output(self,other,"DIA_Lee_JoinNOW_04_04");	//Это хорошо.
+			AI_Output(self,other,"DIA_Lee_JoinNOW_04_02");	//Then you've passed Torlof's test?
+			AI_Output(other,self,"DIA_Lee_JoinNOW_15_03");	//Yes.
+			AI_Output(self,other,"DIA_Lee_JoinNOW_04_04");	//That's good.
 			Lee_ProbeOK = TRUE;
 		};
 	};
 	if((Lee_ProbeOK == TRUE) && (Lee_StimmenOK == FALSE))
 	{
-		AI_Output(self,other,"DIA_Lee_JoinNOW_04_05");	//А что говорят другие наемники?
+		AI_Output(self,other,"DIA_Lee_JoinNOW_04_05");	//What do the other mercenaries say?
 		if(Torlof_GenugStimmen == FALSE)
 		{
-			AI_Output(other,self,"DIA_Lee_JoinNOW_15_06");	//Я не уверен, достаточно ли наемников на моей стороне.
-			AI_Output(self,other,"DIA_Lee_JoinNOW_04_07");	//Тогда поговори с Торлофом, он знает обо всем, о чем говорят на этой ферме.
+			AI_Output(other,self,"DIA_Lee_JoinNOW_15_06");	//I'm not quite sure whether enough of them are on my side.
+			AI_Output(self,other,"DIA_Lee_JoinNOW_04_07");	//Then talk to Torlof, he knows just about everything that's being said here on the farm.
 		}
 		else
 		{
-			AI_Output(other,self,"DIA_Lee_JoinNOW_15_08");	//Большинство из них на моей стороне.
+			AI_Output(other,self,"DIA_Lee_JoinNOW_15_08");	//Most of them are on my side.
 			Lee_StimmenOK = TRUE;
 		};
 	};
@@ -629,21 +629,21 @@ func void DIA_Lee_JoinNOW_Info()
 	{
 		if(Onar_Approved == FALSE)
 		{
-			AI_Output(self,other,"DIA_Lee_JoinNOW_04_09");	//Хорошо, тогда иди прямо к Онару. Я уже переговорил с ним.
-			AI_Output(self,other,"DIA_Lee_JoinNOW_04_10");	//Но ты должен договориться о своем жаловании сам.
+			AI_Output(self,other,"DIA_Lee_JoinNOW_04_09");	//Good, then go see Onar now. I've already talked with him.
+			AI_Output(self,other,"DIA_Lee_JoinNOW_04_10");	//But you'll have to negotiate your pay yourself.
 			if(Lee_SendToOnar == FALSE)
 			{
-				B_LogEntry(TOPIC_BecomeSLD,"Все, что мне нужно теперь - это одобрение Онара.");
+				B_LogEntry(TOPIC_BecomeSLD,"All I need now is Onar's approval.");
 				Lee_SendToOnar = TRUE;
 			};
 		}
 		else
 		{
-			AI_Output(self,other,"DIA_Lee_JoinNOW_04_11");	//Ты беседовал с Онаром?
-			AI_Output(other,self,"DIA_Lee_JoinNOW_15_12");	//Он согласился.
+			AI_Output(self,other,"DIA_Lee_JoinNOW_04_11");	//Have you seen Onar?
+			AI_Output(other,self,"DIA_Lee_JoinNOW_15_12");	//He agrees.
 			Lee_OnarOK = TRUE;
-			AI_Output(self,other,"DIA_Lee_JoinNOW_04_13");	//Тогда добро пожаловать в наши ряды, приятель!
-			AI_Output(self,other,"DIA_Lee_JoinNOW_04_14");	//Вот, возьми для начала эти доспехи!
+			AI_Output(self,other,"DIA_Lee_JoinNOW_04_13");	//Welcome aboard, lad!
+			AI_Output(self,other,"DIA_Lee_JoinNOW_04_14");	//Here, take some decent armor first!
 			B_SetGuild(hero,GIL_SLD);
 			B_GiveArmor(ITAR_SLD_L);
 			Snd_Play("LEVELUP");
@@ -653,14 +653,14 @@ func void DIA_Lee_JoinNOW_Info()
 			SLD_Aufnahme = LOG_SUCCESS;
 			MIL_Aufnahme = LOG_OBSOLETE;
 			B_GivePlayerXP(XP_BecomeMercenary);
-			AI_Output(self,other,"DIA_Lee_JoinNOW_04_15");	//Я рад, что ты с нами.
+			AI_Output(self,other,"DIA_Lee_JoinNOW_04_15");	//I'm glad to have you with us.
 			if(MIS_Lee_Friedensangebot == FALSE)
 			{
-				AI_Output(self,other,"DIA_Lee_JoinNOW_04_16");	//У меня уже есть первое поручение для тебя.
-				AI_Output(self,other,"DIA_Lee_JoinNOW_04_17");	//Оно имеет отношение к паладинам. Пришло время тебе увидеться с ними.
+				AI_Output(self,other,"DIA_Lee_JoinNOW_04_16");	//I already have your first assignment.
+				AI_Output(self,other,"DIA_Lee_JoinNOW_04_17");	//It has to do with the paladins. It's time you went to see them.
 				if(Npc_KnowsInfo(other,DIA_Lee_Paladine))
 				{
-					AI_Output(self,other,"DIA_Lee_JoinNOW_04_18");	//Ты все равно хотел туда идти.
+					AI_Output(self,other,"DIA_Lee_JoinNOW_04_18");	//You wanted to go there anyway.
 				};
 			};
 			if(MIS_Addon_Daron_GetStatue == LOG_RUNNING)
@@ -718,7 +718,7 @@ instance DIA_Lee_ToHagen(C_Info)
 	nr = 4;
 	condition = DIA_Lee_ToHagen_Condition;
 	information = DIA_Lee_ToHagen_Info;
-	description = "И как мне теперь добраться до паладинов?";
+	description = "And how can I get to the paladins now?";
 };
 
 
@@ -736,22 +736,22 @@ func int DIA_Lee_ToHagen_Condition()
 
 func void DIA_Lee_ToHagen_Info()
 {
-	AI_Output(other,self,"DIA_Lee_ToHagen_15_00");	//И как мне теперь добраться до паладинов?
-	AI_Output(self,other,"DIA_Lee_ToHagen_04_01");	//Очень просто. Ты отнесешь им наше предложение о мире.
+	AI_Output(other,self,"DIA_Lee_ToHagen_15_00");	//And how can I get to the paladins now?
+	AI_Output(self,other,"DIA_Lee_ToHagen_04_01");	//Very simple. You'll take our peace offering to them.
 	if(!Npc_KnowsInfo(other,DIA_Lee_LeesPlan))
 	{
-		AI_Output(other,self,"DIA_Lee_LeesPlan_15_06");	//Что за предложение ты хочешь сделать?
+		AI_Output(other,self,"DIA_Lee_LeesPlan_15_06");	//What is your offer going to look like?
 	};
-	AI_Output(self,other,"DIA_Lee_ToHagen_04_02");	//Я знаю лорда Хагена, командующего паладинов, со времен моей службы в королевской армии.
-	AI_Output(self,other,"DIA_Lee_ToHagen_04_03");	//Я знаю, о чем он думает - у него недостаточно людей. Он примет это предложение. По крайней мере, он выслушает тебя.
-	AI_Output(self,other,"DIA_Lee_ToHagen_04_04");	//Я написал ему письмо - держи.
+	AI_Output(self,other,"DIA_Lee_ToHagen_04_02");	//I know Lord Hagen, the commander of the paladins, from my time in the royal army.
+	AI_Output(self,other,"DIA_Lee_ToHagen_04_03");	//I know how he thinks - he doesn't have enough men. He'll accept the offer. At least he'll listen to you.
+	AI_Output(self,other,"DIA_Lee_ToHagen_04_04");	//I've written a letter - here.
 	B_GiveInvItems(self,other,ItWr_Passage_MIS,1);
-	AI_Output(self,other,"DIA_Lee_ToHagen_04_05");	//В любом случае, это должно тебе позволить получить аудиенцию у командующего паладинов.
+	AI_Output(self,other,"DIA_Lee_ToHagen_04_05");	//In any case, that should get you admitted to see the leader of the paladins.
 	Player_KnowsLordHagen = TRUE;
 	MIS_Lee_Friedensangebot = LOG_RUNNING;
 	Log_CreateTopic(TOPIC_Frieden,LOG_MISSION);
 	Log_SetTopicStatus(TOPIC_Frieden,LOG_RUNNING);
-	B_LogEntry(TOPIC_Frieden,"Ли отправляет меня к лорду Хагену с предложением мира. Так я могу добиться аудиенции у паладинов.");
+	B_LogEntry(TOPIC_Frieden,"Lee's sending me to take an offer of peace to Lord Hagen. That way I can get to the paladins.");
 };
 
 
@@ -761,7 +761,7 @@ instance DIA_Lee_AngebotSuccess(C_Info)
 	nr = 1;
 	condition = DIA_Lee_AngebotSuccess_Condition;
 	information = DIA_Lee_AngebotSuccess_Info;
-	description = "Я отнес лорду Хагену твое предложение о мире.";
+	description = "I brought Lord Hagen your peace offering.";
 };
 
 
@@ -775,13 +775,13 @@ func int DIA_Lee_AngebotSuccess_Condition()
 
 func void DIA_Lee_AngebotSuccess_Info()
 {
-	AI_Output(other,self,"DIA_Lee_AngebotSuccess_15_00");	//Я отнес лорду Хагену твое предложение о мире.
-	AI_Output(self,other,"DIA_Lee_AngebotSuccess_04_01");	//Что он сказал?
-	AI_Output(other,self,"DIA_Lee_AngebotSuccess_15_02");	//Он сказал, что он готов даровать помилование тебе, но не твоим людям.
-	AI_Output(self,other,"DIA_Lee_AngebotSuccess_04_03");	//Вот упрямый дурак. Большинство людей в КОРОЛЕВСКОЙ армии большие головорезы, чем мои парни.
-	AI_Output(other,self,"DIA_Lee_AngebotSuccess_15_04");	//Что ты собираешься делать теперь?
-	AI_Output(self,other,"DIA_Lee_AngebotSuccess_04_05");	//Я должен найти другой способ вытащить нас отсюда. Если понадобится, мы захватим корабль. Мне нужно подумать об этом.
-	AI_Output(self,other,"DIA_Lee_AngebotSuccess_04_06");	//Вытащить свою голову из петли и бросить моих людей - это даже не обсуждается.
+	AI_Output(other,self,"DIA_Lee_AngebotSuccess_15_00");	//I brought Lord Hagen your peace offering.
+	AI_Output(self,other,"DIA_Lee_AngebotSuccess_04_01");	//What did he say?
+	AI_Output(other,self,"DIA_Lee_AngebotSuccess_15_02");	//He said we would grant absolution to you, but not to your people.
+	AI_Output(self,other,"DIA_Lee_AngebotSuccess_04_03");	//That stubborn fool. Most of the men in the KING's army are bigger cut-throats than my men.
+	AI_Output(other,self,"DIA_Lee_AngebotSuccess_15_04");	//What are you going to do now?
+	AI_Output(self,other,"DIA_Lee_AngebotSuccess_04_05");	//I'll have to find another way to get us out of here. If need be, we'll capture the ship. I'll have to think about it.
+	AI_Output(self,other,"DIA_Lee_AngebotSuccess_04_06");	//Pulling my own head out of the noose and abandoning my men is out of the question.
 	MIS_Lee_Friedensangebot = LOG_SUCCESS;
 	B_CheckLog();
 };
@@ -793,7 +793,7 @@ instance DIA_Lee_Background(C_Info)
 	nr = 1;
 	condition = DIA_Lee_Background_Condition;
 	information = DIA_Lee_Background_Info;
-	description = "Почему ты так рвешься на материк?";
+	description = "Why do you want to go to the mainland so badly?";
 };
 
 
@@ -807,14 +807,14 @@ func int DIA_Lee_Background_Condition()
 
 func void DIA_Lee_Background_Info()
 {
-	AI_Output(other,self,"DIA_Lee_Add_15_10");	//Почему ты так рвешься на материк?
-	AI_Output(self,other,"DIA_Lee_Add_04_11");	//Как ты знаешь, я был генералом в армии короля.
-	AI_Output(self,other,"DIA_Lee_Add_04_12");	//Но его лизоблюды предали меня, потому что я знал кое-что, чего не должен был знать.
-	AI_Output(self,other,"DIA_Lee_Add_04_13");	//Они засунули меня в эту колонию, и король позволил это.
-	AI_Output(self,other,"DIA_Lee_Add_04_14");	//У меня было много свободного времени, чтобы все обдумать.
-	AI_Output(self,other,"DIA_Lee_Add_04_15");	//Я должен отомстить.
-	AI_Output(other,self,"DIA_Lee_Add_15_16");	//(изумленно) Королю?
-	AI_Output(self,other,"DIA_Lee_Add_04_17");	//(решительно) Королю! И его прихвостням. Они все горько пожалеют о том, что сделали со мной...
+	AI_Output(other,self,"DIA_Lee_Add_15_10");	//Why do you want to go to the mainland so badly?
+	AI_Output(self,other,"DIA_Lee_Add_04_11");	//As you know, I served the King as a general.
+	AI_Output(self,other,"DIA_Lee_Add_04_12");	//But his sycophants betrayed me, because I knew something I shouldn't have known.
+	AI_Output(self,other,"DIA_Lee_Add_04_13");	//They tossed me into the mining colony, and the King allowed it.
+	AI_Output(self,other,"DIA_Lee_Add_04_14");	//I've had a lot of time to think about it.
+	AI_Output(self,other,"DIA_Lee_Add_04_15");	//I shall avenge myself.
+	AI_Output(other,self,"DIA_Lee_Add_15_16");	//(astonished) On the King?
+	AI_Output(self,other,"DIA_Lee_Add_04_17");	//(determined) On the King! And on all his sycophants. They will all bitterly regret what they did to me ...
 };
 
 
@@ -824,7 +824,7 @@ instance DIA_Lee_RescueGorn(C_Info)
 	nr = 2;
 	condition = DIA_Lee_RescueGorn_Condition;
 	information = DIA_Lee_RescueGorn_Info;
-	description = "Я собираюсь отправиться в Долину Рудников.";
+	description = "I'm going to head for the Valley of Mines.";
 };
 
 
@@ -838,12 +838,12 @@ func int DIA_Lee_RescueGorn_Condition()
 
 func void DIA_Lee_RescueGorn_Info()
 {
-	AI_Output(other,self,"DIA_Lee_RescueGorn_15_00");	//Я собираюсь отправиться в Долину Рудников.
-	AI_Output(self,other,"DIA_Lee_RescueGorn_04_01");	//Я и не надеялся, что ты долго задержишься на этой ферме.
+	AI_Output(other,self,"DIA_Lee_RescueGorn_15_00");	//I'm going to head for the Valley of Mines.
+	AI_Output(self,other,"DIA_Lee_RescueGorn_04_01");	//I didn't think you would stay on the farms for long.
 	if(MIS_RescueGorn != LOG_SUCCESS)
 	{
-		AI_Output(self,other,"DIA_Lee_RescueGorn_04_02");	//Если ты возвращаешься в колонию, поищи там Горна. Паладины держат его там за решеткой.
-		AI_Output(self,other,"DIA_Lee_RescueGorn_04_03");	//Горн хороший человек, и он бы очень пригодился мне здесь, так что если у тебя появится шанс освободить парня, не упускай его.
+		AI_Output(self,other,"DIA_Lee_RescueGorn_04_02");	//If you go back to the colony, keep an eye out for Gorn. The paladins are holding him prisoner there.
+		AI_Output(self,other,"DIA_Lee_RescueGorn_04_03");	//Gorn is a good man and I could really use him here, so if you get a chance to free him, take it.
 		KnowsAboutGorn = TRUE;
 	};
 };
@@ -855,7 +855,7 @@ instance DIA_Lee_Success(C_Info)
 	nr = 2;
 	condition = DIA_Lee_Success_Condition;
 	information = DIA_Lee_Success_Info;
-	description = "Я освободил Горна.";
+	description = "I have freed Gorn.";
 };
 
 
@@ -869,25 +869,25 @@ func int DIA_Lee_Success_Condition()
 
 func void DIA_Lee_Success_Info()
 {
-	AI_Output(other,self,"DIA_Lee_Success_15_00");	//Я освободил Горна.
+	AI_Output(other,self,"DIA_Lee_Success_15_00");	//I have freed Gorn.
 	if(Kapitel >= 3)
 	{
-		AI_Output(self,other,"DIA_Lee_Success_04_01");	//Да, он уже рассказал мне об этом. Отлично сработано.
+		AI_Output(self,other,"DIA_Lee_Success_04_01");	//Yes, he already told me. Good work.
 	}
 	else
 	{
-		AI_Output(self,other,"DIA_Lee_AnyNews_04_02");	//Отличная работа.
+		AI_Output(self,other,"DIA_Lee_AnyNews_04_02");	//Good work.
 	};
-	AI_Output(self,other,"DIA_Lee_Success_04_02");	//Он стоит больше, чем Сильвио и все его парни вместе взятые.
+	AI_Output(self,other,"DIA_Lee_Success_04_02");	//He's worth more than Sylvio and his boys put together.
 	B_GivePlayerXP(XP_AmbientKap5);
 };
 
 
 func void B_Lee_AboutGorn()
 {
-	AI_Output(self,other,"DIA_Lee_AboutGorn_Yes_04_01");	//Его поймали паладины и отправили назад, в Долину Рудников, с конвоем каторжников.
-	AI_Output(self,other,"DIA_Lee_AboutGorn_Yes_04_02");	//Если бы дорога в Долину Рудников не кишела паладинами и орками, я бы уже отправил пару своих парней, чтобы освободить его.
-	AI_Output(self,other,"DIA_Lee_AboutGorn_Yes_04_03");	//Но сейчас это абсолютно неосуществимо. Бедняга.
+	AI_Output(self,other,"DIA_Lee_AboutGorn_Yes_04_01");	//He got caught by the paladins and was sent back to the Valley of Mines with a penal convoy.
+	AI_Output(self,other,"DIA_Lee_AboutGorn_Yes_04_02");	//If the road to the Valley of Mines weren't plastered with paladins and orcs, I'd have sent a couple of the boys already to free him.
+	AI_Output(self,other,"DIA_Lee_AboutGorn_Yes_04_03");	//But the way things are, there's no point. Poor devil.
 	KnowsAboutGorn = TRUE;
 };
 
@@ -897,7 +897,7 @@ instance DIA_Lee_AboutGorn(C_Info)
 	nr = 5;
 	condition = DIA_Lee_AboutGorn_Condition;
 	information = DIA_Lee_AboutGorn_Info;
-	description = "Горн сказал тебе обо мне? Что произошло с ним?";
+	description = "Gorn told you about me? What happened to him?";
 };
 
 
@@ -911,24 +911,24 @@ func int DIA_Lee_AboutGorn_Condition()
 
 func void DIA_Lee_AboutGorn_Info()
 {
-	AI_Output(other,self,"DIA_Lee_AboutGorn_15_00");	//Горн сказал тебе обо мне? Что произошло с ним?
-	AI_Output(self,other,"DIA_Lee_AboutGorn_04_01");	//Ты ведь помнишь его, да?
+	AI_Output(other,self,"DIA_Lee_AboutGorn_15_00");	//Gorn told you about me? What happened to him?
+	AI_Output(self,other,"DIA_Lee_AboutGorn_04_01");	//You remember him, don't you?
 	Info_ClearChoices(DIA_Lee_AboutGorn);
-	Info_AddChoice(DIA_Lee_AboutGorn,"Дай попытаюсь вспомнить...",DIA_Lee_AboutGorn_Who);
-	Info_AddChoice(DIA_Lee_AboutGorn,"Конечно.",DIA_Lee_AboutGorn_Yes);
+	Info_AddChoice(DIA_Lee_AboutGorn,"Let me think ...",DIA_Lee_AboutGorn_Who);
+	Info_AddChoice(DIA_Lee_AboutGorn,"Sure.",DIA_Lee_AboutGorn_Yes);
 };
 
 func void DIA_Lee_AboutGorn_Yes()
 {
-	AI_Output(other,self,"DIA_Lee_AboutGorn_Yes_15_00");	//Конечно.
+	AI_Output(other,self,"DIA_Lee_AboutGorn_Yes_15_00");	//Sure.
 	B_Lee_AboutGorn();
 	Info_ClearChoices(DIA_Lee_AboutGorn);
 };
 
 func void DIA_Lee_AboutGorn_Who()
 {
-	AI_Output(other,self,"DIA_Lee_AboutGorn_Who_15_00");	//Дай попытаюсь вспомнить...
-	AI_Output(self,other,"DIA_Lee_AboutGorn_Who_04_01");	//Большой, черноволосый, плохой парень с большим топором, он отбил нашу шахту с твоей помощью. Это было в колонии.
+	AI_Output(other,self,"DIA_Lee_AboutGorn_Who_15_00");	//Let me think ...
+	AI_Output(self,other,"DIA_Lee_AboutGorn_Who_04_01");	//Big, dark, bad, with a big axe - he reconquered our ore mine with you back in the colony.
 	DIA_Common_Yeah();
 	B_Lee_AboutGorn();
 	Info_ClearChoices(DIA_Lee_AboutGorn);
@@ -941,7 +941,7 @@ instance DIA_Lee_WegenBullco(C_Info)
 	nr = 6;
 	condition = DIA_Lee_WegenBullco_Condition;
 	information = DIA_Lee_WegenBullco_Info;
-	description = "У Онара теперь на несколько овец меньше благодаря Буллко...";
+	description = "Onar now has a few sheep less thanks to Bullco ...";
 };
 
 
@@ -955,13 +955,13 @@ func int DIA_Lee_WegenBullco_Condition()
 
 func void DIA_Lee_WegenBullco_Info()
 {
-	AI_Output(other,self,"DIA_Lee_Add_15_00");	//У Онара теперь на несколько овец меньше благодаря Буллко...
-	AI_Output(self,other,"DIA_Lee_Add_04_01");	//Ох, не приставай ко мне с такой чепухой! У меня и без этого проблем хватает.
+	AI_Output(other,self,"DIA_Lee_Add_15_00");	//Onar now has a few sheep less thanks to Bullco ...
+	AI_Output(self,other,"DIA_Lee_Add_04_01");	//Oh, leave me alone with that shit! I have enough trouble as it is.
 	if((Bullco_scharf == TRUE) && !Npc_IsDead(Bullco) && (MIS_ReadyforChapter4 == FALSE) && (SLD_Bullco_Defeated == FALSE))
 	{
-		AI_Output(other,self,"DIA_Lee_Add_15_02");	//У меня тоже. Буллко, похоже, видит проблему во мне. Он хочет, чтобы я покинул ферму...
-		AI_Output(self,other,"DIA_Lee_Add_04_03");	//Да, и что? Постой за себя.
-		AI_Output(self,other,"DIA_Lee_Add_04_04");	//Ты можешь сказать ему, что он должен вести себя сдержаннее, или я вычту пропавших овец из его жалования...
+		AI_Output(other,self,"DIA_Lee_Add_15_02");	//Me too. Bullco seems to have a problem with me. He wants me to leave the farm ...
+		AI_Output(self,other,"DIA_Lee_Add_04_03");	//Yes, and? Assert yourself.
+		AI_Output(self,other,"DIA_Lee_Add_04_04");	//You can tell him he should restrain himself, otherwise I'll deduct the lost sheep from his pay ...
 	};
 };
 
@@ -972,7 +972,7 @@ instance DIA_Lee_Report(C_Info)
 	nr = 3;
 	condition = DIA_Lee_Report_Condition;
 	information = DIA_Lee_Report_Info;
-	description = "Я пришел из Долины Рудников. Замок, находящийся там, был атакован драконами!";
+	description = "I've come from the Valley of Mines ...";
 };
 
 
@@ -986,23 +986,23 @@ func int DIA_Lee_Report_Condition()
 
 func void DIA_Lee_Report_Info()
 {
-	AI_Output(other,self,"DIA_Lee_Add_15_18");	//Я пришел из Долины Рудников. Замок, находящийся там, был атакован драконами!
-	AI_Output(self,other,"DIA_Lee_Add_04_19");	//Так это правда! Ларес говорил, что в городе циркулируют слухи о драконах... Я не поверил в это...
-	AI_Output(self,other,"DIA_Lee_Add_04_20");	//А что насчет паладинов?
-	AI_Output(other,self,"DIA_Lee_Add_15_21");	//Они понесли большие потери.
+	AI_Output(other,self,"DIA_Lee_Add_15_18");	//I've come from the Valley of Mines. The castle there was attacked by dragons!
+	AI_Output(self,other,"DIA_Lee_Add_04_19");	//So it's true! Lares said that rumors about dragons are circulating through the city ... I didn't believe it ...
+	AI_Output(self,other,"DIA_Lee_Add_04_20");	//What about the paladins?
+	AI_Output(other,self,"DIA_Lee_Add_15_21");	//They've been thoroughly decimated.
 	if(MIS_Lee_Friedensangebot == LOG_SUCCESS)
 	{
-		AI_Output(self,other,"DIA_Lee_Add_04_22");	//Хорошо! Может теперь лорд Хаген более взвешенно подумает о моем предложении...
+		AI_Output(self,other,"DIA_Lee_Add_04_22");	//Good! Maybe now Lord Hagen will think again about my offer...
 	}
 	else
 	{
-		AI_Output(self,other,"DIA_Lee_Add_04_24");	//Хорошо! Может, это заставит лорда Хагена отправиться со своими людьми в Долину Рудников...
+		AI_Output(self,other,"DIA_Lee_Add_04_24");	//Good! Maybe that will make Lord Hagen move to the Valley of Mines with his men...
 		if(other.guild != GIL_PAL)
 		{
-			AI_Output(self,other,"DIA_Lee_Add_04_25");	//Чем меньше паладинов останется здесь, тем лучше.
+			AI_Output(self,other,"DIA_Lee_Add_04_25");	//The fewer paladins stay here, the better.
 		};
 	};
-	AI_Output(self,other,"DIA_Lee_Add_04_23");	//А если нет... (жестко) Тогда мы найдем другой способ вырваться отсюда...
+	AI_Output(self,other,"DIA_Lee_Add_04_23");	//And if not... (hard) Then we'll find another way to get out of here...
 };
 
 
@@ -1015,7 +1015,7 @@ instance DIA_Lee_ArmorM(C_Info)
 	condition = DIA_Lee_ArmorM_Condition;
 	information = DIA_Lee_ArmorM_Info;
 	permanent = TRUE;
-	description = "А как насчет доспехов получше?";
+	description = "What about some better armor?";
 };
 
 
@@ -1032,14 +1032,14 @@ func void DIA_Lee_ArmorM_Info()
 	DIA_Common_WhatAboutBetterArmor();
 	if((MIS_Torlof_BengarMilizKlatschen == LOG_SUCCESS) && (MIS_Torlof_HolPachtVonSekob == LOG_SUCCESS))
 	{
-		AI_Output(self,other,"DIA_Lee_ArmorM_04_01");	//Ты выполнил задание.
-		AI_Output(self,other,"DIA_Lee_ArmorM_04_02");	//У меня есть достойные доспехи для тебя. Конечно, если ты кредитоспособен.
+		AI_Output(self,other,"DIA_Lee_ArmorM_04_01");	//You fulfilled your assignment.
+		AI_Output(self,other,"DIA_Lee_ArmorM_04_02");	//I have some better armor for you here. That is, if you have the wherewithal.
 		Lee_Give_SLD_M = TRUE;
 	}
 	else
 	{
-		AI_Output(self,other,"DIA_Lee_ArmorM_04_03");	//Торлоф получил задание от Онара, которое должно было быть выполнено уже давным-давно.
-		AI_Output(self,other,"DIA_Lee_ArmorM_04_04");	//Сначала реши этот вопрос, а затем мы поговорим о достойных доспехах!
+		AI_Output(self,other,"DIA_Lee_ArmorM_04_03");	//Torlof has an assignment from Onar that should have been taken care of some time ago.
+		AI_Output(self,other,"DIA_Lee_ArmorM_04_04");	//Take care of that first - then we'll talk about better armor!
 	};
 };
 
@@ -1068,13 +1068,13 @@ func void DIA_Lee_BuyArmorM_Info()
 	DIA_Common_GiveMeThatArmor();
 	if(B_GiveInvItems(other,self,ItMi_Gold,VALUE_ITAR_SLD_M))
 	{
-		AI_Output(self,other,"DIA_Lee_BuyArmorM_04_01");	//Держи. Это очень хорошие доспехи.
+		AI_Output(self,other,"DIA_Lee_BuyArmorM_04_01");	//Here you go. Some good armor.
 		B_GiveArmor(ITAR_SLD_M);
 		Lee_SldMGiven = TRUE;
 	}
 	else
 	{
-		AI_Output(self,other,"DIA_Lee_BuyArmorM_04_02");	//Но это не подарок! Сначала я хочу увидеть золото!
+		AI_Output(self,other,"DIA_Lee_BuyArmorM_04_02");	//But it isn't a gift! First I want to see some gold!
 	};
 };
 
@@ -1085,7 +1085,7 @@ instance DIA_Lee_ArmorH(C_Info)
 	nr = 3;
 	condition = DIA_Lee_ArmorH_Condition;
 	information = DIA_Lee_ArmorH_Info;
-	description = "У тебя есть доспехи получше для меня?";
+	description = "Do you have better armor for me?";
 };
 
 
@@ -1099,8 +1099,8 @@ func int DIA_Lee_ArmorH_Condition()
 
 func void DIA_Lee_ArmorH_Info()
 {
-	AI_Output(other,self,"DIA_Lee_ArmorH_15_00");	//У тебя есть доспехи получше для меня?
-	AI_Output(self,other,"DIA_Lee_ArmorH_04_01");	//Конечно.
+	AI_Output(other,self,"DIA_Lee_ArmorH_15_00");	//Do you have better armor for me?
+	AI_Output(self,other,"DIA_Lee_ArmorH_04_01");	//I sure do.
 };
 
 
@@ -1125,16 +1125,16 @@ func int DIA_Lee_BuyArmorH_Condition()
 
 func void DIA_Lee_BuyArmorH_Info()
 {
-	AI_Output(other,self,"DIA_Lee_BuyArmorH_15_00");	//Дай мне тяжелые доспехи.
+	AI_Output(other,self,"DIA_Lee_BuyArmorH_15_00");	//Give me the heavy armor.
 	if(B_GiveInvItems(other,self,ItMi_Gold,VALUE_ITAR_SLD_H))
 	{
-		AI_Output(self,other,"DIA_Lee_BuyArmorH_04_01");	//Держи. Это очень хорошие доспехи. Я сам такие ношу.
+		AI_Output(self,other,"DIA_Lee_BuyArmorH_04_01");	//Here. Very good armor. It's the same that I wear.
 		B_GiveArmor(ITAR_SLD_H);
 		Lee_SldHGiven = TRUE;
 	}
 	else
 	{
-		AI_Output(self,other,"DIA_Lee_BuyArmorH_04_02");	//Ты знаешь правила. Сначала золото!
+		AI_Output(self,other,"DIA_Lee_BuyArmorH_04_02");	//You know how it works. First the gold!
 	};
 };
 
@@ -1162,8 +1162,8 @@ func int DIA_Lee_Teleport_Condition()
 
 func void DIA_Lee_Teleport_Info()
 {
-	AI_Output(self,other,"DIA_Lee_Add_04_05");	//Ах. Хорошо, что ты пришел.
-	AI_Output(other,self,"DIA_Lee_Add_15_06");	//Что случилось?
+	AI_Output(self,other,"DIA_Lee_Add_04_05");	//Ah. It's good that you've come.
+	AI_Output(other,self,"DIA_Lee_Add_15_06");	//What's up?
 	B_Lee_Teleport();
 	B_Lee_Sends_To_Buster();
 };
@@ -1175,7 +1175,7 @@ instance DIA_Lee_Richter(C_Info)
 	nr = 3;
 	condition = DIA_Lee_Richter_Condition;
 	information = DIA_Lee_Richter_Info;
-	description = "У тебя нет еще для меня работы?";
+	description = "Don't you have anything else for me to do?";
 };
 
 
@@ -1189,48 +1189,48 @@ func int DIA_Lee_Richter_Condition()
 
 func void DIA_Lee_Richter_Info()
 {
-	AI_Output(other,self,"DIA_Lee_Richter_15_00");	//У тебя нет еще для меня работы?
-	AI_Output(self,other,"DIA_Lee_Richter_04_01");	//Тебе все мало, да? По-моему, у тебя и без того проблем хватает. Чего же еще тебе нужно?
-	AI_Output(other,self,"DIA_Lee_Richter_15_02");	//Еще задание. Я же наемник, помнишь?
-	AI_Output(self,other,"DIA_Lee_Richter_04_03");	//Хорошо. У меня есть кое-что. Как раз для тебя.
-	AI_Output(self,other,"DIA_Lee_Richter_04_04");	//Я должен поквитаться с судьей в городе. Я бы, конечно, предпочел сделать это сам.
-	AI_Output(self,other,"DIA_Lee_Richter_04_05");	//Но паладины и на пушечный выстрел не подпустят меня к его дому.
-	AI_Output(self,other,"DIA_Lee_Richter_04_06");	//Это дело очень деликатное. Так что слушай внимательно. Ты пойдешь к судье и предложишь ему свои услуги.
-	AI_Output(self,other,"DIA_Lee_Richter_04_07");	//Ты должен попытаться завоевать его доверие и выполнять всякую грязную работу, пока не найдешь что-нибудь, дискредитирующее его.
-	AI_Output(self,other,"DIA_Lee_Richter_04_08");	//Эта свинья провернула столько грязных делишек, что от него смердит за версту.
-	AI_Output(self,other,"DIA_Lee_Richter_04_09");	//Дай мне что-нибудь, что я смогу использовать, чтобы запятнать его имя перед лицом ополчения. Я хочу, чтобы он провел остаток своих дней за решеткой.
-	AI_Output(self,other,"DIA_Lee_Richter_04_10");	//Но я не хочу, чтобы ты убивал его. Это для него слишком мало. Я хочу, чтобы он страдал, понимаешь?
-	AI_Output(self,other,"DIA_Lee_Richter_04_11");	//Как ты думаешь, справишься?
+	AI_Output(other,self,"DIA_Lee_Richter_15_00");	//Don't you have anything else for me to do?
+	AI_Output(self,other,"DIA_Lee_Richter_04_01");	//You can't get enough, eh? You're in plenty of trouble as it is. What else do you want, then?
+	AI_Output(other,self,"DIA_Lee_Richter_15_02");	//Another assignment. I'm a mercenary, remember?
+	AI_Output(self,other,"DIA_Lee_Richter_04_03");	//All right. I've got something. It's just the thing for you.
+	AI_Output(self,other,"DIA_Lee_Richter_04_04");	//I have a debt to settle with the judge in town. I'd actually prefer to do it myself.
+	AI_Output(self,other,"DIA_Lee_Richter_04_05");	//But the paladins wouldn't let me within a stone's throw of his house.
+	AI_Output(self,other,"DIA_Lee_Richter_04_06");	//The thing has to be handled with a bit of consideration. So pay attention. You'll go to the judge and offer him your services.
+	AI_Output(self,other,"DIA_Lee_Richter_04_07");	//You'll try to win his trust and carry out some dirty work for him, until you find something to incriminate him.
+	AI_Output(self,other,"DIA_Lee_Richter_04_08");	//The swine has done so many dirty jobs that it stinks to high heaven.
+	AI_Output(self,other,"DIA_Lee_Richter_04_09");	//Bring me something I can use to blacken his name with the militia, so that he spends the rest of his life molding in the slammer.
+	AI_Output(self,other,"DIA_Lee_Richter_04_10");	//But I don't want you to kill him. That would be too quick. I want him to suffer, understand?
+	AI_Output(self,other,"DIA_Lee_Richter_04_11");	//Do you think you can do that?
 	if(!Npc_IsDead(Richter))
 	{
 		Log_CreateTopic(TOPIC_RichterLakai,LOG_MISSION);
 		Log_SetTopicStatus(TOPIC_RichterLakai,LOG_RUNNING);
-		B_LogEntry(TOPIC_RichterLakai,"Ли хочет, чтобы я нашел доказательства, обвиняющие судью Хориниса. Для этого, я должен предложить свои услуги судье и должен держать ушки на макушке.");
+		B_LogEntry(TOPIC_RichterLakai,"Lee wants me to find some incriminating evidence against the judge of Khorinis. For that I have to offer my services to the judge and keep my eyes peeled.");
 		MIS_Lee_JudgeRichter = LOG_RUNNING;
 		Info_ClearChoices(DIA_Lee_Richter);
-		Info_AddChoice(DIA_Lee_Richter,"Я не буду заниматься этим. Я не хочу прислуживать этой свинье.",DIA_Lee_Richter_nein);
-		Info_AddChoice(DIA_Lee_Richter,"Нет проблем. Сколько?",DIA_Lee_Richter_wieviel);
+		Info_AddChoice(DIA_Lee_Richter,"I'm not going to do that.",DIA_Lee_Richter_nein);
+		Info_AddChoice(DIA_Lee_Richter,"No problem. How much?",DIA_Lee_Richter_wieviel);
 	}
 	else
 	{
 		DIA_Common_HeIsDead();
-		AI_Output(self,other,"DIA_Lee_PMSchulden_04_04");	//Я думал, ты умнее.
+		AI_Output(self,other,"DIA_Lee_PMSchulden_04_04");	//I thought you were smarter than that.
 		AI_StopProcessInfos(self);
 	};
 };
 
 func void DIA_Lee_Richter_wieviel()
 {
-	AI_Output(other,self,"DIA_Lee_Richter_wieviel_15_00");	//Нет проблем. Сколько?
-	AI_Output(self,other,"DIA_Lee_Richter_wieviel_04_01");	//Твоя награда зависит от того, что ты сообщишь мне. Так что постарайся.
+	AI_Output(other,self,"DIA_Lee_Richter_wieviel_15_00");	//No problem. How much?
+	AI_Output(self,other,"DIA_Lee_Richter_wieviel_04_01");	//Your reward depends on what you bring me. So make an effort.
 	Info_ClearChoices(DIA_Lee_Richter);
 };
 
 func void DIA_Lee_Richter_nein()
 {
-	AI_Output(other,self,"DIA_Lee_Richter_nein_15_00");	//Я не буду заниматься этим. Я не хочу прислуживать этой свинье.
-	AI_Output(self,other,"DIA_Lee_Richter_nein_04_01");	//Не нервничай так. Помни о том, что именно он засадил тебя за решетку и засунул за Барьер. Или ты забыл это?
-	AI_Output(self,other,"DIA_Lee_Richter_nein_04_02");	//Поступай, как знаешь, но я надеюсь, ты примешь правильное решение.
+	AI_Output(other,self,"DIA_Lee_Richter_nein_15_00");	//I'm not going to do that. I won't play doormat for that swine.
+	AI_Output(self,other,"DIA_Lee_Richter_nein_04_01");	//Don't make such a fuss. Anyway, he's the one who busted you and had you tossed through the Barrier. Or have you forgotten that?
+	AI_Output(self,other,"DIA_Lee_Richter_nein_04_02");	//Do what you want, but I think you'll make the right decision.
 	Info_ClearChoices(DIA_Lee_Richter);
 };
 
@@ -1241,7 +1241,7 @@ instance DIA_Lee_RichterBeweise(C_Info)
 	nr = 3;
 	condition = DIA_Lee_RichterBeweise_Condition;
 	information = DIA_Lee_RichterBeweise_Info;
-	description = "Я нашел кое-что, дискредитирующее судью.";
+	description = "I found something to incriminate the judge.";
 };
 
 
@@ -1258,29 +1258,29 @@ func int DIA_Lee_RichterBeweise_Condition()
 
 func void DIA_Lee_RichterBeweise_Info()
 {
-	AI_Output(other,self,"DIA_Lee_RichterBeweise_15_00");	//Я нашел кое-что, дискредитирующее судью.
-	AI_Output(self,other,"DIA_Lee_RichterBeweise_04_01");	//Правда? И что же?
-	AI_Output(other,self,"DIA_Lee_RichterBeweise_15_02");	//Он нанял головорезов, чтобы те ограбили губернатора Хориниса.
-	AI_Output(other,self,"DIA_Lee_RichterBeweise_15_03");	//Вскоре после этого он арестовал их и забрал себе все золото.
-	AI_Output(other,self,"DIA_Lee_RichterBeweise_15_04");	//Я принес тебе в качестве доказательства письменный приказ судьи этим головорезам.
-	AI_Output(self,other,"DIA_Lee_RichterBeweise_04_05");	//Покажи.
+	AI_Output(other,self,"DIA_Lee_RichterBeweise_15_00");	//I found something to incriminate the judge.
+	AI_Output(self,other,"DIA_Lee_RichterBeweise_04_01");	//Really? What is it?
+	AI_Output(other,self,"DIA_Lee_RichterBeweise_15_02");	//He hired a few thugs to mug the governor of Khorinis.
+	AI_Output(other,self,"DIA_Lee_RichterBeweise_15_03");	//Shortly afterwards, he had them arrested and pocketed all the gold.
+	AI_Output(other,self,"DIA_Lee_RichterBeweise_15_04");	//I brought you the written order the judge gave those thugs as evidence.
+	AI_Output(self,other,"DIA_Lee_RichterBeweise_04_05");	//Show me.
 	B_GiveInvItems(other,self,ItWr_RichterKomproBrief_MIS,1);
 	B_ReadFakeItem(self,other,FakeScroll,1);
 	if(!Npc_IsDead(Richter))
 	{
-		AI_Output(self,other,"DIA_Lee_RichterBeweise_04_06");	//Наконец-то. Этого должно быть достаточно, чтобы заставить его страдать. Я восхищен.
-		AI_Output(self,other,"DIA_Lee_RichterBeweise_04_07");	//Я готов хорошо заплатить за это. Держи свою награду.
+		AI_Output(self,other,"DIA_Lee_RichterBeweise_04_06");	//At last. That should be enough to make him bleed. I'm impressed.
+		AI_Output(self,other,"DIA_Lee_RichterBeweise_04_07");	//I'm willing to shell out quite a bit for that. Here's your reward.
 		CreateInvItems(self,ItMi_Gold,500);
 		B_GiveInvItems(self,other,ItMi_Gold,500);
 		MIS_Lee_JudgeRichter = LOG_SUCCESS;
 		B_GivePlayerXP(XP_JudgeRichter);
-		AI_Output(self,other,"DIA_Lee_RichterBeweise_04_08");	//И не говори об этом никому, хорошо?
+		AI_Output(self,other,"DIA_Lee_RichterBeweise_04_08");	//And not a word about this to anyone, got it?
 	}
 	else
 	{
-		AI_Output(self,other,"DIA_Lee_RichterBeweise_04_09");	//Это потрясающе. Но вопрос решился сам собой. Судья мертв.
-		AI_Output(self,other,"DIA_Lee_RichterBeweise_04_10");	//Какой-то идиот прикончил его. Ох, да. Меня это тоже, в общем-то, устраивает.
-		AI_Output(self,other,"DIA_Lee_RichterBeweise_04_11");	//Вот несколько монет. Эта бумажка сейчас большего не стоит.
+		AI_Output(self,other,"DIA_Lee_RichterBeweise_04_09");	//That's terrific. But the matter has resolved itself. The judge is dead.
+		AI_Output(self,other,"DIA_Lee_RichterBeweise_04_10");	//Some idiot blew him away. Oh, well. That's fine with me, too.
+		AI_Output(self,other,"DIA_Lee_RichterBeweise_04_11");	//Here's a few coins. That's all this note is worth to me now.
 		CreateInvItems(self,ItMi_Gold,50);
 		B_GiveInvItems(self,other,ItMi_Gold,50);
 		MIS_Lee_JudgeRichter = LOG_FAILED;
@@ -1295,7 +1295,7 @@ instance DIA_Lee_TalkAboutBennet(C_Info)
 	nr = 3;
 	condition = DIA_Lee_TalkAboutBennet_Condition;
 	information = DIA_Lee_TalkAboutBennet_Info;
-	description = "Что насчет Беннета?";
+	description = "What about Bennet?";
 };
 
 
@@ -1309,9 +1309,9 @@ func int DIA_Lee_TalkAboutBennet_Condition()
 
 func void DIA_Lee_TalkAboutBennet_Info()
 {
-	AI_Output(other,self,"DIA_Lee_TalkAboutBennet_15_00");	//Что насчет Беннета?
-	AI_Output(self,other,"DIA_Lee_TalkAboutBennet_04_01");	//Так ты уже знаешь. Эти ублюдки посадили его за решетку. Вот и все.
-	AI_Output(self,other,"DIA_Lee_TalkAboutBennet_04_02");	//Как будто мне не хватает проблем с моими людьми - теперь я должен заботиться еще и о паладинах.
+	AI_Output(other,self,"DIA_Lee_TalkAboutBennet_15_00");	//What about Bennet?
+	AI_Output(self,other,"DIA_Lee_TalkAboutBennet_04_01");	//So you heard about that. The bastards have locked him up, just like that.
+	AI_Output(self,other,"DIA_Lee_TalkAboutBennet_04_02");	//As if I didn't have enough problems with my own people - now I have to take care of the paladins, too.
 };
 
 
@@ -1321,7 +1321,7 @@ instance DIA_Lee_DoAboutBennet(C_Info)
 	nr = 3;
 	condition = DIA_Lee_DoAboutBennet_Condition;
 	information = DIA_Lee_DoAboutBennet_Info;
-	description = "Что ты собираешься сделать для Беннета?";
+	description = "What will you do about Bennet?";
 };
 
 
@@ -1335,18 +1335,18 @@ func int DIA_Lee_DoAboutBennet_Condition()
 
 func void DIA_Lee_DoAboutBennet_Info()
 {
-	AI_Output(other,self,"DIA_Lee_DoAboutBennet_15_00");	//Что ты собираешься сделать для Беннета?
-	AI_Output(self,other,"DIA_Lee_DoAboutBennet_04_01");	//Я пока не знаю. Часть парней готовы хоть сейчас ворваться в город и вбить зубы лорду Хагену по самые гланды.
-	AI_Output(self,other,"DIA_Lee_DoAboutBennet_04_02");	//К счастью, у нас недостаточно людей для такой операции, и, кроме того, это не в моем стиле.
-	AI_Output(other,self,"DIA_Lee_DoAboutBennet_15_03");	//То есть ты собираешься сидеть сложа руки?
-	AI_Output(self,other,"DIA_Lee_DoAboutBennet_04_04");	//Конечно, нет.
+	AI_Output(other,self,"DIA_Lee_DoAboutBennet_15_00");	//What will you do about Bennet?
+	AI_Output(self,other,"DIA_Lee_DoAboutBennet_04_01");	//I don't know yet. A few of the boys would like to run to the city and knock Lord Hagen's teeth down his throat.
+	AI_Output(self,other,"DIA_Lee_DoAboutBennet_04_02");	//Luckily, we don't have enough people for an operation like that, and besides it's not my style.
+	AI_Output(other,self,"DIA_Lee_DoAboutBennet_15_03");	//Are you going to stay here and see what happens, then?
+	AI_Output(self,other,"DIA_Lee_DoAboutBennet_04_04");	//Certainly not.
 	if(!Npc_IsDead(Lares))
 	{
-		AI_Output(self,other,"DIA_Lee_DoAboutBennet_04_05");	//Ларес все еще в городе и пытается выяснить, как можно вытащить Беннета.
-		AI_Output(self,other,"DIA_Lee_DoAboutBennet_04_06");	//А пока я попытаюсь успокоить моих парней. Остается надеяться, что Ларесу не понадобится слишком много времени на это.
+		AI_Output(self,other,"DIA_Lee_DoAboutBennet_04_05");	//Lares is still in the city and trying to find out how we can get Bennet out of there.
+		AI_Output(self,other,"DIA_Lee_DoAboutBennet_04_06");	//Until that happens, I'm trying to calm my people. I only hope that Lares doesn't take too long.
 	};
 	B_Lee_Sends_To_Buster();
-	B_LogEntry(TOPIC_RescueBennet,"Если я не смогу доказать невиновность Беннета достаточно быстро, Ли ничего не может гарантировать. Его люди могут не выдержать и напасть на город в любой момент, чтобы освободить Беннета.");
+	B_LogEntry(TOPIC_RescueBennet,"If can't prove Bennet's innocence quickly enough, Lee can't be held responsible for anything that happens. His people won't hesitate to attack the town at any moment and get Bennet out by force.");
 };
 
 
@@ -1356,7 +1356,7 @@ instance DIA_Lee_CanHelpYou(C_Info)
 	nr = 3;
 	condition = DIA_Lee_CanHelpYou_Condition;
 	information = DIA_Lee_CanHelpYou_Info;
-	description = "Могу я как-нибудь помочь с Беннетом?";
+	description = "Can I help you in this matter with Bennet?";
 };
 
 
@@ -1370,11 +1370,11 @@ func int DIA_Lee_CanHelpYou_Condition()
 
 func void DIA_Lee_CanHelpYou_Info()
 {
-	AI_Output(other,self,"DIA_Lee_CanHelpYou_15_00");	//Могу я как-нибудь помочь с Беннетом?
-	AI_Output(self,other,"DIA_Lee_CanHelpYou_04_01");	//Конечно, но помни, что в таком деле нужен трезвый ум и холодный расчет.
-	AI_Output(self,other,"DIA_Lee_CanHelpYou_04_02");	//Иннос свидетель, горячих идиотов здесь и так хватает.
-	AI_Output(self,other,"DIA_Lee_CanHelpYou_04_03");	//Иди в город, может, тебе удастся найти способ вытащить Беннета оттуда.
-	AI_Output(self,other,"DIA_Lee_CanHelpYou_04_04");	//Но не затягивай сильно с этим делом, я не знаю, как долго мне удастся удерживать парней под контролем.
+	AI_Output(other,self,"DIA_Lee_CanHelpYou_15_00");	//Can I help you in this matter with Bennet?
+	AI_Output(self,other,"DIA_Lee_CanHelpYou_04_01");	//Sure, a bit of intelligence and sanity certainly wouldn't hurt in this matter.
+	AI_Output(self,other,"DIA_Lee_CanHelpYou_04_02");	//Innos knows, there are enough idiots running around here.
+	AI_Output(self,other,"DIA_Lee_CanHelpYou_04_03");	//Go to the city and see if you can find a way to get Bennet out of there.
+	AI_Output(self,other,"DIA_Lee_CanHelpYou_04_04");	//But don't be too long about it, I don't know how much longer I can keep the men under control.
 };
 
 
@@ -1387,7 +1387,7 @@ instance DIA_Lee_AnyNews(C_Info)
 	condition = DIA_Lee_AnyNews_Condition;
 	information = DIA_Lee_AnyNews_Info;
 	permanent = TRUE;
-	description = "Есть новости о Беннете?";
+	description = "Any news about Bennet?";
 };
 
 
@@ -1401,11 +1401,11 @@ func int DIA_Lee_AnyNews_Condition()
 
 func void DIA_Lee_AnyNews_Info()
 {
-	AI_Output(other,self,"DIA_Lee_AnyNews_15_00");	//Есть новости о Беннете?
+	AI_Output(other,self,"DIA_Lee_AnyNews_15_00");	//Any news about Bennet?
 	if(MIS_RescueBennet == LOG_SUCCESS)
 	{
-		AI_Output(self,other,"DIA_Lee_AnyNews_04_01");	//Ну, по крайней мере, тюрьма, похоже, не сильно сказалась на его здоровье.
-		AI_Output(self,other,"DIA_Lee_AnyNews_04_02");	//Отличная работа.
+		AI_Output(self,other,"DIA_Lee_AnyNews_04_01");	//At least he doesn't seem to have suffered any lasting damage in jail.
+		AI_Output(self,other,"DIA_Lee_AnyNews_04_02");	//Good work.
 		if(DIA_Lee_AnyNews_OneTime == FALSE)
 		{
 			B_GivePlayerXP(XP_AmbientKap3);
@@ -1414,7 +1414,7 @@ func void DIA_Lee_AnyNews_Info()
 	}
 	else
 	{
-		AI_Output(self,other,"DIA_Lee_AnyNews_04_03");	//Нет, мы все еще знаем недостаточно.
+		AI_Output(self,other,"DIA_Lee_AnyNews_04_03");	//No, we still don't know enough.
 	};
 };
 
@@ -1425,7 +1425,7 @@ instance DIA_Lee_SYLVIO(C_Info)
 	nr = 3;
 	condition = DIA_Lee_SYLVIO_Condition;
 	information = DIA_Lee_SYLVIO_Info;
-	description = "Что произошло за последнее время?";
+	description = "What has happened in the meantime?";
 };
 
 
@@ -1439,12 +1439,12 @@ func int DIA_Lee_SYLVIO_Condition()
 
 func void DIA_Lee_SYLVIO_Info()
 {
-	AI_Output(other,self,"DIA_Lee_SYLVIO_15_00");	//Что произошло за последнее время?
-	AI_Output(self,other,"DIA_Lee_SYLVIO_04_01");	//Сильвио, ублюдок, прослышал о драконах в Долине Рудников и свел с ума всех здесь на ферме баснями о них.
-	AI_Output(self,other,"DIA_Lee_SYLVIO_04_02");	//Он пытался уговорить парней пойти с ним в Долину Рудников. Он обещал им славу, почет, золото и еще кучу всяческих благ.
-	AI_Output(self,other,"DIA_Lee_SYLVIO_04_03");	//Большинство не особенно воодушевилось идеей быть убитым ради Сильвио, но все же нашлось несколько идиотов, которые клюнули на его наживку.
-	AI_Output(self,other,"DIA_Lee_SYLVIO_04_04");	//Все закончилось тем, что они вооружились у Беннета, а затем свалили.
-	AI_Output(self,other,"DIA_Lee_SYLVIO_04_05");	//(облегченно) Ах. Откровенно говоря, я даже рад, что Сильвио наконец ушел с фермы.
+	AI_Output(other,self,"DIA_Lee_SYLVIO_15_00");	//What has happened in the meantime?
+	AI_Output(self,other,"DIA_Lee_SYLVIO_04_01");	//Sylvio, the bastard, has heard about the dragons in the Valley of Mines and has made everyone here on the farm totally crazy about it.
+	AI_Output(self,other,"DIA_Lee_SYLVIO_04_02");	//He's tried to convince the boys to follow him to the Valley of Mines. He's promised them fame, honor, gold and all sorts of things.
+	AI_Output(self,other,"DIA_Lee_SYLVIO_04_03");	//A lot of them have no interest in getting killed for Sylvio, but there were quite a few idiots who fell for his drivel.
+	AI_Output(self,other,"DIA_Lee_SYLVIO_04_04");	//The end of the story is that they got outfitted by Bennet and then set off.
+	AI_Output(self,other,"DIA_Lee_SYLVIO_04_05");	//(dismissively) Ah. Basically, I'm glad that Sylvio is finally gone from the farm.
 	B_Lee_Sends_To_Buster();
 };
 
@@ -1456,25 +1456,25 @@ func void B_Lee_CommentFightSkill()
 {
 	if(Lee_Labercount == 0)
 	{
-		AI_Output(self,other,"DIA_Lee_DI_Teach_1H_5_04_00");	//Твои кисти слишком напряжены. Ты должен держать оружие свободнее.
+		AI_Output(self,other,"DIA_Lee_DI_Teach_1H_5_04_00");	//Your wrists are still much too stiff. You have to hold the weapon loosely.
 		Lee_Labercount = 1;
 	}
 	else if(Lee_Labercount == 1)
 	{
-		AI_Output(self,other,"DIA_DIA_Lee_DI_Teach_2H_1_04_00");	//Всегда помни: боковой удар должен идти от бедра, а не от запястья.
+		AI_Output(self,other,"DIA_DIA_Lee_DI_Teach_2H_1_04_00");	//Always remember, the swing comes from the hips, not the wrists.
 		Lee_Labercount = 2;
 	}
 	else if(Lee_Labercount == 2)
 	{
-		AI_Output(self,other,"DIA_Lee_DI_Teach_2H_5_04_00");	//Сильнейший удар бесполезен, если он приходится в никуда. Так что старайся точно рассчитывать удары.
+		AI_Output(self,other,"DIA_Lee_DI_Teach_2H_5_04_00");	//The strongest blow is useless if it doesn't hit anything. So use your strength wisely.
 		Lee_Labercount = 0;
 	};
 };
 
 func void B_Lee_TeachNoMore()
 {
-	AI_Output(self,other,"DIA_Lee_Teach_2H_5_04_00");	//Теперь ты настоящий мастер боя двуручным оружием.
-	AI_Output(self,other,"DIA_Lee_Teach_2H_5_04_01");	//Ты больше не нуждаешься в учителях.
+	AI_Output(self,other,"DIA_Lee_Teach_2H_5_04_00");	//Now you are a real master in two-handed combat.
+	AI_Output(self,other,"DIA_Lee_Teach_2H_5_04_01");	//You no longer need a teacher.
 };
 
 instance DIA_Lee_CanTeach(C_Info)
@@ -1484,7 +1484,7 @@ instance DIA_Lee_CanTeach(C_Info)
 	condition = DIA_Lee_CanTeach_Condition;
 	information = DIA_Lee_CanTeach_Info;
 	permanent = TRUE;
-	description = "Ты можешь обучить меня?";
+	description = "Could you train me?";
 };
 
 
@@ -1498,7 +1498,7 @@ func int DIA_Lee_CanTeach_Condition()
 
 func void DIA_Lee_CanTeach_Info()
 {
-	AI_Output(other,self,"DIA_Lee_CanTeach_15_00");	//Ты можешь обучить меня?
+	AI_Output(other,self,"DIA_Lee_CanTeach_15_00");	//Can you train me?
 	if(RealTalentValue(NPC_TALENT_2H) >= TeachLimit_2H_Lee)
 	{
 		B_Lee_TeachNoMore();
@@ -1507,31 +1507,31 @@ func void DIA_Lee_CanTeach_Info()
 	}
 	else
 	{
-		AI_Output(self,other,"DIA_Lee_CanTeach_04_01");	//Я могу показать тебе, как сражаться двуручным оружием.
+		AI_Output(self,other,"DIA_Lee_CanTeach_04_01");	//I can show you how to fight with a two-hander.
 		if(!TeacherCanTrainTalent(NPC_TALENT_2H,TeachCondition_2H_Lee))
 		{
-			AI_Output(self,other,"DIA_Lee_CanTeach_04_02");	//Но у меня нет времени на то, чтобы учить тебя основам.
-			AI_Output(self,other,"DIA_Lee_CanTeach_04_03");	//Как только ты достигнешь определенного уровня, я в твоем распоряжении. А пока поищи другого учителя.
+			AI_Output(self,other,"DIA_Lee_CanTeach_04_02");	//But I don't have the time to teach you the basics as well.
+			AI_Output(self,other,"DIA_Lee_CanTeach_04_03");	//As soon as you have reached a certain level of skill, I'll take you in hand. Until then, you'll have to find another teacher.
 		}
 		else
 		{
-			AI_Output(self,other,"DIA_Lee_CanTeach_04_04");	//Я слышал, что ты очень хорош. Но готов поспорить, что я все же могу научить тебя парочке-другой приемов.
+			AI_Output(self,other,"DIA_Lee_CanTeach_04_04");	//I've heard you're pretty good. But I bet I can still teach you a thing or two.
 			if((other.guild == GIL_SLD) || (other.guild == GIL_DJG))
 			{
 				Lee_TeachPlayer = TRUE;
 				Log_CreateTopic(TOPIC_SoldierTeacher,LOG_NOTE);
-				B_LogEntry(TOPIC_SoldierTeacher,"Ли может обучить меня искусству обращения с двуручным оружием.");
+				B_LogEntry(TOPIC_SoldierTeacher,"Lee will teach me to wield two-handed weapons.");
 			}
 			else
 			{
-				AI_Output(self,other,"DIA_Lee_CanTeach_04_05");	//Так что, если хочешь, я могу потренировать тебя. Впрочем, не бесплатно.
-				AI_Output(other,self,"DIA_Lee_CanTeach_15_06");	//Сколько?
-				AI_Output(self,other,"DIA_Lee_CanTeach_04_07");	//1000 монет - и считай, что мы договорились.
+				AI_Output(self,other,"DIA_Lee_CanTeach_04_05");	//So, if you want, I can teach you something. That'll cost you a bit, though.
+				AI_Output(other,self,"DIA_Lee_CanTeach_15_06");	//How much?
+				AI_Output(self,other,"DIA_Lee_CanTeach_04_07");	//1000 gold pieces and we're in business.
 				Info_ClearChoices(DIA_Lee_CanTeach);
-				Info_AddChoice(DIA_Lee_CanTeach,"Это слишком дорого для меня.",DIA_Lee_CanTeach_No);
+				Info_AddChoice(DIA_Lee_CanTeach,"That's too expensive for me.",DIA_Lee_CanTeach_No);
 				if(Npc_HasItems(other,ItMi_Gold) >= 1000)
 				{
-					Info_AddChoice(DIA_Lee_CanTeach,"Договорились. Вот золото.",DIA_Lee_CanTeach_Yes);
+					Info_AddChoice(DIA_Lee_CanTeach,"Deal. Here's the gold.",DIA_Lee_CanTeach_Yes);
 				};
 			};
 		};
@@ -1540,20 +1540,20 @@ func void DIA_Lee_CanTeach_Info()
 
 func void DIA_Lee_CanTeach_No()
 {
-	AI_Output(other,self,"DIA_Lee_CanTeach_No_15_00");	//Это слишком дорого для меня.
-	AI_Output(self,other,"DIA_Lee_CanTeach_No_04_01");	//Подумай на досуге. Учителя моего калибра встречаются нечасто.
+	AI_Output(other,self,"DIA_Lee_CanTeach_No_15_00");	//That's too expensive for me.
+	AI_Output(self,other,"DIA_Lee_CanTeach_No_04_01");	//Think about it. Teachers of my caliber are hard to find.
 	Info_ClearChoices(DIA_Lee_CanTeach);
 };
 
 func void DIA_Lee_CanTeach_Yes()
 {
-	AI_Output(other,self,"DIA_Lee_CanTeach_Yes_15_00");	//Договорились. Вот золото.
-	AI_Output(self,other,"DIA_Lee_CanTeach_Yes_04_01");	//Хорошо, поверь мне: я стою этих денег.
+	AI_Output(other,self,"DIA_Lee_CanTeach_Yes_15_00");	//Deal. Here's the gold.
+	AI_Output(self,other,"DIA_Lee_CanTeach_Yes_04_01");	//All right, I promise you: I'm worth the price.
 	B_GiveInvItems(other,self,ItMi_Gold,1000);
 	Lee_TeachPlayer = TRUE;
 	Info_ClearChoices(DIA_Lee_CanTeach);
 	Log_CreateTopic(TOPIC_SoldierTeacher,LOG_NOTE);
-	B_LogEntry(TOPIC_SoldierTeacher,"Ли может обучить меня искусству обращения с двуручным оружием.");
+	B_LogEntry(TOPIC_SoldierTeacher,"Lee will teach me to wield two-handed weapons.");
 };
 
 func void B_BuildLearnDialog_Lee()
@@ -1584,7 +1584,7 @@ instance DIA_Lee_Teach(C_Info)
 	condition = DIA_Lee_Teach_Condition;
 	information = DIA_Lee_Teach_Info;
 	permanent = TRUE;
-	description = "Начнем обучение.";
+	description = "Let's start with the training.";
 };
 
 
@@ -1598,7 +1598,7 @@ func int DIA_Lee_Teach_Condition()
 
 func void DIA_Lee_Teach_Info()
 {
-	AI_Output(other,self,"DIA_Lee_Teach_15_00");	//Начнем обучение.
+	AI_Output(other,self,"DIA_Lee_Teach_15_00");	//Let's start with the training.
 	B_BuildLearnDialog_Lee();
 };
 
@@ -1632,7 +1632,7 @@ instance DIA_Lee_DRACHENEI(C_Info)
 	nr = 4;
 	condition = DIA_Lee_DRACHENEI_Condition;
 	information = DIA_Lee_DRACHENEI_Info;
-	description = "Люди-ящеры раскладывают драконьи яйца по всему острову.";
+	description = "The lizard people are distributing dragon eggs all over the country.";
 };
 
 
@@ -1649,14 +1649,14 @@ func int DIA_Lee_DRACHENEI_Condition()
 
 func void DIA_Lee_DRACHENEI_Info()
 {
-	AI_Output(other,self,"DIA_Lee_DRACHENEI_15_00");	//Люди-ящеры раскладывают драконьи яйца по всему острову.
-	AI_Output(self,other,"DIA_Lee_DRACHENEI_04_01");	//Я мог понять это раньше. Пришло время убираться отсюда.
+	AI_Output(other,self,"DIA_Lee_DRACHENEI_15_00");	//The lizard people are distributing dragon eggs all over the country.
+	AI_Output(self,other,"DIA_Lee_DRACHENEI_04_01");	//I might have known. It's time we got out of here.
 	if(other.guild == GIL_DJG)
 	{
-		AI_Output(other,self,"DIA_Lee_DRACHENEI_15_02");	//А что мне делать с ними?
-		AI_Output(self,other,"DIA_Lee_DRACHENEI_04_03");	//Разбей их. Что еще?
-		AI_Output(self,other,"DIA_Lee_DRACHENEI_04_04");	//Может быть, из скорлупы можно будет сделать доспехи или еще что-нибудь.
-		AI_Output(self,other,"DIA_Lee_DRACHENEI_04_05");	//Похоже, они очень крепкие. Поговори об этом с Беннетом.
+		AI_Output(other,self,"DIA_Lee_DRACHENEI_15_02");	//So what am I supposed to do with them?
+		AI_Output(self,other,"DIA_Lee_DRACHENEI_04_03");	//Smash them. What else?
+		AI_Output(self,other,"DIA_Lee_DRACHENEI_04_04");	//Maybe the shells can be used for making armor or something like that.
+		AI_Output(self,other,"DIA_Lee_DRACHENEI_04_05");	//They look pretty stable. Talk to Bennet about it.
 		if(DRACHENEIER_angebotenXP_OneTime == FALSE)
 		{
 			if(TOPIC_END_DRACHENEIER == FALSE)
@@ -1664,7 +1664,7 @@ func void DIA_Lee_DRACHENEI_Info()
 				Log_CreateTopic(TOPIC_DRACHENEIER,LOG_MISSION);
 				Log_SetTopicStatus(TOPIC_DRACHENEIER,LOG_RUNNING);
 			};
-			B_LogEntry(TOPIC_DRACHENEIER,"Ли не знает, что делать с драконьим яйцом. Он отправил меня к кузнецу Беннету.");
+			B_LogEntry(TOPIC_DRACHENEIER,"There wasn't much Lee could do with the dragon egg. He sent me to Bennet the smith.");
 		};
 	};
 	B_GivePlayerXP(XP_AmbientKap5);
@@ -1678,7 +1678,7 @@ instance DIA_Lee_KAP4_Perm(C_Info)
 	condition = DIA_Lee_KAP4_Perm_Condition;
 	information = DIA_Lee_KAP4_Perm_Info;
 	permanent = TRUE;
-	description = "Как идут дела на ферме?";
+	description = "How's it going on the farm?";
 };
 
 
@@ -1692,11 +1692,11 @@ func int DIA_Lee_KAP4_Perm_Condition()
 
 func void DIA_Lee_KAP4_Perm_Info()
 {
-	AI_Output(other,self,"DIA_Lee_KAP4_Perm_15_00");	//Как идут дела на ферме?
-	AI_Output(self,other,"DIA_Lee_KAP4_Perm_04_01");	//Ну, с тех пор, как Сильвио свалил, здесь стало довольно спокойно.
-	AI_Output(other,self,"DIA_Lee_KAP4_Perm_15_02");	//По-моему, это тоже неплохо.
-	AI_Output(self,other,"DIA_Lee_KAP4_Perm_04_03");	//Но, к сожалению, у нас не стало меньше работы. Парни все чаще и чаще выражают недовольство, им теперь приходится работать еще и за людей Сильвио.
-	AI_Output(self,other,"DIA_Lee_KAP4_Perm_04_04");	//Но это мои проблемы. Я справлюсь.
+	AI_Output(other,self,"DIA_Lee_KAP4_Perm_15_00");	//How's it going on the farm?
+	AI_Output(self,other,"DIA_Lee_KAP4_Perm_04_01");	//Well, since Sylvio left, we've finally had some peace around here.
+	AI_Output(other,self,"DIA_Lee_KAP4_Perm_15_02");	//That doesn't sound too bad.
+	AI_Output(self,other,"DIA_Lee_KAP4_Perm_04_03");	//Unfortunately, we don't have less work. The men are becoming more and more discontent, because they now have to do the work of Sylvio's men on top of their own.
+	AI_Output(self,other,"DIA_Lee_KAP4_Perm_04_04");	//But let me worry about that. I can handle it.
 };
 
 
@@ -1706,7 +1706,7 @@ instance DIA_Lee_GetShip(C_Info)
 	nr = 4;
 	condition = DIA_Lee_GetShip_Condition;
 	information = DIA_Lee_GetShip_Info;
-	description = "Ты не знаешь, как мне захватить корабль паладинов?";
+	description = "Do you have an idea how I could take over the paladins' ship?";
 };
 
 
@@ -1720,36 +1720,36 @@ func int DIA_Lee_GetShip_Condition()
 
 func void DIA_Lee_GetShip_Info()
 {
-	AI_Output(other,self,"DIA_Lee_GetShip_15_00");	//Ты не знаешь, как мне захватить корабль паладинов?
-	AI_Output(self,other,"DIA_Lee_GetShip_04_01");	//Ты думаешь, я все еще сидел бы здесь, если бы знал? Этот корабль охраняют сильнее, чем транспорты с рудой в старой колонии.
-	AI_Output(other,self,"DIA_Lee_GetShip_15_02");	//Должен же быть способ попасть на корабль.
-	AI_Output(self,other,"DIA_Lee_GetShip_04_03");	//Конечно. Попасть на борт просто.
+	AI_Output(other,self,"DIA_Lee_GetShip_15_00");	//Do you have an idea how I could take over the paladins' ship?
+	AI_Output(self,other,"DIA_Lee_GetShip_04_01");	//Do you think I'd still be here if I did? That thing is better guarded than the ore transports were in the Old Camp.
+	AI_Output(other,self,"DIA_Lee_GetShip_15_02");	//There must be a way to get on the ship.
+	AI_Output(self,other,"DIA_Lee_GetShip_04_03");	//Sure. Getting on board is easy.
 	if((MIS_Lee_JudgeRichter == LOG_SUCCESS) && !Npc_IsDead(Richter))
 	{
-		AI_Output(self,other,"DIA_Lee_GetShip_04_04");	//Ты же знаешь, у нас судья под каблуком. Ты должен пойти к нему и вытянуть из него официальное письмо, которое позволит нам попасть на корабль.
+		AI_Output(self,other,"DIA_Lee_GetShip_04_04");	//After all, we have the judge in our power. You should go to him and squeeze a letter of authorization for the ship out of him.
 		MIS_RichtersPermissionForShip = LOG_RUNNING;
 		B_LogEntry(TOPIC_Ship,"Ли полагает, что лучший способ попасть на корабль паладинов - получить письмо о соответствующих полномочиях от судьи. Но вряд ли он даст такое письмо по своей доброй воле.");
 	}
 	else if((other.guild == GIL_SLD) || (other.guild == GIL_DJG))
 	{
-		AI_Output(self,other,"DIA_Lee_GetShip_04_05");	//У меня есть поддельное письмо о предоставлении полномочий. Увидев его, корабельная стража позволит тебе пройти.
+		AI_Output(self,other,"DIA_Lee_GetShip_04_05");	//I have a forged letter of authorization here. With that the ship's guards will let you pass.
 		B_LogEntry(TOPIC_Ship,"Ох, старина Ли! Он раздобыл поддельное письмо, которое позволит мне попасть на корабль паладинов.");
 	};
-	AI_Output(self,other,"DIA_Lee_GetShip_04_06");	//Но это не все. Чтобы управлять кораблем, тебе понадобится капитан, команда и много чего еще.
-	AI_Output(self,other,"DIA_Lee_GetShip_04_07");	//Нужно проделать очень большую работу.
+	AI_Output(self,other,"DIA_Lee_GetShip_04_06");	//But that isn't everything. To navigate the ship, you need a captain, a crew and so on.
+	AI_Output(self,other,"DIA_Lee_GetShip_04_07");	//There's a whole string of requirements involved.
 	Info_ClearChoices(DIA_Lee_GetShip);
 	Info_AddChoice(DIA_Lee_GetShip,Dialog_Back,DIA_Lee_GetShip_back);
-	Info_AddChoice(DIA_Lee_GetShip,"А кого мне взять в команду?",DIA_Lee_GetShip_crew);
+	Info_AddChoice(DIA_Lee_GetShip,"Who should I hire as a crew?",DIA_Lee_GetShip_crew);
 	if(!Npc_IsDead(Torlof) && (SCGotCaptain == FALSE))
 	{
-		Info_AddChoice(DIA_Lee_GetShip,"Ты знаешь кого-нибудь, кто мог бы управлять кораблем?",DIA_Lee_GetShip_torlof);
+		Info_AddChoice(DIA_Lee_GetShip,"Do you know anyone who could navigate the ship?",DIA_Lee_GetShip_torlof);
 	};
 };
 
 func void DIA_Lee_GetShip_torlof()
 {
-	AI_Output(other,self,"DIA_Lee_GetShip_torlof_15_00");	//Ты знаешь кого-нибудь, кто мог бы управлять кораблем?
-	AI_Output(self,other,"DIA_Lee_GetShip_torlof_04_01");	//Насколько я знаю, Торлоф ходил в море. Он разбирается в морском деле.
+	AI_Output(other,self,"DIA_Lee_GetShip_torlof_15_00");	//Do you know anyone who could navigate the ship?
+	AI_Output(self,other,"DIA_Lee_GetShip_torlof_04_01");	//As far as I know, Torlof used to go to sea. He knows what's what.
 	if(!Npc_KnowsInfo(other,DIA_Torlof_BEMYCAPTAIN))
 	{
 		B_LogEntry(TOPIC_Captain,"Торлоф - старый морской волк. Возможно, он захочет стать моим капитаном.");
@@ -1759,9 +1759,9 @@ func void DIA_Lee_GetShip_torlof()
 
 func void DIA_Lee_GetShip_crew()
 {
-	AI_Output(other,self,"DIA_Lee_GetShip_crew_15_00");	//А кого мне взять в команду?
-	AI_Output(self,other,"DIA_Lee_GetShip_crew_04_01");	//Это ты должен решить сам. Но я бы взял только людей, которым доверяю. Ты много знаешь людей, которым можно доверять?
-	AI_Output(self,other,"DIA_Lee_GetShip_crew_04_02");	//Если тебе нужен кузнец в команде, попробуй уговорить Беннета. Лучше его ты вряд ли найдешь.
+	AI_Output(other,self,"DIA_Lee_GetShip_crew_15_00");	//Who should I hire as a crew?
+	AI_Output(self,other,"DIA_Lee_GetShip_crew_04_01");	//You'll have to decide that for yourself. But I would only take people that I trust. Do you have enough people you can trust?
+	AI_Output(self,other,"DIA_Lee_GetShip_crew_04_02");	//If you need a smith in your crew, you should ask Bennet. He is certainly the best you'll find.
 	if(SCToldBennetHeKnowWhereEnemy == FALSE)
 	{
 		B_LogEntry(TOPIC_Crew,"Что касается моей команды, здесь Ли мало чем может помочь мне. Но все же он дал совет - набирать только людей, которым я могу доверять. Я, пожалуй, спрошу Беннета, может быть, ему это будет интересно.");
@@ -1784,7 +1784,7 @@ instance DIA_Lee_GotRichtersPermissionForShip(C_Info)
 	nr = 4;
 	condition = DIA_Lee_GotRichtersPermissionForShip_Condition;
 	information = DIA_Lee_GotRichtersPermissionForShip_Info;
-	description = "Письмо сработало. Корабль теперь мой. Судья оказался очень кстати.";
+	description = "The written authorization did the trick.";
 };
 
 
@@ -1798,8 +1798,8 @@ func int DIA_Lee_GotRichtersPermissionForShip_Condition()
 
 func void DIA_Lee_GotRichtersPermissionForShip_Info()
 {
-	AI_Output(other,self,"DIA_Lee_GotRichtersPermissionForShip_15_00");	//Письмо сработало. Корабль теперь мой. Судья оказался очень кстати.
-	AI_Output(self,other,"DIA_Lee_GotRichtersPermissionForShip_04_01");	//Хорошо. Значит, все твои унижения перед этим ублюдком были не напрасными.
+	AI_Output(other,self,"DIA_Lee_GotRichtersPermissionForShip_15_00");	//The written authorization did the trick. The ship's mine now. The judge was very cooperative.
+	AI_Output(self,other,"DIA_Lee_GotRichtersPermissionForShip_04_01");	//Well. Your long period of humiliation with the bastard has finally paid off.
 	B_GivePlayerXP(XP_AmbientKap5);
 };
 
@@ -1810,7 +1810,7 @@ instance DIA_Lee_StealShip(C_Info)
 	nr = 4;
 	condition = DIA_Lee_StealShip_Condition;
 	information = DIA_Lee_StealShip_Info;
-	description = "Я хочу украсть корабль.";
+	description = "I want to steal the ship.";
 };
 
 
@@ -1831,10 +1831,10 @@ func int DIA_Lee_StealShip_Condition()
 
 func void DIA_Lee_StealShip_Info()
 {
-	AI_Output(other,self,"DIA_Lee_StealShip_15_00");	//Я хочу украсть корабль.
-	AI_Output(self,other,"DIA_Lee_StealShip_04_01");	//И как ты собираешься сделать это?
-	AI_Output(other,self,"DIA_Lee_StealShip_15_02");	//Легче легкого - я пойду туда, покажу им твои бумаги - и корабль мой!
-	AI_Output(self,other,"DIA_Lee_StealShip_04_03");	//Ну-ну. Держи. Надеюсь, ты знаешь, что делаешь.
+	AI_Output(other,self,"DIA_Lee_StealShip_15_00");	//I want to steal the ship.
+	AI_Output(self,other,"DIA_Lee_StealShip_04_01");	//And how is that supposed to happen?
+	AI_Output(other,self,"DIA_Lee_StealShip_15_02");	//Piece of cake - I go there, show them your papers, and take the ship.
+	AI_Output(self,other,"DIA_Lee_StealShip_04_03");	//If you say so. Here, I hope you know what you're doing.
 	CreateInvItems(self,ItWr_ForgedShipLetter_MIS,1);
 	B_GiveInvItems(self,other,ItWr_ForgedShipLetter_MIS,1);
 };
@@ -1849,7 +1849,7 @@ instance DIA_Lee_KnowWhereEnemy(C_Info)
 	condition = DIA_Lee_KnowWhereEnemy_Condition;
 	information = DIA_Lee_KnowWhereEnemy_Info;
 	permanent = TRUE;
-	description = "Ты пойдешь со мной на корабле?";
+	description = "Would you accompany me on the ship?";
 };
 
 
@@ -1870,9 +1870,9 @@ func int DIA_Lee_KnowWhereEnemy_Condition()
 
 func void DIA_Lee_KnowWhereEnemy_Info()
 {
-	AI_Output(other,self,"DIA_Lee_KnowWhereEnemy_15_00");	//Ты пойдешь со мной на корабле?
-	AI_Output(self,other,"DIA_Lee_KnowWhereEnemy_04_01");	//Ты шутишь? Конечно. Мне не терпится поквитаться кое с кем на материке.
-	AI_Output(self,other,"DIA_Lee_KnowWhereEnemy_04_02");	//Кроме того, я могу обучить тебя искусству владения одноручным и двуручным оружием. Это может оказаться очень полезным.
+	AI_Output(other,self,"DIA_Lee_KnowWhereEnemy_15_00");	//Would you accompany me on the ship?
+	AI_Output(self,other,"DIA_Lee_KnowWhereEnemy_04_01");	//Are you kidding? Of course I'm in. I have a few old scores to settle on the mainland.
+	AI_Output(self,other,"DIA_Lee_KnowWhereEnemy_04_02");	//Besides, I can teach you one and two-handed combat. I could be very useful to you.
 	if(SCToldLeeHeKnowWhereEnemy == FALSE)
 	{
 		B_LogEntry(TOPIC_Crew,"Ли не терпится увидеть материк вновь. Он предложил мне свою поддержку. Мне будет сложно найти такого учителя боевых искусств где-либо еще.");
@@ -1880,34 +1880,34 @@ func void DIA_Lee_KnowWhereEnemy_Info()
 	};
 	if(Crewmember_Count >= Max_Crew)
 	{
-		AI_Output(other,self,"DIA_Lee_KnowWhereEnemy_15_03");	//Все места на корабле сейчас заняты, но я вернусь, если появится какая-нибудь вакансия.
+		AI_Output(other,self,"DIA_Lee_KnowWhereEnemy_15_03");	//The ship is full now, but I'll be back if there is an opening.
 	}
 	else
 	{
 		Info_ClearChoices(DIA_Lee_KnowWhereEnemy);
 		if(!Npc_KnowsInfo(other,DIA_Lee_GetShip) && !Npc_IsDead(Torlof) && (SCGotCaptain == FALSE) && (TorlofIsSailor == FALSE))
 		{
-			Info_AddChoice(DIA_Lee_KnowWhereEnemy,"Ты знаешь кого-нибудь, кто мог бы управлять кораблем?",DIA_Lee_GetShip_torlof);
+			Info_AddChoice(DIA_Lee_KnowWhereEnemy,"Do you know anyone who could navigate the ship?",DIA_Lee_GetShip_torlof);
 		};
-		Info_AddChoice(DIA_Lee_KnowWhereEnemy,"Я дам тебе знать, если ты мне понадобишься.",DIA_Lee_KnowWhereEnemy_No);
-		Info_AddChoice(DIA_Lee_KnowWhereEnemy,"Пакуй свои вещи!",DIA_Lee_KnowWhereEnemy_Yes);
+		Info_AddChoice(DIA_Lee_KnowWhereEnemy,"I'll let you know if I can use you.",DIA_Lee_KnowWhereEnemy_No);
+		Info_AddChoice(DIA_Lee_KnowWhereEnemy,"Go pack your things, then!",DIA_Lee_KnowWhereEnemy_Yes);
 	};
 };
 
 func void DIA_Lee_KnowWhereEnemy_Yes()
 {
-	AI_Output(other,self,"DIA_Lee_KnowWhereEnemy_Yes_15_00");	//Пакуй свои вещи!
-	AI_Output(self,other,"DIA_Lee_KnowWhereEnemy_Yes_04_01");	//Что? Прямо сейчас?
-	AI_Output(other,self,"DIA_Lee_KnowWhereEnemy_Yes_15_02");	//Да, я скоро отправляюсь в путь, и если ты плывешь со мной, приходи в гавань. Встретимся на корабле.
-	AI_Output(self,other,"DIA_Lee_KnowWhereEnemy_Yes_04_03");	//Я так долго ждал этого момента. Я буду там.
+	AI_Output(other,self,"DIA_Lee_KnowWhereEnemy_Yes_15_00");	//Go pack your things, then!
+	AI_Output(self,other,"DIA_Lee_KnowWhereEnemy_Yes_04_01");	//What? Right now?
+	AI_Output(other,self,"DIA_Lee_KnowWhereEnemy_Yes_15_02");	//Yes, I'm planning to get out of here, and if you want to join me, come down to the harbor. We'll meet at the ship.
+	AI_Output(self,other,"DIA_Lee_KnowWhereEnemy_Yes_04_03");	//I've waited a long time for this moment. I'll be there.
 	B_JoinShip(self);
 };
 
 func void DIA_Lee_KnowWhereEnemy_No()
 {
-	AI_Output(other,self,"DIA_Lee_KnowWhereEnemy_No_15_00");	//Я дам тебе знать, если ты мне понадобишься.
-	AI_Output(self,other,"DIA_Lee_KnowWhereEnemy_No_04_01");	//Надеюсь, ты знаешь, что делаешь. Но помни, что хороших бойцов никогда не бывает слишком много.
-	AI_Output(self,other,"DIA_Lee_KnowWhereEnemy_No_04_02");	//(ухмыляется) Если это только не полные кретины вроде Сильвио.
+	AI_Output(other,self,"DIA_Lee_KnowWhereEnemy_No_15_00");	//I'll let you know if I can use you.
+	AI_Output(self,other,"DIA_Lee_KnowWhereEnemy_No_04_01");	//You must know what you want. But you can never have enough good fighters around.
+	AI_Output(self,other,"DIA_Lee_KnowWhereEnemy_No_04_02");	//(grins) Unless they're utter morons like Sylvio.
 	Lee_IsOnBoard = LOG_OBSOLETE;
 	Info_ClearChoices(DIA_Lee_KnowWhereEnemy);
 };
@@ -1920,7 +1920,7 @@ instance DIA_Lee_LeaveMyShip(C_Info)
 	condition = DIA_Lee_LeaveMyShip_Condition;
 	information = DIA_Lee_LeaveMyShip_Info;
 	permanent = TRUE;
-	description = "Я все-таки не могу взять тебя с собой!";
+	description = "I can't use you after all!";
 };
 
 
@@ -1934,8 +1934,8 @@ func int DIA_Lee_LeaveMyShip_Condition()
 
 func void DIA_Lee_LeaveMyShip_Info()
 {
-	AI_Output(other,self,"DIA_Lee_LeaveMyShip_15_00");	//Я все-таки не могу взять тебя с собой!
-	AI_Output(self,other,"DIA_Lee_LeaveMyShip_04_01");	//Как скажешь. Ты знаешь, где меня найти, если что!
+	AI_Output(other,self,"DIA_Lee_LeaveMyShip_15_00");	//I can't use you after all!
+	AI_Output(self,other,"DIA_Lee_LeaveMyShip_04_01");	//Suit yourself, you know where to find me!
 	Lee_IsOnBoard = LOG_OBSOLETE;
 	Crewmember_Count -= 1;
 	self.aivar[AIV_Nerver] += 1;
@@ -1950,7 +1950,7 @@ instance DIA_Lee_StillNeedYou(C_Info)
 	condition = DIA_Lee_StillNeedYou_Condition;
 	information = DIA_Lee_StillNeedYou_Info;
 	permanent = TRUE;
-	description = "Ты мне все-таки нужен!";
+	description = "I can use you after all!";
 };
 
 
@@ -1964,16 +1964,16 @@ func int DIA_Lee_StillNeedYou_Condition()
 
 func void DIA_Lee_StillNeedYou_Info()
 {
-	AI_Output(other,self,"DIA_Lee_StillNeedYou_15_00");	//Ты мне все-таки нужен!
+	AI_Output(other,self,"DIA_Lee_StillNeedYou_15_00");	//I can use you after all!
 	if((Lee_IsOnBoard == LOG_OBSOLETE) && (self.aivar[AIV_Nerver] <= 2))
 	{
-		AI_Output(self,other,"DIA_Lee_StillNeedYou_04_01");	//Я знал, что понадоблюсь тебе! Увидимся на корабле.
+		AI_Output(self,other,"DIA_Lee_StillNeedYou_04_01");	//I knew you needed me! I'll see you on the ship.
 		B_JoinShip(self);
 	}
 	else
 	{
-		AI_Output(self,other,"DIA_Lee_StillNeedYou_04_02");	//Знаешь, а не пошел бы ты! Сначала ты сказал, чтобы я пришел, затем отправил меня назад!
-		AI_Output(self,other,"DIA_Lee_StillNeedYou_04_03");	//Найди себе другого идиота!
+		AI_Output(self,other,"DIA_Lee_StillNeedYou_04_02");	//You know what, screw you. First you say I should come, then you send me away again.
+		AI_Output(self,other,"DIA_Lee_StillNeedYou_04_03");	//Find yourself another idiot!
 		Lee_IsOnBoard = LOG_FAILED;
 		AI_StopProcessInfos(self);
 	};

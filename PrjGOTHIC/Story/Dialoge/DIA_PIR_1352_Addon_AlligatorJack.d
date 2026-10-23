@@ -21,13 +21,13 @@ func void DIA_Addon_AlligatorJack_EXIT_Info()
 {
 	if((MIS_KrokoJagd == LOG_SUCCESS) && (self.aivar[AIV_PARTYMEMBER] == FALSE) && (DIA_Addon_AlligatorJack_EXIT_Info_OneTime == FALSE))
 	{
-		AI_Output(self,other,"DIA_Addon_AlligatorJack_Exit_12_00");	//Если я тебе понадоблюсь, ты можешь найти меня у моего лагеря рядом с частоколом.
+		AI_Output(self,other,"DIA_Addon_AlligatorJack_Exit_12_00");	//If you're looking for me, you'll usually find me near my camp in front of the palisade.
 		if(!Npc_IsDead(Henry))
 		{
 			if(Henry.aivar[AIV_TalkedToPlayer] == FALSE)
 			{
-				AI_Output(other,self,"DIA_Addon_AlligatorJack_Exit_15_01");	//Частоколом?
-				AI_Output(self,other,"DIA_Addon_AlligatorJack_Exit_12_02");	//Продолжай идти на запад, и ты увидишь, о чем я говорю.
+				AI_Output(other,self,"DIA_Addon_AlligatorJack_Exit_15_01");	//Palisade?
+				AI_Output(self,other,"DIA_Addon_AlligatorJack_Exit_12_02");	//Just continue west from here and you'll see what I mean.
 			};
 		};
 		AI_StopProcessInfos(self);
@@ -63,12 +63,12 @@ func void DIA_Addon_AlligatorJack_Hello_Info()
 {
 	if(!C_BanditArmorEquipped(other) && (VisibleGuild(other) != GIL_KDW))
 	{
-		AI_Output(self,other,"DIA_Addon_AlligatorJack_Hello_12_00");	//Кто, черт возьми, ты такой? Ты не похож на остальных.
-		AI_Output(other,self,"DIA_Addon_AlligatorJack_Hello_15_01");	//Каких еще остальных?
-		AI_Output(self,other,"DIA_Addon_AlligatorJack_Hello_12_02");	//Ну, магов, которые здесь обосновались.
-		AI_Output(self,other,"DIA_Addon_AlligatorJack_Hello_12_03");	//Ты ведь из их компании, так?
+		AI_Output(self,other,"DIA_Addon_AlligatorJack_Hello_12_00");	//Who on earth are YOU? You don't look like the others.
+		AI_Output(other,self,"DIA_Addon_AlligatorJack_Hello_15_01");	//What others?
+		AI_Output(self,other,"DIA_Addon_AlligatorJack_Hello_12_02");	//Well, the mages who are hanging around those ruins over there.
+		AI_Output(self,other,"DIA_Addon_AlligatorJack_Hello_12_03");	//Are you one of that bunch, then?
 	};
-	AI_Output(self,other,"DIA_Addon_AlligatorJack_Hello_12_04");	//Довольно смело с твоей стороны разгуливать здесь в одиночку.
+	AI_Output(self,other,"DIA_Addon_AlligatorJack_Hello_12_04");	//Brave thing to run around here by yourself.
 };
 
 
@@ -78,7 +78,7 @@ instance DIA_Addon_AlligatorJack_WerBistDu(C_Info)
 	nr = 5;
 	condition = DIA_Addon_AlligatorJack_WerBistDu_Condition;
 	information = DIA_Addon_AlligatorJack_WerBistDu_Info;
-	description = "Кто ты такой?";
+	description = "Who are you?";
 };
 
 
@@ -89,12 +89,12 @@ func int DIA_Addon_AlligatorJack_WerBistDu_Condition()
 
 func void DIA_Addon_AlligatorJack_WerBistDu_Info()
 {
-	AI_Output(other,self,"DIA_Addon_AlligatorJack_WerBistDu_15_00");	//Кто ты такой?
-	AI_Output(self,other,"DIA_Addon_AlligatorJack_WerBistDu_12_01");	//Уверен, ты обо мне слышал.
-	AI_Output(self,other,"DIA_Addon_AlligatorJack_WerBistDu_12_02");	//(гордо) Я - Аллигатор Джек.
-	AI_Output(self,other,"DIA_Addon_AlligatorJack_WerBistDu_12_03");	//Меня боятся моряки всей страны. Я - один из самых опасных пиратов в этих водах.
-	AI_Output(self,other,"DIA_Addon_AlligatorJack_WerBistDu_12_04");	//Вместе с капитаном Грегом мы ограбили больше купеческих кораблей, чем я могу сосчитать.
-	AI_Output(self,other,"DIA_Addon_AlligatorJack_WerBistDu_12_05");	//Так что сейчас ты разговариваешь с живой легендой.
+	AI_Output(other,self,"DIA_Addon_AlligatorJack_WerBistDu_15_00");	//Who are you?
+	AI_Output(self,other,"DIA_Addon_AlligatorJack_WerBistDu_12_01");	//I'm sure you've heard of me before.
+	AI_Output(self,other,"DIA_Addon_AlligatorJack_WerBistDu_12_02");	//(proudly) I'm Alligator Jack.
+	AI_Output(self,other,"DIA_Addon_AlligatorJack_WerBistDu_12_03");	//Feared all over the country. I'm one of the most dangerous pirates around here.
+	AI_Output(self,other,"DIA_Addon_AlligatorJack_WerBistDu_12_04");	//Together with Cap'n Greg I've boarded more merchant vessels than I count.
+	AI_Output(self,other,"DIA_Addon_AlligatorJack_WerBistDu_12_05");	//You're looking at a living legend here.
 };
 
 
@@ -104,7 +104,7 @@ instance DIA_Addon_AlligatorJack_Vorschlag(C_Info)
 	nr = 5;
 	condition = DIA_Addon_AlligatorJack_Vorschlag_Condition;
 	information = DIA_Addon_AlligatorJack_Vorschlag_Info;
-	description = "Ты знаешь человека по имени Ворон?";
+	description = "Do you know a fellow named Raven?";
 };
 
 
@@ -118,43 +118,43 @@ func int DIA_Addon_AlligatorJack_Vorschlag_Condition()
 
 func void DIA_Addon_AlligatorJack_Vorschlag_Info()
 {
-	AI_Output(other,self,"DIA_Addon_AlligatorJack_Vorschlag_15_00");	//Ты знаешь человека по имени Ворон?
-	AI_Output(self,other,"DIA_Addon_AlligatorJack_Vorschlag_12_01");	//Конечно. Он командует бандитами, живущими на востоке.
-	AI_Output(self,other,"DIA_Addon_AlligatorJack_Vorschlag_12_02");	//А что тебе от него надо?
-	B_LogEntry(TOPIC_Addon_RavenKDW,"Ворона и его бандитов можно найти в восточной части долины.");
+	AI_Output(other,self,"DIA_Addon_AlligatorJack_Vorschlag_15_00");	//Do you know a fellow named Raven?
+	AI_Output(self,other,"DIA_Addon_AlligatorJack_Vorschlag_12_01");	//Of course. He's the leader of the bandits to the east.
+	AI_Output(self,other,"DIA_Addon_AlligatorJack_Vorschlag_12_02");	//What's your business with HIM?
+	B_LogEntry(TOPIC_Addon_RavenKDW,"Raven and his bandits are in the eastern part of the valley.");
 	Info_ClearChoices(DIA_Addon_AlligatorJack_Vorschlag);
-	Info_AddChoice(DIA_Addon_AlligatorJack_Vorschlag,"Я хочу присоединиться к Ворону.",DIA_Addon_AlligatorJack_Vorschlag_join);
-	Info_AddChoice(DIA_Addon_AlligatorJack_Vorschlag,"Я должен убить Ворона.",DIA_Addon_AlligatorJack_Vorschlag_tot);
+	Info_AddChoice(DIA_Addon_AlligatorJack_Vorschlag,"I want to join him.",DIA_Addon_AlligatorJack_Vorschlag_join);
+	Info_AddChoice(DIA_Addon_AlligatorJack_Vorschlag,"I've got to kill him.",DIA_Addon_AlligatorJack_Vorschlag_tot);
 };
 
 func void B_AlligatorJack_Besser()
 {
 	if(GregIsBack == FALSE)
 	{
-		AI_Output(self,other,"DIA_Addon_AlligatorJack_Besser_12_00");	//Ладно, у меня к тебе есть лучшее предложение.
-		AI_Output(self,other,"DIA_Addon_AlligatorJack_Besser_12_01");	//Присоединяйся к нам.
-		AI_Output(self,other,"DIA_Addon_AlligatorJack_Besser_12_03");	//А когда ты попробуешь наш ром, у тебя поменяются взгляды на жизнь.
+		AI_Output(self,other,"DIA_Addon_AlligatorJack_Besser_12_00");	//I've got a better idea.
+		AI_Output(self,other,"DIA_Addon_AlligatorJack_Besser_12_01");	//Come and join us.
+		AI_Output(self,other,"DIA_Addon_AlligatorJack_Besser_12_03");	//Once you've tried our good home-brewed rum, things will look very different.
 	};
-	AI_Output(self,other,"DIA_Addon_AlligatorJack_Besser_12_02");	//У тебя будет время все обдумать.
+	AI_Output(self,other,"DIA_Addon_AlligatorJack_Besser_12_02");	//That'll give you time to think about it.
 	Info_ClearChoices(DIA_Addon_AlligatorJack_Vorschlag);
 };
 
 func void DIA_Addon_AlligatorJack_Vorschlag_tot()
 {
-	AI_Output(other,self,"DIA_Addon_AlligatorJack_Vorschlag_tot_15_00");	//Я должен убить Ворона.
-	AI_Output(self,other,"DIA_Addon_AlligatorJack_Vorschlag_tot_12_01");	//(смеется) Что? Ты? И как ты собираешься это сделать?
-	AI_Output(self,other,"DIA_Addon_AlligatorJack_Vorschlag_tot_12_02");	//Разве он тебе по силам?
-	AI_Output(self,other,"DIA_Addon_AlligatorJack_Vorschlag_tot_12_03");	//Ты к нему и близко не подойдешь. Его бандиты с тебя живьем шкуру сдерут.
-	AI_Output(self,other,"DIA_Addon_AlligatorJack_Vorschlag_tot_12_04");	//Ты даже через первый их пост не пройдешь.
-	AI_Output(self,other,"DIA_Addon_AlligatorJack_Vorschlag_tot_12_05");	//Выглядишь ты так, что у них при виде тебя сразу руки зачешутся.
+	AI_Output(other,self,"DIA_Addon_AlligatorJack_Vorschlag_tot_15_00");	//I've got to kill him.
+	AI_Output(self,other,"DIA_Addon_AlligatorJack_Vorschlag_tot_12_01");	//(laughs) What? YOU? How are you going to do THAT?
+	AI_Output(self,other,"DIA_Addon_AlligatorJack_Vorschlag_tot_12_02");	//Isn't that guy way out of your league?
+	AI_Output(self,other,"DIA_Addon_AlligatorJack_Vorschlag_tot_12_03");	//You won't even get close to him. The bandits he's surrounded himself with will skin you alive first.
+	AI_Output(self,other,"DIA_Addon_AlligatorJack_Vorschlag_tot_12_04");	//You won't even get past their first outpost.
+	AI_Output(self,other,"DIA_Addon_AlligatorJack_Vorschlag_tot_12_05");	//The way you look, those bandits will get itchy fingers when they spot you a mile away.
 	B_AlligatorJack_Besser();
 };
 
 func void DIA_Addon_AlligatorJack_Vorschlag_join()
 {
-	AI_Output(other,self,"DIA_Addon_AlligatorJack_Vorschlag_join_15_00");	//Я хочу присоединиться к Ворону.
-	AI_Output(self,other,"DIA_Addon_AlligatorJack_Vorschlag_join_12_01");	//Действительно?
-	AI_Output(self,other,"DIA_Addon_AlligatorJack_Vorschlag_join_12_02");	//А выглядишь ты не так, как человек, готовый присоединиться к этому отребью.
+	AI_Output(other,self,"DIA_Addon_AlligatorJack_Vorschlag_join_15_00");	//I want to join him.
+	AI_Output(self,other,"DIA_Addon_AlligatorJack_Vorschlag_join_12_01");	//(slyly) Is that so?
+	AI_Output(self,other,"DIA_Addon_AlligatorJack_Vorschlag_join_12_02");	//But you don't look at all like someone who would want to join those crackpots.
 	B_AlligatorJack_Besser();
 };
 
@@ -165,7 +165,7 @@ instance DIA_Addon_AlligatorJack_BDTRuestung(C_Info)
 	nr = 5;
 	condition = DIA_Addon_AlligatorJack_BDTRuestung_Condition;
 	information = DIA_Addon_AlligatorJack_BDTRuestung_Info;
-	description = "Мне нужны бандитские доспехи.";
+	description = "I need a bandit's armor.";
 };
 
 
@@ -182,27 +182,27 @@ func int DIA_Addon_AlligatorJack_BDTRuestung_Condition()
 
 func void DIA_Addon_AlligatorJack_BDTRuestung_Info()
 {
-	AI_Output(other,self,"DIA_Addon_AlligatorJack_BDTRuestung_15_00");	//Мне нужны бандитские доспехи.
-	AI_Output(self,other,"DIA_Addon_AlligatorJack_BDTRuestung_12_01");	//Зачем это они тебе понадобились?
-	AI_Output(self,other,"DIA_Addon_AlligatorJack_BDTRuestung_12_02");	//Если тебя в них увидят, ты можешь попасть в беду.
-	AI_Output(self,other,"DIA_Addon_AlligatorJack_BDTRuestung_12_03");	//Тебя примут за бандита и попытаются убить.
+	AI_Output(other,self,"DIA_Addon_AlligatorJack_BDTRuestung_15_00");	//I need a bandit's armor.
+	AI_Output(self,other,"DIA_Addon_AlligatorJack_BDTRuestung_12_01");	//What would you do with THAT?
+	AI_Output(self,other,"DIA_Addon_AlligatorJack_BDTRuestung_12_02");	//It'll only get you into trouble if you're seen with it.
+	AI_Output(self,other,"DIA_Addon_AlligatorJack_BDTRuestung_12_03");	//Everyone's going to take you for a bandit and will try to kill you.
 	Info_ClearChoices(DIA_Addon_AlligatorJack_BDTRuestung);
-	Info_AddChoice(DIA_Addon_AlligatorJack_BDTRuestung,"Ты не знаешь, где мне найти такие доспехи?",DIA_Addon_AlligatorJack_BDTRuestung_wo);
-	Info_AddChoice(DIA_Addon_AlligatorJack_BDTRuestung,"Звучит неплохо...",DIA_Addon_AlligatorJack_BDTRuestung_gut);
+	Info_AddChoice(DIA_Addon_AlligatorJack_BDTRuestung,"Do you have any idea where I could find armor like that?",DIA_Addon_AlligatorJack_BDTRuestung_wo);
+	Info_AddChoice(DIA_Addon_AlligatorJack_BDTRuestung,"Sounds good...",DIA_Addon_AlligatorJack_BDTRuestung_gut);
 };
 
 func void DIA_Addon_AlligatorJack_BDTRuestung_gut()
 {
 	DIA_Common_SoundsGood();
-	AI_Output(self,other,"DIA_Addon_AlligatorJack_BDTRuestung_gut_12_01");	//Да, для того, кто задумал покончить жизнь самоубийством.
+	AI_Output(self,other,"DIA_Addon_AlligatorJack_BDTRuestung_gut_12_01");	//Yes, but only to someone who's suicidal.
 };
 
 func void DIA_Addon_AlligatorJack_BDTRuestung_wo()
 {
-	AI_Output(other,self,"DIA_Addon_AlligatorJack_BDTRuestung_wo_15_00");	//Ты не знаешь, где мне найти такие доспехи?
-	AI_Output(self,other,"DIA_Addon_AlligatorJack_BDTRuestung_wo_12_01");	//У нас в пиратском лагере был один комплект.
-	AI_Output(self,other,"DIA_Addon_AlligatorJack_BDTRuestung_wo_12_03");	//Не знаю, остался ли он до сих пор.
-	B_LogEntry(TOPIC_Addon_BDTRuestung,"У пиратов должны быть доспехи бандитов. Но Аллигатор Джек не может сказать мне, так ли это.");
+	AI_Output(other,self,"DIA_Addon_AlligatorJack_BDTRuestung_wo_15_00");	//Do you have any idea where I could find armor like that?
+	AI_Output(self,other,"DIA_Addon_AlligatorJack_BDTRuestung_wo_12_01");	//We used to have one in our pirate camp.
+	AI_Output(self,other,"DIA_Addon_AlligatorJack_BDTRuestung_wo_12_03");	//But I don't know whether it's still there.
+	B_LogEntry(TOPIC_Addon_BDTRuestung,"The pirates are supposed to have a suit of bandit armor. But Alligator Jack couldn't tell me if it exists.");
 	Info_ClearChoices(DIA_Addon_AlligatorJack_BDTRuestung);
 };
 
@@ -213,7 +213,7 @@ instance DIA_Addon_AlligatorJack_Greg(C_Info)
 	nr = 5;
 	condition = DIA_Addon_AlligatorJack_Greg_Condition;
 	information = DIA_Addon_AlligatorJack_Greg_Info;
-	description = "Вашего капитана зовут Грег?";
+	description = "Your captain's name is Greg?";
 };
 
 
@@ -227,21 +227,21 @@ func int DIA_Addon_AlligatorJack_Greg_Condition()
 
 func void DIA_Addon_AlligatorJack_Greg_Info()
 {
-	AI_Output(other,self,"DIA_Addon_AlligatorJack_Greg_15_00");	//Вашего капитана зовут Грег?
-	AI_Output(self,other,"DIA_Addon_AlligatorJack_Greg_12_01");	//Да. И это самый величайший пират, когда-либо бороздивший море.
+	AI_Output(other,self,"DIA_Addon_AlligatorJack_Greg_15_00");	//Your captain's name is Greg?
+	AI_Output(self,other,"DIA_Addon_AlligatorJack_Greg_12_01");	//Right. He's the greatest pirate the sea ever spawned.
 	if(PlayerTalkedToGregNW == TRUE)
 	{
-		AI_Output(other,self,"DIA_Addon_AlligatorJack_Greg_15_02");	//Думаю, я знаю вашего капитана. Я встречал его в Хоринисе.
-		AI_Output(self,other,"DIA_Addon_AlligatorJack_Greg_12_03");	//(смеется) Грега? В Хоринисе? Чепуха!
-		AI_Output(self,other,"DIA_Addon_AlligatorJack_Greg_12_04");	//Грег с частью команды отправился в море за добычей.
-		AI_Output(self,other,"DIA_Addon_AlligatorJack_Greg_12_05");	//В Хоринис он может попасть только на королевской тюремной галере.
-		AI_Output(self,other,"DIA_Addon_AlligatorJack_Greg_12_06");	//Это же один из самых известных преступников в стране.
-		AI_Output(self,other,"DIA_Addon_AlligatorJack_Greg_12_07");	//Он ни за что не зайдет в город по своей воле. Первый же стражник задержит его и бросит в тюрьму.
-		AI_Output(other,self,"DIA_Addon_AlligatorJack_Greg_15_08");	//Ну, если ты так говоришь...
+		AI_Output(other,self,"DIA_Addon_AlligatorJack_Greg_15_02");	//I think I know your captain. I met him in Khorinis.
+		AI_Output(self,other,"DIA_Addon_AlligatorJack_Greg_12_03");	//(laughs) Greg? In Khorinis? Nonsense!
+		AI_Output(self,other,"DIA_Addon_AlligatorJack_Greg_12_04");	//Greg is out at sea after booty with some of the lads.
+		AI_Output(self,other,"DIA_Addon_AlligatorJack_Greg_12_05");	//The only thing that could bring Greg to Khorinis would be one of the King's prison galleys.
+		AI_Output(self,other,"DIA_Addon_AlligatorJack_Greg_12_06");	//He's one of the most wanted men in the land.
+		AI_Output(self,other,"DIA_Addon_AlligatorJack_Greg_12_07");	//He'd never march into town voluntarily and have the royal guard throw him into prison.
+		AI_Output(other,self,"DIA_Addon_AlligatorJack_Greg_15_08");	//If you say so.
 	}
 	else
 	{
-		AI_Output(self,other,"DIA_Addon_AlligatorJack_Greg_12_04");	//Грег с частью команды отправился в море за добычей.
+		AI_Output(self,other,"DIA_Addon_AlligatorJack_Greg_12_04");	//Greg is out at sea after booty with some of the lads.
 	};
 };
 
@@ -252,7 +252,7 @@ instance DIA_Addon_AlligatorJack_PIRLager(C_Info)
 	nr = 5;
 	condition = DIA_Addon_AlligatorJack_PIRLager_Condition;
 	information = DIA_Addon_AlligatorJack_PIRLager_Info;
-	description = "Где находится ваш лагерь?";
+	description = "Where's your pirate camp?";
 };
 
 
@@ -266,17 +266,17 @@ func int DIA_Addon_AlligatorJack_PIRLager_Condition()
 
 func void DIA_Addon_AlligatorJack_PIRLager_Info()
 {
-	AI_Output(other,self,"DIA_Addon_AlligatorJack_PIRLager_15_00");	//Где находится ваш лагерь?
-	AI_Output(self,other,"DIA_Addon_AlligatorJack_PIRLager_12_01");	//Видишь этот проход? Иди через него и направляйся на запад. Рано или поздно ты дойдешь до нашего берега.
-	AI_Output(self,other,"DIA_Addon_AlligatorJack_PIRLager_12_02");	//Там и стоят наши дома.
-	AI_Output(self,other,"DIA_Addon_AlligatorJack_PIRLager_12_03");	//Я бы мог тебя проводить, но ты должен оказать мне одну услугу.
-	AI_Output(other,self,"DIA_Addon_AlligatorJack_PIRLager_15_04");	//Какую же?
-	AI_Output(self,other,"DIA_Addon_AlligatorJack_PIRLager_12_05");	//Прежде чем возвращаться в лагерь, я должен добыть ребятам еды.
-	AI_Output(self,other,"DIA_Addon_AlligatorJack_PIRLager_12_06");	//Судя по виду, ты сильный человек.
-	AI_Output(self,other,"DIA_Addon_AlligatorJack_PIRLager_12_07");	//Ты мог бы помочь мне охотиться. Согласен?
+	AI_Output(other,self,"DIA_Addon_AlligatorJack_PIRLager_15_00");	//Where's your pirate camp?
+	AI_Output(self,other,"DIA_Addon_AlligatorJack_PIRLager_12_01");	//See the cave passage over there? Go through it and continue west, and you'll come to our beach sooner or later.
+	AI_Output(self,other,"DIA_Addon_AlligatorJack_PIRLager_12_02");	//That's where our log huts are.
+	AI_Output(self,other,"DIA_Addon_AlligatorJack_PIRLager_12_03");	//I can take you there if you want, if you do me a favor first.
+	AI_Output(other,self,"DIA_Addon_AlligatorJack_PIRLager_15_04");	//What would that be?
+	AI_Output(self,other,"DIA_Addon_AlligatorJack_PIRLager_12_05");	//I'll have to get the boys some meat before I can go back to camp.
+	AI_Output(self,other,"DIA_Addon_AlligatorJack_PIRLager_12_06");	//You're a strong fellow.
+	AI_Output(self,other,"DIA_Addon_AlligatorJack_PIRLager_12_07");	//I could use your help hunting. Interested?
 	Log_CreateTopic(TOPIC_Addon_RatHunt,LOG_MISSION);
 	Log_SetTopicStatus(TOPIC_Addon_RatHunt,LOG_RUNNING);
-	B_LogEntry(TOPIC_Addon_RatHunt,"Аллигатору Джеку нужна помощь в охоте.");
+	B_LogEntry(TOPIC_Addon_RatHunt,"The only thing that is remotely edible in the area is swamp rats.");
 };
 
 
@@ -286,7 +286,7 @@ instance DIA_Addon_AlligatorJack_WasJagen(C_Info)
 	nr = 5;
 	condition = DIA_Addon_AlligatorJack_WasJagen_Condition;
 	information = DIA_Addon_AlligatorJack_WasJagen_Info;
-	description = "На кого ты охотишься?";
+	description = "What is it you hunt?";
 };
 
 
@@ -304,16 +304,16 @@ func int DIA_Addon_AlligatorJack_WasJagen_Condition()
 
 func void DIA_Addon_AlligatorJack_WasJagen_Info()
 {
-	AI_Output(other,self,"DIA_Addon_AlligatorJack_WasJagen_15_00");	//На кого ты охотишься?
-	AI_Output(self,other,"DIA_Addon_AlligatorJack_WasJagen_12_01");	//Чаще всего на аллигаторов. Но их мясо несъедобно.
-	AI_Output(self,other,"DIA_Addon_AlligatorJack_WasJagen_12_02");	//К тому же, их здесь уже не осталось.
-	AI_Output(self,other,"DIA_Addon_AlligatorJack_WasJagen_12_03");	//Поэтому мне приходится ловить болотных крыс.
-	AI_Output(other,self,"DIA_Addon_AlligatorJack_WasJagen_15_04");	//Что?
-	AI_Output(self,other,"DIA_Addon_AlligatorJack_WasJagen_12_05");	//Мясо большинства местных зверей либо имеет вкус старых носков, либо жесткое, как подметки.
-	AI_Output(self,other,"DIA_Addon_AlligatorJack_WasJagen_12_06");	//Более-менее съедобно только мясо этих жирных болотных крыс.
+	AI_Output(other,self,"DIA_Addon_AlligatorJack_WasJagen_15_00");	//What is it you hunt?
+	AI_Output(self,other,"DIA_Addon_AlligatorJack_WasJagen_12_01");	//Only alligators, usually. But they're no good for eating.
+	AI_Output(self,other,"DIA_Addon_AlligatorJack_WasJagen_12_02");	//And there aren't any left around here anyway.
+	AI_Output(self,other,"DIA_Addon_AlligatorJack_WasJagen_12_03");	//So I take what I can find: swamp rats.
+	AI_Output(other,self,"DIA_Addon_AlligatorJack_WasJagen_15_04");	//What?
+	AI_Output(self,other,"DIA_Addon_AlligatorJack_WasJagen_12_05");	//Most beasts around here taste like old socks, or they're as tough as alligator meat.
+	AI_Output(self,other,"DIA_Addon_AlligatorJack_WasJagen_12_06");	//Those fat swamp rats are the only thing that is remotely edible.
 	if(Npc_KnowsInfo(other,DIA_Addon_AlligatorJack_PIRLager))
 	{
-		B_LogEntry(TOPIC_Addon_RatHunt,"Единственное животное здесь, мясо которого можно есть - это болотная крыса.");
+		B_LogEntry(TOPIC_Addon_RatHunt,"The only thing that is remotely edible in the area is swamp rats.");
 	};
 };
 
@@ -324,7 +324,7 @@ instance DIA_Addon_AlligatorJack_Pirates(C_Info)
 	nr = 5;
 	condition = DIA_Addon_AlligatorJack_Pirates_Condition;
 	information = DIA_Addon_AlligatorJack_Pirates_Info;
-	description = "Расскажи мне больше о пиратах.";
+	description = "Tell me more about you pirates.";
 };
 
 
@@ -342,15 +342,15 @@ func int DIA_Addon_AlligatorJack_Pirates_Condition()
 
 func void DIA_Addon_AlligatorJack_Pirates_Info()
 {
-	AI_Output(other,self,"DIA_Addon_AlligatorJack_Pirates_15_00");	//Расскажи мне больше о пиратах.
-	AI_Output(self,other,"DIA_Addon_AlligatorJack_Pirates_12_01");	//Мы живем здесь уже много лет. До начала войны нас знали везде, от Хориниса до континента.
-	AI_Output(self,other,"DIA_Addon_AlligatorJack_Pirates_12_02");	//Один вид нашего флага вселял ужас в сердца матросов на торговых кораблях.
-	AI_Output(self,other,"DIA_Addon_AlligatorJack_Pirates_12_03");	//Но те времена прошли. Уже несколько недель нам не встречались корабли с добычей.
+	AI_Output(other,self,"DIA_Addon_AlligatorJack_Pirates_15_00");	//Tell me more about you pirates.
+	AI_Output(self,other,"DIA_Addon_AlligatorJack_Pirates_12_01");	//We've been living here for years. Back before the war, everyone knew us from here to the mainland.
+	AI_Output(self,other,"DIA_Addon_AlligatorJack_Pirates_12_02");	//Our flag alone would spread terror among the crews of merchant vessels.
+	AI_Output(self,other,"DIA_Addon_AlligatorJack_Pirates_12_03");	//But those times are past now. It's been weeks since we've run into a merchant vessel.
 	if(GregIsBack == FALSE)
 	{
-		AI_Output(self,other,"DIA_Addon_AlligatorJack_Pirates_12_04");	//Капитан Грег с горсткой людей отправился на поиски кораблей.
-		AI_Output(self,other,"DIA_Addon_AlligatorJack_Pirates_12_05");	//А остальные просто сидят в лагере и ждут, когда он вернется.
-		AI_Output(self,other,"DIA_Addon_AlligatorJack_Pirates_12_06");	//Надеюсь, он привезет солидный куш.
+		AI_Output(self,other,"DIA_Addon_AlligatorJack_Pirates_12_04");	//Our Cap'n Greg left to try and catch another.
+		AI_Output(self,other,"DIA_Addon_AlligatorJack_Pirates_12_05");	//The rest of us are sitting here in camp, twiddling our thumbs until he comes back.
+		AI_Output(self,other,"DIA_Addon_AlligatorJack_Pirates_12_06");	//I hope he'll bring back lots of booty.
 	};
 };
 
@@ -362,7 +362,7 @@ instance DIA_Addon_AlligatorJack_LetsGoHunting(C_Info)
 	condition = DIA_Addon_AlligatorJack_LetsGoHunting_Condition;
 	information = DIA_Addon_AlligatorJack_LetsGoHunting_Info;
 	permanent = TRUE;
-	description = "Пойдем на охоту.";
+	description = "Let's go hunting.";
 };
 
 
@@ -376,12 +376,12 @@ func int DIA_Addon_AlligatorJack_LetsGoHunting_Condition()
 
 func void DIA_Addon_AlligatorJack_LetsGoHunting_Info()
 {
-	AI_Output(other,self,"DIA_Addon_AlligatorJack_LetsGoHunting_15_00");	//Пойдем на охоту.
-	AI_Output(self,other,"DIA_Addon_AlligatorJack_LetsGoHunting_12_01");	//Отлично. Вдвоем мы с легкостью с этим справимся.
-	AI_Output(self,other,"DIA_Addon_AlligatorJack_LetsGoHunting_12_02");	//Ты готов?
+	AI_Output(other,self,"DIA_Addon_AlligatorJack_LetsGoHunting_15_00");	//Let's go hunting.
+	AI_Output(self,other,"DIA_Addon_AlligatorJack_LetsGoHunting_12_01");	//All right. With two people, that's child's play.
+	AI_Output(self,other,"DIA_Addon_AlligatorJack_LetsGoHunting_12_02");	//Are you ready?
 	Info_ClearChoices(DIA_Addon_AlligatorJack_LetsGoHunting);
-	Info_AddChoice(DIA_Addon_AlligatorJack_LetsGoHunting,"Еще нет.",DIA_Addon_AlligatorJack_LetsGoHunting_No);
-	Info_AddChoice(DIA_Addon_AlligatorJack_LetsGoHunting,"Да.",DIA_Addon_AlligatorJack_LetsGoHunting_Yes);
+	Info_AddChoice(DIA_Addon_AlligatorJack_LetsGoHunting,"No, not yet.",DIA_Addon_AlligatorJack_LetsGoHunting_No);
+	Info_AddChoice(DIA_Addon_AlligatorJack_LetsGoHunting,"Yes.",DIA_Addon_AlligatorJack_LetsGoHunting_Yes);
 };
 
 
@@ -392,8 +392,8 @@ const int AlligatorJack_Canyon = 4;
 
 func void DIA_Addon_AlligatorJack_LetsGoHunting_Yes()
 {
-	AI_Output(other,self,"DIA_Addon_AlligatorJack_LetsGoHunting_Yes_15_00");	//Да.
-	AI_Output(self,other,"DIA_Addon_AlligatorJack_LetsGoHunting_Yes_12_01");	//Прекрасно. Держись рядом со мной.
+	AI_Output(other,self,"DIA_Addon_AlligatorJack_LetsGoHunting_Yes_15_00");	//Yes.
+	AI_Output(self,other,"DIA_Addon_AlligatorJack_LetsGoHunting_Yes_12_01");	//Great. Just stay right behind me.
 	AI_StopProcessInfos(self);
 	self.aivar[AIV_PARTYMEMBER] = TRUE;
 	Npc_ExchangeRoutine(self,"HUNT1");
@@ -409,8 +409,8 @@ func void DIA_Addon_AlligatorJack_LetsGoHunting_Yes()
 
 func void DIA_Addon_AlligatorJack_LetsGoHunting_No()
 {
-	AI_Output(other,self,"DIA_Addon_AlligatorJack_LetsGoHunting_No_15_00");	//Еще нет.
-	AI_Output(self,other,"DIA_Addon_AlligatorJack_LetsGoHunting_No_12_01");	//Давай быстрее.
+	AI_Output(other,self,"DIA_Addon_AlligatorJack_LetsGoHunting_No_15_00");	//No, not yet.
+	AI_Output(self,other,"DIA_Addon_AlligatorJack_LetsGoHunting_No_12_01");	//Hurry up, then.
 	Info_ClearChoices(DIA_Addon_AlligatorJack_LetsGoHunting);
 };
 
@@ -438,9 +438,9 @@ func int DIA_Addon_AlligatorJack_AlligatorJackInter1_Condition()
 
 func void DIA_Addon_AlligatorJack_AlligatorJackInter1_Info()
 {
-	AI_Output(self,other,"DIA_Addon_AlligatorJack_AlligatorJackInter1_12_00");	//Низины.
-	AI_Output(self,other,"DIA_Addon_AlligatorJack_AlligatorJackInter1_12_01");	//Здесь эти крысы водятся.
-	AI_Output(self,other,"DIA_Addon_AlligatorJack_AlligatorJackInter1_12_02");	//Следуй за мной.
+	AI_Output(self,other,"DIA_Addon_AlligatorJack_AlligatorJackInter1_12_00");	//The hollow.
+	AI_Output(self,other,"DIA_Addon_AlligatorJack_AlligatorJackInter1_12_01");	//There should be some of those beasts around here.
+	AI_Output(self,other,"DIA_Addon_AlligatorJack_AlligatorJackInter1_12_02");	//Follow me.
 	AI_StopProcessInfos(self);
 	Npc_ExchangeRoutine(self,"HUNT2");
 	AlligatorJack_JagdStart = AlligatorJack_Kessel;
@@ -449,7 +449,7 @@ func void DIA_Addon_AlligatorJack_AlligatorJackInter1_Info()
 
 func void B_AlliJack_AlliKlar()
 {
-	AI_Output(self,other,"DIA_Addon_AlligatorJack_Anheuern_12_01");	//Хорошо...
+	AI_Output(self,other,"DIA_Addon_AlligatorJack_Anheuern_12_01");	//All right then.
 };
 
 instance DIA_Addon_AlligatorJack_TheHunt(C_Info)
@@ -475,25 +475,25 @@ func int DIA_Addon_AlligatorJack_TheHunt_Condition()
 
 func void DIA_Addon_AlligatorJack_TheHunt_Info()
 {
-	AI_Output(self,other,"DIA_Addon_AlligatorJack_TheHunt_12_00");	//Этого я и боялся.
-	AI_Output(other,self,"DIA_Addon_AlligatorJack_TheHunt_15_01");	//Чего?
-	AI_Output(self,other,"DIA_Addon_AlligatorJack_TheHunt_12_02");	//Здесь только половина от того количества дичи, что нам нужно.
-	AI_Output(self,other,"DIA_Addon_AlligatorJack_TheHunt_12_03");	//Теперь нам придется отправиться в каньон.
-	AI_Output(self,other,"DIA_Addon_AlligatorJack_TheHunt_12_04");	//Будь осторожен. Углубляться в каньон крайне опасно.
-	AI_Output(self,other,"DIA_Addon_AlligatorJack_TheHunt_12_05");	//Если тебе дорога жизнь, не отходи от меня.
+	AI_Output(self,other,"DIA_Addon_AlligatorJack_TheHunt_12_00");	//I was afraid of that.
+	AI_Output(other,self,"DIA_Addon_AlligatorJack_TheHunt_15_01");	//What?
+	AI_Output(self,other,"DIA_Addon_AlligatorJack_TheHunt_12_02");	//This handful of beasts here is only about half of what I need.
+	AI_Output(self,other,"DIA_Addon_AlligatorJack_TheHunt_12_03");	//Now we'll have to enter the canyon.
+	AI_Output(self,other,"DIA_Addon_AlligatorJack_TheHunt_12_04");	//Watch out, it's very dangerous deeper down in the canyon.
+	AI_Output(self,other,"DIA_Addon_AlligatorJack_TheHunt_12_05");	//If you hold your life dear, stay very close to me.
 	Wld_InsertNpc(Waran,"ADW_ENTRANCE_2_VALLEY_10");
 	Wld_InsertNpc(Waran,"ADW_ENTRANCE_2_VALLEY_10");
 	Info_ClearChoices(DIA_Addon_AlligatorJack_TheHunt);
-	Info_AddChoice(DIA_Addon_AlligatorJack_TheHunt,"А что там, в каньоне?",DIA_Addon_AlligatorJack_TheHunt_Enough);
+	Info_AddChoice(DIA_Addon_AlligatorJack_TheHunt,"What IS there in the canyon?",DIA_Addon_AlligatorJack_TheHunt_Enough);
 	Info_AddChoice(DIA_Addon_AlligatorJack_TheHunt,"Мне нужно идти.",DIA_Addon_AlligatorJack_TheHunt_Stop);
-	Info_AddChoice(DIA_Addon_AlligatorJack_TheHunt,"Хорошо, пойдем.",DIA_Addon_AlligatorJack_TheHunt_Running);
+	Info_AddChoice(DIA_Addon_AlligatorJack_TheHunt,"Fine, let's go.",DIA_Addon_AlligatorJack_TheHunt_Running);
 };
 
 func void DIA_Addon_AlligatorJack_TheHunt_Enough()
 {
-	AI_Output(other,self,"DIA_Addon_AlligatorJack_TheHunt_Enough_15_00");	//А что там, в каньоне?
-	AI_Output(self,other,"DIA_Addon_AlligatorJack_TheHunt_Enough_12_01");	//Мы стараемся избегать этого места.
-	AI_Output(self,other,"DIA_Addon_AlligatorJack_TheHunt_Enough_12_02");	//Там живут бритвозубы. Мерзкие твари. Если хочешь жить - держись от них подальше.
+	AI_Output(other,self,"DIA_Addon_AlligatorJack_TheHunt_Enough_15_00");	//What IS there in the canyon?
+	AI_Output(self,other,"DIA_Addon_AlligatorJack_TheHunt_Enough_12_01");	//We avoid that area if it's at all possible.
+	AI_Output(self,other,"DIA_Addon_AlligatorJack_TheHunt_Enough_12_02");	//That's where you find razors. Tough beasts, those. Stay away from them if you want to live another day.
 };
 
 func void DIA_Addon_AlligatorJack_TheHunt_Stop()
@@ -509,8 +509,8 @@ func void DIA_Addon_AlligatorJack_TheHunt_Stop()
 
 func void DIA_Addon_AlligatorJack_TheHunt_Running()
 {
-	AI_Output(other,self,"DIA_Addon_AlligatorJack_TheHunt_Running_15_00");	//Хорошо, пойдем.
-	AI_Output(self,other,"DIA_Addon_AlligatorJack_TheHunt_Running_12_01");	//Замечательно.
+	AI_Output(other,self,"DIA_Addon_AlligatorJack_TheHunt_Running_15_00");	//Fine, let's go.
+	AI_Output(self,other,"DIA_Addon_AlligatorJack_TheHunt_Running_12_01");	//All right.
 	AI_StopProcessInfos(self);
 	Npc_ExchangeRoutine(self,"HUNT3");
 	AlligatorJack_JagdStart = AlligatorJack_Inter2;
@@ -540,7 +540,7 @@ func int DIA_Addon_AlligatorJack_AlligatorJackInter2_Condition()
 
 func void DIA_Addon_AlligatorJack_AlligatorJackInter2_Info()
 {
-	AI_Output(self,other,"DIA_Addon_AlligatorJack_AlligatorJackInter2_12_00");	//Вперед.
+	AI_Output(self,other,"DIA_Addon_AlligatorJack_AlligatorJackInter2_12_00");	//Come on.
 	AI_StopProcessInfos(self);
 	Npc_ExchangeRoutine(self,"HUNT4");
 	AlligatorJack_JagdStart = AlligatorJack_Canyon;
@@ -572,40 +572,40 @@ func void DIA_Addon_AlligatorJack_HuntEnd_Info()
 {
 	if(AlligatorJack_KrokosKilled == 0)
 	{
-		AI_Output(self,other,"DIA_Addon_AlligatorJack_HuntEnd_12_00");	//Не напомнишь мне, зачем я тебя взял?
-		AI_Output(self,other,"DIA_Addon_AlligatorJack_HuntEnd_12_01");	//Ты не убил ни одной болотной крысы!
-		AI_Output(self,other,"DIA_Addon_AlligatorJack_HuntEnd_12_02");	//Ну ладно. Возможно, из тебя и выйдет какой-нибудь толк.
+		AI_Output(self,other,"DIA_Addon_AlligatorJack_HuntEnd_12_00");	//Say, can you tell me what I took you along for?
+		AI_Output(self,other,"DIA_Addon_AlligatorJack_HuntEnd_12_01");	//You didn't kill a single swamp rat.
+		AI_Output(self,other,"DIA_Addon_AlligatorJack_HuntEnd_12_02");	//Oh well. Maybe you can be useful some other way.
 	}
 	else if(AlligatorJack_KrokosKilled == 1)
 	{
-		AI_Output(self,other,"DIA_Addon_AlligatorJack_HuntEnd_12_03");	//Неплохо. Такой человек, как ты, может нам пригодиться.
-		AI_Output(self,other,"DIA_Addon_AlligatorJack_HuntEnd_12_04");	//На первой же охоте ты добыл одного зверя. Очень хорошо.
+		AI_Output(self,other,"DIA_Addon_AlligatorJack_HuntEnd_12_03");	//Well done, we can use someone like you.
+		AI_Output(self,other,"DIA_Addon_AlligatorJack_HuntEnd_12_04");	//You brought down one of those beasts on your first hunt. Not bad.
 	}
 	else
 	{
-		AI_Output(self,other,"DIA_Addon_AlligatorJack_HuntEnd_12_05");	//А ты - хороший охотник.
-		AI_Output(self,other,"DIA_Addon_AlligatorJack_HuntEnd_12_06");	//Боги! Если ты и дальше будешь так охотиться, в следующий раз я смогу остаться в лагере.
+		AI_Output(self,other,"DIA_Addon_AlligatorJack_HuntEnd_12_05");	//You're a talented hunter.
+		AI_Output(self,other,"DIA_Addon_AlligatorJack_HuntEnd_12_06");	//My goodness! If you continue like that, I'll be able to stay in camp next time.
 	};
-	AI_Output(self,other,"DIA_Addon_AlligatorJack_PassHenry_12_07");	//Отнеси это мясо болотных крыс старому лентяю Моргану.
+	AI_Output(self,other,"DIA_Addon_AlligatorJack_PassHenry_12_07");	//Here, take this swamp rat meat to lazy old Morgan.
 	AI_WaitTillEnd(other,self);
 	B_GiveInvItems(self,other,ItFoMuttonRaw,10);
-	AI_Output(self,other,"DIA_Addon_AlligatorJack_PassHenry_12_08");	//Ты найдешь его в нашем лагере.
-	AI_Output(self,other,"DIA_Addon_AlligatorJack_PassHenry_12_09");	//Он наверняка нежится на солнышке. Отдай ему мясо, он ждет.
+	AI_Output(self,other,"DIA_Addon_AlligatorJack_PassHenry_12_08");	//You'll find him in our camp.
+	AI_Output(self,other,"DIA_Addon_AlligatorJack_PassHenry_12_09");	//He's probably lounging on the beach somewhere. He'll be waiting for this.
 	if(!Npc_IsDead(Henry))
 	{
 		if(Henry.aivar[AIV_PASSGATE] == FALSE)
 		{
-			AI_Output(self,other,"DIA_Addon_AlligatorJack_PassHenry_12_10");	//Вход в лагерь обычно охраняет Генри. Его задача - не пропускать бандитов.
-			AI_Output(self,other,"DIA_Addon_AlligatorJack_PassHenry_12_11");	//Если он откажется тебя впустить, скажи, что послал тебя я.
-			AI_Output(self,other,"DIA_Addon_AlligatorJack_PassHenry_12_12");	//Возможно, это сделает его более сговорчивым.
-			AI_Output(self,other,"DIA_Addon_AlligatorJack_PassHenry_12_13");	//Генри иногда увлекается ролью начальника...
+			AI_Output(self,other,"DIA_Addon_AlligatorJack_PassHenry_12_10");	//Henry usually guards the entrance to the camp and keeps a lookout for bandits.
+			AI_Output(self,other,"DIA_Addon_AlligatorJack_PassHenry_12_11");	//If he refuses to let you in, just tell him that I sent you.
+			AI_Output(self,other,"DIA_Addon_AlligatorJack_PassHenry_12_12");	//Maybe that'll make him a bit more sociable.
+			AI_Output(self,other,"DIA_Addon_AlligatorJack_PassHenry_12_13");	//Henry is a little too eager and a bit bossy, too.
 		};
 	};
 	self.aivar[AIV_PARTYMEMBER] = FALSE;
 	MIS_AlligatorJack_BringMeat = LOG_RUNNING;
 	Log_CreateTopic(TOPIC_Addon_BringMeat,LOG_MISSION);
 	Log_SetTopicStatus(TOPIC_Addon_BringMeat,LOG_RUNNING);
-	B_LogEntry(TOPIC_Addon_BringMeat,"Аллигатор Джек дал мне десять кусков мяса. Я должен передать их Моргану.");
+	B_LogEntry(TOPIC_Addon_BringMeat,"Alligator Jack gave me 10 pieces of meat. I'm supposed to take them to Morgan.");
 	Log_AddEntry(TOPIC_Addon_RatHunt,"Охота была удачной. Мы убили несколько болотных крыс.");
 	MIS_KrokoJagd = LOG_SUCCESS;
 	if(AlligatorJack_KrokosKilled > 0)
@@ -625,7 +625,7 @@ instance DIA_Addon_AlligatorJack_Angus(C_Info)
 	nr = 5;
 	condition = DIA_Addon_AlligatorJack_Angus_Condition;
 	information = DIA_Addon_AlligatorJack_Angus_Info;
-	description = "Ты знаешь Ангуса и Хэнка?";
+	description = "Do you know Angus and his friend Hank?";
 };
 
 
@@ -639,11 +639,11 @@ func int DIA_Addon_AlligatorJack_Angus_Condition()
 
 func void DIA_Addon_AlligatorJack_Angus_Info()
 {
-	AI_Output(other,self,"DIA_Addon_AlligatorJack_Angus_15_00");	//Ты знаешь Ангуса и Хэнка?
-	AI_Output(self,other,"DIA_Addon_AlligatorJack_Angus_12_03");	//Я их уже довольно давно не видел.
-	AI_Output(self,other,"DIA_Addon_AlligatorJack_Angus_12_04");	//И я не буду плакать, если эти бродяги и вовсе не вернутся.
-	AI_Output(other,self,"DIA_Addon_AlligatorJack_Angus_15_05");	//Почему?
-	AI_Output(self,other,"DIA_Addon_AlligatorJack_Angus_12_06");	//Эта парочка постоянно шатается у озера и пугает дичь.
+	AI_Output(other,self,"DIA_Addon_AlligatorJack_Angus_15_00");	//Do you know Angus and his friend Hank?
+	AI_Output(self,other,"DIA_Addon_AlligatorJack_Angus_12_03");	//I haven't seen them in a while.
+	AI_Output(self,other,"DIA_Addon_AlligatorJack_Angus_12_04");	//And I wouldn't mind if the pair of them never came back.
+	AI_Output(other,self,"DIA_Addon_AlligatorJack_Angus_15_05");	//Why?
+	AI_Output(self,other,"DIA_Addon_AlligatorJack_Angus_12_06");	//Oh, those bums always hung around the lake, scaring off the game.
 };
 
 
@@ -653,7 +653,7 @@ instance DIA_Addon_AlligatorJack_Lake(C_Info)
 	nr = 5;
 	condition = DIA_Addon_AlligatorJack_Lake_Condition;
 	information = DIA_Addon_AlligatorJack_Lake_Info;
-	description = "Что это за озеро?";
+	description = "WHAT lake would that be?";
 };
 
 
@@ -670,27 +670,27 @@ func int DIA_Addon_AlligatorJack_Lake_Condition()
 
 func void DIA_Addon_AlligatorJack_Lake_Info()
 {
-	AI_Output(other,self,"DIA_Addon_AlligatorJack_Lake_15_00");	//Что это за озеро?
+	AI_Output(other,self,"DIA_Addon_AlligatorJack_Lake_15_00");	//WHAT lake would that be?
 	if(MIS_KrokoJagd == LOG_SUCCESS)
 	{
-		AI_Output(self,other,"DIA_Addon_AlligatorJack_Lake_12_01");	//Помнишь нашу охоту?
-		AI_Output(other,self,"DIA_Addon_AlligatorJack_Lake_15_02");	//Да.
-		AI_Output(self,other,"DIA_Addon_AlligatorJack_Lake_12_03");	//Озеро в низине. Я постоянно их там встречал.
+		AI_Output(self,other,"DIA_Addon_AlligatorJack_Lake_12_01");	//Remember our hunt?
+		AI_Output(other,self,"DIA_Addon_AlligatorJack_Lake_15_02");	//Yep.
+		AI_Output(self,other,"DIA_Addon_AlligatorJack_Lake_12_03");	//The lake in the hollow. That's where I usually saw them.
 	}
 	else
 	{
-		AI_Output(self,other,"DIA_Addon_AlligatorJack_Lake_12_04");	//Озеро в большой низине.
-		AI_Output(self,other,"DIA_Addon_AlligatorJack_Lake_12_05");	//Иди от лагеря на восток. Не заметить низину невозможно.
-		AI_Output(self,other,"DIA_Addon_AlligatorJack_Lake_12_06");	//Там еще множество небольших водопадов.
-		AI_Output(self,other,"DIA_Addon_AlligatorJack_Lake_12_07");	//Будь внимателен - если у тебя под ногами ничего нет, кроме песка, значит, ты пропустил поворот и угодил в каньон.
+		AI_Output(self,other,"DIA_Addon_AlligatorJack_Lake_12_04");	//The lake in the big hollow.
+		AI_Output(self,other,"DIA_Addon_AlligatorJack_Lake_12_05");	//Just walk east from our camp. You can't miss the hollow.
+		AI_Output(self,other,"DIA_Addon_AlligatorJack_Lake_12_06");	//There's lots of little waterfalls there.
+		AI_Output(self,other,"DIA_Addon_AlligatorJack_Lake_12_07");	//But watch out - if there's nothing but dry sand underfoot, you've missed a turn and entered the canyon.
 	};
-	B_LogEntry(TOPIC_Addon_SkipsGrog,"Пещера должна быть в низине на востоке от лагеря, рядом с озером.");
+	B_LogEntry(TOPIC_Addon_SkipsGrog,"The cave should be in the hollow east of the camp, right by the lake.");
 };
 
 
 func void B_AlligatorJack_CanLearn()
 {
-	AI_Output(self,other,"DIA_Addon_AlligatorJack_CanLearn_12_02");	//Если хочешь, я могу заняться твоим обучением.
+	AI_Output(self,other,"DIA_Addon_AlligatorJack_CanLearn_12_02");	//I'll teach you if you like.
 	Log_CreateTopic(TOPIC_Addon_PIR_Teacher,LOG_NOTE);
 	B_LogEntry(TOPIC_Addon_PIR_Teacher,"Аллигатор Джек может обучить меня снимать кожу с рептилий и выдирать зубы. Кроме того, он может научить меня лучше стрелять из лука.");
 	AlligatorJack_Addon_TeachPlayer = TRUE;
@@ -720,7 +720,7 @@ instance DIA_Addon_AlligatorJack_CanLearn(C_Info)
 	condition = DIA_Addon_AlligatorJack_CanLearn_Condition;
 	information = DIA_Addon_AlligatorJack_CanLearn_Info;
 	permanent = TRUE;
-	description = "Ты можешь меня чему-нибудь научить?";
+	description = "Can you teach me something?";
 };
 
 
@@ -734,10 +734,10 @@ func int DIA_Addon_AlligatorJack_CanLearn_Condition()
 
 func void DIA_Addon_AlligatorJack_CanLearn_Info()
 {
-	AI_Output(other,self,"DIA_Addon_AlligatorJack_CanLearn_15_00");	//Ты можешь меня чему-нибудь научить?
+	AI_Output(other,self,"DIA_Addon_AlligatorJack_CanLearn_15_00");	//Can you teach me something?
 	if((VisibleTalentValue(NPC_TALENT_BOW) < TeachLimit_Bow_AlligatorJack) || (PLAYER_TALENT_TAKEANIMALTROPHY[TROPHY_ReptileSkin] == FALSE) || (PLAYER_TALENT_TAKEANIMALTROPHY[TROPHY_Teeth] == FALSE))
 	{
-		AI_Output(self,other,"DIA_Addon_AlligatorJack_CanLearn_12_01");	//Конечно. Я хороший охотник и могу научить тебя снимать с животных шкуры и выдирать зубы.
+		AI_Output(self,other,"DIA_Addon_AlligatorJack_CanLearn_12_01");	//Sure, I'm a good hunter and I can show you how to skin animals and pull their teeth.
 		if(MIS_KrokoJagd == LOG_SUCCESS)
 		{
 			B_AlligatorJack_CanLearn();
@@ -746,16 +746,16 @@ func void DIA_Addon_AlligatorJack_CanLearn_Info()
 		{
 			B_Say_Gold(self,other,AlligatorJack_TeachingCost);
 			Info_ClearChoices(DIA_Addon_AlligatorJack_CanLearn);
-			Info_AddChoice(DIA_Addon_AlligatorJack_CanLearn,"Я подумаю над этим.",DIA_Addon_AlligatorJack_CanLearn_NoPay);
+			Info_AddChoice(DIA_Addon_AlligatorJack_CanLearn,"I'll think about it.",DIA_Addon_AlligatorJack_CanLearn_NoPay);
 			if(Npc_HasItems(other,ItMi_Gold) >= AlligatorJack_TeachingCost)
 			{
-				Info_AddChoice(DIA_Addon_AlligatorJack_CanLearn,"Держи.",DIA_Addon_AlligatorJack_CanLearn_Pay);
+				Info_AddChoice(DIA_Addon_AlligatorJack_CanLearn,"Here's your gold.",DIA_Addon_AlligatorJack_CanLearn_Pay);
 			};
 		}
 		else
 		{
-			AI_Output(self,other,"DIA_Addon_AlligatorJack_CanLearn_12_03");	//Но сначала ты должен показать мне, что готов к жизни охотника.
-			AI_Output(self,other,"DIA_Addon_AlligatorJack_CanLearn_12_04");	//Я стану учить тебя только после того, как мы вместе сходим на охоту.
+			AI_Output(self,other,"DIA_Addon_AlligatorJack_CanLearn_12_03");	//But first show me that you're ready for the hunt.
+			AI_Output(self,other,"DIA_Addon_AlligatorJack_CanLearn_12_04");	//Once we've been out hunting together, I might do it.
 		};
 	}
 	else
@@ -807,7 +807,7 @@ instance DIA_Addon_AlligatorJack_Teach(C_Info)
 	condition = DIA_Addon_AlligatorJack_Teach_Condition;
 	information = DIA_Addon_AlligatorJack_Teach_Info;
 	permanent = TRUE;
-	description = "Я готов учиться!";
+	description = "Teach me!";
 };
 
 
@@ -821,7 +821,7 @@ func int DIA_Addon_AlligatorJack_Teach_Condition()
 
 func void DIA_Addon_AlligatorJack_Teach_Info()
 {
-	AI_Output(other,self,"DIA_Addon_AlligatorJack_Teach_15_00");	//Я готов учиться!
+	AI_Output(other,self,"DIA_Addon_AlligatorJack_Teach_15_00");	//Teach me!
 	if(self.aivar[AIV_RefuseService] == TRUE)
 	{
 		B_Say(self,other,"$NOTNOW");
@@ -831,7 +831,7 @@ func void DIA_Addon_AlligatorJack_Teach_Info()
 	{
 		if((VisibleTalentValue(NPC_TALENT_BOW) < TeachLimit_Bow_AlligatorJack) || (PLAYER_TALENT_TAKEANIMALTROPHY[TROPHY_ReptileSkin] == FALSE) || (PLAYER_TALENT_TAKEANIMALTROPHY[TROPHY_Teeth] == FALSE))
 		{
-			AI_Output(self,other,"DIA_Addon_AlligatorJack_Teach_12_01");	//Чему тебя научить?
+			AI_Output(self,other,"DIA_Addon_AlligatorJack_Teach_12_01");	//What is it you want to learn?
 		};
 		B_BuildLearnDialog_AlligatorJack();
 	};
@@ -862,7 +862,7 @@ func void DIA_Addon_AlligatorJack_Teach_FUR()
 {
 	if(B_TeachPlayerTalentTakeAnimalTrophy(self,other,TROPHY_ReptileSkin))
 	{
-		AI_Output(self,other,"DIA_Addon_AlligatorJack_Teach_Fur_12_00");	//Всегда делай разрез на животе, иначе ты испортишь шкуру.
+		AI_Output(self,other,"DIA_Addon_AlligatorJack_Teach_Fur_12_00");	//Always make the cut at the belly, or the quality will suffer.
 		B_BuildLearnDialog_AlligatorJack();
 	};
 };
@@ -881,7 +881,7 @@ instance DIA_Addon_AlligatorJack_Anheuern(C_Info)
 	nr = 11;
 	condition = DIA_Addon_AlligatorJack_Anheuern_Condition;
 	information = DIA_Addon_AlligatorJack_Anheuern_Info;
-	description = "Пойдем на охоту.";
+	description = "Let's go hunting.";
 };
 
 
@@ -895,7 +895,7 @@ func int DIA_Addon_AlligatorJack_Anheuern_Condition()
 
 func void DIA_Addon_AlligatorJack_Anheuern_Info()
 {
-	AI_Output(other,self,"DIA_Addon_AlligatorJack_Anheuern_15_00");	//Пойдем на охоту.
+	AI_Output(other,self,"DIA_Addon_AlligatorJack_Anheuern_15_00");	//Let's go hunting.
 	B_AlliJack_AlliKlar();
 	AI_StopProcessInfos(self);
 	B_Addon_PiratesFollowAgain();
@@ -911,7 +911,7 @@ instance DIA_Addon_AlligatorJack_ComeOn(C_Info)
 	condition = DIA_Addon_AlligatorJack_ComeOn_Condition;
 	information = DIA_Addon_AlligatorJack_ComeOn_Info;
 	permanent = TRUE;
-	description = "Присоединяйся ко мне.";
+	description = "Come along.";
 };
 
 
@@ -925,7 +925,7 @@ func int DIA_Addon_AlligatorJack_ComeOn_Condition()
 
 func void DIA_Addon_AlligatorJack_ComeOn_Info()
 {
-	AI_Output(other,self,"DIA_Addon_AlligatorJack_KommMit_15_00");	//Присоединяйся ко мне.
+	AI_Output(other,self,"DIA_Addon_AlligatorJack_KommMit_15_00");	//Come along.
 	if(C_GregsPiratesTooFar())
 	{
 		B_Say(self,other,"$NOTNOW");
@@ -948,7 +948,7 @@ instance DIA_Addon_AlligatorJack_GoHome(C_Info)
 	condition = DIA_Addon_AlligatorJack_GoHome_Condition;
 	information = DIA_Addon_AlligatorJack_GoHome_Info;
 	permanent = TRUE;
-	description = "Ты мне больше не нужен.";
+	description = "I no longer need you.";
 };
 
 
@@ -962,7 +962,7 @@ func int DIA_Addon_AlligatorJack_GoHome_Condition()
 
 func void DIA_Addon_AlligatorJack_GoHome_Info()
 {
-	AI_Output(other,self,"DIA_Addon_AlligatorJack_DontNeedYou_15_00");	//Ты мне больше не нужен.
+	AI_Output(other,self,"DIA_Addon_AlligatorJack_DontNeedYou_15_00");	//I no longer need you.
 	B_AlliJack_AlliKlar();
 	AI_StopProcessInfos(self);
 	self.aivar[AIV_PARTYMEMBER] = FALSE;

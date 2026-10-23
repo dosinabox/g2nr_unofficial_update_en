@@ -27,7 +27,7 @@ instance DIA_Malak_HALLO(C_Info)
 	nr = 3;
 	condition = DIA_Malak_HALLO_Condition;
 	information = DIA_Malak_HALLO_Info;
-	description = "Все в порядке?";
+	description = "Everything all right?";
 };
 
 
@@ -41,14 +41,14 @@ func int DIA_Malak_HALLO_Condition()
 
 func void DIA_Malak_HALLO_Info()
 {
-	AI_Output(other,self,"DIA_Malak_HALLO_15_00");	//Все в порядке?
+	AI_Output(other,self,"DIA_Malak_HALLO_15_00");	//Everything all right?
 	if(other.guild == GIL_NONE)
 	{
-		AI_Output(self,other,"DIA_Malak_HALLO_08_01");	//Еще один поденный рабочий, который не знает, чем заняться? Нет проблем. Поговори с нашим фермером Бенгаром.
+		AI_Output(self,other,"DIA_Malak_HALLO_08_01");	//Yet another day laborer who doesn't know where to go? No problem. Talk with our farmer Bengar.
 	}
 	else
 	{
-		AI_Output(self,other,"DIA_Malak_HALLO_08_02");	//Конечно.
+		AI_Output(self,other,"DIA_Malak_HALLO_08_02");	//Sure.
 	};
 };
 
@@ -59,7 +59,7 @@ instance DIA_Malak_WASMACHSTDU(C_Info)
 	nr = 4;
 	condition = DIA_Malak_WASMACHSTDU_Condition;
 	information = DIA_Malak_WASMACHSTDU_Info;
-	description = "Что ты делаешь здесь?";
+	description = "What are you doing here?";
 };
 
 
@@ -73,9 +73,9 @@ func int DIA_Malak_WASMACHSTDU_Condition()
 
 func void DIA_Malak_WASMACHSTDU_Info()
 {
-	AI_Output(other,self,"DIA_Malak_WASMACHSTDU_15_00");	//Что ты делаешь здесь?
-	AI_Output(self,other,"DIA_Malak_WASMACHSTDU_08_01");	//Я пасу овец. Это не такая уж тяжелая работа.
-	AI_Output(self,other,"DIA_Malak_WASMACHSTDU_08_02");	//Но иногда нужно быть очень внимательным. Особенно, если приближаешься к Проходу.
+	AI_Output(other,self,"DIA_Malak_WASMACHSTDU_15_00");	//What are you doing here?
+	AI_Output(self,other,"DIA_Malak_WASMACHSTDU_08_01");	//I'm the shepherd here. It's not exactly a demanding job.
+	AI_Output(self,other,"DIA_Malak_WASMACHSTDU_08_02");	//But now and then, you really have to watch out. Especially if you get too close to the pass.
 };
 
 
@@ -85,7 +85,7 @@ instance DIA_Malak_PASS(C_Info)
 	nr = 5;
 	condition = DIA_Malak_PASS_Condition;
 	information = DIA_Malak_PASS_Info;
-	description = "Что ты знаешь о Проходе?";
+	description = "What do you know about the pass?";
 };
 
 
@@ -99,10 +99,10 @@ func int DIA_Malak_PASS_Condition()
 
 func void DIA_Malak_PASS_Info()
 {
-	AI_Output(other,self,"DIA_Malak_PASS_15_00");	//Что ты знаешь о Проходе?
-	AI_Output(self,other,"DIA_Malak_PASS_08_01");	//Немного. Только то, что он ведет в старую Долину Рудников, которая была окружена Барьером еще несколько недель назад.
-	AI_Output(self,other,"DIA_Malak_PASS_08_02");	//И тогда единственное, чего нужно было опасаться нам, фермерам, это ежемесячного каравана, доставляющего различные грузы в Долину Рудников.
-	AI_Output(self,other,"DIA_Malak_PASS_08_03");	//Эти головорезы сильно усложняли нам жизнь.
+	AI_Output(other,self,"DIA_Malak_PASS_15_00");	//What do you know about the pass?
+	AI_Output(self,other,"DIA_Malak_PASS_08_01");	//Not much. Just that it leads to the old Valley of Mines that was surrounded by the Barrier until a few weeks ago.
+	AI_Output(self,other,"DIA_Malak_PASS_08_02");	//Back then, the only thing we farmers had to be afraid of was the monthly caravan that took all kinds of goods to the Valley of Mines.
+	AI_Output(self,other,"DIA_Malak_PASS_08_03");	//Those cut-throats often made life difficult for us out here.
 };
 
 
@@ -112,7 +112,7 @@ instance DIA_Malak_WOPASS(C_Info)
 	nr = 6;
 	condition = DIA_Malak_WOPASS_Condition;
 	information = DIA_Malak_WOPASS_Info;
-	description = "Где мне найти проход в старую Долину Рудников?";
+	description = "Where can I find the pass to the old Valley of Mines?";
 };
 
 
@@ -126,8 +126,8 @@ func int DIA_Malak_WOPASS_Condition()
 
 func void DIA_Malak_WOPASS_Info()
 {
-	AI_Output(other,self,"DIA_Malak_WOPASS_15_00");	//Где мне найти проход в старую Долину Рудников?
-	AI_Output(self,other,"DIA_Malak_WOPASS_08_01");	//Около двух водопадов, на другой стороне этого пастбища.
+	AI_Output(other,self,"DIA_Malak_WOPASS_15_00");	//Where can I find the pass to the old Valley of Mines?
+	AI_Output(self,other,"DIA_Malak_WOPASS_08_01");	//Near the two waterfalls on the other side of the high pastures.
 };
 
 
@@ -137,7 +137,7 @@ instance DIA_Malak_MINENTAL(C_Info)
 	nr = 7;
 	condition = DIA_Malak_MINENTAL_Condition;
 	information = DIA_Malak_MINENTAL_Info;
-	description = "Что говорят о Долине Рудников?";
+	description = "What is it they say about the Valley of Mines?";
 };
 
 
@@ -151,9 +151,9 @@ func int DIA_Malak_MINENTAL_Condition()
 
 func void DIA_Malak_MINENTAL_Info()
 {
-	AI_Output(other,self,"DIA_Malak_MINENTAL_15_00");	//Что говорят о Долине Рудников?
-	AI_Output(self,other,"DIA_Malak_MINENTAL_08_01");	//Разное. Некоторые говорят, что слышали крики по ночам, другие видели странный свет над горами.
-	AI_Output(self,other,"DIA_Malak_MINENTAL_08_02");	//Но я думаю, что это все пустые сплетни.
+	AI_Output(other,self,"DIA_Malak_MINENTAL_15_00");	//What is it they say about the Valley of Mines?
+	AI_Output(self,other,"DIA_Malak_MINENTAL_08_01");	//All sorts of things. Some of the boys say they've heard screams at night, some have seen strange lights over the mountains.
+	AI_Output(self,other,"DIA_Malak_MINENTAL_08_02");	//But if you ask me, it's all just old wives' tales.
 };
 
 
@@ -163,7 +163,7 @@ instance DIA_Malak_WARSTDUSCHONDA(C_Info)
 	nr = 8;
 	condition = DIA_Malak_WARSTDUSCHONDA_Condition;
 	information = DIA_Malak_WARSTDUSCHONDA_Info;
-	description = "А ты был в Долине Рудников?";
+	description = "Have you ever been to the Valley of Mines?";
 };
 
 
@@ -177,10 +177,10 @@ func int DIA_Malak_WARSTDUSCHONDA_Condition()
 
 func void DIA_Malak_WARSTDUSCHONDA_Info()
 {
-	AI_Output(other,self,"DIA_Malak_WARSTDUSCHONDA_15_00");	//А ты был в Долине Рудников?
-	AI_Output(self,other,"DIA_Malak_WARSTDUSCHONDA_08_01");	//Нет. Но иногда я пасу овец рядом с Проходом. И я всегда вижу там двух паладинов, стоящих на страже.
-	AI_Output(self,other,"DIA_Malak_WARSTDUSCHONDA_08_02");	//Похоже, они там, чтобы никого не выпускать из долины.
-	AI_Output(self,other,"DIA_Malak_WARSTDUSCHONDA_08_03");	//Раньше Долина Рудников была естественной тюрьмой. Если ты попадал туда, ты уже никогда не мог выбраться назад.
+	AI_Output(other,self,"DIA_Malak_WARSTDUSCHONDA_15_00");	//Have you ever been to the Valley of Mines?
+	AI_Output(self,other,"DIA_Malak_WARSTDUSCHONDA_08_01");	//No. But I go near the pass once in a while. Then I always see those two paladins who stand around and keep watch.
+	AI_Output(self,other,"DIA_Malak_WARSTDUSCHONDA_08_02");	//It looks like they're making sure that nothing comes out of the valley.
+	AI_Output(self,other,"DIA_Malak_WARSTDUSCHONDA_08_03");	//Back then the Valley of Mines was a natural prison. If you went in, you never came out again.
 };
 
 
@@ -190,7 +190,7 @@ instance DIA_Malak_PALADINE(C_Info)
 	nr = 9;
 	condition = DIA_Malak_PALADINE_Condition;
 	information = DIA_Malak_PALADINE_Info;
-	description = "Расскажи мне об этих паладинах. Как давно они стоят здесь?";
+	description = "Tell me more about the paladins. How long have they been posted there?";
 };
 
 
@@ -204,9 +204,9 @@ func int DIA_Malak_PALADINE_Condition()
 
 func void DIA_Malak_PALADINE_Info()
 {
-	AI_Output(other,self,"DIA_Malak_PALADINE_15_00");	//Расскажи мне об этих паладинах. Как давно они стоят здесь?
-	AI_Output(self,other,"DIA_Malak_PALADINE_08_01");	//Неделю или две, по-моему. Я точно не помню.
-	AI_Output(self,other,"DIA_Malak_PALADINE_08_02");	//Не так давно тут был даже целый отряд паладинов. Они прошли через Проход. С тех пор я их больше не видел.
+	AI_Output(other,self,"DIA_Malak_PALADINE_15_00");	//Tell me more about the paladins. How long have they been posted there?
+	AI_Output(self,other,"DIA_Malak_PALADINE_08_01");	//A week or two, I suppose. I don't know exactly.
+	AI_Output(self,other,"DIA_Malak_PALADINE_08_02");	//Some time ago there was even a whole troop of them that disappeared into the pass. Since then, I haven't seen them again.
 };
 
 
@@ -216,7 +216,7 @@ instance DIA_Malak_KEINEFRAUEN(C_Info)
 	nr = 10;
 	condition = DIA_Malak_KEINEFRAUEN_Condition;
 	information = DIA_Malak_KEINEFRAUEN_Info;
-	description = "Я не вижу здесь женщин.";
+	description = "I don't see any women here at all.";
 };
 
 
@@ -230,8 +230,8 @@ func int DIA_Malak_KEINEFRAUEN_Condition()
 
 func void DIA_Malak_KEINEFRAUEN_Info()
 {
-	AI_Output(other,self,"DIA_Malak_KEINEFRAUEN_15_00");	//Я не вижу здесь женщин.
-	AI_Output(self,other,"DIA_Malak_KEINEFRAUEN_08_01");	//Ты прав. Это мужская ферма, так сказать. И это даже к лучшему, мне кажется.
+	AI_Output(other,self,"DIA_Malak_KEINEFRAUEN_15_00");	//I don't see any women here at all.
+	AI_Output(self,other,"DIA_Malak_KEINEFRAUEN_08_01");	//You got that right. This is a men's farm, so to speak. Works pretty well, I think.
 };
 
 
@@ -242,7 +242,7 @@ instance DIA_Malak_PERMKAP1(C_Info)
 	condition = DIA_Malak_PERMKAP1_Condition;
 	information = DIA_Malak_PERMKAP1_Info;
 	permanent = TRUE;
-	description = "Смотри, не перетрудись.";
+	description = "Don't work too hard.";
 };
 
 
@@ -256,8 +256,8 @@ func int DIA_Malak_PERMKAP1_Condition()
 
 func void DIA_Malak_PERMKAP1_Info()
 {
-	AI_Output(other,self,"DIA_Malak_PERMKAP1_15_00");	//Смотри, не перетрудись.
-	AI_Output(self,other,"DIA_Malak_PERMKAP1_08_01");	//Я попробую.
+	AI_Output(other,self,"DIA_Malak_PERMKAP1_15_00");	//Don't work too hard.
+	AI_Output(self,other,"DIA_Malak_PERMKAP1_08_01");	//I'll try.
 	AI_StopProcessInfos(self);
 };
 
@@ -268,7 +268,7 @@ instance DIA_Malak_FLEEFROMPASS(C_Info)
 	nr = 30;
 	condition = DIA_Malak_FLEEFROMPASS_Condition;
 	information = DIA_Malak_FLEEFROMPASS_Info;
-	description = "Что ты делаешь здесь?";
+	description = "What are you doing here?";
 };
 
 
@@ -282,23 +282,23 @@ func int DIA_Malak_FLEEFROMPASS_Condition()
 
 func void DIA_Malak_FLEEFROMPASS_Info()
 {
-	AI_Output(other,self,"DIA_Malak_FLEEFROMPASS_15_00");	//Что ты делаешь здесь?
+	AI_Output(other,self,"DIA_Malak_FLEEFROMPASS_15_00");	//What are you doing here?
 	if((NpcObsessedByDMT_Malak == FALSE) && (other.guild == GIL_KDF))
 	{
 		B_NpcObsessedByDMT(self);
 	}
 	else
 	{
-		AI_Output(self,other,"DIA_Malak_FLEEFROMPASS_08_01");	//Я сбежал с фермы Бенгара. Я не хочу, чтобы меня сожрали все эти твари, что толпами валят из Прохода.
-		AI_Output(self,other,"DIA_Malak_FLEEFROMPASS_08_02");	//Ты представить себе не можешь, какие ужасы повылазили оттуда за последние несколько дней.
-		AI_Output(other,self,"DIA_Malak_FLEEFROMPASS_15_03");	//Могу.
+		AI_Output(self,other,"DIA_Malak_FLEEFROMPASS_08_01");	//I fled here from Bengar's farm. I didn't want to be butchered by all the creatures coming out of the pass.
+		AI_Output(self,other,"DIA_Malak_FLEEFROMPASS_08_02");	//You can't imagine what sort of things came out of the pass the last few days.
+		AI_Output(other,self,"DIA_Malak_FLEEFROMPASS_15_03");	//I can.
 		if(MIS_GetMalakBack == FALSE)
 		{
 			MIS_GetMalakBack = LOG_RUNNING;
 			Log_CreateTopic(TOPIC_BengarMALAK,LOG_MISSION);
 			Log_SetTopicStatus(TOPIC_BengarMALAK,LOG_RUNNING);
 		};
-		B_LogEntry(TOPIC_BengarMALAK,"Малак спрятался в укрепленном месте на юге, потому что боится тварей, приходящих на его пастбища из Прохода.");
+		B_LogEntry(TOPIC_BengarMALAK,"Malak won't return to Bengar's farm while it's unprotected.");
 		B_GivePlayerXP(XP_FoundMalakFLEEFROMPASS);
 	};
 };
@@ -308,7 +308,7 @@ var int Malak_DementorCommentLog;
 
 func void B_Malak_DementorComment()
 {
-	AI_Output(self,other,"DIA_Malak_BACKTOBENGAR_08_01_add");	//Я ни на шаг отсюда не сойду!
+	AI_Output(self,other,"DIA_Malak_BACKTOBENGAR_08_01_add");	//I'm not budging an inch from here!
 	if(Malak_DementorCommentLog == FALSE)
 	{
 		if(MIS_GetMalakBack == FALSE)
@@ -317,7 +317,7 @@ func void B_Malak_DementorComment()
 			Log_CreateTopic(TOPIC_BengarMALAK,LOG_MISSION);
 			Log_SetTopicStatus(TOPIC_BengarMALAK,LOG_RUNNING);
 		};
-		B_LogEntry(TOPIC_BengarMALAK,"Эти фигуры в черных рясах повсюду! Малак никуда не уйдет, пока я не разберусь с одним из них прямо около его убежища.");
+		B_LogEntry(TOPIC_BengarMALAK,"Malak won't return to Bengar's farm while it's unprotected.");
 		Malak_DementorCommentLog = TRUE;
 	};
 };
@@ -345,7 +345,7 @@ instance DIA_Malak_Heilung(C_Info)
 	condition = DIA_Malak_Heilung_Condition;
 	information = DIA_Malak_Heilung_Info;
 	permanent = TRUE;
-	description = "Тебе нужна помощь.";
+	description = "You need help.";
 };
 
 
@@ -359,7 +359,7 @@ func int DIA_Malak_Heilung_Condition()
 
 func void DIA_Malak_Heilung_Info()
 {
-	AI_Output(other,self,"DIA_Malak_Heilung_15_00");	//Тебе нужна помощь.
+	AI_Output(other,self,"DIA_Malak_Heilung_15_00");	//You need help.
 	if(DIA_Malak_Heilung_oneTime == FALSE)
 	{
 		if(!Npc_IsDead(DMT_DementorAmbientMalak))
@@ -368,7 +368,7 @@ func void DIA_Malak_Heilung_Info()
 		}
 		else
 		{
-			AI_Output(self,other,"DIA_Malak_Heilung_08_01");	//(плаксиво) Я просто хочу вернуться домой. Я вернусь к Бенгару. Надеюсь, он еще жив.
+			AI_Output(self,other,"DIA_Malak_Heilung_08_01");	//(weepy) I just want to go home. I'll go back to Bengar. I hope he's still alive.
 			B_NpcClearObsessionByDMT(self);
 			B_Malak_BackToBengar();
 			DIA_Malak_Heilung_oneTime = TRUE;
@@ -376,7 +376,7 @@ func void DIA_Malak_Heilung_Info()
 	}
 	else
 	{
-		AI_Output(self,other,"DIA_Malak_Heilung_08_02");	//Оставь меня в покое, маг. Я справлюсь.
+		AI_Output(self,other,"DIA_Malak_Heilung_08_02");	//Leave me alone, magician. I can manage.
 		B_NpcClearObsessionByDMT(self);
 	};
 };
@@ -389,7 +389,7 @@ instance DIA_Malak_PERMCASTLE(C_Info)
 	condition = DIA_Malak_PERMCASTLE_Condition;
 	information = DIA_Malak_PERMCASTLE_Info;
 	permanent = TRUE;
-	description = "А как тебе здесь?";
+	description = "What's it like here?";
 };
 
 
@@ -406,8 +406,8 @@ func int DIA_Malak_PERMCASTLE_Condition()
 
 func void DIA_Malak_PERMCASTLE_Info()
 {
-	AI_Output(other,self,"DIA_Malak_PERMCASTLE_15_00");	//А как тебе здесь?
-	AI_Output(self,other,"DIA_Malak_PERMCASTLE_08_01");	//Здесь мне приходится иметь дело только с бандитами. Это все же меньшее зло.
+	AI_Output(other,self,"DIA_Malak_PERMCASTLE_15_00");	//What's it like here?
+	AI_Output(self,other,"DIA_Malak_PERMCASTLE_08_01");	//Here I only have to put up with bandits. It's the lesser evil.
 };
 
 
@@ -420,7 +420,7 @@ instance DIA_Malak_BACKTOBENGAR(C_Info)
 	condition = DIA_Malak_BACKTOBENGAR_Condition;
 	information = DIA_Malak_BACKTOBENGAR_Info;
 	permanent = TRUE;
-	description = "Ты нужен Бенгару. Он хочет, чтобы ты вернулся на его ферму.";
+	description = "Bengar needs you. He wants you to come back to his farm.";
 };
 
 
@@ -437,35 +437,35 @@ func int DIA_Malak_BACKTOBENGAR_Condition()
 
 func void DIA_Malak_BACKTOBENGAR_Info()
 {
-	AI_Output(other,self,"DIA_Malak_BACKTOBENGAR_15_00");	//Ты нужен Бенгару. Он хочет, чтобы ты вернулся на его ферму.
+	AI_Output(other,self,"DIA_Malak_BACKTOBENGAR_15_00");	//Bengar needs you. He wants you to come back to his farm.
 	if(!Npc_IsDead(DMT_DementorAmbientMalak))
 	{
 		B_Malak_DementorComment();
 	}
 	else
 	{
-		AI_Output(self,other,"DIA_Malak_BACKTOBENGAR_08_01");	//Я не сумасшедший. Пока ферма беззащитна, я ни на шаг отсюда не сойду!
+		AI_Output(self,other,"DIA_Malak_BACKTOBENGAR_08_01");	//I'm not crazy. As long as we have to live defenseless on the farm, I'm not budging an inch from here!
 		if(DIA_Malak_BACKTOBENGAR_Once == FALSE)
 		{
-			B_LogEntry(TOPIC_BengarMALAK,"Малак не вернется на ферму Бенгара, пока она не будет хорошо защищена.");
+			B_LogEntry(TOPIC_BengarMALAK,"Malak won't return to Bengar's farm while it's unprotected.");
 			DIA_Malak_BACKTOBENGAR_Once = TRUE;
 		};
 		if(MIS_BengarsHelpingSLD == LOG_SUCCESS)
 		{
-			AI_Output(other,self,"DIA_Malak_BACKTOBENGAR_15_02");	//Я нанял наемника. Он присмотрит за вашей фермой.
-			AI_Output(self,other,"DIA_Malak_BACKTOBENGAR_08_03");	//Ну, это другое дело, конечно же. Но подожди минутку. А кто будет платить этому парню?
-			AI_Output(other,self,"DIA_Malak_BACKTOBENGAR_15_04");	//Это моя проблема.
-			AI_Output(self,other,"DIA_Malak_BACKTOBENGAR_08_05");	//(с любопытством) М-м-м. А может, скажешь, а?
+			AI_Output(other,self,"DIA_Malak_BACKTOBENGAR_15_02");	//I've hired a mercenary. He will keep an eye on the farm.
+			AI_Output(self,other,"DIA_Malak_BACKTOBENGAR_08_03");	//That's different, of course. But wait a minute. Who's paying the guy, then?
+			AI_Output(other,self,"DIA_Malak_BACKTOBENGAR_15_04");	//That's my problem.
+			AI_Output(self,other,"DIA_Malak_BACKTOBENGAR_08_05");	//(inquisitive) Mmh. No chance to say no, eh?
 			Info_ClearChoices(DIA_Malak_BACKTOBENGAR);
-			Info_AddChoice(DIA_Malak_BACKTOBENGAR,"Нет.",DIA_Malak_BACKTOBENGAR_los);
+			Info_AddChoice(DIA_Malak_BACKTOBENGAR,"No.",DIA_Malak_BACKTOBENGAR_los);
 		};
 	};
 };
 
 func void DIA_Malak_BACKTOBENGAR_los()
 {
-	AI_Output(other,self,"DIA_Malak_BACKTOBENGAR_los_15_00");	//Нет.
-	AI_Output(self,other,"DIA_Malak_BACKTOBENGAR_los_08_01");	//Хорошо. Тогда я возвращаюсь. Надеюсь, этот парень знает свое дело.
+	AI_Output(other,self,"DIA_Malak_BACKTOBENGAR_los_15_00");	//No.
+	AI_Output(self,other,"DIA_Malak_BACKTOBENGAR_los_08_01");	//Good. Then I'll go back. I hope the lad's good for something.
 	B_GivePlayerXP(XP_Malak_BACKTOBENGAR);
 	B_NpcClearObsessionByDMT(self);
 	B_Malak_BackToBengar();
@@ -479,7 +479,7 @@ instance DIA_Malak_BACK(C_Info)
 	condition = DIA_Malak_BACK_Condition;
 	information = DIA_Malak_BACK_Info;
 	permanent = TRUE;
-	description = "Ты теперь останешься на ферме Бенгара?";
+	description = "Will you stay on Bengar's farm now?";
 };
 
 
@@ -496,8 +496,8 @@ func int DIA_Malak_BACK_Condition()
 
 func void DIA_Malak_BACK_Info()
 {
-	AI_Output(other,self,"DIA_Malak_BACK_15_00");	//Ты теперь останешься на ферме Бенгара?
-	AI_Output(self,other,"DIA_Malak_BACK_08_01");	//Конечно. У меня появилась надежда. Мы как-нибудь справимся.
+	AI_Output(other,self,"DIA_Malak_BACK_15_00");	//Will you stay on Bengar's farm now?
+	AI_Output(self,other,"DIA_Malak_BACK_08_01");	//Sure. I'll have to see this through now. We'll manage somehow.
 	B_NpcClearObsessionByDMT(self);
 };
 

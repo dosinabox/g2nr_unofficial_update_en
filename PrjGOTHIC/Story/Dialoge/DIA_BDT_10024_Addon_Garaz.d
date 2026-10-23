@@ -38,9 +38,9 @@ func int DIA_Addon_Garaz_Probleme_Condition()
 
 func void DIA_Addon_Garaz_Probleme_Info()
 {
-	AI_Output(self,other,"DIA_Addon_Garaz_Probleme_08_00");	//Подожди минутку.
-	AI_Output(other,self,"DIA_Addon_Garaz_Probleme_15_01");	//Есть какие-то проблемы?
-	AI_Output(self,other,"DIA_Addon_Garaz_Probleme_08_02");	//Краулеры. Множество краулеров. Мы напоролись на гнездо.
+	AI_Output(self,other,"DIA_Addon_Garaz_Probleme_08_00");	//Wait a minute.
+	AI_Output(other,self,"DIA_Addon_Garaz_Probleme_15_01");	//Is there a problem?
+	AI_Output(self,other,"DIA_Addon_Garaz_Probleme_08_02");	//Minecrawlers. Lots and lots of minecrawlers. We've run into a nest here.
 };
 
 
@@ -50,7 +50,7 @@ instance DIA_Addon_Garaz_Hi(C_Info)
 	nr = 3;
 	condition = DIA_Addon_Garaz_Hi_Condition;
 	information = DIA_Addon_Garaz_Hi_Info;
-	description = "Почему мы не можем на них напасть?";
+	description = "Why don't we attack the crawlers?";
 };
 
 
@@ -67,13 +67,13 @@ func int DIA_Addon_Garaz_Hi_Condition()
 
 func void DIA_Addon_Garaz_Hi_Info()
 {
-	AI_Output(other,self,"DIA_Addon_Garaz_Hi_15_00");	//Почему мы не можем на них напасть?
-	AI_Output(self,other,"DIA_Addon_Garaz_Hi_08_01");	//Я тоже спрашивал об этом. Но у охранников есть 'более важные дела'.
-	AI_Output(self,other,"DIA_Addon_Garaz_Hi_08_02");	//Бладвин поручил мне разобраться с этой проблемой.
-	AI_Output(other,self,"DIA_Addon_Garaz_Hi_15_03");	//Я полагаю, ты не собираешься с ними драться.
-	AI_Output(self,other,"DIA_Addon_Garaz_Hi_08_04");	//А зачем? Чтобы мы смогли добраться до золота в пещере?
-	AI_Output(self,other,"DIA_Addon_Garaz_Hi_08_05");	//Бладвин все равно заберет большую часть себе. И я не хочу рисковать собственной головой за свою ничтожную долю.
-	AI_Output(self,other,"DIA_Addon_Garaz_Hi_08_06");	//Если ТЫ хочешь сразиться с краулерами - даже не думай, что я тебя остановлю. Только не надо выманивать их сюда, ладно?
+	AI_Output(other,self,"DIA_Addon_Garaz_Hi_15_00");	//Why don't we attack the crawlers?
+	AI_Output(self,other,"DIA_Addon_Garaz_Hi_08_01");	//I asked that, too. But the guards had 'more important things' to do.
+	AI_Output(self,other,"DIA_Addon_Garaz_Hi_08_02");	//Bloodwyn has left it to me to remove this problem.
+	AI_Output(other,self,"DIA_Addon_Garaz_Hi_15_03");	//I don't suppose you're planning to fight the crawlers.
+	AI_Output(self,other,"DIA_Addon_Garaz_Hi_08_04");	//Why should I? So that we can get at the gold in the cave?
+	AI_Output(self,other,"DIA_Addon_Garaz_Hi_08_05");	//Bloodwyn will just take most of it for himself anyway. And I'm not risking my neck for the little bit I'd get.
+	AI_Output(self,other,"DIA_Addon_Garaz_Hi_08_06");	//If YOU want to fight the crawlers - don't let me stop you. Only - don't lure them all out here, okay?
 };
 
 
@@ -83,7 +83,7 @@ instance DIA_Addon_Garaz_Bloodwyn(C_Info)
 	nr = 8;
 	condition = DIA_Addon_Garaz_Bloodwyn_Condition;
 	information = DIA_Addon_Garaz_Bloodwyn_Info;
-	description = "Ты мне можешь рассказать что-нибудь про Бладвина?";
+	description = "Can you tell me more about Bloodwyn?";
 };
 
 
@@ -100,12 +100,12 @@ func int DIA_Addon_Garaz_Bloodwyn_Condition()
 
 func void DIA_Addon_Garaz_Bloodwyn_Info()
 {
-	AI_Output(other,self,"DIA_Addon_Garaz_Bloodwyn_15_00");	//Ты мне можешь рассказать что-нибудь про Бладвина?
-	AI_Output(self,other,"DIA_Addon_Garaz_Bloodwyn_08_01");	//Могу. Он - жадный до золота ублюдок. Он проверяет каждую жилу и каждый самородок.
-	AI_Output(self,other,"DIA_Addon_Garaz_Bloodwyn_08_02");	//Он не может отвлечься от своей жажды золота. А нас он ни во что не ставит.
-	AI_Output(other,self,"DIA_Addon_Garaz_Bloodwyn_15_03");	//Что еще?
-	AI_Output(self,other,"DIA_Addon_Garaz_Bloodwyn_08_04");	//Он думает, что он - лучший и терпеть не может, если у кого-то больше денег, чем у него. Пожалуйста - я не встану у него на пути.
-	AI_Output(self,other,"DIA_Addon_Garaz_Bloodwyn_08_05");	//Просто не стой у него на пути и не провоцируй его, если не хочешь, чтобы он впал в ярость и перестал себя контролировать...
+	AI_Output(other,self,"DIA_Addon_Garaz_Bloodwyn_15_00");	//Can you tell me more about Bloodwyn?
+	AI_Output(self,other,"DIA_Addon_Garaz_Bloodwyn_08_01");	//Yes. He's a gold-hungry bastard. He inspects every new vein and every nugget.
+	AI_Output(self,other,"DIA_Addon_Garaz_Bloodwyn_08_02");	//He can't go too far out of his way for gold. But we don't mean shit to him.
+	AI_Output(other,self,"DIA_Addon_Garaz_Bloodwyn_15_03");	//And otherwise?
+	AI_Output(self,other,"DIA_Addon_Garaz_Bloodwyn_08_04");	//He thinks he's the greatest and can't stand it if someone is better off than he is. Okay - I wouldn't go up against him, even so.
+	AI_Output(self,other,"DIA_Addon_Garaz_Bloodwyn_08_05");	//Just stay out of his way and don't provoke him - unless you want him to get furious and lose control...
 	if(MIS_BloodwynRaus == LOG_RUNNING)
 	{
 		B_LogEntry(TOPIC_Addon_Tempel,"Если Бладвин узнает, что в шахте была открыта новая золотая жила, он наверняка покинет храм.");
@@ -120,7 +120,7 @@ instance DIA_Addon_Garaz_Sieg(C_Info)
 	nr = 3;
 	condition = DIA_Addon_Garaz_Sieg_Condition;
 	information = DIA_Addon_Garaz_Sieg_Info;
-	description = "Ну, готово. С краулерами покончено.";
+	description = "The crawlers are history.";
 };
 
 
@@ -137,9 +137,9 @@ func int DIA_Addon_Garaz_Sieg_Condition()
 
 func void DIA_Addon_Garaz_Sieg_Info()
 {
-	AI_Output(other,self,"DIA_Addon_Garaz_Sieg_15_00");	//Ну, готово. С краулерами покончено.
-	AI_Output(self,other,"DIA_Addon_Garaz_Sieg_08_01");	//Бладвин уже идет сюда. Ты ведь этого хотел?
-	AI_Output(self,other,"DIA_Addon_Garaz_Sieg_08_02");	//Я хочу сказать, что ты перебил краулеров, чтобы Бладвин пришел сюда, да? Тогда, что бы ты ни планировал, делай это СЕЙЧАС.
+	AI_Output(other,self,"DIA_Addon_Garaz_Sieg_15_00");	//So, that should be it. The crawlers are finished.
+	AI_Output(self,other,"DIA_Addon_Garaz_Sieg_08_01");	//Bloodwyn is already on the way. That's what you wanted, isn't it?
+	AI_Output(self,other,"DIA_Addon_Garaz_Sieg_08_02");	//I mean, you slaughtered the crawlers so Bloodwyn would come here. So, whatever you're planning, do it NOW.
 	B_GivePlayerXP(XP_Addon_Bloodwyn);
 	if(!Npc_KnowsInfo(other,DIA_Addon_Bloodwyn_Wait))
 	{
@@ -171,8 +171,8 @@ func int DIA_Addon_Garaz_Blood_Condition()
 
 func void DIA_Addon_Garaz_Blood_Info()
 {
-	AI_Output(self,other,"DIA_Addon_Garaz_Blood_08_00");	//Ты показал этому лодырю! Отличная работа.
-	AI_Output(self,other,"DIA_Addon_Garaz_Blood_08_01");	//Я пойду осмотрю пещеру.
+	AI_Output(self,other,"DIA_Addon_Garaz_Blood_08_00");	//You sure showed that bum. Nice work.
+	AI_Output(self,other,"DIA_Addon_Garaz_Blood_08_01");	//Then I'll take a look around the cave.
 	B_GivePlayerXP(XP_Ambient);
 	AI_StopProcessInfos(self);
 	Npc_ExchangeRoutine(self,"GOLD");
@@ -202,8 +202,8 @@ func int DIA_Addon_Garaz_Gold_Condition()
 
 func void DIA_Addon_Garaz_Gold_Info()
 {
-	AI_Output(self,other,"DIA_Addon_Garaz_Gold_08_00");	//Ух ты, приятель, здесь явно много золота.
-	AI_Output(self,other,"DIA_Addon_Garaz_Gold_08_01");	//Чтобы добраться до этих самородков, нам понадобится лестница.
-	AI_Output(self,other,"DIA_Addon_Garaz_Gold_08_02");	//Но после падения Барьера никто не пользуется лестницами... очень жаль...
+	AI_Output(self,other,"DIA_Addon_Garaz_Gold_08_00");	//Wow, man, there sure is a lot of gold here.
+	AI_Output(self,other,"DIA_Addon_Garaz_Gold_08_01");	//To get to the chunks up there, we'd actually need a ladder.
+	AI_Output(self,other,"DIA_Addon_Garaz_Gold_08_02");	//But since the fall of the Barrier, nobody's been using ladders any more... it's really too bad...
 };
 

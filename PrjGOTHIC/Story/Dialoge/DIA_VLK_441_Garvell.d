@@ -16,7 +16,7 @@ instance DIA_Garvell_GREET(C_Info)
 	nr = 2;
 	condition = DIA_Garvell_GREET_Condition;
 	information = DIA_Garvell_GREET_Info;
-	description = "Что ты делаешь здесь?";
+	description = "What are you doing here?";
 };
 
 
@@ -30,9 +30,9 @@ func int DIA_Garvell_GREET_Condition()
 
 func void DIA_Garvell_GREET_Info()
 {
-	AI_Output(other,self,"DIA_Garvell_GREET_15_00");	//Что ты делаешь здесь?
-	AI_Output(self,other,"DIA_Garvell_GREET_04_01");	//Я строю корабль, потому что я хочу убраться отсюда - и чем быстрее, тем лучше.
-	AI_Output(self,other,"DIA_Garvell_GREET_04_02");	//Но судя по тому, как идет работа, этот корабль никогда не будет закончен.
+	AI_Output(other,self,"DIA_Garvell_GREET_15_00");	//What are you doing here?
+	AI_Output(self,other,"DIA_Garvell_GREET_04_01");	//I'm building a ship because I want to get out of here - as fast as I can.
+	AI_Output(self,other,"DIA_Garvell_GREET_04_02");	//But the way it looks right now, this ship will never be finished.
 };
 
 
@@ -42,7 +42,7 @@ instance DIA_Garvell_eilig(C_Info)
 	nr = 2;
 	condition = DIA_Garvell_eilig_Condition;
 	information = DIA_Garvell_eilig_Info;
-	description = "Почему ты так торопишься?";
+	description = "Why are you in such a hurry?";
 };
 
 
@@ -56,11 +56,11 @@ func int DIA_Garvell_eilig_Condition()
 
 func void DIA_Garvell_eilig_Info()
 {
-	AI_Output(other,self,"DIA_Garvell_eilig_15_00");	//Почему ты так торопишься?
-	AI_Output(self,other,"DIA_Garvell_eilig_04_01");	//Скоро придут орки и сожгут город дотла.
-	AI_Output(other,self,"DIA_Garvell_eilig_15_02");	//Почему ты так думаешь?
-	AI_Output(self,other,"DIA_Garvell_eilig_04_03");	//Парень, ты видишь, что паладины теперь повсюду? Почему, как ты думаешь, они здесь?
-	AI_Output(self,other,"DIA_Garvell_eilig_04_04");	//Я скажу тебе. Они здесь, потому что скоро на нас нападут орки. А это не доставит нам радости.
+	AI_Output(other,self,"DIA_Garvell_eilig_15_00");	//Why are you in such a hurry?
+	AI_Output(self,other,"DIA_Garvell_eilig_04_01");	//Soon the orcs will come and burn down the city.
+	AI_Output(other,self,"DIA_Garvell_eilig_15_02");	//What makes you think that?
+	AI_Output(self,other,"DIA_Garvell_eilig_04_03");	//Boy, have you noticed the paladins running around everywhere? Why do you think they're here?
+	AI_Output(self,other,"DIA_Garvell_eilig_04_04");	//I tell you, they're here because the orcs will attack soon. And that won't be pretty.
 };
 
 
@@ -70,7 +70,7 @@ instance DIA_Garvell_Schiff(C_Info)
 	nr = 99;
 	condition = DIA_Garvell_Schiff_Condition;
 	information = DIA_Garvell_Schiff_Info;
-	description = "Почему ты не можешь закончить корабль?";
+	description = "Why can't you finish your ship?";
 };
 
 
@@ -84,14 +84,14 @@ func int DIA_Garvell_Schiff_Condition()
 
 func void DIA_Garvell_Schiff_Info()
 {
-	AI_Output(other,self,"DIA_Garvell_Schiff_15_00");	//Почему ты не можешь закончить корабль?
-	AI_Output(self,other,"DIA_Garvell_Schiff_04_01");	//Ох, у нас тысячи проблем. Остов пока еще не очень стабилен и не хватает досок на обшивку.
-	AI_Output(self,other,"DIA_Garvell_Schiff_04_02");	//У меня почти не осталось средств на покупку материалов, а последняя партия вся была поедена жучком.
-	AI_Output(self,other,"DIA_Garvell_Schiff_04_03");	//Мои парни работают не очень эффективно. Один хочет построить быстрый корабль, а другого волнует только резная фигура, которая будет установлена на носу судна.
-	AI_Output(self,other,"DIA_Garvell_Schiff_04_04");	//Как будто нам больше нечем заняться!
+	AI_Output(other,self,"DIA_Garvell_Schiff_15_00");	//Why can't you finish your ship?
+	AI_Output(self,other,"DIA_Garvell_Schiff_04_01");	//(dismissively) Oh, we have thousands of problems. The hull still isn't stable, and it's still missing a lot of boards.
+	AI_Output(self,other,"DIA_Garvell_Schiff_04_02");	//But I have hardly any gold left to buy new material with, and the last delivery had bugs in it.
+	AI_Output(self,other,"DIA_Garvell_Schiff_04_03");	//My boys don't work productively. One wants a fast ship above all else, the other one is worried about the figurehead!
+	AI_Output(self,other,"DIA_Garvell_Schiff_04_04");	//As if we didn't have more important things to do!
 	if(MissingPeopleReturnedHome == FALSE)
 	{
-		AI_Output(self,other,"DIA_Addon_Garvell_Schiff_04_00");	//К тому же один из моих парней просто перестал приходить на работу. Я начинаю опасаться, что это еще сильнее задержит постройку.
+		AI_Output(self,other,"DIA_Addon_Garvell_Schiff_04_00");	//Also, one of my people is simply not showing up for work any more. I'm beginning to fear that this will delay the construction even more.
 	};
 };
 
@@ -102,7 +102,7 @@ instance DIA_Addon_Garvell_MissingPeople(C_Info)
 	nr = 5;
 	condition = DIA_Addon_Garvell_MissingPeople_Condition;
 	information = DIA_Addon_Garvell_MissingPeople_Info;
-	description = "У тебя пропал рабочий?";
+	description = "You're short a worker?";
 };
 
 
@@ -116,14 +116,14 @@ func int DIA_Addon_Garvell_MissingPeople_Condition()
 
 func void DIA_Addon_Garvell_MissingPeople_Info()
 {
-	AI_Output(other,self,"DIA_Addon_Garvell_MissingPeople_15_00");	//У тебя пропал рабочий?
-	AI_Output(self,other,"DIA_Addon_Garvell_MissingPeople_04_01");	//Да. Его звали Монти. Он как будто растворился в воздухе.
-	AI_Output(self,other,"DIA_Addon_Garvell_MissingPeople_04_02");	//Эта ленивая свинья, наверное, прохлаждается сейчас на какой-нибудь ферме. Не надо было платить ему аванс.
-	AI_Output(other,self,"DIA_Addon_Garvell_MissingPeople_wo_15_00");	//Когда в последний раз ты видел Монти?
-	AI_Output(self,other,"DIA_Addon_Garvell_MissingPeople_wo_04_01");	//(сердито) Первый раз он не потрудился прийти на работу два дня назад.
+	AI_Output(other,self,"DIA_Addon_Garvell_MissingPeople_15_00");	//You're short a worker?
+	AI_Output(self,other,"DIA_Addon_Garvell_MissingPeople_04_01");	//Yes. His name's Monty. He's vanished into thin air.
+	AI_Output(self,other,"DIA_Addon_Garvell_MissingPeople_04_02");	//That lazy pig is probably living the high life on a farm somewhere. I should never have paid him in advance.
+	AI_Output(other,self,"DIA_Addon_Garvell_MissingPeople_wo_15_00");	//When was the last time you saw Monty?
+	AI_Output(self,other,"DIA_Addon_Garvell_MissingPeople_wo_04_01");	//(angrily) He hasn't bothered to show up for work for at least two days.
 	Log_CreateTopic(TOPIC_Addon_MissingPeople,LOG_MISSION);
 	Log_SetTopicStatus(TOPIC_Addon_MissingPeople,LOG_RUNNING);
-	B_LogEntry(TOPIC_Addon_MissingPeople,"Гарвелл жалуется на своего работника Монти, который не вышел на работу несколько дней назад. Гарвелл думает, что Монти сбежал к фермерам.");
+	B_LogEntry(TOPIC_Addon_MissingPeople,"Garvell is complaining about his worker Monty who failed to show up for work one day. Garvell thinks that Monty is living the high life with the farmers.");
 };
 
 instance DIA_Addon_Garvell_MissingPeopleMore(C_Info)
@@ -132,7 +132,7 @@ instance DIA_Addon_Garvell_MissingPeopleMore(C_Info)
 	nr = 5;
 	condition = DIA_Addon_Garvell_MissingPeopleMore_Condition;
 	information = DIA_Addon_Garvell_MissingPeopleMore_Info;
-	description = "Я слышал, что пропадали и другие люди.";
+	description = "I've heard that other people have gone missing, too.";
 };
 
 
@@ -146,16 +146,16 @@ func int DIA_Addon_Garvell_MissingPeopleMore_Condition()
 
 func void DIA_Addon_Garvell_MissingPeopleMore_Info()
 {
-	AI_Output(other,self,"DIA_Addon_Garvell_MissingPeople_more_15_00");	//Я слышал, что пропадали и другие люди.
-	AI_Output(self,other,"DIA_Addon_Garvell_MissingPeople_more_04_01");	//О чем я и говорю! Плохие времена настали...
-	AI_Output(self,other,"DIA_Addon_Garvell_MissingPeople_more_04_02");	//Рыбак Фарим рассказывал мне похожую историю. Пропал его приятель Вильям.
-	AI_Output(self,other,"DIA_Addon_Garvell_MissingPeople_more_04_03");	//Я уверен, что за всем этим стоят орки.
+	AI_Output(other,self,"DIA_Addon_Garvell_MissingPeople_more_15_00");	//I've heard that other people have gone missing, too.
+	AI_Output(self,other,"DIA_Addon_Garvell_MissingPeople_more_04_01");	//Just what I'm saying. That's where the evil starts.
+	AI_Output(self,other,"DIA_Addon_Garvell_MissingPeople_more_04_02");	//Farim the fisherman told me something similar. His buddy William is no longer around.
+	AI_Output(self,other,"DIA_Addon_Garvell_MissingPeople_more_04_03");	//I bet that the orcs are behind all this.
 	SCKnowsFarimAsWilliamsFriend = TRUE;
 	Log_CreateTopic(TOPIC_Addon_WhoStolePeople,LOG_MISSION);
 	Log_SetTopicStatus(TOPIC_Addon_WhoStolePeople,LOG_RUNNING);
 	if(Npc_KnowsInfo(other,DIA_Addon_Farim_William))
 	{
-		B_LogEntry(TOPIC_Addon_WhoStolePeople,"Похоже, рыбак Фарим что-то знает об исчезновении своего друга Вильяма.");
+		B_LogEntry(TOPIC_Addon_WhoStolePeople,"Farim's hut is situated near the paladins' provisions store.");
 	}
 	else
 	{
@@ -166,7 +166,7 @@ func void DIA_Addon_Garvell_MissingPeopleMore_Info()
 	};
 	Info_ClearChoices(DIA_Addon_Garvell_MissingPeopleMore);
 	Info_AddChoice(DIA_Addon_Garvell_MissingPeopleMore,Dialog_Back,DIA_Addon_Garvell_MissingPeopleMore_BACK);
-	Info_AddChoice(DIA_Addon_Garvell_MissingPeopleMore,"Где мне найти этого Фарима?",DIA_Addon_Garvell_MissingPeopleMore_Farim);
+	Info_AddChoice(DIA_Addon_Garvell_MissingPeopleMore,"Where can I find this Farim?",DIA_Addon_Garvell_MissingPeopleMore_Farim);
 };
 
 func void DIA_Addon_Garvell_MissingPeopleMore_BACK()
@@ -176,9 +176,9 @@ func void DIA_Addon_Garvell_MissingPeopleMore_BACK()
 
 func void DIA_Addon_Garvell_MissingPeopleMore_Farim()
 {
-	AI_Output(other,self,"DIA_Addon_Garvell_MissingPeople_Farim_15_00");	//Где мне найти этого Фарима?
-	AI_Output(self,other,"DIA_Addon_Garvell_MissingPeople_Farim_04_01");	//Он рыбак. Думаю, ты найдешь его рядом со складом запасов паладинов. Но я не уверен.
-	B_LogEntry(TOPIC_Addon_WhoStolePeople,"Хижина Фарима находится неподалеку от склада запасов паладинов.");
+	AI_Output(other,self,"DIA_Addon_Garvell_MissingPeople_Farim_15_00");	//Where can I find this Farim?
+	AI_Output(self,other,"DIA_Addon_Garvell_MissingPeople_Farim_04_01");	//He's a fisherman. I think that his hut is near the provisions store of the paladins. But I don't know for sure.
+	B_LogEntry(TOPIC_Addon_WhoStolePeople,"Farim's hut is situated near the paladins' provisions store.");
 };
 
 instance DIA_Garvell_ReturnMonty(C_Info)
@@ -187,7 +187,7 @@ instance DIA_Garvell_ReturnMonty(C_Info)
 	nr = 99;
 	condition = DIA_Garvell_ReturnMonty_Condition;
 	information = DIA_Garvell_ReturnMonty_Info;
-	description = "Как продвигаются дела?";
+	description = "And, how's it going NOW?";
 };
 
 
@@ -201,11 +201,11 @@ func int DIA_Garvell_ReturnMonty_Condition()
 
 func void DIA_Garvell_ReturnMonty_Info()
 {
-	AI_Output(other,self,"DIA_Addon_Garvell_ReturnMonty_15_00");	//Как продвигаются дела?
+	AI_Output(other,self,"DIA_Addon_Garvell_ReturnMonty_15_00");	//And, how's it going NOW?
 	if(!Npc_IsDead(Monty_NW))
 	{
-		AI_Output(self,other,"DIA_Addon_Garvell_ReturnMonty_04_01");	//Монти вернулся! Сейчас он изучает чертежи.
-		AI_Output(self,other,"DIA_Addon_Garvell_ReturnMonty_04_02");	//Может быть, теперь нам и удастся построить корабль...
+		AI_Output(self,other,"DIA_Addon_Garvell_ReturnMonty_04_01");	//Monty is back! He's busy studying the plans.
+		AI_Output(self,other,"DIA_Addon_Garvell_ReturnMonty_04_02");	//Maybe we can get the ship done now...
 		B_GivePlayerXP(XP_Ambient);
 	}
 	else
@@ -221,7 +221,7 @@ instance DIA_Garvell_MISSION(C_Info)
 	nr = 2;
 	condition = DIA_Garvell_MISSION_Condition;
 	information = DIA_Garvell_MISSION_Info;
-	description = "Могу я чем-нибудь помочь?";
+	description = "Is there any way I can help you?";
 };
 
 
@@ -235,17 +235,17 @@ func int DIA_Garvell_MISSION_Condition()
 
 func void DIA_Garvell_MISSION_Info()
 {
-	AI_Output(other,self,"DIA_Garvell_MISSION_15_00");	//Могу я чем-нибудь помочь?
-	AI_Output(self,other,"DIA_Garvell_MISSION_04_01");	//Да, можешь. Выясни, что планируют паладины. Я хочу знать, зачем они здесь.
-	AI_Output(self,other,"DIA_Garvell_MISSION_04_02");	//И я должен знать, действительно ли орки собираются напасть на нас и как далеко от города они находятся.
-	AI_Output(self,other,"DIA_Garvell_MISSION_04_03");	//Одного из этих отродий видели совсем неподалеку от города.
-	AI_Output(self,other,"DIA_Garvell_MISSION_04_04");	//Просто сообщай мне всю информацию, что раздобудешь.
-	AI_Output(self,other,"DIA_Garvell_Add_04_00");	//Я должен знать, сколько у меня осталось времени на постройку судна.
+	AI_Output(other,self,"DIA_Garvell_MISSION_15_00");	//Can I help you somehow?
+	AI_Output(self,other,"DIA_Garvell_MISSION_04_01");	//Yes you can. Find out what the paladins are planning. I want to know why they're here.
+	AI_Output(self,other,"DIA_Garvell_MISSION_04_02");	//And I have to know if the orcs will attack - and how far from the city they are.
+	AI_Output(self,other,"DIA_Garvell_MISSION_04_03");	//One of the bastards was even seen outside the city.
+	AI_Output(self,other,"DIA_Garvell_MISSION_04_04");	//Just bring me all the information you can get.
+	AI_Output(self,other,"DIA_Garvell_Add_04_00");	//I need to know how much time I have left to finish the boat.
 	MIS_Garvell_Infos = LOG_RUNNING;
 	Knows_Ork = TRUE;
 	Log_CreateTopic(TOPIC_Garvell,LOG_MISSION);
 	Log_SetTopicStatus(TOPIC_Garvell,LOG_RUNNING);
-	B_LogEntry(TOPIC_Garvell,"Гарвелл хочет получить информацию об орках и о цели прибытия паладинов.");
+	B_LogEntry(TOPIC_Garvell,"Garvell wants information about the orcs, and he wants to know why the paladins are in town.");
 };
 
 func void B_GarvellInfoCheck()
@@ -253,12 +253,12 @@ func void B_GarvellInfoCheck()
 	Tell_Garvell += 1;
 	if(Tell_Garvell >= 3)
 	{
-		AI_Output(self,other,"DIA_Garvell_Success_04_00");	//Спасибо за информацию. Судя по всему, у нас сколько угодно времени на постройку судна.
+		AI_Output(self,other,"DIA_Garvell_Success_04_00");	//Thanks for the information. The way it looks, we have all the time in the world for building our ship.
 		MIS_Garvell_Infos = LOG_SUCCESS;
 	}
 	else
 	{
-		AI_Output(self,other,"DIA_Garvell_Weiter_04_00");	//Хорошо. Если еще что-нибудь выяснишь, дай мне знать.
+		AI_Output(self,other,"DIA_Garvell_Weiter_04_00");	//Good. If you find out more, let me know.
 	};
 	if(EnterOW_Kapitel2 == FALSE)
 	{
@@ -284,7 +284,7 @@ instance DIA_Garvell_Orks(C_Info)
 	nr = 3;
 	condition = DIA_Garvell_Orks_Condition;
 	information = DIA_Garvell_Orks_Info;
-	description = "У меня есть информация об орках.";
+	description = "I've got some information about the orcs.";
 };
 
 
@@ -305,10 +305,10 @@ func int DIA_Garvell_Orks_Condition()
 
 func void DIA_Garvell_Orks_Info()
 {
-	AI_Output(other,self,"DIA_Garvell_Orks_15_00");	//У меня есть информация об орках.
-	AI_Output(self,other,"DIA_Garvell_Orks_04_01");	//Выкладывай.
-	AI_Output(other,self,"DIA_Garvell_Orks_15_02");	//Они застряли в Долине Рудников, и, похоже, они собираются остаться там.
-	AI_Output(other,self,"DIA_Garvell_Orks_15_03");	//Чтобы здесь было безопасно, паладины охраняют Проход.
+	AI_Output(other,self,"DIA_Garvell_Orks_15_00");	//I've got some information about the orcs.
+	AI_Output(self,other,"DIA_Garvell_Orks_04_01");	//Let's hear it.
+	AI_Output(other,self,"DIA_Garvell_Orks_15_02");	//They're stuck in the Valley of Mines, and it looks like they're going to stay there.
+	AI_Output(other,self,"DIA_Garvell_Orks_15_03");	//To be on the safe side, the paladins are guarding the pass.
 	B_GarvellInfoCheck();
 };
 
@@ -319,7 +319,7 @@ instance DIA_Garvell_Paladine(C_Info)
 	nr = 2;
 	condition = DIA_Garvell_Paladine_Condition;
 	information = DIA_Garvell_Paladine_Info;
-	description = "Я знаю, зачем паладины здесь.";
+	description = "I know why the paladins are here.";
 };
 
 
@@ -333,10 +333,10 @@ func int DIA_Garvell_Paladine_Condition()
 
 func void DIA_Garvell_Paladine_Info()
 {
-	AI_Output(other,self,"DIA_Garvell_Paladine_15_00");	//Я знаю, зачем паладины здесь.
-	AI_Output(self,other,"DIA_Garvell_Paladine_04_01");	//Правда? Скажи мне!
-	AI_Output(other,self,"DIA_Garvell_Paladine_15_02");	//Паладины здесь, чтобы добывать магическую руду в Долине Рудников, а не потому, что они ожидают нападения орков на город.
-	AI_Output(other,self,"DIA_Garvell_Paladine_15_03");	//Как только они добудут руду, они вернутся на материк.
+	AI_Output(other,self,"DIA_Garvell_Paladine_15_00");	//I know why the paladins are here.
+	AI_Output(self,other,"DIA_Garvell_Paladine_04_01");	//Really? Tell me!
+	AI_Output(other,self,"DIA_Garvell_Paladine_15_02");	//The paladins are here to get the magical ore from the Valley of Mines, not because they expect the orcs to attack the city.
+	AI_Output(other,self,"DIA_Garvell_Paladine_15_03");	//As soon as they've got the ore, they're going to return to the mainland.
 	B_GarvellInfoCheck();
 };
 
@@ -347,7 +347,7 @@ instance DIA_Garvell_City(C_Info)
 	nr = 4;
 	condition = DIA_Garvell_City_Condition;
 	information = DIA_Garvell_City_Info;
-	description = "Что касается орка около города...";
+	description = "As to that orc outside of town ...";
 };
 
 
@@ -368,15 +368,15 @@ func int DIA_Garvell_City_Condition()
 
 func void DIA_Garvell_City_Info()
 {
-	AI_Output(other,self,"DIA_Garvell_City_15_00");	//Что касается орка около города...
-	AI_Output(self,other,"DIA_Garvell_City_04_01");	//Дааа?
+	AI_Output(other,self,"DIA_Garvell_City_15_00");	//As to that orc outside of town...
+	AI_Output(self,other,"DIA_Garvell_City_04_01");	//Yeees... ?
 	if(Npc_IsDead(CityOrc))
 	{
 		DIA_Common_HeIsDead();
 	}
 	else
 	{
-		AI_Output(other,self,"DIA_Garvell_City_15_02");	//Не волнуйся насчет него. Городская стража позаботится о нем.
+		AI_Output(other,self,"DIA_Garvell_City_15_02");	//Don't worry about him. The city guard is going to take care of him.
 	};
 	B_GarvellInfoCheck();
 };
@@ -389,7 +389,7 @@ instance DIA_Garvell_Perm(C_Info)
 	condition = DIA_Garvell_Perm_Condition;
 	information = DIA_Garvell_Perm_Info;
 	permanent = TRUE;
-	description = "Что происходит в гавани?";
+	description = "What's going on at the harbor?";
 };
 
 
@@ -403,17 +403,17 @@ func int DIA_Garvell_Perm_Condition()
 
 func void DIA_Garvell_Perm_Info()
 {
-	AI_Output(other,self,"DIA_Garvell_Perm_15_00");	//Что происходит в гавани?
+	AI_Output(other,self,"DIA_Garvell_Perm_15_00");	//What's going on at the harbor?
 	if(MIS_Garvell_Infos != LOG_SUCCESS)
 	{
-		AI_Output(self,other,"DIA_Garvell_Perm_04_01");	//Орки дышат нам в спину, а ты спрашиваешь о гавани?
-		AI_Output(other,self,"DIA_Garvell_Perm_15_02");	//Я только хотел...
-		AI_Output(self,other,"DIA_Garvell_Perm_04_03");	//Самая большая проблема в том, что в гавани недостаточно кораблей, чтобы вывезти нас отсюда.
-		AI_Output(self,other,"DIA_Garvell_Perm_04_04");	//Если честно, здесь всего один корабль, и он принадлежит паладинам. А они уж точно не позволят нам воспользоваться им.
+		AI_Output(self,other,"DIA_Garvell_Perm_04_01");	//The orcs are breathing down our necks and you're asking about the harbor?
+		AI_Output(other,self,"DIA_Garvell_Perm_15_02");	//I only wanted to ...
+		AI_Output(self,other,"DIA_Garvell_Perm_04_03");	//The biggest problem we have is that there aren't enough ships in the harbor to get us out of here.
+		AI_Output(self,other,"DIA_Garvell_Perm_04_04");	//To be honest, there's only one ship here, and that belongs to the paladins. They certainly won't let us get out of here with it.
 	}
 	else
 	{
-		AI_Output(self,other,"DIA_Garvell_Perm_04_05");	//Оглянись вокруг, здесь давно уже ничего не происходит.
+		AI_Output(self,other,"DIA_Garvell_Perm_04_05");	//Look around for yourself, there's nothing going on here.
 	};
 };
 

@@ -32,14 +32,14 @@ func void DIA_Neoras_Hallo_Info()
 {
 	if(Npc_GetDistToWP(self,"NW_MONASTERY_ALCHEMY_01") <= 1000)
 	{
-		AI_Output(self,other,"DIA_Neoras_Hallo_01_00");	//Что... что-то случилось? Зачем ты беспокоишь меня? Разве ты не видишь - я провожу очень сложный эксперимент?
+		AI_Output(self,other,"DIA_Neoras_Hallo_01_00");	//What ... what's wrong? Why are you bothering me? Can't you see that I'm in the middle of an extremely complicated experiment?
 	}
 	else
 	{
-		AI_Output(self,other,"DIA_Neoras_Hallo_01_00_add");	//Что... что-то случилось? Зачем ты беспокоишь меня?
+		AI_Output(self,other,"DIA_Neoras_Hallo_01_00_add");	//What... what's wrong? Why are you bothering me?
 	};
-	AI_Output(other,self,"DIA_Neoras_Hallo_15_01");	//Я не хотел побеспокоить тебя.
-	AI_Output(self,other,"DIA_Neoras_Hallo_01_02");	//Ты уже побеспокоил. (вздыхает) Ладно, говори, чего ты хочешь?
+	AI_Output(other,self,"DIA_Neoras_Hallo_15_01");	//I didn't mean to disturb you.
+	AI_Output(self,other,"DIA_Neoras_Hallo_01_02");	//You already have. -sigh- Well, what do you want?
 };
 
 
@@ -49,7 +49,7 @@ instance DIA_Neoras_Arbeit(C_Info)
 	nr = 5;
 	condition = DIA_Neoras_Arbeit_Condition;
 	information = DIA_Neoras_Arbeit_Info;
-	description = "У тебя есть работа для меня?";
+	description = "Have you got work for me?";
 };
 
 
@@ -63,10 +63,10 @@ func int DIA_Neoras_Arbeit_Condition()
 
 func void DIA_Neoras_Arbeit_Info()
 {
-	AI_Output(other,self,"DIA_Neoras_Arbeit_15_00");	//У тебя есть работа для меня?
-	AI_Output(self,other,"DIA_Neoras_Arbeit_01_01");	//Да, мне нужны травы для моих экспериментов. Мы сами выращиваем их, но у нас совсем закончилась огненная крапива.
-	AI_Output(self,other,"DIA_Neoras_Arbeit_01_02");	//Семи цветков будет достаточно. Принеси мне их - ох, да - я еще потерял рецепт магических зелий.
-	AI_Output(self,other,"DIA_Neoras_Arbeit_01_03");	//Если ты найдешь его, я буду очень благодарен.
+	AI_Output(other,self,"DIA_Neoras_Arbeit_15_00");	//Have you got work for me?
+	AI_Output(self,other,"DIA_Neoras_Arbeit_01_01");	//Yes, I need plants for my experiments. We raise plants ourselves, but we're all out of fire nettles.
+	AI_Output(self,other,"DIA_Neoras_Arbeit_01_02");	//Seven blossoms should do. Bring me those - oh, something else - I am missing a recipe for creating magic potions.
+	AI_Output(self,other,"DIA_Neoras_Arbeit_01_03");	//If you find it, I would be very grateful.
 	MIS_NeorasPflanzen = LOG_RUNNING;
 	MIS_NeorasRezept = LOG_RUNNING;
 	Log_CreateTopic(TOPIC_NeorasPflanzen,LOG_MISSION);
@@ -89,7 +89,7 @@ instance DIA_Neoras_Rezept(C_Info)
 	condition = DIA_Neoras_Rezept_Condition;
 	information = DIA_Neoras_Rezept_Info;
 	permanent = TRUE;
-	description = "Насчет рецепта...";
+	description = "About your recipe ...";
 };
 
 
@@ -107,8 +107,8 @@ func void DIA_Neoras_Rezept_Info()
 	if(B_GiveInvItems(other,self,ItWr_ManaRezept,1))
 	{
 		DIA_Common_IFoundHim();
-		AI_Output(self,other,"DIA_Neoras_Rezept_01_02");	//Хорошо. Я боялся, что он потерян для меня навсегда.
-		AI_Output(self,other,"DIA_Neoras_Rezept_01_03");	//Вот, возьми в знак моей благодарности это магическое зелье.
+		AI_Output(self,other,"DIA_Neoras_Rezept_01_02");	//Good. I was afraid it was lost for good.
+		AI_Output(self,other,"DIA_Neoras_Rezept_01_03");	//Here, take this magic potion as a sign of my gratitude.
 		B_GiveInvItems(self,other,ItPo_Mana_02,1);
 		MIS_NeorasRezept = LOG_SUCCESS;
 		B_GivePlayerXP(XP_NeorasRezept);
@@ -116,7 +116,7 @@ func void DIA_Neoras_Rezept_Info()
 	else
 	{
 		DIA_Common_NotFoundYet();
-		AI_Output(self,other,"DIA_Neoras_Rezept_01_05");	//Ну, я все же надеюсь, что тебе удастся его найти.
+		AI_Output(self,other,"DIA_Neoras_Rezept_01_05");	//Well, in that case I hope you'll still find it.
 	};
 };
 
@@ -128,7 +128,7 @@ instance DIA_Neoras_Flieder(C_Info)
 	condition = DIA_Neoras_Flieder_Condition;
 	information = DIA_Neoras_Flieder_Info;
 	permanent = TRUE;
-	description = "Я принес тебе огненную крапиву.";
+	description = "I've got some fire nettles for you.";
 };
 
 
@@ -142,17 +142,17 @@ func int DIA_Neoras_Flieder_Condition()
 
 func void DIA_Neoras_Flieder_Info()
 {
-	AI_Output(other,self,"DIA_Neoras_Flieder_15_00");	//Я принес тебе огненную крапиву.
+	AI_Output(other,self,"DIA_Neoras_Flieder_15_00");	//I've got some fire nettles for you.
 	if(B_GiveInvItems(other,self,ItPl_Mana_Herb_01,7))
 	{
-		AI_Output(self,other,"DIA_Neoras_Flieder_01_01");	//Превосходно, теперь я могу работать. Возьми этот свиток с заклинанием 'Кулак ветра', надеюсь, он тебе пригодится.
+		AI_Output(self,other,"DIA_Neoras_Flieder_01_01");	//Excellent, I can work with that. Take this 'Fist of Wind' spell scroll for your help.
 		B_GiveInvItems(self,other,ItSc_Windfist,1);
 		MIS_NeorasPflanzen = LOG_SUCCESS;
 		B_GivePlayerXP(XP_NeorasPflanzen);
 	}
 	else
 	{
-		AI_Output(self,other,"DIA_Neoras_Flieder_01_02");	//Ох, действительно? Но ты принес недостаточно. Мне нужно СЕМЬ экземпляров.
+		AI_Output(self,other,"DIA_Neoras_Flieder_01_02");	//Oh, really? But you didn't bring enough. I need SEVEN plants.
 	};
 };
 
@@ -164,7 +164,7 @@ instance DIA_Neoras_TEACH(C_Info)
 	condition = DIA_Neoras_TEACH_Condition;
 	information = DIA_Neoras_TEACH_Info;
 	permanent = TRUE;
-	description = "Могу я чему-нибудь научиться у тебя?";
+	description = "Can I learn from you?";
 };
 
 
@@ -175,10 +175,10 @@ func int DIA_Neoras_TEACH_Condition()
 
 func void DIA_Neoras_TEACH_Info()
 {
-	AI_Output(other,self,"DIA_Neoras_TEACH_15_00");	//Могу я чему-нибудь научиться у тебя?
+	AI_Output(other,self,"DIA_Neoras_TEACH_15_00");	//Can I learn from you?
 	if((other.guild == GIL_KDF) || (other.guild == GIL_PAL))
 	{
-		AI_Output(self,other,"DIA_Neoras_TEACH_01_01");	//Я могу обучить тебя секретам алхимии.
+		AI_Output(self,other,"DIA_Neoras_TEACH_01_01");	//I shall instruct you in the secrets of alchemy.
 		if(Neoras_TeachAlchemy == FALSE)
 		{
 			Log_CreateTopic(TOPIC_KlosterTeacher,LOG_NOTE);
@@ -222,12 +222,12 @@ func void DIA_Neoras_TEACH_Info()
 	}
 	else if(other.guild == GIL_NOV)
 	{
-		AI_Output(self,other,"DIA_Neoras_TEACH_01_02");	//Я не обучаю новичков. Если однажды ты будешь принят в Круг Огня,
-		AI_Output(self,other,"DIA_Neoras_TEACH_01_03");	//тогда я покажу тебе, как создавать сильные зелья.
+		AI_Output(self,other,"DIA_Neoras_TEACH_01_02");	//I do not instruct novices. If, some day, you are accepted into the Circle of Fire -
+		AI_Output(self,other,"DIA_Neoras_TEACH_01_03");	//then I can show you how to create powerful potions.
 	}
 	else
 	{
-		AI_Output(self,other,"DIA_Neoras_TEACH_01_04");	//Я передаю свои знания только членам нашей церкви.
+		AI_Output(self,other,"DIA_Neoras_TEACH_01_04");	//I pass on my knowledge only to members of our church.
 	};
 };
 
@@ -278,7 +278,7 @@ func void DIA_Neoras_TEACH_Perm_Mana()
 
 func void B_Neoras_Price()
 {
-	AI_Output(self,other,"DIA_Neoras_BrewPotion_01_07");	//За само приготовление я беру 10 золотых монет.
+	AI_Output(self,other,"DIA_Neoras_BrewPotion_01_07");	//For the brewing itself, I charge 10 gold pieces.
 };
 
 instance DIA_Neoras_BrewPotion(C_Info)
@@ -288,7 +288,7 @@ instance DIA_Neoras_BrewPotion(C_Info)
 	condition = DIA_Neoras_BrewPotion_Condition;
 	information = DIA_Neoras_BrewPotion_Info;
 	permanent = TRUE;
-	description = "Не мог бы ты сварить мне зелье?";
+	description = "Could you brew me a potion?";
 };
 
 
@@ -302,11 +302,11 @@ func int DIA_Neoras_BrewPotion_Condition()
 
 func void DIA_Neoras_BrewPotion_Info()
 {
-	AI_Output(other,self,"DIA_Neoras_BrewPotion_15_00");	//Не мог бы ты сварить мне зелье?
+	AI_Output(other,self,"DIA_Neoras_BrewPotion_15_00");	//Could you brew me a potion?
 	if(other.guild == GIL_NOV)
 	{
-		AI_Output(self,other,"DIA_Neoras_BrewPotion_01_01");	//Для новичка ты слишком нетерпелив. Иди, занимайся своими обязанностями.
-		AI_Output(self,other,"DIA_Neoras_BrewPotion_01_02");	//Ты можешь купить все, что тебе нужно, у Горакса.
+		AI_Output(self,other,"DIA_Neoras_BrewPotion_01_01");	//For a novice, you are certainly impertinent. Go about your duties.
+		AI_Output(self,other,"DIA_Neoras_BrewPotion_01_02");	//You can buy everything you need from Gorax.
 		if(Gorax_Trade == FALSE)
 		{
 			Log_CreateTopic(TOPIC_KlosterTrader,LOG_NOTE);
@@ -316,10 +316,10 @@ func void DIA_Neoras_BrewPotion_Info()
 	}
 	else
 	{
-		AI_Output(self,other,"DIA_Neoras_BrewPotion_01_03");	//Ты сомневаешься в моих способностях? Я могу сварить любое зелье.
-		AI_Output(other,self,"DIA_Neoras_BrewPotion_15_04");	//Отлично.
-		AI_Output(self,other,"DIA_Neoras_BrewPotion_01_05");	//Не так быстро. Сначала ты должен принести мне необходимые ингредиенты и внести скромную плату за мои труды, а также за материалы.
-		AI_Output(other,self,"DIA_Neoras_BrewPotion_15_06");	//Сколько ты просишь?
+		AI_Output(self,other,"DIA_Neoras_BrewPotion_01_03");	//Do you doubt my abilities? I can brew any potion.
+		AI_Output(other,self,"DIA_Neoras_BrewPotion_15_04");	//Fine.
+		AI_Output(self,other,"DIA_Neoras_BrewPotion_01_05");	//Not so fast, naturally you must bring me the ingredients and pay a small fee for expenses, as well as for the materials.
+		AI_Output(other,self,"DIA_Neoras_BrewPotion_15_06");	//How much do you ask?
 		B_Neoras_Price();
 		NeorasBrewsForYou = TRUE;
 	};
@@ -333,7 +333,7 @@ instance DIA_Neoras_BrewForMe(C_Info)
 	condition = DIA_Neoras_BrewForMe_Condition;
 	information = DIA_Neoras_BrewForMe_Info;
 	permanent = TRUE;
-	description = "Свари мне...";
+	description = "Brew me ...";
 };
 
 
@@ -349,9 +349,9 @@ func void DIA_Neoras_BrewForMe_Info()
 {
 	Info_ClearChoices(DIA_Neoras_BrewForMe);
 	Info_AddChoice(DIA_Neoras_BrewForMe,Dialog_Back,DIA_Neoras_BrewForMe_Back);
-	Info_AddChoice(DIA_Neoras_BrewForMe,"... зелье скорости.",DIA_Neoras_BrewForMe_Speed);
-	Info_AddChoice(DIA_Neoras_BrewForMe,"... экстракт маны.",DIA_Neoras_BrewForMe_Mana);
-	Info_AddChoice(DIA_Neoras_BrewForMe,"... лечебный экстракт.",DIA_Neoras_BrewForMe_Health);
+	Info_AddChoice(DIA_Neoras_BrewForMe,"Brew me a potion of great speed.",DIA_Neoras_BrewForMe_Speed);
+	Info_AddChoice(DIA_Neoras_BrewForMe,"Brew me a mana extract.",DIA_Neoras_BrewForMe_Mana);
+	Info_AddChoice(DIA_Neoras_BrewForMe,"Brew me an extract of healing.",DIA_Neoras_BrewForMe_Health);
 };
 
 func void DIA_Neoras_BrewForMe_Back()
@@ -365,24 +365,24 @@ func void B_Neoras_BuildBrewDialog()
 {
 	Info_ClearChoices(DIA_Neoras_BrewForMe);
 	Info_AddChoice(DIA_Neoras_BrewForMe,Dialog_Back,DIA_Neoras_BrewForMe_Back);
-	Info_AddChoice(DIA_Neoras_BrewForMe,"Свари мне зелье скорости.",DIA_Neoras_BrewForMe_Speed);
-	Info_AddChoice(DIA_Neoras_BrewForMe,"Свари мне экстракт маны.",DIA_Neoras_BrewForMe_Mana);
-	Info_AddChoice(DIA_Neoras_BrewForMe,"Свари мне лечебный экстракт.",DIA_Neoras_BrewForMe_Health);
+	Info_AddChoice(DIA_Neoras_BrewForMe,"Brew me a potion of great speed.",DIA_Neoras_BrewForMe_Speed);
+	Info_AddChoice(DIA_Neoras_BrewForMe,"Brew me a mana extract.",DIA_Neoras_BrewForMe_Mana);
+	Info_AddChoice(DIA_Neoras_BrewForMe,"Brew me an extract of healing.",DIA_Neoras_BrewForMe_Health);
 };
 
 func void DIA_Neoras_BrewForMe_Speed()
 {
-	AI_Output(other,self,"DIA_Neoras_BrewForMe_Speed_15_00");	//Свари мне зелье скорости.
+	AI_Output(other,self,"DIA_Neoras_BrewForMe_Speed_15_00");	//Brew me a potion of speed.
 	if(Npc_HasItems(other,ItPl_Speed_Herb_01) && Npc_HasItems(other,ItPl_Temp_Herb) && (Npc_HasItems(other,ItMi_Gold) >= 10))
 	{
-		AI_Output(self,other,"DIA_Neoras_BrewForMe_Speed_01_01");	//Хорошо, у тебя есть необходимые ингредиенты и золото?
-		AI_Output(other,self,"DIA_Neoras_BrewForMe_Speed_15_02");	//Да, вот, держи.
+		AI_Output(self,other,"DIA_Neoras_BrewForMe_Speed_01_01");	//All right, do you have the ingredients and the gold?
+		AI_Output(other,self,"DIA_Neoras_BrewForMe_Speed_15_02");	//Yes, here.
 		Npc_RemoveInvItems(other,ItPl_Speed_Herb_01,1);
 		Npc_RemoveInvItems(other,ItPl_Temp_Herb,1);
 		AI_PrintScreen("Снеппер-трава отдано",-1,31,FONT_ScreenSmall,2);
 		AI_PrintScreen("Луговой горец отдано",-1,28,FONT_ScreenSmall,2);
 		B_GiveInvItems(other,self,ItMi_Gold,10);
-		AI_Output(self,other,"DIA_Neoras_BrewForMe_Speed_01_03");	//Хорошо, спасибо. Сейчас я дам тебе зелье, тебе не придется ждать долго.
+		AI_Output(self,other,"DIA_Neoras_BrewForMe_Speed_01_03");	//Good, thanks. I shall give you a potion now, then you won't have to wait so long.
 		B_GiveInvItems(self,other,ItPo_Speed,1);
 	}
 	else if(Npc_HasItems(other,ItMi_Gold) < 10)
@@ -391,10 +391,10 @@ func void DIA_Neoras_BrewForMe_Speed()
 	}
 	else
 	{
-		AI_Output(self,other,"DIA_Neoras_BrewForMe_Speed_01_04");	//У тебя нет необходимых ингредиентов. Возвращайся, когда соберешь их.
+		AI_Output(self,other,"DIA_Neoras_BrewForMe_Speed_01_04");	//You don't have the necessary ingredients. Come back when you've got them all together.
 		if(Neoras_Ingrediences_Advice == FALSE)
 		{
-			AI_Output(other,self,"DIA_Neoras_INGREDIENCES_Speed_15_00");	//Какие ингредиенты нужны для зелья ускорения?
+			AI_Output(other,self,"DIA_Neoras_INGREDIENCES_Speed_15_00");	//What ingredients do I need for a potion of great speed?
 			DIA_Common_14_GoReadAboutIt();
 			//AI_Output(self,other,"DIA_Neoras_INGREDIENCES_Speed_01_02");	//And don't forget the gold!
 			Neoras_Ingrediences_Advice = TRUE;
@@ -405,17 +405,17 @@ func void DIA_Neoras_BrewForMe_Speed()
 
 func void DIA_Neoras_BrewForMe_Mana()
 {
-	AI_Output(other,self,"DIA_Neoras_BrewForMe_Mana_15_00");	//Свари мне экстракт маны.
+	AI_Output(other,self,"DIA_Neoras_BrewForMe_Mana_15_00");	//Brew me a mana extract.
 	if((Npc_HasItems(other,ItPl_Mana_Herb_02) >= 2) && Npc_HasItems(other,ItPl_Temp_Herb) && (Npc_HasItems(other,ItMi_Gold) >= 10))
 	{
-		AI_Output(self,other,"DIA_Neoras_BrewForMe_Mana_01_01");	//Хорошо, у тебя есть необходимые ингредиенты и золото?
-		AI_Output(other,self,"DIA_Neoras_BrewForMe_Mana_15_02");	//Да, вот, держи.
+		AI_Output(self,other,"DIA_Neoras_BrewForMe_Mana_01_01");	//All right, do you have the ingredients and the gold?
+		AI_Output(other,self,"DIA_Neoras_BrewForMe_Mana_15_02");	//Yes, here.
 		Npc_RemoveInvItems(other,ItPl_Mana_Herb_02,2);
 		Npc_RemoveInvItems(other,ItPl_Temp_Herb,1);
 		AI_PrintScreen("2 предметов отдано (Огненная трава)",-1,31,FONT_ScreenSmall,2);
 		AI_PrintScreen("Луговой горец отдано",-1,28,FONT_ScreenSmall,2);
 		B_GiveInvItems(other,self,ItMi_Gold,10);
-		AI_Output(self,other,"DIA_Neoras_BrewForMe_Mana_01_03");	//Хорошо. Сейчас я дам тебе зелье, тебе не придется ждать долго.
+		AI_Output(self,other,"DIA_Neoras_BrewForMe_Mana_01_03");	//Good. I shall give you a potion now, then you won't have to wait so long.
 		B_GiveInvItems(self,other,ItPo_Mana_02,1);
 	}
 	else if(Npc_HasItems(other,ItMi_Gold) < 10)
@@ -424,10 +424,10 @@ func void DIA_Neoras_BrewForMe_Mana()
 	}
 	else
 	{
-		AI_Output(self,other,"DIA_Neoras_BrewForMe_Mana_01_04");	//У тебя нет необходимых ингредиентов. Возвращайся, когда соберешь их.
+		AI_Output(self,other,"DIA_Neoras_BrewForMe_Mana_01_04");	//You don't have the necessary ingredients. Come back when you've got them all.
 		if(Neoras_Ingrediences_Advice == FALSE)
 		{
-			AI_Output(other,self,"DIA_Neoras_INGREDIENCES_Mana_15_00");	//Какие ингредиенты нужны для экстракта маны?
+			AI_Output(other,self,"DIA_Neoras_INGREDIENCES_Mana_15_00");	//What ingredients do I need for a mana extract?
 			//AI_Output(self,other,"DIA_Neoras_INGREDIENCES_Mana_01_01");	//A mana potion is not terribly complicated.
 			DIA_Common_14_GoReadAboutIt();
 			//AI_Output(self,other,"DIA_Neoras_INGREDIENCES_Mana_01_03");	//And don't forget the gold!
@@ -442,14 +442,14 @@ func void DIA_Neoras_BrewForMe_Health()
 	AI_Output(other,self,"DIA_Neoras_BrewForMe_Health_15_00");	//Свари мне лечебный экстракт.
 	if((Npc_HasItems(other,ItPl_Health_Herb_02) >= 2) && Npc_HasItems(other,ItPl_Temp_Herb) && (Npc_HasItems(other,ItMi_Gold) >= 10))
 	{
-		AI_Output(self,other,"DIA_Neoras_BrewForMe_Health_01_01");	//Хорошо, у тебя есть необходимые ингредиенты и золото?
-		AI_Output(other,self,"DIA_Neoras_BrewForMe_Health_15_02");	//Да, вот, держи.
+		AI_Output(self,other,"DIA_Neoras_BrewForMe_Health_01_01");	//All right, do you have the ingredients and the gold?
+		AI_Output(other,self,"DIA_Neoras_BrewForMe_Health_15_02");	//Yes, here.
 		Npc_RemoveInvItems(other,ItPl_Health_Herb_02,2);
 		Npc_RemoveInvItems(other,ItPl_Temp_Herb,1);
 		AI_PrintScreen("2 предметов отдано (Лечебное растение)",-1,31,FONT_ScreenSmall,2);
 		AI_PrintScreen("Луговой горец отдано",-1,28,FONT_ScreenSmall,2);
 		B_GiveInvItems(other,self,ItMi_Gold,10);
-		AI_Output(self,other,"DIA_Neoras_BrewForMe_Health_01_03");	//Хорошо. Сейчас я дам тебе зелье, тебе не придется ждать долго.
+		AI_Output(self,other,"DIA_Neoras_BrewForMe_Health_01_03");	//Good. I shall give you a potion now, then you won't have to wait so long.
 		B_GiveInvItems(self,other,ItPo_Health_02,1);
 	}
 	else if(Npc_HasItems(other,ItMi_Gold) < 10)
@@ -458,7 +458,7 @@ func void DIA_Neoras_BrewForMe_Health()
 	}
 	else
 	{
-		AI_Output(self,other,"DIA_Neoras_BrewForMe_Health_01_04");	//У тебя нет необходимых ингредиентов. Возвращайся, когда соберешь их.
+		AI_Output(self,other,"DIA_Neoras_BrewForMe_Health_01_04");	//You don't have the necessary ingredients. Come back when you've got them all together.
 		if(Neoras_Ingrediences_Advice == FALSE)
 		{
 			DIA_Common_SureWhatsNeeded();
@@ -479,7 +479,7 @@ instance DIA_Neoras_DRACHENEIER(C_Info)
 	condition = DIA_Neoras_DRACHENEIER_Condition;
 	information = DIA_Neoras_DRACHENEIER_Info;
 	permanent = TRUE;
-	description = "Ты так усердно работаешь, что даже вспотел.";
+	description = "You seem to have worked up a sweat.";
 };
 
 
@@ -493,53 +493,53 @@ func int DIA_Neoras_DRACHENEIER_Condition()
 
 func void DIA_Neoras_DRACHENEIER_Info()
 {
-	AI_Output(other,self,"DIA_Neoras_DRACHENEIER_15_00");	//Ты так усердно работаешь, что даже вспотел.
-	AI_Output(self,other,"DIA_Neoras_DRACHENEIER_01_01");	//Да, я полностью истощен. Уже несколько дней я пытаюсь приготовить это чертово зелье. И ничего не получается.
+	AI_Output(other,self,"DIA_Neoras_DRACHENEIER_15_00");	//You seem to have worked up a sweat.
+	AI_Output(self,other,"DIA_Neoras_DRACHENEIER_01_01");	//Yes, I'm completely exhausted. For days I have been trying to get this confounded concoction to work. I just can't do it.
 	Info_ClearChoices(DIA_Neoras_DRACHENEIER);
-	Info_AddChoice(DIA_Neoras_DRACHENEIER,"Меня эта проблема не касается.",DIA_Neoras_DRACHENEIER_no);
-	Info_AddChoice(DIA_Neoras_DRACHENEIER,"А что это должно быть за зелье?",DIA_Neoras_DRACHENEIER_trank);
-	Info_AddChoice(DIA_Neoras_DRACHENEIER,"А в чем проблема?",DIA_Neoras_DRACHENEIER_ei);
+	Info_AddChoice(DIA_Neoras_DRACHENEIER,"Not my problem.",DIA_Neoras_DRACHENEIER_no);
+	Info_AddChoice(DIA_Neoras_DRACHENEIER,"What kind of a potion is that supposed to be?",DIA_Neoras_DRACHENEIER_trank);
+	Info_AddChoice(DIA_Neoras_DRACHENEIER,"What's the problem?",DIA_Neoras_DRACHENEIER_ei);
 };
 
 func void DIA_Neoras_DRACHENEIER_ei()
 {
-	AI_Output(other,self,"DIA_Neoras_DRACHENEIER_ei_15_00");	//А в чем проблема?
-	AI_Output(self,other,"DIA_Neoras_DRACHENEIER_ei_01_01");	//В рецепте говорится что-то о яйце дракона. Конечно же, у меня его нет.
-	AI_Output(self,other,"DIA_Neoras_DRACHENEIER_ei_01_02");	//Поэтому я пытался заменить этот ингредиент. Однако пока все тщетно.
-	AI_Output(self,other,"DIA_Neoras_DRACHENEIER_ei_01_03");	//Если однажды, в какой-нибудь пещере, ты наткнешься на одну из таких штук, пожалуйста, не забудь обо мне.
-	Info_AddChoice(DIA_Neoras_DRACHENEIER,"А что ты используешь вместо драконьего яйца?",DIA_Neoras_DRACHENEIER_ei_statt);
-	Info_AddChoice(DIA_Neoras_DRACHENEIER,"Я попробую что-нибудь сделать.",DIA_Neoras_DRACHENEIER_ei_jep);
+	AI_Output(other,self,"DIA_Neoras_DRACHENEIER_ei_15_00");	//What's the problem?
+	AI_Output(self,other,"DIA_Neoras_DRACHENEIER_ei_01_01");	//The recipe says something about a dragon egg. Of course I don't have one of those things.
+	AI_Output(self,other,"DIA_Neoras_DRACHENEIER_ei_01_02");	//So I've been trying to simulate that ingredient. However, with little success thus far.
+	AI_Output(self,other,"DIA_Neoras_DRACHENEIER_ei_01_03");	//If one of those things should ever roll across your path in some cave, then think of me.
+	Info_AddChoice(DIA_Neoras_DRACHENEIER,"So what are you using instead of the dragon egg?",DIA_Neoras_DRACHENEIER_ei_statt);
+	Info_AddChoice(DIA_Neoras_DRACHENEIER,"I'll see what I can do.",DIA_Neoras_DRACHENEIER_ei_jep);
 };
 
 func void DIA_Neoras_DRACHENEIER_ei_jep()
 {
-	AI_Output(other,self,"DIA_Neoras_DRACHENEIER_ei_jep_15_00");	//Я попробую что-нибудь сделать.
-	AI_Output(self,other,"DIA_Neoras_DRACHENEIER_ei_jep_01_01");	//Эй. Я просто пошутил. Я не верю, что тебе действительно удастся найти яйцо дракона.
-	AI_Output(other,self,"DIA_Neoras_DRACHENEIER_ei_jep_15_02");	//Давай лучше подождем.
+	AI_Output(other,self,"DIA_Neoras_DRACHENEIER_ei_jep_15_00");	//I'll see what I can do.
+	AI_Output(self,other,"DIA_Neoras_DRACHENEIER_ei_jep_01_01");	//Hey. That was only a joke. I do not believe you will really find a dragon egg.
+	AI_Output(other,self,"DIA_Neoras_DRACHENEIER_ei_jep_15_02");	//Just wait.
 	Info_ClearChoices(DIA_Neoras_DRACHENEIER);
 	Log_CreateTopic(TOPIC_DRACHENEIERNeoras,LOG_MISSION);
 	Log_SetTopicStatus(TOPIC_DRACHENEIERNeoras,LOG_RUNNING);
-	B_LogEntry(TOPIC_DRACHENEIERNeoras,"Неорасу для экспериментов нужно драконье яйцо. Он думает, что, возможно, я смогу найти его в какой-нибудь пещере.");
+	B_LogEntry(TOPIC_DRACHENEIERNeoras,"Neoras needs a dragon egg for his experiments. He thinks I might be able to find one in a cave somewhere.");
 	MIS_Neoras_DragonEgg = LOG_RUNNING;
 };
 
 func void DIA_Neoras_DRACHENEIER_ei_statt()
 {
-	AI_Output(other,self,"DIA_Neoras_DRACHENEIER_ei_statt_15_00");	//А что ты используешь вместо драконьего яйца?
-	AI_Output(self,other,"DIA_Neoras_DRACHENEIER_ei_statt_01_01");	//Поверь мне, тебе лучше не знать.
+	AI_Output(other,self,"DIA_Neoras_DRACHENEIER_ei_statt_15_00");	//So what are you using instead of the dragon egg?
+	AI_Output(self,other,"DIA_Neoras_DRACHENEIER_ei_statt_01_01");	//Believe me, you don't want to know.
 };
 
 func void DIA_Neoras_DRACHENEIER_trank()
 {
-	AI_Output(other,self,"DIA_Neoras_DRACHENEIER_trank_15_00");	//А что это должно быть за зелье?
-	AI_Output(self,other,"DIA_Neoras_DRACHENEIER_trank_01_01");	//Я купил этот рецепт у странствующего торговца. В нем говорится о довольно странных, но очень интересных вещах.
-	AI_Output(self,other,"DIA_Neoras_DRACHENEIER_trank_01_02");	//Я не уверен, делает ли это зелье вообще что-нибудь, но жажда знаний заставляет меня продолжать этот эксперимент.
+	AI_Output(other,self,"DIA_Neoras_DRACHENEIER_trank_15_00");	//What kind of potion is that supposed to be?
+	AI_Output(self,other,"DIA_Neoras_DRACHENEIER_trank_01_01");	//I bought the recipe from a traveling salesman. It mentions some curious, but rather interesting things.
+	AI_Output(self,other,"DIA_Neoras_DRACHENEIER_trank_01_02");	//I am not sure if this potion really does anything, but my thirst for knowledge impels me to continue.
 };
 
 func void DIA_Neoras_DRACHENEIER_no()
 {
-	AI_Output(other,self,"DIA_Neoras_DRACHENEIER_no_15_00");	//Меня эта проблема не касается.
-	AI_Output(self,other,"DIA_Neoras_DRACHENEIER_no_01_01");	//Тогда, пожалуйста, не беспокой меня больше.
+	AI_Output(other,self,"DIA_Neoras_DRACHENEIER_no_15_00");	//Not my problem.
+	AI_Output(self,other,"DIA_Neoras_DRACHENEIER_no_01_01");	//Then don't bother me any further.
 	Info_ClearChoices(DIA_Neoras_DRACHENEIER);
 };
 
@@ -552,7 +552,7 @@ instance DIA_Neoras_FOUNDDRAGONEGG(C_Info)
 	nr = 3;
 	condition = DIA_Neoras_FOUNDDRAGONEGG_Condition;
 	information = DIA_Neoras_FOUNDDRAGONEGG_Info;
-	description = "Вот, я нашел для тебя яйцо дракона.";
+	description = "Here, I've got a dragon egg for you.";
 };
 
 
@@ -569,33 +569,33 @@ func int DIA_Neoras_FOUNDDRAGONEGG_Condition()
 
 func void DIA_Neoras_FOUNDDRAGONEGG_Info()
 {
-	AI_Output(other,self,"DIA_Neoras_FOUNDDRAGONEGG_15_00");	//Вот, я нашел для тебя яйцо дракона.
-	AI_Output(self,other,"DIA_Neoras_FOUNDDRAGONEGG_01_01");	//Ты что, издеваешься надо мной?
+	AI_Output(other,self,"DIA_Neoras_FOUNDDRAGONEGG_15_00");	//Here, I've got a dragon egg for you.
+	AI_Output(self,other,"DIA_Neoras_FOUNDDRAGONEGG_01_01");	//You're trying to pull my leg.
 	B_GiveInvItems(other,self,ItAt_DragonEgg_MIS,1);
 	Npc_RemoveInvItem(self,ItAt_DragonEgg_MIS);
-	AI_Output(self,other,"DIA_Neoras_FOUNDDRAGONEGG_01_02");	//Оно настоящее! Я даже не думал, что это возможно. Где ты нашел его?
-	AI_Output(other,self,"DIA_Neoras_FOUNDDRAGONEGG_15_03");	//Тебе этого лучше не знать.
-	AI_Output(self,other,"DIA_Neoras_FOUNDDRAGONEGG_01_04");	//Превосходно. Что ты хочешь за него?
+	AI_Output(self,other,"DIA_Neoras_FOUNDDRAGONEGG_01_02");	//It's real! I hadn't thought it possible. Where did you find it?
+	AI_Output(other,self,"DIA_Neoras_FOUNDDRAGONEGG_15_03");	//I'd rather keep that to myself.
+	AI_Output(self,other,"DIA_Neoras_FOUNDDRAGONEGG_01_04");	//Excellent. What do you want for it?
 	MIS_Neoras_DragonEgg = LOG_SUCCESS;
 	B_GivePlayerXP(XP_Neoras_DragonEgg);
 	Info_ClearChoices(DIA_Neoras_FOUNDDRAGONEGG);
-	Info_AddChoice(DIA_Neoras_FOUNDDRAGONEGG,"Даже не знаю.",DIA_Neoras_FOUNDDRAGONEGG_irgendwas);
-	Info_AddChoice(DIA_Neoras_FOUNDDRAGONEGG,"Как насчет нескольких лечебных зелий?",DIA_Neoras_FOUNDDRAGONEGG_heil);
-	Info_AddChoice(DIA_Neoras_FOUNDDRAGONEGG,"Дай мне немного этого зелья, когда оно будет готово.",DIA_Neoras_FOUNDDRAGONEGG_trank);
+	Info_AddChoice(DIA_Neoras_FOUNDDRAGONEGG,"Surprise me.",DIA_Neoras_FOUNDDRAGONEGG_irgendwas);
+	Info_AddChoice(DIA_Neoras_FOUNDDRAGONEGG,"What about a few healing potions?",DIA_Neoras_FOUNDDRAGONEGG_heil);
+	Info_AddChoice(DIA_Neoras_FOUNDDRAGONEGG,"Give me some of the potion when it's ready.",DIA_Neoras_FOUNDDRAGONEGG_trank);
 };
 
 
 func void B_Neoras_Later()
 {
-	AI_Output(self,other,"DIA_Neoras_FOUNDDRAGONEGG_trank_01_02");	//Зайди попозже, когда я закончу его.
+	AI_Output(self,other,"DIA_Neoras_FOUNDDRAGONEGG_trank_01_02");	//Come back later when I have finished it.
 };
 
 var int Neoras_SCWantsDragonEggDrink;
 
 func void DIA_Neoras_FOUNDDRAGONEGG_trank()
 {
-	AI_Output(other,self,"DIA_Neoras_FOUNDDRAGONEGG_trank_15_00");	//Дай мне немного этого зелья, когда оно будет готово.
-	AI_Output(self,other,"DIA_Neoras_FOUNDDRAGONEGG_trank_01_01");	//Хорошо. Но, как я уже сказал, я понятия не имею, как оно действует.
+	AI_Output(other,self,"DIA_Neoras_FOUNDDRAGONEGG_trank_15_00");	//Give me some of the potion when it's ready.
+	AI_Output(self,other,"DIA_Neoras_FOUNDDRAGONEGG_trank_01_01");	//All right. But as I said, I have no idea what will come from it.
 	B_Neoras_Later();
 	Neoras_DragonEggDrink_Day = Wld_GetDay();
 	Neoras_SCWantsDragonEggDrink = TRUE;
@@ -604,8 +604,8 @@ func void DIA_Neoras_FOUNDDRAGONEGG_trank()
 
 func void DIA_Neoras_FOUNDDRAGONEGG_heil()
 {
-	AI_Output(other,self,"DIA_Neoras_FOUNDDRAGONEGG_heil_15_00");	//Как насчет нескольких лечебных зелий?
-	AI_Output(self,other,"DIA_Neoras_FOUNDDRAGONEGG_heil_01_01");	//Хороший выбор. Вот, держи. Надеюсь, они тебе пригодятся.
+	AI_Output(other,self,"DIA_Neoras_FOUNDDRAGONEGG_heil_15_00");	//What about a few healing potions?
+	AI_Output(self,other,"DIA_Neoras_FOUNDDRAGONEGG_heil_01_01");	//A good choice. Here, take them. May they be of use to you.
 	CreateInvItems(self,ItPo_Health_Addon_04,5);
 	B_GiveInvItems(self,other,ItPo_Health_Addon_04,5);
 	Info_ClearChoices(DIA_Neoras_FOUNDDRAGONEGG);
@@ -613,9 +613,9 @@ func void DIA_Neoras_FOUNDDRAGONEGG_heil()
 
 func void DIA_Neoras_FOUNDDRAGONEGG_irgendwas()
 {
-	AI_Output(other,self,"DIA_Neoras_FOUNDDRAGONEGG_irgendwas_15_00");	//Даже не знаю.
-	AI_Output(self,other,"DIA_Neoras_FOUNDDRAGONEGG_irgendwas_01_01");	//Ммм. Хорошо. Тогда возьми это магическое кольцо. Я уверен, оно поможет тебе в сражении с твоими врагами.
-	AI_Output(self,other,"DIA_Neoras_FOUNDDRAGONEGG_irgendwas_01_02");	//Оно защитит тебя от атак магических созданий.
+	AI_Output(other,self,"DIA_Neoras_FOUNDDRAGONEGG_irgendwas_15_00");	//Surprise me.
+	AI_Output(self,other,"DIA_Neoras_FOUNDDRAGONEGG_irgendwas_01_01");	//Mmh. Good. Then take this magic ring. It is sure to help you overcome your enemies.
+	AI_Output(self,other,"DIA_Neoras_FOUNDDRAGONEGG_irgendwas_01_02");	//It will protect you from the attacks of magical beings.
 	CreateInvItems(self,ItRi_Prot_Mage_02,1);
 	B_GiveInvItems(self,other,ItRi_Prot_Mage_02,1);
 	Info_ClearChoices(DIA_Neoras_FOUNDDRAGONEGG);
@@ -628,7 +628,7 @@ instance DIA_Neoras_DRAGONEGGDRINK(C_Info)
 	nr = 3;
 	condition = DIA_Neoras_DRAGONEGGDRINK_Condition;
 	information = DIA_Neoras_DRAGONEGGDRINK_Info;
-	description = "Я пришел получить это загадочное зелье из яйца дракона.";
+	description = "I've come to get that ominous dragon egg potion.";
 	permanent = TRUE;
 };
 
@@ -643,12 +643,12 @@ func int DIA_Neoras_DRAGONEGGDRINK_Condition()
 
 func void DIA_Neoras_DRAGONEGGDRINK_Info()
 {
-	AI_Output(other,self,"DIA_Neoras_DRAGONEGGDRINK_15_00");	//Я пришел получить это загадочное зелье из яйца дракона.
+	AI_Output(other,self,"DIA_Neoras_DRAGONEGGDRINK_15_00");	//I've come to get that ominous dragon egg potion.
 	if(C_DaysSinceEvent(Neoras_DragonEggDrink_Day,2))
 	{
-		AI_Output(self,other,"DIA_Neoras_DRAGONEGGDRINK_01_01");	//Да. Я только что закончил его. Я еще не испытывал его и не несу никакой ответственности за его действие. Ты слышишь?
-		AI_Output(other,self,"DIA_Neoras_DRAGONEGGDRINK_15_02");	//Давай его сюда.
-		AI_Output(self,other,"DIA_Neoras_DRAGONEGGDRINK_01_03");	//Хорошо. Надеюсь, это пойло не заставит твою голову взорваться.
+		AI_Output(self,other,"DIA_Neoras_DRAGONEGGDRINK_01_01");	//Yes. I have just finished it. I haven't tested it and I accept no responsibility, do you hear?
+		AI_Output(other,self,"DIA_Neoras_DRAGONEGGDRINK_15_02");	//Give here already.
+		AI_Output(self,other,"DIA_Neoras_DRAGONEGGDRINK_01_03");	//All right. Hopefully, the stuff won't make your head explode.
 		CreateInvItems(self,ItPo_DragonEggDrinkNeoras_MIS,1);
 		B_GiveInvItems(self,other,ItPo_DragonEggDrinkNeoras_MIS,1);
 		Neoras_DragonEggDrinkGiven = TRUE;
@@ -667,7 +667,7 @@ instance DIA_Neoras_USEDDRAGONEGGDRINK(C_Info)
 	nr = 3;
 	condition = DIA_Neoras_USEDDRAGONEGGDRINK_Condition;
 	information = DIA_Neoras_USEDDRAGONEGGDRINK_Info;
-	description = "Я попробовал твое зелье из яйца дракона. Отличная штука!";
+	description = "I tried out your dragon egg brew. Great stuff!";
 };
 
 
@@ -681,9 +681,9 @@ func int DIA_Neoras_USEDDRAGONEGGDRINK_Condition()
 
 func void DIA_Neoras_USEDDRAGONEGGDRINK_Info()
 {
-	AI_Output(other,self,"DIA_Neoras_USEDDRAGONEGGDRINK_15_00");	//Я попробовал твое зелье из яйца дракона. Отличная штука!
-	AI_Output(self,other,"DIA_Neoras_USEDDRAGONEGGDRINK_01_01");	//Ммм. Очень интересно. Я должен продолжать свои исследования.
-	AI_Output(other,self,"DIA_Neoras_USEDDRAGONEGGDRINK_15_02");	//Ты не мог бы сделать мне еще?
-	AI_Output(self,other,"DIA_Neoras_USEDDRAGONEGGDRINK_01_03");	//Будет лучше, если мы повторим это через несколько недель. Иначе, боюсь, у тебя могут вырасти рога.
+	AI_Output(other,self,"DIA_Neoras_USEDDRAGONEGGDRINK_15_00");	//I tried out your dragon egg brew. Great stuff, that!
+	AI_Output(self,other,"DIA_Neoras_USEDDRAGONEGGDRINK_01_01");	//Mmh. Very interesting. I absolutely must carry on my research.
+	AI_Output(other,self,"DIA_Neoras_USEDDRAGONEGGDRINK_15_02");	//Could you make me more of it?
+	AI_Output(self,other,"DIA_Neoras_USEDDRAGONEGGDRINK_01_03");	//Better if we try the whole thing again in a few weeks. Otherwise, you'll probably grow horns.
 };
 

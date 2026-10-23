@@ -92,7 +92,7 @@ instance NewMine_Snapper8(Mst_Default_Snapper)
 
 instance NewMine_LeadSnapper(Mst_Default_Snapper)
 {
-	name[0] = "Вожак стаи";
+	name[0] = "Pack Leader";
 	level = 13;
 	B_SetVisuals_Snapper();
 	Npc_SetToFistMode(self);

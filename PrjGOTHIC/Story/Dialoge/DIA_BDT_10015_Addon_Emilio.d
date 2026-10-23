@@ -16,7 +16,7 @@ instance DIA_Addon_BDT_10015_Emilio_Hi(C_Info)
 	nr = 1;
 	condition = DIA_Addon_Emilio_Hi_Condition;
 	information = DIA_Addon_Emilio_Hi_Info;
-	description = "Ты выглядишь, как рудокоп.";
+	description = "You look like a digger.";
 };
 
 
@@ -27,8 +27,8 @@ func int DIA_Addon_Emilio_Hi_Condition()
 
 func void DIA_Addon_Emilio_Hi_Info()
 {
-	AI_Output(other,self,"DIA_Addon_BDT_10015_Emilio_Hi_15_00");	//Ты выглядишь, как рудокоп.
-	AI_Output(self,other,"DIA_Addon_BDT_10015_Emilio_Hi_10_01");	//Я и есть рудокоп. Последний раз, когда я был в шахте, я устал как собака.
+	AI_Output(other,self,"DIA_Addon_BDT_10015_Emilio_Hi_15_00");	//You look like a digger.
+	AI_Output(self,other,"DIA_Addon_BDT_10015_Emilio_Hi_10_01");	//I AM a digger. The last time I was in the mine, I worked my ass off.
 	if(SC_KnowsRavensGoldmine == FALSE)
 	{
 		B_LogEntries(TOPIC_Addon_RavenKDW,LogText_Addon_RavensGoldmine);
@@ -45,7 +45,7 @@ instance DIA_Addon_BDT_10015_Emilio_Gold(C_Info)
 	nr = 2;
 	condition = DIA_Addon_Emilio_Gold_Condition;
 	information = DIA_Addon_Emilio_Gold_Info;
-	description = "Куда девается золото, которое вы добываете?";
+	description = "What happens to the gold from the mine?";
 };
 
 
@@ -59,10 +59,10 @@ func int DIA_Addon_Emilio_Gold_Condition()
 
 func void DIA_Addon_Emilio_Gold_Info()
 {
-	AI_Output(other,self,"DIA_Addon_BDT_10015_Emilio_Gold_15_00");	//Куда девается золото, которое вы добываете?
-	AI_Output(self,other,"DIA_Addon_BDT_10015_Emilio_Gold_10_01");	//Торус собирает его и распределяет. Никому не разрешается забирать себе то, что он нашел.
-	AI_Output(self,other,"DIA_Addon_BDT_10015_Emilio_Gold_10_02");	//Каждый получает свою долю - таким образом, не обделены даже стражники и охотники.
-	AI_Output(self,other,"DIA_Addon_BDT_10015_Emilio_Gold_10_03");	//Мне кажется, это хорошая система. С тех пор, как ввели это правило, количество смертей уменьшилось, а рудокопы все равно получают больше, чем те, кто не работает в шахте.
+	AI_Output(other,self,"DIA_Addon_BDT_10015_Emilio_Gold_15_00");	//What happens to the gold from the mine?
+	AI_Output(self,other,"DIA_Addon_BDT_10015_Emilio_Gold_10_01");	//Thorus collects it and then distributes it. No one is allowed to keep what he mines.
+	AI_Output(self,other,"DIA_Addon_BDT_10015_Emilio_Gold_10_02");	//Everybody gets only a part of the gold - that way even the hunters and guards get their share.
+	AI_Output(self,other,"DIA_Addon_BDT_10015_Emilio_Gold_10_03");	//I think that's okay. Since we've had that rule, there have been fewer deaths, and the miners still get more than the guys who hang around outside.
 };
 
 
@@ -72,7 +72,7 @@ instance DIA_Addon_BDT_10015_Emilio_Stein(C_Info)
 	nr = 3;
 	condition = DIA_Addon_Emilio_Stein_Condition;
 	information = DIA_Addon_Emilio_Stein_Info;
-	description = "Что это за система с красными камнями?";
+	description = "What's the deal with these red stones?";
 };
 
 
@@ -86,11 +86,11 @@ func int DIA_Addon_Emilio_Stein_Condition()
 
 func void DIA_Addon_Emilio_Stein_Info()
 {
-	AI_Output(other,self,"DIA_Addon_BDT_10015_Emilio_Stein_15_00");	//Что это за система с красными камнями?
-	AI_Output(self,other,"DIA_Addon_BDT_10015_Emilio_Stein_10_01");	//Это придумали Торус и Эстебан.
-	AI_Output(self,other,"DIA_Addon_BDT_10015_Emilio_Stein_10_02");	//Торус заботится о распределении золота, а Эстебан организует работников для шахты.
-	AI_Output(self,other,"DIA_Addon_BDT_10015_Emilio_Stein_10_03");	//Конечно, он не хочет бегать к Торусу каждый раз, когда кто-то идет в шахту.
-	AI_Output(self,other,"DIA_Addon_BDT_10015_Emilio_Stein_10_04");	//Поэтому он и дает работникам одну из таких красных каменных плиток, и Торус тогда точно знает, кого пускать. Это как пропуск.
+	AI_Output(other,self,"DIA_Addon_BDT_10015_Emilio_Stein_15_00");	//What's the deal with these red stones?
+	AI_Output(self,other,"DIA_Addon_BDT_10015_Emilio_Stein_10_01");	//That's something Thorus and Esteban thought up.
+	AI_Output(self,other,"DIA_Addon_BDT_10015_Emilio_Stein_10_02");	//Thorus takes care of the gold distribution and Esteban organizes the workers for the mine.
+	AI_Output(self,other,"DIA_Addon_BDT_10015_Emilio_Stein_10_03");	//Of course, he doesn't want to run to Thorus every time he sends someone to the mine.
+	AI_Output(self,other,"DIA_Addon_BDT_10015_Emilio_Stein_10_04");	//That's why he gives us one of these red stone tablets and Thorus lets us in then. It's like a pass.
 };
 
 
@@ -103,7 +103,7 @@ instance DIA_Addon_Emilio_Attentat(C_Info)
 	condition = DIA_Addon_Emilio_Attentat_Condition;
 	information = DIA_Addon_Emilio_Attentat_Info;
 	permanent = TRUE;
-	description = "Что тебе известно о нападении?";
+	description = "What do you know about the attack?";
 };
 
 
@@ -124,15 +124,15 @@ func int DIA_Addon_Emilio_Attentat_Condition()
 
 func void DIA_Addon_Emilio_Attentat_Info()
 {
-	AI_Output(other,self,"DIA_Addon_Emilio_Attentat_15_00");	//Что тебе известно о нападении?
+	AI_Output(other,self,"DIA_Addon_Emilio_Attentat_15_00");	//What do you know about the attack?
 	if(Emilio_Switch == 0)
 	{
-		AI_Output(self,other,"DIA_Addon_Emilio_Attentat_10_01");	//(испуганно) Эй, приятель, я не хочу ничего об этом знать!
+		AI_Output(self,other,"DIA_Addon_Emilio_Attentat_10_01");	//(scared) Hey, man, I didn't have anything to do with it!
 		Emilio_Switch = 1;
 	}
 	else
 	{
-		AI_Output(self,other,"DIA_Addon_Emilio_Attentat_10_02");	//(испуганно) ВООБЩЕ НИЧЕГО!
+		AI_Output(self,other,"DIA_Addon_Emilio_Attentat_10_02");	//(scared) NOTHING AT ALL!
 		Emilio_Switch = 0;
 	};
 	AI_StopProcessInfos(self);
@@ -161,16 +161,16 @@ func void DIA_Addon_Emilio_Senyan_Info()
 {
 	if(Senyan_Called == TRUE)
 	{
-		AI_Output(self,other,"DIA_Addon_BDT_10015_Emilio_Senyan_10_00");	//(пытливо) Скажи мне, ПОЧЕМУ Сеньян закричал: 'Посмотрите, кто пришел'?
-		AI_Output(other,self,"DIA_Addon_BDT_10015_Emilio_Senyan_15_01");	//(сухо) Невыплаченные долги.
+		AI_Output(self,other,"DIA_Addon_BDT_10015_Emilio_Senyan_10_00");	//(searchingly) Tell me, WHY did Senyan yell, 'Look who we have here'?
+		AI_Output(other,self,"DIA_Addon_BDT_10015_Emilio_Senyan_15_01");	//(drily) Unpaid debts.
 	}
 	else
 	{
-		AI_Output(self,other,"DIA_Addon_BDT_10015_Emilio_Senyan_10_02");	//Ты убил Сеньяна!
+		AI_Output(self,other,"DIA_Addon_BDT_10015_Emilio_Senyan_10_02");	//You killed Senyan!
 	};
-	AI_Output(other,self,"DIA_Addon_BDT_10015_Emilio_Senyan_15_03");	//А что? Какие-то проблемы?
-	AI_Output(self,other,"DIA_Addon_BDT_10015_Emilio_Senyan_10_04");	//(быстро) Нет, приятель, у меня к тебе по этому поводу никаких претензий.
-	AI_Output(self,other,"DIA_Addon_BDT_10015_Emilio_Senyan_10_05");	//Даже наоборот. (фальшиво) Этот ублюдок работал на Эстебана.
+	AI_Output(other,self,"DIA_Addon_BDT_10015_Emilio_Senyan_15_03");	//Do you have a problem with that?
+	AI_Output(self,other,"DIA_Addon_BDT_10015_Emilio_Senyan_10_04");	//(hastily) No, man, I don't have a problem with it.
+	AI_Output(self,other,"DIA_Addon_BDT_10015_Emilio_Senyan_10_05");	//Quite the opposite. (snidely) The bastard worked for Esteban.
 	if(MIS_Judas == LOG_RUNNING)
 	{
 		B_LogEntry(TOPIC_Addon_Esteban,"Эмилио не на стороне Эстебана.");
@@ -184,7 +184,7 @@ instance DIA_Addon_Emilio_Jetzt(C_Info)
 	nr = 5;
 	condition = DIA_Addon_Emilio_Jetzt_Condition;
 	information = DIA_Addon_Emilio_Jetzt_Info;
-	description = "Почему ты сейчас не в шахте?";
+	description = "Why aren't you in the mine now?";
 };
 
 
@@ -198,9 +198,9 @@ func int DIA_Addon_Emilio_Jetzt_Condition()
 
 func void DIA_Addon_Emilio_Jetzt_Info()
 {
-	AI_Output(other,self,"DIA_Addon_Emilio_Jetzt_15_00");	//Почему ты сейчас не в шахте?
-	AI_Output(self,other,"DIA_Addon_Emilio_Jetzt_10_01");	//(слегка неуверенно) Я был там достаточно долго и вкалывал, пока не стал валиться с ног от усталости. Теперь мне надо отдохнуть несколько дней.
-	AI_Output(self,other,"DIA_Addon_Emilio_Jetzt_10_02");	//(вздыхая, слегка неуверенно) Прежде, чем я получу следующий красный камень.
+	AI_Output(other,self,"DIA_Addon_Emilio_Jetzt_15_00");	//Why aren't you in the mine now?
+	AI_Output(self,other,"DIA_Addon_Emilio_Jetzt_10_01");	//(somewhat unsure) I was in the mine long enough and slaved away until I was about to fall over. Now I need a few days' rest.
+	AI_Output(self,other,"DIA_Addon_Emilio_Jetzt_10_02");	//(sighs, somewhat unsure) Before I get my next red stone.
 };
 
 
@@ -210,7 +210,7 @@ instance DIA_Addon_Emilio_VonEmilio(C_Info)
 	nr = 6;
 	condition = DIA_Addon_Emilio_VonEmilio_Condition;
 	information = DIA_Addon_Emilio_VonEmilio_Info;
-	description = "Леннар рассказывал мне о тебе...";
+	description = "Lennar told me a bit about you...";
 };
 
 
@@ -224,16 +224,16 @@ func int DIA_Addon_Emilio_VonEmilio_Condition()
 
 func void DIA_Addon_Emilio_VonEmilio_Info()
 {
-	AI_Output(other,self,"DIA_Addon_Emilio_VonEmilio_15_00");	//Леннар рассказывал мне о тебе...
-	AI_Output(self,other,"DIA_Addon_Emilio_VonEmilio_10_01");	//Леннар? Этот парень - идиот. Ты, наверное, заметил.
-	AI_Output(other,self,"DIA_Addon_Emilio_VonEmilio_15_02");	//Он сказал, что ты не был в шахте с тех пор, как произошло нападение.
-	AI_Output(self,other,"DIA_Addon_Emilio_VonEmilio_10_03");	//(испуганно) Я... ничего не знаю!
+	AI_Output(other,self,"DIA_Addon_Emilio_VonEmilio_15_00");	//Lennar told me a bit about you...
+	AI_Output(self,other,"DIA_Addon_Emilio_VonEmilio_10_01");	//Lennar? That guy's an idiot. You must have noticed.
+	AI_Output(other,self,"DIA_Addon_Emilio_VonEmilio_15_02");	//He said you haven't been in the mine since the attack happened.
+	AI_Output(self,other,"DIA_Addon_Emilio_VonEmilio_10_03");	//(intimidated) I... don't know anything!
 	if(!Npc_IsDead(Senyan) && (Senyan_Contact == TRUE))
 	{
-		AI_Output(self,other,"DIA_Addon_Emilio_VonEmilio_10_04");	//Ты работаешь вместе с Сеньяном!
-		AI_Output(self,other,"DIA_Addon_Emilio_VonEmilio_10_05");	//И вы оба в сговоре с Эстебаном! Я в точности слышал, о чем вы там болтали!
-		AI_Output(self,other,"DIA_Addon_Emilio_VonEmilio_10_06");	//Пока что Эстебан ничем не помог нам. Почему я должен верить его людям?
-		AI_Output(self,other,"DIA_Addon_Emilio_VonEmilio_10_07");	//Оставь меня в покое!
+		AI_Output(self,other,"DIA_Addon_Emilio_VonEmilio_10_04");	//You are working together with that Senyan!
+		AI_Output(self,other,"DIA_Addon_Emilio_VonEmilio_10_05");	//You're both in cahoots with Esteban! I heard exactly what you were blabbing about!
+		AI_Output(self,other,"DIA_Addon_Emilio_VonEmilio_10_06");	//Up to now Esteban hasn't given a damn about us. Why should I trust his people.
+		AI_Output(self,other,"DIA_Addon_Emilio_VonEmilio_10_07");	//Leave me alone!
 	};
 	if(MIS_Judas == LOG_RUNNING)
 	{
@@ -249,7 +249,7 @@ instance DIA_Addon_Emilio_HilfMir(C_Info)
 	nr = 7;
 	condition = DIA_Addon_Emilio_HilfMir_Condition;
 	information = DIA_Addon_Emilio_HilfMir_Info;
-	description = "Помоги мне выяснить, кто организовал нападение!";
+	description = "Help me find out who was behind the attack!";
 };
 
 
@@ -266,15 +266,15 @@ func int DIA_Addon_Emilio_HilfMir_Condition()
 
 func void DIA_Addon_Emilio_HilfMir_Info()
 {
-	AI_Output(other,self,"DIA_Addon_Emilio_HilfMir_15_00");	//Помоги мне выяснить, кто организовал нападение!
+	AI_Output(other,self,"DIA_Addon_Emilio_HilfMir_15_00");	//Help me find out who was behind the attack!
 	if(!Npc_IsDead(Esteban))
 	{
-		AI_Output(self,other,"DIA_Addon_Emilio_HilfMir_10_01");	//Нет! Я не хочу в это ввязываться!
-		AI_Output(other,self,"DIA_Addon_Emilio_HilfMir_15_02");	//Если даже такой идиот, как Леннар, заметил, что ты ведешь себя странно, вряд ли пройдет много времени, прежде чем это заметит Эстебан.
+		AI_Output(self,other,"DIA_Addon_Emilio_HilfMir_10_01");	//No! I don't want anything to do with it!
+		AI_Output(other,self,"DIA_Addon_Emilio_HilfMir_15_02");	//If an idiot like Lennar notices that you're behaving oddly, it won't take long before Esteban finds out, too.
 	};
-	AI_Output(self,other,"DIA_Addon_Emilio_HilfMir_10_03");	//(неловко) Я... черт! Я скажу тебе одно имя. И больше ничего.
-	AI_Output(other,self,"DIA_Addon_Emilio_HilfMir_15_04");	//Слушаю.
-	AI_Output(self,other,"DIA_Addon_Emilio_HilfMir_10_05");	//Хуно... поговори с Хуно. Он должен что-то знать об этом деле.
+	AI_Output(self,other,"DIA_Addon_Emilio_HilfMir_10_03");	//(squirming) I... shit! I'll tell you one name. Nothing more.
+	AI_Output(other,self,"DIA_Addon_Emilio_HilfMir_15_04");	//I'm listening.
+	AI_Output(self,other,"DIA_Addon_Emilio_HilfMir_10_05");	//Huno... go to Huno. He must know something about this business.
 	if(MIS_Judas == LOG_RUNNING)
 	{
 		B_LogEntry(TOPIC_Addon_Esteban,"Эмилио наконец назвал имя: Хуно.");
@@ -289,7 +289,7 @@ instance DIA_Addon_Emilio_GegenEsteban(C_Info)
 	nr = 8;
 	condition = DIA_Addon_Emilio_GegenEsteban_Condition;
 	information = DIA_Addon_Emilio_GegenEsteban_Info;
-	description = "Что ты имеешь против Эстебана?";
+	description = "What do you have against Esteban?";
 };
 
 
@@ -306,12 +306,12 @@ func int DIA_Addon_Emilio_GegenEsteban_Condition()
 
 func void DIA_Addon_Emilio_GegenEsteban_Info()
 {
-	AI_Output(other,self,"DIA_Addon_Emilio_GegenEsteban_15_00");	//Что ты имеешь против Эстебана?
-	AI_Output(self,other,"DIA_Addon_Emilio_GegenEsteban_10_01");	//Все, о чем эта свинья думает - это деньги.
-	AI_Output(self,other,"DIA_Addon_Emilio_GegenEsteban_10_02");	//Каждые несколько дней одного из нас съедает краулер.
-	AI_Output(self,other,"DIA_Addon_Emilio_GegenEsteban_10_03");	//Но Эстебан даже не думает послать в шахту несколько бойцов.
-	AI_Output(self,other,"DIA_Addon_Emilio_GegenEsteban_10_04");	//А все почему? Потому что эти ребята из личной гвардии Ворона и Эстебан до дрожи в коленях боится говорить с ними.
-	AI_Output(self,other,"DIA_Addon_Emilio_GegenEsteban_10_05");	//Ему проще дать нам всем подохнуть!
+	AI_Output(other,self,"DIA_Addon_Emilio_GegenEsteban_15_00");	//What do you have against Esteban?
+	AI_Output(self,other,"DIA_Addon_Emilio_GegenEsteban_10_01");	//All that swine thinks about is money.
+	AI_Output(self,other,"DIA_Addon_Emilio_GegenEsteban_10_02");	//Every few days one of us gets eaten by a crawler.
+	AI_Output(self,other,"DIA_Addon_Emilio_GegenEsteban_10_03");	//But Esteban just won't send any fighters into the mine.
+	AI_Output(self,other,"DIA_Addon_Emilio_GegenEsteban_10_04");	//And why? Those guys belong to 'Raven's bodyguards' and Esteban is scared shitless to tell them.
+	AI_Output(self,other,"DIA_Addon_Emilio_GegenEsteban_10_05");	//He'd rather let us get killed!
 };
 
 
@@ -340,7 +340,7 @@ func void DIA_Addon_Emilio_Mine_Info()
 {
 	B_Say(other,self,"$MINE_ADDON_DESCRIPTION");
 	B_GiveInvItems(other,self,ItMi_Addon_Stone_01,1);
-	AI_Output(self,other,"DIA_Addon_BDT_10015_Emilio_Mine_10_00");	//Значит, ты теперь главный. Ладно, тогда я пошел.
+	AI_Output(self,other,"DIA_Addon_BDT_10015_Emilio_Mine_10_00");	//So now you're the boss here. Okay, then I'll get going.
 	Player_SentBuddler += 1;
 	B_GivePlayerXP(XP_Addon_MINE);
 	AI_StopProcessInfos(self);
@@ -355,7 +355,7 @@ instance DIA_Addon_Emilio_Hacker(C_Info)
 	condition = DIA_Addon_Emilio_Hacker_Condition;
 	information = DIA_Addon_Emilio_Hacker_Info;
 	permanent = TRUE;
-	description = "Как дела?";
+	description = "What's up?";
 };
 
 
@@ -369,7 +369,7 @@ func int DIA_Addon_Emilio_Hacker_Condition()
 
 func void DIA_Addon_Emilio_Hacker_Info()
 {
-	AI_Output(other,self,"DIA_Addon_BDT_10004_Emilio_Hacker_15_00");	//Как дела?
-	AI_Output(self,other,"DIA_Addon_BDT_10004_Emilio_Hacker_10_01");	//Я просто валюсь с ног.
+	AI_Output(other,self,"DIA_Addon_BDT_10004_Emilio_Hacker_15_00");	//What's up?
+	AI_Output(self,other,"DIA_Addon_BDT_10004_Emilio_Hacker_10_01");	//I'm really slaving away. Well, the main thing is, I won't get eaten by a crawler.
 };
 

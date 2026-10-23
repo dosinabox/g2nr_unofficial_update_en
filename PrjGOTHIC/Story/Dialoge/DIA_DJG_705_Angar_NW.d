@@ -42,7 +42,7 @@ instance DIA_Angar_NW_AllDragonsDead(C_Info)
 	nr = 59;
 	condition = DIA_Angar_NW_AllDragonsDead_Condition;
 	information = DIA_Angar_NW_AllDragonsDead_Info;
-	description = "Как дела?";
+	description = "How's it going?";
 };
 
 
@@ -56,12 +56,12 @@ func int DIA_Angar_NW_AllDragonsDead_Condition()
 
 func void DIA_Angar_NW_AllDragonsDead_Info()
 {
-	AI_Output(other,self,"DIA_Angar_NW_AllDragonsDead_15_00");	//Как дела?
-	AI_Output(self,other,"DIA_Angar_NW_AllDragonsDead_04_01");	//Хорошо, но меня все равно мучают головные боли, хотя они уменьшились с тех пор, как я покинул Долину Рудников.
+	AI_Output(other,self,"DIA_Angar_NW_AllDragonsDead_15_00");	//How's it going?
+	AI_Output(self,other,"DIA_Angar_NW_AllDragonsDead_04_01");	//Quite well. But I still have these miserable headaches, although they've gotten better since I'm no longer in the Valley of the Mines.
 	B_AngarTellsAboutAmulett();
 	if(Angar_IsOnBoard != LOG_SUCCESS)
 	{
-		AI_Output(self,other,"DIA_Angar_NW_AllDragonsDead_04_02");	//Я останусь здесь. Ты будешь знать, где найти меня, если я тебе понадоблюсь.
+		AI_Output(self,other,"DIA_Angar_NW_AllDragonsDead_04_02");	//I'll stay here. Then you'll know where to find me if you need me.
 	};
 };
 
@@ -73,7 +73,7 @@ instance DIA_Angar_NW_KnowWhereEnemy(C_Info)
 	condition = DIA_Angar_NW_KnowWhereEnemy_Condition;
 	information = DIA_Angar_NW_KnowWhereEnemy_Info;
 	permanent = TRUE;
-	description = "Я собираюсь покинуть Хоринис. Ты хочешь присоединиться ко мне?";
+	description = "I'm going to leave Khorinis. Would you like to join me?";
 };
 
 
@@ -87,8 +87,8 @@ func int DIA_Angar_NW_KnowWhereEnemy_Condition()
 
 func void DIA_Angar_NW_KnowWhereEnemy_Info()
 {
-	AI_Output(other,self,"DIA_Angar_NW_KnowWhereEnemy_15_00");	//Я собираюсь покинуть Хоринис. Ты хочешь присоединиться ко мне?
-	AI_Output(self,other,"DIA_Angar_NW_KnowWhereEnemy_04_01");	//Чем дальше я уйду от Долины Рудников, тем лучше. Когда мы отчаливаем?
+	AI_Output(other,self,"DIA_Angar_NW_KnowWhereEnemy_15_00");	//I'm going to leave Khorinis. Would you like to join me?
+	AI_Output(self,other,"DIA_Angar_NW_KnowWhereEnemy_04_01");	//The farther I get from the Valley of Mines, the better. When do we go?
 	if(SCToldAngarHeKnowWhereEnemy == FALSE)
 	{
 		B_LogEntry(TOPIC_Crew,"Ангар будет рад каждой миле, что разделяет его и Долину Рудников. Он предложил присоединиться ко мне и путешествовать вместе.");
@@ -96,28 +96,28 @@ func void DIA_Angar_NW_KnowWhereEnemy_Info()
 	};
 	if(Crewmember_Count >= Max_Crew)
 	{
-		AI_Output(other,self,"DIA_Angar_NW_KnowWhereEnemy_15_02");	//У меня сейчас достаточно людей, чтобы управлять кораблем. Возможно, я обращусь к тебе позже.
-		AI_Output(self,other,"DIA_Angar_NW_KnowWhereEnemy_04_03");	//Хорошо. Ты знаешь, где найти меня.
+		AI_Output(other,self,"DIA_Angar_NW_KnowWhereEnemy_15_02");	//Right now, I've got enough people to man the ship. Maybe I'll get back to you later.
+		AI_Output(self,other,"DIA_Angar_NW_KnowWhereEnemy_04_03");	//Fine. I'm here if you need me.
 	}
 	else
 	{
 		Info_ClearChoices(DIA_Angar_NW_KnowWhereEnemy);
-		Info_AddChoice(DIA_Angar_NW_KnowWhereEnemy,"Я дам тебе знать, когда придет время.",DIA_Angar_NW_KnowWhereEnemy_No);
-		Info_AddChoice(DIA_Angar_NW_KnowWhereEnemy,"Иди в гавань. Встретимся там.",DIA_Angar_NW_KnowWhereEnemy_Yes);
+		Info_AddChoice(DIA_Angar_NW_KnowWhereEnemy,"I'll let you know when it's time to go.",DIA_Angar_NW_KnowWhereEnemy_No);
+		Info_AddChoice(DIA_Angar_NW_KnowWhereEnemy,"Go to the harbor, then. I'll meet you there later.",DIA_Angar_NW_KnowWhereEnemy_Yes);
 	};
 };
 
 func void DIA_Angar_NW_KnowWhereEnemy_Yes()
 {
-	AI_Output(other,self,"DIA_Angar_NW_KnowWhereEnemy_Yes_15_00");	//Иди в гавань. Встретимся там.
-	AI_Output(self,other,"DIA_Angar_NW_KnowWhereEnemy_Yes_04_01");	//Уже иду.
+	AI_Output(other,self,"DIA_Angar_NW_KnowWhereEnemy_Yes_15_00");	//Go to the harbor, then. I'll meet you there later.
+	AI_Output(self,other,"DIA_Angar_NW_KnowWhereEnemy_Yes_04_01");	//On my way.
 	B_JoinShip(self);
 };
 
 func void DIA_Angar_NW_KnowWhereEnemy_No()
 {
-	AI_Output(other,self,"DIA_Angar_NW_KnowWhereEnemy_No_15_00");	//Я дам тебе знать, когда придет время.
-	AI_Output(self,other,"DIA_Angar_NW_KnowWhereEnemy_No_04_01");	//Хорошо.
+	AI_Output(other,self,"DIA_Angar_NW_KnowWhereEnemy_No_15_00");	//I'll let you know when it's time to go.
+	AI_Output(self,other,"DIA_Angar_NW_KnowWhereEnemy_No_04_01");	//Good.
 	Angar_IsOnBoard = LOG_OBSOLETE;
 	Info_ClearChoices(DIA_Angar_NW_KnowWhereEnemy);
 };
@@ -130,7 +130,7 @@ instance DIA_Angar_NW_LeaveMyShip(C_Info)
 	condition = DIA_Angar_NW_LeaveMyShip_Condition;
 	information = DIA_Angar_NW_LeaveMyShip_Info;
 	permanent = TRUE;
-	description = "Оставайся здесь и лечись от своей головной боли.";
+	description = "Stay here and take care of your pain.";
 };
 
 
@@ -144,8 +144,8 @@ func int DIA_Angar_NW_LeaveMyShip_Condition()
 
 func void DIA_Angar_NW_LeaveMyShip_Info()
 {
-	AI_Output(other,self,"DIA_Angar_NW_LeaveMyShip_15_00");	//Оставайся здесь и лечись от своей головной боли.
-	AI_Output(self,other,"DIA_Angar_NW_LeaveMyShip_04_01");	//Хорошо. Я пойду назад. Может, так даже будет лучше.
+	AI_Output(other,self,"DIA_Angar_NW_LeaveMyShip_15_00");	//Stay here and take care of your pain.
+	AI_Output(self,other,"DIA_Angar_NW_LeaveMyShip_04_01");	//All right. I'll go back. Maybe it's better that way.
 	Angar_IsOnBoard = LOG_OBSOLETE;
 	Crewmember_Count -= 1;
 	Npc_ExchangeRoutine(self,"START");
@@ -159,7 +159,7 @@ instance DIA_Angar_NW_StillNeedYou(C_Info)
 	condition = DIA_Angar_NW_StillNeedYou_Condition;
 	information = DIA_Angar_NW_StillNeedYou_Info;
 	permanent = TRUE;
-	description = "Возвращайся на борт.";
+	description = "Come back on board.";
 };
 
 
@@ -183,13 +183,13 @@ func void DIA_Angar_NW_StillNeedYou_Info()
 {
 	if(Angar_WasOnBoard == TRUE)
 	{
-		AI_Output(other,self,"DIA_Angar_NW_StillNeedYou_15_00");	//Возвращайся на борт.
-		AI_Output(self,other,"DIA_Angar_NW_StillNeedYou_04_01");	//Ты даже хуже, чем я. Немного определенности тебе совсем бы не помешало. Увидимся позже.
+		AI_Output(other,self,"DIA_Angar_NW_StillNeedYou_15_00");	//Come back on board.
+		AI_Output(self,other,"DIA_Angar_NW_StillNeedYou_04_01");	//You're worse than I am. A bit more decisiveness would do you good. See you later.
 	}
 	else
 	{
 		DIA_Common_INeedYou();
-		AI_Output(self,other,"DIA_Angar_NW_KnowWhereEnemy_Yes_04_01");	//Уже иду.
+		AI_Output(self,other,"DIA_Angar_NW_KnowWhereEnemy_Yes_04_01");	//On my way.
 	};
 	B_JoinShip(self);
 };
@@ -228,7 +228,7 @@ instance DIA_Angar_NW_FOUNDAMULETT(C_Info)
 	nr = 7;
 	condition = DIA_Angar_NW_FOUNDAMULETT_Condition;
 	information = DIA_Angar_NW_FOUNDAMULETT_Info;
-	description = "Я нашел твой амулет.";
+	description = "I found your amulet.";
 };
 
 
@@ -256,7 +256,7 @@ instance DIA_Angar_SCTellsAngarAboutMadPsi2_NW(C_Info)
 	nr = 8;
 	condition = DIA_Angar_SCTellsAngarAboutMadPsi2_NW_Condition;
 	information = DIA_Angar_SCTellsAngarAboutMadPsi2_NW_Info;
-	description = "Братство Спящего было порабощено Злом.";
+	description = "The Brotherhood of the Sleeper has been enslaved by evil.";
 };
 
 

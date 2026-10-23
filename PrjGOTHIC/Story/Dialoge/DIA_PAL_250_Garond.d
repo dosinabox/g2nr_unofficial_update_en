@@ -12,17 +12,17 @@ instance DIA_Garond_EXIT(C_Info)
 
 func void DIA_Garond_PayForCrimesNow()
 {
-	AI_Output(other,self,"DIA_Garond_PETZMASTER_PayNow_15_00");	//Я хочу заплатить штраф!
+	AI_Output(other,self,"DIA_Garond_PETZMASTER_PayNow_15_00");	//I want to pay the penalty!
 	B_GiveInvItems(other,self,ItMi_Gold,Garond_Schulden);
-	AI_Output(self,other,"DIA_Garond_PETZMASTER_PayNow_10_01");	//Хорошо, я скажу об этом нашим парням, чтобы немного успокоить их. Но чтобы больше такого не повторялось!
+	AI_Output(self,other,"DIA_Garond_PETZMASTER_PayNow_10_01");	//All right, I'll tell the lads to calm down then. But don't let me catch you at this sort of crap ever again!
 	B_GrantPersonalAbsolution(self);
 };
 
 func void DIA_Garond_PayForCrimesLater()
 {
-	AI_Output(other,self,"DIA_Garond_PETZMASTER_PayLater_15_00");	//У меня нет столько золота!
-	AI_Output(self,other,"DIA_Garond_PETZMASTER_PayLater_10_01");	//Тогда постарайся раздобыть это золото как можно быстрее.
-	AI_Output(self,other,"DIA_Garond_PETZMASTER_PayLater_10_02");	//И я предупреждаю тебя: если ты будешь совершать подобные преступления и в будущем, цена возрастет!
+	AI_Output(other,self,"DIA_Garond_PETZMASTER_PayLater_15_00");	//I don't have enough gold!
+	AI_Output(self,other,"DIA_Garond_PETZMASTER_PayLater_10_01");	//Then you should come up with the gold as soon as you can.
+	AI_Output(self,other,"DIA_Garond_PETZMASTER_PayLater_10_02");	//And I'm warning you: cause any more trouble in the future, and the price will go up!
 	Garond_LastPetzCounter = B_GetTotalPetzCounter(self);
 	Garond_LastPetzCrime = B_GetGreatestPetzCrime(self);
 	AI_StopProcessInfos(self);
@@ -32,7 +32,7 @@ func void DIA_Garond_BuildCrimesDialog()
 {
 	Info_ClearChoices(DIA_Garond_PMSchulden);
 	Info_AddChoice(DIA_Garond_PMSchulden,"У меня нет столько золота!",DIA_Garond_PMSchulden_PayForCrimesLater);
-	Info_AddChoice(DIA_Garond_PMSchulden,"Сколько там было?",DIA_Garond_PMSchulden_HowMuchAgain);
+	Info_AddChoice(DIA_Garond_PMSchulden,"How much was that again?",DIA_Garond_PMSchulden_HowMuchAgain);
 	if(Npc_HasItems(other,ItMi_Gold) >= Garond_Schulden)
 	{
 		Info_AddChoice(DIA_Garond_PMSchulden,"Я хочу заплатить штраф!",DIA_Garond_PMSchulden_PayForCrimesNow);
@@ -53,7 +53,7 @@ func void DIA_Garond_PMSchulden_PayForCrimesLater()
 
 func void DIA_Garond_PMSchulden_HowMuchAgain()
 {
-	AI_Output(other,self,"DIA_Garond_PMSchulden_HowMuchAgain_15_00");	//Сколько там было?
+	AI_Output(other,self,"DIA_Garond_PMSchulden_HowMuchAgain_15_00");	//How much was that again?
 	B_Say_Gold(self,other,Garond_Schulden);
 	DIA_Garond_BuildCrimesDialog();
 };
@@ -85,19 +85,19 @@ func void DIA_Garond_PMSchulden_Info()
 	var int diff;
 	if(B_GetGreatestPetzCrime(self) != CRIME_NONE)
 	{
-		AI_Output(self,other,"DIA_Garond_PMSchulden_10_00");	//Мы ничего не будем обсуждать, пока ты не заплатишь штраф.
+		AI_Output(self,other,"DIA_Garond_PMSchulden_10_00");	//We're not going to discuss anything before you have paid your penalty.
 	};
 	if(B_GetTotalPetzCounter(self) > Garond_LastPetzCounter)
 	{
-		AI_Output(self,other,"DIA_Garond_PMSchulden_10_01");	//А он возрос, учитывая все последние обвинения.
-		AI_Output(self,other,"DIA_Garond_PMSchulden_10_02");	//Проблем у тебя, похоже, только прибавилось.
+		AI_Output(self,other,"DIA_Garond_PMSchulden_10_01");	//And that has gone up following the most recent accusations.
+		AI_Output(self,other,"DIA_Garond_PMSchulden_10_02");	//You seem to have gotten into even more trouble.
 		if(Garond_Schulden < 1000)
 		{
-			AI_Output(self,other,"DIA_Garond_PMSchulden_10_03");	//Но я надеюсь, что ты способен заплатить сразу за все! Учитывая все твои прегрешения, это будет...
+			AI_Output(self,other,"DIA_Garond_PMSchulden_10_03");	//But I hope you're going to pay for everything now! All in all, this comes to...
 		}
 		else
 		{
-			AI_Output(self,other,"DIA_Garond_PMSchulden_10_04");	//Я очень разочарован тобой. Твой штраф теперь составляет...
+			AI_Output(self,other,"DIA_Garond_PMSchulden_10_04");	//I am very disappointed in you. Your penalty amounts to...
 		};
 		diff = B_GetTotalPetzCounter(self) - Garond_LastPetzCounter;
 		if(diff > 0)
@@ -112,35 +112,35 @@ func void DIA_Garond_PMSchulden_Info()
 	}
 	else if(B_GetGreatestPetzCrime(self) < Garond_LastPetzCrime)
 	{
-		AI_Output(self,other,"DIA_Garond_PMSchulden_10_05");	//Выяснились новые подробности.
+		AI_Output(self,other,"DIA_Garond_PMSchulden_10_05");	//A few new things have come up.
 		if(Garond_LastPetzCrime == CRIME_MURDER)
 		{
-			AI_Output(self,other,"DIA_Garond_PMSchulden_10_06");	//Теперь больше никто не обвиняет тебя в убийстве.
+			AI_Output(self,other,"DIA_Garond_PMSchulden_10_06");	//Suddenly, you are no longer accused of murder.
 		};
 		if((Garond_LastPetzCrime == CRIME_THEFT) || ((Garond_LastPetzCrime > CRIME_THEFT) && (B_GetGreatestPetzCrime(self) < CRIME_THEFT)))
 		{
-			AI_Output(self,other,"DIA_Garond_PMSchulden_10_07");	//Никто не помнит, что видел, как ты воровал.
+			AI_Output(self,other,"DIA_Garond_PMSchulden_10_07");	//No one remembers watching you commit a theft.
 		};
 		if((Garond_LastPetzCrime == CRIME_ATTACK) || ((Garond_LastPetzCrime > CRIME_ATTACK) && (B_GetGreatestPetzCrime(self) < CRIME_ATTACK)))
 		{
-			AI_Output(self,other,"DIA_Garond_PMSchulden_10_08");	//Больше нет свидетелей, утверждающих, что ты участвовал в драке.
+			AI_Output(self,other,"DIA_Garond_PMSchulden_10_08");	//There are no longer any witnesses claiming you have been involved in a brawl or two.
 		};
 		if(B_GetGreatestPetzCrime(self) == CRIME_NONE)
 		{
-			AI_Output(self,other,"DIA_Garond_PMSchulden_10_09");	//Похоже, все обвинения против тебя сняты.
+			AI_Output(self,other,"DIA_Garond_PMSchulden_10_09");	//It looks like all charges against you have been dropped.
 		};
-		AI_Output(self,other,"DIA_Garond_PMSchulden_10_10");	//Я понятия не имею, что там произошло, но предупреждаю тебя: не заходи слишком далеко!
+		AI_Output(self,other,"DIA_Garond_PMSchulden_10_10");	//I have no idea what went on there, but I'm warning you: don't go too far!
 		if(B_GetGreatestPetzCrime(self) == CRIME_NONE)
 		{
-			AI_Output(self,other,"DIA_Garond_PMSchulden_10_11");	//Я принял решение освободить тебя от штрафа.
-			AI_Output(self,other,"DIA_Garond_PMSchulden_10_12");	//И больше я не хочу слышать о том, что ты сеешь смуту в замке!
+			AI_Output(self,other,"DIA_Garond_PMSchulden_10_11");	//I have decided to waive your debts.
+			AI_Output(self,other,"DIA_Garond_PMSchulden_10_12");	//And don't get into trouble in the castle ever again!
 			B_GrantPersonalAbsolution(self);
 		}
 		else
 		{
-			AI_Output(self,other,"DIA_Garond_PMSchulden_10_13");	//Я хочу довести до твоего сведения: тебе все равно придется заплатить штраф в полном объеме.
+			AI_Output(self,other,"DIA_Garond_PMSchulden_10_13");	//I want one thing to be clear: you're going to have to pay the full amount of your penalty anyway.
 			B_Say_Gold(self,other,Garond_Schulden);
-			AI_Output(self,other,"DIA_Garond_PMSchulden_10_14");	//Так как насчет этого?
+			AI_Output(self,other,"DIA_Garond_PMSchulden_10_14");	//So, what about it?
 		};
 	};
 	if(B_GetGreatestPetzCrime(self) != CRIME_NONE)
@@ -186,51 +186,51 @@ func void DIA_Garond_PETZMASTER_Info()
 	Garond_Schulden = 0;
 	if(self.aivar[AIV_TalkedToPlayer] == FALSE)
 	{
-		AI_Output(self,other,"DIA_Garond_PETZMASTER_10_00");	//Так это ты сеешь смуту в замке.
+		AI_Output(self,other,"DIA_Garond_PETZMASTER_10_00");	//So you're the one who made trouble here in the castle.
 	};
 	if(B_GetGreatestPetzCrime(self) == CRIME_MURDER)
 	{
-		AI_Output(self,other,"DIA_Garond_PETZMASTER_10_01");	//Я спрашивал себя: сколько это еще будет продолжаться, прежде чем ты придешь ко мне с повинной?
-		AI_Output(self,other,"DIA_Garond_PETZMASTER_10_02");	//Еще только убийств мне здесь не хватало.
-		AI_Output(self,other,"DIA_Garond_PETZMASTER_10_03");	//У меня на счету каждый человек - а теперь у меня стало на одного бойца меньше!
+		AI_Output(self,other,"DIA_Garond_PETZMASTER_10_01");	//I've been asking myself how long it would take until you came to me.
+		AI_Output(self,other,"DIA_Garond_PETZMASTER_10_02");	//Murder is just about the last thing I need here.
+		AI_Output(self,other,"DIA_Garond_PETZMASTER_10_03");	//I need every single one of my people - and now I'm left with one less again!
 		Garond_Schulden = B_GetTotalPetzCounter(self) * 50 + 500;
 		if((PETZCOUNTER_City_Theft + PETZCOUNTER_City_Attack + PETZCOUNTER_City_Sheepkiller) > 0)
 		{
-			AI_Output(self,other,"DIA_Garond_PETZMASTER_10_04");	//Не говоря уже обо всем остальном, в чем тебя обвиняют.
+			AI_Output(self,other,"DIA_Garond_PETZMASTER_10_04");	//To say nothing of the other messes you've gotten yourself into.
 		};
-		AI_Output(self,other,"DIA_Garond_PETZMASTER_10_05");	//Позволь мне объяснить тебе кое-что. Мы здесь все в одной ловушке.
-		AI_Output(self,other,"DIA_Garond_PETZMASTER_10_06");	//И у меня на счету каждый человек. Включая тебя.
-		AI_Output(self,other,"DIA_Garond_PETZMASTER_10_07");	//Если тебе хочется убить кого-нибудь, просто выйди за ворота замка. И убивай там орков себе на здоровье.
-		AI_Output(self,other,"DIA_Garond_PETZMASTER_10_08");	//Я вынужден наложить на тебя штраф - и мне крайне неприятно применять такие меры.
+		AI_Output(self,other,"DIA_Garond_PETZMASTER_10_05");	//Let me explain something to you. We're all together in the same trap here.
+		AI_Output(self,other,"DIA_Garond_PETZMASTER_10_06");	//And I desperately need every single one of my men. Including you.
+		AI_Output(self,other,"DIA_Garond_PETZMASTER_10_07");	//If you feel like killing somebody, all you need to do is leave the castle. There's plenty of orcs out there.
+		AI_Output(self,other,"DIA_Garond_PETZMASTER_10_08");	//I'm going to impose a penalty on you - although I really resent having to deal with crap like this.
 	}
 	else if(B_GetGreatestPetzCrime(self) == CRIME_THEFT)
 	{
-		AI_Output(self,other,"DIA_Garond_PETZMASTER_10_09");	//Ходят слухи, что ты шарил в чужих вещах.
+		AI_Output(self,other,"DIA_Garond_PETZMASTER_10_09");	//Rumor has it that you've been filching stuff around here.
 		if((PETZCOUNTER_City_Attack + PETZCOUNTER_City_Sheepkiller) > 0)
 		{
-			AI_Output(self,other,"DIA_Garond_PETZMASTER_10_10");	//Не говоря уже обо всем другом, что мне доносили.
+			AI_Output(self,other,"DIA_Garond_PETZMASTER_10_10");	//Not to mention all those other things I was told.
 		};
-		AI_Output(self,other,"DIA_Garond_PETZMASTER_10_11");	//Тебе так просто не уйти от ответственности. Ты, похоже, не понимаешь всей серьезности ситуации.
-		AI_Output(self,other,"DIA_Garond_PETZMASTER_10_12");	//Тебе придется заплатить штраф в качестве компенсации за твои преступления!
+		AI_Output(self,other,"DIA_Garond_PETZMASTER_10_11");	//You're not going to get away with that. You don't seem to grasp the seriousness of the situation.
+		AI_Output(self,other,"DIA_Garond_PETZMASTER_10_12");	//You shall be made to pay a penalty to compensate for your crimes!
 		Garond_Schulden = B_GetTotalPetzCounter(self) * 50;
 	}
 	else if(B_GetGreatestPetzCrime(self) == CRIME_ATTACK)
 	{
-		AI_Output(self,other,"DIA_Garond_PETZMASTER_10_13");	//Я не люблю, когда среди моих людей случаются драки.
+		AI_Output(self,other,"DIA_Garond_PETZMASTER_10_13");	//I don't like to see brawls among my men.
 		if(PETZCOUNTER_City_Sheepkiller > 0)
 		{
-			AI_Output(self,other,"DIA_Garond_PETZMASTER_10_14");	//А уж этот случай с овцой мне совсем не понятен.
+			AI_Output(self,other,"DIA_Garond_PETZMASTER_10_14");	//And that sheep thing wasn't really necessary either.
 		};
-		AI_Output(self,other,"DIA_Garond_PETZMASTER_10_15");	//Тебе придется заплатить за это штраф!
+		AI_Output(self,other,"DIA_Garond_PETZMASTER_10_15");	//So you are going to pay your penalty for that!
 		Garond_Schulden = B_GetTotalPetzCounter(self) * 50;
 	}
 	else if(B_GetGreatestPetzCrime(self) == CRIME_SHEEPKILLER)
 	{
-		AI_Output(self,other,"DIA_Garond_PETZMASTER_10_16");	//Ты убиваешь наших овец?! Это общественная собственность.
-		AI_Output(self,other,"DIA_Garond_PETZMASTER_10_17");	//Тебе придется заплатить за это мясо.
+		AI_Output(self,other,"DIA_Garond_PETZMASTER_10_16");	//You're running around killing our sheep? They belong to us all.
+		AI_Output(self,other,"DIA_Garond_PETZMASTER_10_17");	//You shall pay me for the meat.
 		Garond_Schulden = 100;
 	};
-	AI_Output(other,self,"DIA_Garond_PETZMASTER_15_18");	//Сколько?
+	AI_Output(other,self,"DIA_Garond_PETZMASTER_15_18");	//How much?
 	if(Garond_Schulden > 1000)
 	{
 		Garond_Schulden = 1000;
@@ -265,20 +265,20 @@ func int DIA_Garond_Hello_Condition()
 
 func void DIA_Garond_Hello_Info()
 {
-	AI_Output(self,other,"DIA_Garond_Hello_10_00");	//Откуда ты взялся? Ты не из старателей, и ты не один из моих людей. Так кто же ты?
-	AI_Output(other,self,"DIA_Garond_Hello_15_01");	//Я пришел через Проход.
-	AI_Output(self,other,"DIA_Garond_Hello_10_02");	//Через Проход?.. Ты действительно прошел там?! О, Иннос всемогущий!
+	AI_Output(self,other,"DIA_Garond_Hello_10_00");	//Where do you come from? You aren't one of the scrapers, and you aren't one of my people. Well?
+	AI_Output(other,self,"DIA_Garond_Hello_15_01");	//I've come across the pass.
+	AI_Output(self,other,"DIA_Garond_Hello_10_02");	//Over the pass...? You actually got through - by Innos!
 	if(other.guild == GIL_KDF)
 	{
-		AI_Output(self,other,"DIA_Garond_Hello_10_03");	//Зачем ты прошел этот путь, маг?
+		AI_Output(self,other,"DIA_Garond_Hello_10_03");	//Why have you taken this path upon yourself, magician?
 	}
 	else if(other.guild == GIL_MIL)
 	{
-		AI_Output(self,other,"DIA_Garond_Hello_10_04");	//Какой приказ ты выполняешь, солдат?
+		AI_Output(self,other,"DIA_Garond_Hello_10_04");	//What are your orders, soldier?
 	}
 	else
 	{
-		AI_Output(self,other,"DIA_Garond_Hello_10_05");	//Я задаю себе вопрос, зачем наемнику проделывать такой путь? Что ты делаешь здесь?
+		AI_Output(self,other,"DIA_Garond_Hello_10_05");	//I have to ask myself why a mercenary would take all that on himself. What are you doing here?
 	};
 };
 
@@ -289,7 +289,7 @@ instance DIA_Garond_NeedProof(C_Info)
 	nr = 1;
 	condition = DIA_Garond_NeedProof_Condition;
 	information = DIA_Garond_NeedProof_Info;
-	description = "Я пришел от лорда Хагена.";
+	description = "I come from Lord Hagen.";
 };
 
 
@@ -303,16 +303,16 @@ func int DIA_Garond_NeedProof_Condition()
 
 func void DIA_Garond_NeedProof_Info()
 {
-	AI_Output(other,self,"DIA_Garond_NeedProof_15_00");	//Я пришел от лорда Хагена. Он хочет, чтобы я представил ему доказательства присутствия здесь драконов.
-	AI_Output(self,other,"DIA_Garond_NeedProof_10_01");	//Так ты пришел, чтобы получить эти доказательства и исчезнуть опять?
-	AI_Output(other,self,"DIA_Garond_NeedProof_15_02");	//Да, именно на это я и рассчитывал.
-	AI_Output(self,other,"DIA_Garond_NeedProof_10_03");	//Так ему нужны доказательства? Он может получить их. Но я не могу отправить тебя назад к лорду Хагену, не предоставив ему информацию о руде.
-	AI_Output(self,other,"DIA_Garond_NeedProof_10_04");	//Послушай - лорд Хаген должен узнать все о ситуации здесь и о том, сколько руды удалось нам добыть.
-	AI_Output(other,self,"DIA_Garond_NeedProof_15_05");	//Хорошо, и что ты хочешь, чтобы я сделал?
-	AI_Output(self,other,"DIA_Garond_NeedProof_10_06");	//У нас здесь, в долине, три отряда старателей. Но я еще не получил от них ни одного куска руды.
-	AI_Output(self,other,"DIA_Garond_NeedProof_10_07");	//Посети все три шахты и доложи мне, сколько руды они добыли.
-	AI_Output(self,other,"DIA_Garond_NeedProof_10_08");	//После этого, я дам тебе письмо, которое ты отнесешь лорду Хагену.
-	AI_Output(other,self,"DIA_Garond_NeedProof_15_09");	//Ну, хорошо - похоже, у меня нет выбора.
+	AI_Output(other,self,"DIA_Garond_NeedProof_15_00");	//I come from Lord Hagen. He wants me to bring him proof of the presence of the dragons.
+	AI_Output(self,other,"DIA_Garond_NeedProof_10_01");	//And you've just come here to get it and then disappear again?
+	AI_Output(other,self,"DIA_Garond_NeedProof_15_02");	//That's what I had in mind.
+	AI_Output(self,other,"DIA_Garond_NeedProof_10_03");	//So he wants proof? He can have it. But I can't send you back to Lord Hagen without giving him information about the ore.
+	AI_Output(self,other,"DIA_Garond_NeedProof_10_04");	//Listen - Lord Hagen absolutely must learn what the situation is here and how much ore we've mined up to now.
+	AI_Output(other,self,"DIA_Garond_NeedProof_15_05");	//All right, what do you want me to do for you?
+	AI_Output(self,other,"DIA_Garond_NeedProof_10_06");	//I've got three troops of scrapers out there, but they haven't sent me a single nugget.
+	AI_Output(self,other,"DIA_Garond_NeedProof_10_07");	//Visit the mining sites and report back to me how much ore they have stored.
+	AI_Output(self,other,"DIA_Garond_NeedProof_10_08");	//Then I'll write you a letter that you are going to take back to Lord Hagen.
+	AI_Output(other,self,"DIA_Garond_NeedProof_15_09");	//Oh well - I guess I have no choice.
 	MIS_ScoutMine = LOG_RUNNING;
 	if(!Npc_IsDead(Jergan))
 	{
@@ -339,7 +339,7 @@ instance DIA_Garond_Why(C_Info)
 	nr = 4;
 	condition = DIA_Garond_Why_Condition;
 	information = DIA_Garond_Why_Info;
-	description = "Но почему именно я?";
+	description = "But why me, of all people?";
 };
 
 
@@ -353,9 +353,9 @@ func int DIA_Garond_Why_Condition()
 
 func void DIA_Garond_Why_Info()
 {
-	AI_Output(other,self,"DIA_Garond_Why_15_00");	//Но почему именно я?
-	AI_Output(self,other,"DIA_Garond_Why_10_01");	//Потому что ты знаешь как пробираться через ряды орков. Мои парни только зря отдадут свои жизни.
-	AI_Output(self,other,"DIA_Garond_Why_10_02");	//Ведь тебе один раз уже удалось преодолеть все препятствия - значит, ты как нельзя лучше подходишь для этой работы.
+	AI_Output(other,self,"DIA_Garond_Why_15_00");	//But why me, of all people?
+	AI_Output(self,other,"DIA_Garond_Why_10_01");	//Because you know a way to get through the lines of orcs. My boys would be hopelessly lost out there.
+	AI_Output(self,other,"DIA_Garond_Why_10_02");	//You, on the other hand, have managed to get through once already - that makes you the best man for this job.
 };
 
 
@@ -365,7 +365,7 @@ instance DIA_Garond_Equipment(C_Info)
 	nr = 4;
 	condition = DIA_Garond_Equipment_Condition;
 	information = DIA_Garond_Equipment_Info;
-	description = "Мне нужно снаряжение.";
+	description = "I need some equipment.";
 };
 
 
@@ -379,18 +379,18 @@ func int DIA_Garond_Equipment_Condition()
 
 func void DIA_Garond_Equipment_Info()
 {
-	AI_Output(other,self,"DIA_Garond_Equipment_15_00");	//Мне нужно снаряжение.
+	AI_Output(other,self,"DIA_Garond_Equipment_15_00");	//I need some equipment.
 	if(other.guild == GIL_KDF)
 	{
-		AI_Output(self,other,"DIA_Garond_Equipment_10_01");	//Поговори с магом Милтеном здесь, в замке. Он разбирается в таких вещах.
+		AI_Output(self,other,"DIA_Garond_Equipment_10_01");	//Talk to the magician Milten here in the castle. He knows about the things you'll need.
 	};
 	if(other.guild == GIL_MIL)
 	{
-		AI_Output(self,other,"DIA_Garond_Equipment_10_02");	//Поговори об этом с Тандором. Он выдаст тебе все необходимое.
+		AI_Output(self,other,"DIA_Garond_Equipment_10_02");	//Talk to Tandor about that. He'll get you everything you need.
 		if(!Npc_KnowsInfo(other,DIA_Keroloth_WantTeach) && !Npc_KnowsInfo(other,DIA_Tandor_Hallo) && !Npc_KnowsInfo(other,DIA_Dobar_Waffe))
 		{
 			Log_CreateTopic(TOPIC_Trader_OC,LOG_NOTE);
-			B_LogEntry(TOPIC_Trader_OC,"Тандор продает оружие в замке.");
+			B_LogEntry(TOPIC_Trader_OC,"Tandor trades in weapons at the castle.");
 		};
 	};
 };
@@ -402,7 +402,7 @@ instance DIA_Garond_zahlen(C_Info)
 	nr = 4;
 	condition = DIA_Garond_zahlen_Condition;
 	information = DIA_Garond_zahlen_Info;
-	description = "Сколько ты заплатишь мне за эту работу?";
+	description = "How much will you pay me for the job?";
 };
 
 
@@ -416,9 +416,9 @@ func int DIA_Garond_zahlen_Condition()
 
 func void DIA_Garond_zahlen_Info()
 {
-	AI_Output(other,self,"DIA_Garond_zahlen_15_00");	//Сколько ты заплатишь мне за эту работу?
-	AI_Output(self,other,"DIA_Garond_zahlen_10_01");	//(сердито) Я не торгуюсь с вами, наемниками.
-	AI_Output(self,other,"DIA_Garond_zahlen_10_02");	//Ох, ладно, похоже, у меня нет выбора. Я заплачу тебе 500 золотых, если ты выполнишь мое задание.
+	AI_Output(other,self,"DIA_Garond_zahlen_15_00");	//How much will you pay me for the job?
+	AI_Output(self,other,"DIA_Garond_zahlen_10_01");	//(irritated) I am not used to haggling with mercenaries.
+	AI_Output(self,other,"DIA_Garond_zahlen_10_02");	//Oh well, I guess I have no choice. I'll pay you 500 gold pieces if you take care of this mission for me.
 };
 
 
@@ -428,7 +428,7 @@ instance DIA_Garond_Wo(C_Info)
 	nr = 4;
 	condition = DIA_Garond_Wo_Condition;
 	information = DIA_Garond_Wo_Info;
-	description = "Где мне найти эти шахты?";
+	description = "Where can I find the mining sites?";
 };
 
 
@@ -442,14 +442,14 @@ func int DIA_Garond_Wo_Condition()
 
 func void DIA_Garond_Wo_Info()
 {
-	AI_Output(other,self,"DIA_Garond_Wo_15_00");	//Где мне найти эти шахты?
-	AI_Output(self,other,"DIA_Garond_Wo_10_01");	//Вот, возьми эту карту. На ней показаны две области, где находятся шахты.
+	AI_Output(other,self,"DIA_Garond_Wo_15_00");	//Where can I find the mining sites?
+	AI_Output(self,other,"DIA_Garond_Wo_10_01");	//Here, take this map. It shows the two areas where the mining sites are located.
 	CreateInvItems(self,ItWr_Map_OldWorld_Oremines_Small_MIS,1);
 	B_GiveInvItems(self,other,ItWr_Map_OldWorld_Oremines_Small_MIS,1);
 	if(!Npc_IsDead(Parcival))
 	{
-		AI_Output(self,other,"DIA_Garond_Wo_10_02");	//Если у тебя есть еще вопросы, обратись к Парсивалю. Он расскажет все, что тебе нужно знать о старателях.
-		B_LogEntry(TOPIC_ScoutMine,"Паладин Парсиваль может дать мне информацию о старателях.");
+		AI_Output(self,other,"DIA_Garond_Wo_10_02");	//If you have any more questions, ask Parcival. He can tell you all you need to know about the scrapers.
+		B_LogEntry(TOPIC_ScoutMine,"The paladin Parcival can give me information about the scrapers.");
 	};
 };
 
@@ -458,9 +458,9 @@ func void B_Garond_OreCounter()
 	Ore_Counter += 1;
 	if(Ore_Counter >= 3)
 	{
-		AI_Output(self,other,"B_Garond_OreCounter3_10_00");	//Черт! Что там происходит? Неужели сам Белиар явился, чтобы стереть нас с лица земли?!
-		AI_Output(self,other,"B_Garond_OreCounter3_10_01");	//Мои люди почти все мертвы, а с той рудой, что у нас есть, мы НЕ МОЖЕМ ОСТАНОВИТЬ ДАЖЕ ОДНОГО ОРКА, НЕ ГОВОРЯ УЖЕ ОБ АРМИИ!
-		AI_Output(self,other,"B_Garond_OreCounter3_10_02");	//Эта экспедиция обречена на провал.
+		AI_Output(self,other,"B_Garond_OreCounter3_10_00");	//Damn! What's going on out there? Has Beliar himself come to wipe us out?
+		AI_Output(self,other,"B_Garond_OreCounter3_10_01");	//My men are almost all dead and with the bit of ore we have, we CAN'T EVEN STOP ONE ORC LET ALONE AN ARMY!
+		AI_Output(self,other,"B_Garond_OreCounter3_10_02");	//This expedition is doomed to failure.
 	};
 };
 
@@ -471,7 +471,7 @@ instance DIA_Garond_Fajeth(C_Info)
 	nr = 2;
 	condition = DIA_Garond_Fajeth_Condition;
 	information = DIA_Garond_Fajeth_Info;
-	description = "Я поговорил с Фаджетом.";
+	description = "I talked to Fajeth.";
 };
 
 
@@ -485,12 +485,12 @@ func int DIA_Garond_Fajeth_Condition()
 
 func void DIA_Garond_Fajeth_Info()
 {
-	AI_Output(other,self,"DIA_Garond_Fajeth_15_00");	//Я поговорил с Фаджетом.
-	AI_Output(self,other,"DIA_Garond_Fajeth_10_01");	//Что он может сказать мне?
-	AI_Output(other,self,"DIA_Garond_Fajeth_15_02");	//Его люди добыли два ящика руды.
-	AI_Output(self,other,"DIA_Garond_Fajeth_10_03");	//Хмм... два ящика? Мне не нужны два ящика - мне нужно ДВЕ СОТНИ.
-	AI_Output(other,self,"DIA_Garond_Fajeth_15_04");	//Он хочет, чтобы я передал тебе - ему нужны еще люди.
-	AI_Output(self,other,"DIA_Garond_Fajeth_10_05");	//Что? Я должен послать еще людей на верную смерть? Он может забыть об этом.
+	AI_Output(other,self,"DIA_Garond_Fajeth_15_00");	//I talked to Fajeth.
+	AI_Output(self,other,"DIA_Garond_Fajeth_10_01");	//What has he got to tell me?
+	AI_Output(other,self,"DIA_Garond_Fajeth_15_02");	//His people have mined two chests of ore.
+	AI_Output(self,other,"DIA_Garond_Fajeth_10_03");	//Hmm... two chests? I don't need two chests - I need TWO HUNDRED.
+	AI_Output(other,self,"DIA_Garond_Fajeth_15_04");	//He wants me to tell you that he needs more men.
+	AI_Output(self,other,"DIA_Garond_Fajeth_10_05");	//What? I'm supposed to send even more men to certain death? He can forget it.
 	B_Garond_OreCounter();
 	B_GivePlayerXP(XP_Fajeth_Ore);
 };
@@ -502,7 +502,7 @@ instance DIA_Garond_Silvestro(C_Info)
 	nr = 2;
 	condition = DIA_Garond_Silvestro_Condition;
 	information = DIA_Garond_Silvestro_Info;
-	description = "Насчет шахты Сильвестро...";
+	description = "About Silvestro's mining site...";
 };
 
 
@@ -516,21 +516,21 @@ func int DIA_Garond_Silvestro_Condition()
 
 func void DIA_Garond_Silvestro_Info()
 {
-	AI_Output(other,self,"DIA_Garond_Silvestro_15_00");	//Насчет шахты Сильвестро...
-	AI_Output(self,other,"DIA_Garond_Silvestro_10_01");	//Ты видел его? Ты говорил с ним?
+	AI_Output(other,self,"DIA_Garond_Silvestro_15_00");	//About Silvestro's mining site...
+	AI_Output(self,other,"DIA_Garond_Silvestro_10_01");	//Did you go see him? Did you talk to him?
 	if(!Npc_HasItems(Silvestro,ItWr_Silvestro_MIS) || Npc_KnowsInfo(other,DIA_DiegoOW_Mine))
 	{
-		AI_Output(other,self,"DIA_Garond_Silvestro_15_02");	//Все, кто находился в шахте, мертвы. Растерзаны краулерами.
-		AI_Output(self,other,"DIA_Garond_Silvestro_10_05");	//Черт! Это были хорошие люди - да проявит Иннос милосердие к их душам.
+		AI_Output(other,self,"DIA_Garond_Silvestro_15_02");	//Everyone's dead there. They were surprised by minecrawlers.
+		AI_Output(self,other,"DIA_Garond_Silvestro_10_05");	//What about the ore? Do you know how much they have mined?
 	}
 	else
 	{
 		DIA_Common_NotFoundYet();
 	};
-	AI_Output(self,other,"DIA_Garond_Silvestro_10_03");	//А что насчет руды? Ты знаешь, сколько они добыли?
+	AI_Output(self,other,"DIA_Garond_Silvestro_10_03");	//What about the ore? Do you know how much they have mined?
 	if(Npc_KnowsInfo(other,DIA_DiegoOW_Beweise))
 	{
-		AI_Output(other,self,"DIA_Garond_Silvestro_15_04");	//Им удалось спрятать несколько ящиков. Они в пещере - по пути от замка к шахте.
+		AI_Output(other,self,"DIA_Garond_Silvestro_15_04");	//They managed to secure a few chests first. They're in a cave - along the path from the castle to the mining site.
 	}
 	else
 	{
@@ -547,7 +547,7 @@ instance DIA_Garond_Marcos(C_Info)
 	nr = 2;
 	condition = DIA_Garond_Marcos_Condition;
 	information = DIA_Garond_Marcos_Info;
-	description = "Я встретил Маркоса.";
+	description = "I have met Marcos.";
 };
 
 
@@ -561,12 +561,12 @@ func int DIA_Garond_Marcos_Condition()
 
 func void DIA_Garond_Marcos_Info()
 {
-	AI_Output(other,self,"DIA_Garond_Marcos_15_00");	//Я встретил Маркоса.
-	AI_Output(self,other,"DIA_Garond_Marcos_10_01");	//И? Что он может доложить? Сколько руды он добыл для нас?
-	AI_Output(other,self,"DIA_Garond_Marcos_15_02");	//Четыре ящика. Он покинул шахту, чтобы переправить руду в безопасное место.
-	AI_Output(other,self,"DIA_Garond_Marcos_15_03");	//Теперь он охраняет эти ящики в небольшой долине за позициями орков. Он просит прислать подкрепление.
-	AI_Output(self,other,"DIA_Garond_Marcos_10_04");	//Что? Всего четыре ящика - и он покинул шахту? Черт, как это все плохо.
-	AI_Output(self,other,"DIA_Garond_Marcos_10_05");	//И ему нужны еще люди?.. Что ж, ладно, я пошлю к нему двух человек.
+	AI_Output(other,self,"DIA_Garond_Marcos_15_00");	//I have met Marcos.
+	AI_Output(self,other,"DIA_Garond_Marcos_10_01");	//And? What does he have to report? How much ore does he have for us?
+	AI_Output(other,self,"DIA_Garond_Marcos_15_02");	//Four chests. He has left the mining site to take the ore to safety.
+	AI_Output(other,self,"DIA_Garond_Marcos_15_03");	//Now he is guarding the chests in a small valley behind the lines of orcs. He's asking for reinforcements, however.
+	AI_Output(self,other,"DIA_Garond_Marcos_10_04");	//What? Only four chests - and he left his mining site? Damn, that isn't good.
+	AI_Output(self,other,"DIA_Garond_Marcos_10_05");	//And now he wants more men...? Well, fine, I'll send him two people.
 	if(!Npc_IsDead(Marcos_Guard1))
 	{
 		B_DeletePetzCrime(Marcos_Guard1);
@@ -597,7 +597,7 @@ instance DIA_Garond_Success(C_Info)
 	nr = 4;
 	condition = DIA_Garond_Success_Condition;
 	information = DIA_Garond_Success_Info;
-	description = "Что насчет письма для лорда Хагена?";
+	description = "What about the letter for Lord Hagen?";
 };
 
 
@@ -611,9 +611,9 @@ func int DIA_Garond_Success_Condition()
 
 func void DIA_Garond_Success_Info()
 {
-	AI_Output(other,self,"DIA_Garond_Success_15_00");	//Что насчет письма для лорда Хагена?
-	AI_Output(self,other,"DIA_Garond_Success_10_01");	//В общей сложности у нас есть десять ящиков руды - и мы потеряли в два раза больше хороших людей.
-	AI_Output(self,other,"DIA_Garond_Success_10_02");	//Ты получишь свое письмо. Лорд Хаген ДОЛЖЕН услышать об этом. Эта долина проклята - здесь царствует Зло.
+	AI_Output(other,self,"DIA_Garond_Success_15_00");	//What about the letter for Lord Hagen?
+	AI_Output(self,other,"DIA_Garond_Success_10_01");	//We have ten crates of ore on the whole - and we've lost twice as many good men.
+	AI_Output(self,other,"DIA_Garond_Success_10_02");	//You shall have your letter. Lord Hagen MUST hear of this. This valley is cursed - evil abides here.
 	CreateInvItems(self,ItWr_PaladinLetter_MIS,1);
 	B_GiveInvItems(self,other,ItWr_PaladinLetter_MIS,1);
 	KnowsPaladins_Ore = TRUE;
@@ -632,7 +632,7 @@ instance DIA_Garond_SLD(C_Info)
 	nr = 4;
 	condition = DIA_Garond_SLD_Condition;
 	information = DIA_Garond_SLD_Info;
-	description = "Как насчет оплаты?";
+	description = "What about my pay?";
 };
 
 
@@ -646,8 +646,8 @@ func int DIA_Garond_SLD_Condition()
 
 func void DIA_Garond_SLD_Info()
 {
-	AI_Output(other,self,"DIA_Garond_SLD_15_00");	//Как насчет оплаты?
-	AI_Output(self,other,"DIA_Garond_SLD_10_01");	//Ох, да, точно. Я должен тебе немного золота. Вот твоя награда.
+	AI_Output(other,self,"DIA_Garond_SLD_15_00");	//What about my pay?
+	AI_Output(self,other,"DIA_Garond_SLD_10_01");	//Oh yes, right. I still owe you some gold. Here's your reward.
 	B_GiveInvItems(self,other,ItMi_Gold,500);
 };
 
@@ -659,7 +659,7 @@ instance DIA_Garond_Running(C_Info)
 	condition = DIA_Garond_Running_Condition;
 	information = DIA_Garond_Running_Info;
 	permanent = TRUE;
-	description = "Как обстановка?";
+	description = "How's the situation?";
 };
 
 
@@ -673,18 +673,18 @@ func int DIA_Garond_Running_Condition()
 
 func void DIA_Garond_Running_Info()
 {
-	AI_Output(other,self,"DIA_Garond_Running_15_00");	//Как обстановка?
+	AI_Output(other,self,"DIA_Garond_Running_15_00");	//How's the situation?
 	if(Ore_Counter == 2)
 	{
-		AI_Output(self,other,"DIA_Garond_Running_10_01");	//Теперь я жду только новостей с последней шахты - и надеюсь, что это будут хорошие новости.
+		AI_Output(self,other,"DIA_Garond_Running_10_01");	//Now I'm only waiting for news about the last mining site - and I hope it's good news.
 	}
 	else if(Ore_Counter == 1)
 	{
-		AI_Output(self,other,"DIA_Garond_Running_10_02");	//Мне нужны доклады о двух других шахтах. А там посмотрим.
+		AI_Output(self,other,"DIA_Garond_Running_10_02");	//I need the reports about the other two mining sites. Then we shall see.
 	}
 	else
 	{
-		AI_Output(self,other,"DIA_Garond_Running_10_03");	//Ты должен найти наши шахты. Мне очень нужны новости о том, как обстоят дела с добычей руды.
+		AI_Output(self,other,"DIA_Garond_Running_10_03");	//You should set out to find the mining sites. I'm desperate for news about the status of the ore production.
 	};
 };
 
@@ -695,7 +695,7 @@ instance DIA_Garond_Gorn(C_Info)
 	nr = 4;
 	condition = DIA_Garond_Gorn_Condition;
 	information = DIA_Garond_Gorn_Info;
-	description = "Я хочу, чтобы ты освободил Горна.";
+	description = "I want you to let Gorn go.";
 };
 
 
@@ -709,14 +709,14 @@ func int DIA_Garond_Gorn_Condition()
 
 func void DIA_Garond_Gorn_Info()
 {
-	AI_Output(other,self,"DIA_Garond_Gorn_15_00");	//Я хочу, чтобы ты освободил Горна.
-	AI_Output(self,other,"DIA_Garond_Gorn_10_01");	//Я не могу отпустить его. Он совершил слишком много преступлений и должен поплатиться за это.
-	AI_Output(other,self,"DIA_Garond_Gorn_15_02");	//Могу я заплатить штраф за него?
-	AI_Output(self,other,"DIA_Garond_Gorn_10_03");	//Это возможно - но обойдется тебе очень недешево. Я хочу получить за Горна 1000 золотых.
-	AI_Output(other,self,"DIA_Garond_Gorn_15_04");	//Это огромная сумма.
-	AI_Output(self,other,"DIA_Garond_Gorn_10_05");	//Вина Горна тоже не маленькая. Принеси мне это золото, и я освобожу его.
+	AI_Output(other,self,"DIA_Garond_Gorn_15_00");	//I want you to let Gorn go.
+	AI_Output(self,other,"DIA_Garond_Gorn_10_01");	//I can't let him go. He has committed many crimes and they must be atoned for.
+	AI_Output(other,self,"DIA_Garond_Gorn_15_02");	//Can I pay his penalty?
+	AI_Output(self,other,"DIA_Garond_Gorn_10_03");	//That might be a possibility - but certainly not a cheap one. I want 1000 gold pieces for Gorn.
+	AI_Output(other,self,"DIA_Garond_Gorn_15_04");	//That's a lot of gold.
+	AI_Output(self,other,"DIA_Garond_Gorn_10_05");	//Gorn also has much to answer for. Bring me the gold and I'll set Gorn free.
 	MIS_RescueGorn = LOG_RUNNING;
-	B_LogEntry(TOPIC_RescueGorn,"Гаронд требует тысячу золотых монет за освобождение Горна.");
+	B_LogEntry(TOPIC_RescueGorn,"I've paid Garond. Now I can get Gorn out of the slammer. The guard Gerold will let him go.");
 };
 
 
@@ -741,16 +741,16 @@ func int DIA_Garond_Pay_Condition()
 
 func void DIA_Garond_Pay_Info()
 {
-	AI_Output(other,self,"DIA_Garond_Pay_15_00");	//Я хочу купить Горну свободу.
+	AI_Output(other,self,"DIA_Garond_Pay_15_00");	//I want to buy Gorn free.
 	if(B_GiveInvItems(other,self,ItMi_Gold,1000))
 	{
-		AI_Output(self,other,"DIA_Garond_Pay_10_01");	//Хорошо. Ты можешь пойти к Герольду и сказать ему, что я приказываю освободить Горна.
+		AI_Output(self,other,"DIA_Garond_Pay_10_01");	//Agreed. You can go to Gerold and tell him to release Gorn on my orders.
 		Garond_Kerkerauf = TRUE;
-		B_LogEntry(TOPIC_RescueGorn,"Я заплатил Гаронду. Теперь я могу освободить Горна из темницы. Стражник Герольд не будет препятствовать.");
+		B_LogEntry(TOPIC_RescueGorn,"I've paid Garond. Now I can get Gorn out of the slammer. The guard Gerold will let him go.");
 	}
 	else
 	{
-		AI_Output(self,other,"DIA_Garond_Pay_10_02");	//Тогда принеси мне 1000 золотых монет.
+		AI_Output(self,other,"DIA_Garond_Pay_10_02");	//Then bring me the 1000 gold pieces.
 	};
 };
 
@@ -762,7 +762,7 @@ instance DIA_Garond_Perm2(C_Info)
 	condition = DIA_Garond_Perm2_Condition;
 	information = DIA_Garond_Perm2_Info;
 	permanent = TRUE;
-	description = "Что ты планируешь делать дальше?";
+	description = "What are you planning to do now?";
 };
 
 
@@ -776,9 +776,9 @@ func int DIA_Garond_Perm2_Condition()
 
 func void DIA_Garond_Perm2_Info()
 {
-	AI_Output(other,self,"DIA_Garond_Perm2_15_00");	//Что ты планируешь делать дальше?
-	AI_Output(self,other,"DIA_Garond_Perm2_10_01");	//Я уже все перепробовал. Ты - моя единственная надежда, и что лорд Хаген пришлет мне подкрепление.
-	AI_Output(self,other,"DIA_Garond_Perm2_10_02");	//Но мы не падем духом и будем молиться Инносу, чтобы он не оставил нас без своей поддержки в этот мрачный час.
+	AI_Output(other,self,"DIA_Garond_Perm2_15_00");	//What are you planning to do now?
+	AI_Output(self,other,"DIA_Garond_Perm2_10_01");	//I've tried everything. You're my only hope now - and that Lord Hagen will send me reinforcements.
+	AI_Output(self,other,"DIA_Garond_Perm2_10_02");	//We'll continue to stand firm and pray to Innos that he won't leave us despondent in this dark hour.
 };
 
 
@@ -789,7 +789,7 @@ instance DIA_Garond_WASGIBTSNEUES(C_Info)
 	condition = DIA_Garond_WASGIBTSNEUES_Condition;
 	information = DIA_Garond_WASGIBTSNEUES_Info;
 	permanent = TRUE;
-	description = "Что нового?";
+	description = "What's new?";
 };
 
 
@@ -803,9 +803,9 @@ func int DIA_Garond_WASGIBTSNEUES_Condition()
 
 func void DIA_Garond_WASGIBTSNEUES_Info()
 {
-	AI_Output(other,self,"DIA_Garond_WASGIBTSNEUES_15_00");	//Что нового?
-	AI_Output(self,other,"DIA_Garond_WASGIBTSNEUES_10_01");	//Черт. Что ты тут ошиваешься? Мне нужно подкрепление!
-	AI_Output(self,other,"DIA_Garond_WASGIBTSNEUES_10_02");	//Даже Милтен покинул замок. Но мне не нужно несколько человек - мне нужно БОЛЬШОЕ подкрепление!
+	AI_Output(other,self,"DIA_Garond_WASGIBTSNEUES_15_00");	//What's new?
+	AI_Output(self,other,"DIA_Garond_WASGIBTSNEUES_10_01");	//Damnit. What are you mucking about here for? I need those bloody reinforcements!
+	AI_Output(self,other,"DIA_Garond_WASGIBTSNEUES_10_02");	//Even Milten has left the castle. But I don't need fewer people - I need more!
 };
 
 
@@ -815,7 +815,7 @@ instance DIA_Garond_BACKINKAP4(C_Info)
 	nr = 12;
 	condition = DIA_Garond_BACKINKAP4_Condition;
 	information = DIA_Garond_BACKINKAP4_Info;
-	description = "Я вернулся.";
+	description = "I'm back.";
 };
 
 
@@ -830,24 +830,24 @@ func int DIA_Garond_BACKINKAP4_Condition()
 func void DIA_Garond_BACKINKAP4_Info()
 {
 	DIA_Common_ImBack();
-	AI_Output(self,other,"DIA_Garond_BACKINKAP4_10_01");	//Я сам это вижу. А что насчет подкрепления?
-	AI_Output(other,self,"DIA_Garond_BACKINKAP4_15_02");	//Лорд Хаген прибудет, как только со всем разберется. Столько всего произошло.
-	AI_Output(self,other,"DIA_Garond_BACKINKAP4_10_03");	//Меня это не волнует. Мне нужны войска. Орки все прибывают и прибывают. Нам не продержаться долго.
-	AI_Output(self,other,"DIA_Garond_BACKINKAP4_10_04");	//Мои люди измотаны, и у нас заканчивается провизия.
+	AI_Output(self,other,"DIA_Garond_BACKINKAP4_10_01");	//I can see that for myself. Where are the reinforcements?
+	AI_Output(other,self,"DIA_Garond_BACKINKAP4_15_02");	//Lord Hagen will come as soon as he has settled everything. Much has happened.
+	AI_Output(self,other,"DIA_Garond_BACKINKAP4_10_03");	//I don't care. I need troops. There are more and more orcs and we can't hold out much longer.
+	AI_Output(self,other,"DIA_Garond_BACKINKAP4_10_04");	//My men are tired, and we're running out of provisions.
 	if(!Npc_KnowsInfo(other,DIA_Garond_WASGIBTSNEUES))
 	{
-		AI_Output(self,other,"DIA_Garond_WASGIBTSNEUES_10_02");	//Даже Милтен покинул замок. Но мне не нужно несколько человек - мне нужно БОЛЬШОЕ подкрепление!
+		AI_Output(self,other,"DIA_Garond_WASGIBTSNEUES_10_02");	//Even Milten has left the castle. But I don't need fewer people - I need more!
 	};
-	AI_Output(other,self,"DIA_Garond_BACKINKAP4_15_05");	//Прибыли волонтеры.
+	AI_Output(other,self,"DIA_Garond_BACKINKAP4_15_05");	//Some volunteers have arrived.
 	if(other.guild == GIL_DJG)
 	{
-		AI_Output(self,other,"DIA_Garond_BACKINKAP4_10_06");	//Ты имеешь в виду себя и твоих друзей, охотников на драконов, что ли? Вы, конечно, можете помочь нам, но вас слишком мало.
+		AI_Output(self,other,"DIA_Garond_BACKINKAP4_10_06");	//You mean yourself and your fellow dragon hunters, huh? You can help us, but there just aren't enough of you.
 	}
 	else
 	{
-		AI_Output(self,other,"DIA_Garond_BACKINKAP4_10_07");	//Ты имеешь в виду охотников на драконов? Они, конечно, могут помочь нам, но их слишком мало.
+		AI_Output(self,other,"DIA_Garond_BACKINKAP4_10_07");	//You mean the dragon hunters outside in the yard? They may help us, but there just aren't enough of them.
 	};
-	AI_Output(self,other,"DIA_Garond_BACKINKAP4_10_08");	//Если Хаген не пришлет в ближайшее время своих людей, я ничего не могу гарантировать.
+	AI_Output(self,other,"DIA_Garond_BACKINKAP4_10_08");	//If Hagen doesn't send some men soon, I can't make any guarantees.
 	if(!Npc_IsDead(DJG_Angar))
 	{
 		if(DJG_AngarGotAmulett == TRUE)
@@ -906,7 +906,7 @@ instance DIA_Garond_DragonPlettBericht(C_Info)
 	condition = DIA_Garond_DragonPlettBericht_Condition;
 	information = DIA_Garond_DragonPlettBericht_Info;
 	permanent = TRUE;
-	description = "У меня есть новости о драконах.";
+	description = "I've got news about the dragons.";
 };
 
 
@@ -923,34 +923,34 @@ func void DIA_Garond_DragonPlettBericht_Info()
 	var int CurrentDragonCount;
 	var int Drachengeld;
 	var int XP_LocalGarond;
-	AI_Output(other,self,"DIA_Garond_DragonPlettBericht_15_00");	//У меня есть новости о драконах.
-	AI_Output(self,other,"DIA_Garond_DragonPlettBericht_10_01");	//Докладывай.
+	AI_Output(other,self,"DIA_Garond_DragonPlettBericht_15_00");	//I've got news about the dragons.
+	AI_Output(self,other,"DIA_Garond_DragonPlettBericht_10_01");	//Report.
 	CurrentDragonCount = 0;
 	if(Npc_IsDead(SwampDragon) && (Garond_SwampdragonKilled_OneTime == FALSE))
 	{
-		AI_Output(other,self,"DIA_Garond_DragonPlettBericht_15_02");	//Я убил дракона в болоте к востоку отсюда.
+		AI_Output(other,self,"DIA_Garond_DragonPlettBericht_15_02");	//I killed the dragon in the swamp to the east of here.
 		Garond_SwampdragonKilled_OneTime = TRUE;
 		CurrentDragonCount += 1;
 	};
 	if(Npc_IsDead(RockDragon) && (Garond_RockdragonKilled_OneTime == FALSE))
 	{
-		AI_Output(other,self,"DIA_Garond_DragonPlettBericht_15_03");	//Дракон в каменной крепости, к югу отсюда, мертв.
+		AI_Output(other,self,"DIA_Garond_DragonPlettBericht_15_03");	//The dragon in the rock fortress to the south is dead.
 		Garond_RockdragonKilled_OneTime = TRUE;
 		CurrentDragonCount += 1;
 	};
 	if(Npc_IsDead(FireDragon) && (Garond_FireDragonKilled_OneTime == FALSE))
 	{
-		AI_Output(other,self,"DIA_Garond_DragonPlettBericht_15_04");	//Огненный дракон из вулкана на юге больше не будет беспокоить вас.
+		AI_Output(other,self,"DIA_Garond_DragonPlettBericht_15_04");	//The fire dragon on the volcano to the south will wreak no more havoc
 		Garond_FireDragonKilled_OneTime = TRUE;
 		CurrentDragonCount += 1;
 	};
 	if(Npc_IsDead(IceDragon) && (Garond_IcedragonKilled_OneTime == FALSE))
 	{
-		AI_Output(other,self,"DIA_Garond_DragonPlettBericht_15_05");	//Я был в западном ледяном районе и расправился с драконом, обитавшем там.
+		AI_Output(other,self,"DIA_Garond_DragonPlettBericht_15_05");	//I went to the western ice region and did away with the dragon there.
 		Garond_IcedragonKilled_OneTime = TRUE;
 		CurrentDragonCount += 1;
 	};
-	AI_Output(self,other,"DIA_Garond_DragonPlettBericht_10_06");	//Это хорошие новости. Вот. Возьми эти деньги. Надеюсь, они помогут тебе обновить твое снаряжение.
+	AI_Output(self,other,"DIA_Garond_DragonPlettBericht_10_06");	//That's good news. Here. I'll give you some money towards your equipment.
 	Drachengeld = CurrentDragonCount * Garond_KilledDragonGeld;
 	XP_LocalGarond = CurrentDragonCount * XP_Garond_KilledDragon;
 	B_GivePlayerXP(XP_LocalGarond);
@@ -963,8 +963,8 @@ func void DIA_Garond_DragonPlettBericht_Info()
 	}
 	else
 	{
-		AI_Output(other,self,"DIA_Garond_DragonPlettBericht_15_09");	//В последнее время были еще нападения драконов?
-		AI_Output(self,other,"DIA_Garond_DragonPlettBericht_10_10");	//По счастью, нет. В настоящий момент они держатся вдалеке.
+		AI_Output(other,self,"DIA_Garond_DragonPlettBericht_15_09");	//Have there been any more dragon attacks in the meantime?
+		AI_Output(self,other,"DIA_Garond_DragonPlettBericht_10_10");	//Luckily not. For the moment they're holding off.
 	};
 };
 
@@ -975,7 +975,7 @@ instance DIA_Garond_OricExperte(C_Info)
 	nr = 12;
 	condition = DIA_Garond_OricExperte_Condition;
 	information = DIA_Garond_OricExperte_Info;
-	description = "Ты можешь еще что-нибудь рассказать о драконах?";
+	description = "Can you give me more information about the dragons?";
 };
 
 
@@ -989,16 +989,16 @@ func int DIA_Garond_OricExperte_Condition()
 
 func void DIA_Garond_OricExperte_Info()
 {
-	AI_Output(other,self,"DIA_Garond_DragonPlettBericht_15_07");	//Ты можешь еще что-нибудь рассказать о драконах?
+	AI_Output(other,self,"DIA_Garond_DragonPlettBericht_15_07");	//Can you give me more information about the dragons?
 	if(!Npc_IsDead(Oric))
 	{
-		AI_Output(self,other,"DIA_Garond_DragonPlettBericht_10_08");	//Мне нужно заниматься другими делами. Пусть мой помощник-стратег Орик расскажет тебе об этом.
-		B_LogEntry(TOPIC_DRACHENJAGD,"Гаронда по долгу службы должно интересовать, как обстоят дела с драконами, хотя мне кажется, ему на это наплевать.");
+		AI_Output(self,other,"DIA_Garond_DragonPlettBericht_10_08");	//I have other things to worry about. My strategic officer Oric can tell you more about that.
+		B_LogEntry(TOPIC_DRACHENJAGD,"Garond is bound to be interested how matters stand with the dragons, though he creates the impression he doesn't care two hoots.");
 		Log_AddEntry(TOPIC_DRACHENJAGD,"У офицера Орика, отвечающего за стратегию, возможно, есть полезная информация для меня.");
 	}
 	else
 	{
-		AI_Output(self,other,"DIA_Garond_DragonPlettBericht_10_10");	//По счастью, нет. В настоящий момент они держатся вдалеке.
+		AI_Output(self,other,"DIA_Garond_DragonPlettBericht_10_10");	//Luckily not. For the moment they're holding off.
 	};
 };
 
@@ -1009,7 +1009,7 @@ instance DIA_Garond_AllDragonDead(C_Info)
 	nr = 12;
 	condition = DIA_Garond_AllDragonDead_Condition;
 	information = DIA_Garond_AllDragonDead_Info;
-	description = "Все драконы мертвы.";
+	description = "All the dragons are dead.";
 };
 
 
@@ -1023,14 +1023,14 @@ func int DIA_Garond_AllDragonDead_Condition()
 
 func void DIA_Garond_AllDragonDead_Info()
 {
-	AI_Output(other,self,"DIA_Garond_AllDragonDead_15_00");	//Все драконы мертвы.
-	AI_Output(self,other,"DIA_Garond_AllDragonDead_10_01");	//(недоверчиво) Все? То есть Зло изгнано отсюда навеки?
-	AI_Output(other,self,"DIA_Garond_AllDragonDead_15_02");	//Нет. Остался их предводитель.
-	AI_Output(self,other,"DIA_Garond_AllDragonDead_10_03");	//Разве не драконы были предводителями орков?
-	AI_Output(other,self,"DIA_Garond_AllDragonDead_15_04");	//Да, это так, но у них также есть свой хозяин. Мы должны уничтожить и его тоже.
-	AI_Output(self,other,"DIA_Garond_AllDragonDead_10_05");	//Я, к сожалению, ничем не могу тебе помочь. Я должен охранять руду, а эти проклятые орки, кстати, тоже все еще здесь.
-	AI_Output(self,other,"DIA_Garond_AllDragonDead_10_06");	//Тебе придется сделать это самому.
-	AI_Output(self,other,"DIA_Garond_AllDragonDead_10_07");	//Да защитит тебя Иннос.
+	AI_Output(other,self,"DIA_Garond_AllDragonDead_15_00");	//All the dragons are dead.
+	AI_Output(self,other,"DIA_Garond_AllDragonDead_10_01");	//(in disbelief) All of them? So evil has been vanquished forever?
+	AI_Output(other,self,"DIA_Garond_AllDragonDead_15_02");	//No, alas not. Their leader still remains.
+	AI_Output(self,other,"DIA_Garond_AllDragonDead_10_03");	//Weren't the dragons the leaders of the orcs?
+	AI_Output(other,self,"DIA_Garond_AllDragonDead_15_04");	//Yes, true, but they also have their own master. We must get rid of him as well.
+	AI_Output(self,other,"DIA_Garond_AllDragonDead_10_05");	//I damn well can't go. I have to guard the ore, and the cursed orcs are still about, too.
+	AI_Output(self,other,"DIA_Garond_AllDragonDead_10_06");	//You'll have to take care of it yourself. I can't help you.
+	AI_Output(self,other,"DIA_Garond_AllDragonDead_10_07");	//May Innos protect you.
 };
 
 
@@ -1043,7 +1043,7 @@ instance DIA_Garond_JanBecomeSmith(C_Info)
 	condition = DIA_Garond_JanBecomeSmith_Condition;
 	information = DIA_Garond_JanBecomeSmith_Info;
 	permanent = TRUE;
-	description = "Я хочу поговорить о кузнеце.";
+	description = "There is a problem with the smith.";
 };
 
 
@@ -1057,46 +1057,46 @@ func int DIA_Garond_JanBecomeSmith_Condition()
 
 func void DIA_Garond_JanBecomeSmith_Info()
 {
-	AI_Output(other,self,"DIA_Garond_JanBecomeSmith_15_00");	//Я хочу поговорить о кузнеце.
+	AI_Output(other,self,"DIA_Garond_JanBecomeSmith_15_00");	//There is a problem with the smith.
 	if(DIA_Garond_JanBecomeSmith_OneTime == FALSE)
 	{
-		AI_Output(self,other,"DIA_Garond_JanBecomeSmith_10_01");	//Каком кузнеце? Он исчез.
-		AI_Output(self,other,"DIA_Garond_JanBecomeSmith_10_02");	//Он что, вернулся? Тогда можешь сказать ему...
-		AI_Output(other,self,"DIA_Garond_JanBecomeSmith_15_03");	//Нет, я говорю о Яне.
+		AI_Output(self,other,"DIA_Garond_JanBecomeSmith_10_01");	//What smith? He's disappeared into the woodwork.
+		AI_Output(self,other,"DIA_Garond_JanBecomeSmith_10_02");	//Is he back? Then you can tell him...
+		AI_Output(other,self,"DIA_Garond_JanBecomeSmith_15_03");	//No, I'm talking about Jan.
 		if(other.guild == GIL_DJG)
 		{
-			AI_Output(other,self,"DIA_Garond_JanBecomeSmith_15_04");	//Он охотник на драконов, как и я, и хороший кузнец.
+			AI_Output(other,self,"DIA_Garond_JanBecomeSmith_15_04");	//He is a dragon hunter, just like me, and a good blacksmith.
 		}
 		else
 		{
-			AI_Output(other,self,"DIA_Garond_JanBecomeSmith_15_05");	//Одном из охотников на драконов. Он кузнец.
+			AI_Output(other,self,"DIA_Garond_JanBecomeSmith_15_05");	//One of the dragon hunters. He's a smith.
 		};
-		AI_Output(self,other,"DIA_Garond_JanBecomeSmith_10_06");	//Это хорошо. Наш предыдущий кузнец слинял, трус.
-		AI_Output(other,self,"DIA_Garond_JanBecomeSmith_15_07");	//Ян хотел бы поработать в кузнице.
-		AI_Output(self,other,"DIA_Garond_JanBecomeSmith_10_08");	//Понимаю. Так ты думаешь, я могу доверять ему?
-		AI_Output(other,self,"DIA_Garond_JanBecomeSmith_15_09");	//Да.
-		AI_Output(self,other,"DIA_Garond_JanBecomeSmith_10_10");	//Если ты так уверен, то ты можешь поручиться за него.
+		AI_Output(self,other,"DIA_Garond_JanBecomeSmith_10_06");	//That's good. Our previous smith just slinked off, the coward.
+		AI_Output(other,self,"DIA_Garond_JanBecomeSmith_15_07");	//Jan would be willing to take over the smithy.
+		AI_Output(self,other,"DIA_Garond_JanBecomeSmith_10_08");	//I see. So you think I can trust him.
+		AI_Output(other,self,"DIA_Garond_JanBecomeSmith_15_09");	//Yes.
+		AI_Output(self,other,"DIA_Garond_JanBecomeSmith_10_10");	//If you're so sure, then you can vouch for him.
 		DIA_Garond_JanBecomeSmith_OneTime = TRUE;
 	};
-	AI_Output(self,other,"DIA_Garond_JanBecomeSmith_10_11");	//Если из-за него возникнут проблемы, за это ответишь ты. Согласен?
+	AI_Output(self,other,"DIA_Garond_JanBecomeSmith_10_11");	//If he causes any trouble, you'll answer for it. Agreed?
 	Info_ClearChoices(DIA_Garond_JanBecomeSmith);
-	Info_AddChoice(DIA_Garond_JanBecomeSmith,"Я подумаю над этим.",DIA_Garond_JanBecomeSmith_No);
-	Info_AddChoice(DIA_Garond_JanBecomeSmith,"Я ручаюсь за Яна.",DIA_Garond_JanBecomeSmith_Yes);
+	Info_AddChoice(DIA_Garond_JanBecomeSmith,"I'll think about it.",DIA_Garond_JanBecomeSmith_No);
+	Info_AddChoice(DIA_Garond_JanBecomeSmith,"I'll vouch for Jan.",DIA_Garond_JanBecomeSmith_Yes);
 };
 
 
 func void DIA_Garond_JanBecomeSmith_No()
 {
-	AI_Output(other,self,"DIA_Garond_JanBecomeSmith_No_15_00");	//Я подумаю над этим.
-	AI_Output(self,other,"DIA_Garond_JanBecomeSmith_No_10_01");	//Как я могу доверять ему, если даже ты сомневаешься в нем?
-	AI_Output(self,other,"DIA_Garond_JanBecomeSmith_No_10_02");	//Если за него никто не сможет поручиться, этот Ян на пушечный выстрел не подойдет к кузнице.
+	AI_Output(other,self,"DIA_Garond_JanBecomeSmith_No_15_00");	//I'll think about it.
+	AI_Output(self,other,"DIA_Garond_JanBecomeSmith_No_10_01");	//How can I trust him, if even you won't?
+	AI_Output(self,other,"DIA_Garond_JanBecomeSmith_No_10_02");	//Without someone to stand for him, this Jan can keep his hands off the forge.
 	Info_ClearChoices(DIA_Garond_JanBecomeSmith);
 };
 
 func void DIA_Garond_JanBecomeSmith_Yes()
 {
-	AI_Output(other,self,"DIA_Garond_JanBecomeSmith_Yes_15_00");	//Я ручаюсь за Яна.
-	AI_Output(self,other,"DIA_Garond_JanBecomeSmith_Yes_10_01");	//Хорошо. Он может работать в кузнице. Но, конечно же, он должен обеспечивать моих людей мечами.
+	AI_Output(other,self,"DIA_Garond_JanBecomeSmith_Yes_15_00");	//I'll vouch for Jan.
+	AI_Output(self,other,"DIA_Garond_JanBecomeSmith_Yes_10_01");	//All right. He can use the smithy. Of course, he'll also have to provide my men with swords.
 	Info_ClearChoices(DIA_Garond_JanBecomeSmith);
 	MIS_JanBecomesSmith = LOG_SUCCESS;
 	B_GivePlayerXP(XP_Ambient);
@@ -1109,7 +1109,7 @@ instance DIA_Garond_PERM5(C_Info)
 	condition = DIA_Garond_PERM5_Condition;
 	information = DIA_Garond_PERM5_Info;
 	permanent = TRUE;
-	description = "Как обстановка?";
+	description = "How's the situation?";
 };
 
 
@@ -1123,15 +1123,15 @@ func int DIA_Garond_PERM5_Condition()
 
 func void DIA_Garond_PERM5_Info()
 {
-	AI_Output(other,self,"DIA_Garond_PERM5_15_00");	//Как обстановка?
+	AI_Output(other,self,"DIA_Garond_PERM5_15_00");	//How's the situation?
 	if(MIS_OCGateOpen == TRUE)
 	{
-		AI_Output(self,other,"DIA_Garond_PERM5_10_01");	//Что за бардак! Какой-то ублюдок оставил открытыми главные ворота. Теперь мы остались совсем без защиты.
-		AI_Output(self,other,"DIA_Garond_PERM5_10_02");	//Ну, доберусь я до этого предателя...
+		AI_Output(self,other,"DIA_Garond_PERM5_10_01");	//What a damned mess! Some bastard left the main gate open. Now we're nothing more than fodder for the wolves.
+		AI_Output(self,other,"DIA_Garond_PERM5_10_02");	//When I get my hands on the traitor...
 	}
 	else
 	{
-		AI_Output(self,other,"DIA_Garond_PERM5_10_03");	//Мы все здесь помрем как мухи, если Хаген не прибудет как можно скорее.
+		AI_Output(self,other,"DIA_Garond_PERM5_10_03");	//We'll all die like flies here if Hagen doesn't come soon.
 	};
 };
 

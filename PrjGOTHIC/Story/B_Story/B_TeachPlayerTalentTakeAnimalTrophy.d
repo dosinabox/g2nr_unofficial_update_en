@@ -43,62 +43,62 @@ func int B_TeachPlayerTalentTakeAnimalTrophy(var C_Npc slf,var C_Npc oth,var int
 	if(trophy == TROPHY_Fur)
 	{
 		PLAYER_TALENT_TAKEANIMALTROPHY[TROPHY_Fur] = TRUE;
-		B_LogEntry(TOPIC_TalentAnimalTrophy,"...снимать шкуры с мертвых животных.");
+		B_LogEntry(TOPIC_TalentAnimalTrophy,"...collect the blood from a dead dragon.");
 	}
 	else if(trophy == TROPHY_ReptileSkin)
 	{
 		PLAYER_TALENT_TAKEANIMALTROPHY[TROPHY_ReptileSkin] = TRUE;
-		B_LogEntry(TOPIC_TalentAnimalTrophy,"...снимать кожу с мертвых рептилий.");
+		B_LogEntry(TOPIC_TalentAnimalTrophy,"...collect the blood from a dead dragon.");
 	}
 	else if(trophy == TROPHY_Teeth)
 	{
 		PLAYER_TALENT_TAKEANIMALTROPHY[TROPHY_Teeth] = TRUE;
-		B_LogEntry(TOPIC_TalentAnimalTrophy,"...вырезать клыки у мертвых животных.");
+		B_LogEntry(TOPIC_TalentAnimalTrophy,"...collect the blood from a dead dragon.");
 	}
 	else if(trophy == TROPHY_Claws)
 	{
 		PLAYER_TALENT_TAKEANIMALTROPHY[TROPHY_Claws] = TRUE;
-		B_LogEntry(TOPIC_TalentAnimalTrophy,"...вырезать когти у мертвых животных.");
+		B_LogEntry(TOPIC_TalentAnimalTrophy,"...collect the blood from a dead dragon.");
 	}
 	else if(trophy == TROPHY_Heart)
 	{
 		PLAYER_TALENT_TAKEANIMALTROPHY[TROPHY_Heart] = TRUE;
-		B_LogEntry(TOPIC_TalentAnimalTrophy,"...вырезать сердца у мертвых големов и демонов.");
+		B_LogEntry(TOPIC_TalentAnimalTrophy,"...collect the blood from a dead dragon.");
 	}
 	else if(trophy == TROPHY_ShadowHorn)
 	{
 		PLAYER_TALENT_TAKEANIMALTROPHY[TROPHY_ShadowHorn] = TRUE;
-		B_LogEntry(TOPIC_TalentAnimalTrophy,"...вырезать рога у мертвых мракорисов.");
+		B_LogEntry(TOPIC_TalentAnimalTrophy,"...collect the blood from a dead dragon.");
 	}
 	else if(trophy == TROPHY_FireTongue)
 	{
 		PLAYER_TALENT_TAKEANIMALTROPHY[TROPHY_FireTongue] = TRUE;
-		B_LogEntry(TOPIC_TalentAnimalTrophy,"...вырезать язык у мертвых огненных ящеров.");
+		B_LogEntry(TOPIC_TalentAnimalTrophy,"...collect the blood from a dead dragon.");
 	}
 	else if(trophy == TROPHY_BFWing)
 	{
 		PLAYER_TALENT_TAKEANIMALTROPHY[TROPHY_BFWing] = TRUE;
-		B_LogEntry(TOPIC_TalentAnimalTrophy,"...вырезать крылья у мертвых кровавых мух.");
+		B_LogEntry(TOPIC_TalentAnimalTrophy,"...collect the blood from a dead dragon.");
 	}
 	else if(trophy == TROPHY_BFSting)
 	{
 		PLAYER_TALENT_TAKEANIMALTROPHY[TROPHY_BFSting] = TRUE;
-		B_LogEntry(TOPIC_TalentAnimalTrophy,"...вырезать жало у мертвых кровавых мух.");
+		B_LogEntry(TOPIC_TalentAnimalTrophy,"...collect the blood from a dead dragon.");
 	}
 	else if(trophy == TROPHY_Mandibles)
 	{
 		PLAYER_TALENT_TAKEANIMALTROPHY[TROPHY_Mandibles] = TRUE;
-		B_LogEntry(TOPIC_TalentAnimalTrophy,"...вырезать мандибулы у мертвых краулеров и полевых хищников.");
+		B_LogEntry(TOPIC_TalentAnimalTrophy,"...collect the blood from a dead dragon.");
 	}
 	else if(trophy == TROPHY_CrawlerPlate)
 	{
 		PLAYER_TALENT_TAKEANIMALTROPHY[TROPHY_CrawlerPlate] = TRUE;
-		B_LogEntry(TOPIC_TalentAnimalTrophy,"...снимать панцири с мертвых краулеров.");
+		B_LogEntry(TOPIC_TalentAnimalTrophy,"...collect the blood from a dead dragon.");
 	}
 	else if(trophy == TROPHY_DrgSnapperHorn)
 	{
 		PLAYER_TALENT_TAKEANIMALTROPHY[TROPHY_DrgSnapperHorn] = TRUE;
-		B_LogEntry(TOPIC_TalentAnimalTrophy,"...вырезать рога у мертвых драконьих снепперов.");
+		B_LogEntry(TOPIC_TalentAnimalTrophy,"...collect the blood from a dead dragon.");
 	}
 	else if(trophy == TROPHY_DragonScale)
 	{
@@ -114,7 +114,7 @@ func int B_TeachPlayerTalentTakeAnimalTrophy(var C_Npc slf,var C_Npc oth,var int
 		{
 			DragonScaleLearnedOutsideOW = TRUE;
 		};
-		B_LogEntry(TOPIC_TalentAnimalTrophy,"...снимать чешую с мертвых драконов.");
+		B_LogEntry(TOPIC_TalentAnimalTrophy,"...collect the blood from a dead dragon.");
 	}
 	else if(trophy == TROPHY_DragonBlood)
 	{
@@ -130,7 +130,7 @@ func int B_TeachPlayerTalentTakeAnimalTrophy(var C_Npc slf,var C_Npc oth,var int
 		{
 			DragonBloodLearnedOutsideOW = TRUE;
 		};
-		B_LogEntry(TOPIC_TalentAnimalTrophy,"...собирать кровь из мертвых драконов.");
+		B_LogEntry(TOPIC_TalentAnimalTrophy,"...collect the blood from a dead dragon.");
 	};
 	PrintScreen(text,-1,-1,FONT_Screen,2);
 	Npc_SetTalentSkill(oth,talent,1);

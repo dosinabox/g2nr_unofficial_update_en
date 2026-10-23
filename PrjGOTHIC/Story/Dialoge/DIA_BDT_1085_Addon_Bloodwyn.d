@@ -30,9 +30,9 @@ func int DIA_Addon_Bloodwyn_Dead_Condition()
 
 func void DIA_Addon_Bloodwyn_Dead_Info()
 {
-	AI_Output(self,other,"DIA_Addon_Bloodwyn_Dead_04_00");	//Эй, как ты сюда попал?
-	AI_Output(other,self,"DIA_Addon_Bloodwyn_Dead_15_01");	//Через вход.
-	AI_Output(self,other,"DIA_Addon_Bloodwyn_Dead_04_02");	//Смешно... НЕНАВИЖУ шутки.
+	AI_Output(self,other,"DIA_Addon_Bloodwyn_Dead_04_00");	//Hey, how did you get in here?
+	AI_Output(other,self,"DIA_Addon_Bloodwyn_Dead_15_01");	//Through the entrance.
+	AI_Output(self,other,"DIA_Addon_Bloodwyn_Dead_04_02");	//Funny... I HATE jokes.
 	AI_StopProcessInfos(self);
 	B_Attack(self,other,AR_NONE,1);
 };
@@ -41,24 +41,24 @@ func void Bloodwyn_Choices_1()
 {
 	Info_ClearChoices(DIA_Addon_Bloodwyn_Wait);
 	Info_AddChoice(DIA_Addon_Bloodwyn_Wait,PRINT_ADDON_ENOUGHTALK,DIA_Addon_Bloodwyn_Wait_FIGHT);
-	Info_AddChoice(DIA_Addon_Bloodwyn_Wait,"А я думал, я тебя прикончил.",DIA_Addon_Bloodwyn_Wait_GOOD1);
-	Info_AddChoice(DIA_Addon_Bloodwyn_Wait,"Всему когда-нибудь приходит конец.",DIA_Addon_Bloodwyn_Wait_BAD1);
+	Info_AddChoice(DIA_Addon_Bloodwyn_Wait,"And I thought I did you in.",DIA_Addon_Bloodwyn_Wait_GOOD1);
+	Info_AddChoice(DIA_Addon_Bloodwyn_Wait,"Everything comes to an end.",DIA_Addon_Bloodwyn_Wait_BAD1);
 };
 
 func void Bloodwyn_Choices_2()
 {
 	Info_ClearChoices(DIA_Addon_Bloodwyn_Wait);
 	Info_AddChoice(DIA_Addon_Bloodwyn_Wait,PRINT_ADDON_ENOUGHTALK,DIA_Addon_Bloodwyn_Wait_FIGHT);
-	Info_AddChoice(DIA_Addon_Bloodwyn_Wait,"А кто, по-твоему, разрушил Барьер?",DIA_Addon_Bloodwyn_Wait_GOOD2);
-	Info_AddChoice(DIA_Addon_Bloodwyn_Wait,"Ты и многие другие тоже...",DIA_Addon_Bloodwyn_Wait_BAD2);
+	Info_AddChoice(DIA_Addon_Bloodwyn_Wait,"And who do you think brought down the Barrier?",DIA_Addon_Bloodwyn_Wait_GOOD2);
+	Info_AddChoice(DIA_Addon_Bloodwyn_Wait,"You and a lot of other guys, too...",DIA_Addon_Bloodwyn_Wait_BAD2);
 };
 
 func void Bloodwyn_Choices_3()
 {
 	Info_ClearChoices(DIA_Addon_Bloodwyn_Wait);
 	Info_AddChoice(DIA_Addon_Bloodwyn_Wait,PRINT_ADDON_ENOUGHTALK,DIA_Addon_Bloodwyn_Wait_FIGHT);
-	Info_AddChoice(DIA_Addon_Bloodwyn_Wait,"Очевидно, у него не было времени разобраться...",DIA_Addon_Bloodwyn_Wait_GOOD3);
-	Info_AddChoice(DIA_Addon_Bloodwyn_Wait,"Да, это была его самая большая ошибка...",DIA_Addon_Bloodwyn_Wait_BAD3);
+	Info_AddChoice(DIA_Addon_Bloodwyn_Wait,"Obviously he's got no time to be picky...",DIA_Addon_Bloodwyn_Wait_GOOD3);
+	Info_AddChoice(DIA_Addon_Bloodwyn_Wait,"Yes, that was his biggest mistake...",DIA_Addon_Bloodwyn_Wait_BAD3);
 };
 
 
@@ -84,34 +84,34 @@ func int DIA_Addon_Bloodwyn_Wait_Condition()
 
 func void DIA_Addon_Bloodwyn_Wait_Info()
 {
-	AI_Output(self,other,"DIA_Addon_Bloodwyn_Wait_04_00");	//Ты убил краулеров? Отлично. Дальше действую я. Проваливай.
-	AI_Output(other,self,"DIA_Addon_Bloodwyn_Wait_15_01");	//Подожди минутку.
-	AI_Output(self,other,"DIA_Addon_Bloodwyn_Wait_04_02");	//Ты еще здесь?
-	AI_Output(other,self,"DIA_Addon_Bloodwyn_Wait_15_03");	//Нам нужно кое-что выяснить.
+	AI_Output(self,other,"DIA_Addon_Bloodwyn_Wait_04_00");	//You killed the minecrawlers? Good. I'll take over now. Go on, beat it.
+	AI_Output(other,self,"DIA_Addon_Bloodwyn_Wait_15_01");	//Wait a minute.
+	AI_Output(self,other,"DIA_Addon_Bloodwyn_Wait_04_02");	//You still aren't gone?
+	AI_Output(other,self,"DIA_Addon_Bloodwyn_Wait_15_03");	//We still have to set something straight.
 	Info_ClearChoices(DIA_Addon_Bloodwyn_Wait);
 	Info_AddChoice(DIA_Addon_Bloodwyn_Wait,PRINT_ADDON_ENOUGHTALK,DIA_Addon_Bloodwyn_Wait_FIGHT);
-	Info_AddChoice(DIA_Addon_Bloodwyn_Wait,"Я ищу Ворона.",DIA_Addon_Bloodwyn_Wait_Raven);
+	Info_AddChoice(DIA_Addon_Bloodwyn_Wait,"I'm looking for Raven.",DIA_Addon_Bloodwyn_Wait_Raven);
 };
 
 func void DIA_Addon_Bloodwyn_Wait_Raven()
 {
-	AI_Output(other,self,"DIA_Addon_Bloodwyn_Wait_Raven_15_00");	//Я ищу Ворона.
-	AI_Output(self,other,"DIA_Addon_Bloodwyn_Wait_Raven_04_01");	//Так, и почему ты думаешь, что Ворон захочет говорить с тобой... погоди, ты не... Это ТЫ?
-	AI_Output(self,other,"DIA_Addon_Bloodwyn_Wait_Raven_04_02");	//Ты - тот парень, которого мы ищем все это время. Что ты здесь делаешь?! Ты же давно мертв!
-	AI_Output(other,self,"DIA_Addon_Bloodwyn_Wait_Raven_15_03");	//Все говорят мне об этом.
-	AI_Output(self,other,"DIA_Addon_Bloodwyn_Wait_Raven_04_04");	//Эти бараны все проморгали, но от меня ты не уйдешь. На этот раз я прикончу тебя!
-	AI_Output(other,self,"DIA_Addon_Bloodwyn_Wait_Raven_15_05");	//Как я уже сказал, ты меня не интересуешь, я ищу Ворона.
-	AI_Output(self,other,"DIA_Addon_Bloodwyn_Wait_Raven_04_06");	//Я убью тебя, я не проиграл еще ни одной схватки!
+	AI_Output(other,self,"DIA_Addon_Bloodwyn_Wait_Raven_15_00");	//I'm looking for Raven.
+	AI_Output(self,other,"DIA_Addon_Bloodwyn_Wait_Raven_04_01");	//Yeah - and what makes you think that Raven wants to talk to YOU of all... wait, are YOU... Is it YOU?
+	AI_Output(self,other,"DIA_Addon_Bloodwyn_Wait_Raven_04_02");	//You're the guy we've been looking for the whole time. What are YOU doing here? You should be long dead!
+	AI_Output(other,self,"DIA_Addon_Bloodwyn_Wait_Raven_15_03");	//People are always telling me that.
+	AI_Output(self,other,"DIA_Addon_Bloodwyn_Wait_Raven_04_04");	//Those morons all failed - but you won't get past me. This time I'll finish you!
+	AI_Output(other,self,"DIA_Addon_Bloodwyn_Wait_Raven_15_05");	//Like I already said - it's Raven I'm looking for - you aren't important to me.
+	AI_Output(self,other,"DIA_Addon_Bloodwyn_Wait_Raven_04_06");	//I'll kill you - I've survived every battle so far!
 	Bloodwyn_KnowsSC = TRUE;
 	Bloodwyn_Choices_1();
 };
 
 func void DIA_Addon_Bloodwyn_Wait_FIGHT()
 {
-	AI_Output(other,self,"DIA_Addon_Bloodwyn_Wait_Raven_FIGHT_15_00");	//Хватит трепаться. Дерись.
+	AI_Output(other,self,"DIA_Addon_Bloodwyn_Wait_Raven_FIGHT_15_00");	//Enough talk. Let's fight.
 	if(Bloodwyn_KnowsSC == TRUE)
 	{
-		AI_Output(self,other,"DIA_Addon_Bloodwyn_Wait_Raven_FIGHT_04_01");	//(торжествующе) Все равно уже слишком поздно! Ворон уже открывает храм! Ха-ха-ха! Умри, ублюдок!
+		AI_Output(self,other,"DIA_Addon_Bloodwyn_Wait_Raven_FIGHT_04_01");	//(triumphant) It's too late for you anyway! Raven is opening the temple right now! Hahahaha - Die, bastard!
 	}
 	else
 	{
@@ -123,12 +123,12 @@ func void DIA_Addon_Bloodwyn_Wait_FIGHT()
 
 func void Bloodwyn_Lach()
 {
-	AI_Output(self,other,"DIA_Addon_Bloodwyn_Lach_04_00");	//ХА-ХА-ХА - я все равно убью тебя!
+	AI_Output(self,other,"DIA_Addon_Bloodwyn_Lach_04_00");	//HAHAHA - I'll defeat you all the same!
 };
 
 func void Bloodwyn_Wut()
 {
-	AI_Output(self,other,"DIA_Addon_Bloodwyn_Wut_04_00");	//А-АХ! Ты, жалкая тварь!
+	AI_Output(self,other,"DIA_Addon_Bloodwyn_Wut_04_00");	//AARGH! You miserable dog!
 	self.attribute[ATR_STRENGTH] -= 5;
 	Npc_ChangeAttribute(self,ATR_HITPOINTS_MAX,-25);
 	if(self.attribute[ATR_HITPOINTS] > 26)
@@ -139,17 +139,17 @@ func void Bloodwyn_Wut()
 
 func void Bloodwyn_Next_1()
 {
-	AI_Output(self,other,"DIA_Addon_Bloodwyn_SayChoice_2_04_00");	//А я пережил падение Барьера, не получив и царапины!
+	AI_Output(self,other,"DIA_Addon_Bloodwyn_SayChoice_2_04_00");	//And I survived the explosion of the Barrier without a scratch!
 };
 
 func void Bloodwyn_Next_2()
 {
-	AI_Output(self,other,"DIA_Addon_Bloodwyn_SayChoice_3_04_00");	//Ты не сможешь победить меня, я лучший друг Ворона! Его правая рука!
+	AI_Output(self,other,"DIA_Addon_Bloodwyn_SayChoice_3_04_00");	//You can't defeat me, I'm Raven's best friend! His right hand!
 };
 
 func void DIA_Addon_Bloodwyn_Wait_GOOD1()
 {
-	AI_Output(other,self,"DIA_Addon_Bloodwyn_Wait_Raven_GOOD1_15_00");	//А я думал, я тебя прикончил.
+	AI_Output(other,self,"DIA_Addon_Bloodwyn_Wait_Raven_GOOD1_15_00");	//And I thought I did you in.
 	Bloodwyn_Wut();
 	Bloodwyn_Next_1();
 	Bloodwyn_Choices_2();
@@ -157,7 +157,7 @@ func void DIA_Addon_Bloodwyn_Wait_GOOD1()
 
 func void DIA_Addon_Bloodwyn_Wait_BAD1()
 {
-	AI_Output(other,self,"DIA_Addon_Bloodwyn_Wait_Raven_BAD1_15_00");	//Всему когда-нибудь приходит конец.
+	AI_Output(other,self,"DIA_Addon_Bloodwyn_Wait_Raven_BAD1_15_00");	//Everything comes to an end.
 	Bloodwyn_Lach();
 	Bloodwyn_Next_1();
 	Bloodwyn_Choices_2();
@@ -165,7 +165,7 @@ func void DIA_Addon_Bloodwyn_Wait_BAD1()
 
 func void DIA_Addon_Bloodwyn_Wait_GOOD2()
 {
-	AI_Output(other,self,"DIA_Addon_Bloodwyn_Wait_Raven_GOOD2_15_00");	//А кто, по-твоему, разрушил Барьер?
+	AI_Output(other,self,"DIA_Addon_Bloodwyn_Wait_Raven_GOOD2_15_00");	//And who do you think brought down the Barrier?
 	Bloodwyn_Wut();
 	Bloodwyn_Next_2();
 	Bloodwyn_Choices_3();
@@ -173,7 +173,7 @@ func void DIA_Addon_Bloodwyn_Wait_GOOD2()
 
 func void DIA_Addon_Bloodwyn_Wait_BAD2()
 {
-	AI_Output(other,self,"DIA_Addon_Bloodwyn_Wait_Raven_BAD2_15_00");	//Ты и многие другие тоже...
+	AI_Output(other,self,"DIA_Addon_Bloodwyn_Wait_Raven_BAD2_15_00");	//You and a lot of other guys, too...
 	Bloodwyn_Lach();
 	Bloodwyn_Next_2();
 	Bloodwyn_Choices_3();
@@ -181,7 +181,7 @@ func void DIA_Addon_Bloodwyn_Wait_BAD2()
 
 func void DIA_Addon_Bloodwyn_Wait_GOOD3()
 {
-	AI_Output(other,self,"DIA_Addon_Bloodwyn_Wait_Raven_GOOD3_15_00");	//Очевидно, у него не было времени разобраться...
+	AI_Output(other,self,"DIA_Addon_Bloodwyn_Wait_Raven_GOOD3_15_00");	//Obviously he's got no time to be picky...
 	Bloodwyn_Wut();
 	Info_ClearChoices(DIA_Addon_Bloodwyn_Wait);
 	Info_AddChoice(DIA_Addon_Bloodwyn_Wait,PRINT_ADDON_ENOUGHTALK,DIA_Addon_Bloodwyn_Wait_FIGHT);
@@ -189,7 +189,7 @@ func void DIA_Addon_Bloodwyn_Wait_GOOD3()
 
 func void DIA_Addon_Bloodwyn_Wait_BAD3()
 {
-	AI_Output(other,self,"DIA_Addon_Bloodwyn_Wait_Raven_BAD3_15_00");	//Да, это была его самая большая ошибка...
+	AI_Output(other,self,"DIA_Addon_Bloodwyn_Wait_Raven_BAD3_15_00");	//Yes, that was his biggest mistake...
 	Bloodwyn_Lach();
 	Info_ClearChoices(DIA_Addon_Bloodwyn_Wait);
 	Info_AddChoice(DIA_Addon_Bloodwyn_Wait,PRINT_ADDON_ENOUGHTALK,DIA_Addon_Bloodwyn_Wait_FIGHT);

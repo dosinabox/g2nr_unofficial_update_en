@@ -14,23 +14,23 @@ func void B_Henry_Gold(var int gold)
 {
 	if(gold == 500)
 	{
-		AI_Output(self,other,"DIA_Addon_Henry_Gold500_04_00");	//500 золотых.
+		AI_Output(self,other,"DIA_Addon_Henry_Gold500_04_00");	//500 gold pieces.
 	}
 	else if(gold == 400)
 	{
-		AI_Output(self,other,"DIA_Addon_Henry_Gold400_04_00");	//400 золотых.
+		AI_Output(self,other,"DIA_Addon_Henry_Gold400_04_00");	//400 gold pieces.
 	}
 	else if(gold == 300)
 	{
-		AI_Output(self,other,"DIA_Addon_Henry_Gold300_04_00");	//300 золотых.
+		AI_Output(self,other,"DIA_Addon_Henry_Gold300_04_00");	//300 gold pieces.
 	}
 	else if(gold == 200)
 	{
-		AI_Output(self,other,"DIA_Addon_Henry_Gold200_04_00");	//200 золотых.
+		AI_Output(self,other,"DIA_Addon_Henry_Gold200_04_00");	//200 gold pieces.
 	}
 	else if(gold == 100)
 	{
-		AI_Output(self,other,"DIA_Addon_Henry_Gold100_04_00");	//100 золотых.
+		AI_Output(self,other,"DIA_Addon_Henry_Gold100_04_00");	//100 gold pieces.
 	}
 	else
 	{
@@ -71,15 +71,15 @@ func int DIA_Addon_Henry_Hello_Condition()
 
 func void DIA_Addon_Henry_Hello_Info()
 {
-	AI_Output(self,other,"DIA_Addon_Henry_Hello_04_00");	//Стой!
+	AI_Output(self,other,"DIA_Addon_Henry_Hello_04_00");	//HALT!
 	other.aivar[AIV_LastDistToWP] = Npc_GetDistToWP(other,PIR_1354_Checkpoint);
 	self.aivar[AIV_Guardpassage_Status] = GP_FirstWarnGiven;
 	if(Henry_FriendOrFoe == FALSE)
 	{
-		AI_Output(self,other,"DIA_Addon_Henry_Hello_04_01");	//Ты друг или враг?
+		AI_Output(self,other,"DIA_Addon_Henry_Hello_04_01");	//Friend or foe?
 		Info_ClearChoices(DIA_Addon_Henry_Hello);
-		Info_AddChoice(DIA_Addon_Henry_Hello,"Враг!",DIA_Addon_Henry_Hello_Feind);
-		Info_AddChoice(DIA_Addon_Henry_Hello,"Друг!",DIA_Addon_Henry_Hello_Freund);
+		Info_AddChoice(DIA_Addon_Henry_Hello,"Foe!",DIA_Addon_Henry_Hello_Feind);
+		Info_AddChoice(DIA_Addon_Henry_Hello,"Friend!",DIA_Addon_Henry_Hello_Freund);
 		Henry_FriendOrFoe = TRUE;
 	};
 };
@@ -87,16 +87,16 @@ func void DIA_Addon_Henry_Hello_Info()
 
 func void DIA_Addon_Henry_Hello_Feind()
 {
-	AI_Output(other,self,"DIA_Addon_Henry_Hello_Feind_15_00");	//Враг!
-	AI_Output(self,other,"DIA_Addon_Henry_Hello_Feind_04_01");	//Ищешь приключений на свою задницу, клоун?
-	AI_Output(self,other,"DIA_Addon_Henry_Hello_Feind_04_02");	//Говори, что тебе надо, или убирайся, да поскорее.
+	AI_Output(other,self,"DIA_Addon_Henry_Hello_Feind_15_00");	//Foe!
+	AI_Output(self,other,"DIA_Addon_Henry_Hello_Feind_04_01");	//Asking for a good spanking, you clown?
+	AI_Output(self,other,"DIA_Addon_Henry_Hello_Feind_04_02");	//Tell me what you want here, or beat it, and fast.
 	Info_ClearChoices(DIA_Addon_Henry_Hello);
 };
 
 func void DIA_Addon_Henry_Hello_Freund()
 {
-	AI_Output(other,self,"DIA_Addon_Henry_Hello_Freund_15_00");	//Друг!
-	AI_Output(self,other,"DIA_Addon_Henry_Hello_Freund_04_01");	//Так может сказать любой! Я тебя не знаю. Что тебе здесь надо?
+	AI_Output(other,self,"DIA_Addon_Henry_Hello_Freund_15_00");	//Friend!
+	AI_Output(self,other,"DIA_Addon_Henry_Hello_Freund_04_01");	//Anyone can say that! I don't know you, what do you want here?
 	Info_ClearChoices(DIA_Addon_Henry_Hello);
 };
 
@@ -122,7 +122,7 @@ func int DIA_Addon_Henry_SecondWarn_Condition()
 
 func void DIA_Addon_Henry_SecondWarn_Info()
 {
-	AI_Output(self,other,"DIA_Addon_Henry_SecondWarn_04_00");	//Еще один шаг вперед - и я скормлю тебя акулам.
+	AI_Output(self,other,"DIA_Addon_Henry_SecondWarn_04_00");	//One more step towards the camp and I'll feed you to the sharks.
 	other.aivar[AIV_LastDistToWP] = Npc_GetDistToWP(other,PIR_1354_Checkpoint);
 	self.aivar[AIV_Guardpassage_Status] = GP_SecondWarnGiven;
 	AI_StopProcessInfos(self);
@@ -152,7 +152,7 @@ func void DIA_Addon_Henry_Attack_Info()
 {
 	other.aivar[AIV_LastDistToWP] = 0;
 	self.aivar[AIV_Guardpassage_Status] = GP_NONE;
-	AI_Output(self,other,"DIA_Addon_Henry_Attack_04_00");	//Сам напросился...
+	AI_Output(self,other,"DIA_Addon_Henry_Attack_04_00");	//You asked for it...
 	AI_StopProcessInfos(self);
 	B_Attack(self,other,AR_GuardStopsIntruder,0);
 };
@@ -166,7 +166,7 @@ instance DIA_Addon_Henry_WantEnter(C_Info)
 	nr = 1;
 	condition = DIA_Addon_Henry_WantEnter_Condition;
 	information = DIA_Addon_Henry_WantEnter_Info;
-	description = "Я хочу попасть внутрь.";
+	description = "I want in there.";
 };
 
 
@@ -180,37 +180,37 @@ func int DIA_Addon_Henry_WantEnter_Condition()
 
 func void DIA_Addon_Henry_WantEnter_Info()
 {
-	AI_Output(other,self,"DIA_Addon_Henry_WantEnter_15_00");	//Я хочу попасть внутрь.
-	AI_Output(self,other,"DIA_Addon_Henry_WantEnter_04_01");	//Правда? Что ж, в таком случае, ты должен заплатить.
+	AI_Output(other,self,"DIA_Addon_Henry_WantEnter_15_00");	//I want in there.
+	AI_Output(self,other,"DIA_Addon_Henry_WantEnter_04_01");	//Really? That'll cost you, though.
 	B_Henry_Gold(500);
 	if(Henry_Zoll_WhatFor == FALSE)
 	{
-		AI_Output(other,self,"DIA_Addon_Henry_WantEnter_15_02");	//Да? А за что?
-		AI_Output(self,other,"DIA_Addon_Henry_WantEnter_04_03");	//Не строй из себя идиота.
-		AI_Output(self,other,"DIA_Addon_Henry_WantEnter_04_04");	//В лагере полно всего того, что может тебя заинтересовать...
+		AI_Output(other,self,"DIA_Addon_Henry_WantEnter_15_02");	//Huh? For what?
+		AI_Output(self,other,"DIA_Addon_Henry_WantEnter_04_03");	//Don't make such a fuss.
+		AI_Output(self,other,"DIA_Addon_Henry_WantEnter_04_04");	//There's PLENTY of stuff here in camp that might interest you...
 		Henry_Zoll_WhatFor = TRUE;
 	};
 	if(C_ExpensiveArmorEquipped(other))
 	{
-		AI_Output(self,other,"DIA_Addon_Henry_WantEnter_04_07");	//А ты выглядишь человеком состоятельным.
-		AI_Output(self,other,"DIA_Addon_Henry_WantEnter_04_08");	//Так что небольшая плата за вход тебя не разорит.
+		AI_Output(self,other,"DIA_Addon_Henry_WantEnter_04_07");	//And you look like someone who's got gold on him.
+		AI_Output(self,other,"DIA_Addon_Henry_WantEnter_04_08");	//So, a small contribution is not going to kill you.
 		if((VisibleGuild(other) != GIL_KDF) && (VisibleGuild(other) != GIL_KDW) && !ArmorEquipped(other,ITAR_Judge))
 		{
-			AI_Output(self,other,"DIA_Addon_Henry_WantEnter_04_09");	//Или свою роскошную броню ты у кого-то украл?
+			AI_Output(self,other,"DIA_Addon_Henry_WantEnter_04_09");	//Or did you steal those posh rags of yours?
 		};
 	}
 	else
 	{
-		AI_Output(self,other,"DIA_Addon_Henry_WantEnter_04_10");	//У тебя же есть золото, не так ли?
+		AI_Output(self,other,"DIA_Addon_Henry_WantEnter_04_10");	//You've got some gold, haven't you?
 	};
 };
 
 func void B_Henry_NoJoin()
 {
-	AI_Output(self,other,"DIA_Addon_Henry_Add_04_00");	//Если ты собираешься к нам присоединиться, тебе не повезло.
-	AI_Output(self,other,"DIA_Addon_Henry_Add_04_01");	//Такими вопросами занимается только капитан. А он сейчас с половиной команды ушел в море за добычей.
-	AI_Output(self,other,"DIA_Addon_Henry_Add_04_02");	//Но ты можешь подождать его возвращения.
-	AI_Output(self,other,"DIA_Addon_Henry_Add_04_03");	//Только не создавай никаких неприятностей!
+	AI_Output(self,other,"DIA_Addon_Henry_Add_04_00");	//If you were planning to sign on with us, lad, you're out of luck.
+	AI_Output(self,other,"DIA_Addon_Henry_Add_04_01");	//Only the Captain decides who gets to sign on here, and he took half the crew and went to sea after booty.
+	AI_Output(self,other,"DIA_Addon_Henry_Add_04_02");	//But you can stay until he's back.
+	AI_Output(self,other,"DIA_Addon_Henry_Add_04_03");	//Provided you don't cause any trouble here!
 };
 
 
@@ -220,7 +220,7 @@ instance DIA_Addon_Henry_Einigen2(C_Info)
 	nr = 2;
 	condition = DIA_Addon_Henry_Einigen2_Condition;
 	information = DIA_Addon_Henry_Einigen2_Info;
-	description = "Вот твои 500 золотых.";
+	description = "Here's your 500 gold coins.";
 };
 
 
@@ -237,9 +237,9 @@ func int DIA_Addon_Henry_Einigen2_Condition()
 
 func void DIA_Addon_Henry_Einigen2_Info()
 {
-	AI_Output(other,self,"DIA_Addon_Henry_Einigen2_15_00");	//Вот твои 500 золотых.
+	AI_Output(other,self,"DIA_Addon_Henry_Einigen2_15_00");	//Here's your 500 gold coins.
 	B_GiveInvItems(other,self,ItMi_Gold,500);
-	AI_Output(self,other,"DIA_Addon_Henry_Einigen2_04_01");	//Прекрасно. Добро пожаловать в лагерь!
+	AI_Output(self,other,"DIA_Addon_Henry_Einigen2_04_01");	//All right. Welcome to our camp!
 	if(GregIsBack == FALSE)
 	{
 		B_Henry_NoJoin();
@@ -254,7 +254,7 @@ instance DIA_Addon_Henry_Einigen(C_Info)
 	nr = 3;
 	condition = DIA_Addon_Henry_Einigen_Condition;
 	information = DIA_Addon_Henry_Einigen_Info;
-	description = "Мы можем как-нибудь договориться?";
+	description = "Can't we come to an agreement somehow?";
 };
 
 
@@ -268,8 +268,8 @@ func int DIA_Addon_Henry_Einigen_Condition()
 
 func void DIA_Addon_Henry_Einigen_Info()
 {
-	AI_Output(other,self,"DIA_Addon_Henry_Einigen_15_00");	//Мы можем как-нибудь договориться?
-	AI_Output(self,other,"DIA_Addon_Henry_Einigen_04_01");	//Хм-м... Назови мне достойную причину, и я сделаю тебе скидку.
+	AI_Output(other,self,"DIA_Addon_Henry_Einigen_15_00");	//Can't we come to an agreement somehow?
+	AI_Output(self,other,"DIA_Addon_Henry_Einigen_04_01");	//Well. Give me a good reason, and I might make it cheaper for you.
 };
 
 
@@ -279,7 +279,7 @@ instance DIA_Addon_Henry_MeatForMorgan(C_Info)
 	nr = 4;
 	condition = DIA_Addon_Henry_MeatForMorgan_Condition;
 	information = DIA_Addon_Henry_MeatForMorgan_Info;
-	description = "Я должен отдать Моргану мясо.";
+	description = "I'm supposed to bring Morgan this meat.";
 };
 
 
@@ -296,10 +296,10 @@ func int DIA_Addon_Henry_MeatForMorgan_Condition()
 
 func void DIA_Addon_Henry_MeatForMorgan_Info()
 {
-	AI_Output(other,self,"DIA_Addon_Henry_MeatForMorgan_15_00");	//Я должен отдать Моргану мясо.
-	AI_Output(self,other,"DIA_Addon_Henry_MeatForMorgan_04_01");	//А! И кто же тебя послал?
-	AI_Output(other,self,"DIA_Addon_Henry_MeatForMorgan_15_02");	//Аллигатор Джек. Он говорит, что Морган это мясо уже ждет.
-	AI_Output(self,other,"DIA_Addon_Henry_MeatForMorgan_04_03");	//Ясно. Сам он не в настроении, верно?
+	AI_Output(other,self,"DIA_Addon_Henry_MeatForMorgan_15_00");	//I'm supposed to bring Morgan this meat.
+	AI_Output(self,other,"DIA_Addon_Henry_MeatForMorgan_04_01");	//(curtly) Aha. And who sent you?
+	AI_Output(other,self,"DIA_Addon_Henry_MeatForMorgan_15_02");	//Alligator Jack. He says that Morgan is already waiting for it.
+	AI_Output(self,other,"DIA_Addon_Henry_MeatForMorgan_04_03");	//I see. Not in the mood himself, is he?
 };
 
 
@@ -309,7 +309,7 @@ instance DIA_Addon_Henry_Malcom(C_Info)
 	nr = 5;
 	condition = DIA_Addon_Henry_Malcom_Condition;
 	information = DIA_Addon_Henry_Malcom_Info;
-	description = "Меня послал Мальком. Он сказал, что с деревом придется еще немного подождать.";
+	description = "Malcom sent me.";
 };
 
 
@@ -323,8 +323,8 @@ func int DIA_Addon_Henry_Malcom_Condition()
 
 func void DIA_Addon_Henry_Malcom_Info()
 {
-	AI_Output(other,self,"DIA_Addon_Henry_Malcom_15_00");	//Меня послал Мальком. Он сказал, что с деревом придется еще немного подождать.
-	AI_Output(self,other,"DIA_Addon_Henry_Malcom_04_01");	//(ворчит) Ну конечно... Я так и знал. Вечно он копается.
+	AI_Output(other,self,"DIA_Addon_Henry_Malcom_15_00");	//Malcolm sent me. He says the wood may take a while.
+	AI_Output(self,other,"DIA_Addon_Henry_Malcom_04_01");	//(griping) Oh great. I might have known. It's taking forever again.
 	B_MalcomExident();
 };
 
@@ -335,7 +335,7 @@ instance DIA_Addon_Henry_BaltramPack(C_Info)
 	nr = 6;
 	condition = DIA_Addon_Henry_BaltramPack_Condition;
 	information = DIA_Addon_Henry_BaltramPack_Info;
-	description = "У меня посылка для Скипа. Он здесь?";
+	description = "I've got a delivery here for Skip. Is he here?";
 };
 
 
@@ -352,8 +352,8 @@ func int DIA_Addon_Henry_BaltramPack_Condition()
 
 func void DIA_Addon_Henry_BaltramPack_Info()
 {
-	AI_Output(other,self,"DIA_Addon_Henry_BaltramPack_15_00");	//У меня посылка для Скипа. Он здесь?
-	AI_Output(self,other,"DIA_Addon_Henry_BaltramPack_04_01");	//Да, Скип здесь. И что?
+	AI_Output(other,self,"DIA_Addon_Henry_BaltramPack_15_00");	//I've got a delivery here for Skip. Is he here?
+	AI_Output(self,other,"DIA_Addon_Henry_BaltramPack_04_01");	//Yes. Skip is here. And now?
 };
 
 
@@ -366,7 +366,7 @@ instance DIA_Addon_Henry_Tribut(C_Info)
 	condition = DIA_Addon_Henry_Tribut_Condition;
 	information = DIA_Addon_Henry_Tribut_Info;
 	permanent = TRUE;
-	description = "Пропусти меня внутрь.";
+	description = "Let me in.";
 };
 
 
@@ -381,57 +381,57 @@ func int DIA_Addon_Henry_Tribut_Condition()
 func void DIA_Addon_Henry_Tribut_Info()
 {
 	Henry_Amount = 500;
-	AI_Output(other,self,"DIA_Addon_Henry_Tribut_15_00");	//Пропусти меня внутрь.
-	AI_Output(self,other,"DIA_Addon_Henry_Tribut_04_01");	//Хм-м...
+	AI_Output(other,self,"DIA_Addon_Henry_Tribut_15_00");	//Let me in.
+	AI_Output(self,other,"DIA_Addon_Henry_Tribut_04_01");	//Mmh...
 	if(Npc_KnowsInfo(other,DIA_Addon_Henry_Malcom))
 	{
-		AI_Output(self,other,"DIA_Addon_Henry_Tribut_04_02");	//Ты принес мне сообщение от одного из лесорубов.
+		AI_Output(self,other,"DIA_Addon_Henry_Tribut_04_02");	//You brought me a message from our woodcutters.
 		Henry_Amount -= 100;
 	};
 	if(Npc_KnowsInfo(other,DIA_Addon_Henry_MeatForMorgan))
 	{
-		AI_Output(self,other,"DIA_Addon_Henry_Tribut_04_03");	//Аллигатор Джек использует тебя как мальчика на побегушках, чтобы передать мясо Моргану.
+		AI_Output(self,other,"DIA_Addon_Henry_Tribut_04_03");	//You want to play errand boy for Alligator Jack and bring the swamp rat meat to Morgan.
 		Henry_Amount -= 100;
 	};
 	if(Npc_KnowsInfo(other,DIA_Addon_Henry_BaltramPack))
 	{
-		AI_Output(self,other,"DIA_Addon_Henry_Tribut_04_04");	//У тебя посылка для Скипа.
+		AI_Output(self,other,"DIA_Addon_Henry_Tribut_04_04");	//You've got a package for Skip.
 		Henry_Amount -= 100;
 	};
 	if(MIS_Henry_FreeBDTTower == LOG_SUCCESS)
 	{
 		if(Henry_Amount < 500)
 		{
-			AI_Output(self,other,"DIA_Addon_Henry_Tribut_Add_04_00");	//И что лучше всего:
+			AI_Output(self,other,"DIA_Addon_Henry_Tribut_Add_04_00");	//And, best of all:
 		};
-		AI_Output(self,other,"DIA_Addon_Henry_Tribut_Add_04_01");	//Ты разобрался с этими подонками, засевшими в башне.
-		AI_Output(self,other,"DIA_Addon_Henry_Tribut_Add_04_02");	//Не думал я, что с этим можно было справиться в одиночку.
+		AI_Output(self,other,"DIA_Addon_Henry_Tribut_Add_04_01");	//You got that varmint in the tower off our backs.
+		AI_Output(self,other,"DIA_Addon_Henry_Tribut_Add_04_02");	//I never thought you could do it all by yourself.
 		Henry_Amount -= 200;
 	};
 	if(Henry_Amount <= 0)
 	{
-		AI_Output(self,other,"DIA_Addon_Henry_Tribut_Add_04_03");	//Знаешь, что? Можешь пройти бесплатно.
+		AI_Output(self,other,"DIA_Addon_Henry_Tribut_Add_04_03");	//Tell you what. You get in for free.
 		self.aivar[AIV_PASSGATE] = TRUE;
 		Info_ClearChoices(DIA_Addon_Henry_Tribut);
 	}
 	else
 	{
 		B_Henry_Gold(Henry_Amount);
-		AI_Output(self,other,"DIA_Addon_Henry_Tribut_04_05");	//Если не согласен, можешь проваливать. Все просто.
+		AI_Output(self,other,"DIA_Addon_Henry_Tribut_04_05");	//... or you just get lost. It's as simple as that.
 		Info_ClearChoices(DIA_Addon_Henry_Tribut);
-		Info_AddChoice(DIA_Addon_Henry_Tribut,"Думаю, это слишком много.",DIA_Addon_Henry_Tribut_nein);
+		Info_AddChoice(DIA_Addon_Henry_Tribut,"I think that's too much.",DIA_Addon_Henry_Tribut_nein);
 		if(Npc_HasItems(other,ItMi_Gold) >= Henry_Amount)
 		{
-			Info_AddChoice(DIA_Addon_Henry_Tribut,"Хорошо. Вот золото.",DIA_Addon_Henry_Tribut_ja);
+			Info_AddChoice(DIA_Addon_Henry_Tribut,"Good. Here's your gold.",DIA_Addon_Henry_Tribut_ja);
 		};
 	};
 };
 
 func void DIA_Addon_Henry_Tribut_ja()
 {
-	AI_Output(other,self,"DIA_Addon_Henry_Tribut_ja_15_00");	//Хорошо. Вот золото.
+	AI_Output(other,self,"DIA_Addon_Henry_Tribut_ja_15_00");	//Good. Here's your gold.
 	B_GiveInvItems(other,self,ItMi_Gold,Henry_Amount);
-	AI_Output(self,other,"DIA_Addon_Henry_Tribut_ja_04_01");	//Благодарю. Добро пожаловать в лагерь!
+	AI_Output(self,other,"DIA_Addon_Henry_Tribut_ja_04_01");	//Thanks. Welcome to our camp.
 	if(GregIsBack == FALSE)
 	{
 		B_Henry_NoJoin();
@@ -442,14 +442,14 @@ func void DIA_Addon_Henry_Tribut_ja()
 
 func void DIA_Addon_Henry_Tribut_nein()
 {
-	AI_Output(other,self,"DIA_Addon_Henry_Tribut_nein_15_00");	//Думаю, это слишком много.
+	AI_Output(other,self,"DIA_Addon_Henry_Tribut_nein_15_00");	//I think that's too much.
 	if(Henry_Amount < 500)
 	{
-		AI_Output(self,other,"DIA_Addon_Henry_Tribut_nein_04_03");	//Перестань! Я и так сделал тебе скидку.
+		AI_Output(self,other,"DIA_Addon_Henry_Tribut_nein_04_03");	//Come on, I already made it cheaper for you.
 	}
 	else
 	{
-		AI_Output(self,other,"DIA_Addon_Henry_Tribut_nein_04_04");	//В таком случае можешь убираться отсюда.
+		AI_Output(self,other,"DIA_Addon_Henry_Tribut_nein_04_04");	//Get lost, then.
 	};
 	Info_ClearChoices(DIA_Addon_Henry_Tribut);
 };
@@ -461,7 +461,7 @@ instance DIA_Addon_Henry_Palisade(C_Info)
 	nr = 11;
 	condition = DIA_Addon_Henry_Palisade_Condition;
 	information = DIA_Addon_Henry_Palisade_Info;
-	description = "Что ты здесь делаешь?";
+	description = "What are you doing here?";
 };
 
 
@@ -472,13 +472,13 @@ func int DIA_Addon_Henry_Palisade_Condition()
 
 func void DIA_Addon_Henry_Palisade_Info()
 {
-	AI_Output(other,self,"DIA_Addon_Henry_Palisade_15_00");	//Что ты здесь делаешь?
-	AI_Output(self,other,"DIA_Addon_Henry_Palisade_04_01");	//А как ты думаешь? Я должен проследить за тем, чтобы эти жалкие лентяи построили частокол в срок.
+	AI_Output(other,self,"DIA_Addon_Henry_Palisade_15_00");	//What are you doing here?
+	AI_Output(self,other,"DIA_Addon_Henry_Palisade_04_01");	//What does it look like? I must see to it that these miserable wretches get the palisade built in time.
 	if(GregIsBack == FALSE)
 	{
-		AI_Output(self,other,"DIA_Addon_Henry_Palisade_04_02");	//Если он не будет построен, капитан Грег даст мне хорошего пинка под зад.
+		AI_Output(self,other,"DIA_Addon_Henry_Palisade_04_02");	//If they don't, Cap'n Greg will kick my ass all over the place.
 	};
-	AI_Output(self,other,"DIA_Addon_Henry_Palisade_04_03");	//Также я решаю, пропускать ли в лагерь всяких проходимцев вроде тебя.
+	AI_Output(self,other,"DIA_Addon_Henry_Palisade_04_03");	//Also, I keep strangers from traipsing in here just like that.
 };
 
 
@@ -488,7 +488,7 @@ instance DIA_Addon_Henry_Palisade_WhatFor(C_Info)
 	nr = 12;
 	condition = DIA_Addon_Henry_Palisade_WhatFor_Condition;
 	information = DIA_Addon_Henry_Palisade_WhatFor_Info;
-	description = "Зачем вам понадобился частокол?";
+	description = "What are you building the palisade for?";
 };
 
 
@@ -502,26 +502,26 @@ func int DIA_Addon_Henry_Palisade_WhatFor_Condition()
 
 func void DIA_Addon_Henry_Palisade_WhatFor_Info()
 {
-	AI_Output(other,self,"DIA_Addon_Henry_Palisade_WhatFor_15_00");	//Зачем вам понадобился частокол?
-	AI_Output(self,other,"DIA_Addon_Henry_Palisade_WhatFor_04_10");	//Мы не хотим стать легкой добычей для бандитов!
-	AI_Output(self,other,"DIA_Addon_Henry_Palisade_WhatFor_04_02");	//Эти ублюдки наглеют с каждым днем! В последнее время они повадились крутиться вокруг лагеря, как акулы у обломков затонувшего корабля.
-	AI_Output(self,other,"DIA_Addon_Henry_Palisade_WhatFor_04_11");	//Несколько бандитов даже поселились в башне к югу отсюда.
-	AI_Output(self,other,"DIA_Addon_Henry_Palisade_WhatFor_04_12");	//Я уверен, что это передовой отряд.
-	AI_Output(self,other,"DIA_Addon_Henry_Palisade_WhatFor_04_03");	//Но если они настолько глупы, что решат напасть на нас, мы их так встретим, что они не скоро это забудут.
+	AI_Output(other,self,"DIA_Addon_Henry_Palisade_WhatFor_15_00");	//What are you building the palisade for?
+	AI_Output(self,other,"DIA_Addon_Henry_Palisade_WhatFor_04_10");	//Well, we don't want to make it too easy for the bandits!
+	AI_Output(self,other,"DIA_Addon_Henry_Palisade_WhatFor_04_02");	//Those bastards are getting more brazen all the time. They've been sneaking around our camp for days now. Just like sharks after a shipwreck.
+	AI_Output(self,other,"DIA_Addon_Henry_Palisade_WhatFor_04_11");	//Some of those good-for-nothings are holing up in the tower a little south of here.
+	AI_Output(self,other,"DIA_Addon_Henry_Palisade_WhatFor_04_12");	//But that's only an advance party, I'm sure.
+	AI_Output(self,other,"DIA_Addon_Henry_Palisade_WhatFor_04_03");	//If they're really stupid enough to mount an attack, we'll give them a welcome they won't forget.
 	if(MIS_Henry_FreeBDTTower != LOG_SUCCESS)
 	{
 		Log_CreateTopic(TOPIC_Addon_BanditsTower,LOG_MISSION);
 		Log_SetTopicStatus(TOPIC_Addon_BanditsTower,LOG_RUNNING);
-		B_LogEntry(TOPIC_Addon_BanditsTower,"Несколько бандитов заняли башню к югу от пиратского лагеря.");
+		B_LogEntry(TOPIC_Addon_BanditsTower,"Henry wants me to drive the bandits out of the tower. I am to take one of his boys with me.");
 	};
 };
 
 
 func void B_Henry_WhereIsTower()
 {
-	AI_Output(other,self,"DIA_Addon_Francis_BanditsDead_15_08");	//Где именно находится башня?
-	AI_Output(self,other,"DIA_Addon_Henry_Entercrew_Add_04_07");	//Иди на юг и придерживайся правой стороны.
-	AI_Output(self,other,"DIA_Addon_Henry_Entercrew_Add_04_08");	//Ты увидишь башню на небольшом утесе.
+	AI_Output(other,self,"DIA_Addon_Francis_BanditsDead_15_08");	//Where exactly is that tower located?
+	AI_Output(self,other,"DIA_Addon_Henry_Entercrew_Add_04_07");	//Set off from here and keep to the right.
+	AI_Output(self,other,"DIA_Addon_Henry_Entercrew_Add_04_08");	//You'll find the tower on a small cliff there.
 };
 
 instance DIA_Addon_Henry_Turmbanditen(C_Info)
@@ -531,7 +531,7 @@ instance DIA_Addon_Henry_Turmbanditen(C_Info)
 	condition = DIA_Addon_Henry_Turmbanditen_Condition;
 	information = DIA_Addon_Henry_Turmbanditen_Info;
 	permanent = TRUE;
-	description = "Насчет бандитов в башне...";
+	description = "About those bandits in the tower...";
 };
 
 
@@ -545,34 +545,34 @@ func int DIA_Addon_Henry_Turmbanditen_Condition()
 
 func void DIA_Addon_Henry_Turmbanditen_Info()
 {
-	AI_Output(other,self,"DIA_Addon_Henry_Turmbanditen_15_00");	//Насчет бандитов в башне...
+	AI_Output(other,self,"DIA_Addon_Henry_Turmbanditen_15_00");	//About those bandits in the tower ...
 	if(C_TowerBanditsDead())
 	{
-		AI_Output(self,other,"DIA_Addon_Henry_Turmbanditen_04_01");	//Да?
-		AI_Output(other,self,"DIA_Addon_Francis_BanditsDead_15_01");	//Они мертвы.
+		AI_Output(self,other,"DIA_Addon_Henry_Turmbanditen_04_01");	//Yes?
+		AI_Output(other,self,"DIA_Addon_Francis_BanditsDead_15_01");	//They're history.
 		if(GotPartyMemberForTowerBandits == FALSE)
 		{
-			AI_Output(self,other,"DIA_Addon_Henry_Turmbanditen_04_03");	//Ты разобрался с ними в одиночку? Позволь выразить тебе свое уважение!
-			AI_Output(self,other,"DIA_Addon_Henry_Turmbanditen_04_04");	//Может быть, когда-нибудь ты даже станешь настоящим пиратом!
+			AI_Output(self,other,"DIA_Addon_Henry_Turmbanditen_04_03");	//Did you pull that off all by yourself? Respect!
+			AI_Output(self,other,"DIA_Addon_Henry_Turmbanditen_04_04");	//Maybe you'll even be a real pirate some day!
 		}
 		else
 		{
-			AI_Output(self,other,"DIA_Addon_Henry_Turmbanditen_04_02");	//Прекрасно! Что ж, одной проблемой меньше.
+			AI_Output(self,other,"DIA_Addon_Henry_Turmbanditen_04_02");	//Great! One less problem, then.
 		};
 		B_ResetHenryPirates();
 		MIS_Henry_FreeBDTTower = LOG_SUCCESS;
-		B_LogEntry(TOPIC_Addon_BanditsTower,"Бандиты из башни убиты.");
+		B_LogEntry(TOPIC_Addon_BanditsTower,"Henry wants me to drive the bandits out of the tower. I am to take one of his boys with me.");
 		B_GivePlayerXP(XP_Addon_Henry_FreeBDTTower);
 	}
 	else if(MIS_Henry_FreeBDTTower == LOG_RUNNING)
 	{
-		AI_Output(self,other,"DIA_Addon_Henry_Turmbanditen_04_07");	//Что еще ты хочешь?
+		AI_Output(self,other,"DIA_Addon_Henry_Turmbanditen_04_07");	//What else do you want?
 		B_Henry_WhereIsTower();
 	}
 	else
 	{
-		AI_Output(self,other,"DIA_Addon_Henry_Turmbanditen_04_05");	//Если ты планируешь справиться с ними самостоятельно, забудь об этом!
-		AI_Output(self,other,"DIA_Addon_Henry_Turmbanditen_04_06");	//Скоро я пошлю туда двоих человек из моего отряда. Они позаботятся о бандитах.
+		AI_Output(self,other,"DIA_Addon_Henry_Turmbanditen_04_05");	//If you're planning to take them on ALL BY YOURSELF, forget it!
+		AI_Output(self,other,"DIA_Addon_Henry_Turmbanditen_04_06");	//I'll be sending two people from my raiding troop soon. Let them handle the bandits.
 	};
 	Knows_HenrysEntertrupp = TRUE;
 };
@@ -584,7 +584,7 @@ instance DIA_Addon_Henry_Palisade_Bandits(C_Info)
 	nr = 14;
 	condition = DIA_Addon_Henry_Palisade_Bandits_Condition;
 	information = DIA_Addon_Henry_Palisade_Bandits_Info;
-	description = "Почему ты думаешь, что бандиты могут на вас напасть?";
+	description = "Why would the bandits attack you?";
 };
 
 
@@ -598,17 +598,17 @@ func int DIA_Addon_Henry_Palisade_Bandits_Condition()
 
 func void DIA_Addon_Henry_Palisade_Bandits_Info()
 {
-	AI_Output(other,self,"DIA_Addon_Henry_Palisade_Bandits_15_00");	//Почему ты думаешь, что бандиты могут на вас напасть?
-	AI_Output(self,other,"DIA_Addon_Henry_Palisade_Bandits_04_04");	//Потому что между нами и бандитами война! А ты как думал?
-	AI_Output(self,other,"DIA_Addon_Henry_Palisade_Bandits_04_05");	//Сначала все было хорошо. Мы привезли сюда бандитов, они ушли на свое болото и оставили нас в покое.
-	AI_Output(self,other,"DIA_Addon_Henry_Palisade_Bandits_04_06");	//Но теперь эти подонки нападают на каждого чужака.
-	AI_Output(self,other,"DIA_Addon_Henry_Palisade_Bandits_04_07");	//Только дьявол знает, что на них нашло.
-	AI_Output(self,other,"DIA_Addon_Henry_Palisade_Bandits_04_08");	//Думаю, им нужны наши корабли. Ведь другого способа выбраться отсюда не существует.
-	AI_Output(self,other,"DIA_Addon_Henry_Palisade_Bandits_04_09");	//Насчет бандитов тебе лучше поговорить со Скипом. Он вел с ними какие-то дела - и чудом остался в живых.
-	AI_Output(self,other,"DIA_Addon_Henry_Palisade_Bandits_04_10");	//Он может рассказать тебе много интересного.
+	AI_Output(other,self,"DIA_Addon_Henry_Palisade_Bandits_15_00");	//Why would the bandits attack you?
+	AI_Output(self,other,"DIA_Addon_Henry_Palisade_Bandits_04_04");	//Because there's WAR between them and us! What did you think?
+	AI_Output(self,other,"DIA_Addon_Henry_Palisade_Bandits_04_05");	//Everything was peachy at first. We brought them here, they marched right into their swamp and left us alone.
+	AI_Output(self,other,"DIA_Addon_Henry_Palisade_Bandits_04_06");	//But now, those bastards attack anyone who's not one of them.
+	AI_Output(self,other,"DIA_Addon_Henry_Palisade_Bandits_04_07");	//Heaven knows what's gotten into them.
+	AI_Output(self,other,"DIA_Addon_Henry_Palisade_Bandits_04_08");	//I reckon they may be after our boats. There's no other way to get out of here, after all.
+	AI_Output(self,other,"DIA_Addon_Henry_Palisade_Bandits_04_09");	//You should ask Skip about this. He's been with them - and barely got away with his life.
+	AI_Output(self,other,"DIA_Addon_Henry_Palisade_Bandits_04_10");	//He's got quite an interesting tale to tell.
 	if(self.aivar[AIV_PASSGATE] == FALSE)
 	{
-		AI_Output(self,other,"DIA_Addon_Henry_Palisade_Bandits_04_11");	//(издевательски) Жаль только, что тебе с ним поговорить не удастся. За вход-то ты не заплатил...
+		AI_Output(self,other,"DIA_Addon_Henry_Palisade_Bandits_04_11");	//(mischievously) Too bad you can't hear it, though. You haven't paid your toll, after all.
 	};
 };
 
@@ -622,7 +622,7 @@ instance DIA_Addon_Henry_Entercrew(C_Info)
 	condition = DIA_Addon_Henry_Entercrew_Condition;
 	information = DIA_Addon_Henry_Entercrew_Info;
 	permanent = TRUE;
-	description = "Я хочу присоединиться к твоему отряду.";
+	description = "I want to join your raiding troop.";
 };
 
 
@@ -636,37 +636,37 @@ func int DIA_Addon_Henry_Entercrew_Condition()
 
 func void DIA_Addon_Henry_Entercrew_Info()
 {
-	AI_Output(other,self,"DIA_Addon_Henry_Entercrew_15_00");	//Я хочу присоединиться к твоему отряду.
+	AI_Output(other,self,"DIA_Addon_Henry_Entercrew_15_00");	//I want to join your raiding troop.
 	if(self.aivar[AIV_PASSGATE] == FALSE)
 	{
-		AI_Output(self,other,"DIA_Addon_Henry_Entercrew_Add_04_00");	//(смеется) Нет, так дело не пойдет, приятель!
-		AI_Output(self,other,"DIA_Addon_Henry_Entercrew_Add_04_01");	//Сначала тебе надо попасть в лагерь!
+		AI_Output(self,other,"DIA_Addon_Henry_Entercrew_Add_04_00");	//(laughs) You won't get past me that easily, kid!
+		AI_Output(self,other,"DIA_Addon_Henry_Entercrew_Add_04_01");	//First let's talk about whether you can get into the CAMP at all!
 	}
 	else
 	{
-		AI_Output(self,other,"DIA_Addon_Henry_Entercrew_04_06");	//Ну что ж, добро пожаловать!
-		AI_Output(self,other,"DIA_Addon_Henry_Entercrew_04_07");	//Еще один боец нам не помешает.
+		AI_Output(self,other,"DIA_Addon_Henry_Entercrew_04_06");	//Well, welcome to my raiding troop, then!
+		AI_Output(self,other,"DIA_Addon_Henry_Entercrew_04_07");	//One more fighter to help keep the bandits off our backs.
 		if(MIS_Henry_FreeBDTTower == LOG_SUCCESS)
 		{
-			AI_Output(self,other,"DIA_Addon_Henry_Entercrew_Add_04_02");	//Хм-м. Я бы приказал тебе взять одного из моих ребят и выкурить засевших в башне бандитов...
-			AI_Output(self,other,"DIA_Addon_Henry_Entercrew_Add_04_03");	//Но ты это уже сделал.
+			AI_Output(self,other,"DIA_Addon_Henry_Entercrew_Add_04_02");	//Hmm, I should have said, get one of the boys and smoke out those bastards in the tower.
+			AI_Output(self,other,"DIA_Addon_Henry_Entercrew_Add_04_03");	//But you already did that.
 		}
 		else
 		{
-			AI_Output(self,other,"DIA_Addon_Henry_Entercrew_Add_04_05");	//Ты должен избавиться от бандитов, обосновавшихся в башне!
+			AI_Output(self,other,"DIA_Addon_Henry_Entercrew_Add_04_05");	//Get rid of those bandits in the tower for us!
 			if(Npc_IsDead(SawPirate) && Npc_IsDead(HammerPirate))
 			{
-				AI_Output(self,other,"DIA_Addon_Henry_Entercrew_Add_04_04");	//Оба моих воина мертвы, так что тебе придется заняться этим в одиночку.
-				B_LogEntry(TOPIC_Addon_BanditsTower,"Генри хочет, чтобы я разобрался с занявшими башню бандитами. Помочь он мне ничем не может.");
+				AI_Output(self,other,"DIA_Addon_Henry_Entercrew_Add_04_04");	//Well, my men are both dead. So you'll have to go it alone after all.
+				B_LogEntry(TOPIC_Addon_BanditsTower,"Henry wants me to drive the bandits out of the tower. I am to take one of his boys with me.");
 			}
 			else
 			{
-				AI_Output(self,other,"DIA_Addon_Henry_Entercrew_Add_04_06");	//Возьми одного из моих ребят, и разберись с этими бандитами.
-				B_LogEntry(TOPIC_Addon_BanditsTower,"Генри хочет, чтобы я разобрался с занявшими башню бандитами. Я могу взять с собой одного из его парней.");
+				AI_Output(self,other,"DIA_Addon_Henry_Entercrew_Add_04_06");	//Grab one of the boys and make short shrift of those bandits in the tower.
+				B_LogEntry(TOPIC_Addon_BanditsTower,"Henry wants me to drive the bandits out of the tower. I am to take one of his boys with me.");
 				Henry_GetPartyMember = TRUE;
 			};
 			B_Henry_WhereIsTower();
-			AI_Output(other,self,"DIA_Addon_Henry_Entercrew_15_09");	//Есть, сэр!
+			AI_Output(other,self,"DIA_Addon_Henry_Entercrew_15_09");	//Aye aye, Sir!
 			MIS_Henry_FreeBDTTower = LOG_RUNNING;
 		};
 		Henry_EnterCrewMember = TRUE;
@@ -680,7 +680,7 @@ instance DIA_Addon_Henry_Owen(C_Info)
 	nr = 32;
 	condition = DIA_Addon_Henry_Owen_Condition;
 	information = DIA_Addon_Henry_Owen_Info;
-	description = "Для меня есть еще какие-нибудь задания?";
+	description = "Is there anything else for me to do?";
 };
 
 
@@ -694,31 +694,31 @@ func int DIA_Addon_Henry_Owen_Condition()
 
 func void DIA_Addon_Henry_Owen_Info()
 {
-	AI_Output(other,self,"DIA_Addon_Henry_Owen_15_01");	//Для меня есть еще какие-нибудь задания?
-	AI_Output(self,other,"DIA_Addon_Henry_Owen_04_01");	//Мы уже несколько дней ждем новую партию дерева для частокола.
-	AI_Output(self,other,"DIA_Addon_Henry_Owen_04_05");	//Его должны были доставить Мальком и Оуэн.
+	AI_Output(other,self,"DIA_Addon_Henry_Owen_15_01");	//Is there anything else for me to do?
+	AI_Output(self,other,"DIA_Addon_Henry_Owen_04_01");	//We've been waiting for wood for our palisade for days now.
+	AI_Output(self,other,"DIA_Addon_Henry_Owen_04_05");	//Malcolm and Owen should have been back some time ago.
 	if(!Npc_KnowsInfo(other,DIA_Addon_Henry_Malcom))
 	{
-		AI_Output(self,other,"DIA_Addon_Henry_Owen_04_06");	//Их лагерь недалеко отсюда, у долины на юго-востоке.
+		AI_Output(self,other,"DIA_Addon_Henry_Owen_04_06");	//Their woodcutters' camp isn't far from here, by the hollow to the south-east.
 	}
 	else
 	{
-		AI_Output(self,other,"DIA_Addon_Henry_Owen_04_07");	//Мальком сказал, что заготовка дерева займет некоторое время. Но не вечность же!
+		AI_Output(self,other,"DIA_Addon_Henry_Owen_04_07");	//Malcolm said it would take a WHILE - not half an ETERNITY!
 	};
-	AI_Output(self,other,"DIA_Addon_Henry_Owen_04_08");	//Скажи ему, что мне надоело ждать!
-	AI_Output(self,other,"DIA_Addon_Henry_Owen_04_09");	//Нет, погоди! Лучше скажи это Оуэну. Мальком слишком ненадежен.
+	AI_Output(self,other,"DIA_Addon_Henry_Owen_04_08");	//Tell them we're waiting for that wood!
+	AI_Output(self,other,"DIA_Addon_Henry_Owen_04_09");	//No, wait! Tell OWEN. Malcolm is too unreliable.
 	B_MalcomExident();
 	MIS_Henry_HolOwen = LOG_RUNNING;
 	Log_CreateTopic(TOPIC_Addon_HolOwen,LOG_MISSION);
 	Log_SetTopicStatus(TOPIC_Addon_HolOwen,LOG_RUNNING);
-	B_LogEntry(TOPIC_Addon_HolOwen,"Генри нужно дерево для строительства частокола. Я должен сказать об этом Оуэну. Его и Малькома можно найти в низине.");
+	B_LogEntry(TOPIC_Addon_HolOwen,"Owen and Malcom are both dead.");
 };
 
 func void B_Addon_Henry_MalcomsDead()
 {
-	AI_Output(self,other,"DIA_Addon_Henry_Owen2_Add_04_00");	//Что с Малькомом?
-	AI_Output(other,self,"DIA_Addon_Henry_Owen2_Add_15_01");	//Он мертв.
-	AI_Output(self,other,"DIA_Addon_Henry_Owen2_Add_04_02");	//Бедняга. Похоже, удача отвернулась от него...
+	AI_Output(self,other,"DIA_Addon_Henry_Owen2_Add_04_00");	//What about Malcolm?
+	AI_Output(other,self,"DIA_Addon_Henry_Owen2_Add_15_01");	//He's dead.
+	AI_Output(self,other,"DIA_Addon_Henry_Owen2_Add_04_02");	//Well, looks like he ran out of luck, then.
 };
 
 
@@ -729,7 +729,7 @@ instance DIA_Addon_Henry_Owen2(C_Info)
 	condition = DIA_Addon_Henry_Owen2_Condition;
 	information = DIA_Addon_Henry_Owen2_Info;
 	permanent = TRUE;
-	description = "Насчет Оуэна, лесоруба...";
+	description = "About that woodcutter, Owen...";
 };
 
 
@@ -743,26 +743,26 @@ func int DIA_Addon_Henry_Owen2_Condition()
 
 func void DIA_Addon_Henry_Owen2_Info()
 {
-	AI_Output(other,self,"DIA_Addon_Henry_Owen2_15_00");	//Насчет Оуэна, лесоруба...
+	AI_Output(other,self,"DIA_Addon_Henry_Owen2_15_00");	//About that woodcutter, Owen...
 	if(Npc_IsDead(Owen))
 	{
-		AI_Output(other,self,"DIA_Addon_Henry_Owen2_15_01");	//Он мертв.
-		AI_Output(self,other,"DIA_Addon_Henry_Owen2_04_02");	//Черт возьми! Видимо, мне придется отправить туда нового человека.
+		AI_Output(other,self,"DIA_Addon_Henry_Owen2_15_01");	//He's dead.
+		AI_Output(self,other,"DIA_Addon_Henry_Owen2_04_02");	//Damnit! I guess I'll have to send a new man, then.
 		if(!Npc_IsDead(Morgan))
 		{
-			AI_Output(self,other,"DIA_Addon_Henry_Owen2_04_03");	//Морган очень вовремя занялся заполонившими всю округу дикими зверями.
+			AI_Output(self,other,"DIA_Addon_Henry_Owen2_04_03");	//(grumbling) High time Morgan finally got around to getting rid of those beasts around here.
 		};
 		B_Addon_Henry_MalcomsDead();
 		MIS_Henry_HolOwen = LOG_OBSOLETE;
-		B_LogEntry(TOPIC_Addon_HolOwen,"Оуэн и Мальком мертвы.");
+		B_LogEntry(TOPIC_Addon_HolOwen,"Owen and Malcom are both dead.");
 		Log_SetTopicStatus(TOPIC_Addon_HolOwen,LOG_OBSOLETE);
 	}
 	else if(Owen_ComesToHenry == TRUE)
 	{
-		AI_Output(other,self,"DIA_Addon_Henry_Owen2_15_03");	//Оуэн скоро принесет дерево.
-		AI_Output(self,other,"DIA_Addon_Henry_Owen2_04_04");	//Очень хорошо. И очень вовремя.
+		AI_Output(other,self,"DIA_Addon_Henry_Owen2_15_03");	//Owen will bring you the wood.
+		AI_Output(self,other,"DIA_Addon_Henry_Owen2_04_04");	//Very good. And high time, too.
 		B_Addon_Henry_MalcomsDead();
-		AI_Output(self,other,"DIA_Addon_Henry_Owen2_04_05");	//Вот твоя награда.
+		AI_Output(self,other,"DIA_Addon_Henry_Owen2_04_05");	//Here's your reward.
 		B_GiveInvItems(self,other,ItMi_Gold,200);
 		if(Npc_KnowsInfo(other,DIA_Addon_Greg_RavenDead))
 		{
@@ -777,8 +777,8 @@ func void DIA_Addon_Henry_Owen2_Info()
 	}
 	else
 	{
-		AI_Output(other,self,"DIA_Addon_Henry_Owen2_15_06");	//Повтори, где находится лагерь лесорубов?
-		AI_Output(self,other,"DIA_Addon_Henry_Owen2_04_07");	//Недалеко отсюда, у долины на юго-востоке.
+		AI_Output(other,self,"DIA_Addon_Henry_Owen2_15_06");	//Where's his camp again?
+		AI_Output(self,other,"DIA_Addon_Henry_Owen2_04_07");	//It's not far from here, to the south-east by the hollow.
 	};
 };
 
@@ -792,7 +792,7 @@ instance DIA_Addon_Henry_Palisade_CanHelp(C_Info)
 	condition = DIA_Addon_Henry_Palisade_CanHelp_Condition;
 	information = DIA_Addon_Henry_Palisade_CanHelp_Info;
 	permanent = TRUE;
-	description = "Тебе нужна помощь?";
+	description = "Do you need help?";
 };
 
 
@@ -806,17 +806,17 @@ func int DIA_Addon_Henry_Palisade_CanHelp_Condition()
 
 func void DIA_Addon_Henry_Palisade_CanHelp_Info()
 {
-	AI_Output(other,self,"DIA_Addon_Henry_Palisade_CanHelp_15_00");	//Тебе нужна помощь?
+	AI_Output(other,self,"DIA_Addon_Henry_Palisade_CanHelp_15_00");	//Do you need help?
 	if(Henry_PERM_Once == FALSE)
 	{
-		AI_Output(self,other,"DIA_Addon_Henry_Palisade_CanHelp_04_01");	//Ты знаешь что-нибудь о постройке частоколов?
-		AI_Output(other,self,"DIA_Addon_Henry_Palisade_CanHelp_15_02");	//Честно говоря, нет.
-		AI_Output(self,other,"DIA_Addon_Henry_Palisade_CanHelp_04_03");	//Тогда пользы от тебя здесь не будет. Помоги кому-нибудь еще.
+		AI_Output(self,other,"DIA_Addon_Henry_Palisade_CanHelp_04_01");	//Do you know anything about building palisades?
+		AI_Output(other,self,"DIA_Addon_Henry_Palisade_CanHelp_15_02");	//No, not really.
+		AI_Output(self,other,"DIA_Addon_Henry_Palisade_CanHelp_04_03");	//Then I can't use you here. Go and help out somewhere else.
 		Henry_PERM_Once = TRUE;
 	}
 	else
 	{
-		AI_Output(self,other,"DIA_Addon_Henry_Palisade_CanHelp_04_04");	//Можешь напиться до потери памяти, я не возражаю. Только не мешай моим рабочим.
+		AI_Output(self,other,"DIA_Addon_Henry_Palisade_CanHelp_04_04");	//Get roaring drunk for all I care, but keep out of the way of my workers.
 	};
 };
 
@@ -828,7 +828,7 @@ instance DIA_Addon_Henry_WhatTeach(C_Info)
 	condition = DIA_Addon_Henry_WhatTeach_Condition;
 	information = DIA_Addon_Henry_WhatTeach_Info;
 	permanent = TRUE;
-	description = "Ты можешь научить меня лучше сражаться?";
+	description = "Can you teach me how to be a better fighter?";
 };
 
 
@@ -842,15 +842,15 @@ func int DIA_Addon_Henry_WhatTeach_Condition()
 
 func void DIA_Addon_Henry_WhatTeach_Info()
 {
-	AI_Output(other,self,"DIA_Addon_Henry_WhatTeach_Add_15_00");	//Ты можешь научить меня лучше сражаться?
+	AI_Output(other,self,"DIA_Addon_Henry_WhatTeach_Add_15_00");	//Can you teach me how to be a better fighter?
 	if(self.aivar[AIV_PASSGATE] == FALSE)
 	{
-		AI_Output(self,other,"DIA_Addon_Henry_WhatTeach_Add_04_01");	//(смеется) Сначала заплати за проход в лагерь, а потом уже мы об этом поговорим.
-		AI_Output(self,other,"DIA_Addon_Henry_WhatTeach_Add_04_02");	//Цена обучения включена в плату за вход.
+		AI_Output(self,other,"DIA_Addon_Henry_WhatTeach_Add_04_01");	//(laughs) First, pay your toll. After that, I can talk to you about fighting.
+		AI_Output(self,other,"DIA_Addon_Henry_WhatTeach_Add_04_02");	//(slyly) It's all included in the price.
 	}
 	else
 	{
-		AI_Output(self,other,"DIA_Addon_Henry_WhatTeach_Add_04_03");	//Конечно, почему нет?
+		AI_Output(self,other,"DIA_Addon_Henry_WhatTeach_Add_04_03");	//Sure, why not?
 		if(!Npc_KnowsInfo(other,DIA_Addon_Bones_Teacher))
 		{
 			Log_CreateTopic(TOPIC_Addon_PIR_Teacher,LOG_NOTE);
@@ -871,12 +871,12 @@ var int DIA_Henry_TeachState_Crossbow;
 
 func void B_Henry_NoMore_2H()
 {
-	AI_Output(self,other,"DIA_DIA_Lee_Teach_2H_1_04_00");	//Теперь ты настоящий мастер боя двуручным оружием.
+	AI_Output(self,other,"DIA_DIA_Lee_Teach_2H_1_04_00");	//Now you are a real master in two-handed combat.
 };
 
 func void B_Henry_NoMoreTeach()
 {
-	AI_Output(self,other,"DIA_DIA_Lee_Teach_2H_1_04_01");	//Ты больше не нуждаешься в учителях.
+	AI_Output(self,other,"DIA_DIA_Lee_Teach_2H_1_04_01");	//You no longer need a teacher.
 };
 
 func void B_BuildLearnDialog_Henry()
@@ -929,7 +929,7 @@ func void B_Henry_Comment2H()
 {
 	if(Henry_Comment2H == FALSE)
 	{
-		AI_Output(self,other,"DIA_Addon_Henry_CommentFightSkill_04_03");	//Никогда не забывай: дольше живет тот, кто не забывает парировать удары!
+		AI_Output(self,other,"DIA_Addon_Henry_CommentFightSkill_04_03");	//Always remember - he who parries lives longer!
 		Henry_Comment2H = TRUE;
 	};
 };
@@ -938,17 +938,17 @@ func void B_Henry_CommentFightSkill()
 {
 	if(Henry_Labercount == 0)
 	{
-		AI_Output(self,other,"DIA_Addon_Henry_Teach_Back_04_00");	//Твое умение растет.
+		AI_Output(self,other,"DIA_Addon_Henry_Teach_Back_04_00");	//You're getting really good.
 		Henry_Labercount = 1;
 	}
 	else if(Henry_Labercount == 1)
 	{
-		AI_Output(self,other,"DIA_Addon_Henry_CommentFightSkill_04_01");	//Ты быстро учишься. Может, тебе удастся стать настоящим пиратом.
+		AI_Output(self,other,"DIA_Addon_Henry_CommentFightSkill_04_01");	//You're learning fast, maybe you'll be a real pirate some day.
 		Henry_Labercount = 2;
 	}
 	else if(Henry_Labercount == 2)
 	{
-		AI_Output(self,other,"DIA_Addon_Henry_CommentFightSkill_04_02");	//Если будешь продолжать в том же духе, то скоро ты сможешь в одиночку захватить целый корабль.
+		AI_Output(self,other,"DIA_Addon_Henry_CommentFightSkill_04_02");	//If you continue like that, you'll soon be able to board a ship all by yourself.
 		Henry_Labercount = 0;
 	};
 };
@@ -960,7 +960,7 @@ instance DIA_Addon_Henry_Teach(C_Info)
 	condition = DIA_Addon_Henry_Teach_Condition;
 	information = DIA_Addon_Henry_Teach_Info;
 	permanent = TRUE;
-	description = "Учи меня!";
+	description = "Teach me!";
 };
 
 
@@ -974,7 +974,7 @@ func int DIA_Addon_Henry_Teach_Condition()
 
 func void DIA_Addon_Henry_Teach_Info()
 {
-	AI_Output(other,self,"DIA_Addon_Henry_Teach_15_00");	//Учи меня!
+	AI_Output(other,self,"DIA_Addon_Henry_Teach_15_00");	//Teach me!
 	Henry_merke2h = other.HitChance[NPC_TALENT_2H];
 	Henry_merkeCbow = other.HitChance[NPC_TALENT_CROSSBOW];
 	B_BuildLearnDialog_Henry();
@@ -1030,7 +1030,7 @@ instance DIA_Addon_Henry_Palisade_Train(C_Info)
 	nr = 11;
 	condition = DIA_Addon_Henry_Palisade_Train_Condition;
 	information = DIA_Addon_Henry_Palisade_Train_Info;
-	description = "Грег - ваш командир?";
+	description = "Greg's your boss?";
 };
 
 
@@ -1044,19 +1044,19 @@ func int DIA_Addon_Henry_Palisade_Train_Condition()
 
 func void DIA_Addon_Henry_Palisade_Train_Info()
 {
-	AI_Output(other,self,"DIA_Addon_Henry_Palisade_Train_15_00");	//Грег - ваш командир?
-	AI_Output(self,other,"DIA_Addon_Henry_Palisade_Train_04_01");	//Да. Но для тебя он - КАПИТАН Грег. Это понятно?
-	AI_Output(self,other,"DIA_Addon_Henry_Palisade_Train_04_02");	//Он - великий человек. Когда ты с ним встретишься, тебе лучше не быть на стороне его врагов. Ты даже не успеешь об этом пожалеть.
+	AI_Output(other,self,"DIA_Addon_Henry_Palisade_Train_15_00");	//Greg's your boss?
+	AI_Output(self,other,"DIA_Addon_Henry_Palisade_Train_04_01");	//He sure is. And it's CAPTAIN Greg to you. Have I made myself clear?
+	AI_Output(self,other,"DIA_Addon_Henry_Palisade_Train_04_02");	//He's a great man. If you meet him, be careful not to get on the wrong side of him. You won't live long enough to regret it.
 	if((PlayerTalkedToGregNW == TRUE) || (Greg.aivar[AIV_TalkedToPlayer] == TRUE))
 	{
-		AI_Output(other,self,"DIA_Addon_Henry_Palisade_Train_15_03");	//Я с ним уже встречался.
-		AI_Output(self,other,"DIA_Addon_Henry_Palisade_Train_04_04");	//Очень хорошо. Значит, ты понимаешь, о чем я говорю.
+		AI_Output(other,self,"DIA_Addon_Henry_Palisade_Train_15_03");	//I've already met him.
+		AI_Output(self,other,"DIA_Addon_Henry_Palisade_Train_04_04");	//Even better. So you know what I'm talking about.
 	};
 	if(GregIsBack == FALSE)
 	{
-		AI_Output(self,other,"DIA_Addon_Henry_Palisade_Train_04_05");	//Впрочем, его сейчас нет в лагере.
-		AI_Output(self,other,"DIA_Addon_Henry_Palisade_Train_04_06");	//Нами командует Фрэнсис.
-		AI_Output(self,other,"DIA_Addon_Henry_Palisade_Train_04_07");	//Он целый день сидит перед хижиной Грега и смотрит, как мы работаем.
+		AI_Output(self,other,"DIA_Addon_Henry_Palisade_Train_04_05");	//He's not in camp right now, though.
+		AI_Output(self,other,"DIA_Addon_Henry_Palisade_Train_04_06");	//Francis is in command for now.
+		AI_Output(self,other,"DIA_Addon_Henry_Palisade_Train_04_07");	//He sits in front of Greg's hut all day and goggles at us working.
 	};
 };
 
@@ -1084,8 +1084,8 @@ func int DIA_Addon_Henry_YourOwnTrupp_Condition()
 
 func void DIA_Addon_Henry_YourOwnTrupp_Info()
 {
-	AI_Output(self,other,"DIA_Addon_Henry_Add_04_04");	//Итак, капитан дал тебе в распоряжение собственный отряд.
-	AI_Output(self,other,"DIA_Addon_Henry_Add_04_05");	//Позаботься о том, чтобы твои люди не сидели сложа руки!
+	AI_Output(self,other,"DIA_Addon_Henry_Add_04_04");	//The Captain gave you your own raiding troop, did he?
+	AI_Output(self,other,"DIA_Addon_Henry_Add_04_05");	//Then see to it that your boys get plenty to do!
 	AI_StopProcessInfos(self);
 };
 

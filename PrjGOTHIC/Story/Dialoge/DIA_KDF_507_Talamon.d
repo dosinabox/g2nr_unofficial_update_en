@@ -36,7 +36,7 @@ func int DIA_KDF_507_Talamon_FirstWarn_Condition()
 
 func void DIA_KDF_507_Talamon_FirstWarn_Info()
 {
-	AI_Output(self,other,"DIA_KDF_507_Talamon_FirstWarn_04_00");	//Тебе нельзя идти дальше. Поворачивай назад!
+	AI_Output(self,other,"DIA_KDF_507_Talamon_FirstWarn_04_00");	//You are not permitted to go farther. Turn back!
 	AI_StopProcessInfos(self);
 	other.aivar[AIV_LastDistToWP] = Npc_GetDistToWP(other,KDF_507_Checkpoint);
 	self.aivar[AIV_Guardpassage_Status] = GP_FirstWarnGiven;
@@ -67,7 +67,7 @@ func int DIA_KDF_507_Talamon_SecondWarn_Condition()
 
 func void DIA_KDF_507_Talamon_SecondWarn_Info()
 {
-	AI_Output(self,other,"DIA_KDF_507_Talamon_SecondWarn_04_00");	//Иннос обратит свой гнев против тебя, если ты не повернешь назад!
+	AI_Output(self,other,"DIA_KDF_507_Talamon_SecondWarn_04_00");	//Innos will turn his wrath upon you if you do not turn back!
 	other.aivar[AIV_LastDistToWP] = Npc_GetDistToWP(other,KDF_507_Checkpoint);
 	self.aivar[AIV_Guardpassage_Status] = GP_SecondWarnGiven;
 	AI_StopProcessInfos(self);
@@ -125,14 +125,14 @@ func int DIA_Talamon_KAP5_Stop_Condition()
 
 func void DIA_Talamon_KAP5_Stop_Info()
 {
-	AI_Output(self,other,"DIA_Talamon_KAP5_Stop_04_00");	//Тебе нельзя идти дальше. Поворачивай назад!
-	AI_Output(other,self,"DIA_Talamon_KAP5_Stop_15_01");	//Пирокар сказал, что мне можно взять книгу Ксардаса.
-	AI_Output(self,other,"DIA_Talamon_KAP5_Stop_04_02");	//Ну, если он это сказал... Хорошо, ты можешь войти. Книга, которую ты ищешь, находится вон там, на алхимическом столе.
+	AI_Output(self,other,"DIA_Talamon_KAP5_Stop_04_00");	//You are not permitted to go farther. Turn back!
+	AI_Output(other,self,"DIA_Talamon_KAP5_Stop_15_01");	//Pyrokar says I'm allowed to examine Xardas' book.
+	AI_Output(self,other,"DIA_Talamon_KAP5_Stop_04_02");	//So, he says that. All right, you may enter. The book you are looking for is over there on the alchemist's bench.
 	self.aivar[AIV_PASSGATE] = TRUE;
 	self.aivar[AIV_NewsOverride] = FALSE;
 	self.flags = 0;
 	Npc_ExchangeRoutine(self,"PASSGRANTED");
-	B_LogEntry(TOPIC_BuchHallenVonIrdorath,"Таламон держал книгу Ксардаса на алхимическом столе в подвале.");
+	B_LogEntry(TOPIC_BuchHallenVonIrdorath,"Talamon kept Xardas' book on an alchemist's bench in the cellar.");
 };
 
 
@@ -142,7 +142,7 @@ instance DIA_Talamon_FoundSecretDoor(C_Info)
 	nr = 51;
 	condition = DIA_Talamon_FoundSecretDoor_Condition;
 	information = DIA_Talamon_FoundSecretDoor_Info;
-	description = "Я нашел секретную дверь.";
+	description = "I found a secret door.";
 };
 
 
@@ -156,13 +156,13 @@ func int DIA_Talamon_FoundSecretDoor_Condition()
 
 func void DIA_Talamon_FoundSecretDoor_Info()
 {
-	AI_Output(other,self,"DIA_Talamon_FoundSecretDoor_15_00");	//Я нашел секретную дверь.
-	AI_Output(self,other,"DIA_Talamon_FoundSecretDoor_04_01");	//(удивленно) Что? Где?
-	AI_Output(other,self,"DIA_Talamon_FoundSecretDoor_15_02");	//За книжной полкой.
-	AI_Output(self,other,"DIA_Talamon_FoundSecretDoor_04_03");	//А что за дверью?
-	AI_Output(other,self,"DIA_Talamon_FoundSecretDoor_15_04");	//Похоже, там старый подвал.
-	AI_Output(self,other,"DIA_Talamon_FoundSecretDoor_04_05");	//Это важная новость, я должен немедленно сообщить об этом Пирокару.
-	AI_Output(self,other,"DIA_Talamon_FoundSecretDoor_04_06");	//А пока ты должен выяснить, что там в этом подвале.
+	AI_Output(other,self,"DIA_Talamon_FoundSecretDoor_15_00");	//I found a secret door.
+	AI_Output(self,other,"DIA_Talamon_FoundSecretDoor_04_01");	//(surprised) What? Where?
+	AI_Output(other,self,"DIA_Talamon_FoundSecretDoor_15_02");	//Behind a bookshelf.
+	AI_Output(self,other,"DIA_Talamon_FoundSecretDoor_04_03");	//What's behind it?
+	AI_Output(other,self,"DIA_Talamon_FoundSecretDoor_15_04");	//It looks like an old underground vault.
+	AI_Output(self,other,"DIA_Talamon_FoundSecretDoor_04_05");	//That is important news, I shall inform Pyrokar of it immediately.
+	AI_Output(self,other,"DIA_Talamon_FoundSecretDoor_04_06");	//Meanwhile, you must find out what is in this cellar.
 	MIS_ScoutLibrary = LOG_RUNNING;
 };
 
@@ -174,7 +174,7 @@ instance DIA_Talamon_ScoutSecretLibrary(C_Info)
 	condition = DIA_Talamon_ScoutSecretLibrary_Condition;
 	information = DIA_Talamon_ScoutSecretLibrary_Info;
 	permanent = TRUE;
-	description = "Я был в этом подвале.";
+	description = "I've been to the vault.";
 };
 
 
@@ -188,20 +188,20 @@ func int DIA_Talamon_ScoutSecretLibrary_Condition()
 
 func void DIA_Talamon_ScoutSecretLibrary_Info()
 {
-	AI_Output(other,self,"DIA_Talamon_ScoutSecretLibrary_15_00");	//Я был в этом подвале.
-	AI_Output(self,other,"DIA_Talamon_ScoutSecretLibrary_04_01");	//И что ты там нашел?
+	AI_Output(other,self,"DIA_Talamon_ScoutSecretLibrary_15_00");	//I've been to the vault.
+	AI_Output(self,other,"DIA_Talamon_ScoutSecretLibrary_04_01");	//And what did you find?
 	if(Npc_IsDead(SecretLibrarySkeleton))
 	{
-		AI_Output(other,self,"DIA_Talamon_ScoutSecretLibrary_15_02");	//Там был скелет воина, охраняющий дверь. Я убил его.
-		AI_Output(self,other,"DIA_Talamon_ScoutSecretLibrary_04_03");	//Отлично.
-		AI_Output(self,other,"DIA_Talamon_ScoutSecretLibrary_04_04");	//Мы разберемся с этим подвалом, когда победим Зло.
+		AI_Output(other,self,"DIA_Talamon_ScoutSecretLibrary_15_02");	//There was a skeleton warrior down there, guarding a door. I killed him.
+		AI_Output(self,other,"DIA_Talamon_ScoutSecretLibrary_04_03");	//Well done.
+		AI_Output(self,other,"DIA_Talamon_ScoutSecretLibrary_04_04");	//We shall deal with the vault once we have conquered Evil.
 		MIS_ScoutLibrary = LOG_SUCCESS;
 		B_GivePlayerXP(XP_ScoutSecretLibrary);
 	}
 	else
 	{
-		AI_Output(other,self,"DIA_Talamon_ScoutSecretLibrary_15_05");	//Там, внизу, толпы монстров.
-		AI_Output(self,other,"DIA_Talamon_ScoutSecretLibrary_04_06");	//Там должно что-то быть, продолжай искать. И уничтожай этих монстров безо всякой жалости.
+		AI_Output(other,self,"DIA_Talamon_ScoutSecretLibrary_15_05");	//It's teeming with monsters down there.
+		AI_Output(self,other,"DIA_Talamon_ScoutSecretLibrary_04_06");	//There must be something, keep looking. And show no mercy to those beasts.
 	};
 };
 

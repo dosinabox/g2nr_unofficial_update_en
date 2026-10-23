@@ -17,7 +17,7 @@ instance DIA_Zuris_PICKPOCKET(C_Info)
 	condition = DIA_Zuris_PICKPOCKET_Condition;
 	information = DIA_Zuris_PICKPOCKET_Info;
 	permanent = TRUE;
-	description = "(украсть его зелье будет довольно просто)";
+	description = "(It would be easy to steal his potion)";
 };
 
 
@@ -83,7 +83,7 @@ func int DIA_Zuris_Sperre_Condition()
 
 func void DIA_Zuris_Sperre_Info()
 {
-	AI_Output(self,other,"DIA_Zuris_Sperre_14_00");	//Ты заключенный, сбежавший из горнодобывающей колонии. Проваливай!
+	AI_Output(self,other,"DIA_Zuris_Sperre_14_00");	//You are a convict from the mining colony. Scram!
 	AI_StopProcessInfos(self);
 };
 
@@ -108,10 +108,10 @@ func int DIA_Zuris_GREET_Condition()
 
 func void DIA_Zuris_GREET_Info()
 {
-	AI_Output(self,other,"DIA_Zuris_GREET_14_00");	//Я Зурис, специалист по зельям.
-	AI_Output(self,other,"DIA_Zuris_GREET_14_01");	//Тебе нужна лечебная эссенция или магический эликсир? Тогда ты обратился по адресу.
+	AI_Output(self,other,"DIA_Zuris_GREET_14_00");	//I am Zuris, Master of Potions.
+	AI_Output(self,other,"DIA_Zuris_GREET_14_01");	//Do you need an essence of healing or a magic elixir? Then you've come to the right place.
 	Log_CreateTopic(TOPIC_CityTrader,LOG_NOTE);
-	B_LogEntry(TOPIC_CityTrader,"Зурис торгует зельями на рыночной площади.");
+	B_LogEntry(TOPIC_CityTrader,"Zuris sells potions at the marketplace.");
 };
 
 
@@ -136,10 +136,10 @@ func int DIA_Zuris_WAREZ_Condition()
 
 func void DIA_Zuris_WAREZ_Info()
 {
-	AI_Output(other,self,"DIA_Zuris_WAREZ_15_00");	//Покажи мне свои товары.
+	AI_Output(other,self,"DIA_Zuris_WAREZ_15_00");	//Show me your wares.
 	if(Zuris_Einmal == FALSE)
 	{
-		AI_Output(self,other,"DIA_Zuris_GREET_14_02");	//Я только что получил несколько новых зелий. Мой гость, мастер Дарон, маг Огня, принес мне их из монастыря.
+		AI_Output(self,other,"DIA_Zuris_GREET_14_02");	//I just received some new potions. My guest, Master Daron the Fire Magician, brought them along from the monastery.
 		Zuris_Einmal = TRUE;
 	};
 	if(MIS_Serpentes_MinenAnteil_KDF == LOG_RUNNING)
@@ -157,7 +157,7 @@ instance DIA_Zuris_Potions(C_Info)
 	nr = 2;
 	condition = DIA_Zuris_POTIONS_Condition;
 	information = DIA_Zuris_POTIONS_Info;
-	description = "Ты сам готовишь свои зелья?";
+	description = "Do you brew your own potions?";
 };
 
 
@@ -168,14 +168,14 @@ func int DIA_Zuris_POTIONS_Condition()
 
 func void DIA_Zuris_POTIONS_Info()
 {
-	AI_Output(other,self,"DIA_Zuris_POTIONS_15_00");	//Ты сам готовишь свои зелья?
-	AI_Output(self,other,"DIA_Zuris_POTIONS_14_01");	//Нет, я получаю их из монастыря или покупаю у Константино, алхимика.
+	AI_Output(other,self,"DIA_Zuris_POTIONS_15_00");	//Do you brew your own potions?
+	AI_Output(self,other,"DIA_Zuris_POTIONS_14_01");	//No, I either get them from the monastery, or I buy them from Constantino, the alchemist.
 	if((other.guild == GIL_NONE) || (other.guild == GIL_NOV))
 	{
-		AI_Output(self,other,"DIA_Zuris_POTIONS_14_02");	//Если тебя интересуют рецепты приготовления зелий, тебе нужно поговорить с ним. Ему как раз нужен помощник.
-		AI_Output(self,other,"DIA_Zuris_POTIONS_14_03");	//Но он слишком туп, чтобы нанять кого-нибудь самому. И к тому же, упрям как мул.
+		AI_Output(self,other,"DIA_Zuris_POTIONS_14_02");	//If you're interested in brewing potions, then go talk to him. He needs an assistant.
+		AI_Output(self,other,"DIA_Zuris_POTIONS_14_03");	//But he is too pig-headed to hire somebody himself. He's just as stubborn as a mule.
 	};
-	AI_Output(self,other,"DIA_Zuris_Add_14_00");	//Он всегда проходит мимо меня, когда выходит через восточные ворота собирать растения для своих зелий.
+	AI_Output(self,other,"DIA_Zuris_Add_14_00");	//He always passes me when he goes out the east gate to collect plants for his potions.
 };
 
 
@@ -185,7 +185,7 @@ instance DIA_Zuris_Kraut(C_Info)
 	nr = 2;
 	condition = DIA_Zuris_Kraut_Condition;
 	information = DIA_Zuris_Kraut_Info;
-	description = "А где именно Константино собирает травы?";
+	description = "Where exactly does Constantino gather his herbs?";
 };
 
 
@@ -199,9 +199,9 @@ func int DIA_Zuris_Kraut_Condition()
 
 func void DIA_Zuris_Kraut_Info()
 {
-	AI_Output(other,self,"DIA_Zuris_Add_15_01");	//А где именно Константино собирает травы?
-	AI_Output(self,other,"DIA_Zuris_Add_14_02");	//Он всегда выходит через восточные ворота города, а затем исчезает в лесу налево.
-	AI_Output(self,other,"DIA_Zuris_Add_14_03");	//Он как-то сказал мне, что почти все, что ему нужно, растет там, за исключением царского щавеля.
+	AI_Output(other,self,"DIA_Zuris_Add_15_01");	//Where exactly does Constantino gather his herbs?
+	AI_Output(self,other,"DIA_Zuris_Add_14_02");	//He always goes through the eastern city gate here and then disappears into the wilderness to the left.
+	AI_Output(self,other,"DIA_Zuris_Add_14_03");	//He once told me that just about everything grows there, except for king's sorrel.
 	Wld_InsertItem(ItPl_Mana_Herb_01,"FP_ITEM_HERB_01");
 	Wld_InsertItem(ItPl_Mana_Herb_02,"FP_ITEM_HERB_02");
 	Wld_InsertItem(ItPl_Mana_Herb_03,"FP_ITEM_HERB_03");
@@ -221,7 +221,7 @@ instance DIA_Zuris_Kronstoeckel(C_Info)
 	nr = 2;
 	condition = DIA_Zuris_Kronstoeckel_Condition;
 	information = DIA_Zuris_Kronstoeckel_Info;
-	description = "Константино говорил тебе, где можно найти царский щавель?";
+	description = "Has Constantino ever told you where to find king's sorrel?";
 };
 
 
@@ -235,10 +235,10 @@ func int DIA_Zuris_Kronstoeckel_Condition()
 
 func void DIA_Zuris_Kronstoeckel_Info()
 {
-	AI_Output(other,self,"DIA_Zuris_Add_15_04");	//Константино говорил тебе, где можно найти царский щавель?
-	AI_Output(self,other,"DIA_Zuris_Add_14_05");	//Он как-то упоминал, что он растет около каменных кругов.
-	AI_Output(self,other,"DIA_Zuris_Add_14_06");	//Около фермы Лобарта, эта ферма находится неподалеку от других ворот, есть один из таких каменных кругов.
-	AI_Output(self,other,"DIA_Zuris_Add_14_07");	//Насколько я помню, он стоит на холме. Там когда-то была могила, или что-то вроде этого.
+	AI_Output(other,self,"DIA_Zuris_Add_15_04");	//Has Constantino ever told you where to find king's sorrel?
+	AI_Output(self,other,"DIA_Zuris_Add_14_05");	//I once heard him say that the stuff grows near stone circles.
+	AI_Output(self,other,"DIA_Zuris_Add_14_06");	//Near Lobart's farm, that's the farm near the other gate, there is one of those stone circles.
+	AI_Output(self,other,"DIA_Zuris_Add_14_07");	//I think it's on a hill. It used to be a grave or something.
 	Wld_InsertItem(ItPl_Perm_Herb,"FP_ITEM_HERB_11");
 };
 
@@ -249,7 +249,7 @@ instance DIA_Zuris_WHERE(C_Info)
 	nr = 3;
 	condition = DIA_Zuris_WHERE_Condition;
 	information = DIA_Zuris_WHERE_Info;
-	description = "Где я могу найти Константино?";
+	description = "Where can I find Constantino?";
 };
 
 
@@ -263,8 +263,8 @@ func int DIA_Zuris_WHERE_Condition()
 
 func void DIA_Zuris_WHERE_Info()
 {
-	AI_Output(other,self,"DIA_Zuris_WHERE_15_00");	//Где я могу найти Константино?
-	AI_Output(self,other,"DIA_Zuris_WHERE_14_01");	//Его дом находится в туннеле около кузницы Гарада. Его будет нетрудно найти.
+	AI_Output(other,self,"DIA_Zuris_WHERE_15_00");	//Where can I find Constantino?
+	AI_Output(self,other,"DIA_Zuris_WHERE_14_01");	//His chambers are in the tunnel near Harad's smithy. Shouldn't be hard to find.
 };
 
 
@@ -274,7 +274,7 @@ instance DIA_Zuris_Kloster(C_Info)
 	nr = 4;
 	condition = DIA_Zuris_Kloster_Condition;
 	information = DIA_Zuris_Kloster_Info;
-	description = "Расскажи мне о монастыре.";
+	description = "Tell me about the monastery.";
 };
 
 
@@ -295,8 +295,8 @@ func int DIA_Zuris_Kloster_Condition()
 
 func void DIA_Zuris_Kloster_Info()
 {
-	AI_Output(other,self,"DIA_Zuris_Kloster_14_00");	//Расскажи мне о монастыре.
-	AI_Output(self,other,"DIA_Zuris_Kloster_14_01");	//Тебе лучше поговорить об этом с самим мастером Дароном. Он знает больше меня.
+	AI_Output(other,self,"DIA_Zuris_Kloster_14_00");	//Tell me about the monastery.
+	AI_Output(self,other,"DIA_Zuris_Kloster_14_01");	//You had better talk to Master Daron himself. He knows more about that than I do.
 };
 
 
@@ -306,7 +306,7 @@ instance DIA_Zuris_Minenanteil(C_Info)
 	nr = 99;
 	condition = DIA_Zuris_Minenanteil_Condition;
 	information = DIA_Zuris_Minenanteil_Info;
-	description = "Ты продаешь шахтерские акции?";
+	description = "You're selling mine shares?";
 };
 
 
@@ -320,8 +320,8 @@ func int DIA_Zuris_Minenanteil_Condition()
 
 func void DIA_Zuris_Minenanteil_Info()
 {
-	AI_Output(other,self,"DIA_Zuris_Minenanteil_15_00");	//Ты продаешь шахтерские акции?
-	AI_Output(self,other,"DIA_Zuris_Minenanteil_14_01");	//Да. Это оказалось не самое выгодное дело. Это последний раз, когда я ввязываюсь в подобное сомнительное предприятие!
+	AI_Output(other,self,"DIA_Zuris_Minenanteil_15_00");	//You're selling mining shares?
+	AI_Output(self,other,"DIA_Zuris_Minenanteil_14_01");	//Yes. Some flop that was. That's the last time I get involved in a shady deal like that!
 	B_GivePlayerXP(XP_Ambient);
 };
 

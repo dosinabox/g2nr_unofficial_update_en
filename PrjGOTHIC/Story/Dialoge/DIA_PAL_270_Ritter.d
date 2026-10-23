@@ -34,16 +34,16 @@ func void DIA_PAL_270_OUT_Info()
 {
 	if(DIA_PAL_270_OUT_NoPerm == FALSE)
 	{
-		AI_Output(self,other,"DIA_Ritter_OUT_06_00");	//Ты пришел из Хориниса, да? Когда все кончится, я тоже вернусь туда.
+		AI_Output(self,other,"DIA_Ritter_OUT_06_00");	//You've come from Khorinis, haven't you? When all this is over, I shall return there.
 		DIA_PAL_270_OUT_NoPerm = TRUE;
 	};
 	if(other.guild == GIL_KDF)
 	{
-		AI_Output(self,other,"DIA_Ritter_OUT_06_01");	//Я очень рад, что мы с вами в одной команде, сэр.
+		AI_Output(self,other,"DIA_Ritter_OUT_06_01");	//It's a great comfort having you on our side, Sir.
 	}
 	else
 	{
-		AI_Output(self,other,"DIA_Ritter_OUT_06_02");	//У нас получится. Мы доставим руду в Хоринис, и нас будут носить на руках!
+		AI_Output(self,other,"DIA_Ritter_OUT_06_02");	//We're going to make it. We'll bring the ore to Khorinis and let them celebrate us!
 	};
 	AI_StopProcessInfos(self);
 };

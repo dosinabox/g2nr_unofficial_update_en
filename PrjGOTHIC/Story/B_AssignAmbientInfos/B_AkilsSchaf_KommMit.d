@@ -17,7 +17,7 @@ instance DIA_AkilsSchaf_KommMit(C_Info)
 	condition = DIA_AkilsSchaf_KommMit_Condition;
 	information = DIA_AkilsSchaf_KommMit_Info;
 	permanent = TRUE;
-	description = "Иди за мной!";
+	description = "Come with me!";
 };
 
 
@@ -61,7 +61,7 @@ instance DIA_AkilsSchaf_Wartehier(C_Info)
 	condition = DIA_AkilsSchaf_WarteHier_Condition;
 	information = DIA_AkilsSchaf_WarteHier_Info;
 	permanent = TRUE;
-	description = "Подожди здесь!";
+	description = "Wait here!";
 };
 
 

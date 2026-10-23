@@ -29,8 +29,8 @@ func int DIA_STRF_1107_FINGER_Condition()
 
 func void DIA_STRF_1107_FINGER_Info()
 {
-	AI_Output(self,other,"DIA_STRF_1107_FINGER_01_00");	//Руки прочь от моих горшков! Никому не позволено притрагиваться к моим горшкам, понятно?!
-	AI_Output(self,other,"DIA_STRF_1107_FINGER_01_01");	//Я отвечаю за пищу, и это означает, что никто другой не лезет в мои дела! Надеюсь, я понятно выражаюсь!
+	AI_Output(self,other,"DIA_STRF_1107_FINGER_01_00");	//Hands off my pots! Nobody touches my pots, understand?!
+	AI_Output(self,other,"DIA_STRF_1107_FINGER_01_01");	//I'm responsible for the food, and that means nobody else has any business here! I hope I made myself clear!
 };
 
 
@@ -40,7 +40,7 @@ instance DIA_STRF_1107_COOK(C_Info)
 	nr = 1;
 	condition = DIA_STRF_1107_COOK_Condition;
 	information = DIA_STRF_1107_COOK_Info;
-	description = "Кто назначил тебя поваром?";
+	description = "Who made you a cook, of all people?";
 };
 
 
@@ -51,10 +51,10 @@ func int DIA_STRF_1107_COOK_Condition()
 
 func void DIA_STRF_1107_COOK_Info()
 {
-	AI_Output(other,self,"DIA_STRF_1107_COOK_15_00");	//Кто назначил тебя поваром?
-	AI_Output(self,other,"DIA_STRF_1107_COOK_01_01");	//Командующий Гаронд. До того, как я стал заключенным, я был поваром в 'Яростном Кабане'.
-	AI_Output(other,self,"DIA_STRF_1107_COOK_15_02");	//И за что тебя посадили?
-	AI_Output(self,other,"DIA_STRF_1107_COOK_01_03");	//Ну, между одним из посетителей, дровосеком, и мной произошло недоразумение.
+	AI_Output(other,self,"DIA_STRF_1107_COOK_15_00");	//Who made you a cook, of all people?
+	AI_Output(self,other,"DIA_STRF_1107_COOK_01_01");	//That was Commander Garond. Before I became a prisoner, I used to be the cook in the Raging Boar.
+	AI_Output(other,self,"DIA_STRF_1107_COOK_15_02");	//And what did they lock you up for?
+	AI_Output(self,other,"DIA_STRF_1107_COOK_01_03");	//There was a misunderstanding between a guest, a meat cleaver, and me.
 };
 
 
@@ -65,7 +65,7 @@ instance DIA_STRF_1107_PERM(C_Info)
 	condition = DIA_STRF_1107_PERM_Condition;
 	information = DIA_STRF_1107_PERM_Info;
 	permanent = TRUE;
-	description = "Есть какие-нибудь новости?";
+	description = "Anything new?";
 };
 
 
@@ -76,7 +76,7 @@ func int DIA_STRF_1107_PERM_Condition()
 
 func void DIA_STRF_1107_PERM_Info()
 {
-	AI_Output(other,self,"DIA_STRF_1107_PERM_15_00");	//Есть какие-нибудь новости?
-	AI_Output(self,other,"DIA_STRF_1107_PERM_01_01");	//Если ты хочешь узнать новости, спроси у рыцарей. А я всего лишь простой повар-заключенный.
+	AI_Output(other,self,"DIA_STRF_1107_PERM_15_00");	//Anything new?
+	AI_Output(self,other,"DIA_STRF_1107_PERM_01_01");	//If you want to learn the news, then ask the knights. I'm just an imprisoned cook.
 };
 

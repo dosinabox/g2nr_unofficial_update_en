@@ -30,8 +30,8 @@ func int DIA_Grimes_Hallo_Condition()
 
 func void DIA_Grimes_Hallo_Info()
 {
-	AI_Output(self,other,"DIA_Grimes_Hallo_05_00");	//Ты? Кто бы мог подумать, что мы опять свидимся!
-	AI_Output(self,other,"DIA_Grimes_Hallo_05_01");	//Похоже, мы оба умеем выживать, но, как видишь, я застрял в этой шахте.
+	AI_Output(self,other,"DIA_Grimes_Hallo_05_00");	//You? Who would have thought we'd see each other again.
+	AI_Output(self,other,"DIA_Grimes_Hallo_05_01");	//So it looks like we both know how to stay alive, and as you can see I've stuck with prospecting.
 	Wld_InsertNpc(Snapper,"OW_PATH_148_A");
 	Wld_InsertNpc(Snapper,"OW_PATH_146");
 	Wld_InsertNpc(Snapper,"OW_PATH_147");
@@ -46,7 +46,7 @@ instance DIA_Grimes_Erz(C_Info)
 	nr = 2;
 	condition = DIA_Grimes_Erz_Condition;
 	information = DIA_Grimes_Erz_Info;
-	description = "Сколько руды вам удалось добыть?";
+	description = "How much ore have you already mined?";
 };
 
 
@@ -60,9 +60,9 @@ func int DIA_Grimes_Erz_Condition()
 
 func void DIA_Grimes_Erz_Info()
 {
-	AI_Output(other,self,"DIA_Grimes_Erz_15_00");	//Сколько руды вам удалось добыть?
-	AI_Output(self,other,"DIA_Grimes_Erz_05_01");	//Несколько ящиков. Но их здесь уже нет.
-	AI_Output(self,other,"DIA_Grimes_Erz_05_02");	//Паладин Маркос решил отправить руду в замок, так как нас все время атаковали орки.
+	AI_Output(other,self,"DIA_Grimes_Erz_15_00");	//How much ore have you already mined?
+	AI_Output(self,other,"DIA_Grimes_Erz_05_01");	//A few chests. But there's nothing of that left here.
+	AI_Output(self,other,"DIA_Grimes_Erz_05_02");	//Paladin Marcos decided to take the ore to the castle, because we were constantly being attacked by orcs.
 };
 
 
@@ -72,7 +72,7 @@ instance DIA_Grimes_Weg(C_Info)
 	nr = 3;
 	condition = DIA_Grimes_Weg_Condition;
 	information = DIA_Grimes_Weg_Info;
-	description = "Ты знаешь, в каком направлении пошел Маркос?";
+	description = "Do you know which way Marcos went?";
 };
 
 
@@ -86,9 +86,9 @@ func int DIA_Grimes_Weg_Condition()
 
 func void DIA_Grimes_Weg_Info()
 {
-	AI_Output(other,self,"DIA_Grimes_Weg_15_00");	//Ты знаешь, в каком направлении пошел Маркос?
-	AI_Output(self,other,"DIA_Grimes_Weg_05_01");	//Он не пошел прямой дорогой. Вместо этого он хотел пересечь реку там, где она замерзла.
-	AI_Output(self,other,"DIA_Grimes_Weg_05_02");	//Он хотел пойти в обход и подойти к замку с запада.
+	AI_Output(other,self,"DIA_Grimes_Weg_15_00");	//Do you know which way Marcos went?
+	AI_Output(self,other,"DIA_Grimes_Weg_05_01");	//He didn't take the direct route - instead he wanted to cross the river where it was frozen.
+	AI_Output(self,other,"DIA_Grimes_Weg_05_02");	//He wanted to cut around and approach the castle from the west.
 	B_LogEntry(TOPIC_ScoutMine,"Маркос со своей группой ушли через замерзшую реку, чтобы подойти к замку в обход.");
 };
 
@@ -99,7 +99,7 @@ instance DIA_Grimes_Grimes(C_Info)
 	nr = 2;
 	condition = DIA_Grimes_Grimes_Condition;
 	information = DIA_Grimes_Grimes_Info;
-	description = "Ты хочешь покинуть Долину?";
+	description = "Don't you want to leave the valley?";
 };
 
 
@@ -110,11 +110,11 @@ func int DIA_Grimes_Grimes_Condition()
 
 func void DIA_Grimes_Grimes_Info()
 {
-	AI_Output(other,self,"DIA_Grimes_Grimes_15_00");	//Ты хочешь покинуть Долину?
-	AI_Output(self,other,"DIA_Grimes_Grimes_05_01");	//Нет, я лучше продолжу добывать руду.
-	AI_Output(self,other,"DIA_Grimes_Grimes_05_02");	//Я не позволю каким-то оркам остановить меня - я и не такое видал.
-	AI_Output(self,other,"DIA_Grimes_Grimes_05_03");	//Как тогда, когда мы работали в старой шахте и неожиданно прорвалась вода...
-	AI_Output(self,other,"DIA_Grimes_Grimes_05_04");	//Но это старая история.
+	AI_Output(other,self,"DIA_Grimes_Grimes_15_00");	//Don't you want to leave the valley?
+	AI_Output(self,other,"DIA_Grimes_Grimes_05_01");	//No, I'll keep on mining ore.
+	AI_Output(self,other,"DIA_Grimes_Grimes_05_02");	//I'm not going to let a few orcs stop me - I've been through a lot more than that.
+	AI_Output(self,other,"DIA_Grimes_Grimes_05_03");	//Back then when we were digging in the old mine, and suddenly the water broke in ...
+	AI_Output(self,other,"DIA_Grimes_Grimes_05_04");	//But those are old stories.
 };
 
 
@@ -125,7 +125,7 @@ instance DIA_Grimes_PERM(C_Info)
 	condition = DIA_Grimes_PERM_Condition;
 	information = DIA_Grimes_PERM_Info;
 	permanent = TRUE;
-	description = "Как твоя работа?";
+	description = "How's your work?";
 };
 
 
@@ -136,7 +136,7 @@ func int DIA_Grimes_PERM_Condition()
 
 func void DIA_Grimes_PERM_Info()
 {
-	AI_Output(other,self,"DIA_Grimes_PERM_15_00");	//Как твоя работа?
-	AI_Output(self,other,"DIA_Grimes_PERM_05_01");	//Эта скала ужасно твердая - она как будто не хочет отдавать нам руду.
+	AI_Output(other,self,"DIA_Grimes_PERM_15_00");	//How's your work?
+	AI_Output(self,other,"DIA_Grimes_PERM_05_01");	//This rock is damn stubborn - almost like it was trying to prevent us from taking the ore.
 };
 

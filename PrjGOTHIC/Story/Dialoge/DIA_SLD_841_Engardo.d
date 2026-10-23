@@ -46,7 +46,7 @@ func void DIA_Engardo_HALLO_Info()
 	{
 		if(other.guild == GIL_NONE)
 		{
-			AI_Output(self,other,"DIA_Engardo_HALLO_13_00");	//Эй, мужик, ты что, заблудился? Возвращайся на свое поле и дергай репу.
+			AI_Output(self,other,"DIA_Engardo_HALLO_13_00");	//Hey, yokel, have you lost your way? Go back to your field and pull up a few turnips.
 		}
 		else
 		{
@@ -56,7 +56,7 @@ func void DIA_Engardo_HALLO_Info()
 		{
 			Log_CreateTopic(TOPIC_AkilsSLDStillthere,LOG_MISSION);
 			Log_SetTopicStatus(TOPIC_AkilsSLDStillthere,LOG_RUNNING);
-			B_LogEntry(TOPIC_AkilsSLDStillthere,"Фермеру Акилу угрожают наемники.");
+			B_LogEntry(TOPIC_AkilsSLDStillthere,"Akil's farm is threatened by mercenaries.");
 			Akils_SLDStillthere = TRUE;
 		};
 		self.aivar[AIV_Nerver] += 1;
@@ -64,14 +64,14 @@ func void DIA_Engardo_HALLO_Info()
 	}
 	else if(self.aivar[AIV_Nerver] == 1)
 	{
-		AI_Output(self,other,"DIA_Engardo_HALLO_13_01");	//Ты оказался не в том месте не в то время...
-		AI_Output(self,other,"DIA_Engardo_HALLO_13_02");	//... так что, если хочешь жить, лучше топай отсюда. Понял?
+		AI_Output(self,other,"DIA_Engardo_HALLO_13_01");	//You're at the wrong place at the wrong time...
+		AI_Output(self,other,"DIA_Engardo_HALLO_13_02");	//... so I guess that if you want to live, you had better hit the road now, get it?
 		self.aivar[AIV_Nerver] += 1;
 		AI_StopProcessInfos_Pickpocket();
 	}
 	else
 	{
-		AI_Output(self,other,"DIA_Engardo_HALLO_13_03");	//У тебя что, со слухом не все в порядке, или тебе очень хочется умереть? (грубо) Ладно - все равно уже слишком поздно.
+		AI_Output(self,other,"DIA_Engardo_HALLO_13_03");	//Is there anything wrong with your ears, or do you have a death wish? (callously) Well - it's too late now.
 		Info_ClearChoices(DIA_Engardo_HALLO);
 		Info_AddChoice(DIA_Engardo_HALLO,Dialog_Ende,DIA_Engardo_HALLO_End);
 	};

@@ -24,7 +24,7 @@ instance ItMw_1H_VLK_Dagger(C_Item)
 
 instance ItMw_1H_Mace_L_01(C_Item)
 {
-	name = "Кочерга";
+	name = "Poker";
 	mainflag = ITEM_KAT_NF;
 	flags = ITEM_AXE;
 	material = MAT_METAL;
@@ -93,7 +93,7 @@ instance ItMw_1H_VLK_Mace(C_Item)
 
 instance ItMw_1H_Mace_L_03(C_Item)
 {
-	name = "Дубина";
+	name = "Cudgel";
 	mainflag = ITEM_KAT_NF;
 	flags = ITEM_AXE;
 	material = MAT_WOOD;
@@ -162,7 +162,7 @@ instance ItMw_1H_VLK_Axe(C_Item)
 
 instance ItMw_1H_Mace_L_04(C_Item)
 {
-	name = "Молот кузнеца";
+	name = "Smith's Hammer";
 	mainflag = ITEM_KAT_NF;
 	flags = ITEM_AXE;
 	material = MAT_WOOD;
@@ -185,7 +185,7 @@ instance ItMw_1H_Mace_L_04(C_Item)
 
 instance ItMw_ShortSword1(C_Item)
 {
-	name = "Короткий меч ополчения";
+	name = "Militia Short Sword";
 	mainflag = ITEM_KAT_NF;
 	flags = ITEM_SWD;
 	material = MAT_METAL;
@@ -208,7 +208,7 @@ instance ItMw_ShortSword1(C_Item)
 
 instance ItMw_Nagelknueppel(C_Item)
 {
-	name = "Палка с гвоздями";
+	name = "Spiked Club";
 	mainflag = ITEM_KAT_NF;
 	flags = ITEM_AXE;
 	material = MAT_WOOD;
@@ -231,7 +231,7 @@ instance ItMw_Nagelknueppel(C_Item)
 
 instance ItMw_1H_Sword_L_03(C_Item)
 {
-	name = "Старый волчий нож";
+	name = "Wolf blade";
 	mainflag = ITEM_KAT_NF;
 	flags = ITEM_SWD;
 	material = MAT_METAL;
@@ -254,7 +254,7 @@ instance ItMw_1H_Sword_L_03(C_Item)
 
 instance ItMw_ShortSword2(C_Item)
 {
-	name = "Грубый короткий меч";
+	name = "Rough Short Sword";
 	mainflag = ITEM_KAT_NF;
 	flags = ITEM_SWD;
 	material = MAT_METAL;
@@ -277,7 +277,7 @@ instance ItMw_ShortSword2(C_Item)
 
 instance ItMw_Sense(C_Item)
 {
-	name = "Малая коса";
+	name = "Small Scythe";
 	mainflag = ITEM_KAT_NF;
 	flags = ITEM_AXE;
 	material = MAT_WOOD;
@@ -300,7 +300,7 @@ instance ItMw_Sense(C_Item)
 
 instance ItMw_BattleSense(C_Item)
 {
-	name = "Боевая коса";
+	name = "Battle Scythe";
 	mainflag = ITEM_KAT_NF;
 	flags = ITEM_AXE;
 	material = MAT_WOOD;
@@ -395,7 +395,7 @@ instance ItMw_2H_BAU_Axe(C_Item)
 
 instance ItMw_2H_Axe_L_01(C_Item)
 {
-	name = "Кирка";
+	name = "Pick-axe";
 	mainflag = ITEM_KAT_NF;
 	flags = ITEM_2HD_AXE | ITEM_NSPLIT;
 	material = MAT_WOOD;
@@ -464,7 +464,7 @@ instance ItMw_1H_OLD_Sword(C_Item)
 
 instance ItMw_TrainSword(C_Item)
 {
-	name = "Тренировочный меч";
+	name = "Training Sword";
 	mainflag = ITEM_KAT_NF;
 	flags = ITEM_SWD;
 	material = MAT_WOOD;
@@ -504,7 +504,7 @@ instance ItMw_1H_MISC_Axe(C_Item)
 
 instance ItMw_2H_Sword_M_01(C_Item)
 {
-	name = "Ржавый двуручный меч";
+	name = "Rusty Two-Hander";
 	mainflag = ITEM_KAT_NF;
 	flags = ITEM_2HD_SWD;
 	material = MAT_METAL;
@@ -688,7 +688,7 @@ instance ItMw_2H_PAL_Sword(C_Item)
 
 instance ItMw_2H_OrcAxe_01(C_Item)
 {
-	name = "Краш Пах";
+	name = "Kruch Pach";
 	mainflag = ITEM_KAT_NF;
 	flags = ITEM_2HD_AXE;
 	material = MAT_WOOD;
@@ -711,7 +711,7 @@ instance ItMw_2H_OrcAxe_01(C_Item)
 
 instance ItMw_2H_OrcAxe_02(C_Item)
 {
-	name = "Краш Уррок";
+	name = "Krush Urrok";
 	mainflag = ITEM_KAT_NF;
 	flags = ITEM_2HD_AXE;
 	material = MAT_WOOD;
@@ -734,7 +734,7 @@ instance ItMw_2H_OrcAxe_02(C_Item)
 
 instance ItMw_2H_OrcAxe_03(C_Item)
 {
-	name = "Краш Агаш";
+	name = "Krush Agash";
 	mainflag = ITEM_KAT_NF;
 	flags = ITEM_2HD_AXE;
 	material = MAT_WOOD;
@@ -757,7 +757,7 @@ instance ItMw_2H_OrcAxe_03(C_Item)
 
 instance ItMw_2H_OrcAxe_04(C_Item)
 {
-	name = "Краш Брокдар";
+	name = "Krush Brokdar";
 	mainflag = ITEM_KAT_NF;
 	flags = ITEM_2HD_AXE;
 	material = MAT_WOOD;
@@ -780,7 +780,7 @@ instance ItMw_2H_OrcAxe_04(C_Item)
 
 instance ItMw_2H_OrcMace_01(C_Item)
 {
-	name = "Краш Каррок";
+	name = "Krush Karrok";
 	mainflag = ITEM_KAT_NF;
 	flags = ITEM_2HD_AXE;
 	material = MAT_WOOD;
@@ -803,7 +803,7 @@ instance ItMw_2H_OrcMace_01(C_Item)
 
 instance ItMw_2H_OrcSword_01(C_Item)
 {
-	name = "Краш Варрок";
+	name = "Krush Varrok";
 	mainflag = ITEM_KAT_NF;
 	flags = ITEM_2HD_SWD;
 	material = MAT_WOOD;
@@ -826,7 +826,7 @@ instance ItMw_2H_OrcSword_01(C_Item)
 
 instance ItMw_2H_OrcSword_02(C_Item)
 {
-	name = "Баш Брокдар";
+	name = "Bash Brokdar";
 	mainflag = ITEM_KAT_NF;
 	flags = ITEM_2HD_SWD;
 	material = MAT_METAL;
@@ -849,7 +849,7 @@ instance ItMw_2H_OrcSword_02(C_Item)
 
 instance ItMw_ShortSword3(C_Item)
 {
-	name = "Короткий меч";
+	name = "Short Sword";
 	mainflag = ITEM_KAT_NF;
 	flags = ITEM_SWD;
 	material = MAT_METAL;
@@ -872,7 +872,7 @@ instance ItMw_ShortSword3(C_Item)
 
 instance ItMw_Nagelkeule(C_Item)
 {
-	name = "Дубина с шипами";
+	name = "Spiked Cudgel";
 	mainflag = ITEM_KAT_NF;
 	flags = ITEM_AXE;
 	material = MAT_WOOD;
@@ -895,7 +895,7 @@ instance ItMw_Nagelkeule(C_Item)
 
 instance ItMw_ShortSword4(C_Item)
 {
-	name = "Волчий зуб";
+	name = "Wolf's Tooth";
 	mainflag = ITEM_KAT_NF;
 	flags = ITEM_SWD;
 	material = MAT_METAL;
@@ -918,7 +918,7 @@ instance ItMw_ShortSword4(C_Item)
 
 instance ItMw_Kriegskeule(C_Item)
 {
-	name = "Военная дубина";
+	name = "War Cudgel";
 	mainflag = ITEM_KAT_NF;
 	flags = ITEM_AXE;
 	material = MAT_WOOD;
@@ -941,7 +941,7 @@ instance ItMw_Kriegskeule(C_Item)
 
 instance ItMw_Richtstab(C_Item)
 {
-	name = "Посох судьи";
+	name = "Judge's Staff";
 	mainflag = ITEM_KAT_NF;
 	flags = ITEM_2HD_AXE;
 	material = MAT_WOOD;
@@ -964,7 +964,7 @@ instance ItMw_Richtstab(C_Item)
 
 instance ItMw_ShortSword5(C_Item)
 {
-	name = "Изысканный короткий меч";
+	name = "Fine Short Sword";
 	mainflag = ITEM_KAT_NF;
 	flags = ITEM_SWD;
 	material = MAT_METAL;
@@ -987,7 +987,7 @@ instance ItMw_ShortSword5(C_Item)
 
 instance ItMw_Kriegshammer1(C_Item)
 {
-	name = "Военный молот";
+	name = "War Hammer";
 	mainflag = ITEM_KAT_NF;
 	flags = ITEM_AXE;
 	material = MAT_WOOD;
@@ -1010,7 +1010,7 @@ instance ItMw_Kriegshammer1(C_Item)
 
 instance ItMw_Hellebarde(C_Item)
 {
-	name = "Алебарда";
+	name = "Halberd";
 	mainflag = ITEM_KAT_NF;
 	flags = ITEM_2HD_AXE;
 	material = MAT_WOOD;
@@ -1033,7 +1033,7 @@ instance ItMw_Hellebarde(C_Item)
 
 instance ItMw_Nagelkeule2(C_Item)
 {
-	name = "Тяжелая дубина с шипами";
+	name = "Heavy Spiked Cudgel";
 	mainflag = ITEM_KAT_NF;
 	flags = ITEM_AXE;
 	material = MAT_WOOD;
@@ -1056,7 +1056,7 @@ instance ItMw_Nagelkeule2(C_Item)
 
 instance ItMw_Schiffsaxt(C_Item)
 {
-	name = "Корабельный топор";
+	name = "Ship Axe";
 	mainflag = ITEM_KAT_NF;
 	flags = ITEM_AXE;
 	material = MAT_WOOD;
@@ -1079,7 +1079,7 @@ instance ItMw_Schiffsaxt(C_Item)
 
 instance ItMw_Piratensaebel(C_Item)
 {
-	name = "Пиратская сабля";
+	name = "Pirate's Cutlass";
 	mainflag = ITEM_KAT_NF;
 	flags = ITEM_SWD;
 	material = MAT_METAL;
@@ -1102,7 +1102,7 @@ instance ItMw_Piratensaebel(C_Item)
 
 instance ItMw_Lightsaebel(C_Item)
 {
-	name = "Легкая сабля";
+	name = "Light Saebel";
 	mainflag = ITEM_KAT_NF;
 	flags = ITEM_SWD;
 	material = MAT_METAL;
@@ -1125,7 +1125,7 @@ instance ItMw_Lightsaebel(C_Item)
 
 instance ItMw_Schwert(C_Item)
 {
-	name = "Грубый длинный меч";
+	name = "Rough Longsword";
 	mainflag = ITEM_KAT_NF;
 	flags = ITEM_SWD;
 	material = MAT_METAL;
@@ -1174,7 +1174,7 @@ instance ItMw_1H_Common_01(C_Item)
 
 instance ItMw_Stabkeule(C_Item)
 {
-	name = "Палица";
+	name = "Staff Mace";
 	mainflag = ITEM_KAT_NF;
 	flags = ITEM_2HD_AXE;
 	material = MAT_WOOD;
@@ -1197,7 +1197,7 @@ instance ItMw_Stabkeule(C_Item)
 
 instance ItMw_Zweihaender1(C_Item)
 {
-	name = "Легкий двуручный меч";
+	name = "Light Two-Hander";
 	mainflag = ITEM_KAT_NF;
 	flags = ITEM_2HD_SWD;
 	material = MAT_METAL;
@@ -1220,7 +1220,7 @@ instance ItMw_Zweihaender1(C_Item)
 
 instance ItMw_Steinbrecher(C_Item)
 {
-	name = "Дробитель камней";
+	name = "Stonebreaker";
 	mainflag = ITEM_KAT_NF;
 	flags = ITEM_AXE;
 	material = MAT_WOOD;
@@ -1243,7 +1243,7 @@ instance ItMw_Steinbrecher(C_Item)
 
 instance ItMw_Spicker(C_Item)
 {
-	name = "Раскалыватель черепов";
+	name = "Skullsplitter";
 	mainflag = ITEM_KAT_NF;
 	flags = ITEM_AXE;
 	material = MAT_WOOD;
@@ -1266,7 +1266,7 @@ instance ItMw_Spicker(C_Item)
 
 instance ItMw_Streitaxt1(C_Item)
 {
-	name = "Легкий боевой топор";
+	name = "Light Battleaxe";
 	mainflag = ITEM_KAT_NF;
 	flags = ITEM_2HD_AXE;
 	material = MAT_WOOD;
@@ -1338,7 +1338,7 @@ instance ItMw_Schwert1(C_Item)
 
 instance ItMw_Schwert2(C_Item)
 {
-	name = "Длинный меч";
+	name = "Longsword";
 	mainflag = ITEM_KAT_NF;
 	flags = ITEM_SWD;
 	material = MAT_METAL;
@@ -1361,7 +1361,7 @@ instance ItMw_Schwert2(C_Item)
 
 instance ItMw_Doppelaxt(C_Item)
 {
-	name = "Двойной топор";
+	name = "Double-Bladed Axe";
 	mainflag = ITEM_KAT_NF;
 	flags = ITEM_AXE;
 	material = MAT_WOOD;
@@ -1384,7 +1384,7 @@ instance ItMw_Doppelaxt(C_Item)
 
 instance ItMw_Bartaxt(C_Item)
 {
-	name = "Бердыш";
+	name = "Beard Axe";
 	mainflag = ITEM_KAT_NF;
 	flags = ITEM_AXE;
 	material = MAT_WOOD;
@@ -1407,7 +1407,7 @@ instance ItMw_Bartaxt(C_Item)
 
 instance ItMw_Morgenstern(C_Item)
 {
-	name = "Булава с шипами";
+	name = "Mace and Chain";
 	mainflag = ITEM_KAT_NF;
 	flags = ITEM_AXE;
 	material = MAT_WOOD;
@@ -1430,7 +1430,7 @@ instance ItMw_Morgenstern(C_Item)
 
 instance ItMw_Schwert3(C_Item)
 {
-	name = "Грубый полуторный меч";
+	name = "Rough Bastard Sword";
 	mainflag = ITEM_KAT_NF;
 	flags = ITEM_SWD;
 	material = MAT_METAL;
@@ -1531,7 +1531,7 @@ instance ItMw_2H_Special_01(C_Item)
 
 instance ItMw_Rapier(C_Item)
 {
-	name = "Рапира";
+	name = "Rapier";
 	mainflag = ITEM_KAT_NF;
 	flags = ITEM_SWD;
 	material = MAT_METAL;
@@ -1557,7 +1557,7 @@ instance ItMw_Rapier(C_Item)
 
 instance ItMw_Lightrapier(C_Item)
 {
-	name = "Легкая рапира";
+	name = "Light Rapier";
 	mainflag = ITEM_KAT_NF;
 	flags = ITEM_SWD;
 	material = MAT_METAL;
@@ -1609,7 +1609,7 @@ instance ItMw_Rubinklinge(C_Item)
 
 instance ItMw_Streitkolben(C_Item)
 {
-	name = "Булава";
+	name = "Mace";
 	mainflag = ITEM_KAT_NF;
 	flags = ITEM_AXE;
 	material = MAT_WOOD;
@@ -1632,7 +1632,7 @@ instance ItMw_Streitkolben(C_Item)
 
 instance ItMw_Zweihaender2(C_Item)
 {
-	name = "Усиленный двуручный меч";
+	name = "Two-Hander";
 	mainflag = ITEM_KAT_NF;
 	flags = ITEM_2HD_SWD;
 	material = MAT_METAL;
@@ -1655,7 +1655,7 @@ instance ItMw_Zweihaender2(C_Item)
 
 instance ItMw_Runenschwert(C_Item)
 {
-	name = "Рунный меч";
+	name = "Rune Sword";
 	mainflag = ITEM_KAT_NF;
 	flags = ITEM_SWD;
 	material = MAT_METAL;
@@ -1678,7 +1678,7 @@ instance ItMw_Runenschwert(C_Item)
 
 instance ItMw_Rabenschnabel(C_Item)
 {
-	name = "Клюв ворона";
+	name = "Raven's Beak";
 	mainflag = ITEM_KAT_NF;
 	flags = ITEM_AXE;
 	material = MAT_WOOD;
@@ -1701,7 +1701,7 @@ instance ItMw_Rabenschnabel(C_Item)
 
 instance ItMw_Schwert5(C_Item)
 {
-	name = "Изысканный полуторный меч";
+	name = "Fine Bastard Sword";
 	mainflag = ITEM_KAT_NF;
 	flags = ITEM_SWD;
 	material = MAT_METAL;
@@ -1724,7 +1724,7 @@ instance ItMw_Schwert5(C_Item)
 
 instance ItMw_Inquisitor(C_Item)
 {
-	name = "Инквизитор";
+	name = "Inquisitor";
 	mainflag = ITEM_KAT_NF;
 	flags = ITEM_AXE;
 	material = MAT_WOOD;
@@ -1747,7 +1747,7 @@ instance ItMw_Inquisitor(C_Item)
 
 instance ItMw_Streitaxt2(C_Item)
 {
-	name = "Боевой топор";
+	name = "Battleaxe";
 	mainflag = ITEM_KAT_NF;
 	flags = ITEM_2HD_AXE;
 	material = MAT_WOOD;
@@ -1770,7 +1770,7 @@ instance ItMw_Streitaxt2(C_Item)
 
 instance ItMw_Zweihaender3(C_Item)
 {
-	name = "Сила рун";
+	name = "Rune Power";
 	mainflag = ITEM_KAT_NF;
 	flags = ITEM_2HD_SWD;
 	material = MAT_METAL;
@@ -1871,7 +1871,7 @@ instance ItMw_ElBastardo(C_Item)
 
 instance ItMw_ElChapo(C_Item)
 {
-	name = "Эль-чапо";
+	name = "El-Chapo";
 	mainflag = ITEM_KAT_NF;
 	flags = ITEM_SWD;
 	material = MAT_METAL;
@@ -1897,7 +1897,7 @@ instance ItMw_ElChapo(C_Item)
 
 instance ItMw_Kriegshammer2(C_Item)
 {
-	name = "Тяжелый военный молот";
+	name = "Heavy War Hammer";
 	mainflag = ITEM_KAT_NF;
 	flags = ITEM_AXE;
 	material = MAT_WOOD;
@@ -1920,7 +1920,7 @@ instance ItMw_Kriegshammer2(C_Item)
 
 instance ItMw_Meisterdegen(C_Item)
 {
-	name = "Шпага мастера";
+	name = "Master Sword";
 	mainflag = ITEM_KAT_NF;
 	flags = ITEM_SWD;
 	material = MAT_METAL;
@@ -1946,7 +1946,7 @@ instance ItMw_Meisterdegen(C_Item)
 
 instance ItMw_Kampferdegen(C_Item)
 {
-	name = "Шпага бойца";
+	name = "Battle Sword";
 	mainflag = ITEM_KAT_NF;
 	flags = ITEM_SWD;
 	material = MAT_METAL;
@@ -1972,7 +1972,7 @@ instance ItMw_Kampferdegen(C_Item)
 
 instance ItMw_Folteraxt(C_Item)
 {
-	name = "Топор палача";
+	name = "Torturer's Axe";
 	mainflag = ITEM_KAT_NF;
 	flags = ITEM_AXE;
 	material = MAT_WOOD;
@@ -1995,7 +1995,7 @@ instance ItMw_Folteraxt(C_Item)
 
 instance ItMw_Orkschlaechter(C_Item)
 {
-	name = "Убийца орков";
+	name = "Orc Slayer";
 	mainflag = ITEM_KAT_NF;
 	flags = ITEM_SWD;
 	material = MAT_METAL;
@@ -2018,7 +2018,7 @@ instance ItMw_Orkschlaechter(C_Item)
 
 instance ItMw_Zweihaender4(C_Item)
 {
-	name = "Тяжелый двуручный меч";
+	name = "Heavy Two-Hander";
 	mainflag = ITEM_KAT_NF;
 	flags = ITEM_2HD_SWD;
 	material = MAT_METAL;
@@ -2041,7 +2041,7 @@ instance ItMw_Zweihaender4(C_Item)
 
 instance ItMw_Schlachtaxt(C_Item)
 {
-	name = "Военный топор";
+	name = "War Axe";
 	mainflag = ITEM_KAT_NF;
 	flags = ITEM_2HD_AXE;
 	material = MAT_WOOD;
@@ -2064,7 +2064,7 @@ instance ItMw_Schlachtaxt(C_Item)
 
 instance ItMw_Krummschwert(C_Item)
 {
-	name = "Тяжелый ятаган";
+	name = "Cutlass";
 	mainflag = ITEM_KAT_NF;
 	flags = ITEM_2HD_SWD;
 	material = MAT_METAL;
@@ -2087,7 +2087,7 @@ instance ItMw_Krummschwert(C_Item)
 
 instance ItMw_Barbarenstreitaxt(C_Item)
 {
-	name = "Боевой топор варваров";
+	name = "Barbarian Battleaxe";
 	mainflag = ITEM_KAT_NF;
 	flags = ITEM_2HD_AXE;
 	material = MAT_WOOD;
@@ -2110,7 +2110,7 @@ instance ItMw_Barbarenstreitaxt(C_Item)
 
 instance ItMw_Sturmbringer(C_Item)
 {
-	name = "Несущий бурю";
+	name = "Stormbringer";
 	mainflag = ITEM_KAT_NF;
 	flags = ITEM_2HD_SWD;
 	material = MAT_METAL;
@@ -2185,7 +2185,7 @@ instance ItMw_2H_Special_03(C_Item)
 
 instance ItMw_Berserkeraxt(C_Item)
 {
-	name = "Топор берсеркера";
+	name = "Berserker's Axe";
 	mainflag = ITEM_KAT_NF;
 	flags = ITEM_2HD_AXE;
 	material = MAT_WOOD;
@@ -2208,7 +2208,7 @@ instance ItMw_Berserkeraxt(C_Item)
 
 instance ItMw_Warrioraxt(C_Item)
 {
-	name = "Глас воина";
+	name = "Warrior's Voice";
 	mainflag = ITEM_KAT_NF;
 	flags = ITEM_2HD_AXE;
 	material = MAT_WOOD;
@@ -2231,7 +2231,7 @@ instance ItMw_Warrioraxt(C_Item)
 
 instance ItMw_Drachenschneide(C_Item)
 {
-	name = "Гроза драконов";
+	name = "Dragon Slicer";
 	mainflag = ITEM_KAT_NF;
 	flags = ITEM_2HD_SWD;
 	material = MAT_METAL;
@@ -2254,7 +2254,7 @@ instance ItMw_Drachenschneide(C_Item)
 
 instance ItMw_Bloodschneide(C_Item)
 {
-	name = "Кровавый клинок";
+	name = "Bloody Blade";
 	mainflag = ITEM_KAT_NF;
 	flags = ITEM_2HD_SWD;
 	material = MAT_METAL;
@@ -2329,7 +2329,7 @@ instance ItMw_2H_Special_04(C_Item)
 
 instance ItMw_1H_Blessed_01(C_Item)
 {
-	name = "Грубый рудный клинок";
+	name = "Rough Ore Blade";
 	mainflag = ITEM_KAT_NF;
 	flags = ITEM_SWD;
 	material = MAT_METAL;
@@ -2352,7 +2352,7 @@ instance ItMw_1H_Blessed_01(C_Item)
 
 instance ItMw_1H_Blessed_02(C_Item)
 {
-	name = "Освященный рудный клинок";
+	name = "Blessed Ore Blade";
 	mainflag = ITEM_KAT_NF;
 	flags = ITEM_SWD;
 	material = MAT_METAL;
@@ -2375,7 +2375,7 @@ instance ItMw_1H_Blessed_02(C_Item)
 
 instance ItMw_1H_Blessed_03(C_Item)
 {
-	name = "Гнев Инноса";
+	name = "Wrath of Innos";
 	mainflag = ITEM_KAT_NF;
 	flags = ITEM_SWD;
 	material = MAT_METAL;
@@ -2398,7 +2398,7 @@ instance ItMw_1H_Blessed_03(C_Item)
 
 instance ItMw_2H_Blessed_01(C_Item)
 {
-	name = "Грубый рудный клинок";
+	name = "Rough Ore Blade";
 	mainflag = ITEM_KAT_NF;
 	flags = ITEM_2HD_SWD;
 	material = MAT_METAL;
@@ -2421,7 +2421,7 @@ instance ItMw_2H_Blessed_01(C_Item)
 
 instance ItMw_2H_Blessed_02(C_Item)
 {
-	name = "Меч ордена";
+	name = "Sword of the Order";
 	mainflag = ITEM_KAT_NF;
 	flags = ITEM_2HD_SWD;
 	material = MAT_METAL;
@@ -2444,7 +2444,7 @@ instance ItMw_2H_Blessed_02(C_Item)
 
 instance ItMw_2H_Blessed_03(C_Item)
 {
-	name = "Святой палач";
+	name = "Holy Executioner";
 	mainflag = ITEM_KAT_NF;
 	flags = ITEM_2HD_SWD;
 	material = MAT_METAL;
@@ -2467,7 +2467,7 @@ instance ItMw_2H_Blessed_03(C_Item)
 
 instance ItMw_2H_Commander_01(C_Item)
 {
-	name = "Меч командующего";
+	name = "Commander's Sword";
 	mainflag = ITEM_KAT_NF;
 	flags = ITEM_2HD_SWD;
 	material = MAT_METAL;
@@ -2490,7 +2490,7 @@ instance ItMw_2H_Commander_01(C_Item)
 
 instance ItMw_2H_Hammer_01(C_Item)
 {
-	name = "Двуручный молот";
+	name = "Two-handed Hammer";
 	mainflag = ITEM_KAT_NF;
 	flags = ITEM_2HD_AXE;
 	material = MAT_WOOD;
@@ -2513,7 +2513,7 @@ instance ItMw_2H_Hammer_01(C_Item)
 
 instance ItMw_2H_Hammer_02(C_Item)
 {
-	name = "Сокрушитель";
+	name = "Crusher";
 	mainflag = ITEM_KAT_NF;
 	flags = ITEM_2HD_AXE;
 	material = MAT_WOOD;

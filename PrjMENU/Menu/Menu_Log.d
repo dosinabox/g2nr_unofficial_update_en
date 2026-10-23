@@ -33,7 +33,7 @@ const int LOG_ITEM_LIST_WIDTH = 4500;
 
 instance MENU_ITEM_SEL_MISSIONS_ACT(C_MENU_ITEM_DEF)
 {
-	text[0] = "Текущие\nзадания";
+	text[0] = "Current\nQuests";
 	posx = LOG_ITEM_X1;
 	posy = 1500;
 	dimx = LOG_ITEM_DX1;
@@ -46,7 +46,7 @@ instance MENU_ITEM_SEL_MISSIONS_ACT(C_MENU_ITEM_DEF)
 
 instance MENU_ITEM_SEL_MISSIONS_OLD(C_MENU_ITEM_DEF)
 {
-	text[0] = "Выполненные\nзадания";
+	text[0] = "Completed\nMissions";
 	posx = LOG_ITEM_X1;
 	posy = 2500;
 	dimx = LOG_ITEM_DX1;
@@ -59,7 +59,7 @@ instance MENU_ITEM_SEL_MISSIONS_OLD(C_MENU_ITEM_DEF)
 
 instance MENU_ITEM_SEL_MISSIONS_FAILED(C_MENU_ITEM_DEF)
 {
-	text[0] = "Проваленные\nзадания";
+	text[0] = "Failed\nMissions";
 	posx = LOG_ITEM_X1;
 	posy = 3500;
 	dimx = LOG_ITEM_DX1;
@@ -72,7 +72,7 @@ instance MENU_ITEM_SEL_MISSIONS_FAILED(C_MENU_ITEM_DEF)
 
 instance MENU_ITEM_SEL_LOG(C_MENU_ITEM_DEF)
 {
-	text[0] = "Общая\nинформация";
+	text[0] = "General\nInformation";
 	posx = LOG_ITEM_X1;
 	posy = 4500;
 	dimx = LOG_ITEM_DX1;
@@ -86,7 +86,7 @@ instance MENU_ITEM_SEL_LOG(C_MENU_ITEM_DEF)
 instance MENU_ITEM_LIST_MISSIONS_ACT(C_MENU_ITEM_DEF)
 {
 	type = MENU_ITEM_LISTBOX;
-	text[0] = "Текущие задания";
+	text[0] = "Act Missions";
 	posx = LOG_ITEM_LIST_X;
 	posy = LOG_ITEM_LIST_Y;
 	dimx = LOG_ITEM_LIST_WIDTH;
@@ -103,7 +103,7 @@ instance MENU_ITEM_LIST_MISSIONS_ACT(C_MENU_ITEM_DEF)
 instance MENU_ITEM_LIST_MISSIONS_FAILED(C_MENU_ITEM_DEF)
 {
 	type = MENU_ITEM_LISTBOX;
-	text[0] = "Проваленные задания";
+	text[0] = "Old Missions";
 	posx = LOG_ITEM_LIST_X;
 	posy = LOG_ITEM_LIST_Y;
 	dimx = LOG_ITEM_LIST_WIDTH;
@@ -120,7 +120,7 @@ instance MENU_ITEM_LIST_MISSIONS_FAILED(C_MENU_ITEM_DEF)
 instance MENU_ITEM_LIST_MISSIONS_OLD(C_MENU_ITEM_DEF)
 {
 	type = MENU_ITEM_LISTBOX;
-	text[0] = "Старые задания";
+	text[0] = "Old Missions";
 	posx = LOG_ITEM_LIST_X;
 	posy = LOG_ITEM_LIST_Y;
 	dimx = LOG_ITEM_LIST_WIDTH;
@@ -168,7 +168,7 @@ instance MENU_ITEM_CONTENT_VIEWER(C_MENU_ITEM_DEF)
 
 instance MENU_ITEM_DAY_TITLE(C_MENU_ITEM_DEF)
 {
-	text[0] = "День:";
+	text[0] = "Day:";
 	posx = 1400;
 	posy = 6000;
 	fontname = LOG_FONT_DATETIME;
@@ -177,7 +177,7 @@ instance MENU_ITEM_DAY_TITLE(C_MENU_ITEM_DEF)
 
 instance MENU_ITEM_TIME_TITLE(C_MENU_ITEM_DEF)
 {
-	text[0] = "Время:";
+	text[0] = "Time:";
 	posx = 1400;
 	posy = 6300;
 	fontname = LOG_FONT_DATETIME;

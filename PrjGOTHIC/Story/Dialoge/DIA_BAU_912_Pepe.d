@@ -27,7 +27,7 @@ instance DIA_Pepe_Hallo(C_Info)
 	nr = 1;
 	condition = DIA_Pepe_Hallo_Condition;
 	information = DIA_Pepe_Hallo_Info;
-	description = "Что ты делаешь здесь?";
+	description = "What are you doing here?";
 };
 
 
@@ -38,12 +38,12 @@ func int DIA_Pepe_Hallo_Condition()
 
 func void DIA_Pepe_Hallo_Info()
 {
-	AI_Output(other,self,"DIA_Pepe_Hallo_15_00");	//Что ты делаешь здесь?
-	AI_Output(self,other,"DIA_Pepe_Hallo_03_01");	//(скучая) Стерегу овец! (вздыхает) И, по возможности, стараюсь держаться подальше от неприятностей.
+	AI_Output(other,self,"DIA_Pepe_Hallo_15_00");	//What are you doing here?
+	AI_Output(self,other,"DIA_Pepe_Hallo_03_01");	//(bored) Guarding sheep! (sighs) And if possible, staying out of trouble.
 	if((other.guild != GIL_SLD) && (other.guild != GIL_DJG))
 	{
-		AI_Output(other,self,"DIA_Pepe_Hallo_15_02");	//Это не всегда возможно, да?
-		AI_Output(self,other,"DIA_Pepe_Hallo_03_03");	//Да уж, особенно когда дело касается наемников. Я очень рад, что работаю здесь, на пастбище, подальше от них. Хотя и здесь не совсем безопасно.
+		AI_Output(other,self,"DIA_Pepe_Hallo_15_02");	//Doesn't always work, does it?
+		AI_Output(self,other,"DIA_Pepe_Hallo_03_03");	//Nah, especially not with the mercenaries. I'm really glad to be out here on the pasture. Although that can be dangerous too.
 	};
 };
 
@@ -54,7 +54,7 @@ instance DIA_Pepe_Danger(C_Info)
 	nr = 2;
 	condition = DIA_Pepe_Danger_Condition;
 	information = DIA_Pepe_Danger_Info;
-	description = "А что опасного на пастбище?";
+	description = "What's so dangerous in the pasture?";
 };
 
 
@@ -68,9 +68,9 @@ func int DIA_Pepe_Danger_Condition()
 
 func void DIA_Pepe_Danger_Info()
 {
-	AI_Output(other,self,"DIA_Pepe_Danger_15_00");	//А что опасного на пастбище?
-	AI_Output(self,other,"DIA_Pepe_Danger_03_01");	//Неподалеку бродит небольшая стая волков. Эти проклятые твари почти каждый день утаскивают одну из моих овец.
-	AI_Output(self,other,"DIA_Pepe_Danger_03_02");	//Несколько дней назад у меня было в два раза больше овец. Мне не хочется даже думать, что Онар сделает со мной, когда узнает об этом.
+	AI_Output(other,self,"DIA_Pepe_Danger_15_00");	//What's so dangerous in the pasture?
+	AI_Output(self,other,"DIA_Pepe_Danger_03_01");	//There's a small pack of wolves that roams the area. Lately the damn beasts have come by and eaten one of my sheep almost every day.
+	AI_Output(self,other,"DIA_Pepe_Danger_03_02");	//A few days ago, I had almost twice as many sheep. I don't want to think what Onar will do to me when he finds out.
 };
 
 
@@ -80,7 +80,7 @@ instance DIA_Pepe_WhyNotSLD(C_Info)
 	nr = 3;
 	condition = DIA_Pepe_WhyNotSLD_Condition;
 	information = DIA_Pepe_WhyNotSLD_Info;
-	description = "Почему ты не скажешь наемникам о волках? Мне казалось, это их работа.";
+	description = "Why didn't you tell the mercenaries about the wolves? I thought they worked for you.";
 };
 
 
@@ -94,11 +94,11 @@ func int DIA_Pepe_WhyNotSLD_Condition()
 
 func void DIA_Pepe_WhyNotSLD_Info()
 {
-	AI_Output(other,self,"DIA_Pepe_WhyNotSLD_15_00");	//Почему ты не скажешь наемникам о волках? Мне казалось, это их работа.
-	AI_Output(self,other,"DIA_Pepe_WhyNotSLD_03_01");	//Да, я знаю. Я должен был сделать это. Но не сделал, черт!
-	AI_Output(self,other,"DIA_Pepe_WhyNotSLD_03_02");	//А теперь, когда столько овец пропало, я боюсь кому-нибудь говорить об этом.
-	AI_Output(other,self,"DIA_Pepe_WhyNotSLD_15_03");	//Но ты только что сказал МНЕ...
-	AI_Output(self,other,"DIA_Pepe_WhyNotSLD_03_04");	//(сердито) Я уже пожалел об этом.
+	AI_Output(other,self,"DIA_Pepe_WhyNotSLD_15_00");	//Why didn't you tell the mercenaries about the wolves? I thought they worked for you.
+	AI_Output(self,other,"DIA_Pepe_WhyNotSLD_03_01");	//Yeah, I know. I should have done that. But I didn't, damnit.
+	AI_Output(self,other,"DIA_Pepe_WhyNotSLD_03_02");	//And now, with so many sheep gone, I'm afraid to tell anyone about it at all.
+	AI_Output(other,self,"DIA_Pepe_WhyNotSLD_15_03");	//But you just told ME...
+	AI_Output(self,other,"DIA_Pepe_WhyNotSLD_03_04");	//(irritated) I'm already regretting that, too.
 };
 
 
@@ -108,7 +108,7 @@ instance DIA_Pepe_KillWolves(C_Info)
 	nr = 4;
 	condition = DIA_Pepe_KillWolves_Condition;
 	information = DIA_Pepe_KillWolves_Info;
-	description = "Что, если я убью этих волков?";
+	description = "What if I kill those wolves?";
 };
 
 
@@ -122,15 +122,15 @@ func int DIA_Pepe_KillWolves_Condition()
 
 func void DIA_Pepe_KillWolves_Info()
 {
-	AI_Output(other,self,"DIA_Pepe_KillWolves_15_00");	//Что, если я убью этих волков?
-	AI_Output(self,other,"DIA_Pepe_KillWolves_03_01");	//Кхм... (насмешливо) Ты, сам? Ха ха. Я не верю в это. Я скорее поверю, что мой баран-вожак расправится с ними.
-	AI_Output(other,self,"DIA_Pepe_KillWolves_15_02");	//Забудь об этом. Это было всего лишь предположение. Я пойду к парням, и посмотрим, что ОНИ скажут насчет этого...
-	AI_Output(self,other,"DIA_Pepe_KillWolves_03_03");	//(испуганно) Подожди минутку. Хорошо, хорошо! Эээ... ты величайший воин, и можешь уложить сотню волков одной левой. Нет проблем!
-	AI_Output(self,other,"DIA_Pepe_KillWolves_03_04");	//Обычно они шныряют в лесу около пастбища. (как бы между прочим) Я думаю, их всего четверо...
+	AI_Output(other,self,"DIA_Pepe_KillWolves_15_00");	//What if I kill those wolves?
+	AI_Output(self,other,"DIA_Pepe_KillWolves_03_01");	//(mocking) You, by yourself? Ha ha. I don't believe it. I'd sooner trust my bellwether to do that.
+	AI_Output(other,self,"DIA_Pepe_KillWolves_15_02");	//Forget it. It was just a suggestion. I'll go over to the boys and see what THEY say about it ...
+	AI_Output(self,other,"DIA_Pepe_KillWolves_03_03");	//(scared) Wait a minute. Okay, okay! Ehm ... you're the greatest and you can take on a hundred wolves at once. No problem!
+	AI_Output(self,other,"DIA_Pepe_KillWolves_03_04");	//Mostly they lurk between the trees near the pasture. (incidentally) I think there were only four ...
 	MIS_Pepe_KillWolves = LOG_RUNNING;
 	Log_CreateTopic(TOPIC_PepeWolves,LOG_MISSION);
 	Log_SetTopicStatus(TOPIC_PepeWolves,LOG_RUNNING);
-	B_LogEntry(TOPIC_PepeWolves,"Овцы Пепе страдают от волков. Я должен прогнать их.");
+	B_LogEntry(TOPIC_PepeWolves,"Pepe's sheep are in danger from four wolves. I should drive them off.");
 	AI_StopProcessInfos(self);
 	Wld_InsertNpc(PEPES_YWolf1,"FP_ROAM_NW_BIGFARM_PEPES_WOLFS_01");
 	Wld_InsertNpc(PEPES_YWolf2,"FP_ROAM_NW_BIGFARM_PEPES_WOLFS_02");
@@ -146,7 +146,7 @@ instance DIA_Pepe_KilledWolves(C_Info)
 	condition = DIA_Pepe_KilledWolves_Condition;
 	information = DIA_Pepe_KilledWolves_Info;
 	permanent = TRUE;
-	description = "Я расправился с волками.";
+	description = "I've done in the wolves.";
 };
 
 
@@ -160,18 +160,18 @@ func int DIA_Pepe_KilledWolves_Condition()
 
 func void DIA_Pepe_KilledWolves_Info()
 {
-	AI_Output(other,self,"DIA_Pepe_KilledWolves_15_00");	//Я расправился с волками.
+	AI_Output(other,self,"DIA_Pepe_KilledWolves_15_00");	//I've done in the wolves.
 	if(Npc_IsDead(PEPES_YWolf1) && Npc_IsDead(PEPES_YWolf2) && Npc_IsDead(PEPES_YWolf3) && Npc_IsDead(PEPES_YWolf4))
 	{
-		AI_Output(self,other,"DIA_Pepe_KilledWolves_03_01");	//(пораженно) Ты сделал это! Слава Инносу!
-		AI_Output(self,other,"DIA_Pepe_KilledWolves_03_02");	//Но я все равно не знаю, как сказать Онару, что его овцы пропали.
-		AI_Output(self,other,"DIA_Pepe_KilledWolves_03_03");	//(себе под нос) Это все этот чертов Буллко виноват!
+		AI_Output(self,other,"DIA_Pepe_KilledWolves_03_01");	//(amazed) You did it! Thank Innos!
+		AI_Output(self,other,"DIA_Pepe_KilledWolves_03_02");	//But now I still don't know how to tell Onar that all those sheep are gone.
+		AI_Output(self,other,"DIA_Pepe_KilledWolves_03_03");	//(to himself) It's all that damn Bullco's fault!
 		MIS_Pepe_KillWolves = LOG_SUCCESS;
 		B_GivePlayerXP(XP_PepeWolves);
 	}
 	else
 	{
-		AI_Output(self,other,"DIA_Pepe_KilledWolves_03_04");	//Ты меня считаешь за идиота? Эти звери еще не все мертвы.
+		AI_Output(self,other,"DIA_Pepe_KilledWolves_03_04");	//I don't need you to make a fool out of me. The beasts aren't all dead.
 	};
 };
 
@@ -182,7 +182,7 @@ instance DIA_Pepe_Bullco(C_Info)
 	nr = 5;
 	condition = DIA_Pepe_Bullco_Condition;
 	information = DIA_Pepe_Bullco_Info;
-	description = "Что ты сказал насчет Буллко?";
+	description = "What did you say about Bullco?";
 };
 
 
@@ -199,15 +199,15 @@ func int DIA_Pepe_Bullco_Condition()
 
 func void DIA_Pepe_Bullco_Info()
 {
-	AI_Output(other,self,"DIA_Pepe_Bullco_15_00");	//Что ты сказал насчет Буллко?
-	AI_Output(self,other,"DIA_Pepe_Bullco_03_01");	//Это один из наемников. Это его работа - охранять пастбище.
-	AI_Output(self,other,"DIA_Pepe_Bullco_03_02");	//Но вместо этого он и его приятель Сильвио день напролет ошиваются в кухне у Теклы.
-	AI_Output(self,other,"DIA_Pepe_Bullco_03_03");	//Это этот ублюдок будет виноват, если мне не заплатят за многие недели работы из-за потери овец.
-	AI_Output(self,other,"DIA_Pepe_Bullco_03_04");	//Как я хотел бы набить ему морду. Но никому это не по силам. Этот парень - убийца.
+	AI_Output(other,self,"DIA_Pepe_Bullco_15_00");	//What did you say about Bullco?
+	AI_Output(self,other,"DIA_Pepe_Bullco_03_01");	//He's one of the mercenaries. It was actually his job to guard the pasture.
+	AI_Output(self,other,"DIA_Pepe_Bullco_03_02");	//But instead he and his pal Sylvio hang around Thekla in the kitchen all day.
+	AI_Output(self,other,"DIA_Pepe_Bullco_03_03");	//It's that bastard's fault if I don't get paid for weeks because of the lost sheep.
+	AI_Output(self,other,"DIA_Pepe_Bullco_03_04");	//I wish I could at least punch him in the mouth for it. But nobody stands a chance against him. The guy's a killer.
 	MIS_Pepe_KickBullco = LOG_RUNNING;
 	Log_CreateTopic(TOPIC_KickBullco,LOG_MISSION);
 	Log_SetTopicStatus(TOPIC_KickBullco,LOG_RUNNING);
-	B_LogEntry(TOPIC_KickBullco,"Буллко плохо охраняет овец Пепе. Пепе хочет, чтобы кто-нибудь проучил его.");
+	B_LogEntry(TOPIC_KickBullco,"Bullco should have taken better care of Pepe's sheep. Pepe wants someone to give him what for.");
 };
 
 
@@ -217,7 +217,7 @@ instance DIA_Pepe_BullcoDefeated(C_Info)
 	nr = 5;
 	condition = DIA_Pepe_BullcoDefeated_Condition;
 	information = DIA_Pepe_BullcoDefeated_Info;
-	description = "Буллко получил по заслугам. Я преподал ему урок.";
+	description = "Bullco got what was coming to him.";
 };
 
 
@@ -231,8 +231,8 @@ func int DIA_Pepe_BullcoDefeated_Condition()
 
 func void DIA_Pepe_BullcoDefeated_Info()
 {
-	AI_Output(other,self,"DIA_Pepe_BullcoDefeated_15_00");	//Буллко получил по заслугам. Я преподал ему урок.
-	AI_Output(self,other,"DIA_Pepe_BullcoDefeated_03_01");	//Эта свинья заслужила это.
+	AI_Output(other,self,"DIA_Pepe_BullcoDefeated_15_00");	//Bullco got what was coming to him. I've taught him a lesson.
+	AI_Output(self,other,"DIA_Pepe_BullcoDefeated_03_01");	//The swine deserved it.
 	MIS_Pepe_KickBullco = LOG_SUCCESS;
 	B_GivePlayerXP(XP_KickBullco);
 };
@@ -245,7 +245,7 @@ instance DIA_Pepe_PERM(C_Info)
 	condition = DIA_Pepe_PERM_Condition;
 	information = DIA_Pepe_PERM_Info;
 	permanent = TRUE;
-	description = "Как дела, как твои овцы?";
+	description = "How are you, and how are your sheep?";
 };
 
 
@@ -259,25 +259,25 @@ func int DIA_Pepe_PERM_Condition()
 
 func void DIA_Pepe_PERM_Info()
 {
-	AI_Output(other,self,"DIA_Pepe_PERM_15_00");	//Как дела, как твои овцы?
+	AI_Output(other,self,"DIA_Pepe_PERM_15_00");	//How are you, and how are your sheep?
 	if(Kapitel <= 2)
 	{
 		if(MIS_Pepe_KillWolves == LOG_SUCCESS)
 		{
-			AI_Output(self,other,"DIA_Pepe_PERM_03_02");	//Хорошо. Но могут прийти другие волки. И, возможно, в большем количестве!
+			AI_Output(self,other,"DIA_Pepe_PERM_03_02");	//Good. But the wolves are bound to come back some day. And then there will probably be more of them!
 		}
 		else
 		{
-			AI_Output(self,other,"DIA_Pepe_PERM_03_01");	//Прекрасно. И с овцами все в порядке. Ну, с теми, что еще остались у меня, все в порядке.
+			AI_Output(self,other,"DIA_Pepe_PERM_03_01");	//I'm fine. And so are the sheep. That is, the ones that are still here are doing all right.
 		};
 	}
 	else if(Kapitel == 3)
 	{
-		AI_Output(self,other,"DIA_Pepe_PERM_03_03");	//Я слышал странные вещи. Говорят, что на ферме Секоба появились страшные личности. Они заняли его дом.
+		AI_Output(self,other,"DIA_Pepe_PERM_03_03");	//I heard the strangest things. Some sinister characters are said to have shown up at Sekob's. They're laying siege to his house.
 	}
 	else
 	{
-		AI_Output(self,other,"DIA_Pepe_PERM_03_04");	//Я слышал, что какие-то бандиты поселились на ферме Лобарта. Кто-нибудь должен помочь ему.
+		AI_Output(self,other,"DIA_Pepe_PERM_03_04");	//I heard that some thugs have made themselves at home on Lobart's farm. Maybe someone should help him.
 	};
 };
 
@@ -288,7 +288,7 @@ instance DIA_Pepe_Liesel(C_Info)
 	nr = 7;
 	condition = DIA_Pepe_Liesel_Condition;
 	information = DIA_Pepe_Liesel_Info;
-	description = "Могу я купить овцу?";
+	description = "Can I buy a sheep?";
 };
 
 
@@ -303,8 +303,8 @@ func int DIA_Pepe_Liesel_Condition()
 func void DIA_Pepe_Liesel_Info()
 {
 	DIA_Common_CanIBuySheep();
-	AI_Output(self,other,"DIA_Pepe_Liesel_03_01");	//Когда захочешь, если у тебя есть деньги. Овца стоит 100 золотых монет.
-	AI_Output(self,other,"DIA_Pepe_Liesel_03_02");	//Если ты заплатишь, можешь выбрать себе овцу. Но ты должен пообещать хорошо с ней обращаться.
+	AI_Output(self,other,"DIA_Pepe_Liesel_03_01");	//Any time, if you can pay the price. A sheep will cost you 100 gold pieces.
+	AI_Output(self,other,"DIA_Pepe_Liesel_03_02");	//If you pay, you can take a sheep. But you have to treat it well.
 };
 
 
@@ -317,7 +317,7 @@ instance DIA_Pepe_BuyLiesel(C_Info)
 	condition = DIA_Pepe_BuyLiesel_Condition;
 	information = DIA_Pepe_BuyLiesel_Info;
 	permanent = TRUE;
-	description = "Вот 100 золотых монет. Давай мне овцу.";
+	description = "Here's 100 gold pieces. Give me a sheep, then.";
 };
 
 
@@ -331,24 +331,24 @@ func int DIA_Pepe_BuyLiesel_Condition()
 
 func void DIA_Pepe_BuyLiesel_Info()
 {
-	AI_Output(other,self,"DIA_Pepe_BuyLiesel_15_00");	//Вот 100 золотых монет. Давай мне овцу.
+	AI_Output(other,self,"DIA_Pepe_BuyLiesel_15_00");	//Here's 100 gold pieces. Give me a sheep, then.
 	if(B_GiveInvItems(other,self,ItMi_Gold,100))
 	{
 		if(Pepe_SchafGekauft == 0)
 		{
-			AI_Output(self,other,"DIA_Pepe_BuyLiesel_03_01");	//Хорошо. Возьми Бетси - ты найдешь ее на пастбище.
-			AI_Output(self,other,"DIA_Pepe_BuyLiesel_03_02");	//Просто скажи ей, что она должна идти с тобой. Она очень умна для овцы. Не обижай ее!
+			AI_Output(self,other,"DIA_Pepe_BuyLiesel_03_01");	//Good. Then take Betsy - you'll find her in the pasture.
+			AI_Output(self,other,"DIA_Pepe_BuyLiesel_03_02");	//Just tell her she should follow you. She's pretty smart for a sheep. Treat her well!
 		}
 		else
 		{
-			AI_Output(self,other,"DIA_Pepe_BuyLiesel_03_03");	//Опять? Хорошо. Возьми Бетси.
-			AI_Output(other,self,"DIA_Pepe_BuyLiesel_15_04");	//Бетси? Но последнюю овцу, что я взял у тебя, тоже звали Бетси...
-			AI_Output(self,other,"DIA_Pepe_BuyLiesel_03_05");	//Всех овец зовут Бетси.
+			AI_Output(self,other,"DIA_Pepe_BuyLiesel_03_03");	//Again? Okay. Take Betsy.
+			AI_Output(other,self,"DIA_Pepe_BuyLiesel_15_04");	//Betsy? But the last sheep was called Betsy ...
+			AI_Output(self,other,"DIA_Pepe_BuyLiesel_03_05");	//All the sheep are called Betsy.
 			if(Pepe_SchafGekauft >= 3)
 			{
-				AI_Output(self,other,"DIA_Pepe_BuyLiesel_03_06");	//За исключением баранов, конечно же.
-				AI_Output(other,self,"DIA_Pepe_BuyLiesel_15_07");	//А как их зовут?
-				AI_Output(self,other,"DIA_Pepe_BuyLiesel_03_08");	//Брюс.
+				AI_Output(self,other,"DIA_Pepe_BuyLiesel_03_06");	//Except for the rams, of course.
+				AI_Output(other,self,"DIA_Pepe_BuyLiesel_15_07");	//And what are they called?
+				AI_Output(self,other,"DIA_Pepe_BuyLiesel_03_08");	//Bruce.
 			};
 		};
 		Npc_RemoveInvItems(self,ItMi_Gold,100);
@@ -358,7 +358,7 @@ func void DIA_Pepe_BuyLiesel_Info()
 	}
 	else
 	{
-		AI_Output(self,other,"DIA_Pepe_BuyLiesel_03_09");	//У тебя недостаточно золота. А я не могу продать овцу дешевле.
+		AI_Output(self,other,"DIA_Pepe_BuyLiesel_03_09");	//You don't have that much gold. I can't give you a sheep for less.
 	};
 };
 

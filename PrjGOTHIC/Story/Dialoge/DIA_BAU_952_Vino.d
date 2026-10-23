@@ -45,11 +45,11 @@ func int DIA_Vino_HALLO_Condition()
 
 func void DIA_Vino_HALLO_Info()
 {
-	AI_Output(other,self,"DIA_Vino_HALLO_15_00");	//Как идет работа?
-	AI_Output(self,other,"DIA_Vino_HALLO_05_01");	//Так же, как и всегда. Работы много, денег мало, а если нам совсем не повезет, то завтра придут орки и сожгут нашу ферму дотла.
+	AI_Output(other,self,"DIA_Vino_HALLO_15_00");	//And how goes the work?
+	AI_Output(self,other,"DIA_Vino_HALLO_05_01");	//The same as always. A lot to do, not enough money, and with a bit of bad luck the orcs will come tomorrow and burn down our farm.
 	if((other.guild == GIL_NONE) || (other.guild == GIL_SLD))
 	{
-		AI_Output(self,other,"DIA_Vino_HALLO_05_02");	//Королевские паладины заняли весь город. Но я очень сомневаюсь в том, что они поднимут свои задницы и придут сюда, если орки нападут на нас.
+		AI_Output(self,other,"DIA_Vino_HALLO_05_02");	//The king's paladins have occupied the whole city. But I can hardly believe they'll move their butts out here when the orcs attack us.
 	};
 };
 
@@ -60,7 +60,7 @@ instance DIA_Vino_SeekWork(C_Info)
 	nr = 1;
 	condition = DIA_Vino_SeekWork_Condition;
 	information = DIA_Vino_SeekWork_Info;
-	description = "Могу я чем-нибудь помочь? Я ищу работу.";
+	description = "Can I help you? I'm looking for work.";
 };
 
 
@@ -84,28 +84,28 @@ func int DIA_Vino_SeekWork_Condition()
 
 func void DIA_Vino_SeekWork_Info()
 {
-	AI_Output(other,self,"DIA_Vino_SeekWork_15_00");	//Могу я чем-нибудь помочь? Я ищу работу.
+	AI_Output(other,self,"DIA_Vino_SeekWork_15_00");	//Can I help you? I'm looking for work.
 	if(other.guild == GIL_NONE)
 	{
-		AI_Output(self,other,"DIA_Vino_SeekWork_05_01");	//А ты вообще что-нибудь знаешь о полевых работах?
-		AI_Output(other,self,"DIA_Vino_SeekWork_15_02");	//А что там такого знать-то?
-		AI_Output(self,other,"DIA_Vino_SeekWork_05_03");	//Ах! В таком случае... я думаю, мы и сами справимся, спасибо.
-		AI_Output(self,other,"DIA_Vino_SeekWork_05_04");	//Но если ты хочешь работать на Лобарта в качестве поденного рабочего, я могу только предупредить тебя. Он платит людям вроде тебя сущие гроши!
-		AI_Output(self,other,"DIA_Vino_SeekWork_05_08");	//Но ты не слышал этого от меня, понятно?
+		AI_Output(self,other,"DIA_Vino_SeekWork_05_01");	//Do you know anything about working in the fields?
+		AI_Output(other,self,"DIA_Vino_SeekWork_15_02");	//What is there to know?
+		AI_Output(self,other,"DIA_Vino_SeekWork_05_03");	//Ah! In that case... I think we're fine here, thank you.
+		AI_Output(self,other,"DIA_Vino_SeekWork_05_04");	//If you want to work for Lobart as a day laborer, I can only warn you. He pays people like you really miserably!
+		AI_Output(self,other,"DIA_Vino_SeekWork_05_08");	//But you didn't get that from me, understood?
 		if((Lobart_Kleidung_Verkauft == FALSE) && (Lobart_Kleidung_gestohlen == FALSE))
 		{
-			AI_Output(other,self,"DIA_Vino_SeekWork_15_05");	//Он предложил купить у него чистую одежду дешевле, если я буду помогать на ферме.
-			AI_Output(self,other,"DIA_Vino_SeekWork_05_06");	//Хмм. У меня нет для тебя никакой работы, но ты можешь принести мне и парням что-нибудь выпить.
-			AI_Output(self,other,"DIA_Vino_SeekWork_05_07");	//Принеси мне бутылку вина, и я скажу Лобарту, что ты очень помог нам. (смеется издевательски)
+			AI_Output(other,self,"DIA_Vino_SeekWork_15_05");	//He offered to sell me some clean clothes cheap if I help out on the farm.
+			AI_Output(self,other,"DIA_Vino_SeekWork_05_06");	//Hmm. I don't have anything for you to do, but you can bring me and the boys something to drink.
+			AI_Output(self,other,"DIA_Vino_SeekWork_05_07");	//Fetch me a bottle of wine and I'll tell Lobart that you were a real help to us (laughs mockingly).
 			MIS_Vino_Wein = LOG_RUNNING;
 			Log_CreateTopic(TOPIC_Vino,LOG_MISSION);
 			Log_SetTopicStatus(TOPIC_Vino,LOG_RUNNING);
-			B_LogEntry(TOPIC_Vino,"Если я принесу Вино бутылку вина, он скажет Лобарту, что я помог ему.");
+			B_LogEntry(TOPIC_Vino,"If I bring Vino a bottle of wine, he'll tell Lobart I helped him.");
 		};
 	}
 	else
 	{
-		AI_Output(self,other,"DIA_Vino_SeekWork_05_09");	//Я не думаю, что тебе это понравится. Человек твоего положения вряд ли захочет делать такую грязную работу, что я могу предложить.
+		AI_Output(self,other,"DIA_Vino_SeekWork_05_09");	//I don't think so. Someone of your standing wouldn't want to do the sort of lowly jobs I have to offer.
 	};
 };
 
@@ -116,7 +116,7 @@ instance DIA_Vino_BringWine(C_Info)
 	nr = 1;
 	condition = DIA_Vino_BringWine_Condition;
 	information = DIA_Vino_BringWine_Info;
-	description = "Вот твое вино.";
+	description = "Here's your wine.";
 };
 
 
@@ -147,13 +147,13 @@ func void DIA_Vino_BringWine_Info()
 	{
 		B_GivePlayerXP(XP_VinoWein * 2);
 	};
-	AI_Output(self,other,"DIA_Vino_BringWine_05_01");	//Я, пожалуй, не буду спрашивать, где ты взял его, хорошо? (смеется) Кого это волнует?
+	AI_Output(self,other,"DIA_Vino_BringWine_05_01");	//I'd better not ask where you got it from, eh? (laughs) Who cares?
 	if(!Npc_IsDead(Lobart))
 	{
-		AI_Output(self,other,"DIA_Vino_BringWine_05_02");	//Но все равно, спасибо.
+		AI_Output(self,other,"DIA_Vino_BringWine_05_02");	//Thanks, anyway.
 		if(other.guild == GIL_NONE)
 		{
-			AI_Output(self,other,"DIA_Vino_BringWine_05_03");	//Лобарт услышит только хорошее о тебе.
+			AI_Output(self,other,"DIA_Vino_BringWine_05_03");	//Lobart will hear only the best about you.
 		};
 	};
 };
@@ -165,7 +165,7 @@ instance DIA_Vino_ToTheCity(C_Info)
 	nr = 3;
 	condition = DIA_Vino_ToTheCity_Condition;
 	information = DIA_Vino_ToTheCity_Info;
-	description = "Я направляюсь в город.";
+	description = "I'm headed for town.";
 };
 
 
@@ -179,10 +179,10 @@ func int DIA_Vino_ToTheCity_Condition()
 
 func void DIA_Vino_ToTheCity_Info()
 {
-	AI_Output(other,self,"DIA_Vino_ToTheCity_15_00");	//Я направляюсь в город.
-	AI_Output(self,other,"DIA_Vino_ToTheCity_05_01");	//И?
-	AI_Output(other,self,"DIA_Vino_ToTheCity_15_02");	//Ты можешь рассказать о городе что-нибудь интересное?
-	AI_Output(self,other,"DIA_Vino_ToTheCity_05_03");	//Нет. Но Малет частенько ходит в город. Возможно, он что-нибудь знает... ну, что-нибудь, что может заинтересовать тебя.
+	AI_Output(other,self,"DIA_Vino_ToTheCity_15_00");	//I'm headed for town.
+	AI_Output(self,other,"DIA_Vino_ToTheCity_05_01");	//And?
+	AI_Output(other,self,"DIA_Vino_ToTheCity_15_02");	//Is there anything interesting you can tell me about the city?
+	AI_Output(self,other,"DIA_Vino_ToTheCity_05_03");	//Nope. But Maleth goes to the city from time to time - maybe he knows something - I mean, something that would interest you.
 };
 
 
@@ -191,7 +191,7 @@ var int Vino_Gossip_Bugs;
 
 func void B_Vino_Complain()
 {
-	AI_Output(self,other,"DIA_Vino_PERM45UND6_05_04");	//К сожалению, ополчение нашло мой винокуренный заводик. Надеюсь, что они хотя бы меня не поймают.
+	AI_Output(self,other,"DIA_Vino_PERM45UND6_05_04");	//Unfortunately, the militia found my still. I just hope they won't catch me.
 	B_GivePlayerXP(150);
 	Vino_Complain = TRUE;
 };
@@ -203,7 +203,7 @@ instance DIA_Vino_PERM(C_Info)
 	condition = DIA_Vino_PERM_Condition;
 	information = DIA_Vino_PERM_Info;
 	permanent = TRUE;
-	description = "Есть какие-нибудь интересные новости?";
+	description = "Is there any interesting news?";
 };
 
 
@@ -217,19 +217,19 @@ func int DIA_Vino_PERM_Condition()
 
 func void DIA_Vino_PERM_Info()
 {
-	AI_Output(other,self,"DIA_Vino_PERM_15_00");	//Есть какие-нибудь интересные новости?
+	AI_Output(other,self,"DIA_Vino_PERM_15_00");	//Is there any interesting news?
 	if((Vino_Gossip_Orks == FALSE) && !C_DaysSinceEvent(CityOrc_Killed_Day,2))
 	{
-		AI_Output(self,other,"DIA_Vino_PERM_05_01");	//Я могу поклясться, что видел орка вон там, на краю леса, два дня назад.
-		AI_Output(self,other,"DIA_Vino_PERM_05_02");	//С тех пор я сплю хотя бы с одним открытым глазом.
+		AI_Output(self,other,"DIA_Vino_PERM_05_01");	//I could have sworn I saw an orc over there on the edge of the woods two days ago.
+		AI_Output(self,other,"DIA_Vino_PERM_05_02");	//Since then I've kept at least one eye open at night.
 		Vino_Gossip_Orks = TRUE;
 		Knows_Ork = TRUE;
 	}
 	else if((Vino_Gossip_Bugs == FALSE) && (MIS_AndreHelpLobart == LOG_RUNNING))
 	{
-		AI_Output(self,other,"DIA_Vino_PERM_05_03");	//Эти огромные отвратительные насекомые уже всех достали. Они повсюду. Они сожрут все, что мы вырастили, если мы не сделаем что-нибудь.
-		AI_Output(self,other,"DIA_Vino_PERM_05_04");	//Несколько дней назад я лежал в траве, размышляя о своем, и собирался вздремнуть, когда одна из этих тварей сожрала мой ботинок!
-		AI_Output(self,other,"DIA_Vino_PERM_05_05");	//Ты бы видел, как я улепетывал. С тех пор я не могу спать спокойно.
+		AI_Output(self,other,"DIA_Vino_PERM_05_03");	//These huge disgusting plague beetles are becoming a real nuisance. They're everywhere. They'll eat everything in sight, if you don't watch out.
+		AI_Output(self,other,"DIA_Vino_PERM_05_04");	//A few days ago, I was lying in the grass, minding my own business, just about to doze off, and one of the damn things was chewing on my shoe!
+		AI_Output(self,other,"DIA_Vino_PERM_05_05");	//You should have seen me run. Since then, I haven't been able to sleep in peace.
 		Vino_Gossip_Bugs = TRUE;
 	}
 	else if((FoundVinosKellerei == TRUE) && (Vino_Complain == FALSE) && (other.guild != GIL_MIL) && (other.guild != GIL_KDF))
@@ -238,7 +238,7 @@ func void DIA_Vino_PERM_Info()
 	}
 	else
 	{
-		AI_Output(self,other,"DIA_Vino_PERM_05_06");	//Кроме того, что я уже сказал тебе? Нет.
+		AI_Output(self,other,"DIA_Vino_PERM_05_06");	//Besides what I already told you? No.
 	};
 };
 
@@ -250,7 +250,7 @@ instance DIA_Vino_DMTAMSTART(C_Info)
 	condition = DIA_Vino_DMTAMSTART_Condition;
 	information = DIA_Vino_DMTAMSTART_Info;
 	permanent = TRUE;
-	description = "А как у тебя дела?";
+	description = "And how's it going for you?";
 };
 
 
@@ -264,17 +264,17 @@ func int DIA_Vino_DMTAMSTART_Condition()
 
 func void DIA_Vino_DMTAMSTART_Info()
 {
-	AI_Output(other,self,"DIA_Vino_DMTAMSTART_15_00");	//А как у тебя дела?
+	AI_Output(other,self,"DIA_Vino_DMTAMSTART_15_00");	//And how's it going for you?
 	if((FoundVinosKellerei == TRUE) && (Vino_Complain == FALSE) && (other.guild != GIL_MIL))
 	{
-		AI_Output(self,other,"DIA_Vino_DMTAMSTART_05_01");	//Дерьмово. Ополчение нашло мой тайный винокуренный заводик.
-		AI_Output(self,other,"DIA_Vino_DMTAMSTART_05_02");	//Остается надеяться, что они никогда не узнают, что он принадлежал мне.
+		AI_Output(self,other,"DIA_Vino_DMTAMSTART_05_01");	//Crappy. The militia found my hidden still.
+		AI_Output(self,other,"DIA_Vino_DMTAMSTART_05_02");	//I hope they never find out that it belongs to me.
 		B_GivePlayerXP(150);
 		Vino_Complain = TRUE;
 	}
 	else
 	{
-		AI_Output(self,other,"DIA_Vino_DMTAMSTART_05_03");	//Эти ублюдки в черных рясах повсюду. Кто-нибудь должен засунуть их капюшоны им в глотку.
+		AI_Output(self,other,"DIA_Vino_DMTAMSTART_05_03");	//Those black-hooded bastards are everywhere. Someone ought to stuff their hoods down their throats.
 	};
 };
 
@@ -286,7 +286,7 @@ instance DIA_Vino_Obesessed(C_Info)
 	condition = DIA_Vino_Obesessed_Condition;
 	information = DIA_Vino_Obesessed_Info;
 	permanent = TRUE;
-	description = "Что с тобой?";
+	description = "What's wrong?";
 };
 
 
@@ -300,7 +300,7 @@ func int DIA_Vino_Obesessed_Condition()
 
 func void DIA_Vino_Obesessed_Info()
 {
-	AI_Output(other,self,"DIA_Vino_Obesessed_15_00");	//Что с тобой?
+	AI_Output(other,self,"DIA_Vino_Obesessed_15_00");	//What's wrong?
 	if(C_VinoDementorsDead())
 	{
 		self.aivar[AIV_NoFightParker] = FALSE;
@@ -308,7 +308,7 @@ func void DIA_Vino_Obesessed_Info()
 	}
 	else
 	{
-		AI_Output(self,other,"DIA_Vino_Obesessed_05_01");	//(рычит) Черт, убей их. Иначе они убьют меня.
+		AI_Output(self,other,"DIA_Vino_Obesessed_05_01");	//(bellows) Damn, beat it. Otherwise, they'll kill me.
 		AI_EquipBestMeleeWeapon(self);
 		AI_StopProcessInfos(self);
 		Npc_ExchangeRoutine(self,"RUNFROMRITUAL");
@@ -340,7 +340,7 @@ instance DIA_Vino_Heilung(C_Info)
 	condition = DIA_Vino_Heilung_Condition;
 	information = DIA_Vino_Heilung_Info;
 	permanent = TRUE;
-	description = "Ты сам не свой.";
+	description = "You're not at all yourself.";
 };
 
 
@@ -357,19 +357,19 @@ func int DIA_Vino_Heilung_Condition()
 
 func void DIA_Vino_Heilung_Info()
 {
-	AI_Output(other,self,"DIA_Vino_Heilung_15_00");	//Ты сам не свой.
-	AI_Output(self,other,"DIA_Vino_Heilung_05_01");	//Моя голова... я не могу больше выносить это.
+	AI_Output(other,self,"DIA_Vino_Heilung_15_00");	//You're not at all yourself.
+	AI_Output(self,other,"DIA_Vino_Heilung_05_01");	//My head... I can't stand it any more.
 	if(DIA_Vino_Heilung_oneTime == FALSE)
 	{
-		AI_Output(other,self,"DIA_Vino_Heilung_15_02");	//Ты должен сходить в монастырь. Пирокар, высший маг Огня, сможет помочь тебе.
-		AI_Output(self,other,"DIA_Vino_Heilung_05_03");	//Ты думаешь? Хорошо. Я попытаюсь.
+		AI_Output(other,self,"DIA_Vino_Heilung_15_02");	//You should go to the monastery. Pyrokar, the highest Fire Magician, might be able to help you.
+		AI_Output(self,other,"DIA_Vino_Heilung_05_03");	//Do you think? Okay. I'll give it a try.
 		if(MIS_DementorsOrigins == FALSE)
 		{
 			Log_CreateTopic(TOPIC_DEMENTOREN,LOG_MISSION);
 			Log_SetTopicStatus(TOPIC_DEMENTOREN,LOG_RUNNING);
 			MIS_DementorsOrigins = LOG_RUNNING;
 		};
-		B_LogEntry(TOPIC_DEMENTOREN,"Вино одержим. Я отправил его в монастырь на лечение. Надеюсь, он сможет добраться туда живым.");
+		B_LogEntry(TOPIC_DEMENTOREN,"Vino's possessed. I sent him to the monastery to be healed. I hope he makes it there in one piece.");
 		B_NpcClearObsessionByDMT(self);
 		B_StartOtherRoutine(Vino,"KLOSTER");
 		B_GivePlayerXP(XP_VinoFreeFromDMT);
@@ -387,7 +387,7 @@ instance DIA_Vino_PERM4OBSESSED(C_Info)
 	condition = DIA_Vino_PERM4OBSESSED_Condition;
 	information = DIA_Vino_PERM4OBSESSED_Info;
 	permanent = TRUE;
-	description = "Как ты?";
+	description = "How are you?";
 };
 
 
@@ -404,11 +404,11 @@ func int DIA_Vino_PERM4OBSESSED_Condition()
 
 func void DIA_Vino_PERM4OBSESSED_Info()
 {
-	AI_Output(other,self,"DIA_Vino_PERM4OBSESSED_15_00");	//Как ты?
-	AI_Output(self,other,"DIA_Vino_PERM4OBSESSED_05_01");	//Да, да, все уже хорошо. Я думаю, парни смогут помочь мне. Но я все еще чувствую себя довольно паршиво.
+	AI_Output(other,self,"DIA_Vino_PERM4OBSESSED_15_00");	//How are you?
+	AI_Output(self,other,"DIA_Vino_PERM4OBSESSED_05_01");	//Yeah, yeah, all right already. I think the boys here can help me. But I still feel really dizzy.
 	if(DIA_Vino_PERM4OBSESSED_XP_oneTime == FALSE)
 	{
-		AI_Output(self,other,"DIA_Vino_PERM4OBSESSED_05_02");	//Но должен признать, их вино - лучшее из того, что я пробовал.
+		AI_Output(self,other,"DIA_Vino_PERM4OBSESSED_05_02");	//But, I have to say, their wine is the best I've ever tasted.
 		B_GivePlayerXP(XP_Ambient);
 		DIA_Vino_PERM4OBSESSED_XP_oneTime = TRUE;
 	};
@@ -422,7 +422,7 @@ instance DIA_Vino_PERM45UND6(C_Info)
 	condition = DIA_Vino_PERM45UND6_Condition;
 	information = DIA_Vino_PERM45UND6_Info;
 	permanent = TRUE;
-	description = "Есть новости?";
+	description = "Any news?";
 };
 
 
@@ -436,19 +436,19 @@ func int DIA_Vino_PERM45UND6_Condition()
 
 func void DIA_Vino_PERM45UND6_Info()
 {
-	AI_Output(other,self,"DIA_Vino_PERM45UND6_15_00");	//Есть новости?
+	AI_Output(other,self,"DIA_Vino_PERM45UND6_15_00");	//Any news?
 	if((FoundVinosKellerei == TRUE) && (Vino_Complain == FALSE) && (other.guild != GIL_MIL))
 	{
 		B_Vino_Complain();
 	}
 	else if(other.guild == GIL_PAL)
 	{
-		AI_Output(self,other,"DIA_Vino_PERM45UND6_05_01");	//Здесь все просто кишит орками.
-		AI_Output(self,other,"DIA_Vino_PERM45UND6_05_02");	//Вы, паладины, ведь прикончите их, да?
+		AI_Output(self,other,"DIA_Vino_PERM45UND6_05_01");	//The number of orcs in the area has gone up drastically.
+		AI_Output(self,other,"DIA_Vino_PERM45UND6_05_02");	//You paladins will finish them off, won't you?
 	}
 	else
 	{
-		AI_Output(self,other,"DIA_Vino_PERM45UND6_05_03");	//Боюсь, что скоро нам придется покинуть нашу ферму и присоединиться к наемникам на ферме Онара.
+		AI_Output(self,other,"DIA_Vino_PERM45UND6_05_03");	//Soon we'll have to give up the farm and join you mercenaries on Onar's farm, I'm afraid.
 	};
 };
 

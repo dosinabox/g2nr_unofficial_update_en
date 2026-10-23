@@ -16,7 +16,7 @@ instance DIA_Wolf_Hallo(C_Info)
 	nr = 4;
 	condition = DIA_Wolf_Hallo_Condition;
 	information = DIA_Wolf_Hallo_Info;
-	description = "Как дела?";
+	description = "Everything all right?";
 };
 
 
@@ -27,9 +27,9 @@ func int DIA_Wolf_Hallo_Condition()
 
 func void DIA_Wolf_Hallo_Info()
 {
-	AI_Output(other,self,"DIA_Wolf_Hallo_15_00");	//Как дела?
-	AI_Output(self,other,"DIA_Wolf_Hallo_08_01");	//Эй! Я знаю тебя! Ты из колонии.
-	AI_Output(self,other,"DIA_Wolf_Hallo_08_02");	//Что тебе нужно здесь?
+	AI_Output(other,self,"DIA_Wolf_Hallo_15_00");	//Doing all right?
+	AI_Output(self,other,"DIA_Wolf_Hallo_08_01");	//Hey! I know you! From the colony.
+	AI_Output(self,other,"DIA_Wolf_Hallo_08_02");	//What do you want here?
 };
 
 
@@ -39,7 +39,7 @@ instance DIA_Wolf_WannaJoin(C_Info)
 	nr = 5;
 	condition = DIA_Wolf_WannaJoin_Condition;
 	information = DIA_Wolf_WannaJoin_Info;
-	description = "Я хочу присоединиться к вам.";
+	description = "I've come to join you.";
 };
 
 
@@ -53,19 +53,19 @@ func int DIA_Wolf_WannaJoin_Condition()
 
 func void DIA_Wolf_WannaJoin_Info()
 {
-	AI_Output(other,self,"DIA_Wolf_WannaJoin_15_00");	//Я хочу присоединиться к вам.
-	AI_Output(self,other,"DIA_Wolf_WannaJoin_08_01");	//Почему бы и нет? Я не имею ничего против. Я помню, как ты освободил нашу шахту, убив стражников.
-	AI_Output(self,other,"DIA_Wolf_WannaJoin_08_02");	//Но не рассчитывай, что тебе так просто удастся получить согласие других.
-	AI_Output(self,other,"DIA_Wolf_WannaJoin_08_03");	//Последнее время мы набрали всякого сброда. И даже многие старые наемники могут не помнить тебя.
-	AI_Output(self,other,"DIA_Wolf_WannaJoin_08_04");	//Я сам-то еле узнал тебя, ты выглядишь ужасно изможденным.
-	AI_Output(other,self,"DIA_Wolf_WannaJoin_15_05");	//Когда Барьер пал, мне чудом удалось остаться в живых.
-	AI_Output(self,other,"DIA_Wolf_WannaJoin_08_06");	//Но, похоже, тебе все же повезло.
+	AI_Output(other,self,"DIA_Wolf_WannaJoin_15_00");	//I've come to join you.
+	AI_Output(self,other,"DIA_Wolf_WannaJoin_08_01");	//Why not. I've got nothing against it. Anyway, you freed our mine from the guards back then.
+	AI_Output(self,other,"DIA_Wolf_WannaJoin_08_02");	//But don't count on getting along with the others here so easily.
+	AI_Output(self,other,"DIA_Wolf_WannaJoin_08_03");	//A lot of newbies have come along since then. And some of the old mercenaries won't remember you.
+	AI_Output(self,other,"DIA_Wolf_WannaJoin_08_04");	//I almost didn't recognize you, you look rather haggard.
+	AI_Output(other,self,"DIA_Wolf_WannaJoin_15_05");	//When the Barrier fell, I barely got away with my life.
+	AI_Output(self,other,"DIA_Wolf_WannaJoin_08_06");	//Looks like you got lucky, then.
 	if(Torlof_GenugStimmen == FALSE)
 	{
 		Log_CreateTopic(TOPIC_SLDRespekt,LOG_MISSION);
 		Log_SetTopicStatus(TOPIC_SLDRespekt,LOG_RUNNING);
 	};
-	B_LogEntry(TOPIC_SLDRespekt,"Вольф не возражает против моего вступления в ряды наемников.");
+	B_LogEntry(TOPIC_SLDRespekt,"Wolf doesn't mind my joining the mercenaries.");
 };
 
 
@@ -75,7 +75,7 @@ instance DIA_Wolf_WannaBuy(C_Info)
 	nr = 6;
 	condition = DIA_Wolf_WannaBuy_Condition;
 	information = DIA_Wolf_WannaBuy_Info;
-	description = "Ты можешь что-нибудь продать?";
+	description = "Do you have anything to sell?";
 };
 
 
@@ -89,14 +89,14 @@ func int DIA_Wolf_WannaBuy_Condition()
 
 func void DIA_Wolf_WannaBuy_Info()
 {
-	AI_Output(other,self,"DIA_Wolf_WannaBuy_15_00");	//Ты можешь что-нибудь продать?
-	AI_Output(self,other,"DIA_Wolf_WannaBuy_08_01");	//Ох, лучше не спрашивай.
-	AI_Output(self,other,"DIA_Wolf_WannaBuy_08_02");	//Беннет, один из новых парней, теперь заведует оружием и доспехами.
-	AI_Output(self,other,"DIA_Wolf_WannaBuy_08_03");	//В колонии я отвечал за весь арсенал Ли, и вот пришел хороший кузнец и - пфу - я остался без работы.
+	AI_Output(other,self,"DIA_Wolf_WannaBuy_15_00");	//Do you have anything to sell?
+	AI_Output(self,other,"DIA_Wolf_WannaBuy_08_01");	//Oh, don't ask.
+	AI_Output(self,other,"DIA_Wolf_WannaBuy_08_02");	//Bennet, one of the new guys, takes care of the weapons and armor now.
+	AI_Output(self,other,"DIA_Wolf_WannaBuy_08_03");	//In the colony I was responsible for Lee's entire weapons store, and then along comes a trained smith and 'pow', I'm out of a job.
 	if((MIS_BengarsHelpingSLD != LOG_SUCCESS) && (Wolf_IsOnBoard != LOG_SUCCESS))
 	{
-		AI_Output(self,other,"DIA_Wolf_WannaBuy_08_04");	//Мне очень нужна новая работа, даже если это будет охрана местных ферм.
-		AI_Output(self,other,"DIA_Wolf_WannaBuy_08_05");	//Меня это не волнует, лишь бы только не бить баклуши здесь.
+		AI_Output(self,other,"DIA_Wolf_WannaBuy_08_04");	//I desperately need a new job, even if I all I do is guard the farms out there.
+		AI_Output(self,other,"DIA_Wolf_WannaBuy_08_05");	//I don't care, just as long as I'm not twiddling my thumbs here any more.
 	};
 };
 
@@ -107,7 +107,7 @@ instance DIA_Wolf_WannaLearn(C_Info)
 	nr = 7;
 	condition = DIA_Wolf_WannaLearn_Condition;
 	information = DIA_Wolf_WannaLearn_Info;
-	description = "Ты можешь научить меня чему-нибудь?";
+	description = "Can you teach me something?";
 };
 
 
@@ -121,11 +121,11 @@ func int DIA_Wolf_WannaLearn_Condition()
 
 func void DIA_Wolf_WannaLearn_Info()
 {
-	AI_Output(other,self,"DIA_Wolf_WannaLearn_15_00");	//Ты можешь научить меня чему-нибудь?
-	AI_Output(self,other,"DIA_Wolf_WannaLearn_08_01");	//Я могу научить тебя секретам обращения с луком, если хочешь. Все равно мне сейчас нечего делать.
+	AI_Output(other,self,"DIA_Wolf_WannaLearn_15_00");	//Can you teach me anything?
+	AI_Output(self,other,"DIA_Wolf_WannaLearn_08_01");	//I can teach you a few tricks in handling a bow, if you want. I don't have anything better to do right now anyway.
 	Wolf_TeachBow = TRUE;
 	Log_CreateTopic(TOPIC_SoldierTeacher,LOG_NOTE);
-	B_LogEntry(TOPIC_SoldierTeacher,"Вольф может обучить меня обращению с луком.");
+	B_LogEntry(TOPIC_SoldierTeacher,"Wolf can teach me to handle bows.");
 };
 
 
@@ -156,25 +156,25 @@ func void B_BuildLearnDialog_Wolf()
 
 func void B_Wolf_YouAreBetterNow()
 {
-	AI_Output(self,other,"DIA_Wolf_Teach_BACK_08_00");	//Вот так. Твоя меткость значительно выросла.
+	AI_Output(self,other,"DIA_Wolf_Teach_BACK_08_00");	//Here you go. Your aim is more accurate already.
 };
 
 func void B_Wolf_TeachComment(var int skill)
 {
 	if(Wolf_TeachComment == 0)
 	{
-		AI_Output(self,other,"DIA_Wolf_DI_Training_CROSSBOW_5_08_00");	//Опытный стрелок всегда учитывает направление ветра и никогда не стреляет против него.
+		AI_Output(self,other,"DIA_Wolf_DI_Training_CROSSBOW_5_08_00");	//A clever marksman makes use of the wind and tries never to shoot against it.
 		Wolf_TeachComment = 1;
 	}
 	else if(Wolf_TeachComment == 1)
 	{
 		if(skill == NPC_TALENT_BOW)
 		{
-			AI_Output(self,other,"DIA_Wolf_DI_Training_BOW_1_08_00");	//В отличие от арбалета, лук очень громоздкий и требует много места. Не забывай об этом в бою.
+			AI_Output(self,other,"DIA_Wolf_DI_Training_BOW_1_08_00");	//Unlike the crossbow, the bow is very bulky and requires a lot of space. Always make sure that you have enough of that in battle.
 		}
 		else if(skill == NPC_TALENT_CROSSBOW)
 		{
-			AI_Output(self,other,"DIA_Wolf_DI_Training_CROSSBOW_1_08_00");	//Постарайся, чтобы при выстреле из арбалета у тебя не дрогнула рука. Вот почему спусковой крючок нужно нажимать очень нежно.
+			AI_Output(self,other,"DIA_Wolf_DI_Training_CROSSBOW_1_08_00");	//Try not to jiggle when shooting the crossbow. That's why you should always press the trigger very carefully.
 		};
 		Wolf_TeachComment = 2;
 	}
@@ -182,7 +182,7 @@ func void B_Wolf_TeachComment(var int skill)
 	{
 		if(skill == NPC_TALENT_BOW)
 		{
-			AI_Output(self,other,"DIA_Wolf_DI_Training_BOW_5_08_00");	//Тетива при стрельбе должна свободно скользить по пальцам. Скрюченный палец испортит траекторию стрелы.
+			AI_Output(self,other,"DIA_Wolf_DI_Training_BOW_5_08_00");	//Let the string glide through your fingers when you shoot. A cramped finger will mess up the arrow's trajectory.
 		}
 		else if(skill == NPC_TALENT_CROSSBOW)
 		{
@@ -199,7 +199,7 @@ instance DIA_Wolf_TEACH(C_Info)
 	condition = DIA_Wolf_TEACH_Condition;
 	information = DIA_Wolf_TEACH_Info;
 	permanent = TRUE;
-	description = "Я хочу научиться стрельбе из лука.";
+	description = "I want to learn more about archery.";
 };
 
 
@@ -213,10 +213,10 @@ func int DIA_Wolf_TEACH_Condition()
 
 func void DIA_Wolf_TEACH_Info()
 {
-	AI_Output(other,self,"DIA_Wolf_TEACH_15_00");	//Я хочу научиться стрельбе из лука.
+	AI_Output(other,self,"DIA_Wolf_TEACH_15_00");	//I want to learn more about archery.
 	if(VisibleTalentValue(NPC_TALENT_BOW) < TeachLimit_Bow_Wolf)
 	{
-		AI_Output(self,other,"DIA_Wolf_TEACH_08_01");	//Чему обучить тебя?
+		AI_Output(self,other,"DIA_Wolf_TEACH_08_01");	//What should I teach you?
 		Wolf_Merke_Bow = other.HitChance[NPC_TALENT_BOW];
 	};
 	B_BuildLearnDialog_Wolf();
@@ -256,7 +256,7 @@ instance DIA_Wolf_PERM(C_Info)
 	condition = DIA_Wolf_PERM_Condition;
 	information = DIA_Wolf_PERM_Info;
 	permanent = TRUE;
-	description = "Ну, как? Не нашел еще работы?";
+	description = "And? Found a new task yet?";
 };
 
 
@@ -270,8 +270,8 @@ func int DIA_Wolf_PERM_Condition()
 
 func void DIA_Wolf_PERM_Info()
 {
-	AI_Output(other,self,"DIA_Wolf_PERM_15_00");	//Ну, как? Не нашел еще работы?
-	AI_Output(self,other,"DIA_Wolf_PERM_08_01");	//Пока нет. Дай мне знать, если подвернется какая-нибудь работа для меня.
+	AI_Output(other,self,"DIA_Wolf_PERM_15_00");	//And? Found a new task yet?
+	AI_Output(self,other,"DIA_Wolf_PERM_08_01");	//Not so far. Let me know if you have a job for me.
 };
 
 
@@ -281,7 +281,7 @@ instance DIA_Wolf_Stadt(C_Info)
 	nr = 10;
 	condition = DIA_Wolf_Stadt_Condition;
 	information = DIA_Wolf_Stadt_Info;
-	description = "А ты не пытался найти работу в городе?";
+	description = "Have you tried finding a job in town?";
 };
 
 
@@ -295,10 +295,10 @@ func int DIA_Wolf_Stadt_Condition()
 
 func void DIA_Wolf_Stadt_Info()
 {
-	AI_Output(other,self,"DIA_Wolf_Stadt_15_00");	//А ты не пытался найти работу в городе?
-	AI_Output(self,other,"DIA_Wolf_Stadt_08_01");	//В городе? (смеется) Да меня туда силком не затащишь.
-	AI_Output(self,other,"DIA_Wolf_Stadt_08_02");	//Или ты думаешь, что я стану работать солдатом ополчения? Я даже представить себя не могу в этой дурацкой униформе.
-	AI_Output(self,other,"DIA_Wolf_Stadt_08_03");	//И эта их одержимость повиновением. Нет, забудь об этом - хотя здесь, на ферме, и нечем заняться, но, по крайней мере, я могу делать что хочу.
+	AI_Output(other,self,"DIA_Wolf_Stadt_15_00");	//Have you tried finding a job in town?
+	AI_Output(self,other,"DIA_Wolf_Stadt_08_01");	//In the city? (laughs) Wild horses couldn't drag me there.
+	AI_Output(self,other,"DIA_Wolf_Stadt_08_02");	//Or do you think I would want to work there as a militia soldier? I can just imagine myself in that courtier's uniform.
+	AI_Output(self,other,"DIA_Wolf_Stadt_08_03");	//And then that obsession with obedience. Nah, forget it - there may not be anything to do here on the farm, but at least I can do what I want.
 };
 
 
@@ -311,7 +311,7 @@ instance DIA_Wolf_AboutCrawler(C_Info)
 	nr = 1;
 	condition = DIA_Wolf_AboutCrawler_Condition;
 	information = DIA_Wolf_AboutCrawler_Info;
-	description = "Я слышал, ты умеешь делать доспехи из панцирей краулеров?";
+	description = "I heard you know how to make armor from crawler plates?";
 };
 
 
@@ -325,19 +325,19 @@ func int DIA_Wolf_AboutCrawler_Condition()
 
 func void DIA_Wolf_AboutCrawler_Info()
 {
-	AI_Output(other,self,"DIA_Wolf_AboutCrawler_15_00");	//Я слышал, ты умеешь делать доспехи из панцирей краулеров?
-	AI_Output(self,other,"DIA_Wolf_AboutCrawler_08_01");	//Это правда. А от кого ты об этом узнал?
-	AI_Output(other,self,"DIA_Wolf_AboutCrawler_15_02");	//Мне сказал охотник Гестат.
-	AI_Output(other,self,"DIA_Wolf_AboutCrawler_15_03");	//Ты можешь сделать такие доспехи для меня?
-	AI_Output(self,other,"DIA_Wolf_AboutCrawler_08_04");	//Конечно. Принеси мне 10 панцирей краулеров, и я сделаю тебе доспехи.
-	AI_Output(other,self,"DIA_Wolf_AboutCrawler_15_05");	//Сколько ты хочешь за них?
-	AI_Output(self,other,"DIA_Wolf_AboutCrawler_08_06");	//Забудь об этом. Я сделаю их бесплатно. В память о старых временах.
+	AI_Output(other,self,"DIA_Wolf_AboutCrawler_15_00");	//I heard you know how to make armor from crawler plates?
+	AI_Output(self,other,"DIA_Wolf_AboutCrawler_08_01");	//That's right. Who did you hear that from?
+	AI_Output(other,self,"DIA_Wolf_AboutCrawler_15_02");	//A hunter by the name of Gestath told me.
+	AI_Output(other,self,"DIA_Wolf_AboutCrawler_15_03");	//Could you make me armor like that?
+	AI_Output(self,other,"DIA_Wolf_AboutCrawler_08_04");	//Sure. Bring me 10 crawler plates and I'll make you one.
+	AI_Output(other,self,"DIA_Wolf_AboutCrawler_15_05");	//How much do you want for it?
+	AI_Output(self,other,"DIA_Wolf_AboutCrawler_08_06");	//Forget it. I'll do it for nothing. For old times' sake.
 	MIS_Wolf_BringCrawlerPlates = LOG_RUNNING;
 	if(Kapitel < 4)
 	{
 		Log_CreateTopic(TOPIC_Wolf_BringCrawlerPlates,LOG_MISSION);
 		Log_SetTopicStatus(TOPIC_Wolf_BringCrawlerPlates,LOG_RUNNING);
-		B_LogEntry(TOPIC_Wolf_BringCrawlerPlates,"Вольф может сделать мне доспехи из 10 панцирей краулеров.");
+		B_LogEntry(TOPIC_Wolf_BringCrawlerPlates,"Wolf can make me an armor out of 10 crawler plates.");
 	};
 };
 
@@ -364,13 +364,13 @@ func int DIA_Wolf_TeachCrawlerPlates_Condition()
 
 func void DIA_Wolf_TeachCrawlerPlates_Info()
 {
-	AI_Output(other,self,"DIA_Wolf_TeachCrawlerPlates_15_00");	//Научи меня снимать панцири с краулеров!
+	AI_Output(other,self,"DIA_Wolf_TeachCrawlerPlates_15_00");	//Teach me how to take the plates off of crawlers!
 	if(B_TeachPlayerTalentTakeAnimalTrophy(self,other,TROPHY_CrawlerPlate))
 	{
-		AI_Output(self,other,"DIA_Wolf_TeachCrawlerPlates_08_01");	//Это просто. Верхняя часть панциря соединяется с туловищем только по краям. Просто берешь и отрезаешь его при помощи острого ножа.
-		AI_Output(self,other,"DIA_Wolf_TeachCrawlerPlates_08_02");	//Понятно?
-		AI_Output(other,self,"DIA_Wolf_TeachCrawlerPlates_15_03");	//Вроде бы просто.
-		AI_Output(self,other,"DIA_Wolf_TeachCrawlerPlates_08_04");	//Ну, я так и сказал.
+		AI_Output(self,other,"DIA_Wolf_TeachCrawlerPlates_08_01");	//It's easy. The back plates are only attached to the body along the edges. Just take a sharp blade and cut them out.
+		AI_Output(self,other,"DIA_Wolf_TeachCrawlerPlates_08_02");	//Got it?
+		AI_Output(other,self,"DIA_Wolf_TeachCrawlerPlates_15_03");	//Sounds easy.
+		AI_Output(self,other,"DIA_Wolf_TeachCrawlerPlates_08_04");	//That's what I'm saying.
 	};
 };
 
@@ -382,7 +382,7 @@ instance DIA_Wolf_BringPlates(C_Info)
 	condition = DIA_Wolf_BringPlates_Condition;
 	information = DIA_Wolf_BringPlates_Info;
 	permanent = TRUE;
-	description = "Я принес панцири краулеров для доспехов.";
+	description = "I've got the crawler plates for the armor.";
 };
 
 
@@ -399,8 +399,8 @@ func int DIA_Wolf_BringPlates_Condition()
 
 func void DIA_Wolf_BringPlates_Info()
 {
-	AI_Output(other,self,"DIA_Wolf_BringPlates_15_00");	//Я принес панцири краулеров для доспехов.
-	AI_Output(self,other,"DIA_Wolf_BringPlates_08_01");	//Хорошо! Давай их сюда.
+	AI_Output(other,self,"DIA_Wolf_BringPlates_15_00");	//I've got the crawler plates for the armor.
+	AI_Output(self,other,"DIA_Wolf_BringPlates_08_01");	//Good! Give them here.
 	B_GiveInvItems(other,self,ItAt_CrawlerPlate,10);
 	Wolf_Armor_Day = B_GetDayPlus();
 	MIS_Wolf_BringCrawlerPlates = LOG_SUCCESS;
@@ -415,7 +415,7 @@ instance DIA_Wolf_ArmorReady(C_Info)
 	condition = DIA_Wolf_ArmorReady_Condition;
 	information = DIA_Wolf_ArmorReady_Info;
 	permanent = TRUE;
-	description = "Как мои доспехи?";
+	description = "OK, where's the armor?";
 };
 
 
@@ -429,21 +429,21 @@ func int DIA_Wolf_ArmorReady_Condition()
 
 func void DIA_Wolf_ArmorReady_Info()
 {
-	AI_Output(other,self,"DIA_Wolf_ArmorReady_15_00");	//Как мои доспехи?
+	AI_Output(other,self,"DIA_Wolf_ArmorReady_15_00");	//OK, where's the armor?
 	if(Npc_HasItems(self,ItAt_CrawlerPlate) >= 10)
 	{
 		if(!C_DaysSinceEvent(Wolf_Armor_Day,1))
 		{
-			AI_Output(self,other,"DIA_Wolf_ArmorReady_08_01");	//Скоро они будут готовы. Заходи завтра.
+			AI_Output(self,other,"DIA_Wolf_ArmorReady_08_01");	//I'll put it together for you. Come back tomorrow.
 		}
 		else
 		{
 			Npc_RemoveInvItems(self,ItAt_CrawlerPlate,10);
-			AI_Output(self,other,"DIA_Wolf_ArmorReady_08_02");	//Я закончил их. Вот, держи.
+			AI_Output(self,other,"DIA_Wolf_ArmorReady_08_02");	//I finished it. Here it is.
 			B_GiveArmor(ITAR_DJG_Crawler);
-			AI_Output(self,other,"DIA_Wolf_ArmorReady_08_03");	//Получилось неплохо, мне кажется...
-			AI_Output(other,self,"DIA_Wolf_ArmorReady_15_04");	//Спасибо!
-			AI_Output(self,other,"DIA_Wolf_ArmorReady_08_05");	//Да ладно.
+			AI_Output(self,other,"DIA_Wolf_ArmorReady_08_03");	//Turned out really well, I think...
+			AI_Output(other,self,"DIA_Wolf_ArmorReady_15_04");	//Thank you!
+			AI_Output(self,other,"DIA_Wolf_ArmorReady_08_05");	//Don't mention it.
 			Player_GotCrawlerArmor = TRUE;
 			if(!Npc_IsDead(Bennet))
 			{
@@ -453,7 +453,7 @@ func void DIA_Wolf_ArmorReady_Info()
 	}
 	else
 	{
-		AI_Output(self,other,"DIA_Wolf_ArmorReady_08_06");	//Ты шутник. Сначала мне нужны панцири краулеров...
+		AI_Output(self,other,"DIA_Wolf_ArmorReady_08_06");	//You joker. I need the crawler plates first ...
 		MIS_Wolf_BringCrawlerPlates = LOG_RUNNING;
 	};
 };
@@ -469,7 +469,7 @@ instance DIA_Wolf_BENGAR(C_Info)
 	condition = DIA_Wolf_BENGAR_Condition;
 	information = DIA_Wolf_BENGAR_Info;
 	permanent = TRUE;
-	description = "Похоже, я нашел работу для тебя на ферме Бенгара.";
+	description = "I may have found a job for you on Bengar's farm.";
 };
 
 
@@ -483,39 +483,39 @@ func int DIA_Wolf_BENGAR_Condition()
 
 func void DIA_Wolf_BENGAR_Info()
 {
-	AI_Output(other,self,"DIA_Wolf_BENGAR_15_00");	//Похоже, я нашел работу для тебя на ферме Бенгара.
+	AI_Output(other,self,"DIA_Wolf_BENGAR_15_00");	//I may have found a job for you on Bengar's farm.
 	if(DIA_Wolf_BENGAR_oneTime == FALSE)
 	{
-		AI_Output(self,other,"DIA_Wolf_BENGAR_08_01");	//Выкладывай.
-		AI_Output(other,self,"DIA_Wolf_BENGAR_15_02");	//Проход в Долину Рудников начинается сразу за фермой Бенгара. Ему досаждают звери, просачивающиеся через Проход.
-		AI_Output(other,self,"DIA_Wolf_BENGAR_15_03");	//Нужно, чтобы кто-нибудь защищал ферму Бенгара.
-		AI_Output(self,other,"DIA_Wolf_BENGAR_08_04");	//Ну, хоть что-то. Я хотя бы буду далеко от этой фермы, и не буду смотреть как идиот на здешнюю кузницу.
+		AI_Output(self,other,"DIA_Wolf_BENGAR_08_01");	//Let's hear it.
+		AI_Output(other,self,"DIA_Wolf_BENGAR_15_02");	//The pass to the Valley of Mines comes out directly at Bengar's farm. He's got problems with all the beasts who squeeze themselves through the pass.
+		AI_Output(other,self,"DIA_Wolf_BENGAR_15_03");	//Someone needs to defend Bengar's farm.
+		AI_Output(self,other,"DIA_Wolf_BENGAR_08_04");	//That would be something. Then at least I'd be away from the farm here and wouldn't have to stare at the smithy.
 		DIA_Wolf_BENGAR_oneTime = TRUE;
 	};
 	if((other.guild == GIL_SLD) || (other.guild == GIL_DJG))
 	{
-		AI_Output(self,other,"DIA_Wolf_BENGAR_08_05");	//Я согласен. А так как ты один из нас, я не возьму много за эту работу. Дай мне 300 золотых, и я сразу же отправлюсь туда.
+		AI_Output(self,other,"DIA_Wolf_BENGAR_08_05");	//Agreed. And since you're one of us, I'll make you a fair price. Give me 300 gold coins and I'm on my way.
 		Wolf_BENGAR_geld = 300;
 	}
 	else
 	{
-		AI_Output(self,other,"DIA_Wolf_BENGAR_08_06");	//Хорошо. Это будет стоить 800 золотых.
-		AI_Output(other,self,"DIA_Wolf_BENGAR_15_07");	//Неслабая цена.
-		AI_Output(self,other,"DIA_Wolf_BENGAR_08_08");	//Да. Для одного из нас, я сделал бы это практически бесплатно. Но для тебя...
+		AI_Output(self,other,"DIA_Wolf_BENGAR_08_06");	//Good. That comes to 800 gold coins.
+		AI_Output(other,self,"DIA_Wolf_BENGAR_15_07");	//A hefty price.
+		AI_Output(self,other,"DIA_Wolf_BENGAR_08_08");	//Well. For one of us, I'd do it for almost nothing. But for you...
 		Wolf_BENGAR_geld = 800;
 	};
 	Info_ClearChoices(DIA_Wolf_BENGAR);
-	Info_AddChoice(DIA_Wolf_BENGAR,"Я подумаю над этим.",DIA_Wolf_BENGAR_nochnicht);
-	Info_AddChoice(DIA_Wolf_BENGAR,"Вот твое золото.",DIA_Wolf_BENGAR_geld);
+	Info_AddChoice(DIA_Wolf_BENGAR,"I'll think about it.",DIA_Wolf_BENGAR_nochnicht);
+	Info_AddChoice(DIA_Wolf_BENGAR,"Here's your gold.",DIA_Wolf_BENGAR_geld);
 };
 
 func void DIA_Wolf_BENGAR_geld()
 {
-	AI_Output(other,self,"DIA_Wolf_BENGAR_geld_15_00");	//Вот твое золото.
+	AI_Output(other,self,"DIA_Wolf_BENGAR_geld_15_00");	//Here's your gold.
 	if(B_GiveInvItems(other,self,ItMi_Gold,Wolf_BENGAR_geld))
 	{
-		AI_Output(self,other,"DIA_Wolf_BENGAR_geld_08_01");	//Хорошо. Я иду туда. Посмотрим, что там за звери.
-		AI_Output(self,other,"DIA_Wolf_BENGAR_geld_08_02");	//Увидимся позже.
+		AI_Output(self,other,"DIA_Wolf_BENGAR_geld_08_01");	//Good. I'm off, then, to see to those beasts. Let's see who else on this farm I can enlist.
+		AI_Output(self,other,"DIA_Wolf_BENGAR_geld_08_02");	//See you later.
 		MIS_BengarsHelpingSLD = LOG_SUCCESS;
 		B_GivePlayerXP(XP_BengarsHelpingSLD);
 		AI_StopProcessInfos(self);
@@ -529,15 +529,15 @@ func void DIA_Wolf_BENGAR_geld()
 	}
 	else
 	{
-		AI_Output(self,other,"DIA_Wolf_BENGAR_geld_08_03");	//Если бы у тебя были деньги, я уже был бы там.
+		AI_Output(self,other,"DIA_Wolf_BENGAR_geld_08_03");	//Well, if you had the money, I'd be on my way already.
 	};
 	Info_ClearChoices(DIA_Wolf_BENGAR);
 };
 
 func void DIA_Wolf_BENGAR_nochnicht()
 {
-	AI_Output(other,self,"DIA_Wolf_BENGAR_nochnicht_15_00");	//Я подумаю над этим.
-	AI_Output(self,other,"DIA_Wolf_BENGAR_nochnicht_08_01");	//Ладно, только не обмани меня.
+	AI_Output(other,self,"DIA_Wolf_BENGAR_nochnicht_15_00");	//I'll think about it.
+	AI_Output(self,other,"DIA_Wolf_BENGAR_nochnicht_08_01");	//Okay, but don't let me down.
 	Info_ClearChoices(DIA_Wolf_BENGAR);
 };
 
@@ -549,7 +549,7 @@ instance DIA_Wolf_PERMKAP3(C_Info)
 	condition = DIA_Wolf_PERMKAP3_Condition;
 	information = DIA_Wolf_PERMKAP3_Info;
 	permanent = TRUE;
-	description = "Все в порядке?";
+	description = "Everything all right?";
 };
 
 
@@ -566,8 +566,8 @@ func int DIA_Wolf_PERMKAP3_Condition()
 
 func void DIA_Wolf_PERMKAP3_Info()
 {
-	AI_Output(other,self,"DIA_Wolf_PERMKAP3_15_00");	//Все в порядке?
-	AI_Output(self,other,"DIA_Wolf_PERMKAP3_08_02");	//Конечно! Все спокойно.
+	AI_Output(other,self,"DIA_Wolf_PERMKAP3_15_00");	//Everything going well?
+	AI_Output(self,other,"DIA_Wolf_PERMKAP3_08_02");	//Sure! Everything's quiet.
 	AI_StopProcessInfos(self);
 };
 
@@ -600,7 +600,7 @@ func int DIA_Wolf_BENGARDEAD_Condition()
 
 func void DIA_Wolf_BENGARDEAD_Info()
 {
-	AI_Output(self,other,"DIA_Wolf_PERMKAP3_08_01");	//Мой работодатель мертв. Пусть земля ему будет пухом. Кстати, я всегда хотел иметь свою собственную ферму.
+	AI_Output(self,other,"DIA_Wolf_PERMKAP3_08_01");	//My employer is dead. Oh well. I always wanted to have my own farm.
 	AI_StopProcessInfos(self);
 	Npc_ExchangeRoutine(self,"BENGARDEAD");
 	Wolf_SaidNo = FALSE;
@@ -613,7 +613,7 @@ instance DIA_Wolf_SHIP(C_Info)
 	nr = 2;
 	condition = DIA_Wolf_SHIP_Condition;
 	information = DIA_Wolf_SHIP_Info;
-	description = "А ты не хочешь отправиться со мной в путешествие на корабле?";
+	description = "Would you like to get out of here on a ship?";
 };
 
 
@@ -627,15 +627,15 @@ func int DIA_Wolf_SHIP_Condition()
 
 func void DIA_Wolf_SHIP_Info()
 {
-	AI_Output(other,self,"DIA_Wolf_SHIP_15_00");	//А ты не хочешь отправиться со мной в путешествие на корабле?
+	AI_Output(other,self,"DIA_Wolf_SHIP_15_00");	//Would you fancy getting out of here on a ship?
 	if((MIS_BengarsHelpingSLD == LOG_SUCCESS) && !Npc_IsDead(Bengar))
 	{
-		AI_Output(self,other,"DIA_Wolf_SHIP_08_01");	//Нет. Теперь не хочу. Я нашел себе работу. Может быть, в другой раз.
+		AI_Output(self,other,"DIA_Wolf_SHIP_08_01");	//No. Not any more. I've found my task. Maybe another time.
 		Wolf_SaidNo = TRUE;
 	}
 	else
 	{
-		AI_Output(self,other,"DIA_Wolf_SHIP_08_02");	//Да, конечно. Нужно сваливать отсюда. Ты не пожалеешь об этом. Я помогу тебе защитить корабль. Куда мы направляемся?
+		AI_Output(self,other,"DIA_Wolf_SHIP_08_02");	//Yeah, sure. Let's get out of here. I could be a big help to you defending your ship. Where are we going?
 		B_LogEntry(TOPIC_Crew,"Вольфу надоел этот остров, и он готов на все, чтобы убраться отсюда. Он хороший боец.");
 	};
 };
@@ -648,7 +648,7 @@ instance DIA_Wolf_KnowWhereEnemy(C_Info)
 	condition = DIA_Wolf_KnowWhereEnemy_Condition;
 	information = DIA_Wolf_KnowWhereEnemy_Info;
 	permanent = TRUE;
-	description = "Я направляюсь на остров недалеко отсюда.";
+	description = "I'm headed for an island not far from this one.";
 };
 
 
@@ -662,36 +662,36 @@ func int DIA_Wolf_KnowWhereEnemy_Condition()
 
 func void DIA_Wolf_KnowWhereEnemy_Info()
 {
-	AI_Output(other,self,"DIA_Wolf_KnowWhereEnemy_15_00");	//Я направляюсь на остров недалеко отсюда.
-	AI_Output(self,other,"DIA_Wolf_KnowWhereEnemy_08_01");	//И чего мы тогда ждем? Пока мы будем в море, я могу обучить тебя стрельбе из лука и арбалета.
+	AI_Output(other,self,"DIA_Wolf_KnowWhereEnemy_15_00");	//I'm headed for an island not far from this one.
+	AI_Output(self,other,"DIA_Wolf_KnowWhereEnemy_08_01");	//Yeah, what are we waiting for? I could teach you archery and crossbow shooting while we're at sea.
 	if(Crewmember_Count >= Max_Crew)
 	{
-		AI_Output(other,self,"DIA_Wolf_KnowWhereEnemy_15_02");	//Я вспомнил, что у меня уже достаточно людей.
-		AI_Output(self,other,"DIA_Wolf_KnowWhereEnemy_08_03");	//(зло) Так вот как ты поступаешь. Сначала зовешь меня с собой, а потом даешь от ворот поворот, да?
-		AI_Output(self,other,"DIA_Wolf_KnowWhereEnemy_08_04");	//Да пошел ты. Чтоб твое корыто потонуло.
+		AI_Output(other,self,"DIA_Wolf_KnowWhereEnemy_15_02");	//I just remembered that I've actually got enough people already.
+		AI_Output(self,other,"DIA_Wolf_KnowWhereEnemy_08_03");	//(angry) So THAT'S the way it is. First you wave a red flag at me and then nothing comes of it, eh?
+		AI_Output(self,other,"DIA_Wolf_KnowWhereEnemy_08_04");	//Screw you. I hope your tub sinks.
 		AI_StopProcessInfos(self);
 	}
 	else
 	{
 		Info_ClearChoices(DIA_Wolf_KnowWhereEnemy);
-		Info_AddChoice(DIA_Wolf_KnowWhereEnemy,"Я еще немного подумаю.",DIA_Wolf_KnowWhereEnemy_No);
-		Info_AddChoice(DIA_Wolf_KnowWhereEnemy,"Добро пожаловать на борт!",DIA_Wolf_KnowWhereEnemy_Yes);
+		Info_AddChoice(DIA_Wolf_KnowWhereEnemy,"I'm going to think about it a little longer.",DIA_Wolf_KnowWhereEnemy_No);
+		Info_AddChoice(DIA_Wolf_KnowWhereEnemy,"Welcome aboard!",DIA_Wolf_KnowWhereEnemy_Yes);
 	};
 };
 
 func void DIA_Wolf_KnowWhereEnemy_Yes()
 {
-	AI_Output(other,self,"DIA_Wolf_KnowWhereEnemy_Yes_15_00");	//Добро пожаловать на борт!
-	AI_Output(other,self,"DIA_Wolf_KnowWhereEnemy_Yes_15_01");	//Приходи в гавань. Мы скоро отправляемся.
-	AI_Output(self,other,"DIA_Wolf_KnowWhereEnemy_Yes_08_02");	//Можешь считать, что я уже там.
+	AI_Output(other,self,"DIA_Wolf_KnowWhereEnemy_Yes_15_00");	//Welcome aboard!
+	AI_Output(other,self,"DIA_Wolf_KnowWhereEnemy_Yes_15_01");	//Come down to the harbor. We're leaving soon.
+	AI_Output(self,other,"DIA_Wolf_KnowWhereEnemy_Yes_08_02");	//I'm on my way.
 	MIS_BengarsHelpingSLD = LOG_OBSOLETE;
 	B_JoinShip(self);
 };
 
 func void DIA_Wolf_KnowWhereEnemy_No()
 {
-	AI_Output(other,self,"DIA_Wolf_KnowWhereEnemy_No_15_00");	//Я еще немного подумаю.
-	AI_Output(self,other,"DIA_Wolf_KnowWhereEnemy_No_08_01");	//По-моему, ты просто болтун. Я не верю ни одному твоему слову. Проваливай.
+	AI_Output(other,self,"DIA_Wolf_KnowWhereEnemy_No_15_00");	//I'm going to think about it a little longer.
+	AI_Output(self,other,"DIA_Wolf_KnowWhereEnemy_No_08_01");	//Oh, you know what, I think you're just a braggart. I don't believe a word of it. Take a hike.
 	Wolf_IsOnBoard = LOG_OBSOLETE;
 	AI_StopProcessInfos(self);
 };
@@ -704,7 +704,7 @@ instance DIA_Wolf_LeaveMyShip(C_Info)
 	condition = DIA_Wolf_LeaveMyShip_Condition;
 	information = DIA_Wolf_LeaveMyShip_Info;
 	permanent = TRUE;
-	description = "Я решил, что ты мне не нужен.";
+	description = "I can't use you after all.";
 };
 
 
@@ -718,8 +718,8 @@ func int DIA_Wolf_LeaveMyShip_Condition()
 
 func void DIA_Wolf_LeaveMyShip_Info()
 {
-	AI_Output(other,self,"DIA_Wolf_LeaveMyShip_15_00");	//Я решил, что ты мне не нужен.
-	AI_Output(self,other,"DIA_Wolf_LeaveMyShip_08_01");	//Сначала ты вселяешь в меня надежду, а потом даешь от ворот поворот. Ты еще пожалеешь об этом!
+	AI_Output(other,self,"DIA_Wolf_LeaveMyShip_15_00");	//I can't use you after all.
+	AI_Output(self,other,"DIA_Wolf_LeaveMyShip_08_01");	//First you give me hope and then a rejection like that. You bastard, I'll pay you back for that.
 	Wolf_IsOnBoard = LOG_FAILED;
 	Crewmember_Count -= 1;
 	self.flags = 0;
@@ -736,7 +736,7 @@ instance DIA_Wolf_SHIPOFF(C_Info)
 	condition = DIA_Wolf_SHIPOFF_Condition;
 	information = DIA_Wolf_SHIPOFF_Info;
 	permanent = TRUE;
-	description = "Послушай...";
+	description = "Listen.";
 };
 
 
@@ -750,8 +750,8 @@ func int DIA_Wolf_SHIPOFF_Condition()
 
 func void DIA_Wolf_SHIPOFF_Info()
 {
-	AI_Output(other,self,"DIA_Wolf_SHIPOFF_15_00");	//Послушай...
-	AI_Output(self,other,"DIA_Wolf_SHIPOFF_08_01");	//Проваливай, ублюдок.
+	AI_Output(other,self,"DIA_Wolf_SHIPOFF_15_00");	//Listen.
+	AI_Output(self,other,"DIA_Wolf_SHIPOFF_08_01");	//Piss off, you bastard.
 	AI_StopProcessInfos(self);
 	B_Attack(self,other,AR_NONE,1);
 };

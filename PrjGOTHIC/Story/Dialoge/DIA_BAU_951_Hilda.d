@@ -47,12 +47,12 @@ func void DIA_Hilda_Hallo_Info()
 {
 	if(other.guild == GIL_NONE)
 	{
-		AI_Output(self,other,"DIA_Hilda_Hallo_17_00");	//Эй, тебя сюда звали? Немедленно убирайся из моего дома. Здесь не подают милостыню.
+		AI_Output(self,other,"DIA_Hilda_Hallo_17_00");	//Hey, who invited you? Get out of the house right now. There's no alms to be had here.
 		AI_StopProcessInfos(self);
 	}
 	else
 	{
-		AI_Output(self,other,"DIA_Hilda_Hallo_17_01");	//Да, что еще?
+		AI_Output(self,other,"DIA_Hilda_Hallo_17_01");	//Yes, what is it?
 	};
 };
 
@@ -66,7 +66,7 @@ instance DIA_Hilda_WasZuEssen(C_Info)
 	condition = DIA_Hilda_WasZuEssen_Condition;
 	information = DIA_Hilda_WasZuEssen_Info;
 	permanent = TRUE;
-	description = "Ты дашь мне что-нибудь поесть?";
+	description = "Can you give me something to eat?";
 };
 
 
@@ -80,7 +80,7 @@ func int DIA_Hilda_WasZuEssen_Condition()
 
 func void DIA_Hilda_WasZuEssen_Info()
 {
-	AI_Output(other,self,"DIA_Hilda_WasZuEssen_15_00");	//Ты дашь мне что-нибудь поесть?
+	AI_Output(other,self,"DIA_Hilda_WasZuEssen_15_00");	//Can you give me something to eat?
 	if(other.guild == GIL_NONE)
 	{
 		if(MIS_Lobart_Rueben == LOG_SUCCESS)
@@ -89,7 +89,7 @@ func void DIA_Hilda_WasZuEssen_Info()
 			{
 				if(Hilda_FirstStewGiven == FALSE)
 				{
-					AI_Output(self,other,"DIA_Hilda_WasZuEssen_17_02");	//За добавкой можешь зайти завтра.
+					AI_Output(self,other,"DIA_Hilda_WasZuEssen_17_02");	//You can come back for more tomorrow.
 					B_GiveInvItems(self,other,ItFo_Stew,1);
 					Hilda_Stew_Day = Wld_GetDay();
 					Hilda_FirstStewGiven = TRUE;
@@ -99,28 +99,28 @@ func void DIA_Hilda_WasZuEssen_Info()
 				else if(Hilda_Stew_Day != Wld_GetDay())
 				{
 					B_GiveInvItems(self,other,ItFo_Stew,1);
-					AI_Output(self,other,"DIA_Hilda_WasZuEssen_17_01");	//Вот, возьми. Ты хороший парень.
+					AI_Output(self,other,"DIA_Hilda_WasZuEssen_17_01");	//Here, take this. You're a good lad.
 					Hilda_Stew_Day = Wld_GetDay();
 				}
 				else
 				{
-					AI_Output(self,other,"DIA_Hilda_WasZuEssen_17_03");	//Ты сегодня уже получил свою порцию! Заходи попозже.
+					AI_Output(self,other,"DIA_Hilda_WasZuEssen_17_03");	//You've had your portion for today! Come back later.
 				};
 			}
 			else
 			{
-				AI_Output(self,other,"DIA_Hilda_WasZuEssen_17_04");	//Мы не собираемся кормить здесь всяких лодырей. Убирайся!
+				AI_Output(self,other,"DIA_Hilda_WasZuEssen_17_04");	//We don't feed idlers here. Go away!
 				AI_StopProcessInfos(self);
 			};
 		}
 		else
 		{
-			AI_Output(self,other,"DIA_Hilda_WasZuEssen_17_05");	//Я кормлю только тех, кто работает здесь!
+			AI_Output(self,other,"DIA_Hilda_WasZuEssen_17_05");	//Only those who work here get something to eat!
 		};
 	}
 	else
 	{
-		AI_Output(self,other,"DIA_Hilda_WasZuEssen_17_06");	//Я уверена, у тебя достаточно денег, чтобы купить себе еды в городе.
+		AI_Output(self,other,"DIA_Hilda_WasZuEssen_17_06");	//I'm sure you have enough money to buy yourself something in town.
 	};
 };
 
@@ -132,7 +132,7 @@ instance DIA_Hilda_BringBeet(C_Info)
 	condition = DIA_Hilda_BringBeet_Condition;
 	information = DIA_Hilda_BringBeet_Info;
 	permanent = TRUE;
-	description = "Я принес тебе репу...";
+	description = "I've got a few turnips here for you...";
 };
 
 
@@ -149,12 +149,12 @@ func int DIA_Hilda_BringBeet_Condition()
 
 func void DIA_Hilda_BringBeet_Info()
 {
-	AI_Output(other,self,"DIA_Hilda_BringBeet_15_00");	//Я принес тебе репу...
+	AI_Output(other,self,"DIA_Hilda_BringBeet_15_00");	//I've got a few turnips here for you...
 	if(B_GiveInvItems(other,self,ItPl_Beet,20))
 	{
-		AI_Output(self,other,"DIA_Hilda_BringBeet_17_01");	//Отлично! (смеется) Этого должно хватить, чтобы накормить наших работников до отвала!
-		AI_Output(self,other,"DIA_Hilda_BringBeet_17_02");	//Раз уж ты все равно здесь... Я видела, как мимо прошел странствующий торговец. Это было несколько минут назад.
-		AI_Output(self,other,"DIA_Hilda_BringBeet_17_03");	//Я думаю, он где-нибудь остановился по пути в город. Сходи к нему. Может у него найдется сковородка для меня.
+		AI_Output(self,other,"DIA_Hilda_BringBeet_17_01");	//Great! (laughs) That should be enough to fatten those guys up!
+		AI_Output(self,other,"DIA_Hilda_BringBeet_17_02");	//Since you're here anyway - I saw a traveling trader pass by here a few minutes ago.
+		AI_Output(self,other,"DIA_Hilda_BringBeet_17_03");	//I think he stopped on his way to town. Go to him and see whether he's got a decent frying pan for me.
 		MIS_Lobart_RuebenToHilda = LOG_SUCCESS;
 		B_GivePlayerXP(XP_Ambient);
 	}
@@ -162,13 +162,13 @@ func void DIA_Hilda_BringBeet_Info()
 	{
 		if(other.guild == GIL_NONE)
 		{
-			AI_Output(self,other,"DIA_Hilda_BringBeet_17_04");	//Что?! Это все?
+			AI_Output(self,other,"DIA_Hilda_BringBeet_17_04");	//What?! Is that supposed to be all?
 		}
 		else
 		{
-			AI_Output(self,other,"DIA_Hilda_BringBeet_17_05");	//Этого недостаточно.
+			AI_Output(self,other,"DIA_Hilda_BringBeet_17_05");	//It's not enough.
 		};
-		AI_Output(self,other,"DIA_Hilda_BringBeet_17_06");	//Иди в поле и собери еще. Мои люди голодны!
+		AI_Output(self,other,"DIA_Hilda_BringBeet_17_06");	//Go out to the field and get more, the men are hungry!
 		AI_StopProcessInfos(self);
 	};
 };
@@ -180,7 +180,7 @@ instance DIA_Hilda_Einkaufen(C_Info)
 	nr = 2;
 	condition = DIA_Hilda_Einkaufen_Condition;
 	information = DIA_Hilda_Einkaufen_Info;
-	description = "Дай мне золота, и я схожу к этому торговцу для тебя...";
+	description = "Give me the gold, and I'll go see the merchant for you...";
 };
 
 
@@ -194,10 +194,10 @@ func int DIA_Hilda_Einkaufen_Condition()
 
 func void DIA_Hilda_Einkaufen_Info()
 {
-	AI_Output(other,self,"DIA_Hilda_Einkaufen_15_00");	//Дай мне золота, и я схожу к этому торговцу для тебя...
+	AI_Output(other,self,"DIA_Hilda_Einkaufen_15_00");	//Give me the gold, and I'll go see the merchant for you...
 	if(other.guild == GIL_NONE)
 	{
-		AI_Output(self,other,"DIA_Hilda_Einkaufen_17_01");	//А тебе можно доверять? Только попробуй потратить эти деньги на выпивку, слышишь?!
+		AI_Output(self,other,"DIA_Hilda_Einkaufen_17_01");	//Are you saying I can trust you? Just don't spend the money on booze, do you hear?!
 	}
 	else
 	{
@@ -208,7 +208,7 @@ func void DIA_Hilda_Einkaufen_Info()
 	MIS_Hilda_PfanneKaufen_Day = B_GetDayPlus();
 	Log_CreateTopic(TOPIC_Hilda,LOG_MISSION);
 	Log_SetTopicStatus(TOPIC_Hilda,LOG_RUNNING);
-	B_LogEntry(TOPIC_Hilda,"Хильда, жена фермера Лобарта, хочет, чтобы я купил для нее у странствующего торговца сковороду.");
+	B_LogEntry(TOPIC_Hilda,"Hilda, Farmer Lobart's wife, wants me to get a pan from the traveling trader for her.");
 };
 
 
@@ -218,7 +218,7 @@ instance DIA_Hilda_PfanneGeholt(C_Info)
 	nr = 2;
 	condition = DIA_Hilda_PfanneGeholt_Condition;
 	information = DIA_Hilda_PfanneGeholt_Info;
-	description = "Вот твоя сковородка.";
+	description = "Here's your frying pan.";
 };
 
 
@@ -235,11 +235,11 @@ func int DIA_Hilda_PfanneGeholt_Condition()
 
 func void DIA_Hilda_PfanneGeholt_Info()
 {
-	AI_Output(other,self,"DIA_Hilda_PfanneGeholt_15_00");	//Вот твоя сковородка.
+	AI_Output(other,self,"DIA_Hilda_PfanneGeholt_15_00");	//Here's your frying pan.
 	B_GiveInvItems(other,self,ItMi_Pan,1);
 	if(Wld_IsTime(8,0,21,55) && (Npc_GetDistToWP(self,"NW_FARM1_INHOUSE_02") < 500))
 	{
-		AI_Output(self,other,"DIA_Hilda_PfanneGeholt_17_01");	//Отлично. Посмотрим, хорошая ли она...
+		AI_Output(self,other,"DIA_Hilda_PfanneGeholt_17_01");	//Fine. Let's see, then, whether it's any good...
 	}
 	else
 	{
@@ -273,17 +273,17 @@ func void DIA_Hilda_PfanneTooLate_Info()
 {
 	if(other.guild == GIL_NONE)
 	{
-		AI_Output(self,other,"DIA_Hilda_PfanneTooLate_17_00");	//У тебя еще хватает наглости появляться здесь? Что ты сделал с моими деньгами, ты, бездельник?!
+		AI_Output(self,other,"DIA_Hilda_PfanneTooLate_17_00");	//You still dare come back here? What have you done with my money, you good-for-nothing?!
 	}
 	else
 	{
-		AI_Output(self,other,"DIA_Hilda_PfanneTooLate_17_01");	//Где ты шлялся все это время? И где мои деньги, что я дала тебе на сковороду?
+		AI_Output(self,other,"DIA_Hilda_PfanneTooLate_17_01");	//You've had enough time now. Where's the money I gave you for the pan?
 	};
 	if(Npc_HasItems(other,ItMi_Pan))
 	{
-		AI_Output(other,self,"DIA_Hilda_PfanneTooLate_15_02");	//Извини, я немного подзадержался. Вот твоя сковородка!
+		AI_Output(other,self,"DIA_Hilda_PfanneTooLate_15_02");	//Sorry, it took me a while. Here's your frying pan!
 		B_GiveInvItems(other,self,ItMi_Pan,1);
-		AI_Output(self,other,"DIA_Hilda_PfanneTooLate_17_03");	//Ах-х, давай же ее сюда! Ну и нахал же ты - просто невероятно!
+		AI_Output(self,other,"DIA_Hilda_PfanneTooLate_17_03");	//Arrh, give the thing here, then. The very nerve - unbelievable!
 		MIS_Hilda_PfanneKaufen = LOG_SUCCESS;
 		B_GivePlayerXP(XP_HildaHolPfanne / 2);
 		AI_StopProcessInfos(self);
@@ -292,14 +292,14 @@ func void DIA_Hilda_PfanneTooLate_Info()
 	{
 		if(Npc_HasItems(other,ItMi_Gold) >= 20)
 		{
-			AI_Output(self,other,"DIA_Hilda_PfanneTooLate_17_04");	//Ах! Они все еще у тебя! Давай их назад. Живее!
+			AI_Output(self,other,"DIA_Hilda_PfanneTooLate_17_04");	//Ah! You've still got it! Give it back to me. Now.
 			B_GiveInvItems(other,self,ItMi_Gold,20);
-			AI_Output(self,other,"DIA_Hilda_PfanneTooLate_17_05");	//Ну и нахал же ты - просто невероятно!
+			AI_Output(self,other,"DIA_Hilda_PfanneTooLate_17_05");	//The very nerve - unbelievable!
 		}
 		else
 		{
-			AI_Output(self,other,"DIA_Hilda_PfanneTooLate_17_06");	//У тебя нет денег?! Я дала тебе 20 золотых!
-			AI_Output(self,other,"DIA_Hilda_PfanneTooLate_17_07");	//Прочь с глаз моих, грязный вор!
+			AI_Output(self,other,"DIA_Hilda_PfanneTooLate_17_06");	//You don't have it any more! I gave you 20 gold pieces!
+			AI_Output(self,other,"DIA_Hilda_PfanneTooLate_17_07");	//Get out of my sight, you filthy thief!
 			B_MemorizePlayerCrime(self,other,CRIME_THEFT);
 		};
 		MIS_Hilda_PfanneKaufen = LOG_FAILED;
@@ -318,7 +318,7 @@ instance DIA_Hilda_KRANK(C_Info)
 	condition = DIA_Hilda_KRANK_Condition;
 	information = DIA_Hilda_KRANK_Info;
 	permanent = TRUE;
-	description = "Как ты себя чувствуешь?";
+	description = "Aren't you feeling well?";
 };
 
 
@@ -332,35 +332,35 @@ func int DIA_Hilda_KRANK_Condition()
 
 func void DIA_Hilda_KRANK_Info()
 {
-	AI_Output(other,self,"DIA_Hilda_KRANK_15_00");	//Как ты себя чувствуешь?
-	AI_Output(self,other,"DIA_Hilda_KRANK_17_01");	//Отвратительно. У меня опять эта жуткая лихорадка.
-	AI_Output(self,other,"DIA_Hilda_KRANK_17_02");	//Мне бы нужно сходить к городскому лекарю, но я слишком слаба для этого.
+	AI_Output(other,self,"DIA_Hilda_KRANK_15_00");	//Aren't you feeling well?
+	AI_Output(self,other,"DIA_Hilda_KRANK_17_01");	//No, not at all. I've got this awful fever again.
+	AI_Output(self,other,"DIA_Hilda_KRANK_17_02");	//I should really go and see the town healer, but I'm too weak for that.
 	if(DIA_Hilda_KRANK_OnTime == FALSE)
 	{
 		Info_ClearChoices(DIA_Hilda_KRANK);
-		Info_AddChoice(DIA_Hilda_KRANK,"Поправляйся. А мне нужно идти.",DIA_Hilda_KRANK_besserung);
-		Info_AddChoice(DIA_Hilda_KRANK,"Могу я чем-нибудь помочь?",DIA_Hilda_KRANK_helfen);
+		Info_AddChoice(DIA_Hilda_KRANK,"Get well soon. I've got to go.",DIA_Hilda_KRANK_besserung);
+		Info_AddChoice(DIA_Hilda_KRANK,"Can I help?",DIA_Hilda_KRANK_helfen);
 		DIA_Hilda_KRANK_OnTime = TRUE;
 	};
 };
 
 func void DIA_Hilda_KRANK_besserung()
 {
-	AI_Output(other,self,"DIA_Hilda_KRANK_besserung_15_00");	//Поправляйся. А мне нужно идти.
-	AI_Output(self,other,"DIA_Hilda_KRANK_besserung_17_01");	//Остается надеяться, что вскоре мне станет лучше.
+	AI_Output(other,self,"DIA_Hilda_KRANK_besserung_15_00");	//Get well soon. I've got to go.
+	AI_Output(self,other,"DIA_Hilda_KRANK_besserung_17_01");	//Let's hope that times will be better soon.
 	AI_StopProcessInfos(self);
 };
 
 func void DIA_Hilda_KRANK_helfen()
 {
-	AI_Output(other,self,"DIA_Hilda_KRANK_helfen_15_00");	//Могу я чем-нибудь помочь?
-	AI_Output(self,other,"DIA_Hilda_KRANK_helfen_17_01");	//Было бы великолепно, если бы ты мог сходить к Ватрасу и принести мне лекарство от него.
-	AI_Output(self,other,"DIA_Hilda_KRANK_helfen_17_02");	//Он знает, что мне нужно! Самой мне не дойти.
+	AI_Output(other,self,"DIA_Hilda_KRANK_helfen_15_00");	//Can I help?
+	AI_Output(self,other,"DIA_Hilda_KRANK_helfen_17_01");	//It would be wonderful if you could go to Vatras and get me my medicine.
+	AI_Output(self,other,"DIA_Hilda_KRANK_helfen_17_02");	//He'll know what is to be done! I can't do it any more.
 	if(MIS_HealHilda == FALSE)
 	{
 		Log_CreateTopic(TOPIC_HealHilda,LOG_MISSION);
 		Log_SetTopicStatus(TOPIC_HealHilda,LOG_RUNNING);
-		B_LogEntry(TOPIC_HealHilda,"Жена Лобарта Хильда больна, но у Ватраса есть лекарство, которое может вылечить ее.");
+		B_LogEntry(TOPIC_HealHilda,"Lobart's wife Hilda is sick, but Vatras has something that can cure her.");
 		MIS_HealHilda = LOG_RUNNING;
 	};
 	AI_StopProcessInfos(self);
@@ -373,7 +373,7 @@ instance DIA_Hilda_HEILUNGBRINGEN(C_Info)
 	nr = 31;
 	condition = DIA_Hilda_HEILUNGBRINGEN_Condition;
 	information = DIA_Hilda_HEILUNGBRINGEN_Info;
-	description = "Я принес тебе лекарство.";
+	description = "I've got your medicine.";
 };
 
 
@@ -387,11 +387,11 @@ func int DIA_Hilda_HEILUNGBRINGEN_Condition()
 
 func void DIA_Hilda_HEILUNGBRINGEN_Info()
 {
-	AI_Output(other,self,"DIA_Hilda_HEILUNGBRINGEN_15_00");	//Я принес тебе лекарство.
+	AI_Output(other,self,"DIA_Hilda_HEILUNGBRINGEN_15_00");	//I've got your medicine.
 	B_GiveInvItems(other,self,ItPo_HealHilda_MIS,1);
-	AI_Output(self,other,"DIA_Hilda_HEILUNGBRINGEN_17_01");	//Ох. Если бы только таких людей, как ты, было побольше. Огромное спасибо.
+	AI_Output(self,other,"DIA_Hilda_HEILUNGBRINGEN_17_01");	//Really. Our society needs more people like you. Thank you so much.
 	B_UseItem(self,ItPo_HealHilda_MIS);
-	AI_Output(self,other,"DIA_Hilda_HEILUNGBRINGEN_17_02");	//Надеюсь, этих нескольких монет будет достаточно.
+	AI_Output(self,other,"DIA_Hilda_HEILUNGBRINGEN_17_02");	//I hope that these few coins are enough.
 	CreateInvItems(self,ItMi_Gold,50);
 	B_GiveInvItems(self,other,ItMi_Gold,50);
 	MIS_HealHilda = LOG_SUCCESS;
@@ -407,7 +407,7 @@ instance DIA_Hilda_DISTURB(C_Info)
 	condition = DIA_Hilda_DISTURB_Condition;
 	information = DIA_Hilda_DISTURB_Info;
 	permanent = TRUE;
-	description = "Как твое здоровье?";
+	description = "How are you?";
 };
 
 
@@ -421,14 +421,14 @@ func int DIA_Hilda_DISTURB_Condition()
 
 func void DIA_Hilda_DISTURB_Info()
 {
-	AI_Output(other,self,"DIA_Hilda_DISTURB_15_00");	//Как твое здоровье?
+	AI_Output(other,self,"DIA_Hilda_DISTURB_15_00");	//How are you?
 	if(MIS_HealHilda == LOG_SUCCESS)
 	{
-		AI_Output(self,other,"DIA_Hilda_DISTURB_17_01");	//Уже лучше, спасибо тебе.
+		AI_Output(self,other,"DIA_Hilda_DISTURB_17_01");	//A little better already, thanks to you.
 	}
 	else
 	{
-		AI_Output(self,other,"DIA_Hilda_DISTURB_17_02");	//Все еще плохо.
+		AI_Output(self,other,"DIA_Hilda_DISTURB_17_02");	//Not that great.
 	};
 };
 

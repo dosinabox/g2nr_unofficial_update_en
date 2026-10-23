@@ -30,7 +30,7 @@ func int DIA_Addon_Snaf_Hi_Condition()
 
 func void DIA_Addon_Snaf_Hi_Info()
 {
-	AI_Output(self,other,"DIA_Addon_Snaf_Hi_01_00");	//Хочешь жрать или болтать?
+	AI_Output(self,other,"DIA_Addon_Snaf_Hi_01_00");	//Do you want to eat or chatter? What'll it be?
 };
 
 
@@ -40,7 +40,7 @@ instance DIA_Addon_Snaf_Cook(C_Info)
 	nr = 2;
 	condition = DIA_Addon_Snaf_Cook_Condition;
 	information = DIA_Addon_Snaf_Cook_Info;
-	description = "А что у вас в меню, сэр?";
+	description = "What's on the menu?";
 };
 
 
@@ -51,41 +51,41 @@ func int DIA_Addon_Snaf_Cook_Condition()
 
 func void DIA_Addon_Snaf_Cook_Info()
 {
-	AI_Output(other,self,"DIA_Addon_Snaf_Cook_15_00");	//А что у вас в меню, сэр?
-	AI_Output(self,other,"DIA_Addon_Snaf_Cook_01_01");	//Советовал бы попробовать наше новое блюдо, умник. Оно называется 'Пламенная нарезка' в соусе 'Плавленые зубы'.
+	AI_Output(other,self,"DIA_Addon_Snaf_Cook_15_00");	//What's on the menu?
+	AI_Output(self,other,"DIA_Addon_Snaf_Cook_01_01");	//I want to try out a new dish - 'Fire strips in Hammer sauce'.
 	Info_ClearChoices(DIA_Addon_Snaf_Cook);
-	Info_AddChoice(DIA_Addon_Snaf_Cook,"Пламенная нарезка?",DIA_Addon_Snaf_Cook_FEUER);
-	Info_AddChoice(DIA_Addon_Snaf_Cook,"А что за соус такой - 'Плавленые зубы'?",DIA_Addon_Snaf_Cook_HAMMER);
+	Info_AddChoice(DIA_Addon_Snaf_Cook,"Fire strips?",DIA_Addon_Snaf_Cook_FEUER);
+	Info_AddChoice(DIA_Addon_Snaf_Cook,"Hammer sauce?",DIA_Addon_Snaf_Cook_HAMMER);
 };
 
 func void DIA_Addon_Snaf_Cook_FEUER()
 {
-	AI_Output(other,self,"DIA_Addon_Snaf_Cook_FEUER_15_00");	//Пламенная нарезка?
-	AI_Output(self,other,"DIA_Addon_Snaf_Cook_FEUER_01_01");	//Это хрустящее, слегка поджаренное мясо с маринованными корешками огненной травы.
-	AI_Output(self,other,"DIA_Addon_Snaf_Cook_FEUER_01_02");	//Но ты не волнуйся. Все ингредиенты уже в наличии.
+	AI_Output(other,self,"DIA_Addon_Snaf_Cook_FEUER_15_00");	//Fire strips?
+	AI_Output(self,other,"DIA_Addon_Snaf_Cook_FEUER_01_01");	//Crisp, delicately roasted meat, mixed with pickled fireweed.
+	AI_Output(self,other,"DIA_Addon_Snaf_Cook_FEUER_01_02");	//But don't worry - I already have the ingredients for that.
 };
 
 func void DIA_Addon_Snaf_Cook_HAMMER()
 {
-	AI_Output(other,self,"DIA_Addon_Snaf_Cook_HAMMER_15_00");	//А что за соус такой - 'Плавленые зубы'?
-	AI_Output(self,other,"DIA_Addon_Snaf_Cook_HAMMER_01_01");	//Соус, приготовленный из такого крепкого пойла, что зубы плавятся. Достал рецепт у парнишки по имени Лу.
-	AI_Output(self,other,"DIA_Addon_Snaf_Cook_HAMMER_01_02");	//Ты достаешь нужные ингредиенты, гонишь горилку на алхимических инструментах, и я тебе делаю соус. Ну как?
-	Info_AddChoice(DIA_Addon_Snaf_Cook,"Все, конечно, хорошо, но мне не до этого.",DIA_Addon_Snaf_Cook_NO);
-	Info_AddChoice(DIA_Addon_Snaf_Cook,"Собственно, почему бы и нет?",DIA_Addon_Snaf_Cook_YES);
+	AI_Output(other,self,"DIA_Addon_Snaf_Cook_HAMMER_15_00");	//Hammer sauce?
+	AI_Output(self,other,"DIA_Addon_Snaf_Cook_HAMMER_01_01");	//A sauce made from a hammer-hard booze. I have a recipe from a guy called Lou.
+	AI_Output(self,other,"DIA_Addon_Snaf_Cook_HAMMER_01_02");	//You get the ingredients and distill the booze up on the alchemist's bench, then I'll make a sauce out of it. What do you think?
+	Info_AddChoice(DIA_Addon_Snaf_Cook,"I don't have time for that.",DIA_Addon_Snaf_Cook_NO);
+	Info_AddChoice(DIA_Addon_Snaf_Cook,"Okay, I'll do it.",DIA_Addon_Snaf_Cook_YES);
 };
 
 func void DIA_Addon_Snaf_Cook_NO()
 {
-	AI_Output(other,self,"DIA_Addon_Snaf_Cook_HAMMER_NO_15_00");	//Все, конечно, хорошо, но мне не до этого.
-	AI_Output(self,other,"DIA_Addon_Snaf_Cook_HAMMER_NO_01_01");	//Ну, дело твое.
+	AI_Output(other,self,"DIA_Addon_Snaf_Cook_HAMMER_NO_15_00");	//I don't have time for that.
+	AI_Output(self,other,"DIA_Addon_Snaf_Cook_HAMMER_NO_01_01");	//Then forget it.
 	MIS_SnafHammer = LOG_OBSOLETE;
 	Info_ClearChoices(DIA_Addon_Snaf_Cook);
 };
 
 func void DIA_Addon_Snaf_Cook_YES()
 {
-	AI_Output(other,self,"DIA_Addon_Snaf_Cook_HAMMER_YES_15_00");	//Собственно, почему бы и нет?
-	AI_Output(self,other,"DIA_Addon_Snaf_Cook_HAMMER_YES_01_01");	//Отлично, вот рецепт.
+	AI_Output(other,self,"DIA_Addon_Snaf_Cook_HAMMER_YES_15_00");	//Okay, I'll do it.
+	AI_Output(self,other,"DIA_Addon_Snaf_Cook_HAMMER_YES_01_01");	//All right. Here's the recipe.
 	B_GiveInvItems(self,other,ItWr_Addon_Lou_Rezept,1);
 	MIS_SnafHammer = LOG_RUNNING;
 	Info_ClearChoices(DIA_Addon_Snaf_Cook);
@@ -101,7 +101,7 @@ instance DIA_Addon_Snaf_Booze(C_Info)
 	nr = 3;
 	condition = DIA_Addon_Snaf_Booze_Condition;
 	information = DIA_Addon_Snaf_Booze_Info;
-	description = "Вот твой самогон, приятель.";
+	description = "I distilled the booze.";
 };
 
 
@@ -119,10 +119,10 @@ func int DIA_Addon_Snaf_Booze_Condition()
 func void DIA_Addon_Snaf_Booze_Info()
 {
 	B_GiveInvItems(other,self,ItFo_Addon_LousHammer,1);
-	AI_Output(other,self,"DIA_Addon_Snaf_Booze_15_00");	//Вот твой самогон, приятель.
+	AI_Output(other,self,"DIA_Addon_Snaf_Booze_15_00");	//I distilled the booze.
 	if(Npc_GetDistToWP(self,"BL_INN_BAR_03") < 1000)
 	{
-		AI_Output(self,other,"DIA_Addon_Snaf_Booze_01_01");	//Прекрасно. Позволь мне приготовить соус.
+		AI_Output(self,other,"DIA_Addon_Snaf_Booze_01_01");	//Excellent, then I'll finish it.
 		AI_GotoWP(self,"BL_INN_BAR_03");
 		AI_UseMob(self,"CAULDRON",1);
 		AI_Wait(self,2);
@@ -131,8 +131,8 @@ func void DIA_Addon_Snaf_Booze_Info()
 		AI_GotoWP(self,"BL_INN_BAR_05");
 		AI_TurnToNPC(self,other);
 	};
-	AI_Output(self,other,"DIA_Addon_Snaf_Booze_01_02");	//Вот, готово. Можешь попробовать прямо сейчас. Силушки-то в ручонках прибавится, спору нет.
-	AI_Output(self,other,"DIA_Addon_Snaf_Booze_01_03");	//А еще, если тебе понадобится моя помощь... Теперь вся информация для тебя - бесплатно.
+	AI_Output(self,other,"DIA_Addon_Snaf_Booze_01_02");	//Here, you can try a portion right away. That'll put some strength in your arm.
+	AI_Output(self,other,"DIA_Addon_Snaf_Booze_01_03");	//Oh, and if I can help you again... For you, all information is for free from now on.
 	B_GiveInvItems(self,other,ItFo_Addon_FireStew,1);
 	MIS_SnafHammer = LOG_SUCCESS;
 	B_GivePlayerXP(XP_Addon_Loushammer);
@@ -145,7 +145,7 @@ instance DIA_Addon_Snaf_Attentat(C_Info)
 	nr = 4;
 	condition = DIA_Addon_Snaf_Attentat_Condition;
 	information = DIA_Addon_Snaf_Attentat_Info;
-	description = "Что ты знаешь о нападении?";
+	description = "What do you know about the attack?";
 };
 
 
@@ -159,35 +159,35 @@ func int DIA_Addon_Snaf_Attentat_Condition()
 
 func void DIA_Addon_Snaf_Attentat_Info()
 {
-	AI_Output(other,self,"DIA_Addon_Snaf_Attentat_15_00");	//Что ты знаешь о нападении?
-	AI_Output(self,other,"DIA_Addon_Snaf_Attentat_01_01");	//Ты говоришь про нападение на Эстебана?
-	AI_Output(self,other,"DIA_Addon_Snaf_Attentat_01_02");	//Ну, ты меня понимаешь, хозяин таверны слышит все, но не утверждает, что все, что он слышал - правда.
+	AI_Output(other,self,"DIA_Addon_Snaf_Attentat_15_00");	//What do you know about the attack?
+	AI_Output(self,other,"DIA_Addon_Snaf_Attentat_01_01");	//The thing with Esteban?
+	AI_Output(self,other,"DIA_Addon_Snaf_Attentat_01_02");	//You know how it is. The barkeeper hears everything, but never takes sides...
 	Info_ClearChoices(DIA_Addon_Snaf_Attentat);
-	Info_AddChoice(DIA_Addon_Snaf_Attentat,"Скажи хоть, к кому я могу с этим обратиться.",DIA_Addon_Snaf_Attentat_GoWhere);
-	Info_AddChoice(DIA_Addon_Snaf_Attentat,"А что ты бы сделал, будь ты на моем месте?",DIA_Addon_Snaf_Attentat_YouBeingMe);
-	Info_AddChoice(DIA_Addon_Snaf_Attentat,"Значит, все же тебе что-то известно?",DIA_Addon_Snaf_Attentat_Something);
+	Info_AddChoice(DIA_Addon_Snaf_Attentat,"At least tell me who I can go to.",DIA_Addon_Snaf_Attentat_GoWhere);
+	Info_AddChoice(DIA_Addon_Snaf_Attentat,"If you were in my place, what would you do?",DIA_Addon_Snaf_Attentat_YouBeingMe);
+	Info_AddChoice(DIA_Addon_Snaf_Attentat,"So do you know something?",DIA_Addon_Snaf_Attentat_Something);
 };
 
 func void DIA_Addon_Snaf_Attentat_Something()
 {
-	AI_Output(other,self,"DIA_Addon_Snaf_Attentat_Something_15_00");	//Значит, все же тебе что-то известно?
-	AI_Output(self,other,"DIA_Addon_Snaf_Attentat_Something_01_01");	//Ну, я этого не говорил.
+	AI_Output(other,self,"DIA_Addon_Snaf_Attentat_Something_15_00");	//So do you know something?
+	AI_Output(self,other,"DIA_Addon_Snaf_Attentat_Something_01_01");	//I didn't say THAT.
 };
 
 func void DIA_Addon_Snaf_Attentat_GoWhere()
 {
-	AI_Output(other,self,"DIA_Addon_Snaf_Attentat_GoWhere_15_00");	//Скажи хоть, к кому я могу с этим обратиться.
-	AI_Output(self,other,"DIA_Addon_Snaf_Attentat_GoWhere_01_01");	//Какое тебе до этого дело, друг? Брось ты все это.
+	AI_Output(other,self,"DIA_Addon_Snaf_Attentat_GoWhere_15_00");	//At least tell me who I can go to.
+	AI_Output(self,other,"DIA_Addon_Snaf_Attentat_GoWhere_01_01");	//Oh, man! Where's the difference? Forget that!
 };
 
 func void DIA_Addon_Snaf_Attentat_YouBeingMe()
 {
-	AI_Output(other,self,"DIA_Addon_Snaf_Attentat_YouBeingMe_15_00");	//А что ты бы сделал, будь ты на моем месте?
-	AI_Output(self,other,"DIA_Addon_Snaf_Attentat_YouBeingMe_01_01");	//Я бы задумался над тем, что я знаю о человеке, который стоял за нападением.
-	AI_Output(self,other,"DIA_Addon_Snaf_Attentat_YouBeingMe_01_02");	//Во-первых, вероятнее всего это разбойник, и это означает, что он здесь, в лагере.
-	AI_Output(self,other,"DIA_Addon_Snaf_Attentat_YouBeingMe_01_03");	//Во-вторых, он наверняка за тобой наблюдает.
-	AI_Output(self,other,"DIA_Addon_Snaf_Attentat_YouBeingMe_01_04");	//И в-третьих, пока он считает, что ты на стороне Эстебана, он ни за что не раскроет себя тебе.
-	AI_Output(self,other,"DIA_Addon_Snaf_Attentat_YouBeingMe_01_05");	//Самое время задать вопрос: каковы твои шансы найти этого человека?
+	AI_Output(other,self,"DIA_Addon_Snaf_Attentat_YouBeingMe_15_00");	//If you were in my place, what would you do?
+	AI_Output(self,other,"DIA_Addon_Snaf_Attentat_YouBeingMe_01_01");	//I would think about what I know about the guy behind it.
+	AI_Output(self,other,"DIA_Addon_Snaf_Attentat_YouBeingMe_01_02");	//First, it was probably one of the bandits, that means he is here in the camp.
+	AI_Output(self,other,"DIA_Addon_Snaf_Attentat_YouBeingMe_01_03");	//Second, that he's here in the camp means that he is watching you.
+	AI_Output(self,other,"DIA_Addon_Snaf_Attentat_YouBeingMe_01_04");	//Third, as long as he thinks that you're on Esteban's side, he'll never reveal himself to you.
+	AI_Output(self,other,"DIA_Addon_Snaf_Attentat_YouBeingMe_01_05");	//So the INTERESTING question is: what are your chances of finding your man?
 	Info_ClearChoices(DIA_Addon_Snaf_Attentat);
 };
 
@@ -199,7 +199,7 @@ instance DIA_Addon_Snaf_Abrechnung(C_Info)
 	condition = DIA_Addon_Snaf_Abrechnung_Condition;
 	information = DIA_Addon_Snaf_Abrechnung_Info;
 	permanent = TRUE;
-	description = "Ну и каковы же?";
+	description = "What are my chances of finding my man?";
 };
 
 
@@ -213,12 +213,12 @@ func int DIA_Addon_Snaf_Abrechnung_Condition()
 
 func void DIA_Addon_Snaf_Abrechnung_Info()
 {
-	AI_Output(other,self,"DIA_Addon_Snaf_Abrechnung_15_00");	//Ну и каковы же?
-	AI_Output(self,other,"DIA_Addon_Snaf_Abrechnung_01_01");	//Хм...
+	AI_Output(other,self,"DIA_Addon_Snaf_Abrechnung_15_00");	//What are my chances of finding my man?
+	AI_Output(self,other,"DIA_Addon_Snaf_Abrechnung_01_01");	//Hmmm...
 	if((MIS_Senyan_Erpressung == LOG_RUNNING) && !Npc_IsDead(Senyan))
 	{
-		AI_Output(self,other,"DIA_Addon_Snaf_Abrechnung_01_02");	//Невысоки, я бы сказал. Некоторые уже заметили, что у тебя общие дела с Сеньяном.
-		AI_Output(self,other,"DIA_Addon_Snaf_Abrechnung_01_03");	//Тебе нужно срочно исправить это и порвать с ним, иначе не видать тебе человека, что стоял за нападением.
+		AI_Output(self,other,"DIA_Addon_Snaf_Abrechnung_01_02");	//They're pretty dim. Some people have noticed that you're involved with Senyan.
+		AI_Output(self,other,"DIA_Addon_Snaf_Abrechnung_01_03");	//You'll have to break off your connection with him, otherwise you'll never have a chance of finding the one responsible for the attack.
 		if(Snaf_Tip_Senyan == FALSE)
 		{
 			B_LogEntry(TOPIC_Addon_Senyan,"Я должен порвать отношения с Сеньяном. Но нападать на него напрямую было бы глупо, поэтому я должен сначала с ним поговорить.");
@@ -227,36 +227,36 @@ func void DIA_Addon_Snaf_Abrechnung_Info()
 	}
 	else if(Npc_IsDead(Senyan))
 	{
-		AI_Output(self,other,"DIA_Addon_Snaf_Abrechnung_01_04");	//Ты прибил одного из парней Эстебана. Я полагаю, тот, кого ты ищешь, будет больше тебе доверять, когда ты его встретишь.
-		AI_Output(self,other,"DIA_Addon_Snaf_Abrechnung_01_05");	//Но он вряд ли так просто раскроется. Тебе нужно узнать больше.
+		AI_Output(self,other,"DIA_Addon_Snaf_Abrechnung_01_04");	//You bumped off one of Esteban's people. The man you're looking for will believe you are on his side.
+		AI_Output(self,other,"DIA_Addon_Snaf_Abrechnung_01_05");	//But he won't just reveal himself to you. You will have to find out more.
 	};
 	if(Finn_Petzt == TRUE)
 	{
-		AI_Output(self,other,"DIA_Addon_Snaf_Abrechnung_01_06");	//Финн заметно взволнован с тех пор, как ты с ним поговорил.
-		AI_Output(self,other,"DIA_Addon_Snaf_Abrechnung_01_07");	//И все здесь знают, что он хорошо ладит с Эстебаном.
-		AI_Output(self,other,"DIA_Addon_Snaf_Abrechnung_01_08");	//Это значит, что ты сказал ему что-то, чего он явно не хотел слышать.
-		AI_Output(self,other,"DIA_Addon_Snaf_Abrechnung_01_09");	//Это наверняка понравится тому, кого ты ищешь.
-		AI_Output(self,other,"DIA_Addon_Snaf_Abrechnung_01_10");	//Хотя вполне возможно, что он бросится к Эстебану с этой информацией. (ухмыляется) Ну, хотя ты сам все прекрасно понимаешь.
+		AI_Output(self,other,"DIA_Addon_Snaf_Abrechnung_01_06");	//Finn seems to be really agitated since you talked to him.
+		AI_Output(self,other,"DIA_Addon_Snaf_Abrechnung_01_07");	//And everyone here knows that he's in good standing with Esteban.
+		AI_Output(self,other,"DIA_Addon_Snaf_Abrechnung_01_08");	//That means you probably told him something he didn't want to hear.
+		AI_Output(self,other,"DIA_Addon_Snaf_Abrechnung_01_09");	//That will please the man you are looking for...
+		AI_Output(self,other,"DIA_Addon_Snaf_Abrechnung_01_10");	//However, there is the danger that he will run to Esteban with it - (ironically) but you know that yourself...
 	};
 	if(Finn_TellAll == TRUE)
 	{
-		AI_Output(self,other,"DIA_Addon_Snaf_Abrechnung_01_11");	//Говорят, ты сболтнул Финну, что работаешь на Эстебана.
-		AI_Output(self,other,"DIA_Addon_Snaf_Abrechnung_01_12");	//Не знаю, чего ты там задумал, но теперь человек, которого ты ищешь, наверняка станет осторожней.
+		AI_Output(self,other,"DIA_Addon_Snaf_Abrechnung_01_11");	//They say you told Finn that you work for Esteban.
+		AI_Output(self,other,"DIA_Addon_Snaf_Abrechnung_01_12");	//I don't know what you're really planning, but the man you're looking for will certainly be more careful from now on.
 	}
 	else
 	{
-		AI_Output(self,other,"DIA_Addon_Snaf_Abrechnung_01_13");	//Ну, хотя вряд ли можно говорить об этом с уверенностью.
+		AI_Output(self,other,"DIA_Addon_Snaf_Abrechnung_01_13");	//So far everything is still open.
 	};
 	if(Snaf_Einmal == FALSE)
 	{
-		AI_Output(other,self,"DIA_Addon_Snaf_Abschied_15_14");	//Спасибо тебе.
-		AI_Output(self,other,"DIA_Addon_Snaf_Abschied_01_15");	//(резко) Эй! Ты от меня ничего не слышал, ясно?!
+		AI_Output(other,self,"DIA_Addon_Snaf_Abschied_15_14");	//Thanks.
+		AI_Output(self,other,"DIA_Addon_Snaf_Abschied_01_15");	//(curtly) Hey! I didn't tell you anything you didn't already know, got it?!
 		Snaf_Einmal = TRUE;
 	}
 	else
 	{
-		AI_Output(other,self,"DIA_Addon_Snaf_Abschied_15_16");	//Само собой.
-		AI_Output(self,other,"DIA_Addon_Snaf_Abschied_01_17");	//Вот именно.
+		AI_Output(other,self,"DIA_Addon_Snaf_Abschied_15_16");	//I knew that...
+		AI_Output(self,other,"DIA_Addon_Snaf_Abschied_01_17");	//Exactly.
 	};
 };
 
@@ -267,7 +267,7 @@ instance DIA_Addon_Snaf_HOCH(C_Info)
 	nr = 6;
 	condition = DIA_Addon_Snaf_HOCH_Condition;
 	information = DIA_Addon_Snaf_HOCH_Info;
-	description = "Я от Хуно.";
+	description = "Huno says I should meet someone here...";
 };
 
 
@@ -281,11 +281,11 @@ func int DIA_Addon_Snaf_HOCH_Condition()
 
 func void DIA_Addon_Snaf_HOCH_Info()
 {
-	AI_Output(other,self,"DIA_Addon_Snaf_HOCH_15_00");	//Я от Хуно.
-	AI_Output(self,other,"DIA_Addon_Snaf_HOCH_01_01");	//Гляжу, ты нашел того, кого искал.
+	AI_Output(other,self,"DIA_Addon_Snaf_HOCH_15_00");	//Huno sent me.
+	AI_Output(self,other,"DIA_Addon_Snaf_HOCH_01_01");	//Looks like you found your man.
 	if(!Npc_IsDead(Fisk))
 	{
-		AI_Output(self,other,"DIA_Addon_Snaf_HOCH_01_02");	//Поднимись наверх, тебя там ждут.
+		AI_Output(self,other,"DIA_Addon_Snaf_HOCH_01_02");	//Go on up to the next floor, someone's waiting for you.
 		AI_StopProcessInfos(self);
 		AI_Teleport(Fisk,"BL_INN_UP_06");
 		B_StartOtherRoutine(Fisk,"MEETING");
@@ -317,7 +317,7 @@ instance DIA_Addon_Snaf_People(C_Info)
 	condition = DIA_Addon_Snaf_People_Condition;
 	information = DIA_Addon_Snaf_People_Info;
 	permanent = TRUE;
-	description = "Что местные думают об Эстебане?";
+	description = "What do people here think of Esteban?";
 };
 
 
@@ -334,32 +334,32 @@ func int DIA_Addon_Snaf_People_Condition()
 
 func void DIA_Addon_Snaf_People_Info()
 {
-	AI_Output(other,self,"DIA_Addon_Snaf_People_15_00");	//Что местные думают об Эстебане?
-	AI_Output(self,other,"DIA_Addon_Snaf_People_01_01");	//Тебе следует быть более точным в своих вопросах...
+	AI_Output(other,self,"DIA_Addon_Snaf_People_15_00");	//What do people here think of Esteban?
+	AI_Output(self,other,"DIA_Addon_Snaf_People_01_01");	//You'll have to be a bit more precise...
 	if((Kosten_Einmal == FALSE) && (MIS_SnafHammer != LOG_SUCCESS))
 	{
-		AI_Output(self,other,"DIA_Addon_Snaf_People_01_02");	//Информация стоит денег, приятель...
-		AI_Output(other,self,"DIA_Addon_Snaf_People_15_03");	//Ну, и сколько же она стоит?
-		AI_Output(self,other,"DIA_Addon_Snaf_People_01_04");	//Десятка вполне сойдет.
+		AI_Output(self,other,"DIA_Addon_Snaf_People_01_02");	//Each piece of information will cost you...
+		AI_Output(other,self,"DIA_Addon_Snaf_People_15_03");	//How much?
+		AI_Output(self,other,"DIA_Addon_Snaf_People_01_04");	//10 gold pieces!
 		Kosten_Einmal = TRUE;
 	};
 	Info_ClearChoices(DIA_Addon_Snaf_People);
 	Info_AddChoice(DIA_Addon_Snaf_People,Dialog_Back,DIA_Addon_Snaf_People_BACK);
-	Info_AddChoice(DIA_Addon_Snaf_People,"Пол",DIA_Addon_Snaf_People_Paul);
-	Info_AddChoice(DIA_Addon_Snaf_People,"Хуно",DIA_Addon_Snaf_People_Huno);
-	Info_AddChoice(DIA_Addon_Snaf_People,"Фиск",DIA_Addon_Snaf_People_Fisk);
-	Info_AddChoice(DIA_Addon_Snaf_People,"Эмилио",DIA_Addon_Snaf_People_Emilio);
+	Info_AddChoice(DIA_Addon_Snaf_People,"Paul.",DIA_Addon_Snaf_People_Paul);
+	Info_AddChoice(DIA_Addon_Snaf_People,"Huno.",DIA_Addon_Snaf_People_Huno);
+	Info_AddChoice(DIA_Addon_Snaf_People,"Fisk.",DIA_Addon_Snaf_People_Fisk);
+	Info_AddChoice(DIA_Addon_Snaf_People,"Emilio.",DIA_Addon_Snaf_People_Emilio);
 	if(!Npc_IsDead(Senyan))
 	{
-		Info_AddChoice(DIA_Addon_Snaf_People,"Сеньян",DIA_Addon_Snaf_People_Senyan);
+		Info_AddChoice(DIA_Addon_Snaf_People,"Senyan.",DIA_Addon_Snaf_People_Senyan);
 	};
-	Info_AddChoice(DIA_Addon_Snaf_People,"Леннар",DIA_Addon_Snaf_People_Lennar);
-	Info_AddChoice(DIA_Addon_Snaf_People,"Финн",DIA_Addon_Snaf_People_Finn);
+	Info_AddChoice(DIA_Addon_Snaf_People,"Lennar.",DIA_Addon_Snaf_People_Lennar);
+	Info_AddChoice(DIA_Addon_Snaf_People,"Finn.",DIA_Addon_Snaf_People_Finn);
 };
 
 func void B_Addon_Snaf_NotEnough()
 {
-	AI_Output(self,other,"DIA_Addon_Snaf_NotEnough_01_00");	//Да у тебя золота не хватает, парень!
+	AI_Output(self,other,"DIA_Addon_Snaf_NotEnough_01_00");	//You don't have enough gold, boy!
 };
 
 func void DIA_Addon_Snaf_People_BACK()
@@ -369,10 +369,10 @@ func void DIA_Addon_Snaf_People_BACK()
 
 func void DIA_Addon_Snaf_People_Paul()
 {
-	AI_Output(other,self,"DIA_Addon_Snaf_People_Paul_15_00");	//А что Пол?
+	AI_Output(other,self,"DIA_Addon_Snaf_People_Paul_15_00");	//What about Paul?
 	if(C_Snaf_ReadyToTip())
 	{
-		AI_Output(self,other,"DIA_Addon_Snaf_People_Paul_01_01");	//Не думаю, что он без ума от Эстебана. Из-за того, что он работает на Хуно, в шахту ему никогда не попасть.
+		AI_Output(self,other,"DIA_Addon_Snaf_People_Paul_01_01");	//I don't think he particularly likes Esteban. Since he's been working for Huno, he'll never get into the mine.
 	}
 	else
 	{
@@ -382,21 +382,21 @@ func void DIA_Addon_Snaf_People_Paul()
 
 func void DIA_Addon_Snaf_People_Huno()
 {
-	AI_Output(other,self,"DIA_Addon_Snaf_People_Huno_15_00");	//Что Хуно думает об Эстебане?
-	AI_Output(self,other,"DIA_Addon_Snaf_People_Huno_01_01");	//А, Хуно! Я про него почти ничего не знаю.
+	AI_Output(other,self,"DIA_Addon_Snaf_People_Huno_15_00");	//What does Huno think of Esteban?
+	AI_Output(self,other,"DIA_Addon_Snaf_People_Huno_01_01");	//Ah! Huno. I know almost nothing about him.
 	if(MIS_SnafHammer != LOG_SUCCESS)
 	{
-		AI_Output(self,other,"DIA_Addon_Snaf_People_Huno_01_02");	//(ухмыляется) Конечно, денег я за это с тебя не возьму.
+		AI_Output(self,other,"DIA_Addon_Snaf_People_Huno_01_02");	//(grins) That information is, of course, free.
 	};
 };
 
 func void DIA_Addon_Snaf_People_Fisk()
 {
-	AI_Output(other,self,"DIA_Addon_Snaf_People_Fisk_15_00");	//А Фиск?
+	AI_Output(other,self,"DIA_Addon_Snaf_People_Fisk_15_00");	//What about Fisk?
 	if(C_Snaf_ReadyToTip())
 	{
-		AI_Output(self,other,"DIA_Addon_Snaf_People_Fisk_01_01");	//Фиск есть Фиск. Он платит долю Эстебану и перепродает добро, которое он, в основном, получает от пиратов.
-		AI_Output(self,other,"DIA_Addon_Snaf_People_Fisk_01_02");	//По мне, так он вряд ли питает добрые чувства к Эстебану.
+		AI_Output(self,other,"DIA_Addon_Snaf_People_Fisk_01_01");	//Fisk is Fisk. He pays his share to Esteban and distributes the goods he mostly gets from the pirates.
+		AI_Output(self,other,"DIA_Addon_Snaf_People_Fisk_01_02");	//I don't think he really cares about Esteban.
 	}
 	else
 	{
@@ -406,10 +406,10 @@ func void DIA_Addon_Snaf_People_Fisk()
 
 func void DIA_Addon_Snaf_People_Emilio()
 {
-	AI_Output(other,self,"DIA_Addon_Snaf_People_Emilio_15_00");	//Как Эмилио относится к Эстебану?
+	AI_Output(other,self,"DIA_Addon_Snaf_People_Emilio_15_00");	//Emilio. What does he think about Esteban?
 	if(C_Snaf_ReadyToTip())
 	{
-		AI_Output(self,other,"DIA_Addon_Snaf_People_Emilio_01_01");	//Ну, свечку за его душу он вряд ли когда-нибудь поставит, это точно.
+		AI_Output(self,other,"DIA_Addon_Snaf_People_Emilio_01_01");	//I don't think he'd bring any flowers to Esteban's grave, if you know what I mean.
 	}
 	else
 	{
@@ -419,10 +419,10 @@ func void DIA_Addon_Snaf_People_Emilio()
 
 func void DIA_Addon_Snaf_People_Senyan()
 {
-	AI_Output(other,self,"DIA_Addon_Snaf_People_Senyan_15_00");	//А Сеньян?
+	AI_Output(other,self,"DIA_Addon_Snaf_People_Senyan_15_00");	//What about Senyan?
 	if(C_Snaf_ReadyToTip())
 	{
-		AI_Output(self,other,"DIA_Addon_Snaf_People_Senyan_01_01");	//Сеньян - один из ребят Эстебана. Довольно давно работает на него.
+		AI_Output(self,other,"DIA_Addon_Snaf_People_Senyan_01_01");	//Senyan is one of Esteban's boys. He's been working for him for quite a while.
 	}
 	else
 	{
@@ -432,17 +432,17 @@ func void DIA_Addon_Snaf_People_Senyan()
 
 func void DIA_Addon_Snaf_People_Lennar()
 {
-	AI_Output(other,self,"DIA_Addon_Snaf_People_Lennar_15_00");	//Какого мнения об Эстебане Леннар?
-	AI_Output(self,other,"DIA_Addon_Snaf_People_Lennar_01_01");	//Насколько я могу сказать, он не имеет никакого мнения об Эстебане.
+	AI_Output(other,self,"DIA_Addon_Snaf_People_Lennar_15_00");	//What does Lennar think about Esteban?
+	AI_Output(self,other,"DIA_Addon_Snaf_People_Lennar_01_01");	//As far as I can tell, Lennar doesn't think AT ALL.
 };
 
 func void DIA_Addon_Snaf_People_Finn()
 {
-	AI_Output(other,self,"DIA_Addon_Snaf_People_Finn_15_00");	//А что с Финном?
+	AI_Output(other,self,"DIA_Addon_Snaf_People_Finn_15_00");	//What about Finn?
 	if(C_Snaf_ReadyToTip())
 	{
-		AI_Output(self,other,"DIA_Addon_Snaf_People_Finn_01_01");	//Отличный рудокоп. Он золото носом чует.
-		AI_Output(self,other,"DIA_Addon_Snaf_People_Finn_01_02");	//Эстебан высоко его за это ценит. Так что они друг с другом отлично ладят.
+		AI_Output(self,other,"DIA_Addon_Snaf_People_Finn_01_01");	//A good digger. He has a nose for gold.
+		AI_Output(self,other,"DIA_Addon_Snaf_People_Finn_01_02");	//Esteban favors him because of it. I think he's in pretty good standing with him.
 	}
 	else
 	{
@@ -457,7 +457,7 @@ instance DIA_Addon_Snaf_Himself(C_Info)
 	nr = 7;
 	condition = DIA_Addon_Snaf_Himself_Condition;
 	information = DIA_Addon_Snaf_Himself_Info;
-	description = "А ты? Что ты думаешь об Эстебане?";
+	description = "What do YOU think of Esteban?";
 };
 
 
@@ -474,8 +474,8 @@ func int DIA_Addon_Snaf_Himself_Condition()
 
 func void DIA_Addon_Snaf_Himself_Info()
 {
-	AI_Output(other,self,"DIA_Addon_Snaf_Himself_15_00");	//А ты? Что ты думаешь об Эстебане?
-	AI_Output(self,other,"DIA_Addon_Snaf_Himself_01_01");	//Я думаю, что нам не стоит о нем трепаться, а то мало ли...
+	AI_Output(other,self,"DIA_Addon_Snaf_Himself_15_00");	//What do YOU think of Esteban?
+	AI_Output(self,other,"DIA_Addon_Snaf_Himself_01_01");	//Whoever talks about him is soon dead...
 };
 
 
@@ -486,7 +486,7 @@ instance DIA_Addon_Snaf_PERM(C_Info)
 	condition = DIA_Addon_Snaf_PERM_Condition;
 	information = DIA_Addon_Snaf_PERM_Info;
 	permanent = TRUE;
-	description = "Как работается?";
+	description = "How's business?";
 };
 
 
@@ -500,7 +500,7 @@ func int DIA_Addon_Snaf_PERM_Condition()
 
 func void DIA_Addon_Snaf_PERM_Info()
 {
-	AI_Output(other,self,"DIA_Addon_Snaf_PERM_15_00");	//Как работается?
-	AI_Output(self,other,"DIA_Addon_Snaf_PERM_01_01");	//Лучше некуда! Смерть Эстебана для меня - праздник.
+	AI_Output(other,self,"DIA_Addon_Snaf_PERM_15_00");	//How's business?
+	AI_Output(self,other,"DIA_Addon_Snaf_PERM_01_01");	//Good! Esteban's death is a reason for some here to celebrate...
 };
 

@@ -1,5 +1,5 @@
 
-const string Name_PaladinScroll = "Магия паладинов";
+const string Name_PaladinScroll = "Paladin spell";
 
 const int Value_Sc_PalLight = 10;
 const int Value_Sc_PalLightHeal = 25;
@@ -632,9 +632,9 @@ instance ItSc_ThunderBall(C_Item)
 	count[1] = STEP_ChargeZap;
 	text[2] = NAME_ManakostenMax;
 	count[2] = SPL_Cost_ChargeZap;
-	text[3] = "Урон магией (мин.):";
+	text[3] = "Magic damage (min.):";
 	count[3] = SPL_Damage_ChargeZap;
-	text[4] = "Урон магией (макс.):";
+	text[4] = "Magic damage (max.):";
 	count[4] = SPL_Damage_ChargeZap * 4;
 	text[5] = NAME_Value;
 	count[5] = value;

@@ -32,11 +32,11 @@ func void DIA_Igaraz_Hello_Info()
 {
 	if(other.guild == GIL_NOV)
 	{
-		AI_Output(self,other,"DIA_Igaranz_Hello_13_00");	//Что я могу сделать для тебя, брат?
+		AI_Output(self,other,"DIA_Igaranz_Hello_13_00");	//What can I do for you, Brother?
 	}
 	else
 	{
-		AI_Output(self,other,"DIA_Igaranz_Hello_13_01");	//Что я могу сделать для тебя?
+		AI_Output(self,other,"DIA_Igaranz_Hello_13_01");	//What can I do for you?
 	};
 };
 
@@ -47,7 +47,7 @@ instance DIA_Igaraz_Wurst(C_Info)
 	nr = 2;
 	condition = DIA_Igaraz_Wurst_Condition;
 	information = DIA_Igaraz_Wurst_Info;
-	description = "Я раздаю колбасу.";
+	description = "I'm busy distributing sausages.";
 };
 
 
@@ -61,8 +61,8 @@ func int DIA_Igaraz_Wurst_Condition()
 
 func void DIA_Igaraz_Wurst_Info()
 {
-	AI_Output(other,self,"DIA_Igaraz_Wurst_15_00");	//Я раздаю колбасу.
-	AI_Output(self,other,"DIA_Igaraz_Wurst_13_01");	//Ты работаешь на Горакса, да? Хорошо, тогда давай сюда эту колбасу.
+	AI_Output(other,self,"DIA_Igaraz_Wurst_15_00");	//I'm busy distributing sausages.
+	AI_Output(self,other,"DIA_Igaraz_Wurst_13_01");	//So you work for Gorax, huh? All right, pass the sausage, then.
 	B_FeedNOV(self);
 };
 
@@ -90,9 +90,9 @@ func int DIA_Igaraz_NotWork_Condition()
 
 func void DIA_Igaraz_NotWork_Info()
 {
-	AI_Output(other,self,"DIA_Igaranz_NotWork_15_00");	//Почему ты не работаешь?
-	AI_Output(self,other,"DIA_Igaranz_NotWork_13_01");	//Мне позволено изучать учения Инноса. Я постигаю его мудрость.
-	AI_Output(self,other,"DIA_Igaranz_NotWork_13_02");	//Однажды он выберет меня - и тогда я пройду Испытание Магией и войду в Круг Огня.
+	AI_Output(other,self,"DIA_Igaranz_NotWork_15_00");	//Why aren't you working?
+	AI_Output(self,other,"DIA_Igaranz_NotWork_13_01");	//I am permitted to study the teachings of Innos. I seek wisdom in his words.
+	AI_Output(self,other,"DIA_Igaranz_NotWork_13_02");	//One day he will choose me - and then I shall take the test of magic and enter the Circle of Fire.
 };
 
 
@@ -120,9 +120,9 @@ func int DIA_Igaraz_Choosen_Condition()
 
 func void DIA_Igaraz_Choosen_Info()
 {
-	AI_Output(other,self,"DIA_Igaranz_Choosen_15_00");	//Кто такие Избранные?
-	AI_Output(self,other,"DIA_Igaranz_Choosen_13_01");	//Это послушники, которым Иннос предписал пройти Испытание Магией.
-	AI_Output(self,other,"DIA_Igaranz_Choosen_13_02");	//Тот, кто проходит его, принимается в ряды магов Огня.
+	AI_Output(other,self,"DIA_Igaranz_Choosen_15_00");	//Who are the Chosen?
+	AI_Output(self,other,"DIA_Igaranz_Choosen_13_01");	//The novices whom Innos has ordained to take the test of magic.
+	AI_Output(self,other,"DIA_Igaranz_Choosen_13_02");	//He who passes it is accepted into the ranks of the Magicians of Fire.
 	Info_ClearChoices(DIA_Igaraz_Choosen);
 	Info_AddChoice(DIA_Igaraz_Choosen,Dialog_Back,DIA_Igaraz_Choosen_back);
 	Info_AddChoice(DIA_Igaraz_Choosen,"Что такое Испытание Магией?",DIA_Igaraz_Choosen_TestOfMagic);
@@ -136,16 +136,16 @@ func void DIA_Igaraz_Choosen_back()
 
 func void DIA_Igaraz_Choosen_TestOfMagic()
 {
-	AI_Output(other,self,"DIA_Igaranz_Choosen_TestOfMagic_15_00");	//Что такое Испытание Магией?
-	AI_Output(self,other,"DIA_Igaranz_Choosen_TestOfMagic_13_01");	//Это испытание, которому Высший Совет подвергает всех избранных послушников.
-	AI_Output(self,other,"DIA_Igaranz_Choosen_TestOfMagic_13_02");	//Это задание, при выполнении которого проверяются вера и сообразительность послушника.
-	AI_Output(self,other,"DIA_Igaranz_Choosen_TestOfMagic_13_03");	//Все избранные послушники принимают в нем участие - но только один из них может успешно выполнить его.
+	AI_Output(other,self,"DIA_Igaranz_Choosen_TestOfMagic_15_00");	//What is the Test of Magic?
+	AI_Output(self,other,"DIA_Igaranz_Choosen_TestOfMagic_13_01");	//A test which is announced by the high council to all chosen novices.
+	AI_Output(self,other,"DIA_Igaranz_Choosen_TestOfMagic_13_02");	//It is an assignment in which faith and cleverness are put to the test.
+	AI_Output(self,other,"DIA_Igaranz_Choosen_TestOfMagic_13_03");	//All the chosen novices take part - but it is only possible for one of them to complete it successfully.
 };
 
 func void DIA_Igaraz_Choosen_HowChoosen()
 {
-	AI_Output(other,self,"DIA_Igaranz_Choosen_HowChoosen_15_00");	//Как я могу стать Избранным?
-	AI_Output(self,other,"DIA_Igaranz_Choosen_HowChoosen_13_01");	//Ты не можешь влиять на это. Иннос самолично выбирает своих послушников, а Высший Совет объявляет его волю.
+	AI_Output(other,self,"DIA_Igaranz_Choosen_HowChoosen_15_00");	//How can I be chosen?
+	AI_Output(self,other,"DIA_Igaranz_Choosen_HowChoosen_13_01");	//You have no influence on that. Innos alone chooses his novices, and the High Council announces his will.
 };
 
 
@@ -172,9 +172,9 @@ func int DIA_Igaraz_StudyInnos_Condition()
 
 func void DIA_Igaraz_StudyInnos_Info()
 {
-	AI_Output(other,self,"DIA_Igaranz_StudyInnos_15_00");	//Как я могу начать изучать писания?
-	AI_Output(self,other,"DIA_Igaranz_StudyInnos_13_01");	//Ты должен получить доступ в библиотеку.
-	AI_Output(self,other,"DIA_Igaranz_StudyInnos_13_02");	//Однако мастер Парлан даст тебе ключ, только когда ты выполнишь все его задания.
+	AI_Output(other,self,"DIA_Igaranz_StudyInnos_15_00");	//How can I study the scriptures?
+	AI_Output(self,other,"DIA_Igaranz_StudyInnos_13_01");	//You must gain access to the library.
+	AI_Output(self,other,"DIA_Igaranz_StudyInnos_13_02");	//However, Master Parlan will only give you the key if you have first finished your duties.
 };
 
 
@@ -201,7 +201,7 @@ func int DIA_Igaraz_IMTHEMAN_Condition()
 
 func void DIA_Igaraz_IMTHEMAN_Info()
 {
-	AI_Output(self,other,"DIA_Igaraz_IMTHEMAN_13_00");	//(гордо) Это свершилось. Иннос выбрал меня, и я приму участие в Испытании Магией.
+	AI_Output(self,other,"DIA_Igaraz_IMTHEMAN_13_00");	//(proudly) It has happened. Innos has chosen me and I shall take part in the test of magic.
 };
 
 
@@ -211,7 +211,7 @@ instance DIA_Igaraz_METOO(C_Info)
 	nr = 19;
 	condition = DIA_Igaraz_METOO_Condition;
 	information = DIA_Igaraz_METOO_Info;
-	description = "Я тоже - я потребовал прохождения Испытания Огнем.";
+	description = "I'm in it, too ...";
 };
 
 
@@ -228,15 +228,15 @@ func int DIA_Igaraz_METOO_Condition()
 
 func void DIA_Igaraz_METOO_Info()
 {
-	AI_Output(other,self,"DIA_Igaraz_METOO_15_00");	//Я тоже - я потребовал прохождения Испытания Огнем.
-	AI_Output(self,other,"DIA_Igaraz_METOO_13_01");	//ЧТО ты потребовал? Ты либо любимчик Инноса, либо сумасшедший.
-	AI_Output(other,self,"DIA_Igaraz_METOO_15_02");	//Мне уже удалось много безумных вещей, и, возможно, удастся и это тоже...
-	AI_Output(self,other,"DIA_Igaraz_METOO_13_03");	//Иннос поддерживает меня - и я пройду это испытание!
+	AI_Output(other,self,"DIA_Igaraz_METOO_15_00");	//I'm in it, too - I demanded the Test of Fire.
+	AI_Output(self,other,"DIA_Igaraz_METOO_13_01");	//You did WHAT? So either you are a favorite of Innos, or completely crazy.
+	AI_Output(other,self,"DIA_Igaraz_METOO_15_02");	//I've already done a lot of crazy things, so I'm positive I can pull this off, too ...
+	AI_Output(self,other,"DIA_Igaraz_METOO_13_03");	//Innos holds his hand over me - therefore I shall pass this test.
 	Info_ClearChoices(DIA_Igaraz_METOO);
 	Info_AddChoice(DIA_Igaraz_METOO,Dialog_Back,DIA_Igaraz_METOO_BACK);
-	Info_AddChoice(DIA_Igaraz_METOO,"Может, нам лучше действовать вместе...",DIA_Igaraz_METOO_HELP);
-	Info_AddChoice(DIA_Igaraz_METOO,"И как, еще ничего не нашел?",DIA_Igaraz_METOO_TELL);
-	Info_AddChoice(DIA_Igaraz_METOO,"Ты не видел Агона или Ульфа?",DIA_Igaraz_METOO_AGON);
+	Info_AddChoice(DIA_Igaraz_METOO,"Maybe we could work together ...",DIA_Igaraz_METOO_HELP);
+	Info_AddChoice(DIA_Igaraz_METOO,"So, found anything out yet?",DIA_Igaraz_METOO_TELL);
+	Info_AddChoice(DIA_Igaraz_METOO,"Have you seen Agon or Ulf?",DIA_Igaraz_METOO_AGON);
 };
 
 func void DIA_Igaraz_METOO_BACK()
@@ -246,21 +246,21 @@ func void DIA_Igaraz_METOO_BACK()
 
 func void DIA_Igaraz_METOO_TELL()
 {
-	AI_Output(other,self,"DIA_Igaraz_METOO_TELL_15_00");	//И как, еще ничего не нашел?
-	AI_Output(self,other,"DIA_Igaraz_METOO_TELL_13_01");	//Так как у тебя все равно никаких шансов, я, пожалуй, скажу тебе:
-	AI_Output(self,other,"DIA_Igaraz_METOO_TELL_13_02");	//Даже не пытайся искать около ферм - ты там ничего не найдешь.
+	AI_Output(other,self,"DIA_Igaraz_METOO_TELL_15_00");	//And, found out anything yet?
+	AI_Output(self,other,"DIA_Igaraz_METOO_TELL_13_01");	//Since you stand no chance anyway, I may as well tell you:
+	AI_Output(self,other,"DIA_Igaraz_METOO_TELL_13_02");	//Don't bother looking near the farms - there is nothing there that will get you anywhere.
 };
 
 func void DIA_Igaraz_METOO_HELP()
 {
-	AI_Output(other,self,"DIA_Igaraz_METOO_HELP_15_00");	//Может, нам лучше действовать вместе...
-	AI_Output(self,other,"DIA_Igaraz_METOO_HELP_13_01");	//Забудь об этом. Я выполню это задание один. Ты мне будешь только обузой.
+	AI_Output(other,self,"DIA_Igaraz_METOO_HELP_15_00");	//Maybe we could work together ...
+	AI_Output(self,other,"DIA_Igaraz_METOO_HELP_13_01");	//Forget it. I'll accomplish this mission alone. You would just be a hindrance to me.
 };
 
 func void DIA_Igaraz_METOO_AGON()
 {
-	AI_Output(other,self,"DIA_Igaraz_METOO_AGON_15_00");	//Ты не видел Агона или Ульфа?
-	AI_Output(self,other,"DIA_Igaraz_METOO_AGON_13_01");	//Мы разделились у таверны. Я пошел к фермам, а эти двое пошли вместе - но куда, я не знаю.
+	AI_Output(other,self,"DIA_Igaraz_METOO_AGON_15_00");	//Have you seen Agon or Ulf?
+	AI_Output(self,other,"DIA_Igaraz_METOO_AGON_13_01");	//We split up at the inn. I went to the farms and those two set out together - but where to, I don't know.
 };
 
 
@@ -270,7 +270,7 @@ instance DIA_Igaraz_ADD(C_Info)
 	nr = 23;
 	condition = DIA_Igaraz_ADD_Condition;
 	information = DIA_Igaraz_ADD_Info;
-	description = "Ты знаешь что-нибудь о 'живой скале'?";
+	description = "Do you know anything about a 'living rock'?";
 };
 
 
@@ -294,17 +294,17 @@ func int DIA_Igaraz_ADD_Condition()
 
 func void DIA_Igaraz_ADD_Info()
 {
-	AI_Output(other,self,"DIA_Igaraz_Add_15_00");	//Ты знаешь что-нибудь о 'живой скале'?
-	AI_Output(self,other,"DIA_Igaraz_Add_13_01");	//(хихикает) Нет! Тебе дал задание Серпентес?
-	AI_Output(other,self,"DIA_Igaraz_Add_15_02");	//Да, а что?
-	AI_Output(self,other,"DIA_Igaraz_Add_13_03");	//Я, кажется, догадываюсь, что он имел в виду...
-	AI_Output(self,other,"DIA_Igaraz_Add_13_04");	//Ты будешь не первым, кто провалил это испытание...
-	AI_Output(other,self,"DIA_Igaraz_Add_15_05");	//Где мне найти эту живую скалу?
-	AI_Output(self,other,"DIA_Igaraz_Add_13_06");	//Просто иди по этой тропинке. Спустя некоторое время ты увидишь реку.
-	AI_Output(self,other,"DIA_Igaraz_Add_13_07");	//Продолжай идти по тропинке в горы. Она должна быть где-то там.
-	AI_Output(self,other,"DIA_Igaraz_Add_13_08");	//Если ты дойдешь до моста - значит, ты зашел слишком далеко.
-	AI_Output(self,other,"DIA_Igaraz_Add_13_09");	//(смеется) ЕСЛИ тебе вообще удастся уйти далеко...
-	AI_Output(self,other,"DIA_Igaraz_Add_13_10");	//Это все, что я могу сказать тебе... (с сарказмом) Это ведь все же должно быть твое ИСПЫТАНИЕ!
+	AI_Output(other,self,"DIA_Igaraz_Add_15_00");	//Do you know anything about a 'living rock'?
+	AI_Output(self,other,"DIA_Igaraz_Add_13_01");	//(cackling) No! Did Serpentes give you this test?
+	AI_Output(other,self,"DIA_Igaraz_Add_15_02");	//Yes, why?
+	AI_Output(self,other,"DIA_Igaraz_Add_13_03");	//I think I can imagine what he means...
+	AI_Output(self,other,"DIA_Igaraz_Add_13_04");	//You wouldn't be the first person to fail this test...
+	AI_Output(other,self,"DIA_Igaraz_Add_15_05");	//Where exactly can I find this living rock?
+	AI_Output(self,other,"DIA_Igaraz_Add_13_06");	//Just keep following this path. After quite a while, you'll come to a river.
+	AI_Output(self,other,"DIA_Igaraz_Add_13_07");	//Just continue to follow the path up the mountain. It's got to be up there someplace.
+	AI_Output(self,other,"DIA_Igaraz_Add_13_08");	//When you come to a bridge, you've gone too far.
+	AI_Output(self,other,"DIA_Igaraz_Add_13_09");	//(laughs) IF you get that far in the first place...
+	AI_Output(self,other,"DIA_Igaraz_Add_13_10");	//That's all I'm going to tell you... (sarcastic) It's supposed to be your TEST after all!
 };
 
 
@@ -315,7 +315,7 @@ instance DIA_Igaraz_Pruefung(C_Info)
 	condition = DIA_Igaraz_Pruefung_Condition;
 	information = DIA_Igaraz_Pruefung_Info;
 	permanent = TRUE;
-	description = "Выяснил что-нибудь новое?";
+	description = "Have you found out anything new?";
 };
 
 
@@ -332,8 +332,8 @@ func int DIA_Igaraz_Pruefung_Condition()
 
 func void DIA_Igaraz_Pruefung_Info()
 {
-	AI_Output(other,self,"DIA_Igaraz_Pruefung_15_00");	//Выяснил что-нибудь новое?
-	AI_Output(self,other,"DIA_Igaraz_Pruefung_13_01");	//Пока нет, но я продолжаю поиски.
+	AI_Output(other,self,"DIA_Igaraz_Pruefung_15_00");	//Have you found out anything new?
+	AI_Output(self,other,"DIA_Igaraz_Pruefung_13_01");	//Not yet, but I'm still searching.
 	AI_StopProcessInfos(self);
 	if(Igaraz_Wait == FALSE)
 	{
@@ -366,18 +366,18 @@ func int DIA_Igaraz_Stein_Condition()
 
 func void DIA_Igaraz_Stein_Info()
 {
-	AI_Output(self,other,"DIA_Igaraz_Seufz_13_00");	//Эй, подожди. Нам нужно поговорить...
-	AI_Output(other,self,"DIA_Igaraz_Seufz_15_01");	//Я так не думаю...
-	AI_Output(self,other,"DIA_Igaraz_Seufz_13_02");	//Я ждал этого испытания много лет. Иннос поддерживает меня и я ДОЛЖЕН пройти его.
+	AI_Output(self,other,"DIA_Igaraz_Seufz_13_00");	//Hey, wait. We need to talk ...
+	AI_Output(other,self,"DIA_Igaraz_Seufz_15_01");	//Actually, I don't think so ...
+	AI_Output(self,other,"DIA_Igaraz_Seufz_13_02");	//I've waited years for this test. Innos is with me and I MUST pass this test.
 	if(Npc_KnowsInfo(other,DIA_Ulf_Abrechnung))
 	{
-		AI_Output(other,self,"DIA_Igaraz_Seufz_15_03");	//Где-то я уже это слышал.
+		AI_Output(other,self,"DIA_Igaraz_Seufz_15_03");	//That sounds familiar.
 	}
 	else
 	{
-		AI_Output(other,self,"DIA_Igaraz_Seufz_15_04");	//Ты не первый, кто говорит это.
+		AI_Output(other,self,"DIA_Igaraz_Seufz_15_04");	//You're not the only one who says that.
 	};
-	AI_Output(self,other,"DIA_Igaraz_Seufz_13_05");	//Хватит болтать. Мне нужно то, что ты нашел. А тебе пришло время умереть!
+	AI_Output(self,other,"DIA_Igaraz_Seufz_13_05");	//Enough chatter. I need what you found. So, time for you to die!
 	AI_StopProcessInfos(self);
 	B_Attack(self,other,AR_KILL,0);
 };
@@ -403,8 +403,8 @@ func int DIA_Igaraz_TalkAboutBabo_Condition()
 
 func void DIA_Igaraz_TalkAboutBabo_Info()
 {
-	AI_Output(other,self,"DIA_Igaranz_TalkAboutBabo_15_00");	//Нам нужно поговорить о Бабо.
-	AI_Output(self,other,"DIA_Igaranz_TalkAboutBabo_13_01");	//(сдержанно) Да, в чем дело?
+	AI_Output(other,self,"DIA_Igaranz_TalkAboutBabo_15_00");	//We need to talk about Babo.
+	AI_Output(self,other,"DIA_Igaranz_TalkAboutBabo_13_01");	//(reserved) Yes, what's wrong?
 };
 
 
@@ -428,10 +428,10 @@ func int DIA_Igaraz_BabosBelongings_Condition()
 
 func void DIA_Igaraz_BabosBelongings_Info()
 {
-	AI_Output(other,self,"DIA_Igaranz_BabosBelongings_15_00");	//У тебя есть кое-что, принадлежащее Бабо.
-	AI_Output(self,other,"DIA_Igaranz_BabosBelongings_13_01");	//И что бы это могло быть?
-	AI_Output(other,self,"DIA_Igaranz_BabosBelongings_15_02");	//Несколько листков бумаги. Бабо хотел бы получить их назад.
-	AI_Output(self,other,"DIA_Igaranz_BabosBelongings_13_03");	//(насмешливо) Да? Надо же! Могу представить. Вынужден огорчить, я предпочел бы оставить их у себя. Похоже, тут налицо противоречие интересов.
+	AI_Output(other,self,"DIA_Igaranz_BabosBelongings_15_00");	//You've got something which belongs to Babo.
+	AI_Output(self,other,"DIA_Igaranz_BabosBelongings_13_01");	//What might that be?
+	AI_Output(other,self,"DIA_Igaranz_BabosBelongings_15_02");	//A few papers. Babo would like them back.
+	AI_Output(self,other,"DIA_Igaranz_BabosBelongings_13_03");	//(mocking) He would, wouldn't he. I can imagine. Unfortunately, I prefer to keep them, which brings us to a bit of a dilemma.
 };
 
 
@@ -462,10 +462,10 @@ func int DIA_Igaraz_WhereDocs_Condition()
 
 func void DIA_Igaraz_WhereDocs_Info()
 {
-	AI_Output(other,self,"DIA_Igaranz_WhereDocs_15_00");	//Где эти бумаги?
-	AI_Output(self,other,"DIA_Igaranz_WhereDocs_13_01");	//(лукаво) Ну, конечно же, я не держу их при себе. Боюсь, ничем не могу помочь.
-	AI_Output(other,self,"DIA_Igaranz_WhereDocs_15_02");	//Где они?
-	AI_Output(self,other,"DIA_Igaranz_WhereDocs_13_03");	//Я запер их в сундуке. А ключ от него тебе никогда не получить.
+	AI_Output(other,self,"DIA_Igaranz_WhereDocs_15_00");	//Where have you got the papers?
+	AI_Output(self,other,"DIA_Igaranz_WhereDocs_13_01");	//(smugly) Well, of course I don't have them on me. I'm afraid I can't help you further.
+	AI_Output(other,self,"DIA_Igaranz_WhereDocs_15_02");	//Where are they?
+	AI_Output(self,other,"DIA_Igaranz_WhereDocs_13_03");	//I have them safely locked up. And you will never get the key from me.
 };
 
 
@@ -489,11 +489,11 @@ func int DIA_Igaraz_BabosJob_Condition()
 
 func void DIA_Igaraz_BabosJob_Info()
 {
-	AI_Output(other,self,"DIA_Igaranz_BabosJob_15_00");	//Что Бабо должен делать для тебя?
-	AI_Output(self,other,"DIA_Igaranz_BabosJob_13_01");	//Если бы я знал, что этот слизняк наложит в штаны из-за нескольких кустов болотной травы, я бы давно позаботился, чтобы кто-нибудь другой занял его место в монастырском саду.
-	AI_Output(other,self,"DIA_Igaranz_BabosJob_15_02");	//Он должен выращивать болотную траву?
-	AI_Output(self,other,"DIA_Igaranz_BabosJob_13_03");	//Конечно. Так как она больше не поступает из-за Барьера, цена на травку в городе выросла втрое.
-	AI_Output(self,other,"DIA_Igaranz_BabosJob_13_04");	//Мы могли бы хорошо заработать на этом. Но Бабо отказывается сотрудничать.
+	AI_Output(other,self,"DIA_Igaranz_BabosJob_15_00");	//What was Babo supposed to do for you?
+	AI_Output(self,other,"DIA_Igaranz_BabosJob_13_01");	//If I had known the baby would do it in his pants over a few swampweeds, then I would have seen to it that someone else took care of the monastery garden.
+	AI_Output(other,self,"DIA_Igaranz_BabosJob_15_02");	//He's supposed to grow swampweed?
+	AI_Output(self,other,"DIA_Igaranz_BabosJob_13_03");	//Of course. Since none of that stuff comes out from behind the barrier anymore, the price in the city has tripled.
+	AI_Output(self,other,"DIA_Igaranz_BabosJob_13_04");	//It could have been a good bargain for everyone involved. But Babo didn't want to play along.
 };
 
 
@@ -517,10 +517,10 @@ func int DIA_Igaraz_Price_Condition()
 
 func void DIA_Igaraz_Price_Info()
 {
-	AI_Output(other,self,"DIA_Igaranz_Price_15_00");	//Сколько ты хочешь за эти бумаги?
-	AI_Output(self,other,"DIA_Igaranz_Price_13_01");	//(смеется) Ха, вообще-то говоря, они практически бесценны. Очень редко можно встретить что-нибудь подобное.
-	AI_Output(self,other,"DIA_Igaranz_Price_13_02");	//Но у меня нет желания рисковать своим будущим из-за нескольких золотых.
-	AI_Output(self,other,"DIA_Igaranz_Price_13_03");	//300 монет, и ты можешь делать с этими бумагами все, что захочешь.
+	AI_Output(other,self,"DIA_Igaranz_Price_15_00");	//How much do you want for the papers?
+	AI_Output(self,other,"DIA_Igaranz_Price_13_01");	//(laughs) Ha, actually they're almost priceless. You very rarely see something like that here.
+	AI_Output(self,other,"DIA_Igaranz_Price_13_02");	//But I have no desire to wager my future against a few gold pieces.
+	AI_Output(self,other,"DIA_Igaranz_Price_13_03");	//300 gold pieces and you can do what you like with the papers.
 };
 
 
@@ -548,10 +548,10 @@ func int DIA_Igaraz_BuyIt_Condition()
 
 func void DIA_Igaraz_BuyIt_Info()
 {
-	AI_Output(other,self,"DIA_Igaranz_BuyIt_15_00");	//Я хочу купить эти бумаги.
+	AI_Output(other,self,"DIA_Igaranz_BuyIt_15_00");	//I want to buy those papers.
 	if(B_GiveInvItems(other,self,ItMi_Gold,300))
 	{
-		AI_Output(self,other,"DIA_Igaranz_BuyIt_13_01");	//Послушай, я сейчас не могу отлучиться. Я дам тебе ключ от моего сундука. В нем все равно больше ничего нет.
+		AI_Output(self,other,"DIA_Igaranz_BuyIt_13_01");	//Look, I can't leave here right now. I'll give you the key to my chest, there's nothing else in there anyway.
 		self.aivar[AIV_IGNORE_Theft] = TRUE;
 		if(!Npc_IsDead(Feger2))
 		{
@@ -566,7 +566,7 @@ func void DIA_Igaraz_BuyIt_Info()
 	}
 	else
 	{
-		AI_Output(self,other,"DIA_Igaranz_Price_13_03");	//300 монет, и ты можешь делать с этими бумагами все, что захочешь.
+		AI_Output(self,other,"DIA_Igaranz_Price_13_03");	//300 gold pieces and you can do what you like with the papers.
 		AI_StopProcessInfos(self);
 	};
 };
@@ -592,8 +592,8 @@ func int DIA_Igaraz_Perm_Condition()
 
 func void DIA_Igaraz_Perm_Info()
 {
-	AI_Output(other,self,"DIA_Igaranz_Perm_15_00");	//У тебя есть что-нибудь интересное для меня?
-	AI_Output(self,other,"DIA_Igaranz_Perm_13_01");	//Хмм... нет.
+	AI_Output(other,self,"DIA_Igaranz_Perm_15_00");	//Have you got anything interesting for me?
+	AI_Output(self,other,"DIA_Igaranz_Perm_13_01");	//Ehm... no.
 	AI_StopProcessInfos(self);
 };
 

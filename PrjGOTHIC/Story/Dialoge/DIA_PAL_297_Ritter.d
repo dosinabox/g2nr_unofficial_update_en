@@ -30,7 +30,7 @@ func int DIA_PAL_297_FIRST_Condition()
 
 func void DIA_PAL_297_FIRST_Info()
 {
-	AI_Output(self,other,"DIA_PAL_297_TRESPAS_04_01");	//Здесь очень опасно, так что тебе лучше повернуть назад - мы не хотим, чтобы с тобой что-нибудь произошло.
+	AI_Output(self,other,"DIA_PAL_297_TRESPAS_04_01");	//The area here is extremely dangerous, so you should turn back - we certainly don't want anything to happen to you.
 	AI_StopProcessInfos(self);
 };
 
@@ -42,7 +42,7 @@ instance DIA_PAL_297_TRESPAS(C_Info)
 	condition = DIA_PAL_297_TRESPAS_Condition;
 	information = DIA_PAL_297_TRESPAS_Info;
 	permanent = TRUE;
-	description = "Как дела?";
+	description = "How's it going?";
 };
 
 
@@ -53,7 +53,7 @@ func int DIA_PAL_297_TRESPAS_Condition()
 
 func void DIA_PAL_297_TRESPAS_Info()
 {
-	AI_Output(other,self,"DIA_PAL_297_TRESPAS_15_00");	//Как дела?
+	AI_Output(other,self,"DIA_PAL_297_TRESPAS_15_00");	//How's it going?
 	if(Kapitel == 1)
 	{
 		if(Wld_IsRaining())
@@ -67,7 +67,7 @@ func void DIA_PAL_297_TRESPAS_Info()
 	}
 	else
 	{
-		AI_Output(self,other,"DIA_PAL_297_TRESPAS_04_02");	//Ты очень мужественный, если хочешь войти в Долину. Не забудь взять с собой побольше лечебных зелий.
+		AI_Output(self,other,"DIA_PAL_297_TRESPAS_04_02");	//It is very courageous of you to enter the valley. Just as long as you have enough healing potions with you.
 	};
 };
 
@@ -78,7 +78,7 @@ instance DIA_Addon_PAL_297_Rangerbandits(C_Info)
 	nr = 5;
 	condition = DIA_Addon_PAL_297_Rangerbandits_Condition;
 	information = DIA_Addon_PAL_297_Rangerbandits_Info;
-	description = "Не было ли здесь недавно бандитов?";
+	description = "Have any bandits passed by here lately?";
 };
 
 
@@ -92,8 +92,8 @@ func int DIA_Addon_PAL_297_Rangerbandits_Condition()
 
 func void DIA_Addon_PAL_297_Rangerbandits_Info()
 {
-	AI_Output(other,self,"DIA_Addon_PAL_297_Rangerbandits_15_00");	//Не было ли здесь недавно бандитов?
-	AI_Output(self,other,"DIA_Addon_PAL_297_Rangerbandits_04_01");	//Не понимаю, о чем ты говоришь. Пока мы были на страже, не проходил никто. И уж конечно, здесь не было никаких бандитов.
-	AI_Output(self,other,"DIA_Addon_PAL_297_Rangerbandits_04_02");	//Попробуй спросить крестьян. Может, они что-нибудь видели.
+	AI_Output(other,self,"DIA_Addon_PAL_297_Rangerbandits_15_00");	//Have any bandits passed by here lately?
+	AI_Output(self,other,"DIA_Addon_PAL_297_Rangerbandits_04_01");	//No idea what you're talking about. As long as we are on guard duty here, nobody passes. And certainly not any lousy bandits.
+	AI_Output(self,other,"DIA_Addon_PAL_297_Rangerbandits_04_02");	//Ask those peasants back there. Maybe they've seen something.
 };
 

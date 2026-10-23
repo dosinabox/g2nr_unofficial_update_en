@@ -43,16 +43,16 @@ func void DIA_Sonja_STANDARD_Info()
 {
 	if(self.aivar[AIV_TalkedToPlayer] == FALSE)
 	{
-		AI_Output(self,other,"DIA_Sonja_STANDARD_16_00");	//Если хочешь развлечься, поговори с Бромором.
+		AI_Output(self,other,"DIA_Sonja_STANDARD_16_00");	//Talk to Bromor if you want to have some fun.
 	}
 	else if((other.guild == GIL_DJG) && (Sonja_Says == FALSE))
 	{
-		AI_Output(self,other,"DIA_Sonja_STANDARD_16_01");	//У таких парней, как ты, одна проблема - вас больше интересуют орки, чем мы.
+		AI_Output(self,other,"DIA_Sonja_STANDARD_16_01");	//The problem with you guys is that you'd rather slaughter orcs than screw.
 		Sonja_Says = TRUE;
 	}
 	else
 	{
-		AI_Output(self,other,"DIA_Sonja_STANDARD_16_02");	//Если ты хочешь поговорить, иди, найди себе женщину, и женись на ней.
+		AI_Output(self,other,"DIA_Sonja_STANDARD_16_02");	//If it's talk you're after, go find yourself a woman and marry her.
 	};
 	if((MIS_Andre_REDLIGHT != LOG_RUNNING) || (Knows_Borka_Dealer == TRUE))
 	{
@@ -67,7 +67,7 @@ instance DIA_Sonja_WEED(C_Info)
 	condition = DIA_Sonja_WEED_Condition;
 	information = DIA_Sonja_WEED_Info;
 	permanent = TRUE;
-	description = "Ты не знаешь, где мне купить травки?";
+	description = "Do you know where I can buy some weed?";
 };
 
 
@@ -81,8 +81,8 @@ func int DIA_Sonja_WEED_Condition()
 
 func void DIA_Sonja_WEED_Info()
 {
-	AI_Output(other,self,"DIA_Meldor_Smoke_15_00");	//Ты не знаешь, где мне купить травки?
-	AI_Output(self,other,"DIA_Babera_DUSTOERST_16_01");	//Я занята.
+	AI_Output(other,self,"DIA_Meldor_Smoke_15_00");	//Do you know where I can buy some weed?
+	AI_Output(self,other,"DIA_Babera_DUSTOERST_16_01");	//I'm busy.
 	AI_StopProcessInfos(self);
 };
 

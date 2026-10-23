@@ -16,7 +16,7 @@ instance DIA_Egill_HALLO(C_Info)
 	nr = 3;
 	condition = DIA_Egill_HALLO_Condition;
 	information = DIA_Egill_HALLO_Info;
-	description = "В чем дело?";
+	description = "What's up?";
 };
 
 
@@ -27,13 +27,13 @@ func int DIA_Egill_HALLO_Condition()
 
 func void DIA_Egill_HALLO_Info()
 {
-	AI_Output(other,self,"DIA_Egill_HALLO_15_00");	//В чем дело?
-	AI_Output(self,other,"DIA_Egill_HALLO_08_01");	//Давно уже я не видел чужака на нашей земле, который не хотел бы ободрать нас, как липку.
-	AI_Output(self,other,"DIA_Egill_HALLO_08_02");	//Надеюсь, я не ошибаюсь в тебе.
-	AI_Output(self,other,"DIA_Egill_HALLO_08_03");	//Я Эгилл.
+	AI_Output(other,self,"DIA_Egill_HALLO_15_00");	//What's up?
+	AI_Output(self,other,"DIA_Egill_HALLO_08_01");	//It's been a long time since we've seen a stranger on our land who didn't want to skin us.
+	AI_Output(self,other,"DIA_Egill_HALLO_08_02");	//I hope I'm not wrong about you.
+	AI_Output(self,other,"DIA_Egill_HALLO_08_03");	//I'm Egill.
 	if(!C_NpcIsDown(Ehnim))
 	{
-		AI_Output(self,other,"DIA_Egill_HALLO_08_04");	//А этот чудак вон там - мой брат Эним.
+		AI_Output(self,other,"DIA_Egill_HALLO_08_04");	//And the strange bird over there is my brother Ehnim.
 	};
 };
 
@@ -44,7 +44,7 @@ instance DIA_Egill_FELDARBEIT(C_Info)
 	nr = 4;
 	condition = DIA_Egill_FELDARBEIT_Condition;
 	information = DIA_Egill_FELDARBEIT_Info;
-	description = "Как идет работа в поле?";
+	description = "How's the field work going?";
 };
 
 
@@ -58,8 +58,8 @@ func int DIA_Egill_FELDARBEIT_Condition()
 
 func void DIA_Egill_FELDARBEIT_Info()
 {
-	AI_Output(other,self,"DIA_Egill_FELDARBEIT_15_00");	//Как идет работа в поле?
-	AI_Output(self,other,"DIA_Egill_FELDARBEIT_08_01");	//Отлично. Если бы только эти мерзкие полевые хищники не портили наш урожай...
+	AI_Output(other,self,"DIA_Egill_FELDARBEIT_15_00");	//How's the field work going?
+	AI_Output(self,other,"DIA_Egill_FELDARBEIT_08_01");	//Great. If those miserable field raiders weren't constantly destroying our harvest ...
 };
 
 
@@ -69,7 +69,7 @@ instance DIA_Egill_FELDRAEUBER(C_Info)
 	nr = 5;
 	condition = DIA_Egill_FELDRAEUBER_Condition;
 	information = DIA_Egill_FELDRAEUBER_Info;
-	description = "Почему вы ничего не делаете с этими полевыми хищниками?";
+	description = "Why don't you do anything about the field raiders?";
 };
 
 
@@ -83,9 +83,9 @@ func int DIA_Egill_FELDRAEUBER_Condition()
 
 func void DIA_Egill_FELDRAEUBER_Info()
 {
-	AI_Output(other,self,"DIA_Egill_FELDRAEUBER_15_00");	//Почему вы ничего не делаете с этими полевыми хищниками?
-	AI_Output(self,other,"DIA_Egill_FELDRAEUBER_08_01");	//Ты шутишь? С тех пор, как я работаю на этой ферме, я убил их столько, что уже сбился со счета.
-	AI_Output(self,other,"DIA_Egill_FELDRAEUBER_08_02");	//Но на место убитых приходят новые.
+	AI_Output(other,self,"DIA_Egill_FELDRAEUBER_15_00");	//Why don't you do anything about the field raiders?
+	AI_Output(self,other,"DIA_Egill_FELDRAEUBER_08_01");	//You're joking. Since I've been on this farm, I've killed so many of the beasts that I've lost count.
+	AI_Output(self,other,"DIA_Egill_FELDRAEUBER_08_02");	//But alas, new ones keep coming.
 };
 
 
@@ -95,7 +95,7 @@ instance DIA_Egill_STREIT2(C_Info)
 	nr = 6;
 	condition = DIA_Egill_STREIT2_Condition;
 	information = DIA_Egill_STREIT2_Info;
-	description = "Твой брат говорит то же самое.";
+	description = "Your brother tells a similar story.";
 };
 
 
@@ -112,11 +112,11 @@ func int DIA_Egill_STREIT2_Condition()
 
 func void DIA_Egill_STREIT2_Info()
 {
-	AI_Output(other,self,"DIA_Egill_STREIT2_15_00");	//Твой брат говорит то же самое.
-	AI_Output(self,other,"DIA_Egill_STREIT2_08_01");	//(насмешливо) Ага. А что еще он говорит?
-	AI_Output(other,self,"DIA_Egill_STREIT2_15_02");	//Что он тоже убил множество полевых хищников.
-	AI_Output(self,other,"DIA_Egill_STREIT2_08_03");	//Что? Да этот тормоз даже не может самостоятельно найти путь домой.
-	AI_Output(self,other,"DIA_Egill_STREIT2_08_04");	//Скажи ему, чтобы он больше не бахвалился.
+	AI_Output(other,self,"DIA_Egill_STREIT2_15_00");	//Your brother tells a similar story.
+	AI_Output(self,other,"DIA_Egill_STREIT2_08_01");	//(slyly) Aha. What exactly does he say?
+	AI_Output(other,self,"DIA_Egill_STREIT2_15_02");	//That he has also done away with plenty of field raiders.
+	AI_Output(self,other,"DIA_Egill_STREIT2_08_03");	//What? That loser can't even find his way home by himself.
+	AI_Output(self,other,"DIA_Egill_STREIT2_08_04");	//Tell him he shouldn't brag like that.
 	AI_StopProcessInfos(self);
 };
 
@@ -127,7 +127,7 @@ instance DIA_Egill_STREIT4(C_Info)
 	nr = 7;
 	condition = DIA_Egill_STREIT4_Condition;
 	information = DIA_Egill_STREIT4_Info;
-	description = "Эним немного раздражен твоими словами.";
+	description = "Ehnim is a bit irritated about this thing.";
 };
 
 
@@ -144,8 +144,8 @@ func int DIA_Egill_STREIT4_Condition()
 
 func void DIA_Egill_STREIT4_Info()
 {
-	AI_Output(other,self,"DIA_Egill_STREIT4_15_00");	//Эним немного раздражен твоими словами.
-	AI_Output(self,other,"DIA_Egill_STREIT4_08_01");	//Пусть не расхаживает как павлин, распустив хвост, а то я ему голову оторву. Скажи ему это.
+	AI_Output(other,self,"DIA_Egill_STREIT4_15_00");	//Ehnim is a bit irritated about this thing.
+	AI_Output(self,other,"DIA_Egill_STREIT4_08_01");	//He shouldn't puff himself up so much, else I'll tear his head off. Tell him that.
 	AI_StopProcessInfos(self);
 };
 
@@ -170,7 +170,7 @@ func int DIA_Egill_PERMKAP1_Condition()
 
 func void DIA_Egill_PERMKAP1_Info()
 {
-	AI_Output(self,other,"DIA_Egill_PERMKAP1_08_00");	//Тебе мало того, что ты натворил? Я думаю, тебе лучше уйти.
+	AI_Output(self,other,"DIA_Egill_PERMKAP1_08_00");	///Haven't you done enough damage? I think you should go now.
 	AI_StopProcessInfos_Pickpocket();
 };
 

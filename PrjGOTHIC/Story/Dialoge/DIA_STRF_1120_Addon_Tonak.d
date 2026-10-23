@@ -42,7 +42,7 @@ func int DIA_Addon_Tonak_Hi_Condition()
 
 func void DIA_Addon_Tonak_Hi_Info()
 {
-	AI_Output(self,other,"DIA_Addon_Tonak_Hi_03_00");	//Что тебе нужно? Я - всего лишь пленный рабочий. Я не сделал ничего плохого.
+	AI_Output(self,other,"DIA_Addon_Tonak_Hi_03_00");	//What do you want? I'm just an imprisoned worker. I haven't done a thing.
 	AI_StopProcessInfos(self);
 };
 

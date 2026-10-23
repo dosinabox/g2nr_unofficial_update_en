@@ -16,7 +16,7 @@ instance DIA_Till_HALLO(C_Info)
 	nr = 3;
 	condition = DIA_Till_HALLO_Condition;
 	information = DIA_Till_HALLO_Info;
-	description = "Привет.";
+	description = "Hi.";
 };
 
 
@@ -30,13 +30,13 @@ func int DIA_Till_HALLO_Condition()
 
 func void DIA_Till_HALLO_Info()
 {
-	AI_Output(other,self,"DIA_Till_HALLO_15_00");	//Привет.
-	AI_Output(self,other,"DIA_Till_HALLO_03_01");	//Я не разговариваю с рабочими. Сколько тебе это повторять?
+	AI_Output(other,self,"DIA_Till_HALLO_15_00");	//Well, kiddo?
+	AI_Output(self,other,"DIA_Till_HALLO_03_01");	//That's no way for a farmhand to talk to me - just how often do I have to remind you?
 	Info_ClearChoices(DIA_Till_HALLO);
-	Info_AddChoice(DIA_Till_HALLO,"Я не рабочий.",DIA_Till_HALLO_keinervoneuch);
+	Info_AddChoice(DIA_Till_HALLO,"I'm not a field hand.",DIA_Till_HALLO_keinervoneuch);
 	if(!Npc_IsDead(Sekob))
 	{
-		Info_AddChoice(DIA_Till_HALLO,"Ты командуешь здесь?",DIA_Till_HALLO_selber);
+		Info_AddChoice(DIA_Till_HALLO,"Are you in charge here?",DIA_Till_HALLO_selber);
 	};
 	if(Kapitel < 3)
 	{
@@ -46,16 +46,16 @@ func void DIA_Till_HALLO_Info()
 
 func void DIA_Till_HALLO_selber()
 {
-	AI_Output(other,self,"DIA_Till_HALLO_selber_15_00");	//Ты командуешь здесь?
-	AI_Output(self,other,"DIA_Till_HALLO_selber_03_01");	//(запуганно) Э-э. Нет, я всего лишь сын Секоба. Но когда старика больше не будет с нами, вся земля, что ты видишь вокруг, перейдет ко мне.
-	AI_Output(other,self,"DIA_Till_HALLO_selber_15_02");	//Потрясающе!
+	AI_Output(other,self,"DIA_Till_HALLO_selber_15_00");	//Are you in charge here?
+	AI_Output(self,other,"DIA_Till_HALLO_selber_03_01");	//(intimidated) Eh. No, I'm only Sekob's son. But once my old man is no longer with us, then all the land you can see here will belong to me.
+	AI_Output(other,self,"DIA_Till_HALLO_selber_15_02");	//Amazing!
 	Info_ClearChoices(DIA_Till_HALLO);
 };
 
 func void DIA_Till_HALLO_keinervoneuch()
 {
-	AI_Output(other,self,"DIA_Till_HALLO_keinervoneuch_15_00");	//Я не рабочий.
-	AI_Output(self,other,"DIA_Till_HALLO_keinervoneuch_03_01");	//А чего тебе тогда надо? У нас ничего нет. Так что лучше уходи.
+	AI_Output(other,self,"DIA_Till_HALLO_keinervoneuch_15_00");	//I'm not a field hand.
+	AI_Output(self,other,"DIA_Till_HALLO_keinervoneuch_03_01");	//And what do you want here? We have nothing. So you can just leave right now.
 	Info_ClearChoices(DIA_Till_HALLO);
 };
 
@@ -66,7 +66,7 @@ instance DIA_Till_FELDARBEITER(C_Info)
 	nr = 4;
 	condition = DIA_Till_FELDARBEITER_Condition;
 	information = DIA_Till_FELDARBEITER_Info;
-	description = "Вы всегда так обращаетесь со своими работниками?";
+	description = "Is that how you always treat your field workers?";
 };
 
 
@@ -80,8 +80,8 @@ func int DIA_Till_FELDARBEITER_Condition()
 
 func void DIA_Till_FELDARBEITER_Info()
 {
-	AI_Output(other,self,"DIA_Till_FELDARBEITER_15_00");	//Вы всегда так обращаетесь со своими работниками?
-	AI_Output(self,other,"DIA_Till_FELDARBEITER_03_01");	//Конечно - иначе нельзя. Если не поддерживать дисциплину, никто не будет работать - это известное правило.
+	AI_Output(other,self,"DIA_Till_FELDARBEITER_15_00");	//Is that how you always treat your field workers?
+	AI_Output(self,other,"DIA_Till_FELDARBEITER_03_01");	//Of course - they need that. Whoever doesn't toe the line here gets thrashed, that's the way it goes.
 };
 
 
@@ -91,7 +91,7 @@ instance DIA_Till_SEKOB(C_Info)
 	nr = 9;
 	condition = DIA_Till_SEKOB_Condition;
 	information = DIA_Till_SEKOB_Info;
-	description = "Мне нужно поговорить с твоим отцом.";
+	description = "I need to talk to your father.";
 };
 
 
@@ -108,14 +108,14 @@ func int DIA_Till_SEKOB_Condition()
 
 func void DIA_Till_SEKOB_Info()
 {
-	AI_Output(other,self,"DIA_Till_SEKOB_15_00");	//Мне нужно поговорить с твоим отцом.
-	AI_Output(self,other,"DIA_Till_SEKOB_03_01");	//У него нет на это времени. Я его представитель. Чем я могу помочь тебе?
-	AI_Output(other,self,"DIA_Till_SEKOB_15_02");	//Поможешь, если отведешь к своему отцу.
-	AI_Output(self,other,"DIA_Till_SEKOB_03_03");	//Ты считаешь себя крепким парнем и хорошим бойцом, да?
-	AI_Output(other,self,"DIA_Till_SEKOB_15_04");	//Лучшим.
-	AI_Output(self,other,"DIA_Till_SEKOB_03_05");	//Возможно, тогда стоит позвать его.
-	AI_Output(other,self,"DIA_Till_SEKOB_15_06");	//Не беспокойся, мальчик. Я найду его сам.
-	AI_Output(self,other,"DIA_Till_SEKOB_03_07");	//Как скажешь.
+	AI_Output(other,self,"DIA_Till_SEKOB_15_00");	//I need to talk to your father.
+	AI_Output(self,other,"DIA_Till_SEKOB_03_01");	//He hasn't got time. But I'm his deputy. What can I help you with?
+	AI_Output(other,self,"DIA_Till_SEKOB_15_02");	//By introducing me to your father.
+	AI_Output(self,other,"DIA_Till_SEKOB_03_03");	//You're a real tough guy and a good fighter, huh?
+	AI_Output(other,self,"DIA_Till_SEKOB_15_04");	//The best.
+	AI_Output(self,other,"DIA_Till_SEKOB_03_05");	//I think maybe I'd better get him then.
+	AI_Output(other,self,"DIA_Till_SEKOB_15_06");	//Never mind, boy. I'll find him, I'm sure.
+	AI_Output(self,other,"DIA_Till_SEKOB_03_07");	//If you say so.
 	AI_StopProcessInfos(self);
 };
 
@@ -126,7 +126,7 @@ instance DIA_Till_WASMACHSTDU(C_Info)
 	nr = 10;
 	condition = DIA_Till_WASMACHSTDU_Condition;
 	information = DIA_Till_WASMACHSTDU_Info;
-	description = "А что ты делаешь, когда не играешь в хозяина этой фермы?";
+	description = "So what do you do?";
 };
 
 
@@ -140,15 +140,15 @@ func int DIA_Till_WASMACHSTDU_Condition()
 
 func void DIA_Till_WASMACHSTDU_Info()
 {
-	AI_Output(other,self,"DIA_Till_WASMACHSTDU_15_00");	//А что ты делаешь, когда не играешь в хозяина этой фермы?
-	AI_Output(self,other,"DIA_Till_WASMACHSTDU_03_01");	//Стою на страже.
+	AI_Output(other,self,"DIA_Till_WASMACHSTDU_15_00");	//So what do you do when you're not busy playing ruler of the farm?
+	AI_Output(self,other,"DIA_Till_WASMACHSTDU_03_01");	//Stand guard.
 	if(other.guild != GIL_MIL)
 	{
-		AI_Output(self,other,"DIA_Till_WASMACHSTDU_03_02");	//Грязные ополченцы из города все чаще забредают на наши земли и воруют все, что плохо лежит.
-		AI_Output(self,other,"DIA_Till_WASMACHSTDU_03_03");	//Эти ублюдки были здесь только на прошлой неделе, они украли наших овец.
-		AI_Output(self,other,"DIA_Till_WASMACHSTDU_03_04");	//Если бы я добрался до одного из них, ему бы не поздоровилось.
+		AI_Output(self,other,"DIA_Till_WASMACHSTDU_03_02");	//The filthy militiamen from the city are coming onto our land more and more often and stealing everything they can get their hands on.
+		AI_Output(self,other,"DIA_Till_WASMACHSTDU_03_03");	//Only last week the bastards were here, and they just took some of our sheep.
+		AI_Output(self,other,"DIA_Till_WASMACHSTDU_03_04");	//If I could get my hands on one of them, I'd make short work of him.
 	};
-	AI_Output(other,self,"DIA_Till_WASMACHSTDU_15_05");	//Конечно!
+	AI_Output(other,self,"DIA_Till_WASMACHSTDU_15_05");	//But of course!
 };
 
 
@@ -158,7 +158,7 @@ instance DIA_Till_WARUMNICHTSLD(C_Info)
 	nr = 11;
 	condition = DIA_Till_WARUMNICHTSLD_Condition;
 	information = DIA_Till_WARUMNICHTSLD_Info;
-	description = "А разве наемники не помогают вам защищаться от ополчения?";
+	description = "Why don't the mercenaries help you against the militia?";
 };
 
 
@@ -172,8 +172,8 @@ func int DIA_Till_WARUMNICHTSLD_Condition()
 
 func void DIA_Till_WARUMNICHTSLD_Info()
 {
-	AI_Output(other,self,"DIA_Till_WARUMNICHTSLD_15_00");	//А разве наемники не помогают вам защищаться от ополчения?
-	AI_Output(self,other,"DIA_Till_WARUMNICHTSLD_03_01");	//Да пока наемники почешутся, я уже успею прогнать всех воров.
+	AI_Output(other,self,"DIA_Till_WARUMNICHTSLD_15_00");	//Why don't the mercenaries help you against the militia?
+	AI_Output(self,other,"DIA_Till_WARUMNICHTSLD_03_01");	//Before they even get warmed up, I've long since driven them off.
 };
 
 
@@ -183,7 +183,7 @@ instance DIA_Till_BRONKO(C_Info)
 	nr = 5;
 	condition = DIA_Till_BRONKO_Condition;
 	information = DIA_Till_BRONKO_Info;
-	description = "Это ваш работник требует плату со всех проходящих мимо?";
+	description = "(ask about Bronco)";
 };
 
 
@@ -200,14 +200,14 @@ func int DIA_Till_BRONKO_Condition()
 
 func void DIA_Till_BRONKO_Info()
 {
-	AI_Output(other,self,"DIA_Till_BRONKO_15_00");	//Это ваш работник требует плату со всех проходящих мимо, утверждая, что ОН тут фермер?
-	AI_Output(self,other,"DIA_Till_BRONKO_03_01");	//(робко) Эээ. Да. Я знаю. Это Бронко. Он делает то, что хочет.
-	AI_Output(self,other,"DIA_Till_BRONKO_03_02");	//Я уже столько раз задавал ему трепку, чтобы он взялся за ум и начал работать, но все без толку...
-	AI_Output(other,self,"DIA_Till_BRONKO_15_03");	//Да?
-	AI_Output(self,other,"DIA_Till_BRONKO_03_04");	//Он все равно не хочет работать.
+	AI_Output(other,self,"DIA_Till_BRONKO_15_00");	//There's this guy who demands a toll from every passer-by, claiming HE's the farmer.
+	AI_Output(self,other,"DIA_Till_BRONKO_03_01");	//(sheepish) Eh. Yes. I know. That's Bronco. He does whatever he wants.
+	AI_Output(self,other,"DIA_Till_BRONKO_03_02");	//Not that I haven't pounded it into him a thousand times that he should finally get back to work.
+	AI_Output(other,self,"DIA_Till_BRONKO_15_03");	//But?
+	AI_Output(self,other,"DIA_Till_BRONKO_03_04");	//He just doesn't do it.
 	if(!Npc_IsDead(Sekob))
 	{
-		AI_Output(self,other,"DIA_Till_BRONKO_03_05");	//Моему отцу очень не нравится, что мне все еще не удалось убедить его вернуться к работе.
+		AI_Output(self,other,"DIA_Till_BRONKO_03_05");	//My father is quite annoyed with me that I still haven't managed to persuade him to go back to work.
 	};
 };
 
@@ -221,7 +221,7 @@ instance DIA_Till_BRONKOZURARBEIT(C_Info)
 	condition = DIA_Till_BRONKOZURARBEIT_Condition;
 	information = DIA_Till_BRONKOZURARBEIT_Info;
 	permanent = TRUE;
-	description = "Может быть, я смогу помочь.";
+	description = "Maybe I can help you.";
 };
 
 
@@ -235,47 +235,47 @@ func int DIA_Till_BRONKOZURARBEIT_Condition()
 
 func void DIA_Till_BRONKOZURARBEIT_Info()
 {
-	AI_Output(other,self,"DIA_Till_BRONKOZURARBEIT_15_00");	//Может быть, я смогу помочь.
-	AI_Output(self,other,"DIA_Till_BRONKOZURARBEIT_03_01");	//Что ты хочешь сказать этим? Хорошо, послушай, если ты сможешь заставить Бронко работать, я заплачу тебе, скажем, 10 золотых монет. Что скажешь?
+	AI_Output(other,self,"DIA_Till_BRONKOZURARBEIT_15_00");	//Maybe I can help you.
+	AI_Output(self,other,"DIA_Till_BRONKOZURARBEIT_03_01");	//Do you mean that? Okay, listen, if you get Bronco to go back to work, I'll pay you, shall we say 10 gold pieces. What do you say?
 	Till_Angebot = 10;
 	Info_ClearChoices(DIA_Till_BRONKOZURARBEIT);
 	if(Till_IchMachsNurEinmal == TRUE)
 	{
-		Info_AddChoice(DIA_Till_BRONKOZURARBEIT,"Я хочу больше.",DIA_Till_BRONKOZURARBEIT_mehr);
+		Info_AddChoice(DIA_Till_BRONKOZURARBEIT,"I want more.",DIA_Till_BRONKOZURARBEIT_mehr);
 	}
 	else
 	{
-		Info_AddChoice(DIA_Till_BRONKOZURARBEIT,"Нет проблем. Но мне нужно больше денег.",DIA_Till_BRONKOZURARBEIT_mehr);
+		Info_AddChoice(DIA_Till_BRONKOZURARBEIT,"I want more.",DIA_Till_BRONKOZURARBEIT_mehr);
 	};
-	Info_AddChoice(DIA_Till_BRONKOZURARBEIT,"Хорошо. Я посмотрю, что можно сделать.",DIA_Till_BRONKOZURARBEIT_ok);
-	Info_AddChoice(DIA_Till_BRONKOZURARBEIT,"Я подумаю над этим.",DIA_Till_BRONKOZURARBEIT_nochnicht);
+	Info_AddChoice(DIA_Till_BRONKOZURARBEIT,"All right. I'll see what I can do.",DIA_Till_BRONKOZURARBEIT_ok);
+	Info_AddChoice(DIA_Till_BRONKOZURARBEIT,"I'll think about it.",DIA_Till_BRONKOZURARBEIT_nochnicht);
 };
 
 func void DIA_Till_BRONKOZURARBEIT_nochnicht()
 {
-	AI_Output(other,self,"DIA_Till_BRONKOZURARBEIT_nochnicht_15_00");	//Я подумаю над этим.
-	AI_Output(self,other,"DIA_Till_BRONKOZURARBEIT_nochnicht_03_01");	//Как хочешь.
+	AI_Output(other,self,"DIA_Till_BRONKOZURARBEIT_nochnicht_15_00");	//I'll think about it.
+	AI_Output(self,other,"DIA_Till_BRONKOZURARBEIT_nochnicht_03_01");	//Suit yourself.
 	Info_ClearChoices(DIA_Till_BRONKOZURARBEIT);
 	AI_StopProcessInfos(self);
 };
 
 func void DIA_Till_BRONKOZURARBEIT_ok()
 {
-	AI_Output(other,self,"DIA_Till_BRONKOZURARBEIT_ok_15_00");	//Хорошо. Я посмотрю, что можно сделать.
-	AI_Output(self,other,"DIA_Till_BRONKOZURARBEIT_ok_03_01");	//Но поторопись с этим.
+	AI_Output(other,self,"DIA_Till_BRONKOZURARBEIT_ok_15_00");	//All right. I'll see what I can do.
+	AI_Output(self,other,"DIA_Till_BRONKOZURARBEIT_ok_03_01");	//But hurry up about it.
 	DIA_Till_BRONKOZURARBEIT_noPerm = TRUE;
 	if(MIS_Sekob_Bronko_eingeschuechtert != LOG_SUCCESS)
 	{
 		MIS_Sekob_Bronko_eingeschuechtert = LOG_RUNNING;
 		Log_CreateTopic(TOPIC_Bronkoeingeschuechtert,LOG_MISSION);
 		Log_SetTopicStatus(TOPIC_Bronkoeingeschuechtert,LOG_RUNNING);
-		B_LogEntry(TOPIC_Bronkoeingeschuechtert,"Тилл не может заставить Бронко работать. Тилл хочет, чтобы это попробовал сделать я.");
+		B_LogEntry(TOPIC_Bronkoeingeschuechtert,"Till is late with his assignment, because Bronko refuses to work.");
 	}
 	else
 	{
 		Log_CreateTopic(TOPIC_Bronkoeingeschuechtert,LOG_MISSION);
 		Log_SetTopicStatus(TOPIC_Bronkoeingeschuechtert,LOG_SUCCESS);
-		B_LogEntry(TOPIC_Bronkoeingeschuechtert,"Тилл немного опоздал со своим заданием, потому что Бронко уже работает на поле.");
+		B_LogEntry(TOPIC_Bronkoeingeschuechtert,"Till is late with his assignment, because Bronko refuses to work.");
 	};
 	AI_StopProcessInfos(self);
 };
@@ -284,50 +284,50 @@ func void DIA_Till_BRONKOZURARBEIT_mehr()
 {
 	if(Till_IchMachsNurEinmal == TRUE)
 	{
-		AI_Output(other,self,"DIA_Till_BRONKOZURARBEIT_mehr_15_00");	//Я хочу больше.
+		AI_Output(other,self,"DIA_Till_BRONKOZURARBEIT_mehr_15_00");	//I want more.
 	}
 	else
 	{
-		AI_Output(other,self,"DIA_Till_BRONKOZURARBEIT_mehr_15_01");	//Нет проблем. Но мне нужно больше денег.
+		AI_Output(other,self,"DIA_Till_BRONKOZURARBEIT_mehr_15_01");	//No problem. But I want more money.
 		Till_IchMachsNurEinmal = TRUE;
 	};
 	if(Till_Angebot == 10)
 	{
-		AI_Output(self,other,"DIA_Till_BRONKOZURARBEIT_mehr_03_02");	//Хорошо. 20 золотых монет.
+		AI_Output(self,other,"DIA_Till_BRONKOZURARBEIT_mehr_03_02");	//All right. 20 gold pieces, then.
 		Info_ClearChoices(DIA_Till_BRONKOZURARBEIT);
-		Info_AddChoice(DIA_Till_BRONKOZURARBEIT,"Я хочу больше.",DIA_Till_BRONKOZURARBEIT_mehr);
-		Info_AddChoice(DIA_Till_BRONKOZURARBEIT,"Хорошо. Я посмотрю, что можно сделать.",DIA_Till_BRONKOZURARBEIT_ok);
+		Info_AddChoice(DIA_Till_BRONKOZURARBEIT,"I want more.",DIA_Till_BRONKOZURARBEIT_mehr);
+		Info_AddChoice(DIA_Till_BRONKOZURARBEIT,"All right. I'll see what I can do.",DIA_Till_BRONKOZURARBEIT_ok);
 		Till_Angebot = 20;
 	}
 	else if(Till_Angebot == 20)
 	{
 		AI_Output(self,other,"DIA_Till_BRONKOZURARBEIT_mehr_03_03");	//30?
 		Info_ClearChoices(DIA_Till_BRONKOZURARBEIT);
-		Info_AddChoice(DIA_Till_BRONKOZURARBEIT,"Я хочу больше.",DIA_Till_BRONKOZURARBEIT_mehr);
-		Info_AddChoice(DIA_Till_BRONKOZURARBEIT,"Хорошо. Я посмотрю, что можно сделать.",DIA_Till_BRONKOZURARBEIT_ok);
+		Info_AddChoice(DIA_Till_BRONKOZURARBEIT,"I want more.",DIA_Till_BRONKOZURARBEIT_mehr);
+		Info_AddChoice(DIA_Till_BRONKOZURARBEIT,"All right. I'll see what I can do.",DIA_Till_BRONKOZURARBEIT_ok);
 		Till_Angebot = 30;
 	}
 	else if(Till_Angebot == 30)
 	{
-		AI_Output(self,other,"DIA_Till_BRONKOZURARBEIT_mehr_03_04");	//Может быть... 50?
+		AI_Output(self,other,"DIA_Till_BRONKOZURARBEIT_mehr_03_04");	//Maybe... 50?
 		Info_ClearChoices(DIA_Till_BRONKOZURARBEIT);
-		Info_AddChoice(DIA_Till_BRONKOZURARBEIT,"Я хочу больше.",DIA_Till_BRONKOZURARBEIT_mehr);
-		Info_AddChoice(DIA_Till_BRONKOZURARBEIT,"Хорошо. Я посмотрю, что можно сделать.",DIA_Till_BRONKOZURARBEIT_ok);
+		Info_AddChoice(DIA_Till_BRONKOZURARBEIT,"I want more.",DIA_Till_BRONKOZURARBEIT_mehr);
+		Info_AddChoice(DIA_Till_BRONKOZURARBEIT,"All right. I'll see what I can do.",DIA_Till_BRONKOZURARBEIT_ok);
 		Till_Angebot = 50;
 	}
 	else if(Till_Angebot == 50)
 	{
-		AI_Output(self,other,"DIA_Till_BRONKOZURARBEIT_mehr_03_05");	//Хорошо. 70?
+		AI_Output(self,other,"DIA_Till_BRONKOZURARBEIT_mehr_03_05");	//All right. 70?
 		Info_ClearChoices(DIA_Till_BRONKOZURARBEIT);
-		Info_AddChoice(DIA_Till_BRONKOZURARBEIT,"Я хочу больше.",DIA_Till_BRONKOZURARBEIT_mehr);
-		Info_AddChoice(DIA_Till_BRONKOZURARBEIT,"Хорошо. Я посмотрю, что можно сделать.",DIA_Till_BRONKOZURARBEIT_ok);
+		Info_AddChoice(DIA_Till_BRONKOZURARBEIT,"I want more.",DIA_Till_BRONKOZURARBEIT_mehr);
+		Info_AddChoice(DIA_Till_BRONKOZURARBEIT,"All right. I'll see what I can do.",DIA_Till_BRONKOZURARBEIT_ok);
 		Till_Angebot = 70;
 	}
 	else if(Till_Angebot == 70)
 	{
-		AI_Output(self,other,"DIA_Till_BRONKOZURARBEIT_mehr_03_06");	//Хорошо, хорошо! Я дам тебе 100 золотых монет. Но это все, что у меня есть.
+		AI_Output(self,other,"DIA_Till_BRONKOZURARBEIT_mehr_03_06");	//Okay, okay! I'll give you 100 gold coins. But that's all I have.
 		Info_ClearChoices(DIA_Till_BRONKOZURARBEIT);
-		Info_AddChoice(DIA_Till_BRONKOZURARBEIT,"Хорошо. Я посмотрю, что можно сделать.",DIA_Till_BRONKOZURARBEIT_ok);
+		Info_AddChoice(DIA_Till_BRONKOZURARBEIT,"All right. I'll see what I can do.",DIA_Till_BRONKOZURARBEIT_ok);
 		Till_Angebot = 100;
 	};
 };
@@ -339,7 +339,7 @@ instance DIA_Till_BRONKOWIEDERANARBEIT(C_Info)
 	nr = 7;
 	condition = DIA_Till_BRONKOWIEDERANARBEIT_Condition;
 	information = DIA_Till_BRONKOWIEDERANARBEIT_Info;
-	description = "Бронко вернулся к работе.";
+	description = "Bronco is back at work.";
 };
 
 
@@ -356,18 +356,18 @@ func int DIA_Till_BRONKOWIEDERANARBEIT_Condition()
 
 func void DIA_Till_BRONKOWIEDERANARBEIT_Info()
 {
-	AI_Output(other,self,"DIA_Till_BRONKOWIEDERANARBEIT_15_00");	//Бронко вернулся к работе.
-	AI_Output(self,other,"DIA_Till_BRONKOWIEDERANARBEIT_03_01");	//Правда? Это превосходно.
-	AI_Output(other,self,"DIA_Till_BRONKOWIEDERANARBEIT_15_02");	//Да. И теперь я хочу получить мои деньги.
+	AI_Output(other,self,"DIA_Till_BRONKOWIEDERANARBEIT_15_00");	//Bronco is back at work.
+	AI_Output(self,other,"DIA_Till_BRONKOWIEDERANARBEIT_03_01");	//Really? That's terrific.
+	AI_Output(other,self,"DIA_Till_BRONKOWIEDERANARBEIT_15_02");	//Yes. And now I want my cash.
 	if(Till_Angebot <= 50)
 	{
-		AI_Output(self,other,"DIA_Till_BRONKOWIEDERANARBEIT_03_03");	//(колеблясь) Мммм. Хорошо. Сделка есть сделка, правда?
+		AI_Output(self,other,"DIA_Till_BRONKOWIEDERANARBEIT_03_03");	//(hesitantly) Mmh. Well. Business is business, right?
 		CreateInvItems(self,ItMi_Gold,Till_Angebot);
 		B_GiveInvItems(self,other,ItMi_Gold,Till_Angebot);
 	}
 	else
 	{
-		AI_Output(self,other,"DIA_Till_BRONKOWIEDERANARBEIT_03_04");	//К сожалению, у меня нет такой суммы. Но я очень благодарен тебе за помощь.
+		AI_Output(self,other,"DIA_Till_BRONKOWIEDERANARBEIT_03_04");	//Unfortunately, I don't have that much money. But I'm very grateful for your help.
 		Till_HatSeinGeldBehalten = TRUE;
 	};
 	B_GivePlayerXP(XP_BronkoGehtAnDieArbeit);
@@ -382,7 +382,7 @@ instance DIA_Till_PERMKAP1(C_Info)
 	condition = DIA_Till_PERMKAP1_Condition;
 	information = DIA_Till_PERMKAP1_Info;
 	permanent = TRUE;
-	description = "(подразнить)";
+	description = "(annoy Till)";
 };
 
 
@@ -423,26 +423,26 @@ func void DIA_Till_PERMKAP1_Info()
 	{
 		if((MIS_BringRosiBackToSekob != LOG_SUCCESS) && (Rosi_FleeFromSekob_Kap5 == TRUE))
 		{
-			AI_Output(other,self,"DIA_Till_PERMKAP1_15_00");	//А до дома-то далеко, а? Папочка не сможет помочь тебе здесь.
-			AI_Output(self,other,"DIA_Till_PERMKAP1_03_01");	//Когда-нибудь я набью тебе морду.
+			AI_Output(other,self,"DIA_Till_PERMKAP1_15_00");	//Far away from home, are you? Daddy won't be able to help you here.
+			AI_Output(self,other,"DIA_Till_PERMKAP1_03_01");	//One of these days I'm going to shut your big mouth.
 		};
-		AI_Output(other,self,"DIA_Till_PERMKAP1_15_02");	//Ты, трус, радуйся, если я оставлю тебя в живых.
-		AI_Output(self,other,"DIA_Till_PERMKAP1_03_03");	//Тогда оставь меня в покое.
+		AI_Output(other,self,"DIA_Till_PERMKAP1_15_02");	//You loser, count yourself lucky if I let you keep your life.
+		AI_Output(self,other,"DIA_Till_PERMKAP1_03_03");	//Then just leave me alone.
 	}
 	else if(self.aivar[AIV_LastFightAgainstPlayer] == FIGHT_LOST)
 	{
-		AI_Output(other,self,"DIA_Till_PERMKAP1_15_04");	//Может, тебе стоит питаться получше, чтобы ты вырос большим и сильным.
-		AI_Output(self,other,"DIA_Till_PERMKAP1_03_05");	//Когда-нибудь я поквитаюсь с тобой.
+		AI_Output(other,self,"DIA_Till_PERMKAP1_15_04");	//Maybe you should eat more so you'll grow big and strong.
+		AI_Output(self,other,"DIA_Till_PERMKAP1_03_05");	//One day I'll show you.
 	}
 	else if(Till_HatSeinGeldBehalten == TRUE)
 	{
-		AI_Output(other,self,"DIA_Till_PERMKAP1_15_06");	//Ах ты, жалкий маленький...
-		AI_Output(self,other,"DIA_Till_PERMKAP1_03_07");	//Уходи.
+		AI_Output(other,self,"DIA_Till_PERMKAP1_15_06");	//You miserable little...
+		AI_Output(self,other,"DIA_Till_PERMKAP1_03_07");	//Just go away.
 	}
 	else
 	{
-		AI_Output(other,self,"DIA_Till_PERMKAP1_15_08");	//Тебе сегодня никто еще не бил в морду?
-		AI_Output(self,other,"DIA_Till_PERMKAP1_03_09");	//Оставь меня в покое, ты, идиот!
+		AI_Output(other,self,"DIA_Till_PERMKAP1_15_08");	//Has anyone blown your nose for you today?
+		AI_Output(self,other,"DIA_Till_PERMKAP1_03_09");	//Leave me alone, you idiot.
 	};
 	AI_StopProcessInfos(self);
 };

@@ -16,7 +16,7 @@ instance DIA_Marduk_JOB(C_Info)
 	nr = 1;
 	condition = DIA_Marduk_JOB_Condition;
 	information = DIA_Marduk_JOB_Info;
-	description = "Что ты делаешь здесь?";
+	description = "What's your job here?";
 };
 
 
@@ -27,8 +27,8 @@ func int DIA_Marduk_JOB_Condition()
 
 func void DIA_Marduk_JOB_Info()
 {
-	AI_Output(other,self,"DIA_Marduk_JOB_15_00");	//Что ты делаешь здесь?
-	AI_Output(self,other,"DIA_Marduk_JOB_05_01");	//Я готовлю паладинов к сражению против Зла.
+	AI_Output(other,self,"DIA_Marduk_JOB_15_00");	//What's your job here?
+	AI_Output(self,other,"DIA_Marduk_JOB_05_01");	//I prepare the paladins for their fight against Evil.
 };
 
 
@@ -38,7 +38,7 @@ instance DIA_Marduk_Arbeit(C_Info)
 	nr = 3;
 	condition = DIA_Marduk_Arbeit_Condition;
 	information = DIA_Marduk_Arbeit_Info;
-	description = "Могу я сделать что-нибудь для тебя, Мастер?";
+	description = "Is there anything I can do for you, Master?";
 };
 
 
@@ -52,8 +52,8 @@ func int DIA_Marduk_Arbeit_Condition()
 
 func void DIA_Marduk_Arbeit_Info()
 {
-	AI_Output(other,self,"DIA_Marduk_Arbeit_15_00");	//Могу я сделать что-нибудь для тебя, Мастер?
-	AI_Output(self,other,"DIA_Marduk_Arbeit_05_01");	//Для меня? Нет, мне не нужна твоя помощь. Лучше помолись за воинов Инноса, отправившихся в Долину Рудников.
+	AI_Output(other,self,"DIA_Marduk_Arbeit_15_00");	//Is there anything I can do for you, Master?
+	AI_Output(self,other,"DIA_Marduk_Arbeit_05_01");	//For me? No, I do not require your help. Pray rather for the well-being of the warriors of Innos who have gone to the Valley of Mines.
 	MIS_MardukBeten = LOG_RUNNING;
 	Log_CreateTopic(TOPIC_MardukBeten,LOG_MISSION);
 	Log_SetTopicStatus(TOPIC_MardukBeten,LOG_RUNNING);
@@ -67,7 +67,7 @@ instance DIA_Marduk_Gebetet(C_Info)
 	nr = 3;
 	condition = DIA_Marduk_Gebetet_Condition;
 	information = DIA_Marduk_Gebetet_Info;
-	description = "Я помолился за паладинов.";
+	description = "I prayed for the paladins.";
 };
 
 
@@ -81,8 +81,8 @@ func int DIA_Marduk_Gebetet_Condition()
 
 func void DIA_Marduk_Gebetet_Info()
 {
-	AI_Output(other,self,"DIA_Marduk_Gebetet_15_00");	//Я помолился за паладинов.
-	AI_Output(self,other,"DIA_Marduk_Gebetet_05_01");	//Это хорошо. А теперь возвращайся к своей работе.
+	AI_Output(other,self,"DIA_Marduk_Gebetet_15_00");	//I prayed for the paladins.
+	AI_Output(self,other,"DIA_Marduk_Gebetet_05_01");	//You have done well. Now go back to doing your work.
 	MIS_MardukBeten = LOG_SUCCESS;
 	B_GivePlayerXP(XP_MardukBeten);
 };
@@ -95,7 +95,7 @@ instance DIA_Marduk_Evil(C_Info)
 	condition = DIA_Marduk_Evil_Condition;
 	information = DIA_Marduk_Evil_Info;
 	permanent = TRUE;
-	description = "Что такое 'Зло'?";
+	description = "What is 'Evil'?";
 };
 
 
@@ -109,11 +109,11 @@ func int DIA_Marduk_Evil_Condition()
 
 func void DIA_Marduk_Evil_Info()
 {
-	AI_Output(other,self,"DIA_Marduk_Evil_15_00");	//Что такое 'Зло'?
-	AI_Output(self,other,"DIA_Marduk_Evil_05_01");	//Зло повсюду. Оно порождение Белиара, извечного противника Инноса.
-	AI_Output(self,other,"DIA_Marduk_Evil_05_02");	//Это всепоглощающая Тьма, которая пытается навсегда закрыть от нас Свет Инноса.
-	AI_Output(self,other,"DIA_Marduk_Evil_05_03");	//Белиар - Повелитель Тьмы, Ненависти и Разрушений.
-	AI_Output(self,other,"DIA_Marduk_Evil_05_04");	//Только те из нас, чьи сердца горят Святым Огнем Инноса, несут сияющий Свет Инноса в наш мир и изгоняют Тьму.
+	AI_Output(other,self,"DIA_Marduk_Evil_15_00");	//What is 'Evil'?
+	AI_Output(self,other,"DIA_Marduk_Evil_05_01");	//Evil is everywhere. It is the power of Beliar, the eternal adversary of Innos.
+	AI_Output(self,other,"DIA_Marduk_Evil_05_02");	//It is the all-encompassing blackness which seeks to blot out the Light of Innos forever.
+	AI_Output(self,other,"DIA_Marduk_Evil_05_03");	//Beliar is the Lord of Darkness, of Hate and Destruction.
+	AI_Output(self,other,"DIA_Marduk_Evil_05_04");	//Only those among us in whose hearts blazes the Holy Fire of Innos will bear the radiant Light of Innos into the world and banish the darkness.
 };
 
 
@@ -123,7 +123,7 @@ instance DIA_Marduk_Pal(C_Info)
 	nr = 6;
 	condition = DIA_Marduk_Pal_Condition;
 	information = DIA_Marduk_Pal_Info;
-	description = "Но в монастыре живут только маги и послушники.";
+	description = "But there are only magicians and novices living in the monastery.";
 };
 
 
@@ -137,10 +137,10 @@ func int DIA_Marduk_Pal_Condition()
 
 func void DIA_Marduk_Pal_Info()
 {
-	AI_Output(other,self,"DIA_Marduk_Pal_15_00");	//Но в монастыре живут только маги и послушники.
-	AI_Output(self,other,"DIA_Marduk_Pal_05_01");	//Правильно. В отличие от нашей общины, которая чтит Слово Инноса...
-	AI_Output(self,other,"DIA_Marduk_Pal_05_02");	//... паладины чтят превыше всего дела нашего Владыки.
-	AI_Output(self,other,"DIA_Marduk_Pal_05_03");	//Мы все - представители Инноса, но паладины - его воины, идущие в бой с его именем на устах и прославляя его величие.
+	AI_Output(other,self,"DIA_Marduk_Pal_15_00");	//But there are only magicians and novices living in the monastery.
+	AI_Output(self,other,"DIA_Marduk_Pal_05_01");	//That is correct. In contrast to our community which honors the Word of Innos ...
+	AI_Output(self,other,"DIA_Marduk_Pal_05_02");	//...the paladins honor the great deeds of our Lord, above all else.
+	AI_Output(self,other,"DIA_Marduk_Pal_05_03");	//We are the representatives of Innos, but the paladins are his warriors, who go into battle in his name and increase his glory.
 };
 
 
@@ -150,7 +150,7 @@ instance DIA_Marduk_BEFORETEACH(C_Info)
 	nr = 3;
 	condition = DIA_Marduk_BEFORETEACH_Condition;
 	information = DIA_Marduk_BEFORETEACH_Info;
-	description = "Ты можешь чему-нибудь научить меня?";
+	description = "Is there anything you can teach me?";
 };
 
 
@@ -164,11 +164,11 @@ func int DIA_Marduk_BEFORETEACH_Condition()
 
 func void DIA_Marduk_BEFORETEACH_Info()
 {
-	AI_Output(other,self,"DIA_Marduk_BEFORETEACH_15_00");	//Ты можешь чему-нибудь научить меня?
-	AI_Output(self,other,"DIA_Marduk_BEFORETEACH_05_01");	//Я эксперт в магии льда и грома. Я могу обучить тебя этим дисциплинам.
+	AI_Output(other,self,"DIA_Marduk_BEFORETEACH_15_00");	//Is there anything you can teach me?
+	AI_Output(self,other,"DIA_Marduk_BEFORETEACH_05_01");	//I am an expert in the magics of ice and thunder. I can teach you their power.
 	if(other.guild != GIL_KDF)
 	{
-		AI_Output(self,other,"DIA_Marduk_BEFORETEACH_05_02");	//Однако я обучаю только магов.
+		AI_Output(self,other,"DIA_Marduk_BEFORETEACH_05_02");	//However, I only instruct magicians.
 		if(other.guild == GIL_NOV)
 		{
 			Log_CreateTopic(TOPIC_KlosterTeacher,LOG_NOTE);
@@ -190,7 +190,7 @@ instance DIA_Marduk_TEACH(C_Info)
 	condition = DIA_Marduk_TEACH_Condition;
 	information = DIA_Marduk_TEACH_Info;
 	permanent = TRUE;
-	description = "Я хочу изучить новые заклинания.";
+	description = "Teach me (create runes).";
 };
 
 
@@ -241,7 +241,7 @@ func void DIA_Marduk_TEACH_Info()
 	};
 	if(abletolearn < 1)
 	{
-		AI_Output(self,other,"DIA_Marduk_TEACH_05_01");	//Сейчас я не могу обучить тебя.
+		AI_Output(self,other,"DIA_Marduk_TEACH_05_01");	//At the moment I cannot teach you.
 		if(Npc_GetTalentSkill(other,NPC_TALENT_MAGE) == 0)
 		{
 			PrintScreen(PRINT_MAGCIRCLES_NEEDFIRST,-1,-1,FONT_ScreenSmall,2);
@@ -306,56 +306,56 @@ func int DIA_Marduk_Kap3_Hello_Condition()
 
 func void DIA_Marduk_Kap3_Hello_Info()
 {
-	AI_Output(self,other,"DIA_Marduk_Kap3_Hello_Info_05_00");	//Добро пожаловать, сын мой.
+	AI_Output(self,other,"DIA_Marduk_Kap3_Hello_Info_05_00");	//Welcome, my son.
 	if(other.guild == GIL_PAL)
 	{
-		AI_Output(self,other,"DIA_Marduk_Kap3_Hello_Info_05_01");	//С каких это пор ты стал паладином?
+		AI_Output(self,other,"DIA_Marduk_Kap3_Hello_Info_05_01");	//Since when are you one of the paladins?
 	}
 	else if((other.guild == GIL_DJG) || (other.guild == GIL_SLD) || (other.guild == GIL_NONE))
 	{
-		AI_Output(self,other,"DIA_Marduk_Kap3_Hello_Info_05_02");	//Откуда ты пришел?
+		AI_Output(self,other,"DIA_Marduk_Kap3_Hello_Info_05_02");	//Where do you come from?
 	};
 	Info_ClearChoices(DIA_Marduk_Kap3_Hello);
-	Info_AddChoice(DIA_Marduk_Kap3_Hello,"Это не твое дело.",DIA_Marduk_Kap3_Hello_NotYourConcern);
+	Info_AddChoice(DIA_Marduk_Kap3_Hello,"That's none of your business.",DIA_Marduk_Kap3_Hello_NotYourConcern);
 	if(other.guild == GIL_PAL)
 	{
-		Info_AddChoice(DIA_Marduk_Kap3_Hello,"Совсем недавно.",DIA_Marduk_Kap3_Hello_Soon);
+		Info_AddChoice(DIA_Marduk_Kap3_Hello,"Only for a short time.",DIA_Marduk_Kap3_Hello_Soon);
 	}
 	else if((other.guild == GIL_DJG) || (other.guild == GIL_SLD))
 	{
-		Info_AddChoice(DIA_Marduk_Kap3_Hello,"Я пришел с фермы.",DIA_Marduk_Kap3_Hello_DJG);
+		Info_AddChoice(DIA_Marduk_Kap3_Hello,"I've come from the farms.",DIA_Marduk_Kap3_Hello_DJG);
 	};
 };
 
 func void DIA_Marduk_Kap3_Hello_NotYourConcern()
 {
-	AI_Output(other,self,"DIA_Marduk_Kap3_Hello_NotYourConcern_15_00");	//Это не твое дело.
+	AI_Output(other,self,"DIA_Marduk_Kap3_Hello_NotYourConcern_15_00");	//That's none of your business.
 	if(other.guild == GIL_PAL)
 	{
-		AI_Output(self,other,"DIA_Marduk_Kap3_Hello_NotYourConcern_05_01");	//(ворчливо) Паладин всегда должен быть вежливым и скромным. Ты должен защищать тех, кто не может защитить себя сам.
-		AI_Output(self,other,"DIA_Marduk_Kap3_Hello_NotYourConcern_05_02");	//(ворчливо) Это привилегия, и ты должен быть благодарен, что Иннос дает тебе такую возможность. Подумай об этом!
+		AI_Output(self,other,"DIA_Marduk_Kap3_Hello_NotYourConcern_05_01");	//(scolding) A paladin should always be polite and modest. It is your task to protect those who cannot protect themselves.
+		AI_Output(self,other,"DIA_Marduk_Kap3_Hello_NotYourConcern_05_02");	//(scolding) It is a privilege and you should be thankful that Innos offers you this opportunity. Think about that!
 	};
 	if((other.guild == GIL_DJG) || (other.guild == GIL_SLD) || (other.guild == GIL_NONE))
 	{
-		AI_Output(self,other,"DIA_Marduk_Kap3_Hello_NotYourConcern_05_03");	//(зло) Эх, раньше всякий сброд не пускали в монастырь. Твое поведение доказывает, что это были хорошие времена.
-		AI_Output(self,other,"DIA_Marduk_Kap3_Hello_NotYourConcern_05_04");	//(предупреждающе) Я предупреждаю тебя, не стоит сеять тут смуту - ты будешь немедленно наказан. Мы не будем проявлять фальшивое великодушие.
+		AI_Output(self,other,"DIA_Marduk_Kap3_Hello_NotYourConcern_05_03");	//(angry) There were times when it was not possible for rabble to enter our holy monastery. You are proof that those were better times.
+		AI_Output(self,other,"DIA_Marduk_Kap3_Hello_NotYourConcern_05_04");	//(warning) I warn you, don't get up to anything here or you will be immediately punished. We shall exercise no false lenience.
 	};
 	Info_ClearChoices(DIA_Marduk_Kap3_Hello);
 };
 
 func void DIA_Marduk_Kap3_Hello_Soon()
 {
-	AI_Output(other,self,"DIA_Marduk_Kap3_Hello_Soon_15_00");	//Совсем недавно.
-	AI_Output(self,other,"DIA_Marduk_Kap3_Hello_Soon_05_01");	//Тогда добро пожаловать. В этой битве нам нужны все, у кого есть мужество противостоять Злу.
-	AI_Output(self,other,"DIA_Marduk_Kap3_Hello_Soon_05_02");	//Судьба всех нас лежит в руках людей вроде тебя. Да придаст тебе Иннос так необходимое тебе мужество.
+	AI_Output(other,self,"DIA_Marduk_Kap3_Hello_Soon_15_00");	//Only for a short time.
+	AI_Output(self,other,"DIA_Marduk_Kap3_Hello_Soon_05_01");	//Then I bid you welcome. In this battle we need every man who has the courage to oppose Evil.
+	AI_Output(self,other,"DIA_Marduk_Kap3_Hello_Soon_05_02");	//The fate of us all lies in the hands of men like you. May Innos ever give you the courage you need.
 	Info_ClearChoices(DIA_Marduk_Kap3_Hello);
 };
 
 func void DIA_Marduk_Kap3_Hello_DJG()
 {
-	AI_Output(other,self,"DIA_Marduk_Kap3_Hello_DJG_15_00");	//Я пришел с фермы.
-	AI_Output(self,other,"DIA_Marduk_Kap3_Hello_DJG_05_01");	//Тогда добро пожаловать во имя гостеприимства. Надеюсь, ты оценишь его.
-	AI_Output(self,other,"DIA_Marduk_Kap3_Hello_DJG_05_02");	//Но не забывай, что ты в гостях, иначе у тебя будут большие проблемы.
+	AI_Output(other,self,"DIA_Marduk_Kap3_Hello_DJG_15_00");	//I've come from the farms.
+	AI_Output(self,other,"DIA_Marduk_Kap3_Hello_DJG_05_01");	//Then I bid you welcome in the name of hospitality. I hope that you will appreciate it.
+	AI_Output(self,other,"DIA_Marduk_Kap3_Hello_DJG_05_02");	//Do not abuse your place as a guest, or you will have big problems.
 	Info_ClearChoices(DIA_Marduk_Kap3_Hello);
 };
 
@@ -369,7 +369,7 @@ instance DIA_Marduk_TrainPals(C_Info)
 	condition = DIA_Marduk_TrainPals_Condition;
 	information = DIA_Marduk_TrainPals_Info;
 	permanent = TRUE;
-	description = "Чему ты можешь обучить меня?";
+	description = "What can you teach me?";
 };
 
 
@@ -383,40 +383,40 @@ func int DIA_Marduk_TrainPals_Condition()
 
 func void DIA_Marduk_TrainPals_Info()
 {
-	AI_Output(other,self,"DIA_Marduk_TrainPals_15_00");	//Чему ты можешь обучить меня?
-	AI_Output(self,other,"DIA_Marduk_TrainPals_05_01");	//Естественно, я не могу обучить тебя боевым искусствам.
-	AI_Output(other,self,"DIA_Marduk_TrainPals_15_04");	//А магии?
-	AI_Output(self,other,"DIA_Marduk_TrainPals_05_05");	//Здесь мы только учим нашей магии. Ты должен изучать магию паладинов в городе.
-	AI_Output(self,other,"DIA_Marduk_TrainPals_05_02");	//Но я могу, впрочем, донести сущность Инноса и его дары до тебя.
+	AI_Output(other,self,"DIA_Marduk_TrainPals_15_00");	//What can you teach me?
+	AI_Output(self,other,"DIA_Marduk_TrainPals_05_01");	//I can, however, bring the essence of Innos and his gifts closer to you.
+	AI_Output(other,self,"DIA_Marduk_TrainPals_15_04");	//And the magic?
+	AI_Output(self,other,"DIA_Marduk_TrainPals_05_05");	//Here we teach only our magic. You must learn the magic of the paladins in the city.
+	AI_Output(self,other,"DIA_Marduk_TrainPals_05_02");	//Besides, it is my task to prepare you for the Consecration of the Sword.
 	AI_Output(self,other,"DIA_Marduk_TrainPals_05_03");	//Кроме того, в мои обязанности входит подготовить тебя к Освящению Меча.
 	Info_ClearChoices(DIA_Marduk_TrainPals);
-	Info_AddChoice(DIA_Marduk_TrainPals,"Может быть, позже.",DIA_Marduk_TrainPals_Later);
-	Info_AddChoice(DIA_Marduk_TrainPals,"Что ты хочешь сказать этим?",DIA_Marduk_TrainPals_Meaning);
-	Info_AddChoice(DIA_Marduk_TrainPals,"Что такое Освящение Меча?",DIA_Marduk_TrainPals_Blessing);
+	Info_AddChoice(DIA_Marduk_TrainPals,"Maybe later.",DIA_Marduk_TrainPals_Later);
+	Info_AddChoice(DIA_Marduk_TrainPals,"What do you mean by that?",DIA_Marduk_TrainPals_Meaning);
+	Info_AddChoice(DIA_Marduk_TrainPals,"What's the Consecration of the Sword?",DIA_Marduk_TrainPals_Blessing);
 };
 
 func void DIA_Marduk_TrainPals_Later()
 {
-	AI_Output(other,self,"DIA_Marduk_TrainPals_Later_15_00");	//Может быть, позже.
-	AI_Output(self,other,"DIA_Marduk_TrainPals_Later_05_01");	//Добро пожаловать в любое время.
+	AI_Output(other,self,"DIA_Marduk_TrainPals_Later_15_00");	//Maybe later.
+	AI_Output(self,other,"DIA_Marduk_TrainPals_Later_05_01");	//You are heartily welcome here any time.
 	Info_ClearChoices(DIA_Marduk_TrainPals);
 };
 
 func void DIA_Marduk_TrainPals_Meaning()
 {
-	AI_Output(other,self,"DIA_Marduk_TrainPals_Meaning_15_00");	//Что ты хочешь сказать этим?
-	AI_Output(self,other,"DIA_Marduk_TrainPals_Meaning_05_01");	//Когда Иннос покидал наш мир, он оставил человечеству частицу своей божественной силы.
-	AI_Output(self,other,"DIA_Marduk_TrainPals_Meaning_05_02");	//Только немногим из людей позволено использовать его силу и нести в мир правосудие от его имени.
-	AI_Output(other,self,"DIA_Marduk_TrainPals_Meaning_15_03");	//А что ты хочешь донести до меня?
-	AI_Output(self,other,"DIA_Marduk_TrainPals_Meaning_05_04");	//Я могу наставить тебя на правильный путь, чтобы ты познал сущность Инноса и следовал по этому пути.
+	AI_Output(other,self,"DIA_Marduk_TrainPals_Meaning_15_00");	//What do you mean by that?
+	AI_Output(self,other,"DIA_Marduk_TrainPals_Meaning_05_01");	//When Innos had to leave our world, he left humankind a part of his divine power.
+	AI_Output(self,other,"DIA_Marduk_TrainPals_Meaning_05_02");	//Only a few of us humans are allowed to use his power, and to oversee justice in his name.
+	AI_Output(other,self,"DIA_Marduk_TrainPals_Meaning_15_03");	//And what do you want to bring closer to me?
+	AI_Output(self,other,"DIA_Marduk_TrainPals_Meaning_05_04");	//I can set you on the right path to recognize the essence of Innos, and follow him.
 };
 
 func void DIA_Marduk_TrainPals_Blessing()
 {
-	AI_Output(other,self,"DIA_Marduk_TrainPals_Blessing_15_00");	//Что такое Освящение Меча?
-	AI_Output(self,other,"DIA_Marduk_TrainPals_Blessing_05_01");	//Освящение Меча - это один из самых священных ритуалов паладинов.
-	AI_Output(self,other,"DIA_Marduk_TrainPals_Blessing_05_02");	//Во время этой церемонии святая сила Инноса протекает через меч паладина и придает мечу невообразимую силу.
-	AI_Output(self,other,"DIA_Marduk_TrainPals_Blessing_05_03");	//Меч, освященный таким образом - самое ценное, что есть у паладина, и он не расстается с ним до конца дней своих.
+	AI_Output(other,self,"DIA_Marduk_TrainPals_Blessing_15_00");	//What's the Consecration of the Sword?
+	AI_Output(self,other,"DIA_Marduk_TrainPals_Blessing_05_01");	//The Consecration of the Sword is one of the paladins' most sacred rituals.
+	AI_Output(self,other,"DIA_Marduk_TrainPals_Blessing_05_02");	//During this ceremony, the holy power of Innos flows through the blade of the paladin's sword and gives the sword undreamed of powers.
+	AI_Output(self,other,"DIA_Marduk_TrainPals_Blessing_05_03");	//A sword so consecrated is a paladin's most valuable possession and will accompany him his whole life long.
 	Marduk_TrainPals_permanent = TRUE;
 };
 
@@ -428,7 +428,7 @@ instance DIA_Marduk_SwordBlessing(C_Info)
 	condition = DIA_Marduk_SwordBlessing_Condition;
 	information = DIA_Marduk_SwordBlessing_Info;
 	permanent = TRUE;
-	description = "Я хочу освятить мой меч.";
+	description = "I want to consecrate my sword.";
 };
 
 
@@ -445,17 +445,17 @@ func int DIA_Marduk_SwordBlessing_Condition()
 
 func void DIA_Marduk_SwordBlessing_Info()
 {
-	AI_Output(other,self,"DIA_Marduk_SwordBlessing_15_00");	//Я хочу освятить мой меч.
-	AI_Output(self,other,"DIA_Marduk_SwordBlessing_05_01");	//Если ты твердо решил сделать этот шаг, тебе сначала нужно найти магический меч.
-	AI_Output(self,other,"DIA_Marduk_SwordBlessing_05_02");	//Затем ты должен вернуться в эту часовню и молиться.
-	AI_Output(self,other,"DIA_Marduk_SwordBlessing_05_03");	//Во время молитвы и после разумного пожертвования нашему Владыке Инносу ты должен попросить у Инноса благословления и помощи в битве против Зла.
-	AI_Output(self,other,"DIA_Marduk_SwordBlessing_05_04");	//Если Иннос будет благосклонен к тебе, твой меч в тот же момент будет освящен нашим Владыкой.
+	AI_Output(other,self,"DIA_Marduk_SwordBlessing_15_00");	//I want to consecrate my sword.
+	AI_Output(self,other,"DIA_Marduk_SwordBlessing_05_01");	//If you are determined to take this step, you will first need a magic blade.
+	AI_Output(self,other,"DIA_Marduk_SwordBlessing_05_02");	//With this, you should then retreat to the chapel and pray.
+	AI_Output(self,other,"DIA_Marduk_SwordBlessing_05_03");	//During the prayer, and after a reasonable donation to our Lord Innos, you should ask Innos for his grace and guidance in the battle against Evil.
+	AI_Output(self,other,"DIA_Marduk_SwordBlessing_05_04");	//If Innos is well disposed toward you, your sword will be consecrated to our Lord from that moment on.
 	Info_ClearChoices(DIA_Marduk_SwordBlessing);
 	Info_AddChoice(DIA_Marduk_SwordBlessing,Dialog_Back,DIA_Marduk_SwordBlessing_Back);
-	Info_AddChoice(DIA_Marduk_SwordBlessing,"Что за пожертвование?",DIA_Marduk_SwordBlessing_Donation);
+	Info_AddChoice(DIA_Marduk_SwordBlessing,"What kind of a donation?",DIA_Marduk_SwordBlessing_Donation);
 	if(OreBladeBought == FALSE)
 	{
-		Info_AddChoice(DIA_Marduk_SwordBlessing,"Где мне найти магический меч?",DIA_Marduk_SwordBlessing_OreBlade);
+		Info_AddChoice(DIA_Marduk_SwordBlessing,"Where can I get a magic blade?",DIA_Marduk_SwordBlessing_OreBlade);
 	};
 };
 
@@ -466,20 +466,20 @@ func void DIA_Marduk_SwordBlessing_Back()
 
 func void DIA_Marduk_SwordBlessing_Donation()
 {
-	AI_Output(other,self,"DIA_Marduk_SwordBlessing_Donation_15_00");	//Что за пожертвование?
-	AI_Output(self,other,"DIA_Marduk_SwordBlessing_Donation_05_01");	//Ну, учитывая милость, что будет оказана тебе, суммы в 5000 золотых будет более чем достаточно.
-	AI_Output(self,other,"DIA_Marduk_SwordBlessing_Donation_05_02");	//Конечно, ты можешь пожертвовать больше.
+	AI_Output(other,self,"DIA_Marduk_SwordBlessing_Donation_15_00");	//What kind of a donation?
+	AI_Output(self,other,"DIA_Marduk_SwordBlessing_Donation_05_01");	//Now, in view of the grace that is to be granted to you, a sum of 5000 gold pieces is more than suitable.
+	AI_Output(self,other,"DIA_Marduk_SwordBlessing_Donation_05_02");	//Of course, you are allowed to give more.
 };
 
 func void DIA_Marduk_SwordBlessing_OreBlade()
 {
-	AI_Output(other,self,"DIA_Marduk_SwordBlessing_OreBlade_15_00");	//Где мне найти магический меч?
-	AI_Output(self,other,"DIA_Marduk_SwordBlessing_OreBlade_05_01");	//Попробуй поговорить в городе с кузнецом Гарадом.
-	AI_Output(self,other,"DIA_Marduk_SwordBlessing_OreBlade_05_02");	//Он обеспечивает паладинов магическими клинками, пока они находятся на острове.
+	AI_Output(other,self,"DIA_Marduk_SwordBlessing_OreBlade_15_00");	//Where can I get a magic blade?
+	AI_Output(self,other,"DIA_Marduk_SwordBlessing_OreBlade_05_01");	//Try in the city with Harad the smith.
+	AI_Output(self,other,"DIA_Marduk_SwordBlessing_OreBlade_05_02");	//He provides the paladins with magic blades while they are on the island.
 	if(Npc_IsDead(Harad))
 	{
-		AI_Output(other,self,"DIA_Marduk_SwordBlessing_OreBlade_15_03");	//Гарад мертв.
-		AI_Output(self,other,"DIA_Marduk_SwordBlessing_OreBlade_05_04");	//Мне очень жаль, но тогда тебе придется ждать возвращения на материк вместе с другими паладинами.
+		AI_Output(other,self,"DIA_Marduk_SwordBlessing_OreBlade_15_03");	//Harad is dead.
+		AI_Output(self,other,"DIA_Marduk_SwordBlessing_OreBlade_05_04");	//I am sorry, then you will have to wait until you return to the mainland with the other paladins.
 	};
 };
 
@@ -494,7 +494,7 @@ instance DIA_Marduk_Kap3_PERM(C_Info)
 	condition = DIA_Marduk_Kap3_PERM_Condition;
 	information = DIA_Marduk_Kap3_PERM_Info;
 	permanent = TRUE;
-	description = "Есть новости?";
+	description = "Any news?";
 };
 
 
@@ -508,10 +508,10 @@ func int DIA_Marduk_Kap3_PERM_Condition()
 
 func void DIA_Marduk_Kap3_PERM_Info()
 {
-	AI_Output(other,self,"DIA_Marduk_Kap3_PERM_15_00");	//Есть новости?
+	AI_Output(other,self,"DIA_Marduk_Kap3_PERM_15_00");	//Any news?
 	if((Kapitel >= 4) || ((Marduk_PedroIsTraitor == TRUE) && (Marduk_BennetIsKiller == TRUE)))
 	{
-		AI_Output(self,other,"DIA_Marduk_Kap4U5_PERM_05_01");	//Нет, о, боже, ситуация все еще очень критическая.
+		AI_Output(self,other,"DIA_Marduk_Kap4U5_PERM_05_01");	//No, alas not, the situation is still very critical.
 	}
 	else
 	{
@@ -519,17 +519,17 @@ func void DIA_Marduk_Kap3_PERM_Info()
 		{
 			if(Marduk_PedroIsTraitor == FALSE)
 			{
-				AI_Output(self,other,"DIA_Marduk_Kap3_PERM_05_01");	//Да, врагу удалось внедрить предателя в наши ряды.
-				AI_Output(self,other,"DIA_Marduk_Kap3_PERM_05_02");	//Он украл Глаз Инноса, один из самых важных наших артефактов. И это только вершина айсберга.
+				AI_Output(self,other,"DIA_Marduk_Kap3_PERM_05_01");	//Yes, Tthe enemy has succeeded in planting a traitor in our sacred halls.
+				AI_Output(self,other,"DIA_Marduk_Kap3_PERM_05_02");	//He has stolen the Eye of Innos, one of our most important artifacts. And that is only the tip of the iceberg.
 				Marduk_PedroIsTraitor = TRUE;
 			};
 		};
-		AI_Output(self,other,"DIA_Marduk_Kap3_PERM_05_04");	//(озабоченно) Враг, по-видимому, уже вошел в город.
+		AI_Output(self,other,"DIA_Marduk_Kap3_PERM_05_04");	//(concerned) The enemy has apparently already entered the city.
 		if(Marduk_BennetIsKiller == FALSE)
 		{
-			AI_Output(other,self,"DIA_Marduk_Kap3_PERM_15_05");	//Что ты имеешь в виду?
-			AI_Output(self,other,"DIA_Marduk_Kap3_PERM_05_06");	//Один из паладинов, Лотар, был убит на улице.
-			AI_Output(self,other,"DIA_Marduk_Kap3_PERM_05_07");	//(зло) Прямо средь бела дня! Это зашло слишком далеко, но я боюсь, что это только начало.
+			AI_Output(other,self,"DIA_Marduk_Kap3_PERM_15_05");	//What do you mean?
+			AI_Output(self,other,"DIA_Marduk_Kap3_PERM_05_06");	//One of the paladins, Lothar, was murdered in the street.
+			AI_Output(self,other,"DIA_Marduk_Kap3_PERM_05_07");	//(angry) In broad daylight! It has gone too far, but I fear that is only the beginning.
 			Marduk_BennetIsKiller = TRUE;
 		};
 	};
@@ -537,14 +537,14 @@ func void DIA_Marduk_Kap3_PERM_Info()
 	{
 		Info_ClearChoices(DIA_Marduk_Kap3_PERM);
 		Info_AddChoice(DIA_Marduk_Kap3_PERM,Dialog_Back,DIA_Marduk_Kap3_PERM_Back);
-		Info_AddChoice(DIA_Marduk_Kap3_PERM,"Что будет теперь?",DIA_Marduk_Kap3_PERM_AndNow);
+		Info_AddChoice(DIA_Marduk_Kap3_PERM,"What's going to happen now?",DIA_Marduk_Kap3_PERM_AndNow);
 		if(MIS_RescueBennet == FALSE)
 		{
-			Info_AddChoice(DIA_Marduk_Kap3_PERM,"Убийца был пойман?",DIA_Marduk_Kap3_PERM_Murderer);
+			Info_AddChoice(DIA_Marduk_Kap3_PERM,"Has the murderer been caught?",DIA_Marduk_Kap3_PERM_Murderer);
 		};
 		if((Pedro_Traitor == TRUE) && (MIS_NovizenChase != LOG_SUCCESS))
 		{
-			Info_AddChoice(DIA_Marduk_Kap3_PERM,"Куда побежал вор?",DIA_Marduk_Kap3_PERM_thief);
+			Info_AddChoice(DIA_Marduk_Kap3_PERM,"Where did the thief go?",DIA_Marduk_Kap3_PERM_thief);
 		};
 	};
 };
@@ -556,34 +556,34 @@ func void DIA_Marduk_Kap3_PERM_Back()
 
 func void DIA_Marduk_Kap3_PERM_AndNow()
 {
-	AI_Output(other,self,"DIA_Marduk_Kap3_PERM_AndNow_15_00");	//Что будет теперь?
+	AI_Output(other,self,"DIA_Marduk_Kap3_PERM_AndNow_15_00");	//What's going to happen now?
 	if((Pedro_Traitor == TRUE) && (MIS_NovizenChase != LOG_SUCCESS))
 	{
-		AI_Output(self,other,"DIA_Marduk_Kap3_PERM_AndNow_05_01");	//Мы будем преследовать вора, куда бы он ни побежал. Мы найдем его, и он понесет заслуженное наказание.
-		AI_Output(other,self,"DIA_Marduk_Kap3_PERM_AndNow_15_02");	//Для этого сначала нужно знать, кто этот вор.
-		AI_Output(self,other,"DIA_Marduk_Kap3_PERM_AndNow_05_03");	//Мы скоро выясним это. И не важно, сколько времени на это понадобится, но мы найдем его.
-		AI_Output(self,other,"DIA_Marduk_Kap3_PERM_AndNow_05_04");	//Клянусь Инносом.
+		AI_Output(self,other,"DIA_Marduk_Kap3_PERM_AndNow_05_01");	//We will pursue the thief, no matter where. We will hunt him down and see to it that he receives his just punishment.
+		AI_Output(other,self,"DIA_Marduk_Kap3_PERM_AndNow_15_02");	//For that, we would need to know first who the thief is.
+		AI_Output(self,other,"DIA_Marduk_Kap3_PERM_AndNow_05_03");	//We will soon find out. And no matter how long it takes us, we shall find him.
+		AI_Output(self,other,"DIA_Marduk_Kap3_PERM_AndNow_05_04");	//This I swear by Innos.
 	}
 	else
 	{
-		AI_Output(self,other,"DIA_Marduk_Kap3_PERM_AndNow_05_05");	//Убийство, а тем более паладина, несомненно, одно из самых тяжелых преступлений.
-		AI_Output(self,other,"DIA_Marduk_Kap3_PERM_AndNow_05_06");	//Убийца наверняка будет приговорен к смерти.
+		AI_Output(self,other,"DIA_Marduk_Kap3_PERM_AndNow_05_05");	//A murder, moreover of a paladin, is without doubt one of the worst crimes there is.
+		AI_Output(self,other,"DIA_Marduk_Kap3_PERM_AndNow_05_06");	//The murderer will undoubtedly be sentenced to death.
 	};
 };
 
 func void DIA_Marduk_Kap3_PERM_Murderer()
 {
-	AI_Output(other,self,"DIA_Marduk_Kap3_PERM_Murderer_15_00");	//Убийца был пойман?
-	AI_Output(self,other,"DIA_Marduk_Kap3_PERM_Murderer_05_01");	//По счастью, да. Им оказался один из головорезов с фермы Онара.
-	AI_Output(other,self,"DIA_Marduk_Kap3_PERM_Murderer_15_02");	//Кто?
-	AI_Output(self,other,"DIA_Marduk_Kap3_PERM_Murderer_05_03");	//Я не знаю его имени. Но среди наемников, определенно, есть личности, от которых можно ожидать подобного.
+	AI_Output(other,self,"DIA_Marduk_Kap3_PERM_Murderer_15_00");	//Has the murderer been caught?
+	AI_Output(self,other,"DIA_Marduk_Kap3_PERM_Murderer_05_01");	//Fortunately, yes. It was one of the cut-throats from Onar's farm.
+	AI_Output(other,self,"DIA_Marduk_Kap3_PERM_Murderer_15_02");	//Who?
+	AI_Output(self,other,"DIA_Marduk_Kap3_PERM_Murderer_05_03");	//I don't know his name. But there are certainly a few figures among the mercenaries of whom you could expect such a deed.
 };
 
 func void DIA_Marduk_Kap3_PERM_thief()
 {
-	AI_Output(other,self,"DIA_Marduk_Kap3_PERM_thief_15_00");	//Куда побежал вор?
-	AI_Output(self,other,"DIA_Marduk_Kap3_PERM_thief_05_01");	//Я не знаю, он выбежал из ворот как одержимый и исчез.
-	AI_Output(self,other,"DIA_Marduk_Kap3_PERM_thief_05_02");	//Не важно, где он скрывается, под каким камнем он спрятался, гнев Инноса поразит его и выжжет его черное сердце.
+	AI_Output(other,self,"DIA_Marduk_Kap3_PERM_thief_15_00");	//Where did the thief go?
+	AI_Output(self,other,"DIA_Marduk_Kap3_PERM_thief_05_01");	//I don't know that, he rushed to the gate like he was possessed and then disappeared.
+	AI_Output(self,other,"DIA_Marduk_Kap3_PERM_thief_05_02");	//No matter where he hides, under what rock he crawls, the wrath of Innos will strike him and scorch his black soul.
 };
 
 
@@ -607,9 +607,9 @@ func int DIA_Marduk_BennetIsNotGuilty_Condition()
 
 func void DIA_Marduk_BennetIsNotGuilty_Info()
 {
-	AI_Output(other,self,"DIA_Marduk_Kap3_PERM_BennetisNotGuilty_15_00");	//Беннет невиновен. Свидетель солгал.
-	AI_Output(self,other,"DIA_Marduk_Kap3_PERM_BennetisNotGuilty_05_01");	//Откуда ты это знаешь?
-	AI_Output(other,self,"DIA_Marduk_Kap3_PERM_BennetisNotGuilty_15_02");	//Я нашел доказательства.
-	AI_Output(self,other,"DIA_Marduk_Kap3_PERM_BennetisNotGuilty_05_03");	//Иногда мне кажется, что предательство и жадность - наши самые величайшие враги.
+	AI_Output(other,self,"DIA_Marduk_Kap3_PERM_BennetisNotGuilty_15_00");	//Bennet is innocent. The witness lied.
+	AI_Output(self,other,"DIA_Marduk_Kap3_PERM_BennetisNotGuilty_05_01");	//How do you know that?
+	AI_Output(other,self,"DIA_Marduk_Kap3_PERM_BennetisNotGuilty_15_02");	//I have found proof.
+	AI_Output(self,other,"DIA_Marduk_Kap3_PERM_BennetisNotGuilty_05_03");	//Sometimes I think that treason and greed are our greatest enemies.
 };
 

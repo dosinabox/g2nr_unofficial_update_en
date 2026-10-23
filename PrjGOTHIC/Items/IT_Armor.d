@@ -34,7 +34,7 @@ const int VALUE_ITAR_Prisoner = 10;
 
 instance ITAR_Governor(C_Item)
 {
-	name = "Изысканный дублет";
+	name = "Fine Doublet";
 	mainflag = ITEM_KAT_ARMOR;
 	flags = 0;
 	protection[PROT_EDGE] = 40;
@@ -64,7 +64,7 @@ instance ITAR_Governor(C_Item)
 
 instance ITAR_Larius(C_Item)
 {
-	name = "Одежда губернатора";
+	name = "Governor's Doublet";
 	mainflag = ITEM_KAT_ARMOR;
 	flags = 0;
 	protection[PROT_EDGE] = 50;
@@ -94,7 +94,7 @@ instance ITAR_Larius(C_Item)
 
 instance ITAR_Onar(C_Item)
 {
-	name = "Одежда лендлорда";
+	name = "Landlord's Clothing";
 	mainflag = ITEM_KAT_ARMOR;
 	flags = 0;
 	protection[PROT_EDGE] = 15;
@@ -124,7 +124,7 @@ instance ITAR_Onar(C_Item)
 
 instance ITAR_Judge(C_Item)
 {
-	name = "Мантия судьи";
+	name = "Judge's Robe";
 	mainflag = ITEM_KAT_ARMOR;
 	flags = 0;
 	protection[PROT_EDGE] = 10;
@@ -153,7 +153,7 @@ instance ITAR_Judge(C_Item)
 
 instance ITAR_Smith(C_Item)
 {
-	name = "Одежда кузнеца";
+	name = "Smith's Clothing";
 	mainflag = ITEM_KAT_ARMOR;
 	flags = 0;
 	protection[PROT_EDGE] = 15;
@@ -182,7 +182,7 @@ instance ITAR_Smith(C_Item)
 
 instance ITAR_Barkeeper(C_Item)
 {
-	name = "Одежда трактирщика";
+	name = "Barkeeper's Clothing";
 	mainflag = ITEM_KAT_ARMOR;
 	flags = 0;
 	protection[PROT_EDGE] = 10;
@@ -301,7 +301,7 @@ instance ITAR_VLK_H(C_Item)
 
 instance ITAR_VlkBabe_L(C_Item)
 {
-	name = "Простое городское платье";
+	name = "Simple Citizen's Dress";
 	mainflag = ITEM_KAT_ARMOR;
 	flags = 0;
 	protection[PROT_EDGE] = 10;
@@ -328,7 +328,7 @@ instance ITAR_VlkBabe_L(C_Item)
 
 instance ITAR_VlkBabe_M(C_Item)
 {
-	name = "Хорошее городское платье";
+	name = "Decent Citizen's Dress";
 	mainflag = ITEM_KAT_ARMOR;
 	flags = 0;
 	protection[PROT_EDGE] = 15;
@@ -355,7 +355,7 @@ instance ITAR_VlkBabe_M(C_Item)
 
 instance ITAR_VlkBabe_H(C_Item)
 {
-	name = "Добротное городское платье";
+	name = "Fine Citizen's Dress";
 	mainflag = ITEM_KAT_ARMOR;
 	flags = 0;
 	protection[PROT_EDGE] = 15;
@@ -382,7 +382,7 @@ instance ITAR_VlkBabe_H(C_Item)
 
 instance ITAR_MIL_L(C_Item)
 {
-	name = "Легкие доспехи ополчения";
+	name = "Light Militia Armor";
 	mainflag = ITEM_KAT_ARMOR;
 	flags = 0;
 	protection[PROT_EDGE] = 40;
@@ -414,7 +414,7 @@ instance ITAR_MIL_L(C_Item)
 
 instance ITAR_MIL_M(C_Item)
 {
-	name = "Тяжелые доспехи ополчения";
+	name = "Heavy Militia Armor";
 	mainflag = ITEM_KAT_ARMOR;
 	flags = 0;
 	protection[PROT_EDGE] = 70;
@@ -446,7 +446,7 @@ instance ITAR_MIL_M(C_Item)
 
 instance ITAR_PAL_M(C_Item)
 {
-	name = "Доспехи рыцаря";
+	name = "Knight's Armor";
 	mainflag = ITEM_KAT_ARMOR;
 	flags = 0;
 	protection[PROT_EDGE] = 100;
@@ -477,7 +477,7 @@ instance ITAR_PAL_M(C_Item)
 
 instance ITAR_PAL_H(C_Item)
 {
-	name = "Доспехи паладина";
+	name = "Paladin's Armor";
 	mainflag = ITEM_KAT_ARMOR;
 	flags = 0;
 	protection[PROT_EDGE] = 150;
@@ -572,7 +572,7 @@ instance ITAR_BAU_M(C_Item)
 
 instance ITAR_BauBabe_L(C_Item)
 {
-	name = "Простое крестьянское платье";
+	name = "Simple Farmer's Dress";
 	mainflag = ITEM_KAT_ARMOR;
 	flags = 0;
 	protection[PROT_EDGE] = 15;
@@ -599,7 +599,7 @@ instance ITAR_BauBabe_L(C_Item)
 
 instance ITAR_BauBabe_M(C_Item)
 {
-	name = "Хорошее крестьянское платье";
+	name = "Farmer's Dress";
 	mainflag = ITEM_KAT_ARMOR;
 	flags = 0;
 	protection[PROT_EDGE] = 15;
@@ -626,7 +626,7 @@ instance ITAR_BauBabe_M(C_Item)
 
 instance ITAR_SLD_L(C_Item)
 {
-	name = "Легкие доспехи наемника";
+	name = "Light Mercenary Armor";
 	mainflag = ITEM_KAT_ARMOR;
 	flags = 0;
 	protection[PROT_EDGE] = 30;
@@ -658,7 +658,7 @@ instance ITAR_SLD_L(C_Item)
 
 instance ITAR_SLD_M(C_Item)
 {
-	name = "Средние доспехи наемника";
+	name = "Medium Mercenary Armor";
 	mainflag = ITEM_KAT_ARMOR;
 	flags = 0;
 	protection[PROT_EDGE] = 50;
@@ -690,7 +690,7 @@ instance ITAR_SLD_M(C_Item)
 
 instance ITAR_SLD_H(C_Item)
 {
-	name = "Тяжелые доспехи наемника";
+	name = "Heavy Mercenary Armor";
 	mainflag = ITEM_KAT_ARMOR;
 	flags = 0;
 	protection[PROT_EDGE] = 80;
@@ -722,7 +722,7 @@ instance ITAR_SLD_H(C_Item)
 
 instance ITAR_DJG_Crawler(C_Item)
 {
-	name = "Доспехи из панцирей краулеров";
+	name = "Crawler Plate Armor";
 	mainflag = ITEM_KAT_ARMOR;
 	flags = 0;
 	protection[PROT_EDGE] = 70;
@@ -753,7 +753,7 @@ instance ITAR_DJG_Crawler(C_Item)
 
 instance ITAR_DJG_L(C_Item)
 {
-	name = "Легкие доспехи охотника на драконов";
+	name = "Light Dragon Hunter's Armor";
 	mainflag = ITEM_KAT_ARMOR;
 	flags = 0;
 	protection[PROT_EDGE] = 100;
@@ -783,7 +783,7 @@ instance ITAR_DJG_L(C_Item)
 
 instance ITAR_DJG_M(C_Item)
 {
-	name = "Средние доспехи охотника на драконов";
+	name = "Medium Dragon Hunter's Armor";
 	mainflag = ITEM_KAT_ARMOR;
 	flags = 0;
 	protection[PROT_EDGE] = 120;
@@ -814,7 +814,7 @@ instance ITAR_DJG_M(C_Item)
 
 instance ITAR_DJG_H(C_Item)
 {
-	name = "Тяжелые доспехи охотника на драконов";
+	name = "Heavy Dragon Hunter's Armor";
 	mainflag = ITEM_KAT_ARMOR;
 	flags = 0;
 	protection[PROT_EDGE] = 150;
@@ -845,7 +845,7 @@ instance ITAR_DJG_H(C_Item)
 
 instance ITAR_NOV_L(C_Item)
 {
-	name = "Роба послушника";
+	name = "Novice's Robe";
 	mainflag = ITEM_KAT_ARMOR;
 	flags = 0;
 	protection[PROT_EDGE] = 25;
@@ -877,7 +877,7 @@ instance ITAR_NOV_L(C_Item)
 
 instance ITAR_KDF_L(C_Item)
 {
-	name = "Легкая мантия мага Огня";
+	name = "Fire Mage's Robe";
 	mainflag = ITEM_KAT_ARMOR;
 	flags = 0;
 	protection[PROT_EDGE] = 40;
@@ -909,7 +909,7 @@ instance ITAR_KDF_L(C_Item)
 
 instance ITAR_KDF_H(C_Item)
 {
-	name = "Тяжелая мантия мага Огня";
+	name = "Heavy Fire Robe";
 	mainflag = ITEM_KAT_ARMOR;
 	flags = 0;
 	protection[PROT_EDGE] = 100;
@@ -941,7 +941,7 @@ instance ITAR_KDF_H(C_Item)
 
 instance ITAR_Leather_L(C_Item)
 {
-	name = "Кожаные доспехи";
+	name = "Leather Armor";
 	mainflag = ITEM_KAT_ARMOR;
 	flags = 0;
 	protection[PROT_EDGE] = 25;
@@ -972,7 +972,7 @@ instance ITAR_Leather_L(C_Item)
 
 instance ITAR_BDT_M(C_Item)
 {
-	name = "Средние доспехи бандита";
+	name = "Medium Bandit's Armor";
 	mainflag = ITEM_KAT_ARMOR;
 	flags = 0;
 	protection[PROT_EDGE] = 35;
@@ -1005,7 +1005,7 @@ instance ITAR_BDT_M(C_Item)
 
 instance ITAR_BDT_H(C_Item)
 {
-	name = "Тяжелые доспехи бандита";
+	name = "Heavy Bandit's Armor";
 	mainflag = ITEM_KAT_ARMOR;
 	flags = 0;
 	protection[PROT_EDGE] = 50;
@@ -1038,7 +1038,7 @@ instance ITAR_BDT_H(C_Item)
 
 instance ITAR_Xardas(C_Item)
 {
-	name = "Мантия некроманта";
+	name = "Robe of the Dark Arts";
 	mainflag = ITEM_KAT_ARMOR;
 	flags = 0;
 	protection[PROT_EDGE] = 100;
@@ -1129,7 +1129,7 @@ instance ITAR_PSI_H(C_Item)
 
 instance ITAR_Diego(C_Item)
 {
-	name = "Тяжелые доспехи призрака";
+	name = "Shadow's Armor";
 	mainflag = ITEM_KAT_ARMOR;
 	flags = 0;
 	protection[PROT_EDGE] = 30;
@@ -1162,7 +1162,7 @@ instance ITAR_Diego(C_Item)
 
 instance ITAR_CorAngar(C_Item)
 {
-	name = "Тяжелые доспехи храмовника";
+	name = "Heavy Templar's Armor";
 	mainflag = ITEM_KAT_ARMOR;
 	flags = 0;
 	protection[PROT_EDGE] = 100;
@@ -1191,7 +1191,7 @@ instance ITAR_CorAngar(C_Item)
 
 instance ITAR_Dementor(C_Item)
 {
-	name = "Мантия ищущих";
+	name = "Dark Cloak";
 	mainflag = ITEM_KAT_ARMOR;
 	flags = 0;
 	protection[PROT_EDGE] = 130;
@@ -1242,7 +1242,7 @@ instance ITAR_Fake_Dementor(C_Item)
 
 instance ITAR_KDW_H(C_Item)
 {
-	name = "Тяжелая мантия мага Воды";
+	name = "Heavy Water Robe";
 	mainflag = ITEM_KAT_ARMOR;
 	flags = 0;
 	protection[PROT_EDGE] = 100;
@@ -1272,7 +1272,7 @@ instance ITAR_KDW_H(C_Item)
 
 instance ITAR_Prisoner(C_Item)
 {
-	name = "Штаны рудокопа";
+	name = "Digger's Trousers";
 	mainflag = ITEM_KAT_ARMOR;
 	flags = 0;
 	protection[PROT_EDGE] = 20;
@@ -1301,7 +1301,7 @@ instance ITAR_Prisoner(C_Item)
 
 instance ITAR_BlackMage(C_Item)
 {
-	name = "Мантия черного мага";
+	name = "Black Magician's Robe";
 	mainflag = ITEM_KAT_ARMOR;
 	flags = 0;
 	protection[PROT_EDGE] = 100;
@@ -1330,7 +1330,7 @@ instance ITAR_BlackMage(C_Item)
 
 instance ITAR_Slave(C_Item)
 {
-	name = "Штаны раба";
+	name = "Slave's Trousers";
 	mainflag = ITEM_KAT_ARMOR;
 	flags = 0;
 	protection[PROT_EDGE] = 20;
@@ -1382,7 +1382,7 @@ instance ITAR_Beggar(C_Item)
 
 instance ITAR_DJGN_M(C_Item)
 {
-	name = "Средние доспехи охотника на драконов";
+	name = "Medium Dragon Hunter's Armor";
 	mainflag = ITEM_KAT_ARMOR;
 	flags = 0;
 	protection[PROT_EDGE] = 120 - Prot_Helmet_M;
@@ -1412,7 +1412,7 @@ instance ITAR_DJGN_M(C_Item)
 
 instance ITAR_DJGN_H(C_Item)
 {
-	name = "Тяжелые доспехи охотника на драконов";
+	name = "Heavy Dragon Hunter's Armor";
 	mainflag = ITEM_KAT_ARMOR;
 	flags = 0;
 	protection[PROT_EDGE] = 150 - Prot_Helmet_H;
@@ -1442,7 +1442,7 @@ instance ITAR_DJGN_H(C_Item)
 
 instance ITAR_PALN_M(C_Item)
 {
-	name = "Доспехи рыцаря";
+	name = "Knight's Armor";
 	mainflag = ITEM_KAT_ARMOR;
 	flags = 0;
 	protection[PROT_EDGE] = 100 - Prot_Helmet_M;
@@ -1472,7 +1472,7 @@ instance ITAR_PALN_M(C_Item)
 
 instance ITAR_PALN_H(C_Item)
 {
-	name = "Доспехи паладина";
+	name = "Paladin's Armor";
 	mainflag = ITEM_KAT_ARMOR;
 	flags = 0;
 	protection[PROT_EDGE] = 150 - Prot_Helmet_H;
@@ -1502,7 +1502,7 @@ instance ITAR_PALN_H(C_Item)
 
 instance ITAR_PAL_S(C_Item)
 {
-	name = "Доспехи лорда";
+	name = "Commander's Armor";
 	mainflag = ITEM_KAT_ARMOR;
 	flags = 0;
 	protection[PROT_EDGE] = 160;
@@ -1532,7 +1532,7 @@ instance ITAR_PAL_S(C_Item)
 
 instance ITAR_OHT(C_Item)
 {
-	name = "Доспехи охотника на орков";
+	name = "Orc Hunter's Armor";
 	mainflag = ITEM_KAT_ARMOR;
 	flags = 0;
 	protection[PROT_EDGE] = 70;
@@ -1561,7 +1561,7 @@ instance ITAR_OHT(C_Item)
 
 instance ITAR_DHT(C_Item)
 {
-	name = "Доспехи охотника на демонов";
+	name = "Demon Hunter's Armor";
 	mainflag = ITEM_KAT_ARMOR;
 	flags = 0;
 	protection[PROT_EDGE] = 70;
@@ -1590,7 +1590,7 @@ instance ITAR_DHT(C_Item)
 
 instance ITAR_KDF_M(C_Item)
 {
-	name = "Старая легкая мантия мага Огня";
+	name = "Old Robe of Fire";
 	mainflag = ITEM_KAT_ARMOR;
 	flags = 0;
 	protection[PROT_EDGE] = 40;
@@ -1622,7 +1622,7 @@ instance ITAR_KDF_M(C_Item)
 
 instance ITAR_KDF_S(C_Item)
 {
-	name = "Старая тяжелая мантия мага Огня";
+	name = "Old High Robe of Fire";
 	mainflag = ITEM_KAT_ARMOR;
 	flags = 0;
 	protection[PROT_EDGE] = 100;
@@ -1654,7 +1654,7 @@ instance ITAR_KDF_S(C_Item)
 
 instance ITAR_SLD_S(C_Item)
 {
-	name = "Старые доспехи наемника";
+	name = "Old Mercenary's Armor";
 	mainflag = ITEM_KAT_ARMOR;
 	flags = 0;
 	protection[PROT_EDGE] = 65;

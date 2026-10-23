@@ -30,13 +30,13 @@ func int DIA_Kjorn_Hello_Condition()
 
 func void DIA_Kjorn_Hello_Info()
 {
-	AI_Output(self,other,"DIA_Kjorn_Hello_06_00");	//Эй, иди сюда!
-	AI_Output(other,self,"DIA_Kjorn_Hello_15_01");	//Чего тебе?
-	AI_Output(self,other,"DIA_Kjorn_Hello_06_02");	//Эта долина - опасное место, и без правильного снаряжения ты сразу можешь считать себя трупом.
-	AI_Output(other,self,"DIA_Kjorn_Hello_15_03");	//Я полагаю, что у ТЕБЯ как раз правильное снаряжение.
-	AI_Output(self,other,"DIA_Kjorn_Hello_06_04");	//Угадал. И я даже могу продать его тебе.
+	AI_Output(self,other,"DIA_Kjorn_Hello_06_00");	//Hey, come over here!
+	AI_Output(other,self,"DIA_Kjorn_Hello_15_01");	//What do you want?
+	AI_Output(self,other,"DIA_Kjorn_Hello_06_02");	//This valley is a dangerous place, and without the right equipment you'll find yourself dead in no time.
+	AI_Output(other,self,"DIA_Kjorn_Hello_15_03");	//I assume that YOU've got the right equipment.
+	AI_Output(self,other,"DIA_Kjorn_Hello_06_04");	//You guessed it. I might even sell it to you.
 	Log_CreateTopic(TOPIC_OutTrader,LOG_NOTE);
-	B_LogEntry(TOPIC_OutTrader,"Охотник на драконов Кйорн продает снаряжение и припасы.");
+	B_LogEntry(TOPIC_OutTrader,"Kjorn the dragon hunter can sell me equipment and provisions.");
 };
 
 
@@ -48,7 +48,7 @@ instance DIA_Kjorn_TRADE(C_Info)
 	information = DIA_Kjorn_TRADE_Info;
 	trade = TRUE;
 	permanent = TRUE;
-	description = "Что ты можешь предложить мне?";
+	description = "What can you offer me?";
 };
 
 
@@ -59,7 +59,7 @@ func int DIA_Kjorn_TRADE_Condition()
 
 func void DIA_Kjorn_TRADE_Info()
 {
-	AI_Output(other,self,"DIA_Kjorn_TRADE_15_00");	//Что ты можешь предложить мне?
+	AI_Output(other,self,"DIA_Kjorn_TRADE_15_00");	//What can you offer me?
 	B_GiveTradeInv(self);
 	Trade_IsActive = TRUE;
 };
@@ -71,7 +71,7 @@ instance DIA_Kjorn_SellInfos(C_Info)
 	nr = 5;
 	condition = DIA_Kjorn_SellInfos_Condition;
 	information = DIA_Kjorn_SellInfos_Info;
-	description = "А информацией ты не торгуешь?";
+	description = "Do you sell information as well?";
 };
 
 
@@ -82,10 +82,10 @@ func int DIA_Kjorn_SellInfos_Condition()
 
 func void DIA_Kjorn_SellInfos_Info()
 {
-	AI_Output(other,self,"DIA_Kjorn_SellInfos_15_00");	//А информацией ты не торгуешь?
-	AI_Output(self,other,"DIA_Kjorn_SellInfos_06_01");	//Может быть. Если цена подходящая, я расскажу тебе все, что я знаю.
-	AI_Output(other,self,"DIA_Kjorn_SellInfos_15_02");	//Сколько ты берешь?
-	AI_Output(self,other,"DIA_Kjorn_SellInfos_06_03");	//Хмм... трудно сказать. Но, думаю, 50 золотых за каждую информацию, что ты получишь, будет нормально.
+	AI_Output(other,self,"DIA_Kjorn_SellInfos_15_00");	//Do you sell information as well?
+	AI_Output(self,other,"DIA_Kjorn_SellInfos_06_01");	//That depends. If the price is right, I'll tell you everything I know.
+	AI_Output(other,self,"DIA_Kjorn_SellInfos_15_02");	//How much do you charge?
+	AI_Output(self,other,"DIA_Kjorn_SellInfos_06_03");	//Hmm... hard to say. But I think that 50 gold pieces for every piece of information I give you sounds about right.
 };
 
 
@@ -96,7 +96,7 @@ instance DIA_Kjorn_BuyInfos(C_Info)
 	condition = DIA_Kjorn_BuyInfos_Condition;
 	information = DIA_Kjorn_BuyInfos_Info;
 	permanent = TRUE;
-	description = "Мне нужна информация.";
+	description = "I need some information.";
 };
 
 
@@ -110,134 +110,134 @@ func int DIA_Kjorn_BuyInfos_Condition()
 
 func void DIA_Kjorn_BuyInfos_Info()
 {
-	AI_Output(other,self,"DIA_Kjorn_BuyInfos_15_00");	//Мне нужна информация.
-	AI_Output(self,other,"DIA_Kjorn_BuyInfos_06_01");	//50 золотых!
+	AI_Output(other,self,"DIA_Kjorn_BuyInfos_15_00");	//I need some information.
+	AI_Output(self,other,"DIA_Kjorn_BuyInfos_06_01");	//50 gold pieces!
 	Info_ClearChoices(DIA_Kjorn_BuyInfos);
-	Info_AddChoice(DIA_Kjorn_BuyInfos,"Это слишком дорого для меня.",DIA_Kjorn_BuyInfos_HoldMoney);
+	Info_AddChoice(DIA_Kjorn_BuyInfos,"That's too expensive for me.",DIA_Kjorn_BuyInfos_HoldMoney);
 	if(Npc_HasItems(other,ItMi_Gold) >= 50)
 	{
-		Info_AddChoice(DIA_Kjorn_BuyInfos,"Вот, держи.",DIA_Kjorn_BuyInfos_GiveMoney);
+		Info_AddChoice(DIA_Kjorn_BuyInfos,"Yes, here.",DIA_Kjorn_BuyInfos_GiveMoney);
 	};
 };
 
 func void DIA_Kjorn_BuyInfos_HoldMoney()
 {
-	AI_Output(other,self,"DIA_Kjorn_BuyInfos_HoldMoney_15_00");	//Это слишком дорого для меня.
+	AI_Output(other,self,"DIA_Kjorn_BuyInfos_HoldMoney_15_00");	//That's too expensive for me.
 	Info_ClearChoices(DIA_Kjorn_BuyInfos);
 };
 
 func void DIA_Kjorn_BuyInfos_GiveMoney()
 {
-	AI_Output(other,self,"DIA_Kjorn_BuyInfos_GiveMoney_15_00");	//Вот, держи.
+	AI_Output(other,self,"DIA_Kjorn_BuyInfos_GiveMoney_15_00");	//Yes, here.
 	B_GiveInvItems(other,self,ItMi_Gold,50);
-	AI_Output(other,self,"DIA_Kjorn_BuyInfos_GiveMoney_15_01");	//Теперь скажи мне...
+	AI_Output(other,self,"DIA_Kjorn_BuyInfos_GiveMoney_15_01");	//Now tell me...
 	Info_ClearChoices(DIA_Kjorn_BuyInfos);
 	Info_AddChoice(DIA_Kjorn_BuyInfos,"Знаешь, верни мне мои деньги, я передумал.",DIA_Kjorn_BuyInfos_Back);
 	if(KjornToldDragon == 0)
 	{
-		Info_AddChoice(DIA_Kjorn_BuyInfos,"... о драконах.",DIA_Kjorn_BuyInfos_Dragon1);
+		Info_AddChoice(DIA_Kjorn_BuyInfos,"... about the dragons.",DIA_Kjorn_BuyInfos_Dragon1);
 	}
 	else if(KjornToldDragon == 1)
 	{
-		Info_AddChoice(DIA_Kjorn_BuyInfos,"... еще о драконах.",DIA_Kjorn_BuyInfos_Dragon2);
+		Info_AddChoice(DIA_Kjorn_BuyInfos,"... more about the dragons.",DIA_Kjorn_BuyInfos_Dragon2);
 	};
 	if(KjornToldColony == 0)
 	{
-		Info_AddChoice(DIA_Kjorn_BuyInfos,"... о Долине Рудников.",DIA_Kjorn_BuyInfos_Colony1);
+		Info_AddChoice(DIA_Kjorn_BuyInfos,"... about the Valley of Mines.",DIA_Kjorn_BuyInfos_Colony1);
 	}
 	else if(KjornToldColony == 1)
 	{
-		Info_AddChoice(DIA_Kjorn_BuyInfos,"... еще о Долине Рудников.",DIA_Kjorn_BuyInfos_Colony2);
+		Info_AddChoice(DIA_Kjorn_BuyInfos,"... more about the Valley of Mines.",DIA_Kjorn_BuyInfos_Colony2);
 	};
 	if(KjornToldOldCamp == 0)
 	{
-		Info_AddChoice(DIA_Kjorn_BuyInfos,"... о замке.",DIA_Kjorn_BuyInfos_OldCamp1);
+		Info_AddChoice(DIA_Kjorn_BuyInfos,"... about the castle.",DIA_Kjorn_BuyInfos_OldCamp1);
 	};
 	if(KjorntoldOrks == 0)
 	{
-		Info_AddChoice(DIA_Kjorn_BuyInfos,"... об орках.",DIA_Kjorn_BuyInfos_Orks1);
+		Info_AddChoice(DIA_Kjorn_BuyInfos,"... about the orcs.",DIA_Kjorn_BuyInfos_Orks1);
 	}
 	else if(KjorntoldOrks == 1)
 	{
-		Info_AddChoice(DIA_Kjorn_BuyInfos,"... еще об орках.",DIA_Kjorn_BuyInfos_Orks2);
+		Info_AddChoice(DIA_Kjorn_BuyInfos,"... more about the orcs.",DIA_Kjorn_BuyInfos_Orks2);
 	};
 };
 
 func void DIA_Kjorn_BuyInfos_Back()
 {
-	AI_Output(other,self,"DIA_Kjorn_BuyInfos_Back_15_00");	//Знаешь, верни мне мои деньги, я передумал.
-	AI_Output(self,other,"DIA_Kjorn_BuyInfos_Back_06_01");	//Как хочешь.
+	AI_Output(other,self,"DIA_Kjorn_BuyInfos_Back_15_00");	//You know, just give me back my money, I changed my mind.
+	AI_Output(self,other,"DIA_Kjorn_BuyInfos_Back_06_01");	//Suit yourself.
 	B_GiveInvItems(self,other,ItMi_Gold,50);
 	Info_ClearChoices(DIA_Kjorn_BuyInfos);
 };
 
 func void DIA_Kjorn_BuyInfos_Dragon1()
 {
-	AI_Output(other,self,"DIA_Kjorn_BuyInfos_Dragon1_15_00");	//Расскажи мне о драконах.
-	AI_Output(self,other,"DIA_Kjorn_BuyInfos_Dragon1_06_01");	//Драконы - это древние невероятно сильные создания. Когда-то их было многие тысячи.
-	AI_Output(self,other,"DIA_Kjorn_BuyInfos_Dragon1_06_02");	//Но уже больше сотни лет ни одного из них не было видно.
-	AI_Output(self,other,"DIA_Kjorn_BuyInfos_Dragon1_06_03");	//Их кровь горяча, как кипящее масло. Если они посмотрят в твои глаза, твое сердце обратится в камень. Ну, так я слышал...
+	AI_Output(other,self,"DIA_Kjorn_BuyInfos_Dragon1_15_00");	//Tell me about the dragons.
+	AI_Output(self,other,"DIA_Kjorn_BuyInfos_Dragon1_06_01");	//Dragons are ancient, incredibly powerful creatures. Once there were thousands of them living all over the world.
+	AI_Output(self,other,"DIA_Kjorn_BuyInfos_Dragon1_06_02");	//It's been over a hundred years, though, that any of them were seen.
+	AI_Output(self,other,"DIA_Kjorn_BuyInfos_Dragon1_06_03");	//Their blood is as hot as boiling oil. If they look into your eyes, your heart will turn to stone. So I've heard ...
 	KjornToldDragon = 1;
 	Info_ClearChoices(DIA_Kjorn_BuyInfos);
 };
 
 func void DIA_Kjorn_BuyInfos_Dragon2()
 {
-	AI_Output(other,self,"DIA_Kjorn_BuyInfos_Dragon2_15_00");	//Расскажи мне подробнее о драконах.
-	AI_Output(self,other,"DIA_Kjorn_BuyInfos_Dragon2_06_01");	//Все драконы разные.
-	AI_Output(self,other,"DIA_Kjorn_BuyInfos_Dragon2_06_02");	//Некоторые из них могут покрыть землю слоем льда несколько футов толщиной.
-	AI_Output(self,other,"DIA_Kjorn_BuyInfos_Dragon2_06_03");	//Другие же предпочитают жить в болотистой местности или в вулканах.
-	B_LogEntry(TOPIC_DRACHENJAGD,"Охотник на драконов Кйорн полагает, что драконы бывают различных типов. Некоторые из них предпочитают холодные, сырые места, а другим, по его мнению, больше нравится огонь.");
+	AI_Output(other,self,"DIA_Kjorn_BuyInfos_Dragon2_15_00");	//Tell me more about the dragons.
+	AI_Output(self,other,"DIA_Kjorn_BuyInfos_Dragon2_06_01");	//But all dragons are not alike.
+	AI_Output(self,other,"DIA_Kjorn_BuyInfos_Dragon2_06_02");	//Some of them could cover the entire land with a layer of ice several feet thick.
+	AI_Output(self,other,"DIA_Kjorn_BuyInfos_Dragon2_06_03");	//Others prefer living in swampy surroundings, or in volcanoes.
+	B_LogEntry(TOPIC_DRACHENJAGD,"Kjorn the Dragon Hunter thinks there are different kinds of dragons. Some supposedly prefer cold, damp places, others seem to like fire better.");
 	KjornToldDragon = 2;
 	Info_ClearChoices(DIA_Kjorn_BuyInfos);
 };
 
 func void DIA_Kjorn_BuyInfos_Colony1()
 {
-	AI_Output(other,self,"DIA_Kjorn_BuyInfos_Colony1_15_00");	//Расскажи мне о Долине Рудников.
-	AI_Output(self,other,"DIA_Kjorn_BuyInfos_Colony1_06_01");	//Долина Рудников Хориниса известна всей стране из-за своей магической руды.
-	AI_Output(self,other,"DIA_Kjorn_BuyInfos_Colony1_06_02");	//Эти горы - единственное место, где встречается магическая руда.
-	AI_Output(self,other,"DIA_Kjorn_BuyInfos_Colony1_06_03");	//Оружие, выкованное из этой руды, никогда не ломается и может пробить даже самую прочную броню.
-	AI_Output(self,other,"DIA_Kjorn_BuyInfos_Colony1_06_04");	//До последнего времени вся долина была окружена магическим барьером. Он был непроницаем, и никто не мог выйти наружу.
+	AI_Output(other,self,"DIA_Kjorn_BuyInfos_Colony1_15_00");	//Tell me about the Valley of Mines.
+	AI_Output(self,other,"DIA_Kjorn_BuyInfos_Colony1_06_01");	//The Valley of Mines of Khorinis is known all over the country for its magic ore.
+	AI_Output(self,other,"DIA_Kjorn_BuyInfos_Colony1_06_02");	//These mountains are the only place where the magic ore can be found.
+	AI_Output(self,other,"DIA_Kjorn_BuyInfos_Colony1_06_03");	//A weapon forged from this ore is virtually unbreakable and will cut through the strongest armor.
+	AI_Output(self,other,"DIA_Kjorn_BuyInfos_Colony1_06_04");	//Until a few weeks ago, the entire valley was surrounded by a magic barrier. It was impenetrable, and nobody could get out.
 	KjornToldColony = 1;
 	Info_ClearChoices(DIA_Kjorn_BuyInfos);
 };
 
 func void DIA_Kjorn_BuyInfos_Colony2()
 {
-	AI_Output(other,self,"DIA_Kjorn_BuyInfos_Colony2_15_00");	//Расскажи мне подробнее о Долине Рудников.
-	AI_Output(self,other,"DIA_Kjorn_BuyInfos_Colony2_06_01");	//Долина сильно изменилась за последние несколько дней.
-	AI_Output(self,other,"DIA_Kjorn_BuyInfos_Colony2_06_02");	//Когда пришли орки, вместе с ними появились и другие ужасные создания, многих из которых раньше никогда здесь не видели.
-	AI_Output(self,other,"DIA_Kjorn_BuyInfos_Colony2_06_03");	//Говорят, что несколько охотников-одиночек все еще находятся в долине, но я не уверен, что они еще живы.
-	AI_Output(self,other,"DIA_Kjorn_BuyInfos_Colony2_06_04");	//Создается впечатление, что все создания Белиара вдруг толпами ринулись в эту долину.
+	AI_Output(other,self,"DIA_Kjorn_BuyInfos_Colony2_15_00");	//Tell me more about the Valley of Mines.
+	AI_Output(self,other,"DIA_Kjorn_BuyInfos_Colony2_06_01");	//The valley has changed a lot during these last few days.
+	AI_Output(self,other,"DIA_Kjorn_BuyInfos_Colony2_06_02");	//When the orcs came, other horrible creatures showed up as well, the likes of which have never been seen around here before.
+	AI_Output(self,other,"DIA_Kjorn_BuyInfos_Colony2_06_03");	//They say that a few lonely hunters are still about, but I'm not sure whether they're even still alive.
+	AI_Output(self,other,"DIA_Kjorn_BuyInfos_Colony2_06_04");	//It seems like all the creatures of Beliar have flocked together in this very valley.
 	KjornToldColony = 2;
 	Info_ClearChoices(DIA_Kjorn_BuyInfos);
 };
 
 func void DIA_Kjorn_BuyInfos_OldCamp1()
 {
-	AI_Output(other,self,"DIA_Kjorn_BuyInfos_OldCamp1_15_00");	//Расскажи мне о замке.
-	AI_Output(self,other,"DIA_Kjorn_BuyInfos_OldCamp1_06_01");	//Он находится в самом центре Долины Рудников.
-	AI_Output(self,other,"DIA_Kjorn_BuyInfos_OldCamp1_06_02");	//Когда долина еще была тюрьмой, рудные бароны контролировали всю торговлю рудой отсюда.
+	AI_Output(other,self,"DIA_Kjorn_BuyInfos_OldCamp1_15_00");	//Tell me about the castle.
+	AI_Output(self,other,"DIA_Kjorn_BuyInfos_OldCamp1_06_01");	//It lies pretty much in the center of the Valley of Mines.
+	AI_Output(self,other,"DIA_Kjorn_BuyInfos_OldCamp1_06_02");	//Back when the valley was still a prison, the ore barons controlled the entire ore trade from there.
 	KjornToldOldCamp = 1;
 	Info_ClearChoices(DIA_Kjorn_BuyInfos);
 };
 
 func void DIA_Kjorn_BuyInfos_Orks1()
 {
-	AI_Output(other,self,"DIA_Kjorn_BuyInfos_Orks1_15_00");	//Расскажи мне об орках.
-	AI_Output(self,other,"DIA_Kjorn_BuyInfos_Orks1_06_01");	//Орки появились здесь недавно. По крайней мере, те орки, что сейчас перед замком.
-	AI_Output(self,other,"DIA_Kjorn_BuyInfos_Orks1_06_02");	//Но мне удивительно, как организованно они себя ведут. Орки обычно атакуют слепо, не взирая ни на что.
-	AI_Output(self,other,"DIA_Kjorn_BuyInfos_Orks1_06_03");	//А эти орки выжидают подходящего момента. Они ждут, но мы не знаем чего.
+	AI_Output(other,self,"DIA_Kjorn_BuyInfos_Orks1_15_00");	//Tell me about the orcs.
+	AI_Output(self,other,"DIA_Kjorn_BuyInfos_Orks1_06_01");	//The orcs haven't been here for long. At least those orcs in front of the castle, that is.
+	AI_Output(self,other,"DIA_Kjorn_BuyInfos_Orks1_06_02");	//But I'm wondering about how well they're organized. Orcs usually attack blindly, no matter what.
+	AI_Output(self,other,"DIA_Kjorn_BuyInfos_Orks1_06_03");	//These orcs are biding their time. They're waiting, but we don't know for what.
 	KjorntoldOrks = 1;
 	Info_ClearChoices(DIA_Kjorn_BuyInfos);
 };
 
 func void DIA_Kjorn_BuyInfos_Orks2()
 {
-	AI_Output(other,self,"DIA_Kjorn_BuyInfos_Orks2_15_00");	//Расскажи мне подробнее об орках.
-	AI_Output(self,other,"DIA_Kjorn_BuyInfos_Orks2_06_01");	//Орков возглавляют элитные воины. Эти воины очень сильны и облачены в хорошие доспехи. Их почти невозможно убить.
-	AI_Output(self,other,"DIA_Kjorn_BuyInfos_Orks2_06_02");	//Я как-то видел, как один из них срубил большой дуб одним ударом своего топора.
+	AI_Output(other,self,"DIA_Kjorn_BuyInfos_Orks2_15_00");	//Tell me more about the orcs.
+	AI_Output(self,other,"DIA_Kjorn_BuyInfos_Orks2_06_01");	//The orcs are led by elite warriors. Those warriors are very strong and heavily armored. They are almost impossible to defeat.
+	AI_Output(self,other,"DIA_Kjorn_BuyInfos_Orks2_06_02");	//I once saw one of them fell a fully-grown oak tree with one blow of his axe.
 	KjorntoldOrks = 2;
 	Info_ClearChoices(DIA_Kjorn_BuyInfos);
 };
@@ -249,7 +249,7 @@ instance DIA_Kjorn_AllDragonsDead(C_Info)
 	nr = 5;
 	condition = DIA_Kjorn_AllDragonsDead_Condition;
 	information = DIA_Kjorn_AllDragonsDead_Info;
-	description = "Я убил всех драконов!";
+	description = "I killed all the dragons!";
 };
 
 
@@ -263,8 +263,8 @@ func int DIA_Kjorn_AllDragonsDead_Condition()
 
 func void DIA_Kjorn_AllDragonsDead_Info()
 {
-	AI_Output(other,self,"DIA_Kjorn_AllDragonsDead_15_00");	//Я убил всех драконов!
-	AI_Output(self,other,"DIA_Kjorn_AllDragonsDead_06_01");	//(смеется) Конечно, а я паладин.
-	AI_Output(self,other,"DIA_Kjorn_AllDragonsDead_06_02");	//Возможно, ты убил ОДНОГО, но чтобы ВСЕХ? Иди, поищи дурака, который поверит тебе.
+	AI_Output(other,self,"DIA_Kjorn_AllDragonsDead_15_00");	//I killed all the dragons!
+	AI_Output(self,other,"DIA_Kjorn_AllDragonsDead_06_01");	//(laughs) Sure, and I'm a paladin.
+	AI_Output(self,other,"DIA_Kjorn_AllDragonsDead_06_02");	//You might have killed ONE, but all of them? Go find somebody else who will believe you.
 };
 

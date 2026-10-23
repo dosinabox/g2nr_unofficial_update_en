@@ -14,17 +14,17 @@ func void B_PAL_205_Torwache_Crimes()
 {
 	if(B_GetGreatestPetzCrime(self) == CRIME_MURDER)
 	{
-		AI_Output(self,other,"DIA_PAL_205_Torwache_FirstWarn_12_01");	//Я нарушу свой самый священный долг, если пущу сюда убийцу.
+		AI_Output(self,other,"DIA_PAL_205_Torwache_FirstWarn_12_01");	//I would violate my most sacred duty if I were to grant entrance to a murderer.
 	};
 	if(B_GetGreatestPetzCrime(self) == CRIME_THEFT)
 	{
-		AI_Output(self,other,"DIA_PAL_205_Torwache_FirstWarn_12_02");	//Ты обвиняешься в воровстве. Пока не доказано обратное, ты не можешь войти сюда!
+		AI_Output(self,other,"DIA_PAL_205_Torwache_FirstWarn_12_02");	//You are accused of theft. As long as that is true, you may not enter!
 	};
 	if(B_GetGreatestPetzCrime(self) == CRIME_ATTACK)
 	{
-		AI_Output(self,other,"DIA_PAL_205_Torwache_FirstWarn_12_03");	//Говорят, ты принимал участие в драке. Я не пропущу тебя.
+		AI_Output(self,other,"DIA_PAL_205_Torwache_FirstWarn_12_03");	//You are known as a brawler. I shall not let you through.
 	};
-	AI_Output(self,other,"DIA_PAL_205_Torwache_FirstWarn_12_04");	//Иди к лорду Андрэ и урегулируй этот вопрос!
+	AI_Output(self,other,"DIA_PAL_205_Torwache_FirstWarn_12_04");	//Go to Lord Andre and settle the matter!
 };
 
 const string PAL_205_Checkpoint = "NW_CITY_CITYHALL_IN";
@@ -74,14 +74,14 @@ func int DIA_PAL_205_Torwache_FirstWarn_Condition()
 
 func void DIA_PAL_205_Torwache_FirstWarn_Info()
 {
-	AI_Output(self,other,"DIA_PAL_205_Torwache_FirstWarn_12_00");	//СТОЙ!
+	AI_Output(self,other,"DIA_PAL_205_Torwache_FirstWarn_12_00");	//HALT!
 	if(B_GetGreatestPetzCrime(self) >= CRIME_ATTACK)
 	{
 		B_PAL_205_Torwache_Crimes();
 	}
 	else
 	{
-		AI_Output(self,other,"DIA_PAL_205_Torwache_FirstWarn_12_05");	//Только люди, состоящие на службе у короля, могут войти в ратушу.
+		AI_Output(self,other,"DIA_PAL_205_Torwache_FirstWarn_12_05");	//Only men who are in service to the king may enter the town hall.
 	};
 	other.aivar[AIV_LastDistToWP] = Npc_GetDistToWP(other,PAL_205_Checkpoint);
 	self.aivar[AIV_Guardpassage_Status] = GP_FirstWarnGiven;
@@ -120,7 +120,7 @@ func int DIA_PAL_205_Torwache_SecondWarn_Condition()
 
 func void DIA_PAL_205_Torwache_SecondWarn_Info()
 {
-	AI_Output(self,other,"DIA_PAL_205_Torwache_SecondWarn_12_00");	//Если ты сделаешь еще шаг вперед, клянусь Инносом, я применю оружие!
+	AI_Output(self,other,"DIA_PAL_205_Torwache_SecondWarn_12_00");	//If you take one more step forward, by Innos, I shall knock you down!
 	other.aivar[AIV_LastDistToWP] = Npc_GetDistToWP(other,PAL_205_Checkpoint);
 	self.aivar[AIV_Guardpassage_Status] = GP_SecondWarnGiven;
 	AI_StopProcessInfos(self);
@@ -173,7 +173,7 @@ instance DIA_PAL_205_Torwache_Hagen(C_Info)
 	condition = DIA_PAL_205_Torwache_Hagen_Condition;
 	information = DIA_PAL_205_Torwache_Hagen_Info;
 	permanent = TRUE;
-	description = "Мне нужно поговорить с лордом Хагеном!";
+	description = "I need to speak to Lord Hagen!";
 };
 
 
@@ -194,8 +194,8 @@ func int DIA_PAL_205_Torwache_Hagen_Condition()
 
 func void DIA_PAL_205_Torwache_Hagen_Info()
 {
-	AI_Output(other,self,"DIA_PAL_205_Torwache_Hagen_15_00");	//Мне нужно поговорить с лордом Хагеном!
-	AI_Output(self,other,"DIA_PAL_205_Torwache_Hagen_12_01");	//Да ты знаешь, как часто я слышу это? Я не пущу тебя. А если ты все же попытаешься войти, мне придется убить тебя.
+	AI_Output(other,self,"DIA_PAL_205_Torwache_Hagen_15_00");	//I need to speak to Lord Hagen!
+	AI_Output(self,other,"DIA_PAL_205_Torwache_Hagen_12_01");	//Do you know how often I've heard that? You can't go in. If you try anyway, I'll have to kill you.
 	AI_StopProcessInfos(self);
 };
 
@@ -280,7 +280,7 @@ instance DIA_PAL_205_Torwache_PassAsMage(C_Info)
 	condition = DIA_PAL_205_Torwache_PassAsMage_Condition;
 	information = DIA_PAL_205_Torwache_PassAsMage_Info;
 	permanent = TRUE;
-	description = "Я маг Огня.";
+	description = "I am a Fire Magician.";
 };
 
 
@@ -301,7 +301,7 @@ func void DIA_PAL_205_Torwache_PassAsMage_Info()
 	}
 	else
 	{
-		AI_Output(self,other,"DIA_PAL_205_Torwache_PassAsMage_12_01");	//Да, конечно. Прошу простить меня, о, Избранный, я просто выполняю свой долг.
+		AI_Output(self,other,"DIA_PAL_205_Torwache_PassAsMage_12_01");	//Yes, of course. Forgive me, Chosen One, but I am only doing my duty.
 		B_CityHallPass();
 	};
 	AI_StopProcessInfos(self);
@@ -353,7 +353,7 @@ instance DIA_PAL_205_Torwache_PERM(C_Info)
 	condition = DIA_PAL_205_Torwache_PERM_Condition;
 	information = DIA_PAL_205_Torwache_PERM_Info;
 	permanent = TRUE;
-	description = "Как идет служба?";
+	description = "How's your duty?";
 };
 
 
@@ -370,22 +370,22 @@ func int DIA_PAL_205_Torwache_PERM_Condition()
 
 func void DIA_PAL_205_Torwache_PERM_Info()
 {
-	AI_Output(other,self,"DIA_PAL_205_Torwache_PERM_15_00");	//Как идет служба?
+	AI_Output(other,self,"DIA_PAL_205_Torwache_PERM_15_00");	//How's duty?
 	if((other.guild == GIL_PAL) || (other.guild == GIL_MIL))
 	{
-		AI_Output(self,other,"DIA_PAL_205_Torwache_PERM_12_01");	//Мы все держим под контролем.
+		AI_Output(self,other,"DIA_PAL_205_Torwache_PERM_12_01");	//We have everything under control.
 	}
 	else if(other.guild == GIL_KDF)
 	{
-		AI_Output(self,other,"DIA_PAL_205_Torwache_PERM_12_02");	//Я полностью доволен службой, о, Избранный.
+		AI_Output(self,other,"DIA_PAL_205_Torwache_PERM_12_02");	//My task fulfills me, Chosen One.
 	}
 	else if((other.guild == GIL_SLD) || (other.guild == GIL_DJG))
 	{
-		AI_Output(self,other,"DIA_PAL_205_Torwache_PERM_12_03");	//Проходи и заткнись.
+		AI_Output(self,other,"DIA_PAL_205_Torwache_PERM_12_03");	//Go on in and shut up.
 	}
 	else
 	{
-		AI_Output(self,other,"DIA_PAL_205_Torwache_PERM_12_04");	//Что тебе нужно?
+		AI_Output(self,other,"DIA_PAL_205_Torwache_PERM_12_04");	//What do you want?
 	};
 	AI_StopProcessInfos(self);
 };

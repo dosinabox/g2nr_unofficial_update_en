@@ -41,7 +41,7 @@ func void B_SetVisuals_Dragon_Rock()
 
 instance Dragon_Rock(Mst_Default_Dragon_Rock)
 {
-	name[0] = "Педракан";
+	name[0] = "Pedrakhan";
 	flags = NPC_FLAG_IMMORTAL;
 	B_SetVisuals_Dragon_Rock();
 	Npc_SetToFistMode(self);

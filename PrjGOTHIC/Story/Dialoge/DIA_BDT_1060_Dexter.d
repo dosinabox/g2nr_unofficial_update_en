@@ -41,20 +41,20 @@ func int DIA_Dexter_Hallo_Condition()
 
 func void DIA_Dexter_Hallo_Info()
 {
-	AI_Output(self,other,"DIA_Dexter_Hallo_09_00");	//Посмотрите, кто пришел. Великий освободитель. Что ж, герой, что ты делаешь здесь?
-	AI_Output(other,self,"DIA_Dexter_Hallo_15_01");	//Я хочу получить ответы на несколько вопросов.
+	AI_Output(self,other,"DIA_Dexter_Hallo_09_00");	//Look who's here. The great emancipator. Well, hero - what are you doing here?
+	AI_Output(other,self,"DIA_Dexter_Hallo_15_01");	//I'm looking for a few answers.
 	if(!Npc_KnowsInfo(other,DIA_1013_BANDIT_DEXTER))
 	{
-		AI_Output(self,other,"DIA_Addon_Dexter_Hallo_09_00");	//Не ожидал я, что ты придешь сюда добровольно.
-		AI_Output(other,self,"DIA_Addon_Dexter_Hallo_15_01");	//Что ты имеешь в виду?
-		AI_Output(self,other,"DIA_Addon_Dexter_Hallo_09_02");	//Я имею в виду, что я разыскивал тебя. Неужели тебе не попадались мои объявления о розыске?
-		AI_Output(self,other,"DIA_Addon_Dexter_Hallo_09_03");	//На них изображена твоя рожа. Да-да, тебя усиленно разыскивают. Разве ты не знал?
+		AI_Output(self,other,"DIA_Addon_Dexter_Hallo_09_00");	//I never thought you'd come here voluntarily.
+		AI_Output(other,self,"DIA_Addon_Dexter_Hallo_15_01");	//What do you mean by that?
+		AI_Output(self,other,"DIA_Addon_Dexter_Hallo_09_02");	//I mean that I've been looking for you. Haven't you seen any of my wanted posters?
+		AI_Output(self,other,"DIA_Addon_Dexter_Hallo_09_03");	//They all bear YOUR mug. Oh yes ... you're very much wanted. Didn't you know that?
 	}
 	else
 	{
-		AI_Output(other,self,"DIA_Dexter_Hallo_15_02");	//КТО-ТО распространяет листки бумаги с моим изображением. КОЕ-КТО сказал мне, что это ты.
-		AI_Output(self,other,"DIA_Dexter_Hallo_09_03");	//Кто-то слишком много болтает.
-		AI_Output(self,other,"DIA_Addon_Dexter_Hallo_09_04");	//Впрочем, ты прав. Я распространял объявления о розыске. Я искал тебя - и ты явился.
+		AI_Output(other,self,"DIA_Dexter_Hallo_15_02");	//SOMEONE is passing around pieces of paper with my face on them. SOMEONE told me that it's you.
+		AI_Output(self,other,"DIA_Dexter_Hallo_09_03");	//Somebody talks too much.
+		AI_Output(self,other,"DIA_Addon_Dexter_Hallo_09_04");	//But you're right. I distributed those wanted posters. And, lo and behold - here you are.
 		B_GivePlayerXP(XP_Ambient);
 	};
 	if(MIS_Steckbriefe == LOG_RUNNING)
@@ -63,9 +63,9 @@ func void DIA_Dexter_Hallo_Info()
 		MIS_Steckbriefe = LOG_SUCCESS;
 		B_CheckLog();
 	};
-	AI_Output(other,self,"DIA_Addon_Dexter_Hallo_15_05");	//Итак, что тебе от меня надо?
-	AI_Output(self,other,"DIA_Addon_Dexter_Hallo_09_06");	//Мне? Абсолютно ничего. Но мой хозяин просто дьявольски жаждет твоей смерти.
-	AI_Output(self,other,"DIA_Addon_Dexter_Hallo_09_07");	//Поэтому он приказал мне найти тебя и доставить ему твою голову.
+	AI_Output(other,self,"DIA_Addon_Dexter_Hallo_15_05");	//So what do you want from me?
+	AI_Output(self,other,"DIA_Addon_Dexter_Hallo_09_06");	//Me? Nothing whatsoever. But my boss is hell-bent on seeing you dead.
+	AI_Output(self,other,"DIA_Addon_Dexter_Hallo_09_07");	//So he wants me to find you and bring him your head.
 };
 
 
@@ -75,7 +75,7 @@ instance DIA_Dexter_Glaube(C_Info)
 	nr = 5;
 	condition = DIA_Dexter_Glaube_Condition;
 	information = DIA_Dexter_Glaube_Info;
-	description = "Я не верю ни одному твоему слову.";
+	description = "I don't believe a word you're saying.";
 };
 
 
@@ -89,8 +89,8 @@ func int DIA_Dexter_Glaube_Condition()
 
 func void DIA_Dexter_Glaube_Info()
 {
-	AI_Output(other,self,"DIA_Dexter_Glaube_15_00");	//Я не верю ни одному твоему слову.
-	AI_Output(self,other,"DIA_Dexter_Glaube_09_01");	//Послушай, это все правда. Клянусь могилой своей матери!
+	AI_Output(other,self,"DIA_Dexter_Glaube_15_00");	//I don't believe a word you're saying.
+	AI_Output(self,other,"DIA_Dexter_Glaube_09_01");	//Hey, it's true. I swear on my mother's grave!
 };
 
 
@@ -100,7 +100,7 @@ instance DIA_Addon_Dexter_Patrick(C_Info)
 	nr = 2;
 	condition = DIA_Addon_Dexter_Patrick_Condition;
 	information = DIA_Addon_Dexter_Patrick_Info;
-	description = "К вам приходил наемник по имени Патрик?";
+	description = "A mercenary named Patrick's been seen here.";
 };
 
 
@@ -114,14 +114,14 @@ func int DIA_Addon_Dexter_Patrick_Condition()
 
 func void DIA_Addon_Dexter_Patrick_Info()
 {
-	AI_Output(other,self,"DIA_Addon_Dexter_Patrick_15_00");	//К вам приходил наемник по имени Патрик?
-	AI_Output(self,other,"DIA_Addon_Dexter_Patrick_09_01");	//Патрик? Не понимаю, о ком ты говоришь.
-	AI_Output(self,other,"DIA_Addon_Dexter_Patrick_09_02");	//Я припоминаю какого-то крикливого наемника, который иногда здесь появлялся и болтал с ребятами.
-	AI_Output(self,other,"DIA_Addon_Dexter_Patrick_09_03");	//Но я не видел его уже черт знает сколько времени.
-	AI_Output(self,other,"DIA_Addon_Dexter_Patrick_09_04");	//Возможно, он в конце концов нарвался на неприятности. Мне это неизвестно.
+	AI_Output(other,self,"DIA_Addon_Dexter_Patrick_15_00");	//A mercenary named Patrick's been seen here.
+	AI_Output(self,other,"DIA_Addon_Dexter_Patrick_09_01");	//Patrick, huh? No idea what you're talking about.
+	AI_Output(self,other,"DIA_Addon_Dexter_Patrick_09_02");	//I do recall some loud-mouthed mercenary who hung out with the boys out there sometimes.
+	AI_Output(self,other,"DIA_Addon_Dexter_Patrick_09_03");	//(obviously lying) But I haven't seen him in ages.
+	AI_Output(self,other,"DIA_Addon_Dexter_Patrick_09_04");	//(acting innocent) Maybe he got himself hanged at last. I wouldn't know.
 	Log_CreateTopic(TOPIC_Addon_MissingPeople,LOG_MISSION);
 	Log_SetTopicStatus(TOPIC_Addon_MissingPeople,LOG_RUNNING);
-	B_LogEntry(TOPIC_Addon_MissingPeople,"Декстер утверждает, что не знает наемника Патрика.");
+	B_LogEntry(TOPIC_Addon_MissingPeople,"Dexter claims not to know the mercenary Patrick.");
 	Dexter_KnowsPatrick = TRUE;
 	B_GivePlayerXP(XP_Addon_Dexter_KnowsPatrick);
 };
@@ -133,7 +133,7 @@ instance DIA_Addon_Dexter_Greg(C_Info)
 	nr = 5;
 	condition = DIA_Addon_Dexter_Greg_Condition;
 	information = DIA_Addon_Dexter_Greg_Info;
-	description = "Тебя ищет человек с повязкой на глазу!";
+	description = "There's this fellow with an eyepatch. He's looking for YOU!";
 };
 
 
@@ -147,9 +147,9 @@ func int DIA_Addon_Dexter_Greg_Condition()
 
 func void DIA_Addon_Dexter_Greg_Info()
 {
-	AI_Output(other,self,"DIA_Addon_Dexter_Greg_15_00");	//Тебя ищет человек с повязкой на глазу!
-	AI_Output(self,other,"DIA_Addon_Dexter_Greg_09_01");	//Меня все ищут. Но это их дело.
-	AI_Output(self,other,"DIA_Addon_Dexter_Greg_09_02");	//Если этому человеку есть, что сказать, то пусть он приходит сюда.
+	AI_Output(other,self,"DIA_Addon_Dexter_Greg_15_00");	//There's this fellow with an eyepatch. He's looking for YOU!
+	AI_Output(self,other,"DIA_Addon_Dexter_Greg_09_01");	//Everybody's looking for me. I couldn't care less.
+	AI_Output(self,other,"DIA_Addon_Dexter_Greg_09_02");	//If that guy has some business with me, let him come here.
 	B_GivePlayerXP(XP_Ambient);
 };
 
@@ -160,7 +160,7 @@ instance DIA_Addon_Dexter_missingPeople(C_Info)
 	nr = 2;
 	condition = DIA_Addon_Dexter_missingPeople_Condition;
 	information = DIA_Addon_Dexter_missingPeople_Info;
-	description = "Ты похищаешь жителей Хориниса!";
+	description = "They say that you're kidnapping people from Khorinis.";
 };
 
 
@@ -174,50 +174,50 @@ func int DIA_Addon_Dexter_missingPeople_Condition()
 
 func void DIA_Addon_Dexter_missingPeople_Info()
 {
-	AI_Output(other,self,"DIA_Addon_Dexter_missingPeople_15_00");	//Ты похищаешь жителей Хориниса!
-	AI_Output(self,other,"DIA_Addon_Dexter_missingPeople_09_01");	//Итак, ты это выяснил. Хорошая работа, приятель.
-	AI_Output(self,other,"DIA_Addon_Dexter_missingPeople_09_02");	//А я-то думал, я надежно заметаю все следы.
+	AI_Output(other,self,"DIA_Addon_Dexter_missingPeople_15_00");	//They say that you're kidnapping people from Khorinis.
+	AI_Output(self,other,"DIA_Addon_Dexter_missingPeople_09_01");	//So you found that out, too. Good work, buster.
+	AI_Output(self,other,"DIA_Addon_Dexter_missingPeople_09_02");	//And here I was thinking I had covered my tracks.
 	Info_ClearChoices(DIA_Addon_Dexter_missingPeople);
-	Info_AddChoice(DIA_Addon_Dexter_missingPeople,"Кто отдает тебе приказы?",DIA_Addon_Dexter_missingPeople_wer);
-	Info_AddChoice(DIA_Addon_Dexter_missingPeople,"Куда попадают похищенные люди? Работают где-то здесь в рудниках?",DIA_Addon_Dexter_missingPeople_Wo);
+	Info_AddChoice(DIA_Addon_Dexter_missingPeople,"Who gave you this order?",DIA_Addon_Dexter_missingPeople_wer);
+	Info_AddChoice(DIA_Addon_Dexter_missingPeople,"Where did those people disappear to? Maybe down the mines, somewhere here?",DIA_Addon_Dexter_missingPeople_Wo);
 };
 
 func void DIA_Addon_Dexter_missingPeople_Wo()
 {
-	AI_Output(other,self,"DIA_Addon_Dexter_missingPeople_Wo_15_00");	//Куда попадают похищенные люди? Работают где-то здесь в рудниках?
-	AI_Output(self,other,"DIA_Addon_Dexter_missingPeople_Wo_09_01");	//(смеется) Нет-нет, они далеко на северо-востоке. Тебе туда не добраться.
-	AI_Output(self,other,"DIA_Addon_Dexter_missingPeople_Wo_09_02");	//Я мог бы показать тебе, где именно, но мне совершенно не хочется.
+	AI_Output(other,self,"DIA_Addon_Dexter_missingPeople_Wo_15_00");	//Where did those people disappear to? Maybe down the mines, somewhere here?
+	AI_Output(self,other,"DIA_Addon_Dexter_missingPeople_Wo_09_01");	//(laughs) They're far away in the north-east by now where you can't get to them.
+	AI_Output(self,other,"DIA_Addon_Dexter_missingPeople_Wo_09_02");	//I could show you where exactly, but I don't know why I would want to do that.
 };
 
 func void DIA_Addon_Dexter_missingPeople_wer()
 {
-	AI_Output(other,self,"DIA_Addon_Dexter_missingPeople_wer_15_00");	//Кто отдает тебе приказы?
-	AI_Output(self,other,"DIA_Addon_Dexter_missingPeople_wer_09_01");	//Хозяин. Очень опасный человек. Впрочем, ты его знаешь. Это Ворон, один из бывших рудных баронов из Долины Рудников.
-	AI_Output(self,other,"DIA_Addon_Dexter_missingPeople_wer_09_02");	//Эти люди нужны ему для выполнения его планов. И это все, что тебе нужно знать.
-	Info_AddChoice(DIA_Addon_Dexter_missingPeople,"Ворон опасен? Перестань...",DIA_Addon_Dexter_missingPeople_Raven);
-	Info_AddChoice(DIA_Addon_Dexter_missingPeople,"Рудный барон здесь, в Хоринисе?",DIA_Addon_Dexter_missingPeople_RavenTot);
+	AI_Output(other,self,"DIA_Addon_Dexter_missingPeople_wer_15_00");	//Who gave you this order?
+	AI_Output(self,other,"DIA_Addon_Dexter_missingPeople_wer_09_01");	//My boss. He's a dangerous man. You know him: Raven, one of the former ore barons from the old camp in the Valley of Mines.
+	AI_Output(self,other,"DIA_Addon_Dexter_missingPeople_wer_09_02");	//He needs those people to fulfill his plans. And that's all you need to know.
+	Info_AddChoice(DIA_Addon_Dexter_missingPeople,"Raven, dangerous? Oh well ...",DIA_Addon_Dexter_missingPeople_Raven);
+	Info_AddChoice(DIA_Addon_Dexter_missingPeople,"An ore baron here, in Khorinis?",DIA_Addon_Dexter_missingPeople_RavenTot);
 };
 
 func void DIA_Addon_Dexter_missingPeople_Raven()
 {
-	AI_Output(other,self,"DIA_Addon_Dexter_missingPeople_Raven_15_00");	//Ворон опасен? Перестань...
-	AI_Output(self,other,"DIA_Addon_Dexter_missingPeople_Raven_09_01");	//(раздраженно) Да что тебе известно? Ты не знаешь его, как я знаю.
-	AI_Output(self,other,"DIA_Addon_Dexter_missingPeople_Raven_09_02");	//(неуверенно) Тогда он действительно был жалкой свиньей, но теперь...
-	AI_Output(self,other,"DIA_Addon_Dexter_missingPeople_Raven_09_03");	//После падения Барьера он изменился. На его лицо легла черная тень.
-	AI_Output(self,other,"DIA_Addon_Dexter_missingPeople_Raven_09_04");	//(со страхом) Если слишком долго смотреть ему в глаза, его взгляд пронзит тебя, как когти хищника.
-	AI_Output(self,other,"DIA_Dexter_Hallo_09_04");	//Но это правда. Я раздал своим парням эти объявления о розыске. У меня не было другого выбора.
-	AI_Output(self,other,"DIA_Addon_Dexter_missingPeople_Raven_09_05");	//Я дам тебе один совет. Беги из Хориниса. Беги, пока еще не слишком поздно.
-	AI_Output(self,other,"DIA_Addon_Dexter_missingPeople_Raven_09_06");	//(мрачно) Здесь тебя ждет лишь верная смерть.
+	AI_Output(other,self,"DIA_Addon_Dexter_missingPeople_Raven_15_00");	//Raven, dangerous? Oh well...
+	AI_Output(self,other,"DIA_Addon_Dexter_missingPeople_Raven_09_01");	//(irritated) What do YOU know? You don't know him like I do.
+	AI_Output(self,other,"DIA_Addon_Dexter_missingPeople_Raven_09_02");	//(unsure) He was a miserable swine even back then, but these days...
+	AI_Output(self,other,"DIA_Addon_Dexter_missingPeople_Raven_09_03");	//He has changed since the fall of the Barrier. There's a black shadow across his face.
+	AI_Output(self,other,"DIA_Addon_Dexter_missingPeople_Raven_09_04");	//(intimidated) His fierce glance will pierce you like the claws of a raptor if you look into his eyes for too long.
+	AI_Output(self,other,"DIA_Dexter_Hallo_09_04");	//But it's true. I gave my boys the wanted posters. I didn't have any other choice.
+	AI_Output(self,other,"DIA_Addon_Dexter_missingPeople_Raven_09_05");	//My only advice to you is: Leave Khorinis as fast as you can, before it's too late.
+	AI_Output(self,other,"DIA_Addon_Dexter_missingPeople_Raven_09_06");	//(somberly) There's nothing here for you. Except for certain death.
 	Log_CreateTopic(TOPIC_Addon_WhoStolePeople,LOG_MISSION);
 	Log_SetTopicStatus(TOPIC_Addon_WhoStolePeople,LOG_RUNNING);
-	B_LogEntry(TOPIC_Addon_WhoStolePeople,"У Декстера есть хозяин. Зовут его Ворон. Ворон - бывший рудный барон. Похоже, что именно Ворон стоит за всеми этими похищениями людей. Теперь мне нужно только получить доказательство этого.");
+	B_LogEntry(TOPIC_Addon_WhoStolePeople,"Dexter has a client. His name is Raven. Raven is a former ore baron. It seems that this Raven is ultimately behind the whole kidnapping business. Now I just need proof of it.");
 	Info_ClearChoices(DIA_Addon_Dexter_missingPeople);
 };
 
 func void DIA_Addon_Dexter_missingPeople_RavenTot()
 {
-	AI_Output(other,self,"DIA_Addon_Dexter_missingPeople_RavenTot_15_00");	//Рудный барон здесь, в Хоринисе?
-	AI_Output(self,other,"DIA_Addon_Dexter_missingPeople_RavenTot_09_01");	//Он больше не рудный барон. У него свои планы, и скоро Хоринис падет к его ногам.
+	AI_Output(other,self,"DIA_Addon_Dexter_missingPeople_RavenTot_15_00");	//An ore baron here, in Khorinis?
+	AI_Output(self,other,"DIA_Addon_Dexter_missingPeople_RavenTot_09_01");	//He's no longer an ore baron. He's got plans of his own, and Khorinis will feel that before long.
 };
 
 
@@ -227,7 +227,7 @@ instance DIA_Addon_Dexter_Boss(C_Info)
 	nr = 3;
 	condition = DIA_Addon_Dexter_Boss_Condition;
 	information = DIA_Addon_Dexter_Boss_Info;
-	description = "Твой хозяин? Кто это такой?";
+	description = "Your boss? Who's that supposed to be?";
 };
 
 
@@ -241,9 +241,9 @@ func int DIA_Addon_Dexter_Boss_Condition()
 
 func void DIA_Addon_Dexter_Boss_Info()
 {
-	AI_Output(other,self,"DIA_Addon_Dexter_Boss_15_00");	//Твой хозяин? Кто это такой?
-	AI_Output(self,other,"DIA_Addon_Dexter_Boss_09_01");	//(смеется) Тебе, наверняка, не терпится это узнать? Понимаю.
-	AI_Output(self,other,"DIA_Addon_Dexter_Boss_09_02");	//(серьезно) Не вижу ни одной причины, по которой я должен тебе это сказать.
+	AI_Output(other,self,"DIA_Addon_Dexter_Boss_15_00");	//Your boss? Who's that supposed to be?
+	AI_Output(self,other,"DIA_Addon_Dexter_Boss_09_01");	//(laughs) Wouldn't you just love to know that? Yes, I can imagine.
+	AI_Output(self,other,"DIA_Addon_Dexter_Boss_09_02");	//(serious) I don't see any reason why I should tell you.
 };
 
 
@@ -253,7 +253,7 @@ instance DIA_Dexter_Vor(C_Info)
 	nr = 5;
 	condition = DIA_Dexter_Vor_Condition;
 	information = DIA_Dexter_Vor_Info;
-	description = "И что ты собираешься делать сейчас? Убить меня?";
+	description = "And what do you intend to do now? Kill me?";
 };
 
 
@@ -267,12 +267,12 @@ func int DIA_Dexter_Vor_Condition()
 
 func void DIA_Dexter_Vor_Info()
 {
-	AI_Output(other,self,"DIA_Dexter_Vor_15_00");	//И что ты собираешься делать сейчас? Убить меня?
-	AI_Output(self,other,"DIA_Dexter_Vor_09_01");	//Да. Но ты освободил нас всех. Вот почему я даю тебе еще один шанс. Сваливай - исчезни, сделайся невидимым. Уходи и больше не попадайся мне на пути.
-	AI_Output(other,self,"DIA_Addon_Dexter_Vor_15_00");	//Я должен узнать, куда ты отправил людей.
-	AI_Output(self,other,"DIA_Addon_Dexter_Vor_09_01");	//(смеется) Ты мог бы попробовать силой заставить меня говорить...
-	AI_Output(self,other,"DIA_Addon_Dexter_Vor_09_02");	//(угрожающе) Думаю, тебе лучше уйти.
-	AI_Output(self,other,"DIA_Dexter_Vor_09_02");	//Если я увижу тебя еще раз, то без колебаний убью! Я предупредил тебя.
+	AI_Output(other,self,"DIA_Dexter_Vor_15_00");	//And what do you intend to do now? Kill me?
+	AI_Output(self,other,"DIA_Dexter_Vor_09_01");	//Yeah. But you set us all free. That's why I'm giving you another chance. Beat it - disappear, make yourself invisible. Go and don't cross my path again.
+	AI_Output(other,self,"DIA_Addon_Dexter_Vor_15_00");	//I need to know where you brought those people.
+	AI_Output(self,other,"DIA_Addon_Dexter_Vor_09_01");	//(laughs) Well. You could try beating it out of me ...
+	AI_Output(self,other,"DIA_Addon_Dexter_Vor_09_02");	//(menacing) It's better for you if you leave now.
+	AI_Output(self,other,"DIA_Dexter_Vor_09_02");	//If I see you around here again, I won't hesitate to kill you.
 	Dexter_NoMoreSmallTalk = TRUE;
 	AI_StopProcessInfos(self);
 };
@@ -300,11 +300,11 @@ func void DIA_Dexter_Kill_Info()
 {
 	if(Knows_Dexter == TRUE)
 	{
-		AI_Output(self,other,"DIA_Addon_Dexter_Add_09_02");	//Ты сам напросился...
+		AI_Output(self,other,"DIA_Addon_Dexter_Add_09_02");	//(attacking) You asked for this...
 	}
 	else
 	{
-		AI_Output(self,other,"DIA_Dexter_Kill_09_01");	//Ох, тебе не стоило показываться здесь. Ты оказался не в то время и не в том месте.
+		AI_Output(self,other,"DIA_Dexter_Kill_09_01");	//Oh man, you'd have done better not to show up here. You're the wrong man in the wrong place.
 	};
 	if(MIS_Steckbriefe == LOG_RUNNING)
 	{
@@ -329,7 +329,7 @@ instance DIA_Dexter_Kopf(C_Info)
 	nr = 5;
 	condition = DIA_Dexter_Kopf_Condition;
 	information = DIA_Dexter_Kopf_Info;
-	description = "Тебе нужна моя голова? Что ж, попробуй ее взять!";
+	description = "You want my head? Come and get it, then!";
 };
 
 
@@ -343,8 +343,8 @@ func int DIA_Dexter_Kopf_Condition()
 
 func void DIA_Dexter_Kopf_Info()
 {
-	AI_Output(other,self,"DIA_Addon_Dexter_Add_15_00");	//Тебе нужна моя голова? Что ж, попробуй ее взять!
-	AI_Output(self,other,"DIA_Addon_Dexter_Add_09_01");	//Ну, если ты так хочешь...
+	AI_Output(other,self,"DIA_Addon_Dexter_Add_15_00");	//You want my head? Come and get it, then!
+	AI_Output(self,other,"DIA_Addon_Dexter_Add_09_01");	//(attacking) If that's what you want...
 	DIA_Dexter_Kill_ENDE();
 };
 

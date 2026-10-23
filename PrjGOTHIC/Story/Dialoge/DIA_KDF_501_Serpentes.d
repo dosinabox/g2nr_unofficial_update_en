@@ -30,17 +30,17 @@ func int DIA_Serpentes_NOTALK_Condition()
 
 func void DIA_Serpentes_NOTALK_Info()
 {
-	AI_Output(self,other,"DIA_Serpentes_NOTALK_10_00");	//(сварливо) Ты осмеливаешься обращаться ко мне, послушник? Возвращайся к своей работе.
+	AI_Output(self,other,"DIA_Serpentes_NOTALK_10_00");	//(scolding) You dare to address me, novice? Return to your work.
 	Info_ClearChoices(DIA_Serpentes_NOTALK);
 	Info_AddChoice(DIA_Serpentes_NOTALK,Dialog_Ende_v1,DIA_Serpentes_NOTALK_EXIT);
-	Info_AddChoice(DIA_Serpentes_NOTALK,"У меня есть еще один вопрос...",DIA_Serpentes_NOTALK_QUESTION);
+	Info_AddChoice(DIA_Serpentes_NOTALK,"I've got one more question...",DIA_Serpentes_NOTALK_QUESTION);
 };
 
 func void DIA_Serpentes_NOTALK_QUESTION()
 {
-	AI_Output(other,self,"DIA_Serpentes_NOTALK_QUESTION_15_00");	//У меня есть еще один вопрос...
-	AI_Output(self,other,"DIA_Serpentes_NOTALK_QUESTION_10_01");	//(в ярости) Похоже, ты не понимаешь. Я решаю, когда говорить с тобой, а когда нет. Что ты о себе вообразил?
-	AI_Output(self,other,"DIA_Serpentes_NOTALK_QUESTION_10_02");	//А теперь возвращайся к работе!
+	AI_Output(other,self,"DIA_Serpentes_NOTALK_QUESTION_15_00");	//I've got one more question...
+	AI_Output(self,other,"DIA_Serpentes_NOTALK_QUESTION_10_01");	//(furiously) You do not seem to want to understand. I decide when I see fit to talk to you. Who do you think you are?
+	AI_Output(self,other,"DIA_Serpentes_NOTALK_QUESTION_10_02");	//And now get back to work!
 	AI_StopProcessInfos(self);
 };
 
@@ -75,7 +75,7 @@ func int DIA_Serpentes_GOAWAY_Condition()
 
 func void DIA_Serpentes_GOAWAY_Info()
 {
-	AI_Output(self,other,"DIA_Serpentes_GOAWAY_10_00");	//Твое присутствие здесь говорит не только о недостатке уважения, но также о твоей тупости, послушник!
+	AI_Output(self,other,"DIA_Serpentes_GOAWAY_10_00");	//Your presence here demonstrates not only your lack of respect, but also your stupidity, novice!
 	AI_StopProcessInfos(self);
 };
 
@@ -86,7 +86,7 @@ instance DIA_Serpentes_YOURSTORY(C_Info)
 	nr = 24;
 	condition = DIA_Serpentes_YOURSTORY_Condition;
 	information = DIA_Serpentes_YOURSTORY_Info;
-	description = "Я слышал, что ты прошел Испытание Огнем.";
+	description = "I heard that you passed the Test of Fire.";
 };
 
 
@@ -100,11 +100,11 @@ func int DIA_Serpentes_YOURSTORY_Condition()
 
 func void DIA_Serpentes_YOURSTORY_Info()
 {
-	AI_Output(other,self,"DIA_Serpentes_YOURSTORY_15_00");	//Я слышал, что ты прошел Испытание Огнем.
-	AI_Output(self,other,"DIA_Serpentes_YOURSTORY_10_01");	//Со всей присущей мне скромностью я расскажу тебе об этом. Все остальные, кто пытались пройти это испытание, мертвы.
-	AI_Output(self,other,"DIA_Serpentes_YOURSTORY_10_02");	//(снисходительно) Тебе не стоит пытаться пройти это испытание. Твой дух слаб. Лучше служи в монастыре, и, возможно, через несколько лет ты будешь выбран.
-	AI_Output(other,self,"DIA_Serpentes_YOURSTORY_15_03");	//Я хочу пройти это испытание.
-	AI_Output(self,other,"DIA_Serpentes_YOURSTORY_10_04");	//Если такова воля Инноса, то пройдешь. Но если нет - то ты умрешь.
+	AI_Output(other,self,"DIA_Serpentes_YOURSTORY_15_00");	//I heard that you passed the Test of Fire.
+	AI_Output(self,other,"DIA_Serpentes_YOURSTORY_10_01");	//(smugly) In all humility, I can tell you this. Everyone else who has attempted this is dead.
+	AI_Output(self,other,"DIA_Serpentes_YOURSTORY_10_02");	//(condescendingly) You really should not attempt to take this test. Your spirit is weak. Better to serve in the monastery and perhaps you will be chosen in a few years.
+	AI_Output(other,self,"DIA_Serpentes_YOURSTORY_15_03");	//I am going to pass the test.
+	AI_Output(self,other,"DIA_Serpentes_YOURSTORY_10_04");	//If it is the will of Innos, then you shall. But if not - then you will fail.
 };
 
 
@@ -114,7 +114,7 @@ instance DIA_Serpentes_TEST(C_Info)
 	nr = 10;
 	condition = DIA_Serpentes_TEST_Condition;
 	information = DIA_Serpentes_TEST_Info;
-	description = "Я готов пройти твое испытание, Мастер.";
+	description = "I am ready to face your test, Master.";
 };
 
 
@@ -128,18 +128,18 @@ func int DIA_Serpentes_TEST_Condition()
 
 func void DIA_Serpentes_TEST_Info()
 {
-	AI_Output(other,self,"DIA_Serpentes_TEST_15_00");	//Я готов пройти твое испытание, Мастер.
-	AI_Output(self,other,"DIA_Serpentes_TEST_10_01");	//Итак, ты хочешь подвергнуться этому испытанию. Только самые мужественные послушники требуют этого. Но мужество - это не все, что тебе понадобится.
-	AI_Output(self,other,"DIA_Serpentes_TEST_10_02");	//Достаточно ли ты умен, чтобы пройти это испытание? А сил у тебя хватит встретить все опасности, что поджидают тебя?
-	AI_Output(self,other,"DIA_Serpentes_TEST_10_03");	//Если нет, ты заплатишь за это своей жизнью.
-	AI_Output(self,other,"DIA_Serpentes_TEST_10_04");	//А теперь слушай: В Месте Камней найди того, кто никогда не был рожден - найди того, кто когда-то был вызван.
-	AI_Output(self,other,"DIA_Serpentes_TEST_10_05");	//Одолей того, кого нельзя одолеть - померься силами с живой скалой, сразись с бессмертным камнем - и уничтожь его.
+	AI_Output(other,self,"DIA_Serpentes_TEST_15_00");	//I am ready to face your test, Master.
+	AI_Output(self,other,"DIA_Serpentes_TEST_10_01");	//So, you want to put yourself to the test. Only a courageous novice demands the test. But courage is not all that you need.
+	AI_Output(self,other,"DIA_Serpentes_TEST_10_02");	//Are you clever enough to pass the test? Are you strong enough to meet the dangers that await you?
+	AI_Output(self,other,"DIA_Serpentes_TEST_10_03");	//If not, you will pay for it with your life.
+	AI_Output(self,other,"DIA_Serpentes_TEST_10_04");	//And now hear your test: In the Place of Stones, seek the one who was never born - find him who once was summoned.
+	AI_Output(self,other,"DIA_Serpentes_TEST_10_05");	//Overcome the one who cannot be overcome - measure yourself against the living rock, fight with the undying stone - and destroy it.
 	Wld_InsertNpc(MagicGolem,"FP_MAGICGOLEM");
 	B_InitNpcGlobals();
 	MIS_Golem = LOG_RUNNING;
 	Log_CreateTopic(TOPIC_Golem,LOG_MISSION);
 	Log_SetTopicStatus(TOPIC_Golem,LOG_RUNNING);
-	B_LogEntry(TOPIC_Golem,"Серпентес дал мне испытание. Он хочет, чтобы я нашел 'того, кто когда-то был вызван', живую скалу, и победил его.");
+	B_LogEntry(TOPIC_Golem,"Serpentes has put me to the test. He wants me to 'find him who once was summoned', the living rock, and defeat it.");
 };
 
 
@@ -149,7 +149,7 @@ instance DIA_Serpentes_NOIDEA(C_Info)
 	nr = 10;
 	condition = DIA_Serpentes_NOIDEA_Condition;
 	information = DIA_Serpentes_NOIDEA_Info;
-	description = "С живой скалой? Что за создание это должно быть?";
+	description = "What kind of a creature would that be?";
 };
 
 
@@ -163,9 +163,9 @@ func int DIA_Serpentes_NOIDEA_Condition()
 
 func void DIA_Serpentes_NOIDEA_Info()
 {
-	AI_Output(other,self,"DIA_Serpentes_NOIDEA_15_00");	//С живой скалой? Что за создание это должно быть?
-	AI_Output(self,other,"DIA_Serpentes_NOIDEA_10_01");	//Я сказал тебе все. (с издевкой) Или это испытание кажется тебе слишком сложным?
-	AI_Output(self,other,"DIA_Serpentes_NOIDEA_10_02");	//Теперь ты узнаешь, что означает пройти Испытание Огнем - я больше не буду отвечать на твои вопросы.
+	AI_Output(other,self,"DIA_Serpentes_NOIDEA_15_00");	//Living rock ... ? What kind of a creature would that be?
+	AI_Output(self,other,"DIA_Serpentes_NOIDEA_10_01");	//I have told you everything. (mockingly) Or do you find this test too difficult?
+	AI_Output(self,other,"DIA_Serpentes_NOIDEA_10_02");	//Now you will learn what it means to take the Test of Fire - I will answer no more of your questions.
 	AI_StopProcessInfos(self);
 };
 
@@ -194,14 +194,14 @@ func int DIA_Serpentes_NOHELP_Condition()
 
 func void DIA_Serpentes_NOHELP_Info()
 {
-	AI_Output(self,other,"DIA_Serpentes_NOHELP_10_00");	//(с презрением) Иди и выполняй свою задачу, послушник!
+	AI_Output(self,other,"DIA_Serpentes_NOHELP_10_00");	//(contemptibly) Go and carry out your task, novice!
 	AI_StopProcessInfos(self);
 };
 
 
 func void B_ReturnHolyHammer()
 {
-	AI_Output(self,other,"DIA_Serpentes_SUCCESS_10_05");	//И будет лучше, если я заберу этот молот.
+	AI_Output(self,other,"DIA_Serpentes_SUCCESS_10_05");	//And I had best take the hammer myself.
 	Npc_RemoveInvItems(other,Holy_Hammer_MIS,1);
 	AI_PrintScreen("Священный молот отдано",-1,YPOS_ItemGiven,FONT_ScreenSmall,2);
 	Wld_InsertItem(Holy_Hammer_MIS,"FP_HAMMER");
@@ -214,7 +214,7 @@ instance DIA_Serpentes_SUCCESS(C_Info)
 	nr = 3;
 	condition = DIA_Serpentes_SUCCESS_Condition;
 	information = DIA_Serpentes_SUCCESS_Info;
-	description = "Я победил голема.";
+	description = "I have defeated the golem.";
 };
 
 
@@ -231,11 +231,11 @@ func int DIA_Serpentes_SUCCESS_Condition()
 
 func void DIA_Serpentes_SUCCESS_Info()
 {
-	AI_Output(other,self,"DIA_Serpentes_SUCCESS_15_00");	//Я победил голема.
-	AI_Output(self,other,"DIA_Serpentes_SUCCESS_10_01");	//Что? Ты действительно сделал это? Но без Молота Инноса ты никогда бы не смог уничтожить этого голема.
+	AI_Output(other,self,"DIA_Serpentes_SUCCESS_15_00");	//I have defeated the golem.
+	AI_Output(self,other,"DIA_Serpentes_SUCCESS_10_01");	//What? You have actually done it? But without the hammer of Innos, you would never have been able to destroy the golem.
 	if(!Npc_IsDead(Garwig))
 	{
-		AI_Output(self,other,"DIA_Serpentes_SUCCESS_10_04");	//(с сожалением) Тем не менее, я должен признать, что ты выполнил задание, которое я дал тебе.
+		AI_Output(self,other,"DIA_Serpentes_SUCCESS_10_04");	//(regretfully) Nevertheless, I must admit that you have fulfilled the task I have given you.
 		if(Npc_HasItems(other,Holy_Hammer_MIS))
 		{
 			B_ReturnHolyHammer();
@@ -243,8 +243,8 @@ func void DIA_Serpentes_SUCCESS_Info()
 	}
 	else
 	{
-		AI_Output(self,other,"DIA_Serpentes_SUCCESS_10_02");	//(торжествующе) Но ты выдал себя! Это ты убил Гарвига!
-		AI_Output(self,other,"DIA_Serpentes_SUCCESS_10_03");	//ТЫ ПОНЕСЕШЬ НАКАЗАНИЕ ЗА УБИЙСТВО СЛУГИ ИННОСА!!!
+		AI_Output(self,other,"DIA_Serpentes_SUCCESS_10_02");	//(triumphantly) But now you have betrayed yourself! It was you who killed Garwig!
+		AI_Output(self,other,"DIA_Serpentes_SUCCESS_10_03");	//RECEIVE THE PUNISHMENT FOR THE MURDER OF A SERVANT OF INNOS!!!
 		AI_StopProcessInfos(self);
 		B_Attack(self,other,AR_HumanMurderedHuman,0);
 	};
@@ -260,7 +260,7 @@ instance DIA_Serpentes_PERM(C_Info)
 	condition = DIA_Serpentes_PERM_Condition;
 	information = DIA_Serpentes_PERM_Info;
 	permanent = TRUE;
-	description = "Ты хочешь что-то еще сказать мне?";
+	description = "Is there anything else you want to tell me?";
 };
 
 
@@ -274,14 +274,14 @@ func int DIA_Serpentes_PERM_Condition()
 
 func void DIA_Serpentes_PERM_Info()
 {
-	AI_Output(other,self,"DIA_Serpentes_PERM_15_00");	//Ты хочешь что-то еще сказать мне?
+	AI_Output(other,self,"DIA_Serpentes_PERM_15_00");	//Is there anything else you want to tell me?
 	if(other.guild == GIL_KDF)
 	{
-		AI_Output(self,other,"DIA_Serpentes_PERM_10_01");	//Нет. Пока нет, брат.
+		AI_Output(self,other,"DIA_Serpentes_PERM_10_01");	//No. Not at the moment, Brother.
 	}
 	else
 	{
-		AI_Output(self,other,"DIA_Serpentes_PERM_10_02");	//Свободен. Ты знаешь, что тебе нужно делать.
+		AI_Output(self,other,"DIA_Serpentes_PERM_10_02");	//Dismissed. You know what you have to do.
 	};
 	AI_StopProcessInfos(self);
 };
@@ -352,66 +352,66 @@ func int DIA_Serpentes_MinenAnteile_Condition()
 
 func void DIA_Serpentes_MinenAnteile_Info()
 {
-	AI_Output(self,other,"DIA_Serpentes_MinenAnteile_10_00");	//Не так быстро. У меня есть еще одно задание для тебя.
+	AI_Output(self,other,"DIA_Serpentes_MinenAnteile_10_00");	//Not so fast. I have another task for you.
 	if(other.guild == GIL_KDF)
 	{
-		AI_Output(other,self,"DIA_Serpentes_MinenAnteile_15_01");	//(вздыхает) Что еще?
-		AI_Output(self,other,"DIA_Serpentes_MinenAnteile_10_02");	//Теперь, когда ты принадлежишь к Братству Огня, ты также должен выполнять обязанности, сопутствующие твоему положению.
-		AI_Output(self,other,"DIA_Serpentes_MinenAnteile_10_03");	//Церковь занимается не только вопросами магии - она также, как ты знаешь, является последней инстанцией в вопросе осуществления правосудия.
-		AI_Output(self,other,"DIA_Serpentes_MinenAnteile_10_04");	//Последний случай, с которым нам пришлось иметь дело, открывает бездонную пропасть, и с этим нужно разобраться раз и навсегда.
+		AI_Output(other,self,"DIA_Serpentes_MinenAnteile_15_01");	//(sighs) And that is?
+		AI_Output(self,other,"DIA_Serpentes_MinenAnteile_10_02");	//Now that you belong to the Brotherhood of Fire, you must also fulfill the duties that come with being one of us.
+		AI_Output(self,other,"DIA_Serpentes_MinenAnteile_10_03");	//The church is not only concerned with the affairs of magic - it is also the final authority in the administration of justice, as you know.
+		AI_Output(self,other,"DIA_Serpentes_MinenAnteile_10_04");	//The latest case brought before opens up a bottomless abyss and must be dealt with once and for all.
 		Info_ClearChoices(DIA_Serpentes_MinenAnteile);
-		Info_AddChoice(DIA_Serpentes_MinenAnteile,"У меня и так уже много заданий. Найди кого-нибудь еще.",DIA_Serpentes_MinenAnteile_nein);
-		Info_AddChoice(DIA_Serpentes_MinenAnteile,"Ну что там еще?",DIA_Serpentes_MinenAnteile_was);
-		Info_AddChoice(DIA_Serpentes_MinenAnteile,"Разве это не работа ополчения?",DIA_Serpentes_MinenAnteile_miliz);
+		Info_AddChoice(DIA_Serpentes_MinenAnteile,"I've got enough on my plate as it is. Go find somebody else.",DIA_Serpentes_MinenAnteile_nein);
+		Info_AddChoice(DIA_Serpentes_MinenAnteile,"What's this about?",DIA_Serpentes_MinenAnteile_was);
+		Info_AddChoice(DIA_Serpentes_MinenAnteile,"Isn't that the militia's business?",DIA_Serpentes_MinenAnteile_miliz);
 	}
 	else
 	{
-		AI_Output(self,other,"DIA_Serpentes_MinenAnteile_10_05");	//Наемник вроде тебя мог бы очень помочь нам в этом вопросе.
+		AI_Output(self,other,"DIA_Serpentes_MinenAnteile_10_05");	//A mercenary for hire of your stripe could be of use to us in this matter.
 		Info_ClearChoices(DIA_Serpentes_MinenAnteile);
 		Info_AddChoice(DIA_Serpentes_MinenAnteile,"Найди себе другого мальчика на побегушках, старик!",DIA_Serpentes_MinenAnteile_nein_sld);
-		Info_AddChoice(DIA_Serpentes_MinenAnteile,"Кого я должен убить?",DIA_Serpentes_MinenAnteile_KillSLD);
+		Info_AddChoice(DIA_Serpentes_MinenAnteile,"Whom should I kill?",DIA_Serpentes_MinenAnteile_KillSLD);
 	};
 };
 
 func void DIA_Serpentes_MinenAnteile_miliz()
 {
-	AI_Output(other,self,"DIA_Serpentes_MinenAnteile_miliz_15_00");	//Разве это не работа ополчения?
-	AI_Output(self,other,"DIA_Serpentes_MinenAnteile_miliz_10_01");	//Ополчение отвечает только за город. Это дело может иметь далеко идущие последствия.
+	AI_Output(other,self,"DIA_Serpentes_MinenAnteile_miliz_15_00");	//Isn't that the militia's business?
+	AI_Output(self,other,"DIA_Serpentes_MinenAnteile_miliz_10_01");	//The militia is responsible for the city alone. This affair has farther-reaching consequences.
 };
 
 func void DIA_Serpentes_MinenAnteile_nein()
 {
-	AI_Output(other,self,"DIA_Serpentes_MinenAnteile_nein_15_00");	//У меня и так уже много заданий. Найди кого-нибудь еще.
-	AI_Output(self,other,"DIA_Serpentes_MinenAnteile_nein_10_01");	//(сердито) Это возмутительно. Тебе никогда не достичь высших кругов магии, если ты не желаешь выполнять работу для Братства.
-	AI_Output(self,other,"DIA_Serpentes_MinenAnteile_nein_10_02");	//Я объявляю тебе выговор. Надеюсь, больше этого не повторится - иначе ты плохо кончишь.
+	AI_Output(other,self,"DIA_Serpentes_MinenAnteile_nein_15_00");	//I've got enough on my plate as it is. Go find somebody else.
+	AI_Output(self,other,"DIA_Serpentes_MinenAnteile_nein_10_01");	//(angrily) That is outrageous. You will never reach the upper circles of magic if you are not willing to do the Brotherhood a service.
+	AI_Output(self,other,"DIA_Serpentes_MinenAnteile_nein_10_02");	//I hereby reprimand you. I hope this will not happen again - else it will go badly with you.
 	AI_StopProcessInfos(self);
 };
 
 func void DIA_Serpentes_MinenAnteile_nein_sld()
 {
-	AI_Output(other,self,"DIA_Vatras_Mission_No_15_00");	//Найди себе другого мальчика на побегушках, старик!
+	AI_Output(other,self,"DIA_Vatras_Mission_No_15_00");	//Go find yourself another errand boy, old man.
 	B_Say(self,other,"$YESGOOUTOFHERE");
 	AI_StopProcessInfos(self);
 };
 
 func void DIA_Serpentes_MinenAnteile_was()
 {
-	AI_Output(other,self,"DIA_Serpentes_MinenAnteile_was_15_00");	//Ну что там еще?
-	AI_Output(self,other,"DIA_Serpentes_MinenAnteile_was_10_01");	//Кто-то в городе продает фальшивые акции шахт бывшей исправительной колонии.
-	AI_Output(self,other,"DIA_Serpentes_MinenAnteile_was_10_02");	//Эти бумаги абсолютно бесполезны и не имеют особого значения. Но все же, они могут посеять волнения и недовольства среди людей, что мы не можем позволить себе в текущей ситуации.
-	AI_Output(self,other,"DIA_Serpentes_MinenAnteile_was_10_03");	//Этот мошенник предположительно имеет связи со всеми наиболее влиятельными торговцами в городе и сельской местности, и ему даже удалось продать свои поддельные акции некоторым из них.
-	AI_Output(self,other,"DIA_Serpentes_MinenAnteile_was_10_04");	//Найди этого мошенника и приведи его сюда. В такие тяжелые времена мы не потерпим жуликов и грабителей.
-	AI_Output(self,other,"DIA_Serpentes_MinenAnteile_was_10_05");	//Это дело должно стать показательным, чтоб другим было неповадно.
-	Info_AddChoice(DIA_Serpentes_MinenAnteile,"Я попробую прояснить этот вопрос.",DIA_Serpentes_MinenAnteile_was_ja);
+	AI_Output(other,self,"DIA_Serpentes_MinenAnteile_was_15_00");	//What's this about?
+	AI_Output(self,other,"DIA_Serpentes_MinenAnteile_was_10_01");	//There is someone in the city who has sold falsified shares in the ore mines of the former penal colony.
+	AI_Output(self,other,"DIA_Serpentes_MinenAnteile_was_10_02");	//These papers are utterly worthless and of no importance, really. Still, they have the potential of stirring up trouble among the people, which we cannot afford to happen right now.
+	AI_Output(self,other,"DIA_Serpentes_MinenAnteile_was_10_03");	//The swindler is supposed to have approached all the most reputable traders in the city and the country, and has evidently even managed to sell his counterfeit mining shares to some of them.
+	AI_Output(self,other,"DIA_Serpentes_MinenAnteile_was_10_04");	//Find this evildoer and bring him before this panel. In such hard times we must not suffer swindlers and plunderers.
+	AI_Output(self,other,"DIA_Serpentes_MinenAnteile_was_10_05");	//We must make an example of him in order to deter the rest of the mob.
+	Info_AddChoice(DIA_Serpentes_MinenAnteile,"I shall try to clear up the matter.",DIA_Serpentes_MinenAnteile_was_ja);
 };
 
 func void DIA_Serpentes_MinenAnteile_was_ja()
 {
-	AI_Output(other,self,"DIA_Serpentes_MinenAnteile_was_ja_15_00");	//Я попробую прояснить этот вопрос.
-	AI_Output(self,other,"DIA_Serpentes_MinenAnteile_was_ja_10_01");	//Еще одно. Когда ты будешь разговаривать с этими торговцами, важно, чтобы они не поняли, что ты ищешь именно эти акции.
-	AI_Output(self,other,"DIA_Serpentes_MinenAnteile_was_ja_10_02");	//Я думаю, они захотят продать их, но наверняка откажутся иметь с тобой дело, если поймут, что ты действуешь по поручению Церкви, понимаешь?
-	AI_Output(other,self,"DIA_Serpentes_MinenAnteile_was_ja_15_03");	//Да.
-	AI_Output(self,other,"DIA_Serpentes_MinenAnteile_was_ja_10_04");	//Тогда за работу. Я желаю тебе успеха, брат.
+	AI_Output(other,self,"DIA_Serpentes_MinenAnteile_was_ja_15_00");	//I shall try to clear up the matter.
+	AI_Output(self,other,"DIA_Serpentes_MinenAnteile_was_ja_10_01");	//One thing more. When you visit those traders, do not let them know that you are looking for mining shares.
+	AI_Output(self,other,"DIA_Serpentes_MinenAnteile_was_ja_10_02");	//I think they probably want to sell them on and certainly would no longer offer them to you if they realized that you are dealing with them on behalf of the church, you see?
+	AI_Output(other,self,"DIA_Serpentes_MinenAnteile_was_ja_15_03");	//Yes.
+	AI_Output(self,other,"DIA_Serpentes_MinenAnteile_was_ja_10_04");	//Then get to work. I wish you much success, Brother.
 	MIS_Serpentes_MinenAnteil_KDF = LOG_RUNNING;
 	if(!Npc_IsDead(Salandril))
 	{
@@ -460,30 +460,30 @@ func void DIA_Serpentes_MinenAnteile_was_ja()
 	};
 	Log_CreateTopic(TOPIC_MinenAnteileKDF,LOG_MISSION);
 	Log_SetTopicStatus(TOPIC_MinenAnteileKDF,LOG_RUNNING);
-	B_LogEntry(TOPIC_MinenAnteileKDF,"Кто-то продает фальшивые акции шахты и обогащается таким незаконным способом. Я должен найти того, кто продает эти акции торговцам. Серпентес хочет заполучить все эти поддельные документы.");
+	B_LogEntry(TOPIC_MinenAnteileKDF,"Someone's selling illegal ore mine shares and enriching himself that way. I must find out who's been selling them to the merchants round here. Serpentes wants all those forged papers.");
 	Info_ClearChoices(DIA_Serpentes_MinenAnteile);
 };
 
 func void DIA_Serpentes_MinenAnteile_KillSLD()
 {
-	AI_Output(other,self,"DIA_Serpentes_MinenAnteile_Kill_15_00");	//Кого я должен убить?
-	AI_Output(self,other,"DIA_Serpentes_MinenAnteile_Kill_10_01");	//О, Иннос. Никого, конечно же. Это дело требует изящности, ты, грубый мужлан.
-	AI_Output(self,other,"DIA_Serpentes_MinenAnteile_Kill_10_02");	//Саландрил, алхимик из верхнего квартала, виновен в серьезном преступлении и его нужно наказать за это.
-	AI_Output(self,other,"DIA_Serpentes_MinenAnteile_Kill_10_03");	//Однако он отказывается прибыть в монастырь для суда. Приведи его сюда.
-	AI_Output(self,other,"DIA_Serpentes_MinenAnteile_Kill_10_04");	//Как ты сделаешь это, меня не волнует. Но ты, конечно же, будешь вознагражден.
-	Info_AddChoice(DIA_Serpentes_MinenAnteile,"Разве это не работа ополчения?",DIA_Serpentes_MinenAnteile_miliz);
-	Info_AddChoice(DIA_Serpentes_MinenAnteile,"Нет проблем. Я сделаю это.",DIA_Serpentes_MinenAnteile_was_jaSLD);
+	AI_Output(other,self,"DIA_Serpentes_MinenAnteile_Kill_15_00");	//Whom should I kill?
+	AI_Output(self,other,"DIA_Serpentes_MinenAnteile_Kill_10_01");	//For Innos' sake. No one, of course. This business demands a bit more finesse, you rude lout.
+	AI_Output(self,other,"DIA_Serpentes_MinenAnteile_Kill_10_02");	//Salandril, the alchemist from the upper end of town, is guilty of a serious crime and must be punished for it.
+	AI_Output(self,other,"DIA_Serpentes_MinenAnteile_Kill_10_03");	//However, he has refused to come to the monastery to be judged. Bring him here.
+	AI_Output(self,other,"DIA_Serpentes_MinenAnteile_Kill_10_04");	//How you accomplish this does not matter to us. You will, of course, be rewarded.
+	Info_AddChoice(DIA_Serpentes_MinenAnteile,"Isn't that the militia's business?",DIA_Serpentes_MinenAnteile_miliz);
+	Info_AddChoice(DIA_Serpentes_MinenAnteile,"No problem. I'll take care of it.",DIA_Serpentes_MinenAnteile_was_jaSLD);
 };
 
 func void DIA_Serpentes_MinenAnteile_was_jaSLD()
 {
-	AI_Output(other,self,"DIA_Serpentes_MinenAnteile_was_jaSLD_15_00");	//Нет проблем. Я сделаю это.
-	AI_Output(self,other,"DIA_Serpentes_MinenAnteile_was_jaSLD_10_01");	//Хорошо. Мы ожидаем услышать от тебя новости через несколько дней.
+	AI_Output(other,self,"DIA_Serpentes_MinenAnteile_was_jaSLD_15_00");	//No problem. I'll take care of it.
+	AI_Output(self,other,"DIA_Serpentes_MinenAnteile_was_jaSLD_10_01");	//Good. We expect to hear from you in a few days.
 	MIS_Serpentes_BringSalandril_SLD = LOG_RUNNING;
 	Info_ClearChoices(DIA_Serpentes_MinenAnteile);
 	Log_CreateTopic(TOPIC_MinenAnteileSLD,LOG_MISSION);
 	Log_SetTopicStatus(TOPIC_MinenAnteileSLD,LOG_RUNNING);
-	B_LogEntry(TOPIC_MinenAnteileSLD,"Я должен доставить Саландрила, алхимика из верхней части Хориниса, в монастырь для суда. Меня не особенно интересует, что он там натворил, пока мне хорошо платят за это.");
+	B_LogEntry(TOPIC_MinenAnteileSLD,"I'm to take Salandril, an alchemist from the upper quarter of Khorinis, to the monastery to be judged. I don't really care what he's supposed to have done, as long as I get paid.");
 };
 
 
@@ -497,7 +497,7 @@ instance DIA_Serpentes_MinenAnteileBringen(C_Info)
 	condition = DIA_Serpentes_MinenAnteileBringen_Condition;
 	information = DIA_Serpentes_MinenAnteileBringen_Info;
 	permanent = TRUE;
-	description = "Насчет поддельных акций...";
+	description = "About the forged mine shares...";
 };
 
 
@@ -525,11 +525,11 @@ func void DIA_Serpentes_MinenAnteileBringen_Info()
 	SerpentesMinenAnteilCount = Npc_HasItems(other,ItWr_MinenAnteil_MIS);
 	if(SerpentesMinenAnteilCount == 1)
 	{
-		AI_Output(other,self,"DIA_Serpentes_MinenAnteileBringen_15_00");	//Я смог найти акции шахт.
+		AI_Output(other,self,"DIA_Serpentes_MinenAnteileBringen_15_00");	//I've been able to retrieve a mining share.
 	}
 	else
 	{
-		AI_Output(other,self,"DIA_Serpentes_MinenAnteileBringen_15_01");	//Я смог найти несколько акций шахт.
+		AI_Output(other,self,"DIA_Serpentes_MinenAnteileBringen_15_01");	//I've been able to retrieve a mining share.
 	};
 	B_GiveInvItems(other,self,ItWr_MinenAnteil_MIS,SerpentesMinenAnteilCount);
 	Npc_RemoveInvItems(self,ItWr_MinenAnteil_MIS,SerpentesMinenAnteilCount);
@@ -539,19 +539,19 @@ func void DIA_Serpentes_MinenAnteileBringen_Info()
 	if(MinenAnteilLeft > 0)
 	{
 		AI_PrintScreen(ConcatStrings(PRINT_MinenAnteilLeft,IntToString(MinenAnteilLeft)),-1,YPOS_ItemTaken,FONT_ScreenSmall,3);
-		AI_Output(self,other,"DIA_Serpentes_MinenAnteileBringen_10_02");	//Очень хорошо. Ты должен изъять из обращения все акции. Это отрава для наших людей. Принеси их все мне.
-		AI_Output(self,other,"DIA_Serpentes_MinenAnteileBringen_10_03");	//Вот. Это компенсирует твои расходы.
+		AI_Output(self,other,"DIA_Serpentes_MinenAnteileBringen_10_02");	//Very good. You must remove them all from circulation. This is poison for the people. Bring them all to me.
+		AI_Output(self,other,"DIA_Serpentes_MinenAnteileBringen_10_03");	//Here. I will give you the necessary means.
 	}
 	else if(AllMinenAnteilFound == FALSE)
 	{
 		AI_PrintScreen(PRINT_AllMinenAnteil,-1,YPOS_ItemTaken,FONT_ScreenSmall,3);
-		AI_Output(other,self,"DIA_Serpentes_MinenAnteileBringen_15_04");	//Это все акции, как мне кажется.
+		AI_Output(other,self,"DIA_Serpentes_MinenAnteileBringen_15_04");	//Those were all, I think.
 		if(SerpentesMinenAnteilCount == 1)
 		{
-			AI_Output(self,other,"DIA_Serpentes_MinenAnteileBringen_10_07");	//Это действительно последняя акция, да?
+			AI_Output(self,other,"DIA_Serpentes_MinenAnteileBringen_10_07");	//This is really the last one now, right?
 		};
-		AI_Output(self,other,"DIA_Serpentes_MinenAnteileBringen_10_05");	//Отлично. Ты заслужил награду.
-		AI_Output(self,other,"DIA_Serpentes_MinenAnteileBringen_10_06");	//Возьми этот защитный амулет. Он поможет тебе пройти по пути, который еще только ожидает тебя.
+		AI_Output(self,other,"DIA_Serpentes_MinenAnteileBringen_10_05");	//Well done. You have earned a reward.
+		AI_Output(self,other,"DIA_Serpentes_MinenAnteileBringen_10_06");	//Take this protective amulet. It will help you along the paths you have yet to tread.
 		CreateInvItems(self,ItAm_Prot_Mage_01,1);
 		B_GiveInvItems(self,other,ItAm_Prot_Mage_01,1);
 		AllMinenAnteilFound = TRUE;
@@ -572,7 +572,7 @@ instance DIA_Serpentes_GOTSalandril(C_Info)
 	nr = 32;
 	condition = DIA_Serpentes_GOTSalandril_Condition;
 	information = DIA_Serpentes_GOTSalandril_Info;
-	description = "Я знаю, кто ввел эти акции в обращение.";
+	description = "I know who brought those mining shares into circulation.";
 };
 
 
@@ -586,8 +586,8 @@ func int DIA_Serpentes_GOTSalandril_Condition()
 
 func void DIA_Serpentes_GOTSalandril_Info()
 {
-	AI_Output(other,self,"DIA_Serpentes_GOTSalandril_15_00");	//Я знаю, кто ввел эти акции в обращение. Это Саландрил, алхимик из верхнего квартала города.
-	AI_Output(self,other,"DIA_Serpentes_GOTSalandril_10_01");	//Тогда приведи его сюда. Нам есть, что обсудить с ним.
+	AI_Output(other,self,"DIA_Serpentes_GOTSalandril_15_00");	//I know who brought those mining shares into circulation. Salandril did, the alchemist from the upper quarter of town.
+	AI_Output(self,other,"DIA_Serpentes_GOTSalandril_10_01");	//Then bring him here. We have things to discuss with him.
 	B_GivePlayerXP(XP_Ambient);
 };
 
@@ -598,7 +598,7 @@ instance DIA_Serpentes_SalandrilHERE(C_Info)
 	nr = 33;
 	condition = DIA_Serpentes_SalandrilHERE_Condition;
 	information = DIA_Serpentes_SalandrilHERE_Info;
-	description = "Саландрил здесь, в монастыре.";
+	description = "Salandril is here, in the monastery.";
 };
 
 
@@ -618,11 +618,11 @@ func int DIA_Serpentes_SalandrilHERE_Condition()
 
 func void DIA_Serpentes_SalandrilHERE_Info()
 {
-	AI_Output(other,self,"DIA_Serpentes_SalandrilHERE_15_00");	//Саландрил здесь, в монастыре.
-	AI_Output(self,other,"DIA_Serpentes_SalandrilHERE_10_01");	//Отлично. Мы разберемся с ним позже.
+	AI_Output(other,self,"DIA_Serpentes_SalandrilHERE_15_00");	//Salandril is here, in the monastery.
+	AI_Output(self,other,"DIA_Serpentes_SalandrilHERE_10_01");	//Well done. We shall deal with him later.
 	if((other.guild == GIL_SLD) || (other.guild == GIL_DJG))
 	{
-		AI_Output(self,other,"DIA_Serpentes_SalandrilHERE_10_02");	//Вот твоя награда. И никому ни слова об этом, понятно?
+		AI_Output(self,other,"DIA_Serpentes_SalandrilHERE_10_02");	//Here is your reward. And not another word about this, understood?
 		CreateInvItems(self,ItMi_Gold,400);
 		B_GiveInvItems(self,other,ItMi_Gold,400);
 	};
@@ -637,7 +637,7 @@ instance DIA_Serpentes_SalandrilDEAD(C_Info)
 	nr = 33;
 	condition = DIA_Serpentes_SalandrilDEAD_Condition;
 	information = DIA_Serpentes_SalandrilDEAD_Info;
-	description = "Саландрил мертв.";
+	description = "Salandril is dead.";
 };
 
 
@@ -654,8 +654,8 @@ func int DIA_Serpentes_SalandrilDEAD_Condition()
 
 func void DIA_Serpentes_SalandrilDEAD_Info()
 {
-	AI_Output(other,self,"DIA_Serpentes_SalandrilDEAD_15_00");	//Саландрил мертв.
-	AI_Output(self,other,"DIA_Serpentes_SalandrilDEAD_10_01");	//Что ж, значит, его дела не остались безнаказанными. Да сжалится Иннос над его бедной душой.
+	AI_Output(other,self,"DIA_Serpentes_SalandrilDEAD_15_00");	//Salandril is dead.
+	AI_Output(self,other,"DIA_Serpentes_SalandrilDEAD_10_01");	//Well, then his deed has not gone unpunished. May Innos have mercy on his poor soul.
 	TOPIC_END_MinenAnteile = TRUE;
 	B_GivePlayerXP(XP_Ambient);
 };

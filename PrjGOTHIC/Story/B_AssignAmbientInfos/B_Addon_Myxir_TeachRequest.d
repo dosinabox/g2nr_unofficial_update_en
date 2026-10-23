@@ -29,23 +29,23 @@ func void B_BuildLearnDialog_Myxir()
 		Info_AddChoice(DIA_Myxir_Teach,Dialog_Back,DIA_Myxir_Teach_BACK);
 		if(PLAYER_TALENT_FOREIGNLANGUAGE[LANGUAGE_1] == FALSE)
 		{
-			AI_Output(self,other,"DIA_Addon_Myxir_TeachL1_12_00");	//Ќу, начнем с чего-нибудь простого. ¬ первую очередь займемс€ €зыком кресть€н.
+			AI_Output(self,other,"DIA_Addon_Myxir_TeachL1_12_00");	//We'll start with something easy. To begin with, I can teach you the language of the peasants.
 			Info_AddChoice(DIA_Myxir_Teach,B_BuildLearnString(NAME_ADDON_LEARNLANGUAGE_1,B_GetLearnCostTalent(other,NPC_TALENT_FOREIGNLANGUAGE,LANGUAGE_1)),DIA_Myxir_Teach_LANGUAGE_1);
 		}
 		else if(PLAYER_TALENT_FOREIGNLANGUAGE[LANGUAGE_2] == FALSE)
 		{
-			AI_Output(self,other,"DIA_Addon_Myxir_TeachL2_12_00");	//“ы уже знаком с €зыком кресть€н. язык воинов немного более сложен.
+			AI_Output(self,other,"DIA_Addon_Myxir_TeachL2_12_00");	//You already know the language of the peasants. The language of the warriors is somewhat harder.
 			Info_AddChoice(DIA_Myxir_Teach,B_BuildLearnString(NAME_ADDON_LEARNLANGUAGE_2,B_GetLearnCostTalent(other,NPC_TALENT_FOREIGNLANGUAGE,LANGUAGE_2)),DIA_Myxir_Teach_LANGUAGE_2);
 		}
 		else
 		{
-			AI_Output(self,other,"DIA_Addon_Myxir_TeachL3_12_00");	//¬ысокий штиль жрецов трудно пон€ть. Ќо € с радостью обучу теб€ ему.
+			AI_Output(self,other,"DIA_Addon_Myxir_TeachL3_12_00");	//The high language of the priests is truly difficult to understand. But I will gladly show you.
 			Info_AddChoice(DIA_Myxir_Teach,B_BuildLearnString(NAME_ADDON_LEARNLANGUAGE_3,B_GetLearnCostTalent(other,NPC_TALENT_FOREIGNLANGUAGE,LANGUAGE_3)),DIA_Myxir_Teach_LANGUAGE_3);
 		};
 	}
 	else
 	{
-		AI_Output(self,other,"DIA_Addon_Myxir_TeachNoMore_12_00");	//Ѕольше мне нечего тебе показать. “ы изучил €зык зодчих.
+		AI_Output(self,other,"DIA_Addon_Myxir_TeachNoMore_12_00");	//There is nothing more that I can show you. You have now mastered the language of the builders.
 		DIA_Myxir_Teach_NoPerm = TRUE;
 	};
 };
@@ -70,7 +70,7 @@ func int DIA_Myxir_Teach_Condition()
 
 func void DIA_Myxir_Teach_Info()
 {
-	AI_Output(other,self,"DIA_Addon_Myxir_TeachRequest_15_00");	//Ќаучи мен€ этому €зыку.
+	AI_Output(other,self,"DIA_Addon_Myxir_TeachRequest_15_00");	//Teach me that language.
 	Myxir_Merke_Language = Npc_GetTalentSkill(other,NPC_TALENT_FOREIGNLANGUAGE);
 	B_BuildLearnDialog_Myxir();
 };
@@ -79,7 +79,7 @@ func void DIA_Myxir_Teach_BACK()
 {
 	if(Npc_GetTalentSkill(other,NPC_TALENT_FOREIGNLANGUAGE) > Myxir_Merke_Language)
 	{
-		AI_Output(self,other,"DIA_Addon_Myxir_Teach_LANGUAGE_X_12_00");	//ѕойди и опробуй свои новые знани€. “ы увидишь, что св€щенные книги зодчих больше не €вл€ютс€ дл€ теб€ тайной.
+		AI_Output(self,other,"DIA_Addon_Myxir_Teach_LANGUAGE_X_12_00");	//Go and test your new knowledge. You will see that the scriptures of the builders are no longer an unsolvable mystery for you.
 	};
 	Info_ClearChoices(DIA_Myxir_Teach);
 };
@@ -88,8 +88,8 @@ func void DIA_Myxir_Teach_LANGUAGE_1()
 {
 	if(B_TeachPlayerTalentForeignLanguage(self,other,LANGUAGE_1))
 	{
-		AI_Output(self,other,"DIA_Addon_Myxir_TeachL1_12_01");	// ак правило, тексты, написанные на €зыке кресть€н, св€заны с нашим миром, с такими пон€ти€ми, как работа, любовь, добыча пищи.
-		AI_Output(self,other,"DIA_Addon_Myxir_TeachL1_12_02");	//Ёто - основной €зык города. “ы сможешь прочесть большинство текстов, которые найдешь здесь, если его освоишь.
+		AI_Output(self,other,"DIA_Addon_Myxir_TeachL1_12_01");	//As a rule, texts written in the language of the peasants deal with worldly matters such as work, love or obtaining food.
+		AI_Output(self,other,"DIA_Addon_Myxir_TeachL1_12_02");	//It was the common language of the city. You will be able to understand most of the texts found here if you know it.
 		B_BuildLearnDialog_Myxir();
 	};
 };
@@ -98,7 +98,7 @@ func void DIA_Myxir_Teach_LANGUAGE_2()
 {
 	if(B_TeachPlayerTalentForeignLanguage(self,other,LANGUAGE_2))
 	{
-		AI_Output(self,other,"DIA_Addon_Myxir_TeachL2_12_01");	//“ексты, написанные на €зыке воинов, в основном касаютс€ войн и оружи€. “ы узнаешь кое-что полезное.
+		AI_Output(self,other,"DIA_Addon_Myxir_TeachL2_12_01");	//Texts written in the language of the warriors mostly deal with weapons and war. You will learn some useful things there.
 		B_BuildLearnDialog_Myxir();
 	};
 };
@@ -107,8 +107,8 @@ func void DIA_Myxir_Teach_LANGUAGE_3()
 {
 	if(B_TeachPlayerTalentForeignLanguage(self,other,LANGUAGE_3))
 	{
-		AI_Output(self,other,"DIA_Addon_Myxir_TeachL3_12_01");	//ѕомимо прочего, св€щенные книги, описывающие историю и магию создателей, написаны на €зыке жрецов.
-		AI_Output(self,other,"DIA_Addon_Myxir_TeachL3_12_02");	// аждый из этих текстов - насто€щее сокровище, если, конечно, ты сможешь его пон€ть.
+		AI_Output(self,other,"DIA_Addon_Myxir_TeachL3_12_01");	//Above all else, the holy scriptures, which explain the history and magic of the creators, are written in the language of the priests.
+		AI_Output(self,other,"DIA_Addon_Myxir_TeachL3_12_02");	//Each of these texts is a real treasure, if one understands their meaning.
 		B_BuildLearnDialog_Myxir();
 	};
 };

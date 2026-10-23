@@ -30,10 +30,10 @@ func int DIA_Fed_HALLO_Condition()
 
 func void DIA_Fed_HALLO_Info()
 {
-	AI_Output(self,other,"DIA_Fed_HALLO_08_00");	//Что тебе нужно от меня? Я никуда не пойду!
-	AI_Output(other,self,"DIA_Fed_HALLO_15_01");	//Успокойся - никто не хочет, чтобы ты куда-то шел.
-	AI_Output(self,other,"DIA_Fed_HALLO_08_02");	//Слава Инносу. Знаешь, за последние несколько дней несколько человек покинули лагерь - и никто из них не вернулся.
-	AI_Output(self,other,"DIA_Fed_HALLO_08_03");	//Их всех сожрали снепперы. Но меня им не достать. Я останусь здесь, пока все это не кончится.
+	AI_Output(self,other,"DIA_Fed_HALLO_08_00");	//What do you want from me? I'm not going anywhere!
+	AI_Output(other,self,"DIA_Fed_HALLO_15_01");	//Stay calm, relax - no one wants you to go anywhere.
+	AI_Output(self,other,"DIA_Fed_HALLO_08_02");	//Thank Innos. You know, over the last few days, several men have left the camp - and not one of them has come back.
+	AI_Output(self,other,"DIA_Fed_HALLO_08_03");	//They were all eaten by snappers. But not me. I'll just stay put here until it's all over.
 };
 
 
@@ -43,7 +43,7 @@ instance DIA_Fed_Snapper(C_Info)
 	nr = 3;
 	condition = DIA_Fed_Snapper_Condition;
 	information = DIA_Fed_Snapper_Info;
-	description = "Что ты знаешь о снепперах?";
+	description = "What do you know about the snappers?";
 };
 
 
@@ -57,11 +57,11 @@ func int DIA_Fed_Snapper_Condition()
 
 func void DIA_Fed_Snapper_Info()
 {
-	AI_Output(other,self,"DIA_Fed_Snapper_15_00");	//Что ты знаешь о снепперах?
-	AI_Output(self,other,"DIA_Fed_Snapper_08_01");	//Билгот следил за ними ночью. Часть их пасется у озера рядом со старой башней.
-	AI_Output(self,other,"DIA_Fed_Snapper_08_02");	//А другие находятся прямо над нами - на вершине этого утеса. Они просто выжидают, когда у нас кончатся силы.
-	AI_Output(self,other,"DIA_Fed_Snapper_08_03");	//Они заперли нас здесь. И скоро они нападут на наш лагерь - вот тогда они попируют...
-	AI_Output(other,self,"DIA_Fed_Snapper_15_04");	//Понятно.
+	AI_Output(other,self,"DIA_Fed_Snapper_15_00");	//What do you know about the snappers?
+	AI_Output(self,other,"DIA_Fed_Snapper_08_01");	//Bilgot watches them at night. A few of them are down at the pool at the base of the dark tower.
+	AI_Output(self,other,"DIA_Fed_Snapper_08_02");	//Others are right above us - on top of the cliff. They're just waiting until we're all exhausted.
+	AI_Output(self,other,"DIA_Fed_Snapper_08_03");	//We managd to trap ourselves here. Soon they'll attack the camp - and have their bloody feast ...
+	AI_Output(other,self,"DIA_Fed_Snapper_15_04");	//I see.
 };
 
 
@@ -72,7 +72,7 @@ instance DIA_Fed_Perm(C_Info)
 	condition = DIA_Fed_Perm_Condition;
 	information = DIA_Fed_Perm_Info;
 	permanent = TRUE;
-	description = "С тобой все в порядке?";
+	description = "Are you crazy?";
 };
 
 
@@ -83,15 +83,15 @@ func int DIA_Fed_Perm_Condition()
 
 func void DIA_Fed_Perm_Info()
 {
-	AI_Output(other,self,"DIA_Fed_Perm_15_00");	//С тобой все в порядке?
+	AI_Output(other,self,"DIA_Fed_Perm_15_00");	//Are you all right?
 	if(MIS_Fajeth_Kill_Snapper != LOG_SUCCESS)
 	{
-		AI_Output(self,other,"DIA_Fed_Perm_08_01");	//Там снепперы! Ты чувствуешь их запах? Я чувствую...
+		AI_Output(self,other,"DIA_Fed_Perm_08_01");	//The snappers are out there. Can you smell them...? I can smell them ...
 	}
 	else
 	{
-		AI_Output(self,other,"DIA_Fed_Perm_08_02");	//Снепперы, похоже, отступили. Но это ничего не значит. Они вернутся - или волки, или ящеры, или орки.
-		AI_Output(self,other,"DIA_Fed_Perm_08_03");	//И рано или поздно они сожрут нас...
+		AI_Output(self,other,"DIA_Fed_Perm_08_02");	//The snappers seem to have pulled back. But that doesn't mean anything. They'll come back - or the wolves, or the lizards, or the orcs.
+		AI_Output(self,other,"DIA_Fed_Perm_08_03");	//And sooner or later they'll get us and feed on our dead bodies...
 	};
 	AI_StopProcessInfos(self);
 };

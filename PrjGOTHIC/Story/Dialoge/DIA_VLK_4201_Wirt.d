@@ -56,26 +56,26 @@ func void DIA_Wirt_Hallo_Info()
 	};
 	if((Wirt_GiveBeer == FALSE) || (Wirt_GiveBeer_Day < Wld_GetDay()))
 	{
-		AI_Output(self,other,"DIA_Wirt_Hallo_14_00");	//Эй, не стесняйся, подходи. Отведай холодного пива.
+		AI_Output(self,other,"DIA_Wirt_Hallo_14_00");	//Hey, come closer. Take a break and have a sip of cool beer.
 		B_GiveInvItems(self,other,ItFo_Beer,1);
 		Wirt_GiveBeer_Day = B_GetDayPlus();
 		Wirt_GiveBeer = TRUE;
 	};
 	if(randy == 0)
 	{
-		AI_Output(self,other,"DIA_Wirt_Hallo_14_02");	//Нет ничего лучше, чем кружка холодного пива после работы.
+		AI_Output(self,other,"DIA_Wirt_Hallo_14_02");	//Nothing hits the spot like a cool pint after work.
 	}
 	else if(randy == 1)
 	{
-		AI_Output(self,other,"DIA_Wirt_Hallo_14_01");	//Лорд Андрэ расщедрился на несколько бочек бесплатного пива.
+		AI_Output(self,other,"DIA_Wirt_Hallo_14_01");	//Lord Andre is springing for a few barrels of free beer.
 	}
 	else if(randy == 2)
 	{
-		AI_Output(self,other,"DIA_Wirt_Hallo_14_04");	//Можно говорить о Хоринисе что угодно, но наше 'Темное паладинское' бесспорно самое лучшее пиво во всей Миртане.
+		AI_Output(self,other,"DIA_Wirt_Hallo_14_04");	//You can say what you want about Khorinis, but our 'Dark Paladine' is simply the best in all of Myrtana.
 	}
 	else if(randy == 3)
 	{
-		AI_Output(self,other,"DIA_Wirt_Hallo_14_03");	//Паладины со всем разберутся сами. А ты можешь потягивать здесь пиво и наслаждаться жизнью.
+		AI_Output(self,other,"DIA_Wirt_Hallo_14_03");	//The paladins will set everything right. So take another draught and have a good time.
 	};
 	AI_StopProcessInfos_Pickpocket();
 };

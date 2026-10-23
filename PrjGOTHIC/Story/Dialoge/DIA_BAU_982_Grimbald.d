@@ -31,7 +31,7 @@ instance DIA_Grimbald_HALLO(C_Info)
 	nr = 3;
 	condition = DIA_Grimbald_HALLO_Condition;
 	information = DIA_Grimbald_HALLO_Info;
-	description = "Ты чего-то ждешь?";
+	description = "Are you waiting for someone?";
 };
 
 
@@ -42,56 +42,56 @@ func int DIA_Grimbald_HALLO_Condition()
 
 func void DIA_Grimbald_HALLO_Info()
 {
-	AI_Output(other,self,"DIA_Grimbald_HALLO_15_00");	//Ты чего-то ждешь?
+	AI_Output(other,self,"DIA_Grimbald_HALLO_15_00");	//Are you waiting for someone?
 	if(C_GrimbaldSnappersDead())
 	{
-		AI_Output(self,other,"DIA_Grimbald_HALLO_07_01");	//Я охочусь. По-моему, это очевидно.
+		AI_Output(self,other,"DIA_Grimbald_HALLO_07_01");	//I'm hunting. That should be obvious.
 		Grimbald_PissOff = TRUE;
 	}
 	else
 	{
-		AI_Output(self,other,"DIA_Grimbald_HALLO_07_02");	//Больше нет. Ты ведь уже пришел.
+		AI_Output(self,other,"DIA_Grimbald_HALLO_07_02");	//Not any more. You're here now, aren't you?
 		Info_ClearChoices(DIA_Grimbald_HALLO);
-		Info_AddChoice(DIA_Grimbald_HALLO,"Меня ждут дела.",DIA_Grimbald_HALLO_nein);
-		Info_AddChoice(DIA_Grimbald_HALLO,"Что ты задумал?",DIA_Grimbald_HALLO_Was);
-		Info_AddChoice(DIA_Grimbald_HALLO,"Почему я?",DIA_Grimbald_HALLO_ich);
+		Info_AddChoice(DIA_Grimbald_HALLO,"I've got matters to attend to.",DIA_Grimbald_HALLO_nein);
+		Info_AddChoice(DIA_Grimbald_HALLO,"What are you up to?",DIA_Grimbald_HALLO_Was);
+		Info_AddChoice(DIA_Grimbald_HALLO,"Why me?",DIA_Grimbald_HALLO_ich);
 	};
 };
 
 func void DIA_Grimbald_HALLO_ich()
 {
-	AI_Output(other,self,"DIA_Grimbald_HALLO_ich_15_00");	//Почему я?
-	AI_Output(self,other,"DIA_Grimbald_HALLO_ich_07_01");	//Похоже, ты сильный человек. Я бы не отказался от твоей помощи.
+	AI_Output(other,self,"DIA_Grimbald_HALLO_ich_15_00");	//Why me?
+	AI_Output(self,other,"DIA_Grimbald_HALLO_ich_07_01");	//You look strong. I could use a fellow like you.
 };
 
 func void DIA_Grimbald_HALLO_Was()
 {
-	AI_Output(other,self,"DIA_Grimbald_HALLO_Was_15_00");	//Что ты задумал?
-	AI_Output(self,other,"DIA_Grimbald_HALLO_Was_07_01");	//Я хочу поохотиться на снепперов вон там, но боюсь, мне не справиться с ними в одиночку.
-	Info_AddChoice(DIA_Grimbald_HALLO,"Можешь не рассчитывать на меня.",DIA_Grimbald_HALLO_Was_neinnein);
-	Info_AddChoice(DIA_Grimbald_HALLO,"Хорошо, я помогу тебе. Но ты пойдешь впереди.",DIA_Grimbald_HALLO_Was_ja);
+	AI_Output(other,self,"DIA_Grimbald_HALLO_Was_15_00");	//What are you up to?
+	AI_Output(self,other,"DIA_Grimbald_HALLO_Was_07_01");	//I want to hunt the snappers up there, but I think there may be too many for me alone.
+	Info_AddChoice(DIA_Grimbald_HALLO,"Count me out on that.",DIA_Grimbald_HALLO_Was_neinnein);
+	Info_AddChoice(DIA_Grimbald_HALLO,"OK. I'll help you. You go first.",DIA_Grimbald_HALLO_Was_ja);
 };
 
 func void DIA_Grimbald_HALLO_Was_neinnein()
 {
-	AI_Output(other,self,"DIA_Grimbald_HALLO_Was_neinnein_15_00");	//Можешь не рассчитывать на меня.
-	AI_Output(self,other,"DIA_Grimbald_HALLO_Was_neinnein_07_01");	//Тогда проваливай, трус.
+	AI_Output(other,self,"DIA_Grimbald_HALLO_Was_neinnein_15_00");	//Count me out on that.
+	AI_Output(self,other,"DIA_Grimbald_HALLO_Was_neinnein_07_01");	//Then scram, coward.
 	Grimbald_PissOff = TRUE;
 	Info_ClearChoices(DIA_Grimbald_HALLO);
 };
 
 func void DIA_Grimbald_HALLO_Was_ja()
 {
-	AI_Output(other,self,"DIA_Grimbald_HALLO_Was_ja_15_00");	//Хорошо, я помогу тебе. Но ты пойдешь впереди.
+	AI_Output(other,self,"DIA_Grimbald_HALLO_Was_ja_15_00");	//Okay. I'll help you. You go first.
 	if(!Npc_IsDead(Troll_Black))
 	{
-		AI_Output(self,other,"DIA_Grimbald_HALLO_Was_ja_07_01");	//Конечно. Только не приближайся слишком близко к черному троллю. Он разорвет тебя на куски, понял?
+		AI_Output(self,other,"DIA_Grimbald_HALLO_Was_ja_07_01");	//Sure thing. But don't get too close to the black troll back there. He'll rip you to pieces otherwise, got it?
 	}
 	else
 	{
 		B_Say(self,other,"$ABS_GOOD");
 	};
-	AI_Output(self,other,"DIA_Grimbald_HALLO_Was_ja_07_02");	//И я не прощу тебе, если ты решишь выйти из игры.
+	AI_Output(self,other,"DIA_Grimbald_HALLO_Was_ja_07_02");	//And woe betide you if you chicken out.
 	Grimbald_HuntInProgress = TRUE;
 	Grimbald_HuntStart_Day = Wld_GetDay();
 	AI_StopProcessInfos(self);
@@ -100,15 +100,15 @@ func void DIA_Grimbald_HALLO_Was_ja()
 
 func void DIA_Grimbald_HALLO_nein()
 {
-	AI_Output(other,self,"DIA_Grimbald_HALLO_nein_15_00");	//Меня ждут дела.
-	AI_Output(self,other,"DIA_Grimbald_HALLO_nein_07_01");	//Не мели чепуху. Что такого важного может ждать тебя в этой глуши?
+	AI_Output(other,self,"DIA_Grimbald_HALLO_nein_15_00");	//I've got matters to attend to.
+	AI_Output(self,other,"DIA_Grimbald_HALLO_nein_07_01");	//Don't talk nonsense. What can you possibly have to do here in the wilderness that's so important?
 };
 
 
 func void B_Grimbald_IsTeacher()
 {
 	Log_CreateTopic(TOPIC_OutTeacher,LOG_NOTE);
-	B_LogEntry(TOPIC_OutTeacher,"Охотник Гримбальд, стоящий неподалеку от пещеры черного тролля, может обучить меня разделке животных.");
+	B_LogEntry(TOPIC_OutTeacher,"Grimbald the hunter near the cave of Black Troll can teach me how to take animal trophies.");
 	Grimbald_TeachAnimalTrophy = TRUE;
 };
 
@@ -119,7 +119,7 @@ instance DIA_Grimbald_Jagd(C_Info)
 	condition = DIA_Grimbald_Jagd_Condition;
 	information = DIA_Grimbald_Jagd_Info;
 	permanent = TRUE;
-	description = "Ты можешь научить меня охотиться?";
+	description = "Can you teach me how to hunt?";
 };
 
 
@@ -133,7 +133,7 @@ func int DIA_Grimbald_Jagd_Condition()
 
 func void DIA_Grimbald_Jagd_Info()
 {
-	AI_Output(other,self,"DIA_Grimbald_Jagd_15_00");	//Ты можешь научить меня охотиться?
+	AI_Output(other,self,"DIA_Grimbald_Jagd_15_00");	//Can you teach me how to hunt?
 	if(C_GrimbaldSnappersDead() && (Grimbald_PissOff == FALSE))
 	{
 		if(Grimbald_Snappers_KilledByPlayer > 0)
@@ -142,39 +142,39 @@ func void DIA_Grimbald_Jagd_Info()
 		}
 		else
 		{
-			AI_Output(self,other,"DIA_Grimbald_Jagd_07_01");	//Ммм. Хорошо. Ты не особенно-то помог мне, но не стоит быть слишком строгим.
+			AI_Output(self,other,"DIA_Grimbald_Jagd_07_01");	//Mmh. All right. You haven't been much help to me so far, but let's not be too harsh.
 		};
 		B_Grimbald_IsTeacher();
 	}
 	else
 	{
-		AI_Output(self,other,"DIA_Grimbald_Jagd_07_02");	//Конечно. Но не бесплатно.
+		AI_Output(self,other,"DIA_Grimbald_Jagd_07_02");	//Sure. But that'll cost a bit.
 		B_Say_Gold(self,other,Grimbald_TeachingCost);
 		Info_ClearChoices(DIA_Grimbald_Jagd);
-		Info_AddChoice(DIA_Grimbald_Jagd,"Я подумаю над этим.",DIA_Grimbald_Jagd_zuviel);
-		Info_AddChoice(DIA_Grimbald_Jagd,"Хорошо, вот деньги.",DIA_Grimbald_Jagd_ja);
+		Info_AddChoice(DIA_Grimbald_Jagd,"I'll think about it.",DIA_Grimbald_Jagd_zuviel);
+		Info_AddChoice(DIA_Grimbald_Jagd,"All right. Here's your money.",DIA_Grimbald_Jagd_ja);
 	};
 };
 
 func void DIA_Grimbald_Jagd_ja()
 {
-	AI_Output(other,self,"DIA_Grimbald_Jagd_ja_15_00");	//Хорошо, вот деньги.
+	AI_Output(other,self,"DIA_Grimbald_Jagd_ja_15_00");	//All right. Here's your money.
 	if(B_GiveInvItems(other,self,ItMi_Gold,Grimbald_TeachingCost))
 	{
-		AI_Output(self,other,"DIA_Grimbald_Jagd_ja_07_01");	//Отлично. Скажешь, когда захочешь научиться чему-нибудь.
+		AI_Output(self,other,"DIA_Grimbald_Jagd_ja_07_01");	//Good. Then tell me when you want to learn something.
 		B_Grimbald_IsTeacher();
 	}
 	else
 	{
-		AI_Output(self,other,"DIA_Grimbald_Jagd_ja_07_02");	//Принеси мне деньги, и я готов обучать тебя.
+		AI_Output(self,other,"DIA_Grimbald_Jagd_ja_07_02");	//Bring me the money and you can learn something.
 	};
 	Info_ClearChoices(DIA_Grimbald_Jagd);
 };
 
 func void DIA_Grimbald_Jagd_zuviel()
 {
-	AI_Output(other,self,"DIA_Grimbald_Jagd_zuviel_15_00");	//Я подумаю над этим.
-	AI_Output(self,other,"DIA_Grimbald_Jagd_zuviel_07_01");	//Как хочешь.
+	AI_Output(other,self,"DIA_Grimbald_Jagd_zuviel_15_00");	//I'll think about it.
+	AI_Output(self,other,"DIA_Grimbald_Jagd_zuviel_07_01");	//If you say so.
 	Info_ClearChoices(DIA_Grimbald_Jagd);
 };
 
@@ -186,7 +186,7 @@ instance DIA_Grimbald_TEACHHUNTING(C_Info)
 	condition = DIA_Grimbald_TEACHHUNTING_Condition;
 	information = DIA_Grimbald_TEACHHUNTING_Info;
 	permanent = TRUE;
-	description = "Научи меня охотиться.";
+	description = "Teach me how to hunt.";
 };
 
 
@@ -200,7 +200,7 @@ func int DIA_Grimbald_TEACHHUNTING_Condition()
 
 func void DIA_Grimbald_TEACHHUNTING_Info()
 {
-	AI_Output(other,self,"DIA_Grimbald_TEACHHUNTING_15_00");	//Научи меня охотиться.
+	AI_Output(other,self,"DIA_Grimbald_TEACHHUNTING_15_00");	//Teach me how to hunt.
 	if(self.aivar[AIV_RefuseService] == TRUE)
 	{
 		B_Say(self,other,"$NOTNOW");
@@ -208,7 +208,7 @@ func void DIA_Grimbald_TEACHHUNTING_Info()
 	}
 	else if((PLAYER_TALENT_TAKEANIMALTROPHY[TROPHY_BFSting] == FALSE) || (PLAYER_TALENT_TAKEANIMALTROPHY[TROPHY_BFWing] == FALSE) || (PLAYER_TALENT_TAKEANIMALTROPHY[TROPHY_Claws] == FALSE) || (PLAYER_TALENT_TAKEANIMALTROPHY[TROPHY_Mandibles] == FALSE) || (PLAYER_TALENT_TAKEANIMALTROPHY[TROPHY_CrawlerPlate] == FALSE))
 	{
-		AI_Output(self,other,"DIA_Grimbald_TEACHHUNTING_07_01");	//Что именно ты хочешь узнать?
+		AI_Output(self,other,"DIA_Grimbald_TEACHHUNTING_07_01");	//What exactly do you want to know?
 		Info_AddChoice(DIA_Grimbald_TEACHHUNTING,Dialog_Back,DIA_Grimbald_TEACHHUNTING_BACK);
 		if(PLAYER_TALENT_TAKEANIMALTROPHY[TROPHY_BFSting] == FALSE)
 		{
@@ -233,7 +233,7 @@ func void DIA_Grimbald_TEACHHUNTING_Info()
 	}
 	else
 	{
-		AI_Output(self,other,"DIA_Grimbald_TEACHHUNTING_07_02");	//Ты уже знаешь все, чему я мог научить тебя.
+		AI_Output(self,other,"DIA_Grimbald_TEACHHUNTING_07_02");	//You already know everything I could teach you.
 	};
 };
 
@@ -246,7 +246,7 @@ func void DIA_Grimbald_TEACHHUNTING_BFSting()
 {
 	if(B_TeachPlayerTalentTakeAnimalTrophy(self,other,TROPHY_BFSting))
 	{
-		AI_Output(self,other,"DIA_Grimbald_TEACHHUNTING_BFSting_07_00");	//Вырезать жало кровавой мухи довольно просто. Тебе нужно найти его основание и с силой воткнуть туда нож.
+		AI_Output(self,other,"DIA_Grimbald_TEACHHUNTING_BFSting_07_00");	//It's really no problem removing a bloodfly's stinger. You just have to find the base and firmly shove in your knife.
 	};
 	Info_ClearChoices(DIA_Grimbald_TEACHHUNTING);
 };
@@ -255,7 +255,7 @@ func void DIA_Grimbald_TEACHHUNTING_BFWing()
 {
 	if(B_TeachPlayerTalentTakeAnimalTrophy(self,other,TROPHY_BFWing))
 	{
-		AI_Output(self,other,"DIA_Grimbald_TEACHHUNTING_BFWing_07_00");	//Крылья кровавой мухи можно вырвать или вырезать при помощи острого ножа.
+		AI_Output(self,other,"DIA_Grimbald_TEACHHUNTING_BFWing_07_00");	//You can either just rip off the bloodfly's wings, or detach them with a sharp knife.
 	};
 	Info_ClearChoices(DIA_Grimbald_TEACHHUNTING);
 };
@@ -264,7 +264,7 @@ func void DIA_Grimbald_TEACHHUNTING_Claws()
 {
 	if(B_TeachPlayerTalentTakeAnimalTrophy(self,other,TROPHY_Claws))
 	{
-		AI_Output(self,other,"DIA_Grimbald_TEACHHUNTING_Claws_07_00");	//Есть несколько способов вырезать когти. Для одних животных необходим сильный точный удар ножом, а у других их нужно вырезать очень аккуратно.
+		AI_Output(self,other,"DIA_Grimbald_TEACHHUNTING_Claws_07_00");	//There are different ways of removing claws. For some animals a strong blow is needed - with others, you can simply cut them off with a knife.
 	};
 	Info_ClearChoices(DIA_Grimbald_TEACHHUNTING);
 };
@@ -273,7 +273,7 @@ func void DIA_Grimbald_TEACHHUNTING_Mandibles()
 {
 	if(B_TeachPlayerTalentTakeAnimalTrophy(self,other,TROPHY_Mandibles))
 	{
-		AI_Output(self,other,"DIA_Grimbald_TEACHHUNTING_Mandibles_07_00");	//У краулеров и полевых хищников сильные мандибулы, которые можно отделить от головы сильным точным ударом.
+		AI_Output(self,other,"DIA_Grimbald_TEACHHUNTING_Mandibles_07_00");	//Minecrawlers and field raiders have strong mandibles that you can remove from the animal's head with a strong jerk.
 	};
 	Info_ClearChoices(DIA_Grimbald_TEACHHUNTING);
 };
@@ -282,7 +282,7 @@ func void DIA_Grimbald_TEACHHUNTING_CrawlerPlate()
 {
 	if(B_TeachPlayerTalentTakeAnimalTrophy(self,other,TROPHY_CrawlerPlate))
 	{
-		AI_Output(self,other,"DIA_Grimbald_TEACHHUNTING_CrawlerPlate_07_00");	//Панцири с краулеров снять нелегко, но это все же можно сделать при помощи острого прочного предмета.
+		AI_Output(self,other,"DIA_Grimbald_TEACHHUNTING_CrawlerPlate_07_00");	//Minecrawler plates stick very tightly to the beasts' bodies, but you can get them off with a sharp, sturdy object.
 	};
 	Info_ClearChoices(DIA_Grimbald_TEACHHUNTING);
 };
@@ -294,7 +294,7 @@ instance DIA_Grimbald_NovChase(C_Info)
 	nr = 3;
 	condition = DIA_Grimbald_NovChase_Condition;
 	information = DIA_Grimbald_NovChase_Info;
-	description = "Ты не видел здесь послушника?";
+	description = "Have you seen a novice pass by here?";
 };
 
 
@@ -308,9 +308,9 @@ func int DIA_Grimbald_NovChase_Condition()
 
 func void DIA_Grimbald_NovChase_Info()
 {
-	AI_Output(other,self,"DIA_Grimbald_NovChase_15_00");	//Ты не видел здесь послушника?
-	AI_Output(self,other,"DIA_Grimbald_NovChase_07_01");	//Сегодня здесь прошло много разных странных личностей, включая тех двух клоунов у каменной арки.
-	AI_Output(self,other,"DIA_Grimbald_NovChase_07_02");	//А недавно с ними о чем-то разговаривал послушник магов Огня.
+	AI_Output(other,self,"DIA_Grimbald_NovChase_15_00");	//Have you seen a novice pass by here?
+	AI_Output(self,other,"DIA_Grimbald_NovChase_07_01");	//A lot of peculiar figures passed by here today - including those two jokers up by the stone arch.
+	AI_Output(self,other,"DIA_Grimbald_NovChase_07_02");	//A while ago, a novice from the Magicians of Fire was with them as well.
 	B_GivePlayerXP(XP_Ambient);
 };
 
@@ -335,7 +335,7 @@ func int DIA_Grimbald_Trolltot_Condition()
 
 func void DIA_Grimbald_Trolltot_Info()
 {
-	AI_Output(self,other,"DIA_Grimbald_Trolltot_07_00");	//Черный тролль мертв. Отличная работа. Я не верил, что его вообще можно убить. Никогда этого не забуду.
+	AI_Output(self,other,"DIA_Grimbald_Trolltot_07_00");	//The black troll is dead. Nicely done. I never thought those could be killed at all. I won't forget that.
 	B_GivePlayerXP(XP_Ambient);
 };
 

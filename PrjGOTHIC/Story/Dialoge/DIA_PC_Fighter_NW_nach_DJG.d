@@ -28,7 +28,7 @@ instance DIA_GornNW_nach_DJG_AllDragonsDead(C_Info)
 	condition = DIA_GornNW_nach_DJG_AllDragonsDead_Condition;
 	information = DIA_GornNW_nach_DJG_AllDragonsDead_Info;
 	permanent = TRUE;
-	description = "Ты спокоен?";
+	description = "Are you relaxed?";
 };
 
 
@@ -42,10 +42,10 @@ func int DIA_GornNW_nach_DJG_AllDragonsDead_Condition()
 
 func void DIA_GornNW_nach_DJG_AllDragonsDead_Info()
 {
-	AI_Output(other,self,"DIA_GornNW_nach_DJG_AllDragonsDead_15_00");	//Ты спокоен?
-	AI_Output(self,other,"DIA_GornNW_nach_DJG_AllDragonsDead_12_01");	//Конечно, а почему нет? Драконы ведь мертвы, разве не так?
-	AI_Output(other,self,"DIA_GornNW_nach_DJG_AllDragonsDead_15_02");	//Все немного сложнее.
-	AI_Output(self,other,"DIA_GornNW_nach_DJG_AllDragonsDead_12_03");	//(смеется) Ладно. Все как всегда. Дай мне знать, если тебе понадобится мой топор.
+	AI_Output(other,self,"DIA_GornNW_nach_DJG_AllDragonsDead_15_00");	//Are you relaxed?
+	AI_Output(self,other,"DIA_GornNW_nach_DJG_AllDragonsDead_12_01");	//Sure, why not? The dragons are dead, aren't they?
+	AI_Output(other,self,"DIA_GornNW_nach_DJG_AllDragonsDead_15_02");	//The case is a little more complicated.
+	AI_Output(self,other,"DIA_GornNW_nach_DJG_AllDragonsDead_12_03");	//(laughs) Well. Like always. Let me know when you need my axe.
 };
 
 
@@ -56,7 +56,7 @@ instance DIA_GornNW_nach_DJG_KnowWhereEnemy(C_Info)
 	condition = DIA_GornNW_nach_DJG_KnowWhereEnemy_Condition;
 	information = DIA_GornNW_nach_DJG_KnowWhereEnemy_Info;
 	permanent = TRUE;
-	description = "Мне нужны ты и твой топор.";
+	description = "I could use you and your axe.";
 };
 
 
@@ -70,10 +70,10 @@ func int DIA_GornNW_nach_DJG_KnowWhereEnemy_Condition()
 
 func void DIA_GornNW_nach_DJG_KnowWhereEnemy_Info()
 {
-	AI_Output(other,self,"DIA_GornNW_nach_DJG_KnowWhereEnemy_15_00");	//Мне нужны ты и твой топор.
-	AI_Output(self,other,"DIA_GornNW_nach_DJG_KnowWhereEnemy_12_01");	//Хорошо. Я не удивлен. Что я могу сделать для тебя?
-	AI_Output(other,self,"DIA_GornNW_nach_DJG_KnowWhereEnemy_15_02");	//Ты поплывешь со мной на другой остров? Нужно кое-кому надрать задницу.
-	AI_Output(self,other,"DIA_GornNW_nach_DJG_KnowWhereEnemy_12_03");	//(смеется) Конечно. Всегда готов. Просто скажи, что нужно делать.
+	AI_Output(other,self,"DIA_GornNW_nach_DJG_KnowWhereEnemy_15_00");	//I could use you and your axe.
+	AI_Output(self,other,"DIA_GornNW_nach_DJG_KnowWhereEnemy_12_01");	//Well. I'm not surprised. What can I do for you?
+	AI_Output(other,self,"DIA_GornNW_nach_DJG_KnowWhereEnemy_15_02");	//Would you sail to an island with me and kick some enemy butt?
+	AI_Output(self,other,"DIA_GornNW_nach_DJG_KnowWhereEnemy_12_03");	//(laughs) Sure. Right away. Just tell me what to do.
 	if(SCToldGornHeKnowWhereEnemy == FALSE)
 	{
 		B_LogEntry(TOPIC_Crew,"Горн был готов на все, когда я рассказал ему об острове. Если мне понадобится его топор, я могу взять его с собой.");
@@ -81,29 +81,29 @@ func void DIA_GornNW_nach_DJG_KnowWhereEnemy_Info()
 	};
 	if(Crewmember_Count >= Max_Crew)
 	{
-		AI_Output(other,self,"DIA_GornNW_nach_DJG_KnowWhereEnemy_15_04");	//Сейчас моя команда почти укомплектована, но я думаю, что тебе тоже могло бы найтись место на борту.
-		AI_Output(self,other,"DIA_GornNW_nach_DJG_KnowWhereEnemy_12_05");	//Если тебе придется вышвырнуть кого-нибудь из своей команды ради меня - выбери самого слабого.
-		AI_Output(self,other,"DIA_GornNW_nach_DJG_KnowWhereEnemy_12_06");	//В наше суровое время нельзя разбрасываться людьми, способными крепко держать оружие в руках.
+		AI_Output(other,self,"DIA_GornNW_nach_DJG_KnowWhereEnemy_15_04");	//At the moment, my crew is already complete, but I'll think about taking you on board, too.
+		AI_Output(self,other,"DIA_GornNW_nach_DJG_KnowWhereEnemy_12_05");	//If you have to kick someone else off your crew because of me, then take the weakest.
+		AI_Output(self,other,"DIA_GornNW_nach_DJG_KnowWhereEnemy_12_06");	//In these rough times, you need every man who can lend a hand.
 	}
 	else
 	{
 		Info_ClearChoices(DIA_GornNW_nach_DJG_KnowWhereEnemy);
-		Info_AddChoice(DIA_GornNW_nach_DJG_KnowWhereEnemy,"Я дам тебе знать, когда придет время.",DIA_GornNW_nach_DJG_KnowWhereEnemy_No);
-		Info_AddChoice(DIA_GornNW_nach_DJG_KnowWhereEnemy,"Добро пожаловать на борт. Встретимся в гавани.",DIA_GornNW_nach_DJG_KnowWhereEnemy_Yes);
+		Info_AddChoice(DIA_GornNW_nach_DJG_KnowWhereEnemy,"I'll let you know when it's time.",DIA_GornNW_nach_DJG_KnowWhereEnemy_No);
+		Info_AddChoice(DIA_GornNW_nach_DJG_KnowWhereEnemy,"Come aboard with me. Wait for me at the harbor.",DIA_GornNW_nach_DJG_KnowWhereEnemy_Yes);
 	};
 };
 
 func void DIA_GornNW_nach_DJG_KnowWhereEnemy_Yes()
 {
-	AI_Output(other,self,"DIA_GornNW_nach_DJG_KnowWhereEnemy_Yes_15_00");	//Добро пожаловать на борт. Встретимся в гавани.
-	AI_Output(self,other,"DIA_GornNW_nach_DJG_KnowWhereEnemy_Yes_12_01");	//Корабль? Ха! Могу сказать одно. С тобой никогда не бывает скучно! До скорой встречи!
+	AI_Output(other,self,"DIA_GornNW_nach_DJG_KnowWhereEnemy_Yes_15_00");	//Come aboard with me. Wait for me at the harbor.
+	AI_Output(self,other,"DIA_GornNW_nach_DJG_KnowWhereEnemy_Yes_12_01");	//A ship? Ha! I can say one thing for you. It's never boring with you. See you soon.
 	B_JoinShip(self);
 };
 
 func void DIA_GornNW_nach_DJG_KnowWhereEnemy_No()
 {
-	AI_Output(other,self,"DIA_GornNW_nach_DJG_KnowWhereEnemy_No_15_00");	//Я дам тебе знать, когда придет время.
-	AI_Output(self,other,"DIA_GornNW_nach_DJG_KnowWhereEnemy_No_12_01");	//Хорошо!
+	AI_Output(other,self,"DIA_GornNW_nach_DJG_KnowWhereEnemy_No_15_00");	//I'll let you know when it's time.
+	AI_Output(self,other,"DIA_GornNW_nach_DJG_KnowWhereEnemy_No_12_01");	//All right.
 	Gorn_IsOnBoard = LOG_OBSOLETE;
 	Info_ClearChoices(DIA_GornNW_nach_DJG_KnowWhereEnemy);
 };
@@ -116,7 +116,7 @@ instance DIA_GornNW_nach_DJG_LeaveMyShip(C_Info)
 	condition = DIA_GornNW_nach_DJG_LeaveMyShip_Condition;
 	information = DIA_GornNW_nach_DJG_LeaveMyShip_Info;
 	permanent = TRUE;
-	description = "Возможно, тебе лучше остаться здесь.";
+	description = "Maybe you had better stay here.";
 };
 
 
@@ -130,8 +130,8 @@ func int DIA_GornNW_nach_DJG_LeaveMyShip_Condition()
 
 func void DIA_GornNW_nach_DJG_LeaveMyShip_Info()
 {
-	AI_Output(other,self,"DIA_GornNW_nach_DJG_LeaveMyShip_15_00");	//Возможно, тебе лучше остаться здесь.
-	AI_Output(self,other,"DIA_GornNW_nach_DJG_LeaveMyShip_12_01");	//Ты хочешь, чтобы я отпустил тебя одного? Ммм. Мне нелегко это сделать, но это твоя война. Найди меня, если решишь, что я все же тебе нужен.
+	AI_Output(other,self,"DIA_GornNW_nach_DJG_LeaveMyShip_15_00");	//Maybe you had better stay here.
+	AI_Output(self,other,"DIA_GornNW_nach_DJG_LeaveMyShip_12_01");	//I'm supposed to let you go alone? Mmh. It's not easy for me, but it's your war. Come to me if you want me to follow you after all.
 	Gorn_IsOnBoard = LOG_OBSOLETE;
 	Crewmember_Count -= 1;
 	Npc_ExchangeRoutine(self,"START");
@@ -145,7 +145,7 @@ instance DIA_GornNW_nach_DJG_StillNeedYou(C_Info)
 	condition = DIA_GornNW_nach_DJG_StillNeedYou_Condition;
 	information = DIA_GornNW_nach_DJG_StillNeedYou_Info;
 	permanent = TRUE;
-	description = "Возвращайся. Ты нужен мне.";
+	description = "Come back. I need you.";
 };
 
 
@@ -169,13 +169,13 @@ func void DIA_GornNW_nach_DJG_StillNeedYou_Info()
 {
 	if(Gorn_WasOnBoard == TRUE)
 	{
-		AI_Output(other,self,"DIA_GornNW_nach_DJG_StillNeedYou_15_00");	//Возвращайся. Ты нужен мне.
+		AI_Output(other,self,"DIA_GornNW_nach_DJG_StillNeedYou_15_00");	//Come back. I need you.
 	}
 	else
 	{
 		DIA_Common_INeedYourHelp();
 	};
-	AI_Output(self,other,"DIA_GornNW_nach_DJG_StillNeedYou_12_01");	//Наконец-то. А я уж думал, ты оставишь гнить меня здесь, пока будешь развлекаться там. До скорой встречи.
+	AI_Output(self,other,"DIA_GornNW_nach_DJG_StillNeedYou_12_01");	//There you are. And I thought you wanted to let me rot here while you had all the fun. See you later.
 	B_JoinShip(self);
 };
 

@@ -1,5 +1,5 @@
 
-const string Name_PaladinSpell = "Магия паладинов";
+const string Name_PaladinSpell = "Paladin spell";
 
 const int Value_Ru_PalLight = 500;
 const int Value_Ru_PalLightHeal = 500;
@@ -794,9 +794,9 @@ instance ItRu_ThunderBall(C_Item)
 	count[1] = STEP_ChargeZap;
 	text[2] = NAME_ManakostenMax;
 	count[2] = SPL_Cost_ChargeZap;
-	text[3] = "Урон магией (мин.):";
+	text[3] = "Magic damage (min.):";
 	count[3] = SPL_Damage_ChargeZap;
-	text[4] = "Урон магией (макс.):";
+	text[4] = "Magic damage (max.):";
 	count[4] = SPL_Damage_ChargeZap * 4;
 	text[5] = NAME_Value;
 	count[5] = value;

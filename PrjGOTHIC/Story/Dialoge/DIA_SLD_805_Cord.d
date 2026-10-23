@@ -35,10 +35,10 @@ func void DIA_Addon_Cord_MeetingIsRunning_Info()
 {
 	if(DIA_Addon_Cord_MeetingIsRunning_OneTime == FALSE)
 	{
-		AI_Output(self,other,"DIA_Addon_Cord_MeetingIsRunning_14_00");	//Добро пожаловать в Кольцо Воды, брат.
+		AI_Output(self,other,"DIA_Addon_Cord_MeetingIsRunning_14_00");	//Welcome to the 'Ring of Water', brother.
 		DIA_Addon_Cord_MeetingIsRunning_OneTime = TRUE;
 	};
-	AI_Output(self,other,"DIA_Addon_Cord_MeetingIsRunning_14_01");	//Ты должен поговорить с Ватрасом...
+	AI_Output(self,other,"DIA_Addon_Cord_MeetingIsRunning_14_01");	//You should go see Vatras now...
 	AI_StopProcessInfos(self);
 };
 
@@ -66,23 +66,23 @@ func int DIA_Cord_Hallo_Condition()
 
 func void DIA_Cord_Hallo_Info()
 {
-	AI_Output(self,other,"DIA_Cord_Hallo_14_00");	//Если у тебя проблемы с волками или полевыми хищниками, поговори с одним из наемников помоложе.
-	AI_Output(self,other,"DIA_Cord_Hallo_14_01");	//А ко мне ты можешь обратиться, когда появятся паладины.
-	AI_Output(other,self,"DIA_Cord_Hallo_15_02");	//Что?
-	AI_Output(self,other,"DIA_Cord_Hallo_14_03");	//Когда вы, крестьяне, обращаетесь ко мне, вы всегда просите убить ни в чем не повинных зверей.
-	AI_Output(other,self,"DIA_Cord_Hallo_15_04");	//Я не крестьянин.
-	AI_Output(self,other,"DIA_Cord_Hallo_14_05");	//Ох? И чего же ты хочешь?
+	AI_Output(self,other,"DIA_Cord_Hallo_14_00");	//If you have a problem with wolves or field raiders, go talk to one of the younger mercenaries.
+	AI_Output(self,other,"DIA_Cord_Hallo_14_01");	//You can come to me when the paladins show up here.
+	AI_Output(other,self,"DIA_Cord_Hallo_15_02");	//What?
+	AI_Output(self,other,"DIA_Cord_Hallo_14_03");	//Whenever one of you peasants comes to me, it's always about slaughtering innocent beasts.
+	AI_Output(other,self,"DIA_Cord_Hallo_15_04");	//I'm not a peasant.
+	AI_Output(self,other,"DIA_Cord_Hallo_14_05");	//Oh? And what is it you want, then?
 };
 
 
 func void B_Cord_BeBetter()
 {
-	AI_Output(self,other,"DIA_Cord_WannaJoin_14_14");	//Пока ты едва умеешь обращаться с оружием, и тебе здесь не место!
+	AI_Output(self,other,"DIA_Cord_WannaJoin_14_14");	//As long as you barely know how to wield a weapon, you're in the wrong place here!
 };
 
 func void DIA_Cord_Approve()
 {
-	AI_Output(self,other,"DIA_Cord_WannaJoin_14_10");	//Ну, по крайней мере, ты не зеленый новичок. Хорошо. Я проголосую за тебя.
+	AI_Output(self,other,"DIA_Cord_WannaJoin_14_10");	//Well, at least you're not a bloody beginner. All right. I'm going to vote you in.
 };
 
 var int Cord_SchonmalGefragt;
@@ -95,7 +95,7 @@ instance DIA_Cord_WannaJoin(C_Info)
 	condition = DIA_Cord_WannaJoin_Condition;
 	information = DIA_Cord_WannaJoin_Info;
 	permanent = TRUE;
-	description = "Я хочу стать наемником!";
+	description = "I want to become a mercenary!";
 };
 
 
@@ -109,45 +109,45 @@ func int DIA_Cord_WannaJoin_Condition()
 
 func void DIA_Cord_WannaJoin_Info()
 {
-	AI_Output(other,self,"DIA_Cord_WannaJoin_15_00");	//Я хочу стать наемником!
+	AI_Output(other,self,"DIA_Cord_WannaJoin_15_00");	//I want to become a mercenary!
 	if(DIA_Cord_Teacher_permanent == FALSE)
 	{
 		if(Cord_SchonmalGefragt == FALSE)
 		{
 			if(MIS_Addon_Lares_ComeToRangerMeeting != LOG_SUCCESS)
 			{
-				AI_Output(self,other,"DIA_Cord_WannaJoin_14_01");	//Ты больше похож на того, кто был рожден работать на поле, парень.
+				AI_Output(self,other,"DIA_Cord_WannaJoin_14_01");	//You look more like someone who was born to work in the field, boy.
 			};
-			AI_Output(self,other,"DIA_Cord_WannaJoin_14_02");	//Ты умеешь обращаться с оружием?
+			AI_Output(self,other,"DIA_Cord_WannaJoin_14_02");	//Can you wield a weapon then?
 			Cord_SchonmalGefragt = TRUE;
 		}
 		else
 		{
-			AI_Output(self,other,"DIA_Cord_WannaJoin_14_03");	//Ты повысил свои навыки?
+			AI_Output(self,other,"DIA_Cord_WannaJoin_14_03");	//Have you gotten better by now?
 		};
-		AI_Output(self,other,"DIA_Cord_WannaJoin_14_04");	//Итак, как насчет одноручного оружия?
+		AI_Output(self,other,"DIA_Cord_WannaJoin_14_04");	//So, how about one-handed weapons?
 		if(TeacherCanTrainTalent(NPC_TALENT_1H,TeachCondition_Cord))
 		{
-			AI_Output(other,self,"DIA_Cord_WannaJoin_15_05");	//Я не так уж плох в этом.
+			AI_Output(other,self,"DIA_Cord_WannaJoin_15_05");	//I'm not so bad at that.
 		}
 		else
 		{
-			AI_Output(other,self,"DIA_Cord_WannaJoin_15_06");	//Что-о-ожж...
+			AI_Output(other,self,"DIA_Cord_WannaJoin_15_06");	//Weeell...
 		};
-		AI_Output(self,other,"DIA_Cord_WannaJoin_14_07");	//А что насчет двуручного оружия?
+		AI_Output(self,other,"DIA_Cord_WannaJoin_14_07");	//And two-handed weapons, then?
 		if(TeacherCanTrainTalent(NPC_TALENT_2H,TeachCondition_Cord))
 		{
-			AI_Output(other,self,"DIA_Cord_WannaJoin_15_08");	//Я умею обращаться с ним.
+			AI_Output(other,self,"DIA_Cord_WannaJoin_15_08");	//I can handle those.
 		}
 		else
 		{
-			AI_Output(other,self,"DIA_Cord_WannaJoin_15_09");	//И скоро я стану еще лучше!
+			AI_Output(other,self,"DIA_Cord_WannaJoin_15_09");	//I'm surely going to get better!
 		};
 	};
 	if(TeacherCanTrainTalent(NPC_TALENT_1H,TeachCondition_Cord) || TeacherCanTrainTalent(NPC_TALENT_2H,TeachCondition_Cord) || (DIA_Cord_Teacher_permanent == TRUE))
 	{
 		DIA_Cord_Approve();
-		AI_Output(self,other,"DIA_Cord_WannaJoin_14_11");	//Если тебе еще что-то нужно знать, ты можешь спросить у меня.
+		AI_Output(self,other,"DIA_Cord_WannaJoin_14_11");	//Whatever else you need to know, you can learn from me.
 		Cord_Approved = TRUE;
 		Cord_Voted = TRUE;
 		B_GivePlayerXP(XP_Cord_Voted);
@@ -156,19 +156,19 @@ func void DIA_Cord_WannaJoin_Info()
 			Log_CreateTopic(TOPIC_SLDRespekt,LOG_MISSION);
 			Log_SetTopicStatus(TOPIC_SLDRespekt,LOG_RUNNING);
 		};
-		B_LogEntry(TOPIC_SLDRespekt,"Голос Корда у меня в кармане.");
+		B_LogEntry(TOPIC_SLDRespekt,"Cord's vote is in the bag.");
 	}
 	else
 	{
-		AI_Output(self,other,"DIA_Cord_WannaJoin_14_12");	//Другими словами: ты зеленый новичок!
-		AI_Output(self,other,"DIA_Cord_WannaJoin_14_13");	//Мы, наемники, должны быть уверены, что можем всецело положиться на наших товарищей. От этого зависит наша жизнь.
+		AI_Output(self,other,"DIA_Cord_WannaJoin_14_12");	//In other words: you're a bloody greenhorn!
+		AI_Output(self,other,"DIA_Cord_WannaJoin_14_13");	//Each mercenary needs to be able to rely on his comrades. All our lives depend on that.
 		SCKnowsSLDVotes = TRUE;
 		B_Cord_BeBetter();
 		if(DIA_Cord_WannaJoin_Once == FALSE)
 		{
 			Log_CreateTopic(TOPIC_CordProve,LOG_MISSION);
 			Log_SetTopicStatus(TOPIC_CordProve,LOG_RUNNING);
-			B_LogEntry(TOPIC_CordProve,"Корд проголосует за меня, когда я научусь сражаться лучше.");
+			B_LogEntry(TOPIC_CordProve,"Cord will give me his vote once I've learned to fight better.");
 			DIA_Cord_WannaJoin_Once = TRUE;
 		};
 	};
@@ -181,7 +181,7 @@ instance DIA_Addon_Cord_YouAreRanger(C_Info)
 	nr = 2;
 	condition = DIA_Addon_Cord_YouAreRanger_Condition;
 	information = DIA_Addon_Cord_YouAreRanger_Info;
-	description = "Говорят, ты принадлежишь к Кольцу Воды?";
+	description = "I've heard that you belong to the 'Ring of Water'.";
 };
 
 
@@ -203,45 +203,45 @@ func int DIA_Addon_Cord_YouAreRanger_Condition()
 
 func void DIA_Addon_Cord_YouAreRanger_Info()
 {
-	AI_Output(other,self,"DIA_Addon_Cord_YouAreRanger_15_00");	//Говорят, ты принадлежишь к Кольцу Воды?
+	AI_Output(other,self,"DIA_Addon_Cord_YouAreRanger_15_00");	//I've heard that you belong to the 'Ring of Water'.
 	if(MIS_Addon_Lares_ComeToRangerMeeting != LOG_SUCCESS)
 	{
-		AI_Output(self,other,"DIA_Addon_Cord_YouAreRanger_14_01");	//Что за крыса не смогла удержать на замке свой болтливый рот?
+		AI_Output(self,other,"DIA_Addon_Cord_YouAreRanger_14_01");	//What rat has not been able to keep his big trap shut?
 		if(SC_KnowsCordAsRangerFromLee == TRUE)
 		{
-			AI_Output(other,self,"DIA_Addon_Cord_YouAreRanger_15_02");	//Мне сказал Ли.
+			AI_Output(other,self,"DIA_Addon_Cord_YouAreRanger_15_02");	//Lee told me about it.
 		};
 		if(RangerHelp_gildeSLD == TRUE)
 		{
-			AI_Output(other,self,"DIA_Addon_Cord_YouAreRanger_15_03");	//Ларес сказал, что ты поможешь мне, если я скажу, что он взял меня под свое крыло.
+			AI_Output(other,self,"DIA_Addon_Cord_YouAreRanger_15_03");	//Lares said you could help me if I told you that I 'reside beneath his wing'.
 		};
 	};
-	AI_Output(self,other,"DIA_Addon_Cord_YouAreRanger_14_04");	//(вздыхает) Похоже, что теперь мне придется возиться с тобой, так?
-	AI_Output(self,other,"DIA_Addon_Cord_Add_14_01");	//Ну хорошо, что тебе нужно?
+	AI_Output(self,other,"DIA_Addon_Cord_YouAreRanger_14_04");	//(sigh) Look's like I've got to deal with you now, doesn't it?
+	AI_Output(self,other,"DIA_Addon_Cord_Add_14_01");	//All right, so what do you need?
 	if(MIS_Addon_Lares_ComeToRangerMeeting != LOG_SUCCESS)
 	{
-		AI_Output(self,other,"DIA_Addon_Cord_YouAreRanger_14_06");	//И хорошо подумай над тем, что ты мне скажешь. Потому что, если мне не понравится то, что я услышу, я с тебя кожу сдеру.
+		AI_Output(self,other,"DIA_Addon_Cord_YouAreRanger_14_06");	//And be damn careful about what you tell me now. For if I don't like what I hear, I might just skin you alive.
 	};
 	Info_ClearChoices(DIA_Addon_Cord_YouAreRanger);
-	Info_AddChoice(DIA_Addon_Cord_YouAreRanger,"На самом деле мне ничего не нужно. Я и сам справлюсь.",DIA_Addon_Cord_YouAreRanger_nix);
-	Info_AddChoice(DIA_Addon_Cord_YouAreRanger,"Мне нужна твоя броня.",DIA_Addon_Cord_YouAreRanger_ruestung);
-	Info_AddChoice(DIA_Addon_Cord_YouAreRanger,"Мне нужно твое оружие!",DIA_Addon_Cord_YouAreRanger_waffe);
+	Info_AddChoice(DIA_Addon_Cord_YouAreRanger,"I don't really need anything. I'll get along by myself.",DIA_Addon_Cord_YouAreRanger_nix);
+	Info_AddChoice(DIA_Addon_Cord_YouAreRanger,"I want your armor.",DIA_Addon_Cord_YouAreRanger_ruestung);
+	Info_AddChoice(DIA_Addon_Cord_YouAreRanger,"I want your weapon!",DIA_Addon_Cord_YouAreRanger_waffe);
 	if((Cord_Approved == FALSE) && (Cord_RangerHelp_Fight == FALSE))
 	{
-		Info_AddChoice(DIA_Addon_Cord_YouAreRanger,"Научи меня сражаться.",DIA_Addon_Cord_YouAreRanger_kampf);
+		Info_AddChoice(DIA_Addon_Cord_YouAreRanger,"Teach me how to fight.",DIA_Addon_Cord_YouAreRanger_kampf);
 	};
 	if(other.guild == GIL_NONE)
 	{
 		if((SCKnowsSLDVotes == TRUE) && (Cord_Voted == FALSE))
 		{
-			Info_AddChoice(DIA_Addon_Cord_YouAreRanger,"Ты проголосуешь за меня?",DIA_Addon_Cord_YouAreRanger_vote);
+			Info_AddChoice(DIA_Addon_Cord_YouAreRanger,"Will you vote for me?",DIA_Addon_Cord_YouAreRanger_vote);
 		};
-		Info_AddChoice(DIA_Addon_Cord_YouAreRanger,"Уходи отсюда. Я хочу занять твое место на этой ферме.",DIA_Addon_Cord_YouAreRanger_weg);
-		Info_AddChoice(DIA_Addon_Cord_YouAreRanger,"Ты бы мог помочь мне стать наемником.",DIA_Addon_Cord_YouAreRanger_SLDAufnahme);
+		Info_AddChoice(DIA_Addon_Cord_YouAreRanger,"Clear out. I want to take your place on this farm.",DIA_Addon_Cord_YouAreRanger_weg);
+		Info_AddChoice(DIA_Addon_Cord_YouAreRanger,"You could help me join the mercenaries.",DIA_Addon_Cord_YouAreRanger_SLDAufnahme);
 	};
 	if(MIS_Addon_Lares_ComeToRangerMeeting != LOG_SUCCESS)
 	{
-		Info_AddChoice(DIA_Addon_Cord_YouAreRanger,"Заплати мне за молчание.",DIA_Addon_Cord_YouAreRanger_Gold);
+		Info_AddChoice(DIA_Addon_Cord_YouAreRanger,"Pay me for my silence.",DIA_Addon_Cord_YouAreRanger_Gold);
 	};
 };
 
@@ -250,12 +250,12 @@ var int Cord_SC_Dreist;
 
 func void B_DIA_Addon_Cord_YouAreRanger_WARN()
 {
-	AI_Output(self,other,"DIA_Addon_Cord_YouAreRanger_WARN_14_00");	//(угрожающе) И горе тебе, если мне станет известно, что ты распускаешь язык. Предупреждаю первый и единственный раз, понятно?
+	AI_Output(self,other,"DIA_Addon_Cord_YouAreRanger_WARN_14_00");	//(menacing) And woe betide you if I hear that you can't keep your trap shut. And I'm only saying this once, understand?
 };
 
 func void B_DIA_Addon_Cord_YouAreRanger_FRESSE()
 {
-	AI_Output(self,other,"DIA_Addon_Cord_YouAreRanger_FRESSE_14_00");	//(в ярости) Ну хватит! На этот раз ты зашел слишком далеко. Я выбью из тебя дурь.
+	AI_Output(self,other,"DIA_Addon_Cord_YouAreRanger_FRESSE_14_00");	//(furiously) That's it. Now you've gone too far. I'll sweep the yard with you.
 	AI_StopProcessInfos(self);
 	B_Attack(self,other,AR_NONE,1);
 	if(Cord_Voted_Trick == TRUE)
@@ -273,10 +273,10 @@ func void B_DIA_Addon_Cord_YouAreRanger_FRESSE()
 
 func void DIA_Addon_Cord_YouAreRanger_ruestung()
 {
-	AI_Output(other,self,"DIA_Addon_Cord_YouAreRanger_ruestung_15_00");	//Мне нужна твоя броня.
+	AI_Output(other,self,"DIA_Addon_Cord_YouAreRanger_ruestung_15_00");	//I want your armor.
 	if(Cord_SC_Dreist == FALSE)
 	{
-		AI_Output(self,other,"DIA_Addon_Cord_YouAreRanger_ruestung_14_01");	//Повтори это еще раз - и тебе придется собирать свои зубы с земли.
+		AI_Output(self,other,"DIA_Addon_Cord_YouAreRanger_ruestung_14_01");	//Say that again and you get to pick up your teeth from the ground.
 		Cord_SC_Dreist = TRUE;
 	}
 	else
@@ -287,11 +287,11 @@ func void DIA_Addon_Cord_YouAreRanger_ruestung()
 
 func void DIA_Addon_Cord_YouAreRanger_waffe()
 {
-	AI_Output(other,self,"DIA_Addon_Cord_YouAreRanger_Add_15_00");	//Мне нужно твое оружие!
+	AI_Output(other,self,"DIA_Addon_Cord_YouAreRanger_Add_15_00");	//I want your weapon!
 	if(Cord_SC_Dreist == FALSE)
 	{
-		AI_Output(self,other,"DIA_Addon_Cord_Add_14_03");	//(угрожающе) Неужели?
-		AI_Output(self,other,"DIA_Addon_Cord_Add_14_02");	//(мрачно) Тогда попробуй его забрать!
+		AI_Output(self,other,"DIA_Addon_Cord_Add_14_03");	//(menacingly) Do you, now?
+		AI_Output(self,other,"DIA_Addon_Cord_Add_14_02");	//(grimly) Just try and get it!
 		Cord_SC_Dreist = TRUE;
 	}
 	else
@@ -302,10 +302,10 @@ func void DIA_Addon_Cord_YouAreRanger_waffe()
 
 func void DIA_Addon_Cord_YouAreRanger_weg()
 {
-	AI_Output(other,self,"DIA_Addon_Cord_YouAreRanger_weg_15_00");	//Уходи отсюда. Я хочу занять твое место на этой ферме.
+	AI_Output(other,self,"DIA_Addon_Cord_YouAreRanger_weg_15_00");	//Clear out. I want to take your place on this farm.
 	if(Cord_SC_Dreist == FALSE)
 	{
-		AI_Output(self,other,"DIA_Addon_Cord_YouAreRanger_weg_14_01");	//Не шути со мной, малыш, иначе я переломаю тебе все кости.
+		AI_Output(self,other,"DIA_Addon_Cord_YouAreRanger_weg_14_01");	//Don't get cute with me, kid, or I'll break every single bone in your body.
 		Cord_SC_Dreist = TRUE;
 	}
 	else
@@ -318,17 +318,17 @@ var int DIA_Addon_Cord_YouAreRanger_SCGotOffer;
 
 func void DIA_Cord_And()
 {
-	AI_Output(self,other,"DIA_Addon_Cord_TalkedToDexter_14_01");	//И?
+	AI_Output(self,other,"DIA_Addon_Cord_TalkedToDexter_14_01");	//And?
 };
 
 func void DIA_Cord_WhatElse()
 {
-	AI_Output(self,other,"DIA_Addon_Cord_YouAreRanger_kampf_14_01");	//Хорошо. Что еще?
+	AI_Output(self,other,"DIA_Addon_Cord_YouAreRanger_kampf_14_01");	//All right. What else?
 };
 
 func void DIA_Addon_Cord_YouAreRanger_vote()
 {
-	AI_Output(other,self,"DIA_Sentenza_Vote_15_00");	//Ты проголосуешь за меня?
+	AI_Output(other,self,"DIA_Sentenza_Vote_15_00");	//Will you vote for me?
 	if(MIS_Addon_Lares_ComeToRangerMeeting == LOG_SUCCESS)
 	{
 		DIA_Cord_Approve();
@@ -345,45 +345,45 @@ func void DIA_Addon_Cord_YouAreRanger_vote()
 		Log_CreateTopic(TOPIC_SLDRespekt,LOG_MISSION);
 		Log_SetTopicStatus(TOPIC_SLDRespekt,LOG_RUNNING);
 	};
-	B_LogEntry(TOPIC_SLDRespekt,"Голос Корда у меня в кармане.");
+	B_LogEntry(TOPIC_SLDRespekt,"Cord's vote is in the bag.");
 	if(DIA_Addon_Cord_YouAreRanger_SCGotOffer == FALSE)
 	{
-		Info_AddChoice(DIA_Addon_Cord_YouAreRanger,"Это все.",DIA_Addon_Cord_YouAreRanger_reicht);
+		Info_AddChoice(DIA_Addon_Cord_YouAreRanger,"That's all.",DIA_Addon_Cord_YouAreRanger_reicht);
 		DIA_Addon_Cord_YouAreRanger_SCGotOffer = TRUE;
 	};
 };
 
 func void DIA_Addon_Cord_YouAreRanger_kampf()
 {
-	AI_Output(other,self,"DIA_Addon_Cord_YouAreRanger_kampf_15_00");	//Научи меня сражаться.
+	AI_Output(other,self,"DIA_Addon_Cord_YouAreRanger_kampf_15_00");	//Teach me how to fight.
 	DIA_Cord_WhatElse();
 	Cord_RangerHelp_Fight = TRUE;
 	Cord_RangerHelp_Fight_Trick = TRUE;
 	if(DIA_Addon_Cord_YouAreRanger_SCGotOffer == FALSE)
 	{
-		Info_AddChoice(DIA_Addon_Cord_YouAreRanger,"Это все.",DIA_Addon_Cord_YouAreRanger_reicht);
+		Info_AddChoice(DIA_Addon_Cord_YouAreRanger,"That's all.",DIA_Addon_Cord_YouAreRanger_reicht);
 		DIA_Addon_Cord_YouAreRanger_SCGotOffer = TRUE;
 	};
 };
 
 func void DIA_Addon_Cord_YouAreRanger_SLDAufnahme()
 {
-	AI_Output(other,self,"DIA_Addon_Cord_YouAreRanger_SLDAufnahme_15_00");	//Ты бы мог помочь мне стать наемником.
-	AI_Output(self,other,"DIA_Addon_Cord_YouAreRanger_SLDAufnahme_14_01");	//(смеется) Все понятно. Ладно, я попытаюсь. Что еще?
+	AI_Output(other,self,"DIA_Addon_Cord_YouAreRanger_SLDAufnahme_15_00");	//You could help me to be accepted by the mercenaries.
+	AI_Output(self,other,"DIA_Addon_Cord_YouAreRanger_SLDAufnahme_14_01");	//(laughs) I can just see it now. Right. I'll try. What else?
 	Cord_RangerHelp_GetSLD = TRUE;
 	if(DIA_Addon_Cord_YouAreRanger_SCGotOffer == FALSE)
 	{
-		Info_AddChoice(DIA_Addon_Cord_YouAreRanger,"Это все.",DIA_Addon_Cord_YouAreRanger_reicht);
+		Info_AddChoice(DIA_Addon_Cord_YouAreRanger,"That's all.",DIA_Addon_Cord_YouAreRanger_reicht);
 		DIA_Addon_Cord_YouAreRanger_SCGotOffer = TRUE;
 	};
 };
 
 func void DIA_Addon_Cord_YouAreRanger_Gold()
 {
-	AI_Output(other,self,"DIA_Addon_Cord_YouAreRanger_Gold_15_00");	//Заплати мне за молчание.
+	AI_Output(other,self,"DIA_Addon_Cord_YouAreRanger_Gold_15_00");	//Pay me for my silence.
 	if(Cord_SC_Dreist == FALSE)
 	{
-		AI_Output(self,other,"DIA_Addon_Cord_YouAreRanger_Gold_14_01");	//Вот как? Тебе не повезло. Я не тот, кого можно шантажировать, приятель.
+		AI_Output(self,other,"DIA_Addon_Cord_YouAreRanger_Gold_14_01");	//Wouldn't you like that? Too bad for you. I won't be blackmailed, buster.
 		Cord_SC_Dreist = TRUE;
 	}
 	else
@@ -394,8 +394,8 @@ func void DIA_Addon_Cord_YouAreRanger_Gold()
 
 func void DIA_Addon_Cord_YouAreRanger_nix()
 {
-	AI_Output(other,self,"DIA_Addon_Cord_YouAreRanger_nix_15_00");	//На самом деле мне ничего не нужно. Я и сам справлюсь.
-	AI_Output(self,other,"DIA_Addon_Cord_YouAreRanger_nix_14_01");	//Как скажешь.
+	AI_Output(other,self,"DIA_Addon_Cord_YouAreRanger_nix_15_00");	//I don't really need anything. I'll get along by myself.
+	AI_Output(self,other,"DIA_Addon_Cord_YouAreRanger_nix_14_01");	//If that's what you want. You had your chance.
 	B_DIA_Addon_Cord_YouAreRanger_WARN();
 	if(Cord_Voted_Trick == TRUE)
 	{
@@ -413,8 +413,8 @@ func void DIA_Addon_Cord_YouAreRanger_nix()
 
 func void DIA_Addon_Cord_YouAreRanger_reicht()
 {
-	AI_Output(other,self,"DIA_Addon_Cord_YouAreRanger_reicht_15_00");	//Это все.
-	AI_Output(self,other,"DIA_Addon_Cord_YouAreRanger_reicht_14_01");	//Ну, это не сложно.
+	AI_Output(other,self,"DIA_Addon_Cord_YouAreRanger_reicht_15_00");	//That's all.
+	AI_Output(self,other,"DIA_Addon_Cord_YouAreRanger_reicht_14_01");	//That shouldn't be too hard.
 	B_DIA_Addon_Cord_YouAreRanger_WARN();
 	Info_ClearChoices(DIA_Addon_Cord_YouAreRanger);
 };
@@ -424,12 +424,12 @@ var int DIA_Addon_Cord_RangerHelp2GetSLD_NoPerm;
 
 func void B_Cord_RangerHelpObsolete()
 {
-	AI_Output(other,self,"DIA_Addon_Cord_RangerHelpObsolete_15_00");	//Я уже позаботился об этом.
-	AI_Output(self,other,"DIA_Addon_Cord_RangerHelpObsolete_14_01");	//В таком случае, я не смогу тебе помочь.
-	AI_Output(other,self,"DIA_Addon_Cord_RangerHelpObsolete_15_02");	//Что ты имеешь в виду?
-	AI_Output(self,other,"DIA_Addon_Cord_RangerHelpObsolete_14_03");	//Я имею в виду, что не смогу тебе помочь.
-	AI_Output(self,other,"DIA_Addon_Cord_RangerHelpObsolete_14_04");	//Или ты хочешь, чтобы я лично убедил бы каждого наемника в том, что ты можешь к нам присоединиться?
-	AI_Output(self,other,"DIA_Addon_Cord_RangerHelpObsolete_14_05");	//Этим тебе придется заняться самому.
+	AI_Output(other,self,"DIA_Addon_Cord_RangerHelpObsolete_15_00");	//It's already taken care of.
+	AI_Output(self,other,"DIA_Addon_Cord_RangerHelpObsolete_14_01");	//Oh. I guess I can't help you then.
+	AI_Output(other,self,"DIA_Addon_Cord_RangerHelpObsolete_15_02");	//What do you mean by that?
+	AI_Output(self,other,"DIA_Addon_Cord_RangerHelpObsolete_14_03");	//Well, it means that I cannot help you.
+	AI_Output(self,other,"DIA_Addon_Cord_RangerHelpObsolete_14_04");	//Or do you want me to go up against every single mercenary just so that you can join here?
+	AI_Output(self,other,"DIA_Addon_Cord_RangerHelpObsolete_14_05");	//You'll have to do that yourself.
 	DIA_Addon_Cord_RangerHelp2GetSLD_NoPerm = TRUE;
 	TOPIC_End_RangerHelpSLD = TRUE;
 	B_CheckLog();
@@ -437,47 +437,47 @@ func void B_Cord_RangerHelpObsolete()
 
 func void B_Cord_ComeLaterWhenDone()
 {
-	AI_Output(self,other,"DIA_Addon_Cord_ComeLaterWhenDone_14_00");	//Так что вперед. Сделаешь это, и возвращайся ко мне.
+	AI_Output(self,other,"DIA_Addon_Cord_ComeLaterWhenDone_14_00");	//So go ahead, take care of it and then come back here.
 	AI_StopProcessInfos(self);
 };
 
 func void B_Cord_IDoItForYou()
 {
-	AI_Output(self,other,"DIA_Addon_Cord_IDoItForYou_14_00");	//Понятно. Что ж, это просто. Возвращайся завтра, и все будет сделано.
-	AI_Output(self,other,"DIA_Addon_Cord_IDoItForYou_14_01");	//Но за это тебе придется кое-что для меня сделать.
-	AI_Output(other,self,"DIA_Addon_Cord_IDoItForYou_15_02");	//И что же именно?
-	AI_Output(self,other,"DIA_Addon_Cord_IDoItForYou_14_03");	//Недалеко отсюда, в холмах на юго-востоке, расположен небольшой бандитский лагерь.
-	AI_Output(self,other,"DIA_Addon_Cord_IDoItForYou_14_04");	//Если отсюда ты пойдешь на юго-восток, ты вскорости увидишь их башню.
-	AI_Output(self,other,"DIA_Addon_Cord_IDoItForYou_14_05");	//Один из моих людей, Патрик, несколько дней назад отправился туда, чтобы заключить сделку с этими подонками.
-	AI_Output(self,other,"DIA_Addon_Cord_IDoItForYou_14_06");	//Я говорил ему, что это плохая мысль, но этот идиот меня не послушал.
-	AI_Output(self,other,"DIA_Addon_Cord_IDoItForYou_14_07");	//Думаю, они расправились с ним. Но не уверен.
-	AI_Output(self,other,"DIA_Addon_Cord_IDoItForYou_14_08");	//Ты должен выяснить, что с ним случилось.
+	AI_Output(self,other,"DIA_Addon_Cord_IDoItForYou_14_00");	//Ah yes. That's easy. Listen. Come back tomorrow. I'll have taken care of it by then.
+	AI_Output(self,other,"DIA_Addon_Cord_IDoItForYou_14_01");	//But you're going to have to do something for me in return.
+	AI_Output(other,self,"DIA_Addon_Cord_IDoItForYou_15_02");	//And what would that be?
+	AI_Output(self,other,"DIA_Addon_Cord_IDoItForYou_14_03");	//Not far from here, to the south-east, there's a small bandit camp in the mountains.
+	AI_Output(self,other,"DIA_Addon_Cord_IDoItForYou_14_04");	//If you go south-east from here you'll soon see the tower there.
+	AI_Output(self,other,"DIA_Addon_Cord_IDoItForYou_14_05");	//One of my people, Patrick, left several days ago to do business with those varmints.
+	AI_Output(self,other,"DIA_Addon_Cord_IDoItForYou_14_06");	//Well. I told him it was a rotten idea. But that idiot wouldn't listen to me.
+	AI_Output(self,other,"DIA_Addon_Cord_IDoItForYou_14_07");	//I assume they've made short work of him. But I don't know for sure.
+	AI_Output(self,other,"DIA_Addon_Cord_IDoItForYou_14_08");	//You're going to find out for me.
 	if(RangerHelp_gildeSLD == FALSE)
 	{
 		Log_CreateTopic(TOPIC_Addon_RangerHelpSLD,LOG_MISSION);
 		Log_SetTopicStatus(TOPIC_Addon_RangerHelpSLD,LOG_RUNNING);
 	};
-	B_LogEntry(TOPIC_Addon_RangerHelpSLD,"Корд готов решить проблему с испытанием Торлофа. Пропал приятель Корда Патрик. Корд хочет, чтобы я отправился в лагерь бандитов в горах на юго-востоке и выяснил, нет ли там Патрика.");
+	B_LogEntry(TOPIC_Addon_RangerHelpSLD,"Cord is going to take care of Torlof's test. Cord's buddy Patrick has disappeared. He wants me to go to the bandits' small mountain camp to the south-east and find out whether Patrick is there.");
 	DIA_Addon_Cord_RangerHelp2GetSLD_NoPerm = TRUE;
 	Info_ClearChoices(DIA_Addon_Cord_RangerHelp2GetSLD);
-	Info_AddChoice(DIA_Addon_Cord_RangerHelp2GetSLD,"Забудь об этом. Это гораздо сложнее, чем задание Торлофа.",B_Cord_IDoItForYou_mist);
-	Info_AddChoice(DIA_Addon_Cord_RangerHelp2GetSLD,"А почему ты думаешь, что со мной они не расправятся так же, как с Патриком?",B_Cord_IDoItForYou_Dexter);
+	Info_AddChoice(DIA_Addon_Cord_RangerHelp2GetSLD,"Forget it. That's much harder than Torlof's task.",B_Cord_IDoItForYou_mist);
+	Info_AddChoice(DIA_Addon_Cord_RangerHelp2GetSLD,"And what makes you so sure that they won't make short work of ME, too?",B_Cord_IDoItForYou_Dexter);
 };
 
 func void B_Cord_IDoItForYou_mist()
 {
-	AI_Output(other,self,"Dia_Addon_Cord_IDoItForYou_mist_15_00");	//Забудь об этом. Это гораздо сложнее, чем задание Торлофа.
-	AI_Output(self,other,"Dia_Addon_Cord_IDoItForYou_mist_14_01");	//Да нет. Такой маленький и безобидный человек, как ты, не вызовет у них интереса.
-	AI_Output(self,other,"Dia_Addon_Cord_IDoItForYou_mist_14_02");	//А вот мне туда идти нельзя. Эти парни хватаются за оружие при одном виде наемника.
+	AI_Output(other,self,"Dia_Addon_Cord_IDoItForYou_mist_15_00");	//Forget it. That's much harder than Torlof's task.
+	AI_Output(self,other,"Dia_Addon_Cord_IDoItForYou_mist_14_01");	//It doesn't have to be. Such a small, greasy, nondescript fellow like you won't be of much interest to them.
+	AI_Output(self,other,"Dia_Addon_Cord_IDoItForYou_mist_14_02");	//And I can't do it myself. Those boys will get their dander up at the mere sight of a mercenary.
 };
 
 func void B_Cord_IDoItForYou_Dexter()
 {
-	AI_Output(other,self,"Dia_Addon_Cord_IDoItForYou_Dexter_15_00");	//А почему ты думаешь, что со мной они не расправятся так же, как с Патриком?
-	AI_Output(self,other,"Dia_Addon_Cord_IDoItForYou_Dexter_14_01");	//Дело в том, что я знаю имя предводителя бандитов. Его зовут Декстер. Просто скажи им, что ты знаешь этого парня.
-	AI_Output(self,other,"Dia_Addon_Cord_IDoItForYou_Dexter_14_02");	//Это должно лишить их желания свернуть тебе шею.
-	AI_Output(self,other,"Dia_Addon_Cord_IDoItForYou_Dexter_14_03");	//Конечно, это все довольно опасно.
-	AI_Output(self,other,"Dia_Addon_Cord_IDoItForYou_Dexter_14_04");	//Но ты справишься.
+	AI_Output(other,self,"Dia_Addon_Cord_IDoItForYou_Dexter_15_00");	//And what makes you so sure that they won't make short work of ME, too?
+	AI_Output(self,other,"Dia_Addon_Cord_IDoItForYou_Dexter_14_01");	//The fact that I know the name of their leader. It's Dexter. You'll simply claim that you know the guy.
+	AI_Output(self,other,"Dia_Addon_Cord_IDoItForYou_Dexter_14_02");	//His men will think twice then before they wring your neck just for the heck of it.
+	AI_Output(self,other,"Dia_Addon_Cord_IDoItForYou_Dexter_14_03");	//It could still get dangerous, of course.
+	AI_Output(self,other,"Dia_Addon_Cord_IDoItForYou_Dexter_14_04");	//But you can handle that.
 	Log_CreateTopic(TOPIC_Addon_MissingPeople,LOG_MISSION);
 	Log_SetTopicStatus(TOPIC_Addon_MissingPeople,LOG_RUNNING);
 	B_LogEntries(TOPIC_Addon_MissingPeople,"Наемник Корд ищет своего приятеля Патрика.");
@@ -521,7 +521,7 @@ instance DIA_Addon_Cord_RangerHelp2GetSLD(C_Info)
 	condition = DIA_Addon_Cord_RangerHelp2GetSLD_Condition;
 	information = DIA_Addon_Cord_RangerHelp2GetSLD_Info;
 	permanent = TRUE;
-	description = "Помоги мне стать наемником.";
+	description = "Help me become a mercenary.";
 };
 
 
@@ -535,35 +535,35 @@ func int DIA_Addon_Cord_RangerHelp2GetSLD_Condition()
 
 func void DIA_Addon_Cord_RangerHelp2GetSLD_Info()
 {
-	AI_Output(other,self,"DIA_Addon_Cord_RangerHelp2GetSLD_15_00");	//Помоги мне стать наемником.
-	AI_Output(self,other,"DIA_Addon_Cord_RangerHelp2GetSLD_14_01");	//Надо подумать... Хм-м. Если ты хочешь чего-то здесь добиться, тебе нужно поговорить с Торлофом.
-	AI_Output(self,other,"DIA_Addon_Cord_RangerHelp2GetSLD_14_02");	//Ты уже встречался с ним?
+	AI_Output(other,self,"DIA_Addon_Cord_RangerHelp2GetSLD_15_00");	//Help me become a mercenary.
+	AI_Output(self,other,"DIA_Addon_Cord_RangerHelp2GetSLD_14_01");	//Let me think. Mmh. You'll have to get past Torlof if you want to make any progress here.
+	AI_Output(self,other,"DIA_Addon_Cord_RangerHelp2GetSLD_14_02");	//Have you already seen Torlof about it?
 	if(Torlof_Go == FALSE)
 	{
-		AI_Output(other,self,"DIA_Addon_Cord_RangerHelp2GetSLD_15_03");	//Еще нет.
+		AI_Output(other,self,"DIA_Addon_Cord_RangerHelp2GetSLD_15_03");	//Not really.
 		B_Cord_ComeLaterWhenDone();
 	}
 	else
 	{
-		AI_Output(other,self,"DIA_Addon_Cord_RangerHelp2GetSLD_15_04");	//Да. Он рассказал мне об испытании и прочем...
-		AI_Output(self,other,"DIA_Addon_Cord_RangerHelp2GetSLD_14_05");	//Ага. И какое же задание тебе дали?
+		AI_Output(other,self,"DIA_Addon_Cord_RangerHelp2GetSLD_15_04");	//Yes. That's with the test and all.
+		AI_Output(self,other,"DIA_Addon_Cord_RangerHelp2GetSLD_14_05");	//Ah. What test would that be?
 		if(C_Cord_RangerHelpObsolete())
 		{
 			B_Cord_RangerHelpObsolete();
 		}
 		else if(Torlof_Probe == FALSE)
 		{
-			AI_Output(other,self,"DIA_Addon_Cord_RangerHelp2GetSLD_15_06");	//Я пока не получил задание.
+			AI_Output(other,self,"DIA_Addon_Cord_RangerHelp2GetSLD_15_06");	//I haven't accepted it yet.
 			B_Cord_ComeLaterWhenDone();
 		}
 		else if(Torlof_Probe == Probe_Sekob)
 		{
-			AI_Output(other,self,"DIA_Addon_Cord_RangerHelp2GetSLD_15_07");	//Я должен собрать ренту на ферме Секоба.
+			AI_Output(other,self,"DIA_Addon_Cord_RangerHelp2GetSLD_15_07");	//I'm supposed to collect the rent at Sekob's farm.
 			B_Cord_IDoItForYou();
 		}
 		else if(Torlof_Probe == Probe_Bengar)
 		{
-			AI_Output(other,self,"DIA_Addon_Cord_RangerHelp2GetSLD_15_08");	//Я должен избавить Бенгара от солдат ополчения.
+			AI_Output(other,self,"DIA_Addon_Cord_RangerHelp2GetSLD_15_08");	//I'm supposed to drive the militia away from Bengar's farm.
 			B_Cord_IDoItForYou();
 		}
 		else
@@ -580,7 +580,7 @@ instance DIA_Addon_Cord_TalkedToDexter(C_Info)
 	nr = 5;
 	condition = DIA_Addon_Cord_TalkedToDexter_Condition;
 	information = DIA_Addon_Cord_TalkedToDexter_Info;
-	description = "Я встретился с Декстером.";
+	description = "I went to see Dexter.";
 };
 
 
@@ -605,30 +605,30 @@ func int DIA_Addon_Cord_TalkedToDexter_Condition()
 
 func void DIA_Addon_Cord_TalkedToDexter_Info()
 {
-	AI_Output(other,self,"DIA_Addon_Cord_TalkedToDexter_15_00");	//Я встретился с Декстером.
+	AI_Output(other,self,"DIA_Addon_Cord_TalkedToDexter_15_00");	//I went to see Dexter.
 	DIA_Cord_And();
 	if(Npc_IsDead(Dexter))
 	{
-		AI_Output(other,self,"DIA_Addon_Cord_TalkedToDexter_15_02");	//Он мертв.
+		AI_Output(other,self,"DIA_Addon_Cord_TalkedToDexter_15_02");	//Dexter is dead.
 	};
-	AI_Output(other,self,"DIA_Addon_Cord_TalkedToDexter_15_03");	//Я не нашел следов твоего друга Патрика.
+	AI_Output(other,self,"DIA_Addon_Cord_TalkedToDexter_15_03");	//There was no trace up there of your buddy Patrick.
 	if(Dexter_KnowsPatrick == TRUE)
 	{
-		AI_Output(other,self,"DIA_Addon_Cord_TalkedToDexter_15_04");	//Декстер его вспомнил, но сказал, что последний раз его видел очень давно.
-		AI_Output(self,other,"DIA_Addon_Cord_TalkedToDexter_14_05");	//Ты уверен, что Декстер не лгал?
-		AI_Output(other,self,"DIA_Addon_Cord_TalkedToDexter_15_06");	//Не уверен. Но это все, что я могу тебе сказать.
+		AI_Output(other,self,"DIA_Addon_Cord_TalkedToDexter_15_04");	//Dexter remembered him, but he said it had been ages since he'd seen him.
+		AI_Output(self,other,"DIA_Addon_Cord_TalkedToDexter_14_05");	//And you're sure that Dexter didn't lie to you?
+		AI_Output(other,self,"DIA_Addon_Cord_TalkedToDexter_15_06");	//No, I'm not. But this is all I can tell you.
 	};
 	if((MissingPeopleReturnedHome == FALSE) || (Patrick_DiedInADW == TRUE))
 	{
-		AI_Output(self,other,"DIA_Addon_Cord_TalkedToDexter_14_07");	//Не понимаю... Не мог же Патрик просто так взять и исчезнуть.
+		AI_Output(self,other,"DIA_Addon_Cord_TalkedToDexter_14_07");	//I don't get it. He seems to have vanished off the face of the earth.
 	};
-	AI_Output(self,other,"DIA_Addon_Cord_TalkedToDexter_14_08");	//Что ж, ты выполнил условия сделки...
+	AI_Output(self,other,"DIA_Addon_Cord_TalkedToDexter_14_08");	//Well, you've kept your side of the bargain...
 	MIS_Addon_Cord_Look4Patrick = LOG_SUCCESS;
 	TOPIC_End_RangerHelpSLD = TRUE;
 	if((other.guild == GIL_NONE) && (Torlof_ProbeBestanden == FALSE))
 	{
-		AI_Output(other,self,"DIA_Addon_Cord_TalkedToDexter_15_09");	//Что насчет задания Торлофа?
-		AI_Output(self,other,"DIA_Addon_Cord_TalkedToDexter_14_10");	//Не беспокойся, я обо всем позаботился. Твое задание выполнено, и ты прошел испытание. Можешь поговорить с Торлофом.
+		AI_Output(other,self,"DIA_Addon_Cord_TalkedToDexter_15_09");	//What about Torlof's test, now?
+		AI_Output(self,other,"DIA_Addon_Cord_TalkedToDexter_14_10");	//Don't worry, you can go back to Torlof. Your task is fulfilled, and you've passed the test. I told you I would take care of it.
 	};
 	Cord_RangerHelp_TorlofsProbe = TRUE;
 	if(Torlof_Probe == Probe_Sekob)
@@ -662,7 +662,7 @@ instance DIA_Cord_ReturnPatrick(C_Info)
 	nr = 8;
 	condition = DIA_Cord_ReturnPatrick_Condition;
 	information = DIA_Cord_ReturnPatrick_Info;
-	description = "Патрик вернулся.";
+	description = "Patrick is back.";
 };
 
 
@@ -682,15 +682,15 @@ func int DIA_Cord_ReturnPatrick_Condition()
 
 func void DIA_Cord_ReturnPatrick_Info()
 {
-	AI_Output(other,self,"DIA_Addon_Cord_ReturnPatrick_15_00");	//Патрик вернулся.
-	AI_Output(self,other,"DIA_Addon_Cord_ReturnPatrick_14_01");	//Отлично! Я уже почти потерял надежду. Ты...
-	AI_Output(other,self,"DIA_Addon_Cord_ReturnPatrick_15_02");	//У меня есть одна просьба.
-	AI_Output(self,other,"DIA_Addon_Cord_ReturnPatrick_14_03");	//Да?
-	AI_Output(other,self,"DIA_Addon_Cord_ReturnPatrick_15_04");	//Давай обойдемся без благодарностей.
-	AI_Output(self,other,"DIA_Addon_Cord_ReturnPatrick_14_05");	//Но я не собирался тебя благодарить.
-	AI_Output(other,self,"DIA_Addon_Cord_ReturnPatrick_15_06");	//Что?..
-	AI_Output(self,other,"DIA_Addon_Cord_ReturnPatrick_14_07");	//(усмехается) Я собирался сказать тебе, что ты нахальный и скользкий малый.
-	AI_Output(self,other,"DIA_Addon_Cord_ReturnPatrick_14_09");	//(усмехается) Продолжай в том же духе!
+	AI_Output(other,self,"DIA_Addon_Cord_ReturnPatrick_15_00");	//Patrick is back.
+	AI_Output(self,other,"DIA_Addon_Cord_ReturnPatrick_14_01");	//Yeah, man. I had almost given up hope. You ...
+	AI_Output(other,self,"DIA_Addon_Cord_ReturnPatrick_15_02");	//Hey, do me a favor.
+	AI_Output(self,other,"DIA_Addon_Cord_ReturnPatrick_14_03");	//Yes?
+	AI_Output(other,self,"DIA_Addon_Cord_ReturnPatrick_15_04");	//Spare us both your speech of thanks.
+	AI_Output(self,other,"DIA_Addon_Cord_ReturnPatrick_14_05");	//I wasn't going to thank you at all.
+	AI_Output(other,self,"DIA_Addon_Cord_ReturnPatrick_15_06");	//But ... ?
+	AI_Output(self,other,"DIA_Addon_Cord_ReturnPatrick_14_07");	//(grins) I was just going to tell you that you're a damned cheeky devil.
+	AI_Output(self,other,"DIA_Addon_Cord_ReturnPatrick_14_09");	//(grins) Stay cool!
 	B_GivePlayerXP(XP_Ambient);
 	AI_StopProcessInfos(self);
 };
@@ -702,7 +702,7 @@ instance DIA_Cord_ExplainSkills(C_Info)
 	nr = 1;
 	condition = DIA_Cord_ExplainSkills_Condition;
 	information = DIA_Cord_ExplainSkills_Info;
-	description = "Что я должен изучить сначала: обращение с одноручным или двуручным оружием?";
+	description = "What should I learn first, one-handed or two-handed combat?";
 };
 
 
@@ -716,14 +716,14 @@ func int DIA_Cord_ExplainSkills_Condition()
 
 func void DIA_Cord_ExplainSkills_Info()
 {
-	AI_Output(other,self,"DIA_Cord_ExplainSkills_15_00");	//Что я должен изучить сначала: обращение с одноручным или двуручным оружием?
-	AI_Output(self,other,"DIA_Cord_ExplainSkills_14_01");	//Эти два вида оружия весьма похожи друг на друга.
-	AI_Output(self,other,"DIA_Cord_ExplainSkills_14_02");	//Когда ты достигнешь следующего уровня в одном из них, ты автоматически повышаешь и уровень владения другим.
-	AI_Output(self,other,"DIA_Cord_ExplainSkills_14_03");	//Если, например, ты хорошо владеешь одноручным мечом, но все еще новичок в том, что касается двуручного...
-	AI_Output(self,other,"DIA_Cord_ExplainSkills_14_04");	//... навык владения двуручным оружием также повысится, когда ты будешь тренировать одноручное.
-	AI_Output(self,other,"DIA_Cord_ExplainSkills_14_05");	//Если ты тренируешься только с одним типом оружия, ты найдешь процесс обучения более изматывающим.
-	AI_Output(self,other,"DIA_Cord_ExplainSkills_14_06");	//Если же ты всегда тренируешь оба вида оружия, ты достигнешь того же результата, затратив меньше усилий.
-	AI_Output(self,other,"DIA_Cord_ExplainSkills_14_07");	//И еще, результат все равно будет одним и тем же - так что тебе выбирать.
+	AI_Output(other,self,"DIA_Cord_ExplainSkills_15_00");	//What should I learn first, one-handed or two-handed combat?
+	AI_Output(self,other,"DIA_Cord_ExplainSkills_14_01");	//Those two types of arms are rather similar.
+	AI_Output(self,other,"DIA_Cord_ExplainSkills_14_02");	//As soon as you reach the next level with one type of weapon, you automatically learn for the other as well.
+	AI_Output(self,other,"DIA_Cord_ExplainSkills_14_03");	//If, for instance, you are good at fighting with one-handed swords, but still a beginner with two-handed weapons ...
+	AI_Output(self,other,"DIA_Cord_ExplainSkills_14_04");	//... your two-handed skills will go up as well whenever you train with a one-hander.
+	AI_Output(self,other,"DIA_Cord_ExplainSkills_14_05");	//If you train with one type of weapon only, you will find the training more exhausting.
+	AI_Output(self,other,"DIA_Cord_ExplainSkills_14_06");	//If you always train both, you will arrive at the same result with less effort.
+	AI_Output(self,other,"DIA_Cord_ExplainSkills_14_07");	//In the end, the outcome will be the same either way - it's your choice.
 };
 
 
@@ -733,7 +733,7 @@ instance DIA_Cord_ExplainWeapons(C_Info)
 	nr = 2;
 	condition = DIA_Cord_ExplainWeapons_Condition;
 	information = DIA_Cord_ExplainWeapons_Info;
-	description = "Ну, а каковы преимущества одноручного и двуручного оружия?";
+	description = "What are the advantages of one or two-handed weapons?";
 };
 
 
@@ -747,12 +747,12 @@ func int DIA_Cord_ExplainWeapons_Condition()
 
 func void DIA_Cord_ExplainWeapons_Info()
 {
-	AI_Output(other,self,"DIA_Cord_ExplainWeapons_15_00");	//Ну, а каковы преимущества одноручного и двуручного оружия?
-	AI_Output(self,other,"DIA_Cord_ExplainWeapons_14_01");	//Хороший вопрос. Я вижу, что ты размышлял над этим вопросом.
-	AI_Output(self,other,"DIA_Cord_ExplainWeapons_14_02");	//Одноручное оружие быстрее, но оно наносит меньший урон врагам.
-	AI_Output(self,other,"DIA_Cord_ExplainWeapons_14_03");	//Двуручное оружие наносит больший урон, но им не получится размахивать так же быстро, как одноручным.
-	AI_Output(self,other,"DIA_Cord_ExplainWeapons_14_04");	//Также, чтобы владеть двуручным мечом, тебе понадобится больше сил. Это означает необходимость дополнительных тренировок.
-	AI_Output(self,other,"DIA_Cord_ExplainWeapons_14_05");	//Чтобы стать настоящим профессионалом, придется затратить много усилий.
+	AI_Output(other,self,"DIA_Cord_ExplainWeapons_15_00");	//What are the advantages of one-handed or two-handed weapons?
+	AI_Output(self,other,"DIA_Cord_ExplainWeapons_14_01");	//A good question. I see that you have given the subject some thought.
+	AI_Output(self,other,"DIA_Cord_ExplainWeapons_14_02");	//One-handed weapons are faster, but a little weaker.
+	AI_Output(self,other,"DIA_Cord_ExplainWeapons_14_03");	//Two-handers cause more damage, but you cannot strike as fast.
+	AI_Output(self,other,"DIA_Cord_ExplainWeapons_14_04");	//Also, you need more strength to wield a two-hander. This means additional training.
+	AI_Output(self,other,"DIA_Cord_ExplainWeapons_14_05");	//The only way to become really good is to invest a lot of effort.
 };
 
 
@@ -764,12 +764,12 @@ var int Cord_Merke_2h;
 
 func void B_Cord_Zeitverschwendung()
 {
-	AI_Output(self,other,"DIA_Cord_Teach_14_03");	//Я не хочу тратить свое время на новичков.
+	AI_Output(self,other,"DIA_Cord_Teach_14_03");	//I don't waste my time with beginners.
 };
 
 func void DIA_Cord_CantTeach1H()
 {
-	AI_Output(self,other,"DIA_Cord_Teach_14_05");	//Если ты захочешь потренироваться с одноручным оружием, тебе придется найти другого учителя.
+	AI_Output(self,other,"DIA_Cord_Teach_14_05");	//If you need more experience with one-handed arms, go find a different teacher.
 };
 
 func void B_Cord_Teach()
@@ -777,7 +777,7 @@ func void B_Cord_Teach()
 	if(Cord_Teacher == FALSE)
 	{
 		Log_CreateTopic(TOPIC_SoldierTeacher,LOG_NOTE);
-		B_LogEntry(TOPIC_SoldierTeacher,"Корд может обучить меня владению одноручным и двуручным оружием.");
+		B_LogEntry(TOPIC_SoldierTeacher,"Cord can train me in the use of one and two-handed weapons.");
 		Cord_Teacher = TRUE;
 	};
 	Info_ClearChoices(DIA_Cord_Teach);
@@ -836,7 +836,7 @@ instance DIA_Cord_Teach(C_Info)
 	condition = DIA_Cord_Teach_Condition;
 	information = DIA_Cord_Teach_Info;
 	permanent = TRUE;
-	description = "Научи меня сражаться!";
+	description = "Teach me how to fight!";
 };
 
 
@@ -850,7 +850,7 @@ func int DIA_Cord_Teach_Condition()
 
 func void DIA_Cord_Teach_Info()
 {
-	AI_Output(other,self,"DIA_Cord_Teach_15_00");	//Научи меня сражаться!
+	AI_Output(other,self,"DIA_Cord_Teach_15_00");	//Teach me how to fight
 	if((VisibleTalentValue(NPC_TALENT_1H) >= TeachLimit_1H_Cord) && (VisibleTalentValue(NPC_TALENT_2H) >= TeachLimit_2H_Cord))
 	{
 		if((RealTalentValue(NPC_TALENT_1H) >= TeachLimit_1H_Cord) && (RealTalentValue(NPC_TALENT_2H) >= TeachLimit_2H_Cord))
@@ -866,7 +866,7 @@ func void DIA_Cord_Teach_Info()
 	{
 		if(TeacherCanTrainTalent(NPC_TALENT_1H,TeachCondition_Cord) && TeacherCanTrainTalent(NPC_TALENT_2H,TeachCondition_Cord))
 		{
-			AI_Output(self,other,"DIA_Cord_Teach_14_01");	//Я могу обучить тебя владению любым оружием - с чего начнем?
+			AI_Output(self,other,"DIA_Cord_Teach_14_01");	//I can teach you to use any weapon - where shall we start?
 			Cord_Approved = TRUE;
 		}
 		else if((other.guild == GIL_SLD) || (other.guild == GIL_DJG) || (Cord_RangerHelp_Fight == TRUE))
@@ -875,13 +875,13 @@ func void DIA_Cord_Teach_Info()
 		}
 		else if(TeacherCanTrainTalent(NPC_TALENT_1H,TeachCondition_Cord))
 		{
-			AI_Output(self,other,"DIA_Cord_Teach_14_02");	//Я могу обучить тебя владению одноручным мечом. Но ты пока недостаточно хорош, чтобы использовать двуручный меч.
+			AI_Output(self,other,"DIA_Cord_Teach_14_02");	//I can train you to use a one-handed sword. But you're not good enough yet to wield a two-hander.
 			B_Cord_Zeitverschwendung();
 			Cord_Approved = TRUE;
 		}
 		else if(TeacherCanTrainTalent(NPC_TALENT_2H,TeachCondition_Cord))
 		{
-			AI_Output(self,other,"DIA_Cord_Teach_14_04");	//Что касается одноручного оружия, то здесь ты зеленый новичок! Хотя в обращении с двуручным ты не так уж и плох.
+			AI_Output(self,other,"DIA_Cord_Teach_14_04");	//When it comes to one-handers, you're a bloody beginner! But your two-handed skills aren't so bad.
 			DIA_Cord_CantTeach1H();
 			Cord_Approved = TRUE;
 		}
@@ -900,7 +900,7 @@ func void DIA_Cord_Teach_Info()
 	}
 	else
 	{
-		AI_Output(self,other,"DIA_Cord_Teach_14_06");	//Я тренирую только наемников и достойных кандидатов!
+		AI_Output(self,other,"DIA_Cord_Teach_14_06");	//I only train mercenaries, or worthy candidates!
 	};
 };
 
@@ -908,7 +908,7 @@ func void DIA_Cord_Teach_Back()
 {
 	if((Cord_Merke_1h < other.HitChance[NPC_TALENT_1H]) || (Cord_Merke_2h < other.HitChance[NPC_TALENT_2H]))
 	{
-		AI_Output(self,other,"DIA_Cord_Teach_BACK_14_00");	//Ты стал значительно лучше - так держать!
+		AI_Output(self,other,"DIA_Cord_Teach_BACK_14_00");	//You've become better already - keep it up!
 	};
 	Info_ClearChoices(DIA_Cord_Teach);
 };

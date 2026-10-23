@@ -17,7 +17,7 @@ instance DIA_Khaled_Hallo(C_Info)
 	condition = DIA_Khaled_Hallo_Condition;
 	information = DIA_Khaled_Hallo_Info;
 	permanent = TRUE;
-	description = "С тобой все в порядке?";
+	description = "Everything all right with you?";
 };
 
 
@@ -31,12 +31,12 @@ func int DIA_Khaled_Hallo_Condition()
 
 func void DIA_Khaled_Hallo_Info()
 {
-	AI_Output(other,self,"DIA_Khaled_Hallo_15_00");	//С тобой все в порядке?
+	AI_Output(other,self,"DIA_Khaled_Hallo_15_00");	//Everything fine with you?
 	if(Npc_KnowsInfo(other,DIA_Lee_WannaJoin) || Npc_KnowsInfo(other,DIA_Lee_KeinSLD) || (Lee_IsOnBoard == TRUE))
 	{
 		if(Npc_KnowsInfo(other,DIA_Lee_WannaJoin) && (other.guild == GIL_NONE))
 		{
-			AI_Output(self,other,"DIA_Khaled_Hallo_11_01");	//Хм, так ты хочешь присоединиться к нам, да? А у тебя есть хотя бы приличное оружие?
+			AI_Output(self,other,"DIA_Khaled_Hallo_11_01");	//So - you want to join us, then? Do you even have a decent weapon?
 		}
 		else
 		{
@@ -45,13 +45,13 @@ func void DIA_Khaled_Hallo_Info()
 		if(!Npc_KnowsInfo(other,DIA_Bennet_HALLO))
 		{
 			Log_CreateTopic(TOPIC_SoldierTrader,LOG_NOTE);
-			B_LogEntry(TOPIC_SoldierTrader,"Халед - торговец оружием.");
+			B_LogEntry(TOPIC_SoldierTrader,"Khaled is a weapons dealer.");
 		};
 		Khaled_weiter = TRUE;
 	}
 	else
 	{
-		AI_Output(self,other,"DIA_Khaled_Hallo_11_02");	//Если у тебя что-то важное, поговори с Ли. А меня оставь в покое.
+		AI_Output(self,other,"DIA_Khaled_Hallo_11_02");	//If it's something important, go talk to Lee. Otherwise, leave me alone.
 		AI_StopProcessInfos(self);
 	};
 };
@@ -65,7 +65,7 @@ instance DIA_Khaled_TRADE(C_Info)
 	information = DIA_Khaled_TRADE_Info;
 	permanent = TRUE;
 	trade = TRUE;
-	description = "Какое оружие ты можешь предложить мне?";
+	description = "What weapons do you have to offer?";
 };
 
 
@@ -79,8 +79,8 @@ func int DIA_Khaled_TRADE_Condition()
 
 func void DIA_Khaled_TRADE_Info()
 {
-	AI_Output(other,self,"DIA_Khaled_TRADE_15_00");	//Какое оружие ты можешь предложить мне?
-	AI_Output(self,other,"DIA_Khaled_TRADE_11_01");	//Только лучшее. Да ты сам взгляни на него.
+	AI_Output(other,self,"DIA_Khaled_TRADE_15_00");	//What weapons do you have to offer?
+	AI_Output(self,other,"DIA_Khaled_TRADE_11_01");	//Only the best. Just take a look at them.
 	B_GiveTradeInv(self);
 	Trade_IsActive = TRUE;
 };
@@ -93,7 +93,7 @@ instance DIA_Khaled_WannaJoin(C_Info)
 	condition = DIA_Khaled_WannaJoin_Condition;
 	information = DIA_Khaled_WannaJoin_Info;
 	permanent = TRUE;
-	description = "Ты не возражаешь, если я присоединюсь к вам?";
+	description = "Would you mind if I joined you?";
 };
 
 
@@ -107,13 +107,13 @@ func int DIA_Khaled_WannaJoin_Condition()
 
 func void DIA_Khaled_WannaJoin_Info()
 {
-	AI_Output(other,self,"DIA_Khaled_WannaJoin_15_00");	//Ты не возражаешь, если я присоединюсь к вам?
-	AI_Output(self,other,"DIA_Khaled_WannaJoin_11_01");	//Когда ты пройдешь испытание, я проголосую за тебя.
+	AI_Output(other,self,"DIA_Khaled_WannaJoin_15_00");	//Would you mind if I joined you?
+	AI_Output(self,other,"DIA_Khaled_WannaJoin_11_01");	//Once you have passed the test, I shall vote for you.
 	SCKnowsSLDVotes = TRUE;
 	if((MIS_Torlof_HolPachtVonSekob == LOG_SUCCESS) || (MIS_Torlof_BengarMilizKlatschen == LOG_SUCCESS))
 	{
-		AI_Output(other,self,"DIA_Khaled_WannaJoin_15_02");	//Я его уже прошел.
-		AI_Output(self,other,"DIA_Khaled_WannaJoin_11_03");	//Ну, тогда все в порядке.
+		AI_Output(other,self,"DIA_Khaled_WannaJoin_15_02");	//I passed it already.
+		AI_Output(self,other,"DIA_Khaled_WannaJoin_11_03");	//Well, that's all right then.
 	};
 };
 
@@ -124,7 +124,7 @@ instance DIA_Khaled_Woher(C_Info)
 	nr = 3;
 	condition = DIA_Khaled_Woher_Condition;
 	information = DIA_Khaled_Woher_Info;
-	description = "Как ты оказался среди наемников?";
+	description = "How did you end up with the mercenaries?";
 };
 
 
@@ -138,8 +138,8 @@ func int DIA_Khaled_Woher_Condition()
 
 func void DIA_Khaled_Woher_Info()
 {
-	AI_Output(other,self,"DIA_Khaled_Woher_15_00");	//Как ты оказался среди наемников?
-	AI_Output(self,other,"DIA_Khaled_Woher_11_01");	//Я пришел вместе с Сильвио с юга. Мы состояли в армии наемников, которая сражалась с орками.
+	AI_Output(other,self,"DIA_Khaled_Woher_15_00");	//How did you end up with the mercenaries?
+	AI_Output(self,other,"DIA_Khaled_Woher_11_01");	//I came with Sylvio from the south. We belonged to an army of mercenaries which fought against the orcs.
 };
 
 
@@ -149,7 +149,7 @@ instance DIA_Khaled_AboutSylvio(C_Info)
 	nr = 4;
 	condition = DIA_Khaled_AboutSylvio_Condition;
 	information = DIA_Khaled_AboutSylvio_Info;
-	description = "Что ты думаешь о Сильвио?";
+	description = "What's your opinion of Sylvio?";
 };
 
 
@@ -163,8 +163,8 @@ func int DIA_Khaled_AboutSylvio_Condition()
 
 func void DIA_Khaled_AboutSylvio_Info()
 {
-	AI_Output(other,self,"DIA_Khaled_AboutSylvio_15_00");	//Что ты думаешь о Сильвио?
-	AI_Output(self,other,"DIA_Khaled_AboutSylvio_11_01");	//Это опасный тип! И многие наемники, что пришли с ним, прислушиваются к его мнению. Тебе лучше не связываться с ним.
+	AI_Output(other,self,"DIA_Khaled_AboutSylvio_15_00");	//What's your opinion of Sylvio?
+	AI_Output(self,other,"DIA_Khaled_AboutSylvio_11_01");	//He's a dangerous fellow! And many of the mercenaries who came with him this far listen to what he says. Better not pick a fight with him.
 };
 
 
@@ -174,7 +174,7 @@ instance DIA_Khaled_AboutLee(C_Info)
 	nr = 5;
 	condition = DIA_Khaled_AboutLee_Condition;
 	information = DIA_Khaled_AboutLee_Info;
-	description = "Что ты думаешь о Ли?";
+	description = "What do you think of Lee?";
 };
 
 
@@ -188,10 +188,10 @@ func int DIA_Khaled_AboutLee_Condition()
 
 func void DIA_Khaled_AboutLee_Info()
 {
-	AI_Output(other,self,"DIA_Khaled_AboutLee_15_00");	//Что ты думаешь о Ли?
-	AI_Output(self,other,"DIA_Khaled_AboutLee_11_01");	//Я думаю, единственное, что по-настоящему интересует Ли - как убраться с этого острова.
-	AI_Output(self,other,"DIA_Khaled_AboutLee_11_02");	//Он хочет добраться до материка. Похоже, у него там счеты с кем-то...
-	AI_Output(self,other,"DIA_Khaled_AboutLee_11_03");	//Но, как бы то ни было, он значительно лучше справляется со своей работой, чем на это способен Сильвио.
-	AI_Output(self,other,"DIA_Khaled_AboutLee_11_04");	//Кроме того, он хороший лидер. Большую часть времени мы можем делать здесь что хотим.
+	AI_Output(other,self,"DIA_Khaled_AboutLee_15_00");	//What's your opinion of Lee?
+	AI_Output(self,other,"DIA_Khaled_AboutLee_11_01");	//I think that the only thing Lee is really interested in is getting away from this island.
+	AI_Output(self,other,"DIA_Khaled_AboutLee_11_02");	//He wants to go to the mainland. Seems to have a bone to pick with someone there ...
+	AI_Output(self,other,"DIA_Khaled_AboutLee_11_03");	//At any rate, he does a far better job than Sylvio ever could.
+	AI_Output(self,other,"DIA_Khaled_AboutLee_11_04");	//Moreover, he's a good leader. Most of the time we can do whatever we want here.
 };
 

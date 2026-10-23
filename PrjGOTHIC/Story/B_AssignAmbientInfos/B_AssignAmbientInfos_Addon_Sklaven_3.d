@@ -33,15 +33,15 @@ func void DIA_Sklaven_3_STANDARD_Info()
 	random = Hlp_Random(3);
 	if(random == 0)
 	{
-		AI_Output(self,other,"DIA_Addon_Sklaven_3_STANDARD_03_00");	//(испуганно) Что ты хочешь от меня? Уйди прочь!
+		AI_Output(self,other,"DIA_Addon_Sklaven_3_STANDARD_03_00");	//(scared) What do you want from me? Go away!
 	}
 	else if(random == 1)
 	{
-		AI_Output(self,other,"DIA_Addon_Sklaven_3_STANDARD_03_01");	//(нервно) Я ничего не делал! Оставь меня.
+		AI_Output(self,other,"DIA_Addon_Sklaven_3_STANDARD_03_01");	//(nervous) I didn't do anything! Leave me alone.
 	}
 	else
 	{
-		AI_Output(self,other,"DIA_Addon_Sklaven_3_STANDARD_03_02");	//(испуганно) Пожалуйста, не трогай меня!
+		AI_Output(self,other,"DIA_Addon_Sklaven_3_STANDARD_03_02");	//(scared) Please don't hit me!
 	};
 	AI_StopProcessInfos(self);
 };

@@ -19,7 +19,7 @@ instance DIA_Wolf_DI_HALLO(C_Info)
 	condition = DIA_Wolf_DI_HALLO_Condition;
 	information = DIA_Wolf_DI_HALLO_Info;
 	permanent = TRUE;
-	description = "Как дела?";
+	description = "How's it going?";
 };
 
 
@@ -33,16 +33,16 @@ func int DIA_Wolf_DI_HALLO_Condition()
 
 func void DIA_Wolf_DI_HALLO_Info()
 {
-	AI_Output(other,self,"DIA_Wolf_DI_HALLO_15_00");	//Как дела?
+	AI_Output(other,self,"DIA_Wolf_DI_HALLO_15_00");	//How's it going?
 	if((Bennet_IsOnBoard == LOG_SUCCESS) && !Npc_IsDead(Bennet_DI))
 	{
-		AI_Output(self,other,"DIA_Wolf_DI_HALLO_08_01");	//Тебе ОЧЕНЬ нужно было брать с собой Беннета?
-		AI_Output(other,self,"DIA_Wolf_DI_HALLO_15_02");	//В чем проблема?
-		AI_Output(self,other,"DIA_Wolf_DI_HALLO_08_03");	//А, ничего. Все в порядке. Делай, что считаешь нужным.
+		AI_Output(self,other,"DIA_Wolf_DI_HALLO_08_01");	//Did you HAVE to take Bennet along, man?
+		AI_Output(other,self,"DIA_Wolf_DI_HALLO_15_02");	//What's the problem?
+		AI_Output(self,other,"DIA_Wolf_DI_HALLO_08_03");	//Ah, nothing. It's all right. Do your job and then get out of here, okay?
 	}
 	else if(DIA_Wolf_DI_HALLO_OneTime == FALSE)
 	{
-		AI_Output(self,other,"DIA_Wolf_DI_HALLO_08_04");	//Эта кузница не в самом лучшем состоянии, но я думаю, у меня что-нибудь получится.
+		AI_Output(self,other,"DIA_Wolf_DI_HALLO_08_04");	//The smithy isn't the best, but I think I'll give it a try.
 		B_GivePlayerXP(XP_AmbientKap6);
 		DIA_Wolf_DI_HALLO_OneTime = TRUE;
 		AI_StopProcessInfos(self);
@@ -50,8 +50,8 @@ func void DIA_Wolf_DI_HALLO_Info()
 	}
 	else
 	{
-		AI_Output(other,self,"DIA_Wolf_DI_HALLO_15_05");	//Ты можешь изготовить для меня доспехи?
-		AI_Output(self,other,"DIA_Wolf_DI_HALLO_08_06");	//Извини, приятель. Но не с этими инструментами. Придется подождать, пока мы не прибудем на материк.
+		AI_Output(other,self,"DIA_Wolf_DI_HALLO_15_05");	//Could you build me some armor?
+		AI_Output(self,other,"DIA_Wolf_DI_HALLO_08_06");	//Sorry, man. Not with these tools. That'll have to wait until we're on the mainland.
 	};
 };
 
@@ -91,7 +91,7 @@ instance DIA_Wolf_DI_Training(C_Info)
 	condition = DIA_Wolf_DI_Training_Condition;
 	information = DIA_Wolf_DI_Training_Info;
 	permanent = TRUE;
-	description = "Обучи меня стрельбе.";
+	description = "Train me in long-distance combat.";
 };
 
 
@@ -105,10 +105,10 @@ func int DIA_Wolf_DI_Training_Condition()
 
 func void DIA_Wolf_DI_Training_Info()
 {
-	AI_Output(other,self,"DIA_Wolf_DI_Training_15_00");	//Обучи меня стрельбе.
+	AI_Output(other,self,"DIA_Wolf_DI_Training_15_00");	//Train me in long-distance combat.
 	if((VisibleTalentValue(NPC_TALENT_BOW) < TeachLimit_Bow_Wolf) || (VisibleTalentValue(NPC_TALENT_CROSSBOW) < TeachLimit_Crossbow_Wolf))
 	{
-		AI_Output(self,other,"DIA_Wolf_DI_Training_08_01");	//Из чего?
+		AI_Output(self,other,"DIA_Wolf_DI_Training_08_01");	//What kind?
 	};
 	B_BuildLearnDialog_Wolf_DI();
 };
@@ -163,7 +163,7 @@ instance DIA_Wolf_DI_UndeadDragonDead(C_Info)
 	condition = DIA_Wolf_DI_UndeadDragonDead_Condition;
 	information = DIA_Wolf_DI_UndeadDragonDead_Info;
 	permanent = TRUE;
-	description = "Все в порядке?";
+	description = "Everything all right?";
 };
 
 
@@ -177,13 +177,13 @@ func int DIA_Wolf_DI_UndeadDragonDead_Condition()
 
 func void DIA_Wolf_DI_UndeadDragonDead_Info()
 {
-	AI_Output(other,self,"DIA_Wolf_DI_UndeadDragonDead_15_00");	//Все в порядке?
-	AI_Output(self,other,"DIA_Wolf_DI_UndeadDragonDead_08_01");	//Конечно. А у тебя? Нелегко тебе пришлось, да?
+	AI_Output(other,self,"DIA_Wolf_DI_UndeadDragonDead_15_00");	//Everything all right?
+	AI_Output(self,other,"DIA_Wolf_DI_UndeadDragonDead_08_01");	//Sure. And you? It was a tough one, huh?
 	if(DIA_Wolf_DI_UndeadDragonDead_OneTime == FALSE)
 	{
-		AI_Output(other,self,"DIA_Wolf_DI_UndeadDragonDead_15_02");	//Куда ты теперь?
-		AI_Output(self,other,"DIA_Wolf_DI_UndeadDragonDead_08_03");	//Куда угодно, только не назад. Я по горло сыт Хоринисом.
-		AI_Output(self,other,"DIA_Wolf_DI_UndeadDragonDead_08_04");	//Мне все равно, куда плыть. Лишь бы подальше отсюда.
+		AI_Output(other,self,"DIA_Wolf_DI_UndeadDragonDead_15_02");	//Where will you go now?
+		AI_Output(self,other,"DIA_Wolf_DI_UndeadDragonDead_08_03");	//Anywhere but back. I've had a bellyful of Khorinis.
+		AI_Output(self,other,"DIA_Wolf_DI_UndeadDragonDead_08_04");	//It's all the same to me where we sail. As long as it's away from here.
 		DIA_Wolf_DI_UndeadDragonDead_OneTime = TRUE;
 	};
 	AI_StopProcessInfos(self);

@@ -8,11 +8,11 @@ func void B_RosiTradeInfo()
 {
 	if(RosiTradeInfo == FALSE)
 	{
-		AI_Output(self,other,"DIA_Rosi_WASMACHSTDU_17_06");	//Ты хочешь купить какой-нибудь еды или, возможно, что-то для охоты в лесу?
+		AI_Output(self,other,"DIA_Rosi_WASMACHSTDU_17_06");	//Would you like to buy something to eat, or perhaps something for hunting in the forest?
 		if(RosiLocation == LOC_NW_CITY)
 		{
 			Log_CreateTopic(TOPIC_CityTrader,LOG_NOTE);
-			B_LogEntry(TOPIC_CityTrader,"У Рози можно купить различные товары.");
+			B_LogEntry(TOPIC_CityTrader,"Rosi trades various goods.");
 		}
 		else if(RosiLocation == LOC_NW_MONASTERY)
 		{
@@ -22,18 +22,18 @@ func void B_RosiTradeInfo()
 		else if(RosiLocation == LOC_NW_BIGFARM)
 		{
 			Log_CreateTopic(TOPIC_SoldierTrader,LOG_NOTE);
-			B_LogEntry(TOPIC_SoldierTrader,"У Рози можно купить различные товары.");
+			B_LogEntry(TOPIC_SoldierTrader,"Rosi trades various goods.");
 		}
 		else
 		{
 			Log_CreateTopic(TOPIC_OutTrader,LOG_NOTE);
 			if(Rosi_FleeFromSekob_Kap5 == FALSE)
 			{
-				B_LogEntry(TOPIC_OutTrader,"У Рози на ферме Секоба можно купить различные товары.");
+				B_LogEntry(TOPIC_OutTrader,"Rosi trades various goods.");
 			}
 			else
 			{
-				B_LogEntry(TOPIC_OutTrader,"У Рози можно купить различные товары.");
+				B_LogEntry(TOPIC_OutTrader,"Rosi trades various goods.");
 			};
 		};
 		RosiTradeInfo = TRUE;
@@ -42,9 +42,9 @@ func void B_RosiTradeInfo()
 
 func void B_RosiAboutSekob()
 {
-	AI_Output(self,other,"DIA_Rosi_WASMACHSTDU_17_02");	//Он задолжал всем в округе. И еще он ворует продукты из запасов Онара и продает их в городе.
-	AI_Output(self,other,"DIA_Rosi_WASMACHSTDU_17_03");	//Он сколотил целое состояние своими темными делишками.
-	AI_Output(self,other,"DIA_Rosi_WASMACHSTDU_17_04");	//Он заставил наших работников трудиться до полного изнеможения. За это его за глаза называют душегубом.
+	AI_Output(self,other,"DIA_Rosi_WASMACHSTDU_17_02");	//He's in debt everywhere. And so he steals goods from Onar's stocks and sells them in town.
+	AI_Output(self,other,"DIA_Rosi_WASMACHSTDU_17_03");	//By now, he's accumulated a fortune with his underhanded dealings.
+	AI_Output(self,other,"DIA_Rosi_WASMACHSTDU_17_04");	//And he works our field hands until their backs break. His own people call him nothing but slave-driver these days.
 	RosiToldAboutSekob = TRUE;
 };
 
@@ -65,7 +65,7 @@ instance DIA_Rosi_HALLO(C_Info)
 	nr = 3;
 	condition = DIA_Rosi_HALLO_Condition;
 	information = DIA_Rosi_HALLO_Info;
-	description = "У тебя все в порядке?";
+	description = "Everything all right with you?";
 };
 
 
@@ -79,15 +79,15 @@ func int DIA_Rosi_HALLO_Condition()
 
 func void DIA_Rosi_HALLO_Info()
 {
-	AI_Output(other,self,"DIA_Rosi_HALLO_15_00");	//У тебя все в порядке?
-	AI_Output(self,other,"DIA_Rosi_HALLO_17_01");	//Ну, более-менее. Моя спина болит от постоянной тяжелой работы. А что ты делаешь здесь? У нас нечасто бывают гости.
+	AI_Output(other,self,"DIA_Rosi_HALLO_15_00");	//Everything all right with you?
+	AI_Output(self,other,"DIA_Rosi_HALLO_17_01");	//Well, it's so-so. My back hurts from all this hard labor. What are you doing here? I don't get visitors here all that often.
 	if(other.guild != GIL_MIL)
 	{
-		AI_Output(self,other,"DIA_Rosi_HALLO_17_02");	//Обычно приходят либо головорезы с гор, либо эти ужасные солдаты ополчения из города.
+		AI_Output(self,other,"DIA_Rosi_HALLO_17_02");	//Usually, it's either some cutthroats from the mountains, or those horrible militia soldiers from the city.
 		RosiToldAboutMilitia = TRUE;
 		if(other.guild != GIL_NONE)
 		{
-			AI_Output(self,other,"DIA_Rosi_HALLO_17_03");	//Последнее время они наведываются на нашу ферму очень часто. Но ты не похож ни на одного из них.
+			AI_Output(self,other,"DIA_Rosi_HALLO_17_03");	//They've been raiding our farm rather frequently lately. But you don't look like you're one of them, or are you?
 		};
 	};
 };
@@ -99,7 +99,7 @@ instance DIA_Rosi_WASMACHSTDU(C_Info)
 	nr = 4;
 	condition = DIA_Rosi_WASMACHSTDU_Condition;
 	information = DIA_Rosi_WASMACHSTDU_Info;
-	description = "Что ты делаешь здесь?";
+	description = "What are you doing here?";
 };
 
 
@@ -113,12 +113,12 @@ func int DIA_Rosi_WASMACHSTDU_Condition()
 
 func void DIA_Rosi_WASMACHSTDU_Info()
 {
-	AI_Output(other,self,"DIA_Rosi_WASMACHSTDU_15_00");	//Что ты делаешь здесь?
+	AI_Output(other,self,"DIA_Rosi_WASMACHSTDU_15_00");	//What are you doing here?
 	if(!Npc_IsDead(Sekob))
 	{
-		AI_Output(self,other,"DIA_Rosi_WASMACHSTDU_17_01");	//Я задаю себе этот вопрос уже несколько лет. Секоб, мой муж, умудрился перессориться со всеми соседями.
+		AI_Output(self,other,"DIA_Rosi_WASMACHSTDU_17_01");	//I've been asking myself that for several years. Sekob, my husband, has fallen out with everyone in the area by now.
 		B_RosiAboutSekob();
-		AI_Output(self,other,"DIA_Rosi_WASMACHSTDU_17_05");	//Мне не очень приятно называть себя женой Секоба, поверь мне. Иногда мне даже хочется, чтобы Барьер все еще стоял на месте.
+		AI_Output(self,other,"DIA_Rosi_WASMACHSTDU_17_05");	//I'm not particularly proud to call myself the wife of Sekob, believe me. Sometimes I wish the Barrier were still in place.
 		RosiToldAboutBarrier = TRUE;
 	};
 	B_RosiTradeInfo();
@@ -133,7 +133,7 @@ instance DIA_Rosi_WAREZ(C_Info)
 	information = DIA_Rosi_WAREZ_Info;
 	permanent = TRUE;
 	trade = TRUE;
-	description = "Что ты можешь предложить мне?";
+	description = "What can you offer me?";
 };
 
 
@@ -147,9 +147,9 @@ func int DIA_Rosi_WAREZ_Condition()
 
 func void DIA_Rosi_WAREZ_Info()
 {
-	AI_Output(other,self,"DIA_Rosi_WAREZ_15_00");	//Что ты можешь предложить мне?
+	AI_Output(other,self,"DIA_Rosi_WAREZ_15_00");	//What can you offer me?
 	B_RosiTradeInfo();
-	AI_Output(self,other,"DIA_Rosi_WAREZ_17_01");	//Выбирай.
+	AI_Output(self,other,"DIA_Rosi_WAREZ_17_01");	//What do you want?
 	if(MIS_Serpentes_MinenAnteil_KDF == LOG_RUNNING)
 	{
 		RosiMinenAnteil = TRUE;
@@ -165,7 +165,7 @@ instance DIA_Rosi_BARRIERE(C_Info)
 	nr = 6;
 	condition = DIA_Rosi_BARRIERE_Condition;
 	information = DIA_Rosi_BARRIERE_Info;
-	description = "Барьер?";
+	description = "Barrier?";
 };
 
 
@@ -179,9 +179,9 @@ func int DIA_Rosi_BARRIERE_Condition()
 
 func void DIA_Rosi_BARRIERE_Info()
 {
-	AI_Output(other,self,"DIA_Rosi_BARRIERE_15_00");	//Барьер?
-	AI_Output(self,other,"DIA_Rosi_BARRIERE_17_01");	//Ну, купол, который закрывал старую Долину Рудников.
-	AI_Output(self,other,"DIA_Rosi_BARRIERE_17_02");	//Многих фермеров или простых работников, совершивших преступление, тогда просто бросали туда, и они никогда не возвращались назад.
+	AI_Output(other,self,"DIA_Rosi_BARRIERE_15_00");	//Barrier?
+	AI_Output(self,other,"DIA_Rosi_BARRIERE_17_01");	//Well, the dome that used to enclose the old Valley of Mines.
+	AI_Output(self,other,"DIA_Rosi_BARRIERE_17_02");	//Many of the farmers and workers who committed a crime back then were simply tossed in there, and they never came back.
 };
 
 
@@ -191,7 +191,7 @@ instance DIA_Rosi_DuInBarriere(C_Info)
 	nr = 10;
 	condition = DIA_Rosi_DuInBarriere_Condition;
 	information = DIA_Rosi_DuInBarriere_Info;
-	description = "Ты когда-нибудь была за Барьером?";
+	description = "Have you ever been at the Barrier?";
 };
 
 
@@ -205,8 +205,8 @@ func int DIA_Rosi_DuInBarriere_Condition()
 
 func void DIA_Rosi_DuInBarriere_Info()
 {
-	AI_Output(other,self,"DIA_Rosi_DuInBarriere_15_00");	//Ты когда-нибудь была за Барьером?
-	AI_Output(self,other,"DIA_Rosi_DuInBarriere_17_01");	//Нет. Мы только слышали о нем. Бенгар, фермер с высокогорных пастбищ, наверняка сможет рассказать тебе о нем больше.
+	AI_Output(other,self,"DIA_Rosi_DuInBarriere_15_00");	//Have you ever been at the Barrier?
+	AI_Output(self,other,"DIA_Rosi_DuInBarriere_17_01");	//No. We only heard about it. Bengar, the farmer on the high pastures, can surely tell you more about that.
 };
 
 
@@ -216,7 +216,7 @@ instance DIA_Rosi_BENGAR(C_Info)
 	nr = 11;
 	condition = DIA_Rosi_BENGAR_Condition;
 	information = DIA_Rosi_BENGAR_Info;
-	description = "Как мне попасть на ферму Бенгара?";
+	description = "How can I get to Bengar's farm?";
 };
 
 
@@ -231,11 +231,11 @@ func int DIA_Rosi_BENGAR_Condition()
 func void DIA_Rosi_BENGAR_Info()
 {
 	DIA_Common_WhereBengarsFarm();
-	AI_Output(self,other,"DIA_Rosi_DuInBarriere_17_02");	//Его ферма находится очень близко от прохода, ведущего в Долину Рудников.
+	AI_Output(self,other,"DIA_Rosi_DuInBarriere_17_02");	//His farm is quite close to the pass which leads to the Valley of Mines.
 	if((BalthasarMovedToBengar == FALSE) && !Npc_IsDead(Balthasar))
 	{
-		AI_Output(self,other,"DIA_Rosi_BENGAR_17_01");	//Спроси Бальтазара. Это наш пастух. Иногда он водит своих овец на пастбища Бенгара.
-		AI_Output(self,other,"DIA_Rosi_BENGAR_17_02");	//Он расскажет тебе, как добраться туда.
+		AI_Output(self,other,"DIA_Rosi_BENGAR_17_01");	//Go ask Balthasar. He's our shepherd. He sometimes leads his animals to graze on Bengar's pastures up there.
+		AI_Output(self,other,"DIA_Rosi_BENGAR_17_02");	//He'll be able to tell you how to get there.
 	};
 };
 
@@ -246,7 +246,7 @@ instance DIA_Rosi_Miliz(C_Info)
 	nr = 7;
 	condition = DIA_Rosi_Miliz_Condition;
 	information = DIA_Rosi_Miliz_Info;
-	description = "А почему ополчение нападает на ваши фермы?";
+	description = "Why do the militia attack you on your farms here?";
 };
 
 
@@ -260,16 +260,16 @@ func int DIA_Rosi_Miliz_Condition()
 
 func void DIA_Rosi_Miliz_Info()
 {
-	AI_Output(other,self,"DIA_Rosi_Miliz_15_00");	//А почему ополчение нападает на ваши фермы?
+	AI_Output(other,self,"DIA_Rosi_Miliz_15_00");	//Why do the militia attack you on your farms here?
 	if(other.guild != GIL_MIL)
 	{
-		AI_Output(self,other,"DIA_Rosi_Miliz_17_01");	//Потому что здесь никого нет, кто не позволит им просто грабить наши фермы, вместо того, чтобы покупать наши продукты.
-		AI_Output(self,other,"DIA_Rosi_Miliz_17_02");	//Король далеко, а нам остается только работать на Онара, надеясь, что он пришлет помощь, когда она действительно будет нам необходима.
+		AI_Output(self,other,"DIA_Rosi_Miliz_17_01");	//Because there's nobody there to prevent them from simply plundering our farms instead of buying our goods.
+		AI_Output(self,other,"DIA_Rosi_Miliz_17_02");	//The king is far away, and we just have to put up with working for Onar and hoping that Onar will send help when we really need it.
 		RosiToldAboutOnar = TRUE;
 	}
 	else
 	{
-		AI_Output(self,other,"DIA_Rosi_Miliz_17_02_add");	//Король далеко...
+		AI_Output(self,other,"DIA_Rosi_Miliz_17_02_add");	//The king is far away...
 	};
 };
 
@@ -280,7 +280,7 @@ instance DIA_Rosi_ONAR(C_Info)
 	nr = 8;
 	condition = DIA_Rosi_ONAR_Condition;
 	information = DIA_Rosi_ONAR_Info;
-	description = "А на что похожа помощь Онара?";
+	description = "What does Onar's help look like?";
 };
 
 
@@ -294,16 +294,16 @@ func int DIA_Rosi_ONAR_Condition()
 
 func void DIA_Rosi_ONAR_Info()
 {
-	AI_Output(other,self,"DIA_Rosi_ONAR_15_00");	//А на что похожа помощь Онара?
-	AI_Output(self,other,"DIA_Rosi_ONAR_17_01");	//Иногда мы заранее узнаем, что ополчение планирует нанести нам визит.
+	AI_Output(other,self,"DIA_Rosi_ONAR_15_00");	//What does Onar's help look like?
+	AI_Output(self,other,"DIA_Rosi_ONAR_17_01");	//Sometimes we receive warning in advance when some militiamen are planning to pay us a visit on their own account to rob us.
 	if(other.guild != GIL_MIL)
 	{
-		AI_Output(self,other,"DIA_Rosi_ONAR_17_02");	//Тогда мы посылаем кого-нибудь к лендлорду с просьбой о помощи.
-		AI_Output(self,other,"DIA_Rosi_ONAR_17_03");	//И затем, обычно вскоре, появляются наемники, которым он платит, чтобы те пришли сюда и прогнали ополчение.
+		AI_Output(self,other,"DIA_Rosi_ONAR_17_02");	//Then we send somebody to the old landowner to ask him for help.
+		AI_Output(self,other,"DIA_Rosi_ONAR_17_03");	//And then, usually, it doesn't take long for the mercenaries he pays to come here and chase off the militia.
 	};
 	if((other.guild != GIL_SLD) && (other.guild != GIL_DJG))
 	{
-		AI_Output(self,other,"DIA_Rosi_ONAR_17_04");	//Но, откровенно говоря, наемники не многим лучше ополчения.
+		AI_Output(self,other,"DIA_Rosi_ONAR_17_04");	//But, when all is said and done, the mercenaries aren't much better.
 	};
 };
 
@@ -315,7 +315,7 @@ instance DIA_Rosi_PERMKAP1(C_Info)
 	condition = DIA_Rosi_PERMKAP1_Condition;
 	information = DIA_Rosi_PERMKAP1_Info;
 	permanent = TRUE;
-	description = "Выше нос.";
+	description = "Keep your chin up.";
 };
 
 
@@ -329,14 +329,14 @@ func int DIA_Rosi_PERMKAP1_Condition()
 
 func void DIA_Rosi_PERMKAP1_Info()
 {
-	AI_Output(other,self,"DIA_Rosi_PERMKAP1_15_00");	//Выше нос.
+	AI_Output(other,self,"DIA_Rosi_PERMKAP1_15_00");	//Keep your chin up.
 	if(MIS_BringRosiBackToSekob == LOG_SUCCESS)
 	{
-		AI_Output(self,other,"DIA_Rosi_PERMKAP1_17_01");	//Проваливай!
+		AI_Output(self,other,"DIA_Rosi_PERMKAP1_17_01");	//Go jump in the lake.
 	}
 	else
 	{
-		AI_Output(self,other,"DIA_Rosi_PERMKAP1_17_02");	//Береги себя.
+		AI_Output(self,other,"DIA_Rosi_PERMKAP1_17_02");	//Take care of yourself and don't let them get to you.
 	};
 	AI_StopProcessInfos(self);
 };
@@ -348,7 +348,7 @@ instance DIA_Rosi_FLEEFROMSEKOB(C_Info)
 	nr = 50;
 	condition = DIA_Rosi_FLEEFROMSEKOB_Condition;
 	information = DIA_Rosi_FLEEFROMSEKOB_Info;
-	description = "Что ты делаешь здесь, в глуши?";
+	description = "What are you doing here in the wilderness?";
 };
 
 
@@ -362,15 +362,15 @@ func int DIA_Rosi_FLEEFROMSEKOB_Condition()
 
 func void DIA_Rosi_FLEEFROMSEKOB_Info()
 {
-	AI_Output(other,self,"DIA_Rosi_FLEEFROMSEKOB_15_00");	//Что ты делаешь здесь, в глуши?
-	AI_Output(self,other,"DIA_Rosi_FLEEFROMSEKOB_17_01");	//Я больше не в силах терпеть все это. Секоб начал закатывать истерики по любому поводу.
+	AI_Output(other,self,"DIA_Rosi_FLEEFROMSEKOB_15_00");	//What are you doing here in the wilderness?
+	AI_Output(self,other,"DIA_Rosi_FLEEFROMSEKOB_17_01");	//I couldn't take it any more on Sekob's farm. Sekob threw one hissy fit after another.
 	if(RosiToldAboutSekob == FALSE)
 	{
 		B_RosiAboutSekob();
 	};
-	AI_Output(self,other,"DIA_Rosi_FLEEFROMSEKOB_17_02");	//В конце концов, все перестали с ним разговаривать. Ну и он тоже не говорит ни с кем.
-	AI_Output(self,other,"DIA_Rosi_FLEEFROMSEKOB_17_03");	//Я должна была бежать оттуда, но теперь я не знаю, куда мне идти.
-	AI_Output(self,other,"DIA_Rosi_FLEEFROMSEKOB_17_04");	//Ты не мог бы помочь мне?
+	AI_Output(self,other,"DIA_Rosi_FLEEFROMSEKOB_17_02");	//In the end, one couldn't talk to him at all. All he would do was yell.
+	AI_Output(self,other,"DIA_Rosi_FLEEFROMSEKOB_17_03");	//I must get away from here, but I don't know where to turn.
+	AI_Output(self,other,"DIA_Rosi_FLEEFROMSEKOB_17_04");	//Interested in a little deal?
 	B_GivePlayerXP(XP_AmbientKap5);
 	RosiFoundKap5 = TRUE;
 };
@@ -382,7 +382,7 @@ instance DIA_Rosi_HILFE(C_Info)
 	nr = 51;
 	condition = DIA_Rosi_HILFE_Condition;
 	information = DIA_Rosi_HILFE_Info;
-	description = "Я выведу тебя отсюда.";
+	description = "I'll get you out of here.";
 };
 
 
@@ -396,35 +396,35 @@ func int DIA_Rosi_HILFE_Condition()
 
 func void DIA_Rosi_HILFE_Info()
 {
-	AI_Output(other,self,"DIA_Rosi_HILFE_15_00");	//Я выведу тебя отсюда.
+	AI_Output(other,self,"DIA_Rosi_HILFE_15_00");	//I'll get you out of here.
 	self.aivar[AIV_PARTYMEMBER] = TRUE;
 	if((other.guild == GIL_MIL) || (other.guild == GIL_PAL) || (other.guild == GIL_NONE))
 	{
-		AI_Output(other,self,"DIA_Rosi_HILFE_15_01");	//Я могу отвести тебя в город.
+		AI_Output(other,self,"DIA_Rosi_HILFE_15_01");	//I could take you to the city.
 	}
 	else if((other.guild == GIL_SLD) || (other.guild == GIL_DJG))
 	{
-		AI_Output(other,self,"DIA_Rosi_HILFE_15_02");	//Я отведу тебя на ферму лендлорда.
+		AI_Output(other,self,"DIA_Rosi_HILFE_15_02");	//I'll bring you to the landowner's farm.
 	}
 	else if((other.guild == GIL_NOV) || (other.guild == GIL_KDF))
 	{
-		AI_Output(other,self,"DIA_Rosi_HILFE_15_03");	//Пойдем в монастырь. Тебя хорошо примут там.
+		AI_Output(other,self,"DIA_Rosi_HILFE_15_03");	//Come away to the monastery. You'll be welcome there.
 	};
-	AI_Output(self,other,"DIA_Rosi_HILFE_17_04");	//Я никогда не забуду, что ты сделал для меня. Я заплачу тебе, конечно же.
+	AI_Output(self,other,"DIA_Rosi_HILFE_17_04");	//I'll never forget what you did for me. I'll pay you, of course.
 	if(Npc_IsDead(Till))
 	{
-		AI_Output(self,other,"DIA_Rosi_HILFE_17_05");	//Ты иди вперед. Я пойду за тобой.
+		AI_Output(self,other,"DIA_Rosi_HILFE_17_05");	//You go first. I'll follow.
 	}
 	else
 	{
 		Till.aivar[AIV_PARTYMEMBER] = TRUE;
-		AI_Output(self,other,"DIA_Rosi_HILFE_17_06");	//Ты иди вперед. Мы пойдем за тобой.
+		AI_Output(self,other,"DIA_Rosi_HILFE_17_06");	//You go first. We'll follow.
 	};
 	if(!Npc_KnowsInfo(other,DIA_Babera_Rosi))
 	{
 		Log_CreateTopic(TOPIC_RosisFlucht,LOG_MISSION);
 		Log_SetTopicStatus(TOPIC_RosisFlucht,LOG_RUNNING);
-		B_LogEntry(TOPIC_RosisFlucht,"Рози больше не могла выносить жизнь на ферме Секоба и сбежала в лес, но заблудилась и теперь не знает, куда идти. Я выведу ее из лесной глуши.");
+		B_LogEntry(TOPIC_RosisFlucht,"Rosi couldn't stand it on Sekob's farm any longer and now she doesn't know where to go. I'll lead her out of the wilderness.");
 	};
 	MIS_RosisFlucht = LOG_RUNNING;
 	AI_StopProcessInfos(self);
@@ -473,11 +473,11 @@ func int DIA_Rosi_ANGEKOMMEN_Condition()
 
 func void DIA_Rosi_ANGEKOMMEN_Info()
 {
-	AI_Output(self,other,"DIA_Rosi_ANGEKOMMEN_17_00");	//Дальше я сама найду дорогу.
-	AI_Output(self,other,"DIA_Rosi_ANGEKOMMEN_17_01");	//Спасибо. Я даже не знаю, что бы я делала без тебя.
+	AI_Output(self,other,"DIA_Rosi_ANGEKOMMEN_17_00");	//I'll find my own way from here.
+	AI_Output(self,other,"DIA_Rosi_ANGEKOMMEN_17_01");	//Thank you. I don't know what I would have done without you.
 	self.aivar[AIV_PARTYMEMBER] = FALSE;
 	MIS_RosisFlucht = LOG_SUCCESS;
-	AI_Output(self,other,"DIA_Rosi_ANGEKOMMEN_17_02");	//Пожалуйста, прими этот скромный дар. Ты заслужил его.
+	AI_Output(self,other,"DIA_Rosi_ANGEKOMMEN_17_02");	//Please accept this modest gift as a reward.
 	AI_WaitTillEnd(other,self);
 	CreateInvItems(self,ItMi_Gold,650);
 	B_GiveInvItems(self,other,ItMi_Gold,650);
@@ -518,7 +518,7 @@ instance DIA_Rosi_TRAIT(C_Info)
 	nr = 55;
 	condition = DIA_Rosi_TRAIT_Condition;
 	information = DIA_Rosi_TRAIT_Info;
-	description = "Видишь, теперь ты опять дома.";
+	description = "See, now you're home again.";
 };
 
 
@@ -532,8 +532,8 @@ func int DIA_Rosi_TRAIT_Condition()
 
 func void DIA_Rosi_TRAIT_Info()
 {
-	AI_Output(other,self,"DIA_Rosi_TRAIT_15_00");	//Видишь, теперь ты опять дома.
-	AI_Output(self,other,"DIA_Rosi_TRAIT_17_01");	//Ты худший кусок дерьма, что я встречала в своей жизни! Ты грязная свинья!
+	AI_Output(other,self,"DIA_Rosi_TRAIT_15_00");	//See, now you're home again.
+	AI_Output(self,other,"DIA_Rosi_TRAIT_17_01");	//You are the worst piece of dung I've met in my life, you filthy swine.
 	AI_StopProcessInfos(self);
 	MIS_RosisFlucht = LOG_FAILED;
 	B_GivePlayerXP(XP_AmbientKap5);
@@ -546,7 +546,7 @@ instance DIA_Rosi_MinenAnteil(C_Info)
 	nr = 3;
 	condition = DIA_Rosi_MinenAnteil_Condition;
 	information = DIA_Rosi_MinenAnteil_Info;
-	description = "А тебе не стыдно продавать поддельные акции?";
+	description = "Selling illegal mine shares - have you no shame?";
 };
 
 
@@ -560,10 +560,10 @@ func int DIA_Rosi_MinenAnteil_Condition()
 
 func void DIA_Rosi_MinenAnteil_Info()
 {
-	AI_Output(other,self,"DIA_Rosi_Minenanteil_15_00");	//А тебе не стыдно продавать поддельные акции?
+	AI_Output(other,self,"DIA_Rosi_Minenanteil_15_00");	//Selling illegal mine shares - have you no shame?
 	if(MIS_BringRosiBackToSekob != LOG_SUCCESS)
 	{
-		AI_Output(self,other,"DIA_Rosi_Minenanteil_17_01");	//Нет. Мне нужно на что-то жить, и, к тому же, я сама их у кого-то купила.
+		AI_Output(self,other,"DIA_Rosi_Minenanteil_17_01");	//No. I need to live, too, and I'm not the one who brought them into circulation.
 	}
 	else
 	{

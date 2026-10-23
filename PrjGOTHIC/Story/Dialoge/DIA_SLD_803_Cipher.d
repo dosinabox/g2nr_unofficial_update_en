@@ -16,7 +16,7 @@ instance DIA_Cipher_Hello(C_Info)
 	nr = 1;
 	condition = DIA_Cipher_Hello_Condition;
 	information = DIA_Cipher_Hello_Info;
-	description = "Как дела?";
+	description = "What's up?";
 };
 
 
@@ -27,10 +27,10 @@ func int DIA_Cipher_Hello_Condition()
 
 func void DIA_Cipher_Hello_Info()
 {
-	AI_Output(other,self,"DIA_Cipher_Hello_15_00");	//Как дела?
-	AI_Output(self,other,"DIA_Cipher_Hello_07_01");	//Эй, я тебя откуда-то знаю?
-	AI_Output(other,self,"DIA_Cipher_Hello_15_02");	//Возможно...
-	AI_Output(self,other,"DIA_Cipher_Hello_07_03");	//Я торговал болотной травой в колонии, помнишь?
+	AI_Output(other,self,"DIA_Cipher_Hello_15_00");	//How are things?
+	AI_Output(self,other,"DIA_Cipher_Hello_07_01");	//Hey, don't I know you from somewhere?
+	AI_Output(other,self,"DIA_Cipher_Hello_15_02");	//It's possible ...
+	AI_Output(self,other,"DIA_Cipher_Hello_07_03");	//I used to deal in swampweed back in the colony, remember?
 };
 
 
@@ -40,7 +40,7 @@ instance DIA_Cipher_TradeWhat(C_Info)
 	nr = 2;
 	condition = DIA_Cipher_TradeWhat_Condition;
 	information = DIA_Cipher_TradeWhat_Info;
-	description = "А чем ты торгуешь сейчас?";
+	description = "And what are you dealing in now?";
 };
 
 
@@ -54,11 +54,11 @@ func int DIA_Cipher_TradeWhat_Condition()
 
 func void DIA_Cipher_TradeWhat_Info()
 {
-	AI_Output(other,self,"DIA_Cipher_TradeWhat_15_00");	//А чем ты торгуешь сейчас?
-	AI_Output(self,other,"DIA_Cipher_TradeWhat_07_01");	//Ах, не спрашивай.
-	AI_Output(self,other,"DIA_Cipher_TradeWhat_07_02");	//Я принес с собой из колонии целый тюк болотной травы.
-	AI_Output(self,other,"DIA_Cipher_TradeWhat_07_03");	//Многие наемники не прочь иногда покурить травки. Я даже смог сколотить небольшое состояние на этом.
-	AI_Output(self,other,"DIA_Cipher_TradeWhat_07_04");	//Но какой-то ублюдок украл эту траву из моего сундука!
+	AI_Output(other,self,"DIA_Cipher_TradeWhat_15_00");	//And what are you dealing in now?
+	AI_Output(self,other,"DIA_Cipher_TradeWhat_07_01");	//Ah, don't ask.
+	AI_Output(self,other,"DIA_Cipher_TradeWhat_07_02");	//I brought a whole package of swampweed with me from the mining colony.
+	AI_Output(self,other,"DIA_Cipher_TradeWhat_07_03");	//Many of the mercenaries like a little smoke now and then. I've earned a small fortune on the side.
+	AI_Output(self,other,"DIA_Cipher_TradeWhat_07_04");	//But some bastard stole all the weed from my chest!
 	Log_CreateTopic(TOPIC_SoldierTrader,LOG_NOTE);
 	B_LogEntries(TOPIC_SoldierTrader,"Сифер - торговец на ферме Онара.");
 	Log_CreateTopic(TOPIC_CipherPaket,LOG_MISSION);
@@ -66,7 +66,7 @@ func void DIA_Cipher_TradeWhat_Info()
 	B_LogNextEntry(TOPIC_CipherPaket,"Наемник Сифер потерял тюк болотной травы.");
 	if(!Npc_IsDead(Bodo))
 	{
-		AI_Output(self,other,"DIA_Cipher_TradeWhat_07_05");	//Я почти уверен, что это Бодо. Он спит в той же комнате, что и я, и всегда ухмыляется при встрече, как идиот...
+		AI_Output(self,other,"DIA_Cipher_TradeWhat_07_05");	//I'm pretty sure it was that Bodo. He bunks in the same room as me, and he always grins at me like such an idiot...
 		Log_AddEntry(TOPIC_CipherPaket,"Он подозревает, что его украл Бодо.");
 	};
 	MIS_Cipher_Paket = LOG_RUNNING;
@@ -79,7 +79,7 @@ instance DIA_Cipher_DoWithThief(C_Info)
 	nr = 2;
 	condition = DIA_Cipher_DoWithThief_Condition;
 	information = DIA_Cipher_DoWithThief_Info;
-	description = "И что ты собираешься делать с вором?";
+	description = "What are you going to do about the thief, then?";
 };
 
 
@@ -93,14 +93,14 @@ func int DIA_Cipher_DoWithThief_Condition()
 
 func void DIA_Cipher_DoWithThief_Info()
 {
-	AI_Output(other,self,"DIA_Cipher_DoWithThief_15_00");	//И что ты собираешься делать с вором?
-	AI_Output(self,other,"DIA_Cipher_DoWithThief_07_01");	//Когда-нибудь я поймаю его, когда он будет курить мою траву.
-	AI_Output(self,other,"DIA_Cipher_DoWithThief_07_02");	//И тогда я найду укромное местечко и преподам ему урок, который он не скоро забудет.
-	AI_Output(self,other,"DIA_Cipher_DoWithThief_07_03");	//Если я вырублю его прямо здесь, посреди двора, на глазах у фермеров, я могу поплатиться за это.
-	AI_Output(other,self,"DIA_Cipher_DoWithThief_15_04");	//Это почему?
-	AI_Output(self,other,"DIA_Cipher_DoWithThief_07_05");	//Все просто. Мы не можем досаждать фермерам, иначе Ли заставит нас заплатить солидный штраф. Так распорядился Онар.
-	AI_Output(self,other,"DIA_Cipher_DoWithThief_07_06");	//И чем больше свидетелей, тем больший шум поднимется. И штраф будет больше.
-	AI_Output(self,other,"DIA_Cipher_DoWithThief_07_07");	//Так что это нужно будет сделать аккуратно и тихо...
+	AI_Output(other,self,"DIA_Cipher_DoWithThief_15_00");	//What are you going to do about the thief, then?
+	AI_Output(self,other,"DIA_Cipher_DoWithThief_07_01");	//One of these days, I'll catch him puffing away on my weed.
+	AI_Output(self,other,"DIA_Cipher_DoWithThief_07_02");	//And then I'll find a quiet spot and teach him a lesson he won't forget.
+	AI_Output(self,other,"DIA_Cipher_DoWithThief_07_03");	//If I knock him down here in the middle of the yard, the other farmers will notice, and I'll pay an arm and a leg.
+	AI_Output(other,self,"DIA_Cipher_DoWithThief_15_04");	//How come?
+	AI_Output(self,other,"DIA_Cipher_DoWithThief_07_05");	//Quite simple. We can't rough up the farmers, otherwise Lee makes us pay a heavy fine. That's the way Onar wants it.
+	AI_Output(self,other,"DIA_Cipher_DoWithThief_07_06");	//And the more witnesses there are, the more of a fuss there is. That makes things more expensive.
+	AI_Output(self,other,"DIA_Cipher_DoWithThief_07_07");	//So I'll pull the thing off nice and inconspicuously ...
 };
 
 
@@ -110,7 +110,7 @@ instance DIA_Cipher_WannaJoin(C_Info)
 	nr = 2;
 	condition = DIA_Cipher_WannaJoin_Condition;
 	information = DIA_Cipher_WannaJoin_Info;
-	description = "Я хочу присоединиться к людям Ли!";
+	description = "I want to join Lee's people!";
 };
 
 
@@ -124,29 +124,29 @@ func int DIA_Cipher_WannaJoin_Condition()
 
 func void DIA_Cipher_WannaJoin_Info()
 {
-	AI_Output(other,self,"DIA_Cipher_WannaJoin_15_00");	//Я хочу присоединиться к людям Ли!
-	AI_Output(self,other,"DIA_Cipher_WannaJoin_07_01");	//Людям ЛИ?! Если Ли будет продолжать в том же духе, они скоро перестанут быть его людьми!
-	AI_Output(other,self,"DIA_Cipher_WannaJoin_15_02");	//Почему?
-	AI_Output(self,other,"DIA_Cipher_WannaJoin_07_03");	//Ли всегда был очень спокойным. И в колонии он вел себя так же.
-	AI_Output(self,other,"DIA_Cipher_WannaJoin_07_04");	//Но последнее время это стало уж слишком. Он хочет просто сидеть здесь и ждать, пока паладины не помрут с голоду.
-	AI_Output(self,other,"DIA_Cipher_WannaJoin_07_05");	//Сильвио думает, что мы должны пошерстить немного на небольших фермах у города.
-	AI_Output(self,other,"DIA_Cipher_WannaJoin_07_06");	//Я думаю, это была бы превосходная смена обстановки.
-	AI_Output(self,other,"DIA_Cipher_WannaJoin_07_07");	//А сейчас большинство из нас просто бьют баклуши здесь. И ты все равно хочешь присоединиться?
+	AI_Output(other,self,"DIA_Cipher_WannaJoin_15_00");	//I want to join Lee's people!
+	AI_Output(self,other,"DIA_Cipher_WannaJoin_07_01");	//LEE'S people?! If Lee keeps on this way, they soon won't be his any more!
+	AI_Output(other,self,"DIA_Cipher_WannaJoin_15_02");	//Why?
+	AI_Output(self,other,"DIA_Cipher_WannaJoin_07_03");	//Lee has always been a quiet one. It was that way in the colony, too.
+	AI_Output(self,other,"DIA_Cipher_WannaJoin_07_04");	//But lately, he's overdoing it. He just wants to sit here and wait until the paladins drop dead from starvation.
+	AI_Output(self,other,"DIA_Cipher_WannaJoin_07_05");	//Sylvio thinks we should clean up a bit on the small farms and outside the city.
+	AI_Output(self,other,"DIA_Cipher_WannaJoin_07_06");	//I think that would make for an excellent change.
+	AI_Output(self,other,"DIA_Cipher_WannaJoin_07_07");	//At the moment, most of us are just twiddling our thumbs here - do you want to join up anyway?
 };
 
 
 func void B_CipherHappyForWeedPaket()
 {
-	AI_Output(self,other,"DIA_Cipher_Joints_07_01");	//Ты принес назад мой тюк! Теперь все будет отлично!
+	AI_Output(self,other,"DIA_Cipher_Joints_07_01");	//You brought back my packet! Now everything will be all right.
 	if((other.guild == GIL_NONE) && (GotCipherVote == FALSE))
 	{
-		AI_Output(self,other,"DIA_Cipher_Joints_07_02");	//Я обязательно проголосую за тебя...
+		AI_Output(self,other,"DIA_Cipher_Joints_07_02");	//I'm certainly going to vote for you...
 		if(Torlof_GenugStimmen == FALSE)
 		{
 			Log_CreateTopic(TOPIC_SLDRespekt,LOG_MISSION);
 			Log_SetTopicStatus(TOPIC_SLDRespekt,LOG_RUNNING);
 		};
-		B_LogEntry(TOPIC_SLDRespekt,"Сифер проголосует за меня, когда я решу присоединиться к наемникам.");
+		B_LogEntry(TOPIC_SLDRespekt,"Cipher will vote for me when I join the mercenaries.");
 		SCKnowsSLDVotes = TRUE;
 		GotCipherVote = TRUE;
 	};
@@ -163,7 +163,7 @@ instance DIA_Cipher_YesJoin(C_Info)
 	nr = 2;
 	condition = DIA_Cipher_YesJoin_Condition;
 	information = DIA_Cipher_YesJoin_Info;
-	description = "Я все равно хочу стать одним из вас!";
+	description = "I want to become one of you no matter what!";
 };
 
 
@@ -177,17 +177,17 @@ func int DIA_Cipher_YesJoin_Condition()
 
 func void DIA_Cipher_YesJoin_Info()
 {
-	AI_Output(other,self,"DIA_Cipher_YesJoin_15_00");	//Я все равно хочу стать одним из вас!
+	AI_Output(other,self,"DIA_Cipher_YesJoin_15_00");	//I want to become one of you no matter what!
 	if(MIS_Cipher_Paket == LOG_SUCCESS)
 	{
 		B_CipherHappyForWeedPaket();
 	}
 	else
 	{
-		AI_Output(self,other,"DIA_Cipher_YesJoin_07_01");	//Ты уже знаешь, что мы голосуем за каждого новобранца?
-		AI_Output(other,self,"DIA_Cipher_YesJoin_15_02");	//На что ты намекаешь?
-		AI_Output(self,other,"DIA_Cipher_YesJoin_07_03");	//Ну, я уже давно ничего не курил. Принеси мне несколько косяков из болотной травы, и ты получишь мой голос.
-		AI_Output(self,other,"DIA_Cipher_YesJoin_07_04");	//Я уверен, тебе удастся что-нибудь найти.
+		AI_Output(self,other,"DIA_Cipher_YesJoin_07_01");	//You already know that we take a vote on every new recruit?
+		AI_Output(other,self,"DIA_Cipher_YesJoin_15_02");	//What are you hinting at?
+		AI_Output(self,other,"DIA_Cipher_YesJoin_07_03");	//Well, I haven't had anything to smoke in a long time. Bring me a few swampweed reefers and you've got my vote.
+		AI_Output(self,other,"DIA_Cipher_YesJoin_07_04");	//You can surely scare some up someplace.
 		SCKnowsSLDVotes = TRUE;
 		MIS_Cipher_BringWeed = LOG_RUNNING;
 		Log_CreateTopic(TOPIC_CipherHerb,LOG_MISSION);
@@ -204,7 +204,7 @@ instance DIA_Cipher_Joints(C_Info)
 	condition = DIA_Cipher_Joints_Condition;
 	information = DIA_Cipher_Joints_Info;
 	permanent = TRUE;
-	description = "Насчет болотной травы...";
+	description = "About the swampweed...";
 };
 
 
@@ -218,7 +218,7 @@ func int DIA_Cipher_Joints_Condition()
 
 func void DIA_Cipher_Joints_Info()
 {
-	AI_Output(other,self,"DIA_Cipher_Joints_15_00");	//Насчет болотной травы...
+	AI_Output(other,self,"DIA_Cipher_Joints_15_00");	//About the swampweed...
 	if(MIS_Cipher_Paket == LOG_SUCCESS)
 	{
 		B_CipherHappyForWeedPaket();
@@ -226,35 +226,35 @@ func void DIA_Cipher_Joints_Info()
 	else
 	{
 		Info_ClearChoices(DIA_Cipher_Joints);
-		Info_AddChoice(DIA_Cipher_Joints,"Посмотрим, что можно сделать...",DIA_Cipher_Joints_Running);
+		Info_AddChoice(DIA_Cipher_Joints,"I'll see what I can do...",DIA_Cipher_Joints_Running);
 		if(Npc_HasItems(other,ItMi_Joint))
 		{
-			Info_AddChoice(DIA_Cipher_Joints,"Вот несколько косяков для тебя...",DIA_Cipher_Joints_Success);
+			Info_AddChoice(DIA_Cipher_Joints,"Here's a few stalks for you...",DIA_Cipher_Joints_Success);
 		};
 	};
 };
 
 func void DIA_Cipher_Joints_Running()
 {
-	AI_Output(other,self,"DIA_Cipher_Joints_Running_15_00");	//Посмотрим, что можно сделать...
+	AI_Output(other,self,"DIA_Cipher_Joints_Running_15_00");	//I'll see what I can do...
 	Info_ClearChoices(DIA_Cipher_Joints);
 };
 
 func void DIA_Cipher_Joints_Success()
 {
-	AI_Output(other,self,"DIA_Cipher_Joints_Success_15_00");	//Вот несколько косяков для тебя...
+	AI_Output(other,self,"DIA_Cipher_Joints_Success_15_00");	//Here's a few stalks for you...
 	if(B_GiveInvItems(other,self,ItMi_Joint,10))
 	{
-		AI_Output(self,other,"DIA_Cipher_Joints_Success_07_01");	//Ах! А ты наш человек!
+		AI_Output(self,other,"DIA_Cipher_Joints_Success_07_01");	//Ah! You are my man!
 		if((other.guild == GIL_NONE) && (GotCipherVote == FALSE))
 		{
-			AI_Output(self,other,"DIA_Cipher_Joints_Success_07_05");	//Ладно, ты получишь мой голос.
+			AI_Output(self,other,"DIA_Cipher_Joints_Success_07_05");	//You've got my vote.
 			if(Torlof_GenugStimmen == FALSE)
 			{
 				Log_CreateTopic(TOPIC_SLDRespekt,LOG_MISSION);
 				Log_SetTopicStatus(TOPIC_SLDRespekt,LOG_RUNNING);
 			};
-			B_LogEntry(TOPIC_SLDRespekt,"Сифер проголосует за меня, когда я решу присоединиться к наемникам.");
+			B_LogEntry(TOPIC_SLDRespekt,"Cipher will vote for me when I join the mercenaries.");
 			SCKnowsSLDVotes = TRUE;
 			GotCipherVote = TRUE;
 		};
@@ -263,8 +263,8 @@ func void DIA_Cipher_Joints_Success()
 	}
 	else
 	{
-		AI_Output(self,other,"DIA_Cipher_Joints_Success_07_03");	//Это все? Да я выкурю это за один присест!
-		AI_Output(self,other,"DIA_Cipher_Joints_Success_07_04");	//Мне нужно хотя бы 10 косяков.
+		AI_Output(self,other,"DIA_Cipher_Joints_Success_07_03");	//That's all? I can smoke that much in one sitting!
+		AI_Output(self,other,"DIA_Cipher_Joints_Success_07_04");	//It's got to be at least 10 reefers.
 	};
 	Info_ClearChoices(DIA_Cipher_Joints);
 };
@@ -292,23 +292,23 @@ func int DIA_Cipher_TRADE_Condition()
 
 func void DIA_Cipher_TRADE_Info()
 {
-	AI_Output(other,self,"DIA_Cipher_TRADE_15_00");	//Покажи мне свои товары.
+	AI_Output(other,self,"DIA_Cipher_TRADE_15_00");	//Show me your wares.
 	B_GiveTradeInv(self);
 	Trade_IsActive = TRUE;
 	if(!Npc_HasItems(self,ItPl_SwampHerb) && !Npc_HasItems(self,ItMi_Joint) && !Npc_HasItems(self,ItMi_Addon_Joint_01))
 	{
-		AI_Output(self,other,"DIA_Cipher_TRADE_07_02");	//У меня сейчас нет болотной травы. Ты хочешь что-нибудь еще?
+		AI_Output(self,other,"DIA_Cipher_TRADE_07_02");	//I don't have any swampweed at the moment. Do you want something else?
 	}
 	else
 	{
-		AI_Output(self,other,"DIA_Cipher_TRADE_07_01");	//Конечно. Выбирай.
+		AI_Output(self,other,"DIA_Cipher_TRADE_07_01");	//Sure. Help yourself.
 	};
 };
 
 
 func void B_Cipher_DarLost()
 {
-	AI_Output(self,other,"DIA_Cipher_DarLOST_07_03");	//Этот мерзкий воришка не должен был лазить в мой сундук!
+	AI_Output(self,other,"DIA_Cipher_DarLOST_07_03");	//The little beggar has no business going through my chest!
 };
 
 instance DIA_Cipher_DarDieb(C_Info)
@@ -317,7 +317,7 @@ instance DIA_Cipher_DarDieb(C_Info)
 	nr = 2;
 	condition = DIA_Cipher_DarDieb_Condition;
 	information = DIA_Cipher_DarDieb_Info;
-	description = "Я знаю, кто взял твою траву.";
+	description = "I know who took your weed.";
 };
 
 
@@ -331,19 +331,19 @@ func int DIA_Cipher_DarDieb_Condition()
 
 func void DIA_Cipher_DarDieb_Info()
 {
-	AI_Output(other,self,"DIA_Cipher_DarDieb_15_00");	//Я знаю, кто взял твою траву.
-	AI_Output(self,other,"DIA_Cipher_DarDieb_07_01");	//Кто? Это был Бодо?
-	AI_Output(other,self,"DIA_Cipher_DarDieb_15_02");	//Нет, это сделал один из наемников - Дар.
+	AI_Output(other,self,"DIA_Cipher_DarDieb_15_00");	//I know who took your weed.
+	AI_Output(self,other,"DIA_Cipher_DarDieb_07_01");	//Who? Was it that Bodo?
+	AI_Output(other,self,"DIA_Cipher_DarDieb_15_02");	//No - one of the mercenaries did it - Dar.
 	Sipher_KnowsDarStoleHisWeed = TRUE;
 	if(CurrentLevel == NEWWORLD_ZEN)
 	{
-		AI_Output(self,other,"DIA_Cipher_DarDieb_07_03");	//Этот ублюдок! Где он?
-		AI_Output(other,self,"DIA_Cipher_DarDieb_15_04");	//Даже если ты найдешь его, это тебе не поможет, у него больше нет этого тюка. Он продал его в Хоринисе.
-		AI_Output(self,other,"DIA_Cipher_DarDieb_07_05");	//ГДЕ ОН?!
+		AI_Output(self,other,"DIA_Cipher_DarDieb_07_03");	//That bastard - where is he?
+		AI_Output(other,self,"DIA_Cipher_DarDieb_15_04");	//Finding him won't help you, he doesn't have the package any more. He sold it in Khorinis.
+		AI_Output(self,other,"DIA_Cipher_DarDieb_07_05");	//WHERE IS HE!?!
 		if(!Npc_IsDead(Dar))
 		{
-			AI_Output(other,self,"DIA_Cipher_DarDieb_15_06");	//За кухней, на углу...
-			AI_Output(self,other,"DIA_Cipher_DarDieb_07_07");	//Я ПРИКОНЧУ ЕГО!
+			AI_Output(other,self,"DIA_Cipher_DarDieb_15_06");	//Behind the kitchen building, on the corner...
+			AI_Output(self,other,"DIA_Cipher_DarDieb_07_07");	//I'LL FLATTEN HIM!
 			Npc_ExchangeRoutine(Dar,"NOSMOKING");
 			AI_StopProcessInfos(self);
 			other.aivar[AIV_INVINCIBLE] = FALSE;
@@ -375,7 +375,7 @@ instance DIA_Cipher_DarLOST(C_Info)
 	nr = 2;
 	condition = DIA_Cipher_DarLOST_Condition;
 	information = DIA_Cipher_DarLOST_Info;
-	description = "Ты сделал из Дара отбивную... Теперь тебе лучше?";
+	description = "You really gave Dar what for... are you feeling better now?";
 };
 
 
@@ -389,9 +389,9 @@ func int DIA_Cipher_DarLOST_Condition()
 
 func void DIA_Cipher_DarLOST_Info()
 {
-	AI_Output(other,self,"DIA_Cipher_DarLOST_15_00");	//Ты сделал из Дара отбивную... Теперь тебе лучше?
-	AI_Output(self,other,"DIA_Cipher_DarLOST_07_01");	//(вздыхает) Да, немного лучше.
-	AI_Output(other,self,"DIA_Cipher_DarLOST_15_02");	//Но не для НЕГО, я полагаю...
+	AI_Output(other,self,"DIA_Cipher_DarLOST_15_00");	//You really gave Dar what for... are you feeling better now?
+	AI_Output(self,other,"DIA_Cipher_DarLOST_07_01");	//(sighs) Yeah, that felt good.
+	AI_Output(other,self,"DIA_Cipher_DarLOST_15_02");	//Not to HIM, I suppose...
 	B_Cipher_DarLost();
 	B_GivePlayerXP(XP_Ambient * 2);
 };
@@ -403,7 +403,7 @@ instance DIA_Cipher_KrautPaket(C_Info)
 	nr = 2;
 	condition = DIA_Cipher_KrautPaket_Condition;
 	information = DIA_Cipher_KrautPaket_Info;
-	description = "Это случайно не твой тюк болотной травы?";
+	description = "Would this package of swampweed happen to be yours?";
 };
 
 
@@ -420,29 +420,29 @@ func int DIA_Cipher_KrautPaket_Condition()
 
 func void DIA_Cipher_KrautPaket_Info()
 {
-	AI_Output(other,self,"DIA_Cipher_KrautPaket_15_00");	//Это случайно не твой тюк болотной травы?
+	AI_Output(other,self,"DIA_Cipher_KrautPaket_15_00");	//Would this package of swampweed happen to be yours?
 	B_GiveInvItems(other,self,ItMi_HerbPaket,1);
-	AI_Output(self,other,"DIA_Cipher_KrautPaket_07_01");	//Да, мой! Где ты нашел его?
-	AI_Output(other,self,"DIA_Cipher_KrautPaket_15_02");	//Это долгая история...
-	AI_Output(self,other,"DIA_Cipher_KrautPaket_07_03");	//Ладно, это не важно, но теперь я знаю, что ты наш человек.
+	AI_Output(self,other,"DIA_Cipher_KrautPaket_07_01");	//Well, I'll be! Where did you get that?
+	AI_Output(other,self,"DIA_Cipher_KrautPaket_15_02");	//It's a long story...
+	AI_Output(self,other,"DIA_Cipher_KrautPaket_07_03");	//Doesn't matter, really, you're a decent guy.
 	if((other.guild == GIL_NONE) && Npc_KnowsInfo(other,DIA_Cipher_WannaJoin) && (GotCipherVote == FALSE))
 	{
-		AI_Output(self,other,"DIA_Cipher_Joints_Success_07_02");	//Ты получишь мой голос.
+		AI_Output(self,other,"DIA_Cipher_Joints_Success_07_02");	//You've got my vote.
 		if(Torlof_GenugStimmen == FALSE)
 		{
 			Log_CreateTopic(TOPIC_SLDRespekt,LOG_MISSION);
 			Log_SetTopicStatus(TOPIC_SLDRespekt,LOG_RUNNING);
 		};
-		B_LogEntry(TOPIC_SLDRespekt,"Сифер проголосует за меня, когда я решу присоединиться к наемникам.");
+		B_LogEntry(TOPIC_SLDRespekt,"Cipher will vote for me when I join the mercenaries.");
 		SCKnowsSLDVotes = TRUE;
 		GotCipherVote = TRUE;
 	};
-	AI_Output(self,other,"DIA_Cipher_KrautPaket_07_04");	//Эй, возьми это в награду.
+	AI_Output(self,other,"DIA_Cipher_KrautPaket_07_04");	//Here, take this as a reward. Have fun with it!
 	CreateInvItems(other,ItMi_Joint,10);
 	CreateInvItems(other,ItMi_Gold,200);
 	AI_PrintScreen("10 косяков получено",-1,43,FONT_ScreenSmall,3);
 	AI_PrintScreen("200 золотых получено",-1,40,FONT_ScreenSmall,3);
-	AI_Output(self,other,"DIA_Cipher_KrautPaket_07_05");	//Сейчас я скручу пару косячков...
+	AI_Output(self,other,"DIA_Cipher_KrautPaket_07_05");	//First let me roll a few...
 	Npc_RemoveInvItem(self,ItMi_HerbPaket);
 	CreateInvItems(self,ItMi_Joint,30);
 	MIS_Cipher_Paket = LOG_SUCCESS;

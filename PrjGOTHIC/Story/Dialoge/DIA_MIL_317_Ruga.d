@@ -41,8 +41,8 @@ func int DIA_Ruga_Hallo_Condition()
 
 func void DIA_Ruga_Hallo_Info()
 {
-	AI_Output(other,self,"DIA_Ruga_Hallo_15_00");	//Что ты делаешь здесь?
-	AI_Output(self,other,"DIA_Ruga_Hallo_11_01");	//Я обучаю парней стрельбе из арбалета и помогаю им стать более ловкими.
+	AI_Output(other,self,"DIA_Ruga_Hallo_15_00");	//What are you doing here?
+	AI_Output(self,other,"DIA_Ruga_Hallo_11_01");	//I'm training the boys to use a crossbow and help them become a little more dexterous.
 };
 
 
@@ -53,7 +53,7 @@ instance DIA_Ruga_Train(C_Info)
 	condition = DIA_Ruga_Train_Condition;
 	information = DIA_Ruga_Train_Info;
 	permanent = TRUE;
-	description = "Ты можешь потренировать меня?";
+	description = "Could you train me?";
 };
 
 
@@ -67,19 +67,19 @@ func int DIA_Ruga_Train_Condition()
 
 func void DIA_Ruga_Train_Info()
 {
-	AI_Output(other,self,"DIA_Ruga_Train_15_00");	//Ты можешь потренировать меня?
+	AI_Output(other,self,"DIA_Ruga_Train_15_00");	//Could you train me?
 	B_Ruga_Teach_Log();
 	if((other.guild == GIL_MIL) || (other.guild == GIL_PAL) || (other.guild == GIL_KDF))
 	{
-		AI_Output(self,other,"DIA_Ruga_Train_11_01");	//Конечно. Если у тебя достаточно опыта, я готов помочь тебе.
-		AI_Output(self,other,"DIA_Ruga_Train_11_02");	//Но нужно понимать, что ловкость и стрельба неотделимы друг от друга, как арбалет и стрела. Одно...
-		AI_Output(other,self,"DIA_Ruga_Train_15_03");	//... ничего не стоит без другого. Я понял.
+		AI_Output(self,other,"DIA_Ruga_Train_11_01");	//Sure thing. If you have enough experience, I can help you.
+		AI_Output(self,other,"DIA_Ruga_Train_11_02");	//Always remember, dexterity and long-range combat belong together like crossbow and bolt. The one ...
+		AI_Output(other,self,"DIA_Ruga_Train_15_03");	//... isn't worth a thing without the other. I understand.
 		Ruga_TeachCrossbow = TRUE;
 		Ruga_TeachDEX = TRUE;
 	}
 	else if((other.guild == GIL_SLD) || (other.guild == GIL_DJG))
 	{
-		AI_Output(self,other,"DIA_Ruga_Train_11_04");	//(презрительно) Убирайся с глаз моих, наемник.
+		AI_Output(self,other,"DIA_Ruga_Train_11_04");	//Get out of my sight, (contemptuously) mercenary.
 		AI_StopProcessInfos(self);
 	}
 	else if(other.guild == GIL_NOV)
@@ -88,8 +88,8 @@ func void DIA_Ruga_Train_Info()
 	}
 	else
 	{
-		AI_Output(self,other,"DIA_Ruga_Train_11_05");	//Нет. Я тренирую только людей, состоящих на службе у короля. Больше никого.
-		AI_Output(self,other,"DIA_Ruga_Train_11_06");	//Но нам всегда нужны хорошие люди. Так что, если хочешь поступить в ополчение, поговори с лордом Андрэ.
+		AI_Output(self,other,"DIA_Ruga_Train_11_05");	//No, I only train the men in the service of the King. Nobody else.
+		AI_Output(self,other,"DIA_Ruga_Train_11_06");	//But we can always use good people. So, if you want to joint the militia, go talk to Lord Andre.
 	};
 };
 
@@ -112,7 +112,7 @@ func void B_BuildLearnDialog_Ruga()
 			DIA_Ruga_Teach_permanent = TRUE;
 		};
 		PrintScreen(ConcatStrings(PRINT_NoLearnMAXReached,IntToString(TeachLimit_Crossbow_Ruga)),-1,53,FONT_Screen,2);
-		AI_Output(self,other,"DIA_Ruga_Teach_11_00");	//Мне больше нечему учить тебя. Тебе лучше поискать другого учителя.
+		AI_Output(self,other,"DIA_Ruga_Teach_11_00");	//There is nothing more that I could teach you. It is time that you found yourself another teacher.
 		AI_StopProcessInfos(self);
 	};
 };
@@ -124,7 +124,7 @@ instance DIA_Ruga_Teach(C_Info)
 	condition = DIA_Ruga_Teach_Condition;
 	information = DIA_Ruga_Teach_Info;
 	permanent = TRUE;
-	description = "Покажи мне, как стрелять из арбалета.";
+	description = "Show me how to use a crossbow.";
 };
 
 
@@ -138,7 +138,7 @@ func int DIA_Ruga_Teach_Condition()
 
 func void DIA_Ruga_Teach_Info()
 {
-	AI_Output(other,self,"DIA_Ruga_Teach_15_00");	//Покажи мне, как стрелять из арбалета.
+	AI_Output(other,self,"DIA_Ruga_Teach_15_00");	//Show me how to use a crossbow.
 	B_BuildLearnDialog_Ruga();
 };
 
@@ -169,7 +169,7 @@ func void B_BuildLearnDialog_Ruga_DEX()
 {
 	if(RealAttributeValue(ATR_DEXTERITY) >= T_HIGH)
 	{
-		AI_Output(self,other,"DIA_Ruga_TEACHDEX_11_00");	//Это все, чему я мог обучить тебя. Если ты хочешь стать еще более ловким, тебе лучше поискать другого учителя.
+		AI_Output(self,other,"DIA_Ruga_TEACHDEX_11_00");	//This is all I can teach you. If you want to become more dexterous, go find a different teacher.
 		DIA_Ruga_TEACHDEX_permanent = TRUE;
 	}
 	else
@@ -188,7 +188,7 @@ instance DIA_Ruga_TEACHDEX(C_Info)
 	condition = DIA_Ruga_TEACHDEX_Condition;
 	information = DIA_Ruga_TEACHDEX_Info;
 	permanent = TRUE;
-	description = "Я хочу стать более ловким.";
+	description = "I want to become more dexterous.";
 };
 
 
@@ -202,7 +202,7 @@ func int DIA_Ruga_TEACHDEX_Condition()
 
 func void DIA_Ruga_TEACHDEX_Info()
 {
-	AI_Output(other,self,"DIA_Ruga_TEACHDEX_15_00");	//Я хочу стать более ловким.
+	AI_Output(other,self,"DIA_Ruga_TEACHDEX_15_00");	//I want to become more dexterous.
 	B_BuildLearnDialog_Ruga_DEX();
 };
 

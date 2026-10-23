@@ -27,9 +27,9 @@ func int DIA_Geppert_HALLO_Condition()
 
 func void DIA_Geppert_HALLO_Info()
 {
-	AI_Output(self,other,"DIA_Geppert_HALLO_10_00");	//Стой! Кто идет?
-	AI_Output(self,other,"DIA_Geppert_HALLO_10_01");	//Ты пришел не за тем, чтобы отправить меня назад, в шахту? Нет?
-	AI_Output(self,other,"DIA_Geppert_HALLO_10_02");	//Я должен разочаровать тебя. Я ни за что не вернусь назад.
+	AI_Output(self,other,"DIA_Geppert_HALLO_10_00");	//Halt! Who goes there?
+	AI_Output(self,other,"DIA_Geppert_HALLO_10_01");	//You haven't come to send me back into the ore mines, have you?
+	AI_Output(self,other,"DIA_Geppert_HALLO_10_02");	//I'll have to disappoint you, then. There's no way I'm going back.
 };
 
 
@@ -39,7 +39,7 @@ instance DIA_Geppert_WHAT(C_Info)
 	nr = 1;
 	condition = DIA_Geppert_WHAT_Condition;
 	information = DIA_Geppert_WHAT_Info;
-	description = "Что ты делаешь здесь?";
+	description = "What are you doing out here?";
 };
 
 
@@ -53,17 +53,17 @@ func int DIA_Geppert_WHAT_Condition()
 
 func void DIA_Geppert_WHAT_Info()
 {
-	AI_Output(other,self,"DIA_Geppert_HALLO_Wasmachtihr_15_00");	//Что ты делаешь здесь?
+	AI_Output(other,self,"DIA_Geppert_HALLO_Wasmachtihr_15_00");	//What are you doing out here?
 	if((other.guild == GIL_MIL) || (other.guild == GIL_PAL))
 	{
-		AI_Output(self,other,"DIA_Geppert_HALLO_Wasmachtihr_10_01");	//Что за идиотский вопрос? Я скрываюсь здесь от ваших солдат.
-		AI_Output(self,other,"DIA_Geppert_HALLO_Wasmachtihr_10_02");	//Хватит ходить вокруг да около. Либо убей меня, либо проваливай.
+		AI_Output(self,other,"DIA_Geppert_HALLO_Wasmachtihr_10_01");	//What's with the idiotic questions? I'm hiding out here from you soldiers.
+		AI_Output(self,other,"DIA_Geppert_HALLO_Wasmachtihr_10_02");	//Stop beating about the bush. Either kill me now, or get lost.
 	}
 	else
 	{
-		AI_Output(self,other,"DIA_Geppert_HALLO_Wasmachtihr_10_03");	//Идиотский вопрос. Скрываюсь! Что же еще? У этих свиней из ополчения шпионы есть повсюду.
+		AI_Output(self,other,"DIA_Geppert_HALLO_Wasmachtihr_10_03");	//Stupid question. Hiding, what else? Those militia swine have their spies everywhere.
 	};
-	AI_Output(self,other,"DIA_Geppert_HALLO_Wasmachtihr_10_04");	//Я не вернусь назад, в шахту. И точка.
+	AI_Output(self,other,"DIA_Geppert_HALLO_Wasmachtihr_10_04");	//I'm not going back into the mine, and that's final.
 };
 
 instance DIA_Geppert_WHO(C_Info)
@@ -72,7 +72,7 @@ instance DIA_Geppert_WHO(C_Info)
 	nr = 2;
 	condition = DIA_Geppert_WHO_Condition;
 	information = DIA_Geppert_WHO_Info;
-	description = "Ты сбежавший каторжник, правильно?";
+	description = "You're a convict on the lam, right?";
 };
 
 
@@ -86,8 +86,8 @@ func int DIA_Geppert_WHO_Condition()
 
 func void DIA_Geppert_WHO_Info()
 {
-	AI_Output(other,self,"DIA_Geppert_HALLO_Flucht_15_00");	//Ты сбежавший каторжник, правильно?
-	AI_Output(self,other,"DIA_Geppert_HALLO_Flucht_10_01");	//Какой ты проницательный. А почему еще, по-твоему, я забился в эту грязную дыру?
+	AI_Output(other,self,"DIA_Geppert_HALLO_Flucht_15_00");	//You're a convict on the lam, right?
+	AI_Output(self,other,"DIA_Geppert_HALLO_Flucht_10_01");	//How perceptive of you. Why else would I have crawled into this filthy hole?
 };
 
 instance DIA_Geppert_BRATEN(C_Info)
@@ -97,7 +97,7 @@ instance DIA_Geppert_BRATEN(C_Info)
 	condition = DIA_Geppert_BRATEN_Condition;
 	information = DIA_Geppert_BRATEN_Info;
 	permanent = TRUE;
-	description = "Твое жаркое так аппетитно пахнет.";
+	description = "That roast smells good.";
 };
 
 
@@ -111,8 +111,8 @@ func int DIA_Geppert_BRATEN_Condition()
 
 func void DIA_Geppert_BRATEN_Info()
 {
-	AI_Output(other,self,"DIA_Geppert_BRATEN_15_00");	//Твое жаркое так аппетитно пахнет.
-	AI_Output(self,other,"DIA_Geppert_BRATEN_10_01");	//Не трогай!
+	AI_Output(other,self,"DIA_Geppert_BRATEN_15_00");	//That roast smells good.
+	AI_Output(self,other,"DIA_Geppert_BRATEN_10_01");	//Don't touch!
 	AI_StopProcessInfos(self);
 };
 

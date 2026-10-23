@@ -38,45 +38,45 @@ func int DIA_Addon_10019_Wache_Hi_Condition()
 
 func void DIA_Addon_10019_Wache_Hi_Info()
 {
-	AI_Output(self,other,"DIA_Addon_BDT_10019_Wache_Hi_06_00");	//Направляешься в шахту?
+	AI_Output(self,other,"DIA_Addon_BDT_10019_Wache_Hi_06_00");	//So, on your way to the mine?
 	Info_ClearChoices(DIA_Addon_BDT_10019_Wache_Hi);
 	if(RavenIsDead == FALSE)
 	{
-		Info_AddChoice(DIA_Addon_BDT_10019_Wache_Hi,"Вообще-то я хотел увидеть Ворона.",DIA_Addon_BDT_10019_Wache_Hi_Raven);
+		Info_AddChoice(DIA_Addon_BDT_10019_Wache_Hi,"Actually, I want to see Raven.",DIA_Addon_BDT_10019_Wache_Hi_Raven);
 	}
 	else
 	{
-		Info_AddChoice(DIA_Addon_BDT_10019_Wache_Hi,"Может быть.",DIA_Addon_BDT_10019_Wache_Hi_Raven);
+		Info_AddChoice(DIA_Addon_BDT_10019_Wache_Hi,"Actually, I want to see Raven.",DIA_Addon_BDT_10019_Wache_Hi_Raven);
 	};
-	Info_AddChoice(DIA_Addon_BDT_10019_Wache_Hi,"Да.",DIA_Addon_BDT_10019_Wache_Hi_Ja);
+	Info_AddChoice(DIA_Addon_BDT_10019_Wache_Hi,"Yes.",DIA_Addon_BDT_10019_Wache_Hi_Ja);
 };
 
 func void B_Say_Wache_kaputt()
 {
-	AI_Output(other,self,"DIA_Addon_BDT_10019_Wache_kaputt_15_00");	//Почему они умерли?
-	AI_Output(self,other,"DIA_Addon_BDT_10019_Wache_kaputt_06_01");	//(злобно смеется) Заработались до смерти.
+	AI_Output(other,self,"DIA_Addon_BDT_10019_Wache_kaputt_15_00");	//Why are they dead?
+	AI_Output(self,other,"DIA_Addon_BDT_10019_Wache_kaputt_06_01");	//(laughs maliciously) They worked themselves to pieces.
 };
 
 func void DIA_Addon_BDT_10019_Wache_Hi_Raven()
 {
 	if(RavenIsDead == FALSE)
 	{
-		AI_Output(other,self,"DIA_Addon_BDT_10019_Wache_Hi_Raven_15_00");	//Вообще-то я хотел увидеть Ворона.
+		AI_Output(other,self,"DIA_Addon_BDT_10019_Wache_Hi_Raven_15_00");	//Actually, I want to see Raven.
 	}
 	else
 	{
 		DIA_Common_Maybe();
 	};
-	AI_Output(self,other,"DIA_Addon_BDT_10019_Wache_Hi_Raven_06_01");	//(предупреждая) Эй! Только попробуй войти в храм - и ты погибнешь так же, как эти заключенные.
-	AI_Output(self,other,"DIA_Addon_BDT_10019_Wache_Hi_Raven_06_02");	//Давай-ка лучше двигай в шахту.
+	AI_Output(self,other,"DIA_Addon_BDT_10019_Wache_Hi_Raven_06_01");	//(warning) Hey - try to enter the temple and you are as dead as the prisoners here.
+	AI_Output(self,other,"DIA_Addon_BDT_10019_Wache_Hi_Raven_06_02");	//Move your ass over into the mine instead.
 	B_Say_Wache_kaputt();
 	Info_ClearChoices(DIA_Addon_BDT_10019_Wache_Hi);
 };
 
 func void DIA_Addon_BDT_10019_Wache_Hi_Ja()
 {
-	AI_Output(other,self,"DIA_Addon_BDT_10019_Wache_Hi_Ja_15_00");	//Да.
-	AI_Output(self,other,"DIA_Addon_BDT_10019_Wache_Hi_Ja_06_01");	//Тогда постарайся быть осторожнее, чем эти бедняги.
+	AI_Output(other,self,"DIA_Addon_BDT_10019_Wache_Hi_Ja_15_00");	//Yes.
+	AI_Output(self,other,"DIA_Addon_BDT_10019_Wache_Hi_Ja_06_01");	//Then watch out for yourself. Watch out better than these guys who are scattered all over the place here did.
 	B_Say_Wache_kaputt();
 	Info_ClearChoices(DIA_Addon_BDT_10019_Wache_Hi);
 };

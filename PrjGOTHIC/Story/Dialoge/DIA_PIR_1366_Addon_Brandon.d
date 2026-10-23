@@ -33,9 +33,9 @@ func int DIA_Addon_Brandon_Hello_Condition()
 
 func void DIA_Addon_Brandon_Hello_Info()
 {
-	AI_Output(self,other,"DIA_Addon_Brandon_Hello_04_00");	//Вы только посмотрите! Новичок.
-	AI_Output(self,other,"DIA_Addon_Brandon_Hello_04_01");	//И к тому же, сухопутная крыса!
-	AI_Output(self,other,"DIA_Addon_Brandon_Hello_04_02");	//До настоящего пирата тебе еще далеко.
+	AI_Output(self,other,"DIA_Addon_Brandon_Hello_04_00");	//Looky there. A newbie.
+	AI_Output(self,other,"DIA_Addon_Brandon_Hello_04_01");	//And a landlubber at that!
+	AI_Output(self,other,"DIA_Addon_Brandon_Hello_04_02");	//You're a bit scrawny for a pirate.
 };
 
 
@@ -46,7 +46,7 @@ instance DIA_Addon_Brandon_AnyNews(C_Info)
 	condition = DIA_Addon_Brandon_AnyNews_Condition;
 	information = DIA_Addon_Brandon_AnyNews_Info;
 	permanent = TRUE;
-	description = "Есть что-нибудь новое?";
+	description = "Anything new?";
 };
 
 
@@ -57,31 +57,31 @@ func int DIA_Addon_Brandon_AnyNews_Condition()
 
 func void DIA_Addon_Brandon_AnyNews_Info()
 {
-	AI_Output(other,self,"DIA_Addon_Brandon_AnyNews_15_00");	//Есть что-нибудь новое?
+	AI_Output(other,self,"DIA_Addon_Brandon_AnyNews_15_00");	//Anything new?
 	if(self.aivar[AIV_PARTYMEMBER] == TRUE)
 	{
 		if(self.attribute[ATR_HITPOINTS] < 100)
 		{
-			AI_Output(self,other,"DIA_Addon_Brandon_Alright_04_01");	//Пожалуй. Например, я ранен. У тебя не найдется лечебного эликсира?
+			AI_Output(self,other,"DIA_Addon_Brandon_Alright_04_01");	//You can say that. I'm injured. Have you got a healing potion to spare?
 		}
 		else if(CanyonRazorBodyCount < 10)
 		{
-			AI_Output(self,other,"DIA_Addon_Brandon_Alright_04_02");	//Что еще? Мы будем, наконец, охотиться или нет?
+			AI_Output(self,other,"DIA_Addon_Brandon_Alright_04_02");	//What now? Are we going to clobber those beasts, or not?
 		}
 		else
 		{
-			AI_Output(self,other,"DIA_Addon_Brandon_Alright_04_03");	//Что за вопросы?! Не думаю, что во всем чертовом каньоне остался еще хоть один бритвозуб.
+			AI_Output(self,other,"DIA_Addon_Brandon_Alright_04_03");	//The questions you ask! I don't think there's a single razor left in the whole damn canyon.
 		};
 	}
 	else if((GregIsBack == TRUE) && !Npc_IsDead(Greg) && (MIS_Addon_Greg_ClearCanyon != LOG_SUCCESS))
 	{
-		AI_Output(self,other,"DIA_Addon_Brandon_AnyNews_04_04");	//Грег вернулся. Теперь все должно измениться.
+		AI_Output(self,other,"DIA_Addon_Brandon_AnyNews_04_04");	//No, but now that Greg is back, I hope that is bound to change soon.
 	}
 	else
 	{
-		AI_Output(self,other,"DIA_Addon_Brandon_AnyNews_04_06");	//(заговорщицки) Погоди секунду...
+		AI_Output(self,other,"DIA_Addon_Brandon_AnyNews_04_06");	//(conspiratorial) Wait a moment.
 		AI_PlayAni(self,"T_SEARCH");
-		AI_Output(self,other,"DIA_Addon_Brandon_AnyNews_04_07");	//(смеется) Насколько я вижу, нет! Все по-старому.
+		AI_Output(self,other,"DIA_Addon_Brandon_AnyNews_04_07");	//(laughs) Not as far as I can see. Same old, same old!
 	};
 };
 
@@ -92,7 +92,7 @@ instance DIA_Addon_Brandon_WannaLearn(C_Info)
 	nr = 11;
 	condition = DIA_Addon_Brandon_WannaLearn_Condition;
 	information = DIA_Addon_Brandon_WannaLearn_Info;
-	description = "Ты можешь научить меня чему-нибудь?";
+	description = "Can you teach me something?";
 };
 
 
@@ -103,16 +103,16 @@ func int DIA_Addon_Brandon_WannaLearn_Condition()
 
 func void DIA_Addon_Brandon_WannaLearn_Info()
 {
-	AI_Output(other,self,"DIA_Addon_Brandon_WannaLearn_15_00");	//Ты можешь научить меня чему-нибудь?
-	AI_Output(self,other,"DIA_Addon_Brandon_WannaLearn_04_01");	//Научить тебя? Конечно, могу! Я могу сделать тебя более сильным и ловким.
-	AI_Output(self,other,"DIA_Addon_Brandon_WannaLearn_04_02");	//Но зачем мне это делать?
+	AI_Output(other,self,"DIA_Addon_Brandon_WannaLearn_15_00");	//Can you teach me something?
+	AI_Output(self,other,"DIA_Addon_Brandon_WannaLearn_04_01");	//Teach you? You bet! I could teach you to become stronger and improve your dexterity.
+	AI_Output(self,other,"DIA_Addon_Brandon_WannaLearn_04_02");	//But why would I want to do that?
 	AI_Output(other,self,"DIA_Addon_PIR_7_HenrysCrew_OfferDrink_15_00");	//Затем, что я угощу тебя выпивкой.
-	AI_Output(self,other,"DIA_Addon_Brandon_WannaLearn_04_03");	//(усмехается) Неплохо, сынок! Угадал с первой попытки.
-	AI_Output(self,other,"DIA_Addon_Brandon_WannaLearn_04_04");	//Но не вздумай подсовывать мне какое-нибудь дешевое пойло.
+	AI_Output(self,other,"DIA_Addon_Brandon_WannaLearn_04_03");	//(grinning) Not bad, kiddo! Got it - first try.
+	AI_Output(self,other,"DIA_Addon_Brandon_WannaLearn_04_04");	//But don't even bother to bring me some cheap rotgut.
 	MIS_Brandon_BringHering = LOG_RUNNING;
 	Log_CreateTopic(TOPIC_Addon_BrandonBooze,LOG_MISSION);
 	Log_SetTopicStatus(TOPIC_Addon_BrandonBooze,LOG_RUNNING);
-	B_LogEntry(TOPIC_Addon_BrandonBooze,"Я должен принести Брэндону выпивку. Тогда он согласится учить меня.");
+	B_LogEntry(TOPIC_Addon_BrandonBooze,"Grog isn't enough for Brandon. He wants a 'Hasty Herring'. Only Samuel has the stuff.");
 };
 
 
@@ -122,7 +122,7 @@ instance DIA_Addon_Brandon_HoleGrog(C_Info)
 	nr = 12;
 	condition = DIA_Addon_Brandon_HoleGrog_Condition;
 	information = DIA_Addon_Brandon_HoleGrog_Info;
-	description = "Я принесу тебе грога.";
+	description = "I'll get you some grog.";
 };
 
 
@@ -137,22 +137,22 @@ func int DIA_Addon_Brandon_HoleGrog_Condition()
 func void DIA_Addon_Brandon_HoleGrog_Info()
 {
 	AI_Output(other,self,"DIA_Addon_PIR_7_HenrysCrew_BringGrog_15_00");	//Я принесу тебе грога.
-	AI_Output(self,other,"DIA_Addon_Brandon_HoleGrog_04_01");	//Ты что, хочешь меня отравить???
-	AI_Output(self,other,"DIA_Addon_Brandon_HoleGrog_04_02");	//Я не дотронусь до этой бурды. Ты хоть представляешь, из ЧЕГО ее делают?!
-	AI_Output(self,other,"DIA_Addon_Brandon_HoleGrog_04_03");	//Нет, хорошую выпивку можно достать только у Сэмюэля!
+	AI_Output(self,other,"DIA_Addon_Brandon_HoleGrog_04_01");	//Are you trying to poison me???
+	AI_Output(self,other,"DIA_Addon_Brandon_HoleGrog_04_02");	//I'm NOT touching that muck! Do you have any idea what's IN there?
+	AI_Output(self,other,"DIA_Addon_Brandon_HoleGrog_04_03");	//Old Samuel has some GOOD stuff as well! Go get me some of THAT!
 	if(Player_KnowsSchnellerHering == TRUE)
 	{
-		AI_Output(other,self,"DIA_Addon_Brandon_Hello_15_05");	//Ты говоришь о его 'Быстрой селедке'?
-		AI_Output(self,other,"DIA_Addon_Brandon_HoleGrog_04_04");	//Да, именно ее я и имею в виду.
+		AI_Output(other,self,"DIA_Addon_Brandon_Hello_15_05");	//You're talking about his 'Hasty Herring'?
+		AI_Output(self,other,"DIA_Addon_Brandon_HoleGrog_04_04");	//Aye, that's what I mean.
 	}
 	else
 	{
-		AI_Output(self,other,"DIA_Addon_Brandon_HoleGrog_04_05");	//Ты уже пробовал особый напиток Сэмюэля?
-		AI_Output(other,self,"DIA_Addon_Brandon_Hello_15_07");	//Еще нет.
-		AI_Output(self,other,"DIA_Addon_Brandon_HoleGrog_04_06");	//Так чего же ты ждешь? Эту штуку надо попробовать обязательно!
+		AI_Output(self,other,"DIA_Addon_Brandon_HoleGrog_04_05");	//Have you ever tried Samuel's special recipe?
+		AI_Output(other,self,"DIA_Addon_Brandon_Hello_15_07");	//No, not yet.
+		AI_Output(self,other,"DIA_Addon_Brandon_HoleGrog_04_06");	//Then have a go at it. It's a MUST-try!
 	};
-	AI_Output(self,other,"DIA_Addon_Brandon_HoleGrog_04_08");	//Я просто обожаю эту смесь!
-	B_LogEntry(TOPIC_Addon_BrandonBooze,"Грога Брэндону недостаточно. Он хочет 'Быструю селедку'. Этот напиток есть только у Сэмюэля.");
+	AI_Output(self,other,"DIA_Addon_Brandon_HoleGrog_04_08");	//How I LOVE this concoction!
+	B_LogEntry(TOPIC_Addon_BrandonBooze,"Grog isn't enough for Brandon. He wants a 'Hasty Herring'. Only Samuel has the stuff.");
 };
 
 
@@ -162,7 +162,7 @@ instance DIA_Addon_Brandon_SchnellerHering(C_Info)
 	nr = 13;
 	condition = DIA_Addon_Brandon_SchnellerHering_Condition;
 	information = DIA_Addon_Brandon_SchnellerHering_Info;
-	description = "Получай.";
+	description = "Take this Hasty Herring!";
 };
 
 
@@ -183,7 +183,7 @@ func void DIA_Addon_Brandon_SchnellerHering_Info()
 	AI_WaitTillEnd(self,other);
 	B_GiveInvItems(other,self,ItFo_Addon_SchnellerHering,1);
 	B_UseItem(self,ItFo_Addon_SchnellerHering);
-	AI_Output(self,other,"DIA_Addon_Brandon_GiveGrog_04_01");	//Ах-х! Словно жидкий огонь!
+	AI_Output(self,other,"DIA_Addon_Brandon_GiveGrog_04_01");	//Ahh! Down the hatch like liquid fire!
 	B_LogEntries(TOPIC_Addon_BrandonBooze,"Я отдал Брэндону его ужасное пойло. Теперь он готов учить меня.");
 	Log_CreateTopic(TOPIC_Addon_PIR_Teacher,LOG_NOTE);
 	B_LogNextEntry(TOPIC_Addon_PIR_Teacher,Log_Text_Addon_BrandonTeach);
@@ -212,7 +212,7 @@ instance DIA_Addon_Brandon_TeachPlayer(C_Info)
 	condition = DIA_Addon_Brandon_TeachPlayer_Condition;
 	information = DIA_Addon_Brandon_TeachPlayer_Info;
 	permanent = TRUE;
-	description = "Я готов учиться!";
+	description = "Teach me something!";
 };
 
 
@@ -226,7 +226,7 @@ func int DIA_Addon_Brandon_TeachPlayer_Condition()
 
 func void DIA_Addon_Brandon_TeachPlayer_Info()
 {
-	AI_Output(other,self,"DIA_Addon_Francis_TeachPlayer_15_00");	//Я готов учиться!
+	AI_Output(other,self,"DIA_Addon_Francis_TeachPlayer_15_00");	//Teach me something!
 	if(MIS_Brandon_BringHering == LOG_SUCCESS)
 	{
 		Brandon_Merke_Str = ATR_Training[ATR_STRENGTH];
@@ -235,7 +235,7 @@ func void DIA_Addon_Brandon_TeachPlayer_Info()
 	}
 	else
 	{
-		AI_Output(self,other,"DIA_Addon_Brandon_TeachPlayer_04_01");	//Сначала ты должен принести мне достойную выпивку, сынок!
+		AI_Output(self,other,"DIA_Addon_Brandon_TeachPlayer_04_01");	//You were going to get me something decent to drink, boy!
 	};
 };
 
@@ -243,11 +243,11 @@ func void DIA_Addon_Brandon_TeachPlayer_Back()
 {
 	if(ATR_Training[ATR_STRENGTH] > Brandon_Merke_Str)
 	{
-		AI_Output(self,other,"DIA_Addon_Brandon_TeachPlayer_Back_04_00");	//Прекрасно, сынок! Ты уже стал сильнее.
+		AI_Output(self,other,"DIA_Addon_Brandon_TeachPlayer_Back_04_00");	//All right, lad! You've gotten quite a bit stronger already.
 	};
 	if(ATR_Training[ATR_DEXTERITY] > Brandon_Merke_Dex)
 	{
-		AI_Output(self,other,"DIA_Addon_Brandon_TeachPlayer_Back_04_01");	//Чем выше твоя ловкость, тем чаще ты будешь попадать по врагу.
+		AI_Output(self,other,"DIA_Addon_Brandon_TeachPlayer_Back_04_01");	//The more dexterous you are, the better you'll hit your target.
 	};
 	Info_ClearChoices(DIA_Addon_Brandon_TeachPlayer);
 };
@@ -290,7 +290,7 @@ instance DIA_Addon_Brandon_Anheuern(C_Info)
 	nr = 11;
 	condition = DIA_Addon_Brandon_Anheuern_Condition;
 	information = DIA_Addon_Brandon_Anheuern_Info;
-	description = "Ты должен мне помочь.";
+	description = "You're supposed to help me.";
 };
 
 
@@ -304,11 +304,11 @@ func int DIA_Addon_Brandon_Anheuern_Condition()
 
 func void DIA_Addon_Brandon_Anheuern_Info()
 {
-	AI_Output(other,self,"DIA_Addon_Brandon_FollowMe_15_00");	//Ты должен мне помочь.
-	AI_Output(self,other,"DIA_Addon_Brandon_Anheuern_04_01");	//Это для меня новость. И кто так решил?
-	AI_Output(other,self,"DIA_Addon_Brandon_FollowMe_15_02");	//Так решил Грег. Мы должны истребить бритвозубов в каньоне.
-	AI_Output(self,other,"DIA_Addon_Brandon_Anheuern_04_03");	//(усмехается) Наконец-то здесь хоть что-нибудь происходит!
-	AI_Output(self,other,"DIA_Addon_Brandon_Anheuern_04_04");	//Что ж, пойдем. Чем скорее мы разделаемся с ними, тем скорее можно будет вернуться.
+	AI_Output(other,self,"DIA_Addon_Brandon_FollowMe_15_00");	//You're supposed to help me.
+	AI_Output(self,other,"DIA_Addon_Brandon_Anheuern_04_01");	//That's news to me. Says who?
+	AI_Output(other,self,"DIA_Addon_Brandon_FollowMe_15_02");	//Says Greg. We're off to hunt razors in the canyon.
+	AI_Output(self,other,"DIA_Addon_Brandon_Anheuern_04_03");	//(grinning) Finally, something's happening around here!
+	AI_Output(self,other,"DIA_Addon_Brandon_Anheuern_04_04");	//Then let's go right away, the sooner we do in those beasts, the sooner we get to be back here.
 };
 
 
@@ -319,7 +319,7 @@ instance DIA_Addon_Brandon_ComeOn(C_Info)
 	condition = DIA_Addon_Brandon_ComeOn_Condition;
 	information = DIA_Addon_Brandon_ComeOn_Info;
 	permanent = TRUE;
-	description = "Пойдем со мной.";
+	description = "Come with me.";
 };
 
 
@@ -333,15 +333,15 @@ func int DIA_Addon_Brandon_ComeOn_Condition()
 
 func void DIA_Addon_Brandon_ComeOn_Info()
 {
-	AI_Output(other,self,"DIA_Addon_Brandon_Weiter_15_00");	//Пойдем со мной.
+	AI_Output(other,self,"DIA_Addon_Brandon_Weiter_15_00");	//Come with me.
 	if(C_GregsPiratesTooFar())
 	{
-		AI_Output(self,other,"DIA_Addon_Brandon_ComeOn_04_02");	//Давай сначала вернемся немного назад.
+		AI_Output(self,other,"DIA_Addon_Brandon_ComeOn_04_02");	//Let's go back a little first.
 		AI_StopProcessInfos(self);
 	}
 	else
 	{
-		AI_Output(self,other,"DIA_Addon_Brandon_ComeOn_04_01");	//Иду!
+		AI_Output(self,other,"DIA_Addon_Brandon_ComeOn_04_01");	//I'm right here!
 		AI_StopProcessInfos(self);
 		B_Addon_PiratesFollowAgain();
 		Npc_ExchangeRoutine(self,"FOLLOW");
@@ -357,7 +357,7 @@ instance DIA_Addon_Brandon_GoHome(C_Info)
 	condition = DIA_Addon_Brandon_GoHome_Condition;
 	information = DIA_Addon_Brandon_GoHome_Info;
 	permanent = TRUE;
-	description = "Ты мне больше не нужен.";
+	description = "I no longer need you.";
 };
 
 
@@ -371,9 +371,9 @@ func int DIA_Addon_Brandon_GoHome_Condition()
 
 func void DIA_Addon_Brandon_GoHome_Info()
 {
-	AI_Output(other,self,"DIA_Addon_Brandon_DontNeedYou_15_00");	//Ты мне больше не нужен.
-	AI_Output(self,other,"DIA_Addon_Brandon_GoHome_04_01");	//Хорошо.
-	AI_Output(self,other,"DIA_Addon_Brandon_GoHome_04_02");	//Может быть, мы как-нибудь с тобой выпьем.
+	AI_Output(other,self,"DIA_Addon_Brandon_DontNeedYou_15_00");	//I no longer need you.
+	AI_Output(self,other,"DIA_Addon_Brandon_GoHome_04_01");	//All right, no problem.
+	AI_Output(self,other,"DIA_Addon_Brandon_GoHome_04_02");	//Maybe we can have a drink together some time.
 	AI_StopProcessInfos(self);
 	self.aivar[AIV_PARTYMEMBER] = FALSE;
 	Npc_ExchangeRoutine(self,"START");
@@ -404,14 +404,14 @@ func int DIA_Addon_Brandon_TooFar_Condition()
 
 func void DIA_Addon_Brandon_TooFar_Info()
 {
-	AI_Output(self,other,"DIA_Addon_Brandon_TooFar_04_00");	//Достаточно! Ты что, хочешь истребить всех зверей на острове?
+	AI_Output(self,other,"DIA_Addon_Brandon_TooFar_04_00");	//Enough already! Are you trying to depopulate the whole island?
 	if(C_HowManyPiratesInParty() >= 2)
 	{
-		AI_Output(self,other,"DIA_Addon_Brandon_TooFar_04_01");	//Мы возвращаемся в лагерь.
+		AI_Output(self,other,"DIA_Addon_Brandon_TooFar_04_01");	//We're headed back to the camp.
 	}
 	else
 	{
-		AI_Output(self,other,"DIA_Addon_Brandon_TooFar_04_02");	//Я возвращаюсь в лагерь.
+		AI_Output(self,other,"DIA_Addon_Brandon_TooFar_04_02");	//I'm headed back to the camp.
 	};
 	B_Addon_PiratesGoHome();
 	AI_StopProcessInfos(self);

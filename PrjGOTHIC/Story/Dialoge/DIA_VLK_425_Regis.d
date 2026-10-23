@@ -41,10 +41,10 @@ func int DIA_Regis_Hallo_Condition()
 
 func void DIA_Regis_Hallo_Info()
 {
-	AI_Output(self,other,"DIA_Regis_Hallo_13_00");	//Эй, ты недавно в этом городе, да?
-	AI_Output(other,self,"DIA_Regis_Hallo_15_01");	//Да, а ты?
-	AI_Output(self,other,"DIA_Regis_Hallo_13_02");	//Я приплыл с материка и вот теперь болтаюсь здесь без дела. У меня почти закончились деньги, поэтому, похоже, мне ничего другого не остается, кроме как поступить в ополчение.
-	AI_Output(self,other,"DIA_Regis_Hallo_13_03");	//Но я не хочу делать этого. Я не хочу, чтобы меня убили орки, когда я буду сражаться за короля.
+	AI_Output(self,other,"DIA_Regis_Hallo_13_00");	//Hey, you're new in town, huh?
+	AI_Output(other,self,"DIA_Regis_Hallo_15_01");	//Yes, and what about you?
+	AI_Output(self,other,"DIA_Regis_Hallo_13_02");	//I've come from the mainland, and now I'm hanging about here. I'm almost out of gold, so all I can do now is join the militia, I guess.
+	AI_Output(self,other,"DIA_Regis_Hallo_13_03");	//But I don't want to do that. I won't be slaughtered by those orcs on the King's behalf.
 };
 
 
@@ -54,7 +54,7 @@ instance DIA_Regis_MILIZ(C_Info)
 	nr = 5;
 	condition = DIA_Regis_MILIZ_Condition;
 	information = DIA_Regis_MILIZ_Info;
-	description = "Что ты можешь рассказать об ополчении?";
+	description = "What can you tell me about the militia?";
 };
 
 
@@ -68,11 +68,11 @@ func int DIA_Regis_MILIZ_Condition()
 
 func void DIA_Regis_MILIZ_Info()
 {
-	AI_Output(other,self,"DIA_Regis_MILIZ_15_00");	//Что ты можешь рассказать об ополчении?
-	AI_Output(self,other,"DIA_Regis_Add_13_01");	//Ими теперь командует один из паладинов. Некий лорд Андрэ.
-	AI_Output(self,other,"DIA_Regis_Add_13_02");	//Он пытается мобилизовать половину города на случай нападения орков.
-	AI_Output(self,other,"DIA_Regis_Add_13_03");	//Но чтобы вступить в ополчение, нужно быть гражданином этого города.
-	AI_Output(self,other,"DIA_Regis_Add_13_04");	//Насколько мне известно, если ты не являешься гражданином города, тебя все равно будут тренировать, но официально не зачислят.
+	AI_Output(other,self,"DIA_Regis_MILIZ_15_00");	//What can you tell me about the militia?
+	AI_Output(self,other,"DIA_Regis_Add_13_01");	//One of the paladins has taken command. A certain Lord Andre.
+	AI_Output(self,other,"DIA_Regis_Add_13_02");	//He's trying to mobilize half the city in case the orcs attack.
+	AI_Output(self,other,"DIA_Regis_Add_13_03");	//But you need to be a citizen of the town in order to be admitted.
+	AI_Output(self,other,"DIA_Regis_Add_13_04");	//As far as I know, if you're not a citizen, you can train anyway, but you won't be officially admitted.
 };
 
 
@@ -82,7 +82,7 @@ instance DIA_Regis_ANDRE(C_Info)
 	nr = 5;
 	condition = DIA_Regis_ANDRE_Condition;
 	information = DIA_Regis_ANDRE_Info;
-	description = "Что еще ты можешь рассказать о лорде Андрэ?";
+	description = "What else can you tell me about Lord Andre?";
 };
 
 
@@ -96,14 +96,14 @@ func int DIA_Regis_ANDRE_Condition()
 
 func void DIA_Regis_ANDRE_Info()
 {
-	AI_Output(other,self,"DIA_Regis_ANDRE_15_00");	//Что еще ты можешь рассказать о лорде Андрэ?
-	AI_Output(self,other,"DIA_Regis_Add_13_05");	//Он также занял должность судьи.
-	AI_Output(self,other,"DIA_Regis_Add_13_06");	//Если ты нарушил закон в городе, тебе придется держать ответ перед ним.
-	AI_Output(self,other,"DIA_Regis_Add_13_07");	//Я как-то подрался с одним горожанином.
-	AI_Output(self,other,"DIA_Regis_Add_13_08");	//Он побежал жаловаться к лорду Андрэ.
-	AI_Output(self,other,"DIA_Regis_Add_13_09");	//И этот пустяк обошелся мне в 50 золотых монет.
-	AI_Output(self,other,"DIA_Regis_Add_13_10");	//Хорошо еще, что это случилось ночью, а то были бы другие свидетели.
-	AI_Output(self,other,"DIA_Regis_Add_13_11");	//Чем больше людей жалуется на тебя, тем выше штраф.
+	AI_Output(other,self,"DIA_Regis_ANDRE_15_00");	//What else can you tell me about Lord Andre?
+	AI_Output(self,other,"DIA_Regis_Add_13_05");	//He has taken over the position of judge as well.
+	AI_Output(self,other,"DIA_Regis_Add_13_06");	//If you cause any trouble in this town, you're going to have to answer to him.
+	AI_Output(self,other,"DIA_Regis_Add_13_07");	//I was once in a brawl with a citizen.
+	AI_Output(self,other,"DIA_Regis_Add_13_08");	//He went crying to Lord Andre and ratted me out.
+	AI_Output(self,other,"DIA_Regis_Add_13_09");	//That little matter cost me 50 gold pieces.
+	AI_Output(self,other,"DIA_Regis_Add_13_10");	//I was lucky that it happened at night, or others would have witnessed it.
+	AI_Output(self,other,"DIA_Regis_Add_13_11");	//The more people complain about you in this town, the higher your penalty will be.
 };
 
 
@@ -113,7 +113,7 @@ instance DIA_Regis_Valentino(C_Info)
 	nr = 5;
 	condition = DIA_Regis_Valentino_Condition;
 	information = DIA_Regis_Valentino_Info;
-	description = "С кем ты дрался?";
+	description = "Who did you fight with?";
 };
 
 
@@ -127,9 +127,9 @@ func int DIA_Regis_Valentino_Condition()
 
 func void DIA_Regis_Valentino_Info()
 {
-	AI_Output(other,self,"DIA_Regis_Add_15_12");	//С кем ты дрался?
-	AI_Output(self,other,"DIA_Regis_Add_13_13");	//С парнем по имени Валентино. Он часто ошивается в таверне около храма.
-	AI_Output(self,other,"DIA_Regis_Add_13_14");	//Обычно я довольно мирный. Но ЭТОТ урод просто вывел меня из себя...
+	AI_Output(other,self,"DIA_Regis_Add_15_12");	//Who did you fight with?
+	AI_Output(self,other,"DIA_Regis_Add_13_13");	//With a fellow named Valentino. He often hangs out in the tavern near the temple.
+	AI_Output(self,other,"DIA_Regis_Add_13_14");	//I'm not usually a violent person. But THAT guy needed his face rearranged in the worst way ...
 };
 
 
@@ -139,7 +139,7 @@ instance DIA_Regis_ValDefeat(C_Info)
 	nr = 5;
 	condition = DIA_Regis_ValDefeat_Condition;
 	information = DIA_Regis_ValDefeat_Info;
-	description = "Я встретил этого Валентино...";
+	description = "I met Valentino ...";
 };
 
 
@@ -160,15 +160,15 @@ func int DIA_Regis_ValDefeat_Condition()
 
 func void DIA_Regis_ValDefeat_Info()
 {
-	AI_Output(other,self,"DIA_Regis_Add_15_15");	//Я встретил этого Валентино...
-	AI_Output(self,other,"DIA_Regis_Add_13_16");	//И?
+	AI_Output(other,self,"DIA_Regis_Add_15_15");	//I met Valentino ...
+	AI_Output(self,other,"DIA_Regis_Add_13_16");	//And?
 	if(!Npc_IsDead(Valentino))
 	{
-		AI_Output(other,self,"DIA_Regis_Add_15_17");	//Я задал ему хорошую взбучку...
-		AI_Output(self,other,"DIA_Regis_Add_13_18");	//(смеется) Он заслужил это...
-		AI_Output(self,other,"DIA_Regis_Add_13_19");	//Вот - я нашел это кольцо в его кармане, когда наша стычка закончилась.
+		AI_Output(other,self,"DIA_Regis_Add_15_17");	//I gave him a sound beating ...
+		AI_Output(self,other,"DIA_Regis_Add_13_18");	//(laughs) He deserved it ...
+		AI_Output(self,other,"DIA_Regis_Add_13_19");	//Here - I found this ring on him when our little disagreement had been settled.
 		B_GiveInvItems(self,other,ItRi_Prot_Edge_01_Valentino,1);
-		AI_Output(self,other,"DIA_Regis_Add_13_20");	//(ухмыляется) Ты можешь передать его следующему, кто надает ему тумаков...
+		AI_Output(self,other,"DIA_Regis_Add_13_20");	//(grinning) You're welcome to pass it on to the next person who beats him up ...
 	}
 	else
 	{
@@ -181,10 +181,10 @@ func void DIA_Regis_ValDefeat_Info()
 
 func void B_Regis_AboutThief()
 {
-	AI_Output(self,other,"DIA_Regis_PERM_13_01");	//Можно сказать и так.
-	AI_Output(self,other,"DIA_Regis_PERM_13_02");	//Говорят, Боспер, мастер-лучник, был ограблен. Причем самым наглым образом!
-	AI_Output(self,other,"DIA_Regis_PERM_13_03");	//Вор вломился в его лавку средь бела дня и схватил лук.
-	AI_Output(self,other,"DIA_Regis_PERM_13_04");	//Боспер побежал за ним, вопя 'Держи вора!'. Но вор оказался очень проворным.
+	AI_Output(self,other,"DIA_Regis_PERM_13_01");	//You could say that.
+	AI_Output(self,other,"DIA_Regis_PERM_13_02");	//They robbed Bosper the bow maker. What a brazen thing to do, I tell you!
+	AI_Output(self,other,"DIA_Regis_PERM_13_03");	//The fellow just ambled into the shop in broad daylight and grabbed himself a bow.
+	AI_Output(self,other,"DIA_Regis_PERM_13_04");	//And Bosper right after him, hollering 'Stop right there, you rogue!' But the thief was too fast.
 };
 
 var int Regis_Bogendieb;
@@ -196,7 +196,7 @@ instance DIA_Regis_PERM(C_Info)
 	condition = DIA_Regis_PERM_Condition;
 	information = DIA_Regis_PERM_Info;
 	permanent = TRUE;
-	description = "Слышал что-нибудь интересное?";
+	description = "Has anything exciting happened?";
 };
 
 
@@ -207,7 +207,7 @@ func int DIA_Regis_PERM_Condition()
 
 func void DIA_Regis_PERM_Info()
 {
-	AI_Output(other,self,"DIA_Regis_PERM_15_00");	//Слышал что-нибудь интересное?
+	AI_Output(other,self,"DIA_Regis_PERM_15_00");	//Has anything exciting happened?
 	if((Regis_Bogendieb == 0) && (MIS_Bosper_Bogen != LOG_SUCCESS))
 	{
 		B_Regis_AboutThief();
@@ -222,26 +222,26 @@ func void DIA_Regis_PERM_Info()
 		}
 		else
 		{
-			AI_Output(self,other,"DIA_Regis_PERM_13_02");	//Говорят, Боспер, мастер-лучник, был ограблен. Причем самым наглым образом!
+			AI_Output(self,other,"DIA_Regis_PERM_13_02");	//They robbed Bosper the bow maker. What a brazen thing to do, I tell you!
 		};
-		AI_Output(self,other,"DIA_Regis_PERM_13_05");	//А потом какой-то честный человек нашел этот лук и вернул Босперу.
-		AI_Output(self,other,"DIA_Regis_PERM_13_06");	//Это странно - в наше время обычно никому нет дела до других, но этот парень сам зашел к нему и вернул лук.
+		AI_Output(self,other,"DIA_Regis_PERM_13_05");	//And then an honest finder actually brought that stolen bow back to Bosper.
+		AI_Output(self,other,"DIA_Regis_PERM_13_06");	//That's odd - you'd think it's everyone for himself in times like these, but this man just drops in and returns that bow.
 		Regis_Bogendieb = 2;
 	}
 	else if(Kapitel != 3)
 	{
-		AI_Output(self,other,"DIA_Regis_PERM_13_07");	//Пока все тихо. Но я думаю, что когда придут орки, мы это заметим...
+		AI_Output(self,other,"DIA_Regis_PERM_13_07");	//Oh well, all's quiet. I suppose that when the orcs come, we can't fail to notice ...
 	}
 	else if(MIS_RescueBennet == LOG_SUCCESS)
 	{
-		AI_Output(self,other,"DIA_Regis_PERM_13_08");	//Выяснилось, что этот наемник невиновен, и им пришлось отпустить его.
-		AI_Output(self,other,"DIA_Regis_PERM_13_09");	//Лорд Хаген, должно быть, вне себя от ярости.
+		AI_Output(self,other,"DIA_Regis_PERM_13_08");	//They actually found out that the mercenary is innocent, and they had to let him go.
+		AI_Output(self,other,"DIA_Regis_PERM_13_09");	//Lord Hagen must be beside himself with rage.
 	}
 	else
 	{
-		AI_Output(self,other,"DIA_Regis_PERM_13_10");	//Весь город только и говорит об этом. Ты помнишь Лотара, паладина?
-		AI_Output(other,self,"DIA_Regis_PERM_15_11");	//Может быть.
-		AI_Output(self,other,"DIA_Regis_PERM_13_12");	//Так вот, он мертв. Убит прямо на улице. В этом подозревают наемников, конечно же.
+		AI_Output(self,other,"DIA_Regis_PERM_13_10");	//The entire city is abuzz with it. Do you remember Lothar, the paladin?
+		AI_Output(other,self,"DIA_Regis_PERM_15_11");	//Maybe.
+		AI_Output(self,other,"DIA_Regis_PERM_13_12");	//Anyway, he's dead. Murdered out in the street. They're blaming the mercenaries, of course.
 	};
 };
 
@@ -252,7 +252,7 @@ instance DIA_Regis_Crew(C_Info)
 	nr = 51;
 	condition = DIA_Regis_Crew_Condition;
 	information = DIA_Regis_Crew_Info;
-	description = "Я пытаюсь собрать команду для морской прогулки.";
+	description = "I'm trying to find a crew for a sea voyage.";
 };
 
 
@@ -266,8 +266,8 @@ func int DIA_Regis_Crew_Condition()
 
 func void DIA_Regis_Crew_Info()
 {
-	AI_Output(other,self,"DIA_Regis_Crew_15_00");	//Я пытаюсь собрать команду для морской прогулки.
-	AI_Output(self,other,"DIA_Regis_Crew_13_01");	//Ничем не могу помочь. Тебе лучше поспрашивать в порту, ну или может в кабаке.
-	AI_Output(self,other,"DIA_Regis_Crew_13_02");	//Если здесь еще остались моряки, то, скорее всего, ты найдешь их там.
+	AI_Output(other,self,"DIA_Regis_Crew_15_00");	//I'm trying to find a crew for a sea voyage.
+	AI_Output(self,other,"DIA_Regis_Crew_13_01");	//I can't help you with that. You should probably have a look around the harbor, or maybe in the pub.
+	AI_Output(self,other,"DIA_Regis_Crew_13_02");	//If there are any sailors left here, you'll probably find them there.
 };
 

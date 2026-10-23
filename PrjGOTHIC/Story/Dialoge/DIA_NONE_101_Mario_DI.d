@@ -28,7 +28,7 @@ instance DIA_NONE_101_MARIO_DI_Job(C_Info)
 	condition = DIA_NONE_101_MARIO_DI_Job_Condition;
 	information = DIA_NONE_101_MARIO_DI_Job_Info;
 	permanent = TRUE;
-	description = "Тогда у тебя есть шанс показать свои боевые способности.";
+	description = "Here's your chance to prove your fighting abilities.";
 };
 
 
@@ -42,10 +42,10 @@ func int DIA_NONE_101_MARIO_DI_Job_Condition()
 
 func void DIA_NONE_101_MARIO_DI_Job_Info()
 {
-	AI_Output(other,self,"DIA_NONE_101_MARIO_DI_Job_15_00");	//Тогда у тебя есть шанс показать свои боевые способности.
-	AI_Output(self,other,"DIA_NONE_101_MARIO_DI_Job_07_01");	//Помедленнее. Всему свое время.
-	AI_Output(other,self,"DIA_NONE_101_MARIO_DI_Job_15_02");	//Ммм. Я именно этого и ожидал от тебя.
-	AI_Output(self,other,"DIA_NONE_101_MARIO_DI_Job_07_03");	//Подожди.
+	AI_Output(other,self,"DIA_NONE_101_MARIO_DI_Job_15_00");	//Here's your chance to prove your fighting abilities.
+	AI_Output(self,other,"DIA_NONE_101_MARIO_DI_Job_07_01");	//Slowly. Everything in its time.
+	AI_Output(other,self,"DIA_NONE_101_MARIO_DI_Job_15_02");	//Mmh. That's just what I'd expected from you.
+	AI_Output(self,other,"DIA_NONE_101_MARIO_DI_Job_07_03");	//Just wait.
 };
 
 

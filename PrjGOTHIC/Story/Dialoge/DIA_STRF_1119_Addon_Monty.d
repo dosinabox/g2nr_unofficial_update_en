@@ -29,7 +29,7 @@ instance DIA_Addon_Monty_Hi(C_Info)
 	nr = 2;
 	condition = DIA_Addon_Monty_Hi_Condition;
 	information = DIA_Addon_Monty_Hi_Info;
-	description = "Как идут дела?";
+	description = "Hey, how's it going?";
 };
 
 
@@ -40,11 +40,11 @@ func int DIA_Addon_Monty_Hi_Condition()
 
 func void DIA_Addon_Monty_Hi_Info()
 {
-	AI_Output(other,self,"DIA_Addon_Monty_Hi_15_00");	//Как идут дела?
-	AI_Output(self,other,"DIA_Addon_Monty_Hi_08_01");	//Я жив - и это все, что имеет для меня значение.
+	AI_Output(other,self,"DIA_Addon_Monty_Hi_15_00");	//Hey, how's it going?
+	AI_Output(self,other,"DIA_Addon_Monty_Hi_08_01");	//I'm alive - that's all I care about.
 	if(Monty_Einmal == FALSE)
 	{
-		AI_Output(self,other,"DIA_Addon_Monty_Hi_08_02");	//Если ты хочешь что-либо обсудить, тебе нужен Патрик.
+		AI_Output(self,other,"DIA_Addon_Monty_Hi_08_02");	//If you've got something to discuss, Patrick's your man.
 		Monty_Einmal = TRUE;
 	};
 };
@@ -68,8 +68,8 @@ func int DIA_Addon_Monty_Hacken_Condition()
 func void DIA_Addon_Monty_Hacken_Info()
 {
 	B_Say(other,self,"$ADDON_GOLD_DESCRIPTION");
-	AI_Output(self,other,"DIA_Addon_Monty_Hacken_08_00");	//Для эффективной работы очень важен угол удара.
-	AI_Output(self,other,"DIA_Addon_Monty_Hacken_08_01");	//Угол должен быть не слишком тупым и не слишком острым. Тогда ты добудешь самородки и не выронишь кирку.
+	AI_Output(self,other,"DIA_Addon_Monty_Hacken_08_00");	//Well, the angle at which you strike is crucial for efficient mining.
+	AI_Output(self,other,"DIA_Addon_Monty_Hacken_08_01");	//Not too flat and not too steep, that way you'll get at the nuggets and make your pick hold up forever.
 	B_Upgrade_Hero_HackChance(5);
 };
 

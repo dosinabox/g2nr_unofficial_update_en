@@ -16,7 +16,7 @@ instance DIA_Addon_Paul_Hi(C_Info)
 	nr = 1;
 	condition = DIA_Addon_Paul_Hi_Condition;
 	information = DIA_Addon_Paul_Hi_Info;
-	description = "У тебя есть что-нибудь из кузнечного инструмента?";
+	description = "Do you deal in smithy equipment?";
 };
 
 
@@ -27,9 +27,9 @@ func int DIA_Addon_Paul_Hi_Condition()
 
 func void DIA_Addon_Paul_Hi_Info()
 {
-	AI_Output(other,self,"DIA_Addon_Paul_Hi_15_00");	//У тебя есть что-нибудь из кузнечного инструмента?
-	AI_Output(self,other,"DIA_Addon_Paul_Hi_03_01");	//У Хуно есть сталь. У меня только несколько кусков руды.
-	AI_Output(self,other,"DIA_Addon_Paul_Hi_03_02");	//Но я не отдам их. Это единственное, что у меня осталось ценного.
+	AI_Output(other,self,"DIA_Addon_Paul_Hi_15_00");	//Do you deal in smithy equipment?
+	AI_Output(self,other,"DIA_Addon_Paul_Hi_03_01");	//Huno has steel. I only have a few lumps of ore.
+	AI_Output(self,other,"DIA_Addon_Paul_Hi_03_02");	//But I won't give that up. It's the only thing I have of value.
 };
 
 
@@ -39,7 +39,7 @@ instance DIA_Addon_Paul_Huno(C_Info)
 	nr = 2;
 	condition = DIA_Addon_Paul_Huno_Condition;
 	information = DIA_Addon_Paul_Huno_Info;
-	description = "Ты работаешь на Хуно?";
+	description = "Do you work for Huno?";
 };
 
 
@@ -53,10 +53,10 @@ func int DIA_Addon_Paul_Huno_Condition()
 
 func void DIA_Addon_Paul_Huno_Info()
 {
-	AI_Output(other,self,"DIA_Addon_Paul_Huno_15_00");	//Ты работаешь на Хуно?
-	AI_Output(self,other,"DIA_Addon_Paul_Huno_03_01");	//Я хотел заработать немного золота, стал работать с ним. Но с тех пор Эстебан не дал мне ничего.
-	AI_Output(self,other,"DIA_Addon_Paul_Huno_03_02");	//Он сказал, что я ему больше не пригожусь.
-	AI_Output(self,other,"DIA_Addon_Paul_Huno_03_03");	//А чем я могу еще заняться, кроме как продолжать работать с Хуно?
+	AI_Output(other,self,"DIA_Addon_Paul_Huno_15_00");	//Do you work for Huno?
+	AI_Output(self,other,"DIA_Addon_Paul_Huno_03_01");	//I wanted to make a bit of gold and took up with Huno. But since then, Esteban hasn't given me anything at all.
+	AI_Output(self,other,"DIA_Addon_Paul_Huno_03_02");	//He said he can't use me any more.
+	AI_Output(self,other,"DIA_Addon_Paul_Huno_03_03");	//What else can I do but continue to slave away for Huno?
 };
 
 
@@ -81,7 +81,7 @@ func int DIA_Addon_Paul_Attentat_Condition()
 func void DIA_Addon_Paul_Attentat_Info()
 {
 	B_Say(other,self,"$ATTENTAT_ADDON_DESCRIPTION");
-	AI_Output(self,other,"DIA_Addon_Paul_Attentat_03_00");	//Ничего, приятель. И тут уж ничего не поделаешь! Что ты хочешь от меня?
+	AI_Output(self,other,"DIA_Addon_Paul_Attentat_03_00");	//Nothing, man! I didn't have anything to do with it! What do you want from me?
 };
 
 
@@ -91,7 +91,7 @@ instance DIA_Addon_Paul_HunoVerdacht(C_Info)
 	nr = 4;
 	condition = DIA_Addon_Paul_HunoVerdacht_Condition;
 	information = DIA_Addon_Paul_HunoVerdacht_Info;
-	description = "Хуно подозревается в причастности к нападению...";
+	description = "Huno is suspected of having something to do with the attack...";
 };
 
 
@@ -105,8 +105,8 @@ func int DIA_Addon_Paul_HunoVerdacht_Condition()
 
 func void DIA_Addon_Paul_HunoVerdacht_Info()
 {
-	AI_Output(other,self,"DIA_Addon_Paul_HunoVerdacht_15_00");	//Хуно подозревается в причастности к нападению...
-	AI_Output(self,other,"DIA_Addon_Paul_HunoVerdacht_03_01");	//Я ничего про это не знаю!
+	AI_Output(other,self,"DIA_Addon_Paul_HunoVerdacht_15_00");	//Huno is suspected of having something to do with the attack...
+	AI_Output(self,other,"DIA_Addon_Paul_HunoVerdacht_03_01");	//I don't know anything about it!
 };
 
 
@@ -116,7 +116,7 @@ instance DIA_Addon_Paul_HunoArbeit(C_Info)
 	nr = 5;
 	condition = DIA_Addon_Paul_HunoArbeit_Condition;
 	information = DIA_Addon_Paul_HunoArbeit_Info;
-	description = "Но ты же работаешь на Хуно! Так что ты должен что-то знать!";
+	description = "But you work for Huno! So you do know something!";
 };
 
 
@@ -130,8 +130,8 @@ func int DIA_Addon_Paul_HunoArbeit_Condition()
 
 func void DIA_Addon_Paul_HunoArbeit_Info()
 {
-	AI_Output(other,self,"DIA_Addon_Paul_HunoArbeit_15_00");	//Но ты же работаешь на Хуно! Так что ты должен что-то знать!
-	AI_Output(self,other,"DIA_Addon_Paul_HunoArbeit_03_01");	//(в отчаянии) Я ничего не знаю - честно! Мне нужно идти!
+	AI_Output(other,self,"DIA_Addon_Paul_HunoArbeit_15_00");	//But you work for Huno! So you do know something!
+	AI_Output(self,other,"DIA_Addon_Paul_HunoArbeit_03_01");	//(despairingly) I know nothing - honest! I have to go now!
 	AI_StopProcessInfos(self);
 	Npc_ExchangeRoutine(self,"AWAY");
 };
@@ -143,7 +143,7 @@ instance DIA_Addon_Paul_FearEsteban(C_Info)
 	nr = 5;
 	condition = DIA_Addon_Paul_FearEsteban_Condition;
 	information = DIA_Addon_Paul_FearEsteban_Info;
-	description = "Ты знаешь, что Эстебан сделает с тобой, если узнает, что ты прикрываешь Хуно?";
+	description = "Do you know what Esteban will do to you when he finds out you're covering for Huno?";
 };
 
 
@@ -157,8 +157,8 @@ func int DIA_Addon_Paul_FearEsteban_Condition()
 
 func void DIA_Addon_Paul_FearEsteban_Info()
 {
-	AI_Output(other,self,"DIA_Addon_Paul_FearEsteban_15_00");	//Ты знаешь, что Эстебан сделает с тобой, если узнает, что ты прикрываешь Хуно?
-	AI_Output(self,other,"DIA_Addon_Paul_FearEsteban_03_01");	//Парень! Оставь меня в покое. Я не имею никакого отношения к этому.
+	AI_Output(other,self,"DIA_Addon_Paul_FearEsteban_15_00");	//Do you know what Esteban will do to you when he finds out you're covering for Huno?
+	AI_Output(self,other,"DIA_Addon_Paul_FearEsteban_03_01");	//Man! Leave me alone. I don't have anything to do with that business.
 	AI_StopProcessInfos(self);
 	Npc_ExchangeRoutine(self,"PRESTART");
 };
@@ -170,7 +170,7 @@ instance DIA_Addon_Paul_MaulPaul(C_Info)
 	nr = 5;
 	condition = DIA_Addon_Paul_MaulPaul_Condition;
 	information = DIA_Addon_Paul_MaulPaul_Info;
-	description = "Пол, скажи мне, что тебе известно, или я размажу тебя по этой стенке!";
+	description = "Tell me what you know, right now!";
 };
 
 
@@ -184,15 +184,15 @@ func int DIA_Addon_Paul_MaulPaul_Condition()
 
 func void DIA_Addon_Paul_MaulPaul_Info()
 {
-	AI_Output(other,self,"DIA_Addon_Paul_MaulPaul_15_00");	//(дружелюбно) Пол, скажи мне, что тебе известно, или я размажу тебя по этой стенке!
-	AI_Output(self,other,"DIA_Addon_Paul_MaulPaul_03_01");	//Ты не можешь избить меня просто потому, что ты работаешь на босса.
-	AI_Output(other,self,"DIA_Addon_Paul_MaulPaul_15_02");	//(любезно) Могу!
-	AI_Output(self,other,"DIA_Addon_Paul_MaulPaul_03_03");	//Не говори глупостей!
-	AI_Output(other,self,"DIA_Addon_Paul_MaulPaul_15_04");	//(нетерпеливо) Пол...
-	AI_Output(self,other,"DIA_Addon_Paul_MaulPaul_03_05");	//(лихорадочно) Я знаю только, что у Хуно с Эстебаном, ну, какие-то разногласия.
-	AI_Output(self,other,"DIA_Addon_Paul_MaulPaul_03_06");	//(лихорадочно) При мне он... он постоянно ругается на Эстебана. Что тот испортил ему дело, ну и все такое...
-	AI_Output(self,other,"DIA_Addon_Paul_MaulPaul_03_07");	//Я только слушал и никогда ничего не говорил.
-	AI_Output(other,self,"DIA_Addon_Paul_MaulPaul_15_08");	//Отлично! Вот видишь, это было не так сложно.
+	AI_Output(other,self,"DIA_Addon_Paul_MaulPaul_15_00");	//(friendly) Tell me what you know now or I'll slam you into the wall, Paul!
+	AI_Output(self,other,"DIA_Addon_Paul_MaulPaul_03_01");	//You can't rough me up just because you work for the boss.
+	AI_Output(other,self,"DIA_Addon_Paul_MaulPaul_15_02");	//(nicely) I can!
+	AI_Output(self,other,"DIA_Addon_Paul_MaulPaul_03_03");	//Cut the crap!
+	AI_Output(other,self,"DIA_Addon_Paul_MaulPaul_15_04");	//(impatient) Paul...
+	AI_Output(self,other,"DIA_Addon_Paul_MaulPaul_03_05");	//(hectically) All I know is that Huno has a bone to pick with Esteban.
+	AI_Output(self,other,"DIA_Addon_Paul_MaulPaul_03_06");	//(hectically) He's constantly going on at me about that Esteban. That he screwed up business for him and so on...
+	AI_Output(self,other,"DIA_Addon_Paul_MaulPaul_03_07");	//I only listened and never said anything.
+	AI_Output(other,self,"DIA_Addon_Paul_MaulPaul_15_08");	//Exactly! You see. That wasn't so bad.
 	Npc_ExchangeRoutine(self,"START");
 	Paul_TellAll = TRUE;
 	B_LogEntry(TOPIC_Addon_Esteban,"Пол сказал, что Хуно ненавидит Эстебана, потому что он проворачивает свои дела.");
@@ -224,7 +224,7 @@ func void DIA_Addon_Paul_Mine_Info()
 {
 	B_Say(other,self,"$MINE_ADDON_DESCRIPTION");
 	B_GiveInvItems(other,self,ItMi_Addon_Stone_01,1);
-	AI_Output(self,other,"DIA_Addon_BDT_1070_Paul_Mine_03_00");	//Наконец! Вот, я хочу, чтобы ты взял за это мою руду.
+	AI_Output(self,other,"DIA_Addon_BDT_1070_Paul_Mine_03_00");	//Finally! Here, I want you to have my ore for that.
 	B_GiveInvItems(self,other,ItMi_Nugget,2);
 	Player_SentBuddler += 1;
 	B_GivePlayerXP(XP_Addon_MINE);
@@ -240,7 +240,7 @@ instance DIA_Addon_Paul_PERM(C_Info)
 	condition = DIA_Addon_Paul_PERM_Condition;
 	information = DIA_Addon_Paul_PERM_Info;
 	permanent = TRUE;
-	description = "С тобой все в порядке?";
+	description = "Everything else all right with you?";
 };
 
 
@@ -254,18 +254,18 @@ func int DIA_Addon_Paul_PERM_Condition()
 
 func void DIA_Addon_Paul_PERM_Info()
 {
-	AI_Output(other,self,"DIA_Addon_Paul_PERM_15_00");	//С тобой все в порядке?
+	AI_Output(other,self,"DIA_Addon_Paul_PERM_15_00");	//Everything else all right with you?
 	if(Npc_GetDistToWP(self,"ADW_MINE_PICK_07") <= 500)
 	{
-		AI_Output(self,other,"DIA_Addon_Paul_PERM_03_01");	//Да, я получу кучу золота из этой скалы!
+		AI_Output(self,other,"DIA_Addon_Paul_PERM_03_01");	//Yes, I'll get a heap of gold out of this rock!
 	}
 	else if((Paul_TellAll == TRUE) && (Huno_zuSnaf == FALSE))
 	{
-		AI_Output(self,other,"DIA_Addon_Paul_PERM_03_02");	//Я рассказал тебе все, что я знаю!
+		AI_Output(self,other,"DIA_Addon_Paul_PERM_03_02");	//I told you everything I know!
 	}
 	else
 	{
-		AI_Output(self,other,"DIA_Addon_Paul_PERM_03_03");	//Я просто хочу делать свою работу, приятель!
+		AI_Output(self,other,"DIA_Addon_Paul_PERM_03_03");	//I just want to do my job, man!
 	};
 };
 

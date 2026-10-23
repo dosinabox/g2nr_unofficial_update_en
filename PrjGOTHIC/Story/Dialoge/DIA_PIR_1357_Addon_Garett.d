@@ -12,9 +12,9 @@ instance DIA_Addon_Garett_EXIT(C_Info)
 
 func void B_GarettTradeIntro()
 {
-	AI_Output(self,other,"DIA_Addon_Garett_Hello_09_01");	//Мое имя Гаретт. Если тебе что-нибудь понадобится, спроси у меня.
-	AI_Output(self,other,"DIA_Addon_Garett_Hello_09_02");	//Я могу достать практически что угодно. Вино, оружие - все, что может тебе понадобиться.
-	AI_Output(self,other,"DIA_Addon_Garett_Hello_09_03");	//Кроме самогона. Если тебе нужен самогон, иди к Сэмюэлю.
+	AI_Output(self,other,"DIA_Addon_Garett_Hello_09_01");	//I'm Garett. If there's anything you need, ask me first.
+	AI_Output(self,other,"DIA_Addon_Garett_Hello_09_02");	//I can get you almost anything. Wine, weapons, and other stuff you might need.
+	AI_Output(self,other,"DIA_Addon_Garett_Hello_09_03");	//Except for booze - if it's a decent drink you want, go see Samuel.
 	if(!Npc_KnowsInfo(other,DIA_Addon_Skip_News))
 	{
 		Log_CreateTopic(TOPIC_Addon_PIR_Trader,LOG_NOTE);
@@ -45,10 +45,10 @@ func int DIA_Addon_Garett_Anheuern_Condition()
 
 func void DIA_Addon_Garett_Anheuern_Info()
 {
-	AI_Output(self,other,"DIA_Addon_Garett_Anheuern_09_00");	//Даже не предлагай мне присоединиться к твоей группе.
-	AI_Output(self,other,"DIA_Addon_Garett_Anheuern_09_01");	//Как ты думаешь, что здесь начнется, если я уйду?
-	AI_Output(self,other,"DIA_Addon_Garett_Anheuern_09_02");	//Да тут к моему возвращению не останется ни одного ящика!
-	AI_Output(self,other,"DIA_Addon_Garett_Anheuern_09_03");	//Нет, я должен оставаться здесь и охранять наши запасы.
+	AI_Output(self,other,"DIA_Addon_Garett_Anheuern_09_00");	//Don't even think about asking me to join your raiding troop.
+	AI_Output(self,other,"DIA_Addon_Garett_Anheuern_09_01");	//What do you think the other boys will do once I'm gone, huh?
+	AI_Output(self,other,"DIA_Addon_Garett_Anheuern_09_02");	//When I come back, there won't be ONE full crate left in my hut!
+	AI_Output(self,other,"DIA_Addon_Garett_Anheuern_09_03");	//I'll just stay here and guard our supplies.
 	if(!Npc_KnowsInfo(other,DIA_Addon_Garett_Hello))
 	{
 		B_GarettTradeIntro();
@@ -79,7 +79,7 @@ func int DIA_Addon_Garett_Hello_Condition()
 
 func void DIA_Addon_Garett_Hello_Info()
 {
-	AI_Output(self,other,"DIA_Addon_Garett_Hello_09_00");	//Так-так. Новое лицо. Надеюсь, ты не один из этих грязных бандитов?
+	AI_Output(self,other,"DIA_Addon_Garett_Hello_09_00");	//What have we here? A fresh face. And not one of those filthy bandits, I hope.
 	B_GarettTradeIntro();
 };
 
@@ -90,7 +90,7 @@ instance DIA_Addon_Garett_Samuel(C_Info)
 	nr = 2;
 	condition = DIA_Addon_Garett_Samuel_Condition;
 	information = DIA_Addon_Garett_Samuel_Info;
-	description = "Кто такой Сэмюэль?";
+	description = "Who's Samuel?";
 };
 
 
@@ -110,12 +110,12 @@ func int DIA_Addon_Garett_Samuel_Condition()
 
 func void DIA_Addon_Garett_Samuel_Info()
 {
-	AI_Output(other,self,"DIA_Addon_Garett_Samuel_15_00");	//Кто такой Сэмюэль?
-	AI_Output(self,other,"DIA_Addon_Garett_Samuel_09_01");	//Наш самогонщик. У него есть пещера на берегу, недалеко от лагеря.
-	AI_Output(self,other,"DIA_Addon_Garett_Samuel_09_02");	//Просто иди по берегу на север, и ты ее найдешь.
-	AI_Output(self,other,"DIA_Addon_Garett_Samuel_09_03");	//Я бы посоветовал тебе запастись грогом.
-	AI_Output(self,other,"DIA_Addon_Garett_Samuel_09_04");	//Не все наши ребята приветливо относятся к новичкам. Надеюсь, ты меня понимаешь.
-	AI_Output(self,other,"DIA_Addon_Garett_Samuel_09_05");	//А бутылка-другая грога может сотворить настоящие чудеса!
+	AI_Output(other,self,"DIA_Addon_Garett_Samuel_15_00");	//Who's Samuel?
+	AI_Output(self,other,"DIA_Addon_Garett_Samuel_09_01");	//He's our moonshiner. He's got his cave on the beach, a little distance from the camp.
+	AI_Output(self,other,"DIA_Addon_Garett_Samuel_09_02");	//You can't miss it, just walk north.
+	AI_Output(self,other,"DIA_Addon_Garett_Samuel_09_03");	//You'll be well advised to keep yourself supplied with grog.
+	AI_Output(self,other,"DIA_Addon_Garett_Samuel_09_04");	//Some of the boys here aren't very fond of greenhorns at all, if you get my drift.
+	AI_Output(self,other,"DIA_Addon_Garett_Samuel_09_05");	//A decent swig of grog can work wonders for you!
 	Log_CreateTopic(TOPIC_Addon_PIR_Trader,LOG_NOTE);
 	B_LogEntry(TOPIC_Addon_PIR_Trader,Log_Text_Addon_SamuelTrade);
 };
@@ -127,7 +127,7 @@ instance DIA_Addon_Garett_Warez(C_Info)
 	nr = 3;
 	condition = DIA_Addon_Garett_Warez_Condition;
 	information = DIA_Addon_Garett_Warez_Info;
-	description = "Откуда ты получаешь свои товары?";
+	description = "Where do you get your supplies?";
 };
 
 
@@ -138,10 +138,10 @@ func int DIA_Addon_Garett_Warez_Condition()
 
 func void DIA_Addon_Garett_Warez_Info()
 {
-	AI_Output(other,self,"DIA_Addon_Garett_Warez_15_00");	//Откуда ты получаешь свои товары?
-	AI_Output(self,other,"DIA_Addon_Garett_Warez_09_01");	//Когда Скип ездит в Хоринис, он всегда привозит оттуда множество вещей.
-	AI_Output(self,other,"DIA_Addon_Garett_Warez_09_02");	//До недавнего времени часть из них он напрямую продавал бандитам.
-	AI_Output(self,other,"DIA_Addon_Garett_Warez_09_03");	//Но сейчас у нас с бандитами война, так что все товары оказываются у меня.
+	AI_Output(other,self,"DIA_Addon_Garett_Warez_15_00");	//Where do you get your supplies?
+	AI_Output(self,other,"DIA_Addon_Garett_Warez_09_01");	//Skip always brings loads of stuff from Khorinis when he visits there.
+	AI_Output(self,other,"DIA_Addon_Garett_Warez_09_02");	//Until recently, he used to sell some of it directly to the bandits.
+	AI_Output(self,other,"DIA_Addon_Garett_Warez_09_03");	//But since we've been at war with the bandits, I'm the one who ends up with all the stuff now.
 };
 
 
@@ -151,7 +151,7 @@ instance DIA_Addon_Garett_Bandits(C_Info)
 	nr = 3;
 	condition = DIA_Addon_Garett_Bandits_Condition;
 	information = DIA_Addon_Garett_Bandits_Info;
-	description = "Что ты знаешь о бандитах?";
+	description = "What do you know about the bandits?";
 };
 
 
@@ -166,9 +166,9 @@ func int DIA_Addon_Garett_Bandits_Condition()
 func void DIA_Addon_Garett_Bandits_Info()
 {
 	DIA_Common_WhatDoYouKnowAboutBandits();
-	AI_Output(self,other,"DIA_Addon_Garett_Bandits_09_01");	//Об этом тебе лучше спросить у Скипа.
-	AI_Output(self,other,"DIA_Addon_Garett_Bandits_09_02");	//Он довольно много общался с этой шайкой.
-	AI_Output(self,other,"DIA_Addon_Garett_Bandits_09_03");	//А сейчас Грег приказал нам убивать каждого бандита, подходящего к лагерю.
+	AI_Output(self,other,"DIA_Addon_Garett_Bandits_09_01");	//You'd better ask Skip about that.
+	AI_Output(self,other,"DIA_Addon_Garett_Bandits_09_02");	//He's been through quite a lot with that bunch, let me tell you.
+	AI_Output(self,other,"DIA_Addon_Garett_Bandits_09_03");	//Greg has given orders to do away with any bandit who shows up near the camp.
 };
 
 
@@ -178,7 +178,7 @@ instance DIA_Addon_Garett_Greg(C_Info)
 	nr = 4;
 	condition = DIA_Addon_Garett_Greg_Condition;
 	information = DIA_Addon_Garett_Greg_Info;
-	description = "Ваш капитан Грег. Какой он?";
+	description = "Your Captain Greg. What's he like?";
 };
 
 
@@ -189,17 +189,17 @@ func int DIA_Addon_Garett_Greg_Condition()
 
 func void DIA_Addon_Garett_Greg_Info()
 {
-	AI_Output(other,self,"DIA_Addon_Garett_Greg_15_00");	//Ваш капитан Грег. Какой он?
-	AI_Output(self,other,"DIA_Addon_Garett_Greg_09_01");	//С этим старым морским волком лучше не шутить.
-	AI_Output(self,other,"DIA_Addon_Garett_Greg_09_02");	//К тому же он жаден до невозможности.
+	AI_Output(other,self,"DIA_Addon_Garett_Greg_15_00");	//Your Captain Greg. What's he like?
+	AI_Output(self,other,"DIA_Addon_Garett_Greg_09_01");	//He's a tough old bastard, and no doubt about it.
+	AI_Output(self,other,"DIA_Addon_Garett_Greg_09_02");	//And greedy to the bone.
 	if(!Npc_KnowsInfo(other,DIA_Addon_Greg_GiveFrancisBook))
 	{
-		AI_Output(self,other,"DIA_Addon_Garett_Greg_09_03");	//Фрэнсис, его казначей, платит нам ровно столько, сколько нужно, чтобы мы не подняли бунт.
+		AI_Output(self,other,"DIA_Addon_Garett_Greg_09_03");	//He makes Francis, our treasurer, pay out not a penny more than what it takes to prevent a mutiny.
 	};
-	AI_Output(self,other,"DIA_Addon_Garett_Greg_09_04");	//А если нам попадется что-нибудь действительно ценное, капитан тут же забирает это себе.
-	AI_Output(self,other,"DIA_Addon_Garett_Greg_09_05");	//Однажды на королевском фрегате я нашел золотой компас.
-	AI_Output(self,other,"DIA_Addon_Garett_Greg_09_06");	//Конечно же, этот ублюдок Грег отобрал его у меня.
-	AI_Output(self,other,"DIA_Addon_Garett_Greg_09_07");	//Наверняка он его где-нибудь закопал. Он так поступает со всеми своими сокровищами.
+	AI_Output(self,other,"DIA_Addon_Garett_Greg_09_04");	//And if one of us ever gets his hands on something REALLY valuable, he'll inevitably take it for himself.
+	AI_Output(self,other,"DIA_Addon_Garett_Greg_09_05");	//I once took a compass from a royal frigate.
+	AI_Output(self,other,"DIA_Addon_Garett_Greg_09_06");	//That bastard Greg made me hand it over, of course.
+	AI_Output(self,other,"DIA_Addon_Garett_Greg_09_07");	//Bah. He probably buried it somewhere, just like the rest of his treasures.
 };
 
 
@@ -209,7 +209,7 @@ instance DIA_Addon_Garett_Tips(C_Info)
 	nr = 5;
 	condition = DIA_Addon_Garett_Tips_Condition;
 	information = DIA_Addon_Garett_Tips_Info;
-	description = "А где он мог закопать твой компас?";
+	description = "Where might Greg have buried that compass?";
 };
 
 
@@ -223,23 +223,23 @@ func int DIA_Addon_Garett_Tips_Condition()
 
 func void DIA_Addon_Garett_Tips_Info()
 {
-	AI_Output(other,self,"DIA_Addon_Garett_Tips_15_00");	//А где он мог закопать твой компас?
-	AI_Output(self,other,"DIA_Addon_Garett_Tips_09_01");	//Однажды Грег сказал мне, что компас охраняет сама Смерть. А потом он расхохотался.
-	AI_Output(other,self,"DIA_Addon_Garett_Tips_15_02");	//Что-нибудь еще?
-	AI_Output(self,other,"DIA_Addon_Garett_Tips_09_03");	//На юге есть бухточка, добраться до которой можно только по морю.
-	AI_Output(self,other,"DIA_Addon_Garett_Tips_09_04");	//Грег нередко там бывает. Может быть, тебе удастся там что-нибудь найти.
-	AI_Output(self,other,"DIA_Addon_Garett_Tips_09_05");	//Однажды я сам попытался исследовать это место, но оказалось, что оно кишит монстрами.
-	AI_Output(self,other,"DIA_Addon_Garett_Tips_09_06");	//Если ты все же решишься туда отправиться, не забудь кирку.
+	AI_Output(other,self,"DIA_Addon_Garett_Tips_15_00");	//Where might Greg have buried that compass?
+	AI_Output(self,other,"DIA_Addon_Garett_Tips_09_01");	//Greg once told me that Death himself watches over my compass. Then he laughed.
+	AI_Output(other,self,"DIA_Addon_Garett_Tips_15_02");	//Anything else?
+	AI_Output(self,other,"DIA_Addon_Garett_Tips_09_03");	//There's a beach at the southern coast. It can only be reached by sea.
+	AI_Output(self,other,"DIA_Addon_Garett_Tips_09_04");	//Greg is said to have been there often. Maybe you'll find something there.
+	AI_Output(self,other,"DIA_Addon_Garett_Tips_09_05");	//I once went there to see what I might find myself, but the area is teeming with monsters.
+	AI_Output(self,other,"DIA_Addon_Garett_Tips_09_06");	//If you really want to give it a try, don't forget to bring a pick.
 	MIS_Addon_Garett_BringKompass = LOG_RUNNING;
 	Log_CreateTopic(TOPIC_Addon_Kompass,LOG_MISSION);
 	Log_SetTopicStatus(TOPIC_Addon_Kompass,LOG_RUNNING);
-	B_LogEntry(TOPIC_Addon_Kompass,"Грег отобрал у Гаретта драгоценный компас. Гаретт думает, что Грег закопал его где-то на южном пляже.");
+	B_LogEntry(TOPIC_Addon_Kompass,"Garret was very pleased that I brought his compass back.");
 };
 
 
 func void B_GarettGiveBelt()
 {
-	AI_Output(self,other,"DIA_Addon_Garett_GiveKompass_09_04");	//Возьми в награду этот пояс. Это одна из самых ценных моих вещей.
+	AI_Output(self,other,"DIA_Addon_Garett_GiveKompass_09_04");	//Here, take this belt in return. It's my most valuable piece.
 	B_GiveInvItems(self,other,ItBe_Addon_Prot_EdgPoi,1);
 };
 
@@ -249,7 +249,7 @@ instance DIA_Addon_Garett_GiveKompass(C_Info)
 	nr = 6;
 	condition = DIA_Addon_Garett_GiveKompass_Condition;
 	information = DIA_Addon_Garett_GiveKompass_Info;
-	description = "Вот твой компас.";
+	description = "Here's your compass.";
 };
 
 
@@ -266,20 +266,20 @@ func int DIA_Addon_Garett_GiveKompass_Condition()
 
 func void DIA_Addon_Garett_GiveKompass_Info()
 {
-	AI_Output(other,self,"DIA_Addon_Garett_GiveKompass_15_00");	//Вот твой компас.
+	AI_Output(other,self,"DIA_Addon_Garett_GiveKompass_15_00");	//Here's your compass.
 	B_GiveInvItems(other,self,ItMi_Addon_Kompass_MIS,1);
 	Npc_RemoveInvItem(self,ItMi_Addon_Kompass_MIS);
-	AI_Output(self,other,"DIA_Addon_Garett_GiveKompass_09_01");	//(радостно) Да, это он! Вот уж не думал, что снова его увижу.
-	AI_Output(self,other,"DIA_Addon_Garett_GiveKompass_09_02");	//Спасибо, приятель!
-	AI_Output(self,other,"DIA_Addon_Garett_GiveKompass_09_03");	//На этот раз Грег его не получит.
+	AI_Output(self,other,"DIA_Addon_Garett_GiveKompass_09_01");	//(happily) Yes, that's it. I never thought I'd see it again.
+	AI_Output(self,other,"DIA_Addon_Garett_GiveKompass_09_02");	//Thanks, man!
+	AI_Output(self,other,"DIA_Addon_Garett_GiveKompass_09_03");	//This time Greg WON'T get hold of it again...
 	if(Npc_HasItems(self,ItBe_Addon_Prot_EdgPoi))
 	{
 		B_GarettGiveBelt();
 	}
 	else if(self.aivar[AIV_DefeatedByPlayer] == FALSE)
 	{
-		AI_Output(self,other,"DIA_Addon_Garett_GiveKompass_09_05");	//Помнишь, ты купил у меня пояс.
-		AI_Output(self,other,"DIA_Addon_Garett_GiveKompass_09_06");	//Ты заплатил за него порядочную сумму... Нет, конечно он стоит этих денег. В общем, можешь взять их обратно.
+		AI_Output(self,other,"DIA_Addon_Garett_GiveKompass_09_05");	//You bought this belt from me, remember?
+		AI_Output(self,other,"DIA_Addon_Garett_GiveKompass_09_06");	//And you paid a lot for it - (hastily) not that it wasn't worth it. Here - take back your gold.
 		B_GiveInvItems(self,other,ItMi_Gold,Value_ItBe_Addon_Prot_EdgPoi);
 	}
 	else
@@ -287,7 +287,7 @@ func void DIA_Addon_Garett_GiveKompass_Info()
 		CreateInvItems(self,ItBe_Addon_Prot_EdgPoi,1);
 		B_GarettGiveBelt();
 	};
-	B_LogEntry(TOPIC_Addon_Kompass,"Гаретт был очень рад, когда я вернул ему компас.");
+	B_LogEntry(TOPIC_Addon_Kompass,"Garret was very pleased that I brought his compass back.");
 	MIS_Addon_Garett_BringKompass = LOG_SUCCESS;
 	B_GivePlayerXP(XP_Addon_Garett_Bring_Kompass);
 };
@@ -299,7 +299,7 @@ instance DIA_Addon_Garett_Francis(C_Info)
 	nr = 7;
 	condition = DIA_Addon_Garett_Francis_Condition;
 	information = DIA_Addon_Garett_Francis_Info;
-	description = "Что ты можешь мне сказать о Фрэнсисе?";
+	description = "What can you tell me about Francis?";
 };
 
 
@@ -320,22 +320,22 @@ func int DIA_Addon_Garett_Francis_Condition()
 
 func void DIA_Addon_Garett_Francis_Info()
 {
-	AI_Output(other,self,"DIA_Addon_Garett_Francis_15_00");	//Что ты можешь мне сказать о Фрэнсисе?
+	AI_Output(other,self,"DIA_Addon_Garett_Francis_15_00");	//What can you tell me about Francis?
 	if(Npc_KnowsInfo(other,DIA_Addon_Greg_GiveFrancisBook))
 	{
 		B_Say(self,other,"$GOODVICTORY");
 	}
 	else
 	{
-		AI_Output(self,other,"DIA_Addon_Garett_Francis_09_01");	//Когда Грега нет, он остается за старшего.
-		AI_Output(self,other,"DIA_Addon_Garett_Francis_09_02");	//Но честно говоря, лидер из него никакой.
-		AI_Output(self,other,"DIA_Addon_Garett_Francis_09_03");	//Он даже Моргана не может заставить оторвать свою ленивую задницу от кровати.
+		AI_Output(self,other,"DIA_Addon_Garett_Francis_09_01");	//Greg put him in command while he's gone.
+		AI_Output(self,other,"DIA_Addon_Garett_Francis_09_02");	//But Francis is a total failure as a leader!
+		AI_Output(self,other,"DIA_Addon_Garett_Francis_09_03");	//He can't even get Morgan to stir his lazy ass out of bed.
 		if(GregIsBack == FALSE)
 		{
-			AI_Output(self,other,"DIA_Addon_Garett_Francis_09_04");	//Чем-то полезным сейчас занимается только Генри со своими ребятами.
-			AI_Output(self,other,"DIA_Addon_Garett_Francis_09_05");	//Остальные же просто бездельничают.
-			AI_Output(self,other,"DIA_Addon_Garett_Francis_09_06");	//Надеюсь, что Грег скоро вернется.
-			AI_Output(self,other,"DIA_Addon_Garett_Francis_09_07");	//Он-то покажет этим лентяям, что к чему.
+			AI_Output(self,other,"DIA_Addon_Garett_Francis_09_04");	//Henry and his boys are the only ones doing anything around here.
+			AI_Output(self,other,"DIA_Addon_Garett_Francis_09_05");	//The others are just enjoying themselves instead of working.
+			AI_Output(self,other,"DIA_Addon_Garett_Francis_09_06");	//I can only hope that Greg will come back soon.
+			AI_Output(self,other,"DIA_Addon_Garett_Francis_09_07");	//He'll give them all a good swift kick in the ass.
 		};
 	};
 };
@@ -348,7 +348,7 @@ instance DIA_Addon_Garett_PERM(C_Info)
 	condition = DIA_Addon_Garett_PERM_Condition;
 	information = DIA_Addon_Garett_PERM_Info;
 	permanent = TRUE;
-	description = "Есть новости?";
+	description = "Anything new?";
 };
 
 
@@ -359,14 +359,14 @@ func int DIA_Addon_Garett_PERM_Condition()
 
 func void DIA_Addon_Garett_PERM_Info()
 {
-	AI_Output(other,self,"DIA_Addon_Garett_PERM_15_00");	//Есть новости?
+	AI_Output(other,self,"DIA_Addon_Garett_PERM_15_00");	//Anything new?
 	if(GregIsBack == FALSE)
 	{
-		AI_Output(self,other,"DIA_Addon_Garett_PERM_09_02");	//С тех пор, как Грег уехал, ничего интересного не случалось.
+		AI_Output(self,other,"DIA_Addon_Garett_PERM_09_02");	//Nothing ever happens any more since Greg left.
 	}
 	else
 	{
-		AI_Output(self,other,"DIA_Addon_Garett_PERM_09_01");	//После того, как Грег вернулся, все начало приходить в норму.
+		AI_Output(self,other,"DIA_Addon_Garett_PERM_09_01");	//Now that Greg has come back, things are starting to look up around here.
 	};
 };
 
@@ -406,7 +406,7 @@ instance DIA_Addon_Garett_ArmorM(C_Info)
 	condition = DIA_Addon_Garett_ArmorM_Condition;
 	information = DIA_Addon_Garett_ArmorM_Info;
 	permanent = TRUE;
-	description = "А как насчет доспехов получше?";
+	description = "What about some better armor?";
 };
 
 
@@ -428,7 +428,7 @@ func int DIA_Addon_Garett_ArmorM_Condition()
 func void DIA_Addon_Garett_ArmorM_Info()
 {
 	DIA_Common_WhatAboutBetterArmor();
-	AI_Output(self,other,"DIA_Matteo_LEATHER_09_01");	//Они тебе понравятся. (ухмыляется)
+	AI_Output(self,other,"DIA_Matteo_LEATHER_09_01");	//You'll love it. (grins)
 	if(Greg_NoHelpInNW == 0)
 	{
 		B_GiveArmor(ITAR_PIR_M_Addon);
@@ -453,7 +453,7 @@ func void DIA_Addon_Garett_ArmorM_Buy()
 	}
 	else
 	{
-		AI_Output(self,other,"DIA_Matteo_LEATHER_09_02");	//Эти доспехи стоят недешево - но они, определенно, стоят своих денег. Так что возвращайся, когда у тебя будет достаточно золота.
+		AI_Output(self,other,"DIA_Matteo_LEATHER_09_02");	//The armor has its price - and it's worth it. So, come back when you have enough gold.
 	};
 	Info_ClearChoices(DIA_Addon_Garett_ArmorM);
 };

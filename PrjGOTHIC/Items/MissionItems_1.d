@@ -18,7 +18,7 @@ instance ItKe_Xardas(C_Item)
 
 instance ItWr_Canthars_KomproBrief_MIS(C_Item)
 {
-	name = "Поддельное письмо";
+	name = "Faked Letter";
 	mainflag = ITEM_KAT_DOCS;
 	flags = ITEM_MISSION;
 	value = 0;
@@ -27,8 +27,8 @@ instance ItWr_Canthars_KomproBrief_MIS(C_Item)
 	on_state[0] = Use_Canthars_KomproBrief;
 	scemeName = "MAP";
 	description = name;
-	text[0] = "Эту бумагу дал мне Кантар, чтобы";
-	text[1] = "я подбросил ее торговке Саре.";
+	text[0] = "I received this paper from Canthar,";
+	text[1] = "I'm to secretly stick it into her pocket.";
 	inv_rotz = 180;
 	inv_rotx = 90;
 	inv_roty = 180;
@@ -98,7 +98,7 @@ instance ItMw_2H_Rod_Fake(C_Item)
 
 instance ItMi_CoragonsSilber(C_Item)
 {
-	name = "Серебро Корагона";
+	name = "Coragon's Silver";
 	mainflag = ITEM_KAT_NONE;
 	flags = ITEM_MULTI;
 	value = Value_SilverCup;
@@ -111,7 +111,7 @@ instance ItMi_CoragonsSilber(C_Item)
 
 instance ItMi_TheklasPaket(C_Item)
 {
-	name = "Пакет для Теклы";
+	name = "Thekla's Parcel";
 	mainflag = ITEM_KAT_NONE;
 	flags = ITEM_MISSION | ITEM_MULTI;
 	value = 100;
@@ -120,7 +120,7 @@ instance ItMi_TheklasPaket(C_Item)
 	material = MAT_LEATHER;
 	on_state[0] = Use_TheklasPacket;
 	description = name;
-	text[0] = "Легкий пакет с травами Сагитты.";
+	text[0] = "Small parcel with herbs from Sagitta.";
 	text[5] = NAME_Value;
 	count[5] = value;
 };
@@ -139,15 +139,15 @@ func void Use_TheklasPacket()
 
 instance ItMi_MariasGoldPlate(C_Item)
 {
-	name = "Золотое блюдо";
+	name = "Heavy Gold Plate";
 	mainflag = ITEM_KAT_NONE;
 	flags = ITEM_MULTI;
 	value = Value_GoldPlate;
 	visual = "ItMi_MariasGoldPlate.3DS";
 	material = MAT_METAL;
 	description = name;
-	text[0] = "На этом блюде выгравированы";
-	text[1] = "имена: Онар и Мария.";
+	text[0] = "The plate is engraved with the";
+	text[1] = "names of Onar and Maria.";
 	text[5] = NAME_Value;
 	count[5] = value;
 };
@@ -165,8 +165,8 @@ instance ItRi_Prot_Edge_01_Valentino(C_Item)
 	on_unequip = UnEquip_ItRi_Prot_Edge_01;
 	wear = WEAR_EFFECT;
 	effect = "SPELLFX_ITEMGLIMMER";
-	description = "Кольцо железной кожи";
-	text[0] = "Это кольцо принадлежит Валентино.";
+	description = "Valentino's Ring";
+	text[0] = "It used to belong to Valentino.";
 	text[2] = NAME_Prot_Edge;
 	count[2] = Ri_ProtEdge;
 	text[5] = NAME_Value;
@@ -185,8 +185,8 @@ instance ItKe_Dexter(C_Item)
 	visual = "ItKe_Key_03.3ds";
 	material = MAT_METAL;
 	description = name;
-	text[0] = "Ключ от сундука,";
-	text[1] = "принадлежащего Декстеру.";
+	text[0] = "A key to a chest";
+	text[1] = "belonging to Dexter.";
 	inv_rotz = -45;
 	inv_rotx = -25;
 	inv_roty = 0;
@@ -195,7 +195,7 @@ instance ItKe_Dexter(C_Item)
 
 instance ItWr_Kraeuterliste(C_Item)
 {
-	name = "Список";
+	name = "List";
 	mainflag = ITEM_KAT_DOCS;
 	flags = ITEM_MISSION;
 	value = 0;
@@ -203,7 +203,7 @@ instance ItWr_Kraeuterliste(C_Item)
 	material = MAT_LEATHER;
 	on_state[0] = Use_Kraeuterliste;
 	scemeName = "MAP";
-	description = "Список трав Константино";
+	description = "Constantino's list of herbs";
 	inv_rotz = 180;
 	inv_rotx = 90;
 	inv_roty = 180;
@@ -241,7 +241,7 @@ func void Use_Kraeuterliste()
 
 instance ItWr_ManaRezept(C_Item)
 {
-	name = "Рецепт магических зелий";
+	name = "Recipe for Magical Potions";
 	mainflag = ITEM_KAT_DOCS;
 	flags = ITEM_MISSION;
 	value = 20;
@@ -280,7 +280,7 @@ func void Use_ManaRezept()
 
 instance ItWr_Passierschein(C_Item)
 {
-	name = "Пропуск";
+	name = "Pass";
 	mainflag = ITEM_KAT_DOCS;
 	flags = ITEM_MISSION;
 	value = 50;
@@ -289,8 +289,8 @@ instance ItWr_Passierschein(C_Item)
 	on_state[0] = UsePassierschein;
 	scemeName = "MAP";
 	description = name;
-	text[0] = "Эта бумага позволит мне";
-	text[1] = "пройти мимо стражников у ворот.";
+	text[0] = "These papers permit me to";
+	text[1] = "pass the city guards.";
 	text[5] = NAME_Value;
 	count[5] = value;
 	inv_rotz = 180;
@@ -328,15 +328,15 @@ func void UsePassierschein()
 
 instance ItMi_HerbPaket(C_Item)
 {
-	name = "Тюк травы";
+	name = "Parcel of Weed";
 	mainflag = ITEM_KAT_NONE;
 	flags = ITEM_MISSION;
 	value = 200;
 	visual = "ItMi_HerbPaket.3ds";
 	material = MAT_LEATHER;
 	description = name;
-	text[0] = "Тяжелый, липкий тюк,";
-	text[1] = "пахнущий болотной травой.";
+	text[0] = "A heavy, sticky package that";
+	text[1] = "stinks of swampweed.";
 	text[5] = NAME_Value;
 	count[5] = value;
 };
@@ -350,7 +350,7 @@ instance ItKe_Storage(C_Item)
 	visual = "ItKe_Key_01.3ds";
 	material = MAT_METAL;
 	description = name;
-	text[0] = "Ключ от портового склада.";
+	text[0] = "The key to the harbor";
 	inv_rotz = -45;
 	inv_rotx = -25;
 	inv_roty = 0;
@@ -360,7 +360,7 @@ instance ItKe_Storage(C_Item)
 
 instance ItFo_HalvorFish_MIS(C_Item)
 {
-	name = "Странная рыба";
+	name = "Strange Fish";
 	mainflag = ITEM_KAT_NONE;
 	flags = ITEM_MISSION;
 	value = 0;
@@ -369,8 +369,8 @@ instance ItFo_HalvorFish_MIS(C_Item)
 	scemeName = "MAPSEALED";
 	on_state[0] = Use_HalvorFish;
 	description = name;
-	text[0] = "Что-то с этой рыбой не так.";
-	text[1] = "Похоже, она была зашита...";
+	text[0] = "There's something wrong with this fish.";
+	text[1] = "Looks like it's been sewn up...";
 };
 
 
@@ -384,7 +384,7 @@ func void Use_HalvorFish()
 
 instance ItWr_HalvorMessage(C_Item)
 {
-	name = "Вонючая записка";
+	name = "Stinking Note";
 	mainflag = ITEM_KAT_DOCS;
 	flags = ITEM_MISSION;
 	value = 0;
@@ -393,7 +393,7 @@ instance ItWr_HalvorMessage(C_Item)
 	on_state[0] = UseHalvorMessage;
 	scemeName = "MAP";
 	description = name;
-	text[0] = "Эта записка была спрятана в рыбе.";
+	text[0] = "This note was hidden inside a fish.";
 	inv_rotz = 180;
 	inv_rotx = 90;
 	inv_roty = 180;
@@ -503,8 +503,8 @@ instance ItWr_VatrasMessage_Open(C_Item)
 	on_state[0] = UseVatrasMessage;
 	scemeName = "MAP";
 	description = name;
-	text[0] = "Письмо Ватраса магам Огня.";
-	text[1] = "Печать сломана.";
+	text[0] = "A message from Vatras";
+	text[1] = "for the Fire Mages.";
 	inv_rotz = 180;
 	inv_rotx = 90;
 	inv_roty = 180;
@@ -519,7 +519,7 @@ instance ItKe_ThiefGuildKey_MIS(C_Item)
 	visual = "ItKe_Key_05.3ds";
 	material = MAT_METAL;
 	description = name;
-	text[0] = "Этот ключ изъеден соленой морской водой.";
+	text[0] = "This key has been damaged by salty seawater.";
 	inv_rotz = -45;
 	inv_rotx = -25;
 	inv_roty = 0;
@@ -535,7 +535,7 @@ instance ItKe_ThiefGuildKey_Hotel_MIS(C_Item)
 	visual = "ItKe_Key_01.3ds";
 	material = MAT_METAL;
 	description = name;
-	text[0] = "Это ключ от подвала отеля.";
+	text[0] = "The key to the hotel cellar.";
 	inv_rotz = -45;
 	inv_rotx = -25;
 	inv_roty = 0;
@@ -551,7 +551,7 @@ instance ItKe_Innos_MIS(C_Item)
 	visual = "ItKe_Key_02.3ds";
 	material = MAT_METAL;
 	description = name;
-	text[0] = "Это ключ от входа в монастырь Инноса.";
+	text[0] = "The key to the portal of the";
 	inv_rotz = -45;
 	inv_rotx = -25;
 	inv_roty = 0;
@@ -567,7 +567,7 @@ instance ItKe_KlosterSchatz(C_Item)
 	visual = "ItKe_Key_03.3ds";
 	material = MAT_METAL;
 	description = name;
-	text[0] = "Это ключ от монастырской сокровищницы.";
+	text[0] = "The key to the monastery's treasury.";
 	inv_rotz = -45;
 	inv_rotx = -25;
 	inv_roty = 0;
@@ -583,7 +583,7 @@ instance ItKe_KlosterStore(C_Item)
 	visual = "ItKe_Key_01.3ds";
 	material = MAT_METAL;
 	description = name;
-	text[0] = "Это ключ от монастырской кладовой.";
+	text[0] = "The key to the monastery's larder.";
 	inv_rotz = -45;
 	inv_rotx = -25;
 	inv_roty = 0;
@@ -599,7 +599,7 @@ instance ItKe_KDFPlayer(C_Item)
 	visual = "ItKe_Key_02.3ds";
 	material = MAT_METAL;
 	description = name;
-	text[0] = "Это ключ от монастырской кельи.";
+	text[0] = "The key to the chamber in the monastery.";
 	inv_rotz = -45;
 	inv_rotx = -25;
 	inv_roty = 0;
@@ -615,7 +615,7 @@ instance ItKe_KlosterBibliothek(C_Item)
 	visual = "ItKe_Key_03.3ds";
 	material = MAT_METAL;
 	description = name;
-	text[0] = "Это ключ от монастырской библиотеки.";
+	text[0] = "The key to the monastery's library.";
 	inv_rotz = -45;
 	inv_rotx = -25;
 	inv_roty = 0;
@@ -624,7 +624,7 @@ instance ItKe_KlosterBibliothek(C_Item)
 
 instance ItFo_Schafswurst(C_Item)
 {
-	name = "Баранья колбаса";
+	name = "Sheep Sausage";
 	mainflag = ITEM_KAT_FOOD;
 	flags = ITEM_MULTI;
 	value = Value_Sausage;
@@ -658,7 +658,7 @@ instance ItPo_Perm_LittleMana(C_Item)
 	scemeName = "POTIONFAST";
 	wear = WEAR_EFFECT;
 	effect = "SPELLFX_MANAPOTION";
-	description = "Эссенция духа";
+	description = "Essence of Spirit";
 	text[1] = NAME_Bonus_ManaMax;
 	count[1] = 3;
 	text[5] = NAME_Value;
@@ -674,7 +674,7 @@ func void UseItPo_LittleMana()
 
 instance Holy_Hammer_MIS(C_Item)
 {
-	name = "Священный молот";
+	name = "Sacred Hammer";
 	mainflag = ITEM_KAT_NF;
 	flags = ITEM_MISSION | ITEM_2HD_AXE;
 	material = MAT_WOOD;
@@ -703,9 +703,9 @@ instance ItKe_MagicChest(C_Item)
 	visual = "ItKe_Key_05.3ds";
 	material = MAT_METAL;
 	description = name;
-	text[0] = "Старый железный ключ.";
-	text[1] = "Возможно, это ключ";
-	text[2] = "от висячего замка.";
+	text[0] = "An old iron key.";
+	text[1] = "It could belong to a";
+	text[2] = "padlock.";
 	inv_rotz = -45;
 	inv_rotx = -25;
 	inv_roty = 0;
@@ -714,7 +714,7 @@ instance ItKe_MagicChest(C_Item)
 
 instance ItWr_Passage_MIS(C_Item)
 {
-	name = "Предложение мира паладинам";
+	name = "Peace Offer for the Paladins";
 	mainflag = ITEM_KAT_DOCS;
 	flags = ITEM_MISSION;
 	value = 0;
@@ -723,8 +723,8 @@ instance ItWr_Passage_MIS(C_Item)
 	on_state[0] = UsePassage;
 	scemeName = "MAP";
 	description = name;
-	text[0] = "Эта записка должна помочь мне";
-	text[1] = "встретиться с лордом Хагеном.";
+	text[0] = "With this note I should be able to";
+	text[1] = "see Lord Hagen.";
 };
 
 
@@ -752,7 +752,7 @@ func void UsePassage()
 
 instance ItWr_BanditLetter_MIS(C_Item)
 {
-	name = "Сообщение";
+	name = "Message";
 	mainflag = ITEM_KAT_DOCS;
 	flags = ITEM_MISSION;
 	value = 0;
@@ -761,7 +761,7 @@ instance ItWr_BanditLetter_MIS(C_Item)
 	on_state[0] = UseBanditLetter;
 	scemeName = "MAP";
 	description = name;
-	text[0] = "Я забрал его у одного из бандитов Браго.";
+	text[0] = "I took it from one of Brago's bandits.";
 	inv_rotz = 180;
 	inv_rotx = 90;
 	inv_roty = 180;
@@ -808,7 +808,7 @@ func void UseBanditLetter()
 
 instance ItWr_Poster_MIS(C_Item)
 {
-	name = "Объявление о розыске";
+	name = "Wanted Note";
 	mainflag = ITEM_KAT_DOCS;
 	flags = ITEM_MULTI | ITEM_MISSION;
 	value = 0;
@@ -817,7 +817,7 @@ instance ItWr_Poster_MIS(C_Item)
 	on_state[0] = UsePoster;
 	scemeName = "MAP";
 	description = name;
-	text[0] = "Мое изображение!";
+	text[0] = "A picture of me!";
 	inv_rotz = 180;
 	inv_rotx = 90;
 	inv_roty = 180;
@@ -842,7 +842,7 @@ instance ItKe_Bandit(C_Item)
 	visual = "ItKe_Key_01.3ds";
 	material = MAT_METAL;
 	description = name;
-	text[0] = "Этот ключ принадлежал бандиту.";
+	text[0] = "The key belonged to a bandit.";
 	inv_rotz = -45;
 	inv_rotx = -25;
 	inv_roty = 0;
@@ -866,7 +866,7 @@ instance ItMi_BaltramPaket(C_Item)
 
 instance ItRw_Bow_L_03_MIS(C_Item)
 {
-	name = "Охотничий лук";
+	name = "Hunting Bow";
 	mainflag = ITEM_KAT_FF;
 	flags = ITEM_BOW | ITEM_MISSION;
 	material = MAT_WOOD;
@@ -878,7 +878,7 @@ instance ItRw_Bow_L_03_MIS(C_Item)
 	cond_value[2] = Condition_Jagdbogen;
 	visual = "ItRw_Bow_L_03.mms";
 	description = name;
-	text[0] = "Этот лук принадлежит Босперу.";
+	text[0] = "Bosper's hunting bow.";
 	text[2] = NAME_Damage;
 	count[2] = damageTotal;
 	text[3] = NAME_Dex_needed;
@@ -900,8 +900,8 @@ instance ItRi_Prot_Point_01_MIS(C_Item)
 	on_unequip = UnEquip_ItRi_Prot_Point_01;
 	wear = WEAR_EFFECT;
 	effect = "SPELLFX_ITEMGLIMMER";
-	description = "Кольцо деревянной кожи";
-	text[0] = "Это кольцо принадлежит Константино.";
+	description = "Ring of Wooden Skin";
+	text[0] = "It belongs to Constantino.";
 	text[2] = NAME_Prot_Point;
 	count[2] = Ri_ProtPoint;
 	text[5] = NAME_Value;
@@ -920,10 +920,10 @@ instance ItMi_EddasStatue(C_Item)
 	visual = "ItMi_InnosStatue.3DS";
 	material = MAT_METAL;
 	description = name;
-	text[0] = "На задней стороне нацарапаны слова:";
-	text[1] = "'Иннос, бог правосудия,";
-	text[2] = "благослови и сохрани меня,";
-	text[3] = "и защити меня от боли'.";
+	text[0] = "Inscription:";
+	text[1] = "'Innos, Lord of Justice";
+	text[2] = "bless and guard me,";
+	text[3] = "and spare me from harm.'.";
 	text[5] = NAME_Value;
 	count[5] = value;
 };
@@ -937,7 +937,7 @@ instance ItKe_EVT_CRYPT_01(C_Item)
 	visual = "ItKe_Key_05.3ds";
 	material = MAT_METAL;
 	description = name;
-	text[0] = "Это ключ скелета из первой комнаты.";
+	text[0] = "The key from the skeleton in the first room.";
 	inv_rotz = -45;
 	inv_rotx = -25;
 	inv_roty = 0;
@@ -953,7 +953,7 @@ instance ItKe_EVT_CRYPT_02(C_Item)
 	visual = "ItKe_Key_05.3ds";
 	material = MAT_METAL;
 	description = name;
-	text[0] = "Это ключ скелета из второй комнаты.";
+	text[0] = "The key from the skeleton in the second room.";
 	inv_rotz = -45;
 	inv_rotx = -25;
 	inv_roty = 0;
@@ -969,7 +969,7 @@ instance ItKe_EVT_CRYPT_03(C_Item)
 	visual = "ItKe_Key_05.3ds";
 	material = MAT_METAL;
 	description = name;
-	text[0] = "Это ключ скелета из третьей комнаты.";
+	text[0] = "The key from the skeleton in the third room.";
 	inv_rotz = -45;
 	inv_rotx = -25;
 	inv_roty = 0;
@@ -985,8 +985,8 @@ instance ItKe_Valentino(C_Item)
 	visual = "ItKe_Key_03.3ds";
 	material = MAT_METAL;
 	description = name;
-	text[0] = "Это ключ от сундука,";
-	text[1] = "принадлежащего Валентино.";
+	text[0] = "The key to a chest";
+	text[1] = "belonging to Valentino.";
 	inv_rotz = -45;
 	inv_rotx = -25;
 	inv_roty = 0;
@@ -1002,7 +1002,7 @@ instance ItKe_Buerger(C_Item)
 	visual = "ItKe_Key_04.3ds";
 	material = MAT_METAL;
 	description = name;
-	text[0] = "Он лежал на камине.";
+	text[0] = "It was lying around on a windowsill.";
 	inv_rotz = -45;
 	inv_rotx = -25;
 	inv_roty = 0;
@@ -1018,8 +1018,8 @@ instance ItKe_Richter(C_Item)
 	visual = "ItKe_Key_04.3ds";
 	material = MAT_METAL;
 	description = name;
-	text[0] = "Это ключ от сундука,";
-	text[1] = "принадлежащего судье.";
+	text[0] = "The key to a chest";
+	text[1] = "belonging to the judge.";
 	inv_rotz = -45;
 	inv_rotx = -25;
 	inv_roty = 0;
@@ -1035,8 +1035,8 @@ instance ItKe_Salandril(C_Item)
 	visual = "ItKe_Key_03.3ds";
 	material = MAT_METAL;
 	description = name;
-	text[0] = "Ключ от сундука, принадлежащего";
-	text[1] = "алхимику Саландрилу.";
+	text[0] = "Belonging to Salandril the Alchemist.";
+	text[1] = "";
 	inv_rotz = -45;
 	inv_rotx = -25;
 	inv_roty = 0;
@@ -1052,8 +1052,8 @@ instance ItKe_PaladinTruhe(C_Item)
 	visual = "ItKe_Key_04.3ds";
 	material = MAT_METAL;
 	description = name;
-	text[0] = "Маленький латунный ключик";
-	text[1] = "из дома паладинов.";
+	text[0] = "A small brass key from";
+	text[1] = "the house of the paladins.";
 	inv_rotz = -45;
 	inv_rotx = -25;
 	inv_roty = 0;
@@ -1069,7 +1069,7 @@ instance ItKe_ThiefTreasure(C_Item)
 	visual = "ItKe_Key_04.3ds";
 	material = MAT_METAL;
 	description = name;
-	text[0] = "Маленький ключик.";
+	text[0] = "Small Key.";
 	inv_rotz = -45;
 	inv_rotx = -25;
 	inv_roty = 0;
@@ -1085,8 +1085,8 @@ instance ItKe_Fingers(C_Item)
 	visual = "ItKe_Key_05.3ds";
 	material = MAT_METAL;
 	description = name;
-	text[0] = "Ржавый ключ от двери";
-	text[1] = "в канализации.";
+	text[0] = "A rusty door key";
+	text[1] = "from the sewers.";
 	inv_rotz = -45;
 	inv_rotx = -25;
 	inv_roty = 0;
@@ -1095,7 +1095,7 @@ instance ItKe_Fingers(C_Item)
 
 instance ItWr_Schuldenbuch(C_Item)
 {
-	name = "Долговая книга";
+	name = "Book of Debts";
 	mainflag = ITEM_KAT_DOCS;
 	flags = ITEM_MISSION;
 	value = 200;
@@ -1103,7 +1103,7 @@ instance ItWr_Schuldenbuch(C_Item)
 	material = MAT_LEATHER;
 	scemeName = "MAP";
 	description = name;
-	text[0] = "Принадлежит ростовщику Лемару.";
+	text[0] = "Lehmar's book of debts.";
 	text[5] = NAME_Value;
 	count[5] = value;
 	on_state[0] = UseSchuldBuch;
@@ -1145,7 +1145,7 @@ func void UseSchuldBuch()
 
 instance ItPl_Sagitta_Herb_MIS(C_Item)
 {
-	name = "Солнечное алоэ";
+	name = "Sun Aloe";
 	mainflag = ITEM_KAT_FOOD;
 	flags = ITEM_MISSION;
 	value = Value_Strength_Herb_01;
@@ -1166,8 +1166,8 @@ instance ItKe_Orlan_HotelZimmer(C_Item)
 	visual = "ItKe_Key_01.3ds";
 	material = MAT_METAL;
 	description = name;
-	text[0] = "Ключ от комнаты";
-	text[1] = "в таверне 'Мертвая гарпия'.";
+	text[0] = "From the tavern 'The Dead Harpy";
+	text[1] = "";
 	inv_rotz = -45;
 	inv_rotx = -25;
 	inv_roty = 0;
@@ -1176,7 +1176,7 @@ instance ItKe_Orlan_HotelZimmer(C_Item)
 
 instance ItRw_DragomirsArmbrust_MIS(C_Item)
 {
-	name = "Арбалет Драгомира";
+	name = "Dragomir's Crossbow";
 	mainflag = ITEM_KAT_FF;
 	flags = ITEM_CROSSBOW;
 	material = MAT_WOOD;
@@ -1198,7 +1198,7 @@ instance ItRw_DragomirsArmbrust_MIS(C_Item)
 
 instance ItMi_GregsSilverPlate(C_Item)
 {
-	name = "Серебряное блюдо";
+	name = "Silver Dish";
 	mainflag = ITEM_KAT_NONE;
 	flags = ITEM_MISSION;
 	value = 130;

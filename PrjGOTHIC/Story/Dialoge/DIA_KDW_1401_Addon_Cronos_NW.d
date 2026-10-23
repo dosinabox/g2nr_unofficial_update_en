@@ -43,7 +43,7 @@ instance DIA_Addon_Cronos_Hallo(C_Info)
 	nr = 5;
 	condition = DIA_Addon_Cronos_Hallo_Condition;
 	information = DIA_Addon_Cronos_Hallo_Info;
-	description = "я могу теб€ побеспокоить?";
+	description = "May I bother you for a moment?";
 };
 
 
@@ -54,10 +54,10 @@ func int DIA_Addon_Cronos_Hallo_Condition()
 
 func void DIA_Addon_Cronos_Hallo_Info()
 {
-	AI_Output(other,self,"DIA_Addon_Cronos_Hallo_15_00");	//я могу теб€ побеспокоить?
-	AI_Output(self,other,"DIA_Addon_Cronos_Hallo_04_01");	//(удивлено) Ёто “џ? Ќе думал, что мне еще когда-нибудь доведетс€ увидеть твое лицо.
-	AI_Output(self,other,"DIA_Addon_Cronos_Hallo_04_02");	//“ы храбрец, если решил здесь показатьс€. Ќекоторое врем€ назад мы были готовы заживо содрать с теб€ кожу.
-	AI_Output(self,other,"DIA_Addon_Cronos_Hallo_04_03");	//  счастью дл€ теб€, с того времени прошло уже несколько недель, так что мы немного успокоились.
+	AI_Output(other,self,"DIA_Addon_Cronos_Hallo_15_00");	//May I bother you for a moment?
+	AI_Output(self,other,"DIA_Addon_Cronos_Hallo_04_01");	//(surprised) It's YOU. I never thought I would see your face again.
+	AI_Output(self,other,"DIA_Addon_Cronos_Hallo_04_02");	//It's very brave of you to show up here. There was a time we would have skinned you alive.
+	AI_Output(self,other,"DIA_Addon_Cronos_Hallo_04_03");	//You can be glad that was a few weeks ago and we've all calmed down.
 };
 
 
@@ -67,7 +67,7 @@ instance DIA_Addon_Cronos_WasMachstdu(C_Info)
 	nr = 5;
 	condition = DIA_Addon_Cronos_WasMachstdu_Condition;
 	information = DIA_Addon_Cronos_WasMachstdu_Info;
-	description = "„то ты здесь делаешь?";
+	description = "What are you doing here?";
 };
 
 
@@ -81,11 +81,11 @@ func int DIA_Addon_Cronos_WasMachstdu_Condition()
 
 func void DIA_Addon_Cronos_WasMachstdu_Info()
 {
-	AI_Output(other,self,"DIA_Addon_Cronos_WasMachstdu_15_00");	//„то ты здесь делаешь?
-	AI_Output(self,other,"DIA_Addon_Cronos_WasMachstdu_04_01");	//ћо€ задача - вы€снить как можно больше об охранниках храма.
-	AI_Output(self,other,"DIA_Addon_Cronos_WasMachstdu_04_02");	//Ќепроста€ задача, скажу € тебе. —войства этих каменных стражей мне совершенно незнакомы.
-	AI_Output(self,other,"DIA_Addon_Cronos_WasMachstdu_04_03");	//ќни могут сто€ть, совершенно не подава€ признаков жизни, а через секунду уже нападать на теб€, как одержимые.
-	AI_Output(self,other,"DIA_Addon_Cronos_WasMachstdu_04_04");	//я еще не определил силу, котора€ приводит их в движение, но в одном у мен€ сомнений нет: природа этой силы магическа€.
+	AI_Output(other,self,"DIA_Addon_Cronos_WasMachstdu_15_00");	//What are you doing here?
+	AI_Output(self,other,"DIA_Addon_Cronos_WasMachstdu_04_01");	//(confused) My task is to find out more about the guardians of the temple.
+	AI_Output(self,other,"DIA_Addon_Cronos_WasMachstdu_04_02");	//That is a tough nut, let me tell you. These stone sentinels have a characteristic that is utterly foreign to me.
+	AI_Output(self,other,"DIA_Addon_Cronos_WasMachstdu_04_03");	//One moment they're standing around completely lifeless and the next they're attacking you like they're possessed.
+	AI_Output(self,other,"DIA_Addon_Cronos_WasMachstdu_04_04");	//I still haven't been able to determine their driving power, but one thing is sure. It is of magical origin.
 };
 
 
@@ -95,7 +95,7 @@ instance DIA_Addon_Cronos_Waechter(C_Info)
 	nr = 5;
 	condition = DIA_Addon_Cronos_Waechter_Condition;
 	information = DIA_Addon_Cronos_Waechter_Info;
-	description = "–асскажи мне о каменных стражах.";
+	description = "Tell me more about these stone sentinels.";
 };
 
 
@@ -109,11 +109,11 @@ func int DIA_Addon_Cronos_Waechter_Condition()
 
 func void DIA_Addon_Cronos_Waechter_Info()
 {
-	AI_Output(other,self,"DIA_Addon_Cronos_Waechter_15_00");	//–асскажи мне о каменных стражах.
-	AI_Output(self,other,"DIA_Addon_Cronos_Waechter_04_01");	//ћногого € сказать пока не могу.   сожалению, нам пришлось их уничтожить. “еперь они не опасны.
-	AI_Output(self,other,"DIA_Addon_Cronos_Waechter_04_02");	// огда мы только пришли сюда, они напали на нас.
-	AI_Output(self,other,"DIA_Addon_Cronos_Waechter_04_03");	//Ћишь объединенными силами нам удалось их победить. Ѕоюсь, за порталом нас ждут новые стражи.
-	AI_Output(self,other,"DIA_Addon_Cronos_Waechter_04_04");	//ƒолжен быть способ закрыть источник их силы, чтобы они оставались лишь безжизненными стату€ми.
+	AI_Output(other,self,"DIA_Addon_Cronos_Waechter_15_00");	//Tell me more about these stone sentinels.
+	AI_Output(self,other,"DIA_Addon_Cronos_Waechter_04_01");	//(confused) I can't tell you much so far. Unfortunately, we have had to destroy them. Now they aren't dangerous.
+	AI_Output(self,other,"DIA_Addon_Cronos_Waechter_04_02");	//When we came here, they attacked us.
+	AI_Output(self,other,"DIA_Addon_Cronos_Waechter_04_03");	//We could only defeat them with our combined power, and I'm afraid there are even more waiting for us behind the portal.
+	AI_Output(self,other,"DIA_Addon_Cronos_Waechter_04_04");	//There must be a way to banish their driving force, so that they remain nothing more than statues.
 };
 
 
@@ -125,7 +125,7 @@ instance DIA_Addon_Cronos_NW_Trade(C_Info)
 	information = DIA_Addon_Cronos_NW_Trade_Info;
 	trade = TRUE;
 	permanent = TRUE;
-	description = "“ы можешь продать мне какие-нибудь припасы?";
+	description = "Can you sell me some equipment?";
 };
 
 
@@ -139,15 +139,15 @@ func int DIA_Addon_Cronos_NW_Trade_Condition()
 
 func void DIA_Addon_Cronos_NW_Trade_Info()
 {
-	AI_Output(other,self,"DIA_Addon_Cronos_NW_Trade_15_00");	//“ы можешь продать мне какие-нибудь припасы?
+	AI_Output(other,self,"DIA_Addon_Cronos_NW_Trade_15_00");	//Can you sell me some equipment?
 	if(CronosTraded == FALSE)
 	{
-		AI_Output(self,other,"DIA_Addon_Cronos_NW_Trade_04_01");	//ѕочему бы и нет? ≈сли € правильно помню, мы с тобой уже вели дела.
+		AI_Output(self,other,"DIA_Addon_Cronos_NW_Trade_04_01");	//Why not? If I remember correctly, we've already done business.
 		Log_CreateTopic(TOPIC_Addon_KDWTrader,LOG_NOTE);
 		B_LogEntry(TOPIC_Addon_KDWTrader,LogText_Addon_CronosTrade);
 		CronosTraded = TRUE;
 	};
-	AI_Output(self,other,"DIA_Addon_Cronos_NW_Trade_04_02");	//»так, что тебе нужно?
+	AI_Output(self,other,"DIA_Addon_Cronos_NW_Trade_04_02");	//Tell me what you need.
 	B_GiveTradeInv(self);
 	Trade_IsActive = TRUE;
 };

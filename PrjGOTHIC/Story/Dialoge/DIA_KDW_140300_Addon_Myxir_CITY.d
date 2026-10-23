@@ -30,7 +30,7 @@ instance DIA_Addon_Myxir_CITY_HelloCITY(C_Info)
 	condition = DIA_Addon_Myxir_CITY_HelloCITY_Condition;
 	information = DIA_Addon_Myxir_CITY_HelloCITY_Info;
 	permanent = TRUE;
-	description = "Ты останешься в городе?";
+	description = "Will you stay in the city now?";
 };
 
 
@@ -41,15 +41,15 @@ func int DIA_Addon_Myxir_CITY_HelloCITY_Condition()
 
 func void DIA_Addon_Myxir_CITY_HelloCITY_Info()
 {
-	AI_Output(other,self,"DIA_Addon_Myxir_CITY_HelloCITY_15_00");	//Ты останешься в городе?
-	AI_Output(self,other,"DIA_Addon_Myxir_CITY_HelloCITY_12_01");	//Кто-то из нас должен оставаться здесь, когда Ватраса в городе нет.
+	AI_Output(other,self,"DIA_Addon_Myxir_CITY_HelloCITY_15_00");	//Will you stay in the city now?
+	AI_Output(self,other,"DIA_Addon_Myxir_CITY_HelloCITY_12_01");	//One of us has to be HERE if Vatras leaves the city.
 	if((RavenIsDead == TRUE) && (DIA_Addon_Myxir_CITY_HelloCITY_OneTime == FALSE))
 	{
-		AI_Output(self,other,"DIA_Addon_Myxir_CITY_HelloCITY_12_02");	//Я хотел тебе сказать еще одну вещь.
-		AI_Output(self,other,"DIA_Addon_Myxir_CITY_HelloCITY_12_03");	//В Яркендаре ты совершил поистине героический подвиг.
-		AI_Output(other,self,"DIA_Addon_Myxir_CITY_HelloCITY_15_04");	//К сожалению, у меня еще есть незавершенные дела в Хоринисе.
-		AI_Output(self,other,"DIA_Addon_Myxir_CITY_HelloCITY_12_05");	//Это так, но я уверен, что ты справишься с ними, Хранитель.
-		AI_Output(other,self,"DIA_Addon_Myxir_CITY_HelloCITY_15_06");	//Увидим.
+		AI_Output(self,other,"DIA_Addon_Myxir_CITY_HelloCITY_12_02");	//One more thing I wanted to say to you.
+		AI_Output(self,other,"DIA_Addon_Myxir_CITY_HelloCITY_12_03");	//That really was a heroic feat that you accomplished in Jharkendar.
+		AI_Output(other,self,"DIA_Addon_Myxir_CITY_HelloCITY_15_04");	//Unfortunately, I'm still not finished with my tasks here in Khorinis.
+		AI_Output(self,other,"DIA_Addon_Myxir_CITY_HelloCITY_12_05");	//True, but I am sure that you will master them as well, Preserver.
+		AI_Output(other,self,"DIA_Addon_Myxir_CITY_HelloCITY_15_06");	//We'll see.
 		DIA_Addon_Myxir_CITY_HelloCITY_OneTime = TRUE;
 		B_GivePlayerXP(XP_Ambient);
 	};
@@ -62,6 +62,6 @@ instance DIA_Addon_Myxir_CITY_TalkedToGhost(C_Info)
 	nr = 4;
 	condition = DIA_Addon_Myxir_TalkedToGhost_Condition;
 	information = DIA_Addon_Myxir_TalkedToGhost_Info;
-	description = "Я говорил с Куарходроном.";
+	description = "I've talked to Quarhodron";
 };
 

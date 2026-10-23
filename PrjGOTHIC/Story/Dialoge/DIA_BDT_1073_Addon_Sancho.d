@@ -27,11 +27,11 @@ func int DIA_Addon_Sancho_HI_Condition()
 
 func void DIA_Addon_Sancho_HI_Info()
 {
-	AI_Output(self,other,"DIA_Addon_Sancho_HI_06_00");	//Черт, еще один новичок. (смеется) Тоже за золотом, да?
-	AI_Output(other,self,"DIA_Addon_Sancho_HI_15_01");	//За золотом?
-	AI_Output(self,other,"DIA_Addon_Sancho_HI_06_02");	//(смеется) Не пытайся обдурить меня!
-	AI_Output(self,other,"DIA_Addon_Sancho_HI_06_03");	//Все, кто приходят сюда, хотят попасть в шахту.
-	AI_Output(self,other,"DIA_Addon_Sancho_HI_06_04");	//Но не думай, что это будет легко!
+	AI_Output(self,other,"DIA_Addon_Sancho_HI_06_00");	//Shit, another new boy. (laughs) Here for the gold, too, aren't you?
+	AI_Output(other,self,"DIA_Addon_Sancho_HI_15_01");	//Gold?
+	AI_Output(self,other,"DIA_Addon_Sancho_HI_06_02");	//(laughing) Quit trying to kid me!
+	AI_Output(self,other,"DIA_Addon_Sancho_HI_06_03");	//All the new boys who come here want into the mine.
+	AI_Output(self,other,"DIA_Addon_Sancho_HI_06_04");	//But don't think it's that easy!
 	if(SC_KnowsRavensGoldmine == FALSE)
 	{
 		B_LogEntries(TOPIC_Addon_RavenKDW,LogText_Addon_RavensGoldmine);
@@ -48,7 +48,7 @@ instance DIA_Addon_Sancho_Lager(C_Info)
 	nr = 2;
 	condition = DIA_Addon_Sancho_Lager_Condition;
 	information = DIA_Addon_Sancho_Lager_Info;
-	description = "Как мне попасть в лагерь?";
+	description = "How do I get to the camp?";
 };
 
 
@@ -59,12 +59,12 @@ func int DIA_Addon_Sancho_Lager_Condition()
 
 func void DIA_Addon_Sancho_Lager_Info()
 {
-	AI_Output(other,self,"DIA_Addon_Sancho_Lager_15_00");	//Как мне попасть в лагерь?
-	AI_Output(self,other,"DIA_Addon_Sancho_Lager_06_01");	//Просто иди по настилу!
+	AI_Output(other,self,"DIA_Addon_Sancho_Lager_15_00");	//How do I get to the camp?
+	AI_Output(self,other,"DIA_Addon_Sancho_Lager_06_01");	//Just follow the boardwalk!
 	if(!Npc_IsDead(Franco))
 	{
-		AI_Output(self,other,"DIA_Addon_Sancho_Lager_06_02");	//Но если ты захочешь попасть в шахту, тебе придется иметь дело с Франко.
-		AI_Output(self,other,"DIA_Addon_Sancho_Lager_06_03");	//Он считает, что все новички должны сначала немного поработать снаружи!
+		AI_Output(self,other,"DIA_Addon_Sancho_Lager_06_02");	//But if you want to get into the mine, you'll have to get past Franco.
+		AI_Output(self,other,"DIA_Addon_Sancho_Lager_06_03");	//He expects all the new boys to slave away out here for a while first!
 		Log_CreateTopic(TOPIC_Addon_Franco,LOG_MISSION);
 		Log_SetTopicStatus(TOPIC_Addon_Franco,LOG_RUNNING);
 		B_LogEntry(TOPIC_Addon_Franco,"Прежде чем попасть в шахту, все новички должны поработать на болоте.");
@@ -78,7 +78,7 @@ instance DIA_Addon_Sancho_Mine(C_Info)
 	nr = 3;
 	condition = DIA_Addon_Sancho_Mine_Condition;
 	information = DIA_Addon_Sancho_Mine_Info;
-	description = "Расскажи мне про шахту...";
+	description = "Tell me more about the mine...";
 };
 
 
@@ -92,11 +92,11 @@ func int DIA_Addon_Sancho_Mine_Condition()
 
 func void DIA_Addon_Sancho_Mine_Info()
 {
-	AI_Output(other,self,"DIA_Addon_Sancho_Mine_15_00");	//Расскажи мне про шахту...
-	AI_Output(self,other,"DIA_Addon_Sancho_Mine_06_01");	//Я дам тебе совет: если ты хочешь попасть туда, ты должен понравиться Франко. Он тут главный.
-	AI_Output(self,other,"DIA_Addon_Sancho_Mine_06_02");	//Он решает, кто пойдет туда следующим.
-	AI_Output(self,other,"DIA_Addon_Sancho_Mine_06_03");	//И он пустит тебя туда, только если ты не будешь тут лодырничать.
-	AI_Output(self,other,"DIA_Addon_Sancho_Mine_06_04");	//Так что пойди к нему и попроси у него какую-нибудь работу!
+	AI_Output(other,self,"DIA_Addon_Sancho_Mine_15_00");	//Tell me more about the mine...
+	AI_Output(self,other,"DIA_Addon_Sancho_Mine_06_01");	//I'll give you some good advice: if you want to get in there, get in good with Franco. He's the boss out here.
+	AI_Output(self,other,"DIA_Addon_Sancho_Mine_06_02");	//He decides who's the next to go in.
+	AI_Output(self,other,"DIA_Addon_Sancho_Mine_06_03");	//But he'll only let you in if you don't goldbrick out here.
+	AI_Output(self,other,"DIA_Addon_Sancho_Mine_06_04");	//So go to him and let him give you a job!
 	B_LogEntry(TOPIC_Addon_Franco,"Франко решает, кто попадет в лагерь. Также он занимается распределением заданий.");
 };
 
@@ -107,7 +107,7 @@ instance DIA_Addon_Sancho_Franco(C_Info)
 	nr = 4;
 	condition = DIA_Addon_Sancho_Franco_Condition;
 	information = DIA_Addon_Sancho_Franco_Info;
-	description = "Где я могу найти Франко?";
+	description = "Where do I find this Franco?";
 };
 
 
@@ -124,9 +124,9 @@ func int DIA_Addon_Sancho_Franco_Condition()
 
 func void DIA_Addon_Sancho_Franco_Info()
 {
-	AI_Output(other,self,"DIA_Addon_Sancho_Franco_15_00");	//Где я могу найти Франко?
-	AI_Output(self,other,"DIA_Addon_Sancho_Franco_06_01");	//Обычно он торчит во дворе перед лагерем.
-	AI_Output(self,other,"DIA_Addon_Sancho_Franco_06_02");	//Будь с ним в хороших отношениях - и ты получишь какую-нибудь работу получше той, что делаю я!
+	AI_Output(other,self,"DIA_Addon_Sancho_Franco_15_00");	//Where do I find this Franco?
+	AI_Output(self,other,"DIA_Addon_Sancho_Franco_06_01");	//He mostly hangs out in the court in front of the camp.
+	AI_Output(self,other,"DIA_Addon_Sancho_Franco_06_02");	//Get in good with him or you'll wind up with a crappy job like me!
 	B_LogEntry(TOPIC_Addon_Franco,"Франко можно найти перед лагерем.");
 };
 
@@ -137,7 +137,7 @@ instance DIA_Addon_Sancho_Spitzel(C_Info)
 	nr = 5;
 	condition = DIA_Addon_Sancho_Spitzel_Condition;
 	information = DIA_Addon_Sancho_Spitzel_Info;
-	description = "Ты должен все время здесь сидеть?";
+	description = "Do you have to hang around here all the time?";
 };
 
 
@@ -155,10 +155,10 @@ func int DIA_Addon_Sancho_Spitzel_Condition()
 
 func void DIA_Addon_Sancho_Spitzel_Info()
 {
-	AI_Output(other,self,"DIA_Addon_Sancho_Spitzel_15_00");	//Ты должен все время здесь сидеть?
-	AI_Output(self,other,"DIA_Addon_Sancho_Spitzel_06_01");	//Я должен встречать этих новичков, чтобы убедиться, что к нам не пробрались шпионы.
-	AI_Output(self,other,"DIA_Addon_Sancho_Spitzel_06_02");	//Но об этом можно забыть. Я хочу сказать, что мы здесь на краю света - в середине болота.
-	AI_Output(self,other,"DIA_Addon_Sancho_Spitzel_06_03");	//Никто не может найти нас, и никто нас не найдет. Потому что кому нужно посылать сюда шпионов?
+	AI_Output(other,self,"DIA_Addon_Sancho_Spitzel_15_00");	//Do you have to hang around here all the time?
+	AI_Output(self,other,"DIA_Addon_Sancho_Spitzel_06_01");	//I'm supposed to check out all the new boys, to make sure that none of them are spies.
+	AI_Output(self,other,"DIA_Addon_Sancho_Spitzel_06_02");	//But you can forget it. I mean, we're at the end of the world here - in the middle of a swamp.
+	AI_Output(self,other,"DIA_Addon_Sancho_Spitzel_06_03");	//No one can find us, no one will find us - and why should someone go to the trouble of sending us a spy?
 };
 
 
@@ -172,7 +172,7 @@ instance DIA_Addon_Sancho_Perm(C_Info)
 	condition = DIA_Addon_Sancho_Perm_Condition;
 	information = DIA_Addon_Sancho_Perm_Info;
 	permanent = TRUE;
-	description = "Какие новости?";
+	description = "What's new?";
 };
 
 
@@ -186,28 +186,28 @@ func int DIA_Addon_Sancho_Perm_Condition()
 
 func void DIA_Addon_Sancho_Perm_Info()
 {
-	AI_Output(other,self,"DIA_Addon_Sancho_Perm_15_00");	//Какие новости?
+	AI_Output(other,self,"DIA_Addon_Sancho_Perm_15_00");	//What's new?
 	if(Npc_IsDead(Franco) && (Comment_Franco == FALSE))
 	{
-		AI_Output(self,other,"DIA_Addon_Sancho_Perm_06_01");	//Я слышал, ты убил Франко. Хорошая работа...
+		AI_Output(self,other,"DIA_Addon_Sancho_Perm_06_01");	//I heard you killed Franco. Nice work...
 		if(!Npc_IsDead(Carlos))
 		{
-			AI_Output(self,other,"DIA_Addon_Sancho_Perm_06_02");	//... но теперь нам на шею сел этот Карлос. С ним шутки плохи...
+			AI_Output(self,other,"DIA_Addon_Sancho_Perm_06_02");	//... but now we've got that Carlos on our backs. He doesn't take any nonsense...
 		}
 		else
 		{
-			AI_Output(self,other,"DIA_Addon_Sancho_Perm_06_03");	//Ты покончил и с Карлосом? Приятель, ты и правда опасный убийца, не так ли? Оставь меня в покое.
+			AI_Output(self,other,"DIA_Addon_Sancho_Perm_06_03");	//And you did in Carlos, too? Pal, you're a real nasty killer, aren't you? Just leave me alone.
 		};
 		Comment_Franco = TRUE;
 	}
 	else if(Npc_IsDead(Esteban) && (Comment_Esteban == FALSE))
 	{
-		AI_Output(self,other,"DIA_Addon_Sancho_Perm_06_04");	//Говорят, ты убил Эстебана. Приятель, ты явно что-то затеваешь, да?
+		AI_Output(self,other,"DIA_Addon_Sancho_Perm_06_04");	//I heard you killed Esteban. Hey, man, you're planning something, aren't you?
 		Comment_Esteban = TRUE;
 	}
 	else
 	{
-		AI_Output(self,other,"DIA_Addon_Sancho_Perm_06_05");	//Да нет, ничего нового.
+		AI_Output(self,other,"DIA_Addon_Sancho_Perm_06_05");	//Nah, there's nothing new right now.
 	};
 };
 

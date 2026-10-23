@@ -12,9 +12,9 @@ instance DIA_Salandril_EXIT(C_Info)
 
 func void B_SalandrilTradeInfo()
 {
-	AI_Output(self,other,"DIA_Salandril_PERM_13_01");	//У меня большой выбор и умеренные цены. Мои зелья лучше, чем та отрава, что продает Зурис.
+	AI_Output(self,other,"DIA_Salandril_PERM_13_01");	//I have a large selection and reasonable prices. And my potions are much better than the stuff that Zuris sells.
 	Log_CreateTopic(TOPIC_CityTrader,LOG_NOTE);
-	B_LogEntry(TOPIC_CityTrader,"Саландрил торгует зельями. Его лавка находится в верхнем квартале.");
+	B_LogEntry(TOPIC_CityTrader,"Salandril sells potions. His shop is in the upper quarter.");
 };
 
 instance DIA_Salandril_Hallo(C_Info)
@@ -37,7 +37,7 @@ func int DIA_Salandril_Hallo_Condition()
 
 func void DIA_Salandril_Hallo_Info()
 {
-	AI_Output(self,other,"DIA_Salandril_PERM_13_00");	//Добро пожаловать, путник. Ищешь хорошее зелье?
+	AI_Output(self,other,"DIA_Salandril_PERM_13_00");	//Welcome, traveler. Looking for a fine potion?
 	B_SalandrilTradeInfo();
 };
 
@@ -62,8 +62,8 @@ func int DIA_Salandril_Trank_Condition()
 
 func void DIA_Salandril_Trank_Info()
 {
-	AI_Output(self,other,"DIA_Salandril_Trank_13_00");	//Я слышал, ты был с паладинами в Долине Рудников. Я восхищен.
-	AI_Output(self,other,"DIA_Salandril_Trank_13_01");	//Тебе стоит задержаться и взглянуть на мои товары. Вот, например, сейчас у меня есть совершенно особенное зелье. Только для тебя.
+	AI_Output(self,other,"DIA_Salandril_Trank_13_00");	//I've heard you were with the paladins in the Valley of Mines. I'm impressed.
+	AI_Output(self,other,"DIA_Salandril_Trank_13_01");	//You should take your time and browse my goods. Right now, I have a very special potion to offer..
 	CreateInvItems(self,ItPo_Perm_DEX,1);
 	if(!Npc_KnowsInfo(other,DIA_Salandril_Hallo))
 	{
@@ -94,10 +94,10 @@ func int DIA_Salandril_Trade_Condition()
 
 func void DIA_Salandril_Trade_Info()
 {
-	AI_Output(other,self,"DIA_Salandril_Trade_15_00");	//Покажи мне свои товары.
+	AI_Output(other,self,"DIA_Salandril_Trade_15_00");	//Show me your wares.
 	if(other.guild == GIL_KDF)
 	{
-		AI_Output(self,other,"DIA_Salandril_Trade_13_01");	//С удовольствием, преподобный брат.
+		AI_Output(self,other,"DIA_Salandril_Trade_13_01");	//It's my pleasure, reverend brother.
 		if(MIS_Serpentes_MinenAnteil_KDF == LOG_RUNNING)
 		{
 			SalandrilMinenAnteil = TRUE;
@@ -105,7 +105,7 @@ func void DIA_Salandril_Trade_Info()
 	}
 	else if(other.guild == GIL_PAL)
 	{
-		AI_Output(self,other,"DIA_Salandril_Trade_13_02");	//С удовольствием, о, благородный воин.
+		AI_Output(self,other,"DIA_Salandril_Trade_13_02");	//It's my pleasure, noble warrior.
 	};
 	B_GiveTradeInv(self);
 	Trade_IsActive = TRUE;
@@ -118,7 +118,7 @@ instance DIA_Salandril_Minenanteil(C_Info)
 	nr = 3;
 	condition = DIA_Salandril_Minenanteil_Condition;
 	information = DIA_Salandril_Minenanteil_Info;
-	description = "Ты продаешь поддельные акции!";
+	description = "You're selling illegal mining shares!";
 };
 
 
@@ -132,7 +132,7 @@ func int DIA_Salandril_Minenanteil_Condition()
 
 func void DIA_Salandril_Minenanteil_Info()
 {
-	AI_Output(other,self,"DIA_Canthar_Minenanteil_15_00");	//Ты продаешь поддельные акции!
+	AI_Output(other,self,"DIA_Canthar_Minenanteil_15_00");	//You're selling illegal mining shares!
 	B_Say(self,other,"$NOTNOW");
 	B_GivePlayerXP(XP_Ambient);
 	AI_StopProcessInfos(self);
@@ -144,7 +144,7 @@ instance DIA_Salandril_KLOSTER(C_Info)
 	nr = 2;
 	condition = DIA_Salandril_KLOSTER_Condition;
 	information = DIA_Salandril_KLOSTER_Info;
-	description = "Ты должен отправиться в монастырь, чтобы предстать перед судом.";
+	description = "You go to the monastery now to be judged.";
 };
 
 
@@ -158,17 +158,17 @@ func int DIA_Salandril_KLOSTER_Condition()
 
 func void DIA_Salandril_KLOSTER_Info()
 {
-	AI_Output(other,self,"DIA_Salandril_KLOSTER_15_00");	//Ты должен отправиться в монастырь, чтобы предстать перед судом.
-	AI_Output(self,other,"DIA_Salandril_KLOSTER_13_01");	//Что? У тебя крыша поехала? Черта с два! У этих жалких магов нет никаких доказательств против меня.
+	AI_Output(other,self,"DIA_Salandril_KLOSTER_15_00");	//You go to the monastery now to be judged.
+	AI_Output(self,other,"DIA_Salandril_KLOSTER_13_01");	//What? Have you gone off your rocker? Like hell I will. Those miserable magicians don't have the slightest proof against me.
 	if((other.guild == GIL_KDF) && (SC_KnowsProspektorSalandril == TRUE))
 	{
-		AI_Output(other,self,"DIA_Salandril_KLOSTER_15_02");	//А как насчет этих фальшивых акций, которыми ты наводнил всю страну? На них твоя подпись. Ты виновен.
+		AI_Output(other,self,"DIA_Salandril_KLOSTER_15_02");	//And what about those fake ore mining shares you've huckstered all over the country? They bear your signature. You're guilty.
 	}
 	else
 	{
-		AI_Output(other,self,"DIA_Salandril_KLOSTER_15_03");	//У меня есть приказ, и я выполню его. Так что, либо ты пойдешь сам, либо мне придется заставить тебя.
+		AI_Output(other,self,"DIA_Salandril_KLOSTER_15_03");	//I have my orders, and I'm going to carry them out. So either you go now, or I'll make you.
 	};
-	AI_Output(self,other,"DIA_Salandril_KLOSTER_13_04");	//Что? Да я протащу тебя через весь город за шиворот, как паршивого щенка, и вышвырну за ворота.
+	AI_Output(self,other,"DIA_Salandril_KLOSTER_13_04");	//What? I'll drag you through town by your collar like a filthy rag.
 	self.aivar[AIV_ToughGuy] = TRUE;
 	AI_StopProcessInfos(self);
 	B_Attack(self,other,AR_NONE,1);
@@ -181,7 +181,7 @@ instance DIA_Salandril_GehinsKloster(C_Info)
 	nr = 2;
 	condition = DIA_Salandril_GehinsKloster_Condition;
 	information = DIA_Salandril_GehinsKloster_Info;
-	description = "Так ты пойдешь в монастырь, или тебя еще раз проучить?";
+	description = "So are you going to the monastery now, or should I give you another ...?";
 };
 
 
@@ -202,8 +202,8 @@ func int DIA_Salandril_GehinsKloster_Condition()
 
 func void DIA_Salandril_GehinsKloster_Info()
 {
-	AI_Output(other,self,"DIA_Salandril_GehinsKloster_15_00");	//Так ты пойдешь в монастырь, или тебя еще раз проучить?
-	AI_Output(self,other,"DIA_Salandril_GehinsKloster_13_01");	//Ты еще пожалеешь об этом. Да, черт тебя побери, я пойду в этот монастырь, но тебе это просто так с рук не сойдет.
+	AI_Output(other,self,"DIA_Salandril_GehinsKloster_15_00");	//So are you going to the monastery now, or should I give you another ...?
+	AI_Output(self,other,"DIA_Salandril_GehinsKloster_13_01");	//You'll live to regret to this. Yes, damnit, I'll go to that monastery, but don't you think you'll get away with this.
 	if(Npc_HasItems(self,ItWr_MinenAnteil_MIS) && (other.guild == GIL_KDF))
 	{
 		B_GiveAllInvItems(self,other,ItWr_MinenAnteil_MIS);

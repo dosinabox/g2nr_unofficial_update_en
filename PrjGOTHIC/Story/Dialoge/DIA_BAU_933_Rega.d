@@ -16,7 +16,7 @@ instance DIA_Rega_HALLO(C_Info)
 	nr = 3;
 	condition = DIA_Rega_HALLO_Condition;
 	information = DIA_Rega_HALLO_Info;
-	description = "Как дела?";
+	description = "How's it going?";
 };
 
 
@@ -27,30 +27,30 @@ func int DIA_Rega_HALLO_Condition()
 
 func void DIA_Rega_HALLO_Info()
 {
-	AI_Output(other,self,"DIA_Rega_HALLO_15_00");	//Как дела?
+	AI_Output(other,self,"DIA_Rega_HALLO_15_00");	//How's it going?
 	if((other.guild == GIL_MIL) || (other.guild == GIL_PAL))
 	{
-		AI_Output(self,other,"DIA_Rega_HALLO_17_01");	//Ты из города, да?
+		AI_Output(self,other,"DIA_Rega_HALLO_17_01");	//You're from the city, aren't you?
 	}
 	else if((other.guild == GIL_SLD) || (other.guild == GIL_DJG))
 	{
-		AI_Output(self,other,"DIA_Rega_HALLO_17_02");	//Ты один из наемников Онара, да?
+		AI_Output(self,other,"DIA_Rega_HALLO_17_02");	//You're one of Onar's mercenaries, aren't you?
 	}
 	else if(other.guild == GIL_KDF)
 	{
-		AI_Output(self,other,"DIA_Rega_HALLO_17_03");	//Ты маг, да?
+		AI_Output(self,other,"DIA_Rega_HALLO_17_03");	//You're a magician, aren't you?
 	}
 	else
 	{
-		AI_Output(self,other,"DIA_Rega_HALLO_17_04");	//Ты нездешний, да?
+		AI_Output(self,other,"DIA_Rega_HALLO_17_04");	//You're not one of us, huh?
 	};
-	AI_Output(self,other,"DIA_Rega_HALLO_17_05");	//На твоем месте, я бы убиралась отсюда побыстрее.
-	AI_Output(other,self,"DIA_Rega_HALLO_15_06");	//Почему?
-	AI_Output(self,other,"DIA_Rega_HALLO_17_07");	//Это место и раньше-то не было раем, но мы хотя бы жили в мире и спокойствии, пока работали на Секоба.
-	AI_Output(self,other,"DIA_Rega_HALLO_17_08");	//Но последнее время жить здесь стало просто невыносимо.
+	AI_Output(self,other,"DIA_Rega_HALLO_17_05");	//I'd get out of here if I were you.
+	AI_Output(other,self,"DIA_Rega_HALLO_15_06");	//Why?
+	AI_Output(self,other,"DIA_Rega_HALLO_17_07");	//This wasn't a paradise before, but at least we were left in peace as long as we did our work for Sekob.
+	AI_Output(self,other,"DIA_Rega_HALLO_17_08");	//But lately it has become unbearable.
 	if(Kapitel < 3)
 	{
-		AI_Output(self,other,"DIA_Rega_HALLO_17_09");	//Бандиты повсюду, полевые хищники уничтожают наш урожай, а лендлорд совсем озверел.
+		AI_Output(self,other,"DIA_Rega_HALLO_17_09");	//Bandits are everywhere, field raiders destroy the entire harvest, and the landowner is getting to be pretty brutal.
 	};
 };
 
@@ -61,7 +61,7 @@ instance DIA_Rega_ONAR(C_Info)
 	nr = 4;
 	condition = DIA_Rega_ONAR_Condition;
 	information = DIA_Rega_ONAR_Info;
-	description = "Ты боишься лендлорда?";
+	description = "Are you afraid of the landowner, then?";
 };
 
 
@@ -75,9 +75,9 @@ func int DIA_Rega_ONAR_Condition()
 
 func void DIA_Rega_ONAR_Info()
 {
-	AI_Output(other,self,"DIA_Rega_ONAR_15_00");	//Ты боишься лендлорда?
-	AI_Output(self,other,"DIA_Rega_ONAR_17_01");	//Конечно. Если лендлорду кто-то не понравится, он посылает своих наемников, и больше этого человека никто не видит.
-	AI_Output(self,other,"DIA_Rega_ONAR_17_02");	//Так что мы предпочитаем помалкивать.
+	AI_Output(other,self,"DIA_Rega_ONAR_15_00");	//Are you afraid of the landowner, then?
+	AI_Output(self,other,"DIA_Rega_ONAR_17_01");	//You bet. If the landowner doesn't like people's faces, he sends his mercenaries after them, and that's the last you see of them.
+	AI_Output(self,other,"DIA_Rega_ONAR_17_02");	//So we prefer to keep our mouths closed.
 };
 
 
@@ -87,7 +87,7 @@ instance DIA_Rega_SLD(C_Info)
 	nr = 5;
 	condition = DIA_Rega_SLD_Condition;
 	information = DIA_Rega_SLD_Info;
-	description = "Разве наемники не должны уничтожать полевых хищников?";
+	description = "Shouldn't the mercenaries take care of the field raiders?";
 };
 
 
@@ -101,9 +101,9 @@ func int DIA_Rega_SLD_Condition()
 
 func void DIA_Rega_SLD_Info()
 {
-	AI_Output(other,self,"DIA_Rega_SLD_15_00");	//Разве наемники не должны уничтожать полевых хищников?
-	AI_Output(self,other,"DIA_Rega_SLD_17_01");	//Я не знаю, за что там платят, но уж точно не за то, чтобы они помогали простым людям.
-	AI_Output(self,other,"DIA_Rega_SLD_17_02");	//А проблему с полевыми хищниками мелким фермерам, арендующим у него землю, приходится решать самим.
+	AI_Output(other,self,"DIA_Rega_SLD_15_00");	//Shouldn't the mercenaries take care of the field raiders?
+	AI_Output(self,other,"DIA_Rega_SLD_17_01");	//I don't know what they're being paid for, but certainly not to help us common people.
+	AI_Output(self,other,"DIA_Rega_SLD_17_02");	//The field raider problem is left to the small farmers who rent the fields from him.
 };
 
 
@@ -113,7 +113,7 @@ instance DIA_Rega_BANDITEN(C_Info)
 	nr = 6;
 	condition = DIA_Rega_BANDITEN_Condition;
 	information = DIA_Rega_BANDITEN_Info;
-	description = "Как вы защищаетесь от бандитов?";
+	description = "How do you protect yourselves against the bandits?";
 };
 
 
@@ -127,8 +127,8 @@ func int DIA_Rega_BANDITEN_Condition()
 
 func void DIA_Rega_BANDITEN_Info()
 {
-	AI_Output(other,self,"DIA_Rega_BANDITEN_15_00");	//Как вы защищаетесь от бандитов?
-	AI_Output(self,other,"DIA_Rega_BANDITEN_17_01");	//Мы не защищаемся. Мы бежим. А что еще нам остается?
+	AI_Output(other,self,"DIA_Rega_BANDITEN_15_00");	//How do you protect yourselves against the bandits?
+	AI_Output(self,other,"DIA_Rega_BANDITEN_17_01");	//We don't. We run away. What else?
 };
 
 
@@ -138,7 +138,7 @@ instance DIA_Rega_BRONKO(C_Info)
 	nr = 7;
 	condition = DIA_Rega_BRONKO_Condition;
 	information = DIA_Rega_BRONKO_Info;
-	description = "А кто этот противный тип вон там?";
+	description = "(ask about Bronco)";
 };
 
 
@@ -155,8 +155,8 @@ func int DIA_Rega_BRONKO_Condition()
 
 func void DIA_Rega_BRONKO_Info()
 {
-	AI_Output(other,self,"DIA_Rega_BRONKO_15_00");	//А кто этот противный тип вон там?
-	AI_Output(self,other,"DIA_Rega_BRONKO_17_01");	//Не пойми меня неправильно, но мне не нужны проблемы. Спроси кого-нибудь еще.
+	AI_Output(other,self,"DIA_Rega_BRONKO_15_00");	//So who's the nasty guy over there?
+	AI_Output(self,other,"DIA_Rega_BRONKO_17_01");	//Don't get me wrong, but I don't want to get into trouble. Go ask somebody else.
 	AI_StopProcessInfos(self);
 };
 
@@ -168,7 +168,7 @@ instance DIA_Rega_PERMKAP1(C_Info)
 	condition = DIA_Rega_PERMKAP1_Condition;
 	information = DIA_Rega_PERMKAP1_Info;
 	permanent = TRUE;
-	description = "Выше нос.";
+	description = "Keep your chin up.";
 };
 
 
@@ -182,22 +182,22 @@ func int DIA_Rega_PERMKAP1_Condition()
 
 func void DIA_Rega_PERMKAP1_Info()
 {
-	AI_Output(other,self,"DIA_Rega_PERMKAP1_15_00");	//Выше нос.
+	AI_Output(other,self,"DIA_Rega_PERMKAP1_15_00");	//Keep your chin up.
 	if((other.guild == GIL_MIL) || (other.guild == GIL_PAL))
 	{
-		AI_Output(self,other,"DIA_Rega_PERMKAP1_17_01");	//Тебе легко говорить. Ты ведь живешь в городе.
+		AI_Output(self,other,"DIA_Rega_PERMKAP1_17_01");	//That's easy for you to say. You live in town, after all.
 	}
 	else if((other.guild == GIL_SLD) || (other.guild == GIL_DJG))
 	{
-		AI_Output(self,other,"DIA_Rega_PERMKAP1_17_02");	//Если бы вы, наемники, не доставляли нам столько проблем, жизнь здесь была бы не такой уж плохой.
+		AI_Output(self,other,"DIA_Rega_PERMKAP1_17_02");	//If you mercenaries weren't quite so unbearable, everything else wouldn't be so bad.
 	}
 	else if(other.guild == GIL_KDF)
 	{
-		AI_Output(self,other,"DIA_Rega_PERMKAP1_17_03");	//Магов вокруг становится все меньше и меньше. Надеюсь, ты не последний из них. Вы нужны нам - и сейчас как никогда.
+		AI_Output(self,other,"DIA_Rega_PERMKAP1_17_03");	//There's fewer and fewer magicians about. I hope you're not the last one. We need you - now more than ever.
 	}
 	else
 	{
-		AI_Output(self,other,"DIA_Rega_PERMKAP1_17_04");	//Это не так-то легко, работая на этого душегуба Секоба.
+		AI_Output(self,other,"DIA_Rega_PERMKAP1_17_04");	//That's not so easy if you're working for Sekob the slave-driver.
 	};
 	AI_StopProcessInfos(self);
 };

@@ -21,13 +21,13 @@ func void DIA_Addon_Saturas_EXIT_Info()
 	{
 		if((MIS_Addon_Nefarius_BringMissingOrnaments == LOG_SUCCESS) || Npc_KnowsInfo(other,DIA_Addon_Saturas_Nefarius) || (VatrasLetterGivenToSaturas == TRUE) || Npc_KnowsInfo(other,DIA_Addon_Saturas_geheimbund) || (SaturasKnows_SC_IsRanger == TRUE))
 		{
-			AI_Output(self,other,"DIA_Addon_Saturas_auftrag_14_01");	//Ну, раз никаким другим образом тебя нельзя уговорить оставить в покое других магов, придется дать тебе задание.
-			AI_Output(self,other,"DIA_Addon_Saturas_auftrag_14_02");	//Доложи Риордиану, что я его жду.
-			AI_Output(self,other,"DIA_Addon_Saturas_auftrag_14_03");	//Ты найдешь его в задней части хранилища.
+			AI_Output(self,other,"DIA_Addon_Saturas_auftrag_14_01");	//Since there's no way of stopping you from keeping the other Mages from doing their work, you might as well take a message from me to one of them.
+			AI_Output(self,other,"DIA_Addon_Saturas_auftrag_14_02");	//Tell Riordian that I wish to see him here.
+			AI_Output(self,other,"DIA_Addon_Saturas_auftrag_14_03");	//He is in the rear part of the vault. You will find him there.
 			MIS_Addon_Saturas_BringRiordian2Me = LOG_RUNNING;
 			Log_CreateTopic(TOPIC_Addon_HolRiordian,LOG_MISSION);
 			Log_SetTopicStatus(TOPIC_Addon_HolRiordian,LOG_RUNNING);
-			B_LogEntry(TOPIC_Addon_HolRiordian,"Сатурас хочет, чтобы я прислал к нему мага Риордиана. Он должен быть в одном из дальних залов.");
+			B_LogEntry(TOPIC_Addon_HolRiordian,"Saturas wants me to send the Water Mage Riordian to him. He should be in the rear area of the vaults at the excavation site.");
 		};
 	};
 	AI_StopProcessInfos(self);
@@ -40,7 +40,7 @@ instance DIA_Addon_Saturas_Nefarius(C_Info)
 	nr = 2;
 	condition = DIA_Addon_Saturas_Nefarius_Condition;
 	information = DIA_Addon_Saturas_Nefarius_Info;
-	description = "Я взялся помочь Нефариусу и найти потерянные части орнамента.";
+	description = "I am supposed to find the lost parts of the ornament for Nefarius.";
 };
 
 
@@ -54,28 +54,28 @@ func int DIA_Addon_Saturas_Nefarius_Condition()
 
 func void DIA_Addon_Saturas_Nefarius_Info()
 {
-	AI_Output(other,self,"DIA_ADDON_Saturas_Nefarius_15_00");	//Я взялся помочь Нефариусу и найти потерянные части орнамента.
-	AI_Output(self,other,"DIA_ADDON_Saturas_Nefarius_14_01");	//Что? Быть того не может! Ты опять вмешиваешься?
-	AI_Output(other,self,"DIA_ADDON_Saturas_Nefarius_15_02");	//Не надо беспокоиться. Все доставлю как есть.
+	AI_Output(other,self,"DIA_ADDON_Saturas_Nefarius_15_00");	//I am supposed to find the lost parts of the ornament for Nefarius.
+	AI_Output(self,other,"DIA_ADDON_Saturas_Nefarius_14_01");	//What? That is unbelievable! You are involved again?
+	AI_Output(other,self,"DIA_ADDON_Saturas_Nefarius_15_02");	//Don't worry, I'll bring the things here.
 	if((Ornament_Switched_Forest == FALSE) && Npc_HasItems(other,ItWr_Map_NewWorld_Ornaments_Addon))
 	{
-		AI_Output(self,other,"DIA_ADDON_Saturas_Nefarius_14_03");	//(вздыхает) Ты хоть знаешь, что ты ищешь?
-		AI_Output(other,self,"DIA_ADDON_Saturas_Nefarius_15_04");	//Ну, Нефариус дал мне эту карту...
-		AI_Output(self,other,"DIA_ADDON_Saturas_Nefarius_14_05");	//Покажи ее мне!
+		AI_Output(self,other,"DIA_ADDON_Saturas_Nefarius_14_03");	//(sighs) Do you at least know what you are looking for?
+		AI_Output(other,self,"DIA_ADDON_Saturas_Nefarius_15_04");	//Nefarius gave me this map...
+		AI_Output(self,other,"DIA_ADDON_Saturas_Nefarius_14_05");	//Show me!
 		AI_PrintScreen("Карта Нефариуса отдано",-1,YPOS_ItemGiven,FONT_ScreenSmall,2);
 		B_ReadFakeItem(self,other,FakeMap,2);
-		AI_Output(self,other,"DIA_ADDON_Saturas_Nefarius_14_06");	//Хм. В большом лесу чрезвычайно опасно. Не следует направляться туда одному.
+		AI_Output(self,other,"DIA_ADDON_Saturas_Nefarius_14_06");	//Hmmm. It is very dangerous in the big forest. You should not go alone.
 		if(Kapitel < 3)
 		{
-			AI_Output(self,other,"DIA_ADDON_Saturas_Nefarius_14_07");	//Найди кого-нибудь в Хоринисе, кто мог бы пойти с тобой.
-			B_LogEntry(TOPIC_Addon_Ornament,"Сатурас посоветовал мне не отправляться в одиночку на поиски части орнамента, которая находится в лесу. Я должен найти в Хоринисе кого-нибудь, кто пойдет со мной.");
+			AI_Output(self,other,"DIA_ADDON_Saturas_Nefarius_14_07");	//Look for someone to accompany you in Khorinis.
+			B_LogEntry(TOPIC_Addon_Ornament,"Saturas won't give me the ring as long as he hasn't had a sign from Vatras that I can be trusted.");
 		}
 		else
 		{
-			B_LogEntry(TOPIC_Addon_Ornament,"Сатурас предупредил меня, что в лесу, где мне предстоит искать орнамент, может быть довольно опасно.");
+			B_LogEntry(TOPIC_Addon_Ornament,"Saturas won't give me the ring as long as he hasn't had a sign from Vatras that I can be trusted.");
 		};
-		AI_Output(self,other,"DIA_ADDON_Saturas_Nefarius_14_08");	//Не то, чтобы я о тебе волнуюсь, но монстры могут съесть орнамент вместе с тобой.
-		AI_Output(self,other,"DIA_ADDON_Saturas_Nefarius_14_09");	//Вот твоя карта...
+		AI_Output(self,other,"DIA_ADDON_Saturas_Nefarius_14_08");	//I do not want you eaten by monsters - and the ornament with you.
+		AI_Output(self,other,"DIA_ADDON_Saturas_Nefarius_14_09");	//Here is your map back...
 		AI_PrintScreen("Карта Нефариуса получено",-1,YPOS_ItemTaken,FONT_ScreenSmall,2);
 	};
 };
@@ -102,56 +102,56 @@ func int DIA_Addon_Saturas_Hallo_Condition()
 
 func void DIA_Addon_Saturas_Hallo_Info()
 {
-	AI_Output(self,other,"DIA_Addon_Saturas_Hallo_14_00");	//Ты спятил? Вон!
-	AI_Output(self,other,"DIA_Addon_Saturas_Hallo_14_01");	//Под сводами этого места слишком опасно для начинающего искателя приключений.
-	AI_Output(self,other,"DIA_Addon_Saturas_Hallo_14_02");	//(раздраженно) Но постой, разве я тебя не знаю? Ну, конечно! Проклятый ублюдок...
-	AI_Output(self,other,"DIA_Addon_Saturas_Hallo_14_03");	//(раздраженно) Не думаешь ли ты, что я забыл, как ты предал нас тогда в Новом Лагере?
+	AI_Output(self,other,"DIA_Addon_Saturas_Hallo_14_00");	//Are you mad? Get out of here.
+	AI_Output(self,other,"DIA_Addon_Saturas_Hallo_14_01");	//It is too dangerous in these vaults for a would-be adventurer.
+	AI_Output(self,other,"DIA_Addon_Saturas_Hallo_14_02");	//(annoyed) But say, don't I know you? Of course. You bastard...
+	AI_Output(self,other,"DIA_Addon_Saturas_Hallo_14_03");	//(annoyed) Don't think that I have forgotten how you betrayed us in the New Camp.
 	Info_ClearChoices(DIA_Addon_Saturas_Hallo);
-	Info_AddChoice(DIA_Addon_Saturas_Hallo,"(смущенно) Я...",DIA_Addon_Saturas_Hallo_Video);
+	Info_AddChoice(DIA_Addon_Saturas_Hallo,"(embarrassed) I...",DIA_Addon_Saturas_Hallo_Video);
 };
 
 func void DIA_Addon_Saturas_Hallo_Video()
 {
 	PlayVideo("OREHEAP.BIK");
-	AI_Output(self,other,"DIA_Addon_Saturas_Video_14_00");	//(раздраженно) Ты каким-то образом высосал всю магическую энергию из нашей горы руды, а потом просто исчез!
-	AI_Output(self,other,"DIA_Addon_Saturas_Video_14_01");	//(раздраженно) И зачем только тебе это понадобилось!
+	AI_Output(self,other,"DIA_Addon_Saturas_Video_14_00");	//(annoyed) You drained our mound of ore of all magic power and then simply disappeared!
+	AI_Output(self,other,"DIA_Addon_Saturas_Video_14_01");	//(annoyed) What exactly did you think you were doing?
 	Info_ClearChoices(DIA_Addon_Saturas_Hallo);
-	Info_AddChoice(DIA_Addon_Saturas_Hallo,"Мне правда очень жаль. Я не ведал, что творил.",DIA_Addon_Saturas_Hallo_sorry);
-	Info_AddChoice(DIA_Addon_Saturas_Hallo,"Ваш план не сработал бы, как ни крути.",DIA_Addon_Saturas_Hallo_Spott);
-	Info_AddChoice(DIA_Addon_Saturas_Hallo,"Такова жизнь. Без мощи накопленной вами руды я бы не смог одолеть Спящего.",DIA_Addon_Saturas_Hallo_notwendig);
+	Info_AddChoice(DIA_Addon_Saturas_Hallo,"I'm sorry. I didn't know what I was doing.",DIA_Addon_Saturas_Hallo_sorry);
+	Info_AddChoice(DIA_Addon_Saturas_Hallo,"Your plan wouldn't have worked anyway.",DIA_Addon_Saturas_Hallo_Spott);
+	Info_AddChoice(DIA_Addon_Saturas_Hallo,"It was necessary.",DIA_Addon_Saturas_Hallo_notwendig);
 };
 
 func void DIA_Addon_Saturas_Hallo_YouKnow()
 {
-	AI_Output(self,other,"DIA_Addon_Saturas_Hallo_weiЯtdu_14_00");	//Ты хоть имеешь представление о том, что ты наделал?
-	AI_Output(self,other,"DIA_Addon_Saturas_Hallo_weiЯtdu_14_01");	//Ты настолько сильно пошатнул базовую структуру магического естества, что в Хоринисе все чуть не оглохли.
-	AI_Output(self,other,"DIA_Addon_Saturas_Hallo_weiЯtdu_14_02");	//Скажи спасибо, что Барьера больше нет.
-	AI_Output(other,self,"DIA_Addon_Saturas_Hallo_weiЯtdu_15_03");	//Что же ты жалуешься, старче? Все ведь сработано как надо.
-	AI_Output(self,other,"DIA_Addon_Saturas_Hallo_weiЯtdu_14_04");	//(высокомерно) Следите за языком, юноша!
-	AI_Output(self,other,"DIA_Addon_Saturas_Hallo_weiЯtdu_14_05");	//(раздраженно) Что, во имя всех стихий, тебе здесь нужно?
+	AI_Output(self,other,"DIA_Addon_Saturas_Hallo_weiЯtdu_14_00");	//Do you have the slightest idea what you have done?
+	AI_Output(self,other,"DIA_Addon_Saturas_Hallo_weiЯtdu_14_01");	//You have confused the structure of magic so much that it could be heard back in Khorinis.
+	AI_Output(self,other,"DIA_Addon_Saturas_Hallo_weiЯtdu_14_02");	//Count yourself lucky that the Barrier simply collapsed one day.
+	AI_Output(other,self,"DIA_Addon_Saturas_Hallo_weiЯtdu_15_03");	//What are you complaining about? It all worked out all right.
+	AI_Output(self,other,"DIA_Addon_Saturas_Hallo_weiЯtdu_14_04");	//(ranting) Mind your tongue!
+	AI_Output(self,other,"DIA_Addon_Saturas_Hallo_weiЯtdu_14_05");	//(boiling) What the blazes do you want here anyway?
 	Info_ClearChoices(DIA_Addon_Saturas_Hallo);
 };
 
 func void DIA_Addon_Saturas_Hallo_notwendig()
 {
-	AI_Output(other,self,"DIA_Addon_Saturas_Hallo_notwendig_15_00");	//Такова жизнь. Без мощи накопленной вами руды я бы не смог одолеть Спящего.
-	AI_Output(self,other,"DIA_Addon_Saturas_Hallo_notwendig_14_01");	//(злится) Что за бред ты несешь?! Спящий? Одолеть Спящего?!
+	AI_Output(other,self,"DIA_Addon_Saturas_Hallo_notwendig_15_00");	//It was necessary. Without the power of the ore, I could never have defeated the Sleeper.
+	AI_Output(self,other,"DIA_Addon_Saturas_Hallo_notwendig_14_01");	//(angry) What sort of drivel is that? Sleeper? Defeated?
 	DIA_Addon_Saturas_Hallo_YouKnow();
 };
 
 func void DIA_Addon_Saturas_Hallo_Spott()
 {
-	AI_Output(other,self,"DIA_Addon_Saturas_Hallo_Spott_15_00");	//Ваш план не сработал бы, как ни крути. Хе-хе, взорвать гору руды, чтобы убрать Барьер... Смех, да и только.
-	AI_Output(other,self,"DIA_Addon_Saturas_Hallo_Spott_15_01");	//Все, на что бы вас хватило тогда, так это взлететь на воздух вместе с вашим лагерем и его жителями в придачу.
-	AI_Output(self,other,"DIA_Addon_Saturas_Hallo_Spott_14_02");	//(гневно) Это заходит уже слишком далеко! Кто дал тебе право судить нас и наши намерения?
-	AI_Output(self,other,"DIA_Addon_Saturas_Hallo_Spott_14_03");	//Если бы я не исповедовал путь ненасилия, мой мальчик... Считай, тебе повезло.
+	AI_Output(other,self,"DIA_Addon_Saturas_Hallo_Spott_15_00");	//Your plan wouldn't have worked anyway. Blowing up the Barrier with the ore mound is the biggest nonsense I ever heard.
+	AI_Output(other,self,"DIA_Addon_Saturas_Hallo_Spott_15_01");	//Ultimately, you would have blown yourselves sky high.
+	AI_Output(self,other,"DIA_Addon_Saturas_Hallo_Spott_14_02");	//(angry) That is the limit! Who gave you the right to judge us and our intentions?
+	AI_Output(self,other,"DIA_Addon_Saturas_Hallo_Spott_14_03");	//If I were not such a peaceful man, I would bring down the wrath of Adanos on you, my boy.
 	DIA_Addon_Saturas_Hallo_YouKnow();
 };
 
 func void DIA_Addon_Saturas_Hallo_sorry()
 {
-	AI_Output(other,self,"DIA_Addon_Saturas_Hallo_sorry_15_00");	//Мне правда очень жаль. Я не ведал, что творил.
-	AI_Output(self,other,"DIA_Addon_Saturas_Hallo_sorry_14_01");	//О, и ты, наивный, полагаешь, что теперь об этом можно забыть?
+	AI_Output(other,self,"DIA_Addon_Saturas_Hallo_sorry_15_00");	//I'm sorry. I didn't know what I was doing.
+	AI_Output(self,other,"DIA_Addon_Saturas_Hallo_sorry_14_01");	//Oh? And you think that settles it?
 	DIA_Addon_Saturas_Hallo_YouKnow();
 };
 
@@ -162,7 +162,7 @@ instance DIA_Addon_Saturas_keineAhnung(C_Info)
 	nr = 5;
 	condition = DIA_Addon_Saturas_keineAhnung_Condition;
 	information = DIA_Addon_Saturas_keineAhnung_Info;
-	description = "Понятия не имею. Просто заглянул. Нельзя?";
+	description = "I haven't a clue.";
 };
 
 
@@ -176,12 +176,12 @@ func int DIA_Addon_Saturas_keineAhnung_Condition()
 
 func void DIA_Addon_Saturas_keineAhnung_Info()
 {
-	AI_Output(other,self,"DIA_Addon_Saturas_keineAhnung_15_00");	//Понятия не имею. Просто заглянул. Нельзя?
-	AI_Output(self,other,"DIA_Addon_Saturas_keineAhnung_14_01");	//Ты тратишь мое драгоценное время. Уходи прочь с моих глаз.
-	AI_Output(self,other,"DIA_Addon_Saturas_keineAhnung_14_02");	//(бормочет) Я разберусь с тобой позже.
+	AI_Output(other,self,"DIA_Addon_Saturas_keineAhnung_15_00");	//I have no idea. I thought I'd just drop in.
+	AI_Output(self,other,"DIA_Addon_Saturas_keineAhnung_14_01");	//You are wasting my time. Begone from here.
+	AI_Output(self,other,"DIA_Addon_Saturas_keineAhnung_14_02");	//(to himself) I shall deal with you later.
 	Log_CreateTopic(TOPIC_Addon_KDW,LOG_MISSION);
 	Log_SetTopicStatus(TOPIC_Addon_KDW,LOG_RUNNING);
-	B_LogEntry(TOPIC_Addon_KDW,"Я нашел магов Воды на месте раскопок. Мне нужно выяснить, чем они там занимаются. Сатурас пока ничего мне не говорит. Он все никак не может забыть ту историю в колонии.");
+	B_LogEntry(TOPIC_Addon_KDW,"Mages of Water think there's an ancient city behind the portal.");
 	AI_StopProcessInfos(self);
 };
 
@@ -210,7 +210,7 @@ func int DIA_Addon_Saturas_raus_Condition()
 
 func void DIA_Addon_Saturas_raus_Info()
 {
-	AI_Output(self,other,"DIA_Addon_Saturas_raus_14_00");	//Прочь, пока с тобой ничего не случилось.
+	AI_Output(self,other,"DIA_Addon_Saturas_raus_14_00");	//Begone from here before something happens to you.
 	AI_StopProcessInfos(self);
 };
 
@@ -221,7 +221,7 @@ instance DIA_Addon_Saturas_Lares(C_Info)
 	nr = 5;
 	condition = DIA_Addon_Saturas_Lares_Condition;
 	information = DIA_Addon_Saturas_Lares_Info;
-	description = "Я пришел сюда с Ларесом.";
+	description = "I came here with Lares.";
 };
 
 
@@ -235,10 +235,10 @@ func int DIA_Addon_Saturas_Lares_Condition()
 
 func void DIA_Addon_Saturas_Lares_Info()
 {
-	AI_Output(other,self,"DIA_Addon_Saturas_Lares_15_00");	//Я пришел сюда с Ларесом.
-	AI_Output(self,other,"DIA_Addon_Saturas_Lares_14_01");	//(заинтересованно) Ларес? Правда? Где он?
-	AI_Output(other,self,"DIA_Addon_Saturas_Lares_15_02");	//Я один. Ларес вернулся в город.
-	AI_Output(self,other,"DIA_Addon_Saturas_Lares_14_03");	//Что? И он отправил тебя к нам одного? О чем он думал?
+	AI_Output(other,self,"DIA_Addon_Saturas_Lares_15_00");	//I came here with Lares.
+	AI_Output(self,other,"DIA_Addon_Saturas_Lares_14_01");	//(concerned) Lares? Really? Where is he?
+	AI_Output(other,self,"DIA_Addon_Saturas_Lares_15_02");	//I am alone. Lares went back to the city.
+	AI_Output(self,other,"DIA_Addon_Saturas_Lares_14_03");	//What? And he sent you to us alone? What was he thinking?
 };
 
 
@@ -248,7 +248,7 @@ instance DIA_Addon_Saturas_Ornament(C_Info)
 	nr = 5;
 	condition = DIA_Addon_Saturas_Ornament_Condition;
 	information = DIA_Addon_Saturas_Ornament_Info;
-	description = "Вот то, что вам нужно. Орнамент.";
+	description = "I brought your ornament.";
 };
 
 
@@ -269,19 +269,19 @@ func int DIA_Addon_Saturas_Ornament_Condition()
 
 func void DIA_Addon_Saturas_Ornament_Info()
 {
-	AI_Output(other,self,"DIA_Addon_Saturas_Ornament_15_00");	//Вот то, что вам нужно. Орнамент.
+	AI_Output(other,self,"DIA_Addon_Saturas_Ornament_15_00");	//I brought your ornament.
 	B_GiveInvItems(other,self,ItMi_Ornament_Addon_Vatras,1);
 	Npc_RemoveInvItem(self,ItMi_Ornament_Addon_Vatras);
-	AI_Output(self,other,"DIA_Addon_Saturas_Ornament_ADD_14_00");	//Во имя сути всего сущего, что это все должно значить?
+	AI_Output(self,other,"DIA_Addon_Saturas_Ornament_ADD_14_00");	//What in all the world is that supposed to mean?
 	if(Lares_Angekommen == TRUE)
 	{
-		AI_Output(self,other,"DIA_Addon_Saturas_Ornament_14_01");	//Кто дал тебе это? Только не говори, что Ларес просто вручил это тебе.
+		AI_Output(self,other,"DIA_Addon_Saturas_Ornament_14_01");	//Who gave you that? Don't tell me that Lares simply handed it over to you.
 	};
-	AI_Output(other,self,"DIA_Addon_Saturas_Ornament_15_02");	//Ну, хватит уже, старче. Я ведь принес это вам, чего уж боле?
-	AI_Output(self,other,"DIA_Addon_Saturas_Ornament_14_03");	//Конечно. Меня просто волнует, что ты опять приложил к этому свои подлые руки.
-	AI_Output(other,self,"DIA_Addon_Saturas_Ornament_15_04");	//Почему ты все еще так кипятишься из-за той руды?
-	AI_Output(other,self,"DIA_Addon_Saturas_Ornament_15_05");	//Ведь я тогда уже работал на вас. На меня можно было положиться.
-	AI_Output(self,other,"DIA_Addon_Saturas_Ornament_14_06");	//(вздыхает) И к чему это нас привело, ответь? Хм-м, даже не думай, что я тебе доверяю...
+	AI_Output(other,self,"DIA_Addon_Saturas_Ornament_15_02");	//Come off it now. I brought it to you. You do want it, don't you?
+	AI_Output(self,other,"DIA_Addon_Saturas_Ornament_14_03");	//Certainly. But it disturbs me that YOU have your hand in the game once again.
+	AI_Output(other,self,"DIA_Addon_Saturas_Ornament_15_04");	//Why are you making such a big deal about that old business with the ore mound?
+	AI_Output(other,self,"DIA_Addon_Saturas_Ornament_15_05");	//After all, I already worked for you back then. And you can't say that I was unreliable.
+	AI_Output(self,other,"DIA_Addon_Saturas_Ornament_14_06");	//(sighs) And what did it ultimately get me? Mpfh, just don't think that I trust you...
 	MIS_Addon_Lares_Ornament2Saturas = LOG_SUCCESS;
 	Wld_InsertNpc(Gobbo_Skeleton,"NW_FOREST_PATH_04_9");
 	Wld_InsertNpc(Skeleton,"NW_FOREST_PATH_04_8");
@@ -313,7 +313,7 @@ instance DIA_Addon_Saturas_geheimbund(C_Info)
 	nr = 5;
 	condition = DIA_Addon_Saturas_geheimbund_Condition;
 	information = DIA_Addon_Saturas_geheimbund_Info;
-	description = "Я желаю стать членом Кольца Воды.";
+	description = "I want to join the 'Ring of Water'.";
 };
 
 
@@ -327,27 +327,27 @@ func int DIA_Addon_Saturas_geheimbund_Condition()
 
 func void DIA_Addon_Saturas_geheimbund_Info()
 {
-	AI_Output(other,self,"DIA_Addon_Saturas_geheimbund_15_00");	//Я желаю стать членом Кольца Воды.
+	AI_Output(other,self,"DIA_Addon_Saturas_geheimbund_15_00");	//I want to join the 'Ring of Water'.
 	if(Lares_Angekommen == TRUE)
 	{
-		AI_Output(self,other,"DIA_Addon_Saturas_geheimbund_14_01");	//(яростно) ЧТО? Как ты узнал об этом? Кто?.. ЛАРЕС... Я убью его!
-		AI_Output(self,other,"DIA_Addon_Saturas_geheimbund_14_02");	//Он нарушил наше главное правило. О Кольце Воды говорить запрещено!
+		AI_Output(self,other,"DIA_Addon_Saturas_geheimbund_14_01");	//(furious) WHAT? How do you know about that? Who...? LARES... I will kill him!
+		AI_Output(self,other,"DIA_Addon_Saturas_geheimbund_14_02");	//He has broken our first rule. Speak to no one about the 'Ring of Water'.
 	};
-	AI_Output(self,other,"DIA_Addon_Saturas_geheimbund_14_03");	//(совершенно разбито) Не знаю, что мне следовало бы сказать. Просто я доверяю тебе, пока ты у меня на глазах.
+	AI_Output(self,other,"DIA_Addon_Saturas_geheimbund_14_03");	//(completely done in) I don't know what I should say. I only trust you where I can keep an eye on you.
 	if(Npc_KnowsInfo(other,DIA_Addon_Vatras_WannaBeRanger) || (Vatras_ToldAboutDuty == TRUE))
 	{
-		AI_Output(other,self,"DIA_Addon_Saturas_geheimbund_15_04");	//О Кольце мне сказал Ватрас.
-		AI_Output(self,other,"DIA_Addon_Saturas_geheimbund_14_05");	//(смиренно) Что? Ватрас? (саркастически) Отлично! Из всех магов Воды, которые есть на острове, ты встречаешься именно с тем, который тебя НЕ ЗНАЕТ.
+		AI_Output(other,self,"DIA_Addon_Saturas_geheimbund_15_04");	//It was Vatras who told me about the Ring.
+		AI_Output(self,other,"DIA_Addon_Saturas_geheimbund_14_05");	//(resigned) What? Vatras? (sarcastically) Wonderful! Of all the Water Mages on the island, you run into the who DOESN'T know you.
 		if(Lares_Angekommen == FALSE)
 		{
-			AI_Output(self,other,"DIA_Addon_Saturas_geheimbund_14_02");	//Он нарушил наше главное правило. О Кольце Воды говорить запрещено!
+			AI_Output(self,other,"DIA_Addon_Saturas_geheimbund_14_02");	//He has broken our first rule. Speak to no one about the 'Ring of Water'.
 		};
-		AI_Output(self,other,"DIA_Addon_Saturas_geheimbund_14_06");	//Предупреждаю, в этот раз не делай глупостей.
-		AI_Output(other,self,"DIA_Addon_Saturas_geheimbund_15_07");	//(сухо) Постараюсь...
+		AI_Output(self,other,"DIA_Addon_Saturas_geheimbund_14_06");	//I'm warning you, don't do anything stupid this time.
+		AI_Output(other,self,"DIA_Addon_Saturas_geheimbund_15_07");	//(drily) I'll make an effort...
 	};
 	Log_CreateTopic(TOPIC_Addon_RingOfWater,LOG_MISSION);
 	Log_SetTopicStatus(TOPIC_Addon_RingOfWater,LOG_RUNNING);
-	B_LogEntry(TOPIC_Addon_RingOfWater,"Сатурас не готов принять меня в Кольцо Воды.");
+	B_LogEntry(TOPIC_Addon_RingOfWater,"Saturas has accepted my joining the 'Ring of Water'.");
 };
 
 
@@ -357,7 +357,7 @@ instance DIA_Addon_Saturas_wasmachstdu(C_Info)
 	nr = 5;
 	condition = DIA_Addon_Saturas_wasmachstdu_Condition;
 	information = DIA_Addon_Saturas_wasmachstdu_Info;
-	description = "Что ты здесь делаешь?";
+	description = "What are you doing down here?";
 };
 
 
@@ -371,11 +371,11 @@ func int DIA_Addon_Saturas_wasmachstdu_Condition()
 
 func void DIA_Addon_Saturas_wasmachstdu_Info()
 {
-	AI_Output(other,self,"DIA_Addon_Saturas_wasmachstdu_15_00");	//Что ты здесь делаешь?
-	AI_Output(self,other,"DIA_Addon_Saturas_wasmachstdu_14_01");	//(почтительно) В этих чертогах сокрыты древние тайны. Загадочные тайны.
-	AI_Output(self,other,"DIA_Addon_Saturas_wasmachstdu_14_02");	//По надписям и фрескам видно, что это очень древняя культура.
-	AI_Output(self,other,"DIA_Addon_Saturas_wasmachstdu_14_03");	//Все надписи, которые ты видишь, сделаны на совершенно неизвестном нам языке.
-	AI_Output(self,other,"DIA_Addon_Saturas_wasmachstdu_14_04");	//Мы только начинаем изучать его и расшифровали лишь малую часть.
+	AI_Output(other,self,"DIA_Addon_Saturas_wasmachstdu_15_00");	//What are you doing down here?
+	AI_Output(self,other,"DIA_Addon_Saturas_wasmachstdu_14_01");	//(reverently) These halls conceal ancient secrets. Mysterious secrets.
+	AI_Output(self,other,"DIA_Addon_Saturas_wasmachstdu_14_02");	//The inscriptions and murals indicate a very ancient culture.
+	AI_Output(self,other,"DIA_Addon_Saturas_wasmachstdu_14_03");	//Everything you can see here is written in a language completely unknown to us.
+	AI_Output(self,other,"DIA_Addon_Saturas_wasmachstdu_14_04");	//We are only just beginning to learn it and grasp its meaning.
 };
 
 
@@ -385,7 +385,7 @@ instance DIA_Addon_Saturas_Erdbeben(C_Info)
 	nr = 6;
 	condition = DIA_Addon_Saturas_Erdbeben_Condition;
 	information = DIA_Addon_Saturas_Erdbeben_Info;
-	description = "Что это за странные подземные толчки?";
+	description = "What sort of strange earthquakes are those?";
 };
 
 
@@ -399,11 +399,11 @@ func int DIA_Addon_Saturas_Erdbeben_Condition()
 
 func void DIA_Addon_Saturas_Erdbeben_Info()
 {
-	AI_Output(other,self,"DIA_Addon_Saturas_Erdbeben_15_00");	//Что это за странные подземные толчки?
-	AI_Output(self,other,"DIA_Addon_Saturas_Erdbeben_14_01");	//Это одна из загадок, которую я сам пытаюсь разрешить.
-	AI_Output(self,other,"DIA_Addon_Saturas_Erdbeben_14_02");	//Что-то тревожит структуру магии где-то под этими горами.
-	AI_Output(self,other,"DIA_Addon_Saturas_Erdbeben_14_03");	//Очевидно, кто-то пытается всеми своими силами разрушить могучую магию.
-	AI_Output(self,other,"DIA_Addon_Saturas_Erdbeben_14_04");	//Боюсь, это произойдет до того, как весь остров будет содрогаться от этих толчков.
+	AI_Output(other,self,"DIA_Addon_Saturas_Erdbeben_15_00");	//What sort of strange earthquakes are those?
+	AI_Output(self,other,"DIA_Addon_Saturas_Erdbeben_14_01");	//That is one of the puzzles I am trying to solve.
+	AI_Output(self,other,"DIA_Addon_Saturas_Erdbeben_14_02");	//The structure of magic is being disturbed somewhere behind these mountains.
+	AI_Output(self,other,"DIA_Addon_Saturas_Erdbeben_14_03");	//Quite obviously, someone is trying with all his might to break a powerful magic.
+	AI_Output(self,other,"DIA_Addon_Saturas_Erdbeben_14_04");	//I fear it will not be long before the entire island is plagued by these tremors.
 };
 
 
@@ -413,7 +413,7 @@ instance DIA_Addon_Saturas_WhatsOrnament(C_Info)
 	nr = 5;
 	condition = DIA_Addon_Saturas_WhatsOrnament_Condition;
 	information = DIA_Addon_Saturas_WhatsOrnament_Info;
-	description = "Почему для тебя так важен этот орнамент?";
+	description = "Why is this ornament so important to you?";
 };
 
 
@@ -427,15 +427,15 @@ func int DIA_Addon_Saturas_WhatsOrnament_Condition()
 
 func void DIA_Addon_Saturas_WhatsOrnament_Info()
 {
-	AI_Output(other,self,"DIA_Addon_Saturas_WhatsOrnament_15_00");	//Почему для тебя так важен этот орнамент?
-	AI_Output(self,other,"DIA_Addon_Saturas_WhatsOrnament_14_01");	//(раздраженно) Это ключ к порталу.
+	AI_Output(other,self,"DIA_Addon_Saturas_WhatsOrnament_15_00");	//Why is this ornament so important to you?
+	AI_Output(self,other,"DIA_Addon_Saturas_WhatsOrnament_14_01");	//(annoyed) It is the key to a portal.
 	if(SaturasKnows_SC_IsRanger == TRUE)
 	{
-		AI_Output(self,other,"DIA_Addon_Saturas_OpenPortal_14_09");	//Если Нефариус прав, портал откроется, как только в него вставят кольцо.
+		AI_Output(self,other,"DIA_Addon_Saturas_OpenPortal_14_09");	//If Nefarius is right, the portal will open as soon as you insert the ring there.
 	}
 	else
 	{
-		AI_Output(self,other,"DIA_Addon_Saturas_WhatsOrnament_14_02");	//Больше я ничего тебе не скажу.
+		AI_Output(self,other,"DIA_Addon_Saturas_WhatsOrnament_14_02");	//I shall not tell you more.
 	};
 	if(SC_KnowsPortal == FALSE)
 	{
@@ -443,7 +443,7 @@ func void DIA_Addon_Saturas_WhatsOrnament_Info()
 		{
 			Log_CreateTopic(TOPIC_Addon_KDW,LOG_MISSION);
 			Log_SetTopicStatus(TOPIC_Addon_KDW,LOG_RUNNING);
-			B_LogEntry(TOPIC_Addon_KDW,"Маги Воды считают, что за порталом находится древний затерянный город.");
+			B_LogEntry(TOPIC_Addon_KDW,"Mages of Water think there's an ancient city behind the portal.");
 			SC_KnowsPortal = TRUE;
 		};
 	};
@@ -457,7 +457,7 @@ instance DIA_Addon_Saturas_ScRanger(C_Info)
 	condition = DIA_Addon_Saturas_ScRanger_Condition;
 	information = DIA_Addon_Saturas_ScRanger_Info;
 	permanent = TRUE;
-	description = "Теперь я принадлежу к 'Кольцу Воды'.";
+	description = "I belong to the 'Ring of Water' now.";
 };
 
 
@@ -471,32 +471,32 @@ func int DIA_Addon_Saturas_ScRanger_Condition()
 
 func void DIA_Addon_Saturas_ScRanger_Info()
 {
-	AI_Output(other,self,"DIA_Addon_Saturas_ScRanger_15_00");	//Теперь я принадлежу к 'Кольцу Воды'.
+	AI_Output(other,self,"DIA_Addon_Saturas_ScRanger_15_00");	//I belong to the 'Ring of Water' now..
 	if((RangerRingIsMyRing == TRUE) || ArmorEquipped(other,ITAR_RANGER_Addon))
 	{
 		if(ArmorEquipped(other,ITAR_RANGER_Addon))
 		{
-			AI_Output(self,other,"DIA_Addon_Saturas_ScRanger_14_01");	//Я вижу, ты носишь доспехи наших детей.
+			AI_Output(self,other,"DIA_Addon_Saturas_ScRanger_14_01");	//As I see, you wear the armor of our children.
 		};
 		if(RangerRingIsMyRing == TRUE)
 		{
-			AI_Output(self,other,"DIA_Addon_Saturas_ScRanger_14_02");	//Я вижу, на тебе наш тайный знак. Аквамариновое кольцо.
+			AI_Output(self,other,"DIA_Addon_Saturas_ScRanger_14_02");	//As I see, you bear our secret sign. The aquamarine ring.
 		};
-		AI_Output(self,other,"DIA_Addon_Saturas_ScRanger_14_03");	//А еще по твоим глазам я вижу, что ты говоришь правду.
-		AI_Output(self,other,"DIA_Addon_Saturas_ScRanger_14_04");	//(бормоча) Хорошо. Я приму тебя в наши ряды.
-		AI_Output(self,other,"DIA_Addon_Saturas_ScRanger_14_05");	//Но помни, что это налагает на тебя большую ответственность.
-		AI_Output(self,other,"DIA_Addon_Saturas_ScRanger_14_06");	//И я надеюсь, что ты будешь поступать по справедливости. Ради собственного же блага.
+		AI_Output(self,other,"DIA_Addon_Saturas_ScRanger_14_03");	//And I see in your eyes that you speak the truth.
+		AI_Output(self,other,"DIA_Addon_Saturas_ScRanger_14_04");	//(mumbling) Very well. I shall accept your entrance into our ranks.
+		AI_Output(self,other,"DIA_Addon_Saturas_ScRanger_14_05");	//But bear in mind that this comes with a great responsibility.
+		AI_Output(self,other,"DIA_Addon_Saturas_ScRanger_14_06");	//And I hope for your sake that you will do it justice.
 		SaturasKnows_SC_IsRanger = TRUE;
-		B_LogEntry(TOPIC_Addon_RingOfWater,"Сатурас согласился с моим вступлением в Кольцо Воды.");
+		B_LogEntry(TOPIC_Addon_RingOfWater,"Saturas has accepted my joining the 'Ring of Water'.");
 	}
 	else
 	{
-		AI_Output(self,other,"DIA_Addon_Saturas_ScRanger_14_07");	//А как я могу сказать, что теперь ты один из нас?
+		AI_Output(self,other,"DIA_Addon_Saturas_ScRanger_14_07");	//And how can I tell that you are one of us now?
 		if(RangerRingIsLaresRing == TRUE)
 		{
-			AI_Output(self,other,"DIA_Addon_Saturas_ScRanger_14_08");	//Аквамариновое кольцо, которое ты носишь, принадлежит Ларесу. Я вижу.
+			AI_Output(self,other,"DIA_Addon_Saturas_ScRanger_14_08");	//The aquamarine ring that you carry belongs to Lares. I can see that.
 		};
-		AI_Output(self,other,"DIA_Addon_Saturas_ScRanger_14_09");	//Ты пытаешься меня провести? Я не ожидал ничего другого.
+		AI_Output(self,other,"DIA_Addon_Saturas_ScRanger_14_09");	//You are trying to trick me, aren't you? I expected nothing else.
 		AI_StopProcessInfos(self);
 	};
 };
@@ -506,21 +506,21 @@ func void B_GiveVatrasLetterToSaturas()
 {
 	if(VatrasLetterGivenToSaturas == FALSE)
 	{
-		AI_Output(other,self,"DIA_Addon_Saturas_OpenPortal_15_03");	//У меня есть для тебя послание от Ватраса.
+		AI_Output(other,self,"DIA_Addon_Saturas_OpenPortal_15_03");	//I HAVE a message from Vatras for you.
 		AI_WaitTillEnd(self,other);
 		if(Vatras2Saturas_FindRaven_Open == TRUE)
 		{
 			B_GiveInvItems(other,self,ItWr_Vatras2Saturas_FindRaven_opened,1);
 			B_ReadFakeItem(self,other,FakeScroll,1);
-			AI_Output(self,other,"DIA_Addon_Saturas_OpenPortal_14_04");	//(раздраженно) Вижу. И, конечно же, ты не удержался и наверняка вскрыл его?
-			AI_Output(other,self,"DIA_Addon_Saturas_OpenPortal_15_05");	//Ну, э-э...
-			AI_Output(self,other,"DIA_Addon_Saturas_OpenPortal_14_06");	//(грозно) Надеюсь, мое и так хрупкое доверие к тебе не пошатнется окончательно. Ради твоего же блага.
+			AI_Output(self,other,"DIA_Addon_Saturas_OpenPortal_14_04");	//(annoyed) I see. And of course you couldn't restrain yourself and you absolutely had to open it, yes?
+			AI_Output(other,self,"DIA_Addon_Saturas_OpenPortal_15_05");	//Well, uhh...
+			AI_Output(self,other,"DIA_Addon_Saturas_OpenPortal_14_06");	//(threatening) I hope for your sake that my still very delicate trust in you will not be shaken.
 		}
 		else
 		{
 			B_GiveInvItems(other,self,ItWr_Vatras2Saturas_FindRaven,1);
 			B_ReadFakeItem(self,other,FakeScroll,1);
-			AI_Output(self,other,"DIA_Addon_Saturas_OpenPortal_14_07");	//(удивленно) Интересно. Хорошо.
+			AI_Output(self,other,"DIA_Addon_Saturas_OpenPortal_14_07");	//(amazed) Very interesting. All right.
 			B_GivePlayerXP(XP_Ambient);
 		};
 		VatrasLetterGivenToSaturas = TRUE;
@@ -529,14 +529,14 @@ func void B_GiveVatrasLetterToSaturas()
 
 func void B_GivePortalRingToSC()
 {
-	AI_Output(self,other,"DIA_Addon_Saturas_OpenPortal_14_08");	//Вот, возьми кольцо. Мы встретимся у портала и подождем тебя.
+	AI_Output(self,other,"DIA_Addon_Saturas_OpenPortal_14_08");	//Here, take the ring. We shall gather at the portal and wait for you.
 	CreateInvItems(self,ItMi_PortalRing_Addon,1);
 	B_GiveInvItems(self,other,ItMi_PortalRing_Addon,1);
-	AI_Output(self,other,"DIA_Addon_Saturas_OpenPortal_14_09");	//Если Нефариус прав, портал откроется, как только в него вставят кольцо.
+	AI_Output(self,other,"DIA_Addon_Saturas_OpenPortal_14_09");	//If Nefarius is right, the portal will open as soon as you insert the ring there.
 	DIA_Addon_Saturas_OpenPortal_NoPerm = TRUE;
 	STORYPOINT_ADDON[SP_A3] = TRUE;
 	CurrentAddonStoryPoint = SP_A3;
-	B_LogEntry(TOPIC_Addon_Ornament,"Сатурас дал мне украшенное кольцо. Я должен открыть портал, вставив кольцо в механизм, а затем пройти через портал.");
+	B_LogEntry(TOPIC_Addon_Ornament,"Saturas won't give me the ring as long as he hasn't had a sign from Vatras that I can be trusted.");
 	AI_StopProcessInfos(self);
 	Npc_ExchangeRoutine(self,"OPENPORTAL");
 	B_StartOtherRoutine(Cronos_NW,"OPENPORTAL");
@@ -552,7 +552,7 @@ instance DIA_Addon_Saturas_GiveVatrasLetter(C_Info)
 	nr = 5;
 	condition = DIA_Addon_Saturas_GiveVatrasLetter_Condition;
 	information = DIA_Addon_Saturas_GiveVatrasLetter_Info;
-	description = "У меня есть для тебя послание от Ватраса.";
+	description = "I HAVE a message from Vatras for you.";
 };
 
 
@@ -584,7 +584,7 @@ instance DIA_Addon_Saturas_OpenPortal(C_Info)
 	condition = DIA_Addon_Saturas_OpenPortal_Condition;
 	information = DIA_Addon_Saturas_OpenPortal_Info;
 	permanent = TRUE;
-	description = "Дай мне кольцо. Я открою портал.";
+	description = "Give me the ring. I shall open the portal.";
 };
 
 
@@ -598,17 +598,17 @@ func int DIA_Addon_Saturas_OpenPortal_Condition()
 
 func void DIA_Addon_Saturas_OpenPortal_Info()
 {
-	AI_Output(other,self,"DIA_Addon_Saturas_OpenPortal_15_00");	//Дай мне кольцо. Я открою портал.
+	AI_Output(other,self,"DIA_Addon_Saturas_OpenPortal_15_00");	//Give me the ring. I shall open the portal.
 	if(SaturasKnows_SC_IsRanger == TRUE)
 	{
-		AI_Output(self,other,"DIA_Addon_Saturas_OpenPortal_14_01");	//(лукаво) Хорошо! Как один из наших новых детей, ты должен быть удостоен этой чести.
+		AI_Output(self,other,"DIA_Addon_Saturas_OpenPortal_14_01");	//(slyly) Good! As a new member of our children, you should be granted this honor.
 		if(VatrasLetterGivenToSaturas == TRUE)
 		{
 			B_GivePortalRingToSC();
 		}
 		else
 		{
-			AI_Output(self,other,"DIA_Addon_Saturas_OpenPortal_14_02");	//Однако я по-прежнему жду вестей от Ватраса. Мы никуда не пойдем, пока не дождемся их.
+			AI_Output(self,other,"DIA_Addon_Saturas_OpenPortal_14_02");	//However, I am still waiting for a message from Vatras. Until I receive it, we cannot go.
 			if((RangerMeetingRunning == LOG_SUCCESS) && (Npc_HasItems(other,ItWr_Vatras2Saturas_FindRaven) || Npc_HasItems(other,ItWr_Vatras2Saturas_FindRaven_opened)))
 			{
 				B_GiveVatrasLetterToSaturas();
@@ -624,11 +624,11 @@ func void DIA_Addon_Saturas_OpenPortal_Info()
 	{
 		if(VatrasLetterGivenToSaturas == TRUE)
 		{
-			AI_Output(self,other,"DIA_Addon_Saturas_ScRanger_14_07");	//А как я могу сказать, что теперь ты один из нас?
+			AI_Output(self,other,"DIA_Addon_Saturas_ScRanger_14_07");	//And how can I tell that you are one of us now?
 		}
 		else
 		{
-			AI_Output(self,other,"DIA_Addon_Saturas_OpenPortal_14_10");	//Пока Ватрас не дал мне знать, что тебе можно доверять полностью, кольцо побудет у меня.
+			AI_Output(self,other,"DIA_Addon_Saturas_OpenPortal_14_10");	//As long as Vatras has not given me a clear sign that you are to be trusted, I shall keep the ring myself.
 			if((RangerMeetingRunning == LOG_SUCCESS) && (Npc_HasItems(other,ItWr_Vatras2Saturas_FindRaven) || Npc_HasItems(other,ItWr_Vatras2Saturas_FindRaven_opened)))
 			{
 				B_GiveVatrasLetterToSaturas();
@@ -637,7 +637,7 @@ func void DIA_Addon_Saturas_OpenPortal_Info()
 			{
 				if(Saturas_WillVertrauensBeweis == FALSE)
 				{
-					B_LogEntry(TOPIC_Addon_Ornament,"Сатурас не даст мне кольцо, пока он не получит от Ватраса знак, свидетельствующий о том, что мне можно доверять.");
+					B_LogEntry(TOPIC_Addon_Ornament,"Saturas won't give me the ring as long as he hasn't had a sign from Vatras that I can be trusted.");
 					Saturas_WillVertrauensBeweis = TRUE;
 				};
 				AI_StopProcessInfos(self);
@@ -654,7 +654,7 @@ instance DIA_Addon_Saturas_PERM(C_Info)
 	condition = DIA_Addon_Saturas_PERM_Condition;
 	information = DIA_Addon_Saturas_PERM_Info;
 	permanent = TRUE;
-	description = "Ты можешь немного поучить меня магии?";
+	description = "Can you teach me anything about magic?";
 };
 
 
@@ -668,8 +668,8 @@ func int DIA_Addon_Saturas_PERM_Condition()
 
 func void DIA_Addon_Saturas_PERM_Info()
 {
-	AI_Output(other,self,"DIA_Addon_Saturas_PERM_15_00");	//Ты можешь немного поучить меня магии?
-	AI_Output(self,other,"DIA_Addon_Saturas_PERM_14_01");	//Чтобы ты опять натворил дел?
-	AI_Output(self,other,"DIA_Addon_Saturas_PERM_14_02");	//Нет. У меня нет времени в бирюльки играть.
+	AI_Output(other,self,"DIA_Addon_Saturas_PERM_15_00");	//Can you teach me anything about magic?
+	AI_Output(self,other,"DIA_Addon_Saturas_PERM_14_01");	//So that you can once again interfere with the magical structure?
+	AI_Output(self,other,"DIA_Addon_Saturas_PERM_14_02");	//No. I have no time for such games.
 };
 

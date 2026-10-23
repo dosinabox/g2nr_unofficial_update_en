@@ -16,7 +16,7 @@ instance DIA_Parcival_Schurfer(C_Info)
 	nr = 2;
 	condition = DIA_Parcival_Schurfer_Condition;
 	information = DIA_Parcival_Schurfer_Info;
-	description = "Что ты можешь рассказать мне о старателях?";
+	description = "What can you tell me about the scrapers?";
 };
 
 
@@ -30,13 +30,13 @@ func int DIA_Parcival_Schurfer_Condition()
 
 func void DIA_Parcival_Schurfer_Info()
 {
-	AI_Output(other,self,"DIA_Parcival_Schurfer_15_00");	//Что ты можешь рассказать мне о старателях?
-	AI_Output(self,other,"DIA_Parcival_Schurfer_13_01");	//Я отправил все три отряда.
-	AI_Output(self,other,"DIA_Parcival_Schurfer_13_02");	//Их возглавили Маркос, Фаджет и Сильвестро.
-	AI_Output(self,other,"DIA_Parcival_Schurfer_13_03");	//Группа Маркоса пошла по направлению к старой шахте - ее ведет старый рудокоп Гримс.
-	AI_Output(self,other,"DIA_Parcival_Schurfer_13_04");	//Другие две группы вышли вместе.
-	AI_Output(self,other,"DIA_Parcival_Schurfer_13_05");	//Джерган, один из наших разведчиков, доложил, что они разбили лагерь неподалеку от большой башни.
-	B_LogEntry(TOPIC_ScoutMine,"Отряды старателей возглавляли паладины. Маркос, Фаджет и Сильвестро.");
+	AI_Output(other,self,"DIA_Parcival_Schurfer_15_00");	//What can you tell me about the scrapers?
+	AI_Output(self,other,"DIA_Parcival_Schurfer_13_01");	//I assembled the three groups.
+	AI_Output(self,other,"DIA_Parcival_Schurfer_13_02");	//Marcos, Fajeth and Silvestro are the paladins who each lead a group.
+	AI_Output(self,other,"DIA_Parcival_Schurfer_13_03");	//Marcos' group set out in the direction of an old mine - led by an old digger named Grimes.
+	AI_Output(self,other,"DIA_Parcival_Schurfer_13_04");	//The other two groups set out together.
+	AI_Output(self,other,"DIA_Parcival_Schurfer_13_05");	//Jergan, one of our scouts, has reported that they set up camp near a large tower.
+	B_LogEntry(TOPIC_ScoutMine,"It would seem wiser not to take a direct route to the scrapers. I should avoid woods and orcs in particular.");
 	Log_AddEntry(TOPIC_ScoutMine,"Группа Маркоса пошла по направлению к старой шахте. Их разведчиком был рудокоп Гримс.");
 	Log_AddEntry(TOPIC_ScoutMine,"Другие две группы вышли вместе. Они разбили лагерь неподалеку от большой башни.");
 };
@@ -48,7 +48,7 @@ instance DIA_Parcival_Diego(C_Info)
 	nr = 9;
 	condition = DIA_Parcival_Diego_Condition;
 	information = DIA_Parcival_Diego_Info;
-	description = "А с какой группой старателей пошел Диего?";
+	description = "Which group of scrapers did Diego go with?";
 };
 
 
@@ -62,11 +62,11 @@ func int DIA_Parcival_Diego_Condition()
 
 func void DIA_Parcival_Diego_Info()
 {
-	AI_Output(other,self,"DIA_Parcival_Diego_15_00");	//А с какой группой старателей пошел Диего?
-	AI_Output(self,other,"DIA_Parcival_Diego_13_01");	//Этот каторжник - Диего? Он с группой паладина Сильвестро.
+	AI_Output(other,self,"DIA_Parcival_Diego_15_00");	//Which group of scrapers did Diego go with?
+	AI_Output(self,other,"DIA_Parcival_Diego_13_01");	//This convict - Diego? He's with paladin Silvestro's group.
 	if((MIS_ScoutMine == LOG_RUNNING) && !Npc_KnowsInfo(other,DIA_Jergan_Diego) && (Silvestro_Ore == FALSE))
 	{
-		B_LogEntry(TOPIC_ScoutMine,"Диего пошел со старателями, возглавляемыми паладином Сильвестро.");
+		B_LogEntry(TOPIC_ScoutMine,"It would seem wiser not to take a direct route to the scrapers. I should avoid woods and orcs in particular.");
 	};
 };
 
@@ -77,7 +77,7 @@ instance DIA_Parcival_Weg(C_Info)
 	nr = 8;
 	condition = DIA_Parcival_Weg_Condition;
 	information = DIA_Parcival_Weg_Info;
-	description = "Ты знаешь, как добраться до этих шахт?";
+	description = "Do you know how to get to the mining sites?";
 };
 
 
@@ -91,10 +91,10 @@ func int DIA_Parcival_Weg_Condition()
 
 func void DIA_Parcival_Weg_Info()
 {
-	AI_Output(other,self,"DIA_Parcival_Weg_15_00");	//Ты знаешь, как добраться до этих шахт?
-	AI_Output(self,other,"DIA_Parcival_Weg_13_01");	//Через долину вообще нет безопасного пути. Но мне все же кажется, что будет лучше избегать прямой дороги.
-	AI_Output(self,other,"DIA_Parcival_Weg_13_02");	//Держись подальше от орков и лесов - и да хранит тебя Иннос.
-	B_LogEntry(TOPIC_ScoutMine,"Похоже, прямой путь к старателям может оказаться не лучшим выбором. Мне лучше обходить стороной леса и лагеря орков.");
+	AI_Output(other,self,"DIA_Parcival_Weg_15_00");	//Do you know how to get to the mining sites?
+	AI_Output(self,other,"DIA_Parcival_Weg_13_01");	//There's no safe way into that valley. But it seems to make sense to me not to take the direct route.
+	AI_Output(self,other,"DIA_Parcival_Weg_13_02");	//Keep away from the orcs and the woods - and may Innos protect you.
+	B_LogEntry(TOPIC_ScoutMine,"It would seem wiser not to take a direct route to the scrapers. I should avoid woods and orcs in particular.");
 };
 
 
@@ -104,7 +104,7 @@ instance DIA_Parcival_DRAGON(C_Info)
 	nr = 2;
 	condition = DIA_Parcival_DRAGON_Condition;
 	information = DIA_Parcival_DRAGON_Info;
-	description = "Как обстановка?";
+	description = "How are things?";
 };
 
 
@@ -115,10 +115,10 @@ func int DIA_Parcival_DRAGON_Condition()
 
 func void DIA_Parcival_DRAGON_Info()
 {
-	AI_Output(other,self,"DIA_Parcival_DRAGON_15_00");	//Как обстановка?
-	AI_Output(self,other,"DIA_Parcival_DRAGON_13_01");	//Мы окружены орками. Похоже, они здесь надолго.
-	AI_Output(self,other,"DIA_Parcival_DRAGON_13_02");	//Но значительно больше меня тревожат нападения драконов. Они уже уничтожили весь внешний круг.
-	AI_Output(self,other,"DIA_Parcival_DRAGON_13_03");	//Еще одно нападение драконов, и мы понесем большие потери.
+	AI_Output(other,self,"DIA_Parcival_DRAGON_15_00");	//How's the situation?
+	AI_Output(self,other,"DIA_Parcival_DRAGON_13_01");	//The camp is surrounded by orcs. They've really dug themselves in.
+	AI_Output(self,other,"DIA_Parcival_DRAGON_13_02");	//But even more alarming are the attacks by the dragons. They have destroyed the entire outer ring by now.
+	AI_Output(self,other,"DIA_Parcival_DRAGON_13_03");	//Another dragon attack and we'll take heavy losses.
 };
 
 
@@ -128,7 +128,7 @@ instance DIA_Parcival_DRAGONS(C_Info)
 	nr = 2;
 	condition = DIA_Parcival_DRAGONS_Condition;
 	information = DIA_Parcival_DRAGONS_Info;
-	description = "Сколько всего драконов?";
+	description = "How many dragons are there?";
 };
 
 
@@ -142,10 +142,10 @@ func int DIA_Parcival_DRAGONS_Condition()
 
 func void DIA_Parcival_DRAGONS_Info()
 {
-	AI_Output(other,self,"DIA_Parcival_DRAGONS_15_00");	//Сколько всего драконов?
-	AI_Output(self,other,"DIA_Parcival_DRAGONS_13_01");	//Мы не знаем, сколько их всего, но больше одного, это точно.
-	AI_Output(self,other,"DIA_Parcival_DRAGONS_13_02");	//Но и это еще не все. Вся Долина Рудников кишит дьявольскими созданиями, поддерживающими драконов.
-	AI_Output(self,other,"DIA_Parcival_DRAGONS_13_03");	//Не стоит обманывать себя - без подкрепления извне наши шансы выбраться отсюда живыми ничтожны.
+	AI_Output(other,self,"DIA_Parcival_DRAGONS_15_00");	//How many dragons are there?
+	AI_Output(self,other,"DIA_Parcival_DRAGONS_13_01");	//We don't know how many there are all in all, but it's more than one.
+	AI_Output(self,other,"DIA_Parcival_DRAGONS_13_02");	//But that isn't all. The whole Valley of Mines is full of evil creatures that support the dragons.
+	AI_Output(self,other,"DIA_Parcival_DRAGONS_13_03");	//Let's not kid ourselves - without reinforcements from outside, our chances of getting out of here alive are slim.
 	AI_StopProcessInfos(self);
 };
 
@@ -182,20 +182,20 @@ func void DIA_Parcival_BRAVE_Info()
 		random = Hlp_Random(3);
 		if(random == 0)
 		{
-			AI_Output(self,other,"DIA_Parcival_BRAVE_13_00");	//Пока все спокойно. Но все может быстро перемениться.
+			AI_Output(self,other,"DIA_Parcival_BRAVE_13_00");	//Everything is still quiet. But that can change quickly.
 		}
 		else if(random == 1)
 		{
-			AI_Output(self,other,"DIA_Parcival_BRAVE_13_01");	//Мы будем держаться, сколько сможем.
+			AI_Output(self,other,"DIA_Parcival_BRAVE_13_01");	//We'll stand firm for as long as we can.
 		}
 		else
 		{
-			AI_Output(self,other,"DIA_Parcival_BRAVE_13_02");	//Иннос поможет нам. Его свет озаряет наши сердца!
+			AI_Output(self,other,"DIA_Parcival_BRAVE_13_02");	//Innos will aid us. His light illuminates our hearts!
 		};
 	}
 	else
 	{
-		AI_Output(self,other,"DIA_Parcival_BRAVE_13_03");	//Эй! Тебе что, нечего больше делать, как болтать со мной? Проваливай!
+		AI_Output(self,other,"DIA_Parcival_BRAVE_13_03");	//Hey! Don't you have anything better to do than constantly chatter at me? Beat it!
 		B_GivePlayerXP(XP_AmbientKap2);
 	};
 	Parcival_BRAVE_LaberCount += 1;
@@ -211,7 +211,7 @@ instance DIA_Parcival_ALLESKLAR(C_Info)
 	condition = DIA_Parcival_ALLESKLAR_Condition;
 	information = DIA_Parcival_ALLESKLAR_Info;
 	permanent = TRUE;
-	description = "Все в порядке?";
+	description = "Everything all right?";
 };
 
 
@@ -225,22 +225,22 @@ func int DIA_Parcival_ALLESKLAR_Condition()
 
 func void DIA_Parcival_ALLESKLAR_Info()
 {
-	AI_Output(other,self,"DIA_Parcival_ALLESKLAR_15_00");	//Все в порядке?
+	AI_Output(other,self,"DIA_Parcival_ALLESKLAR_15_00");	//Everything all right?
 	if(DIA_Parcival_ALLESKLAR_NervCounter == 0)
 	{
-		AI_Output(self,other,"DIA_Parcival_ALLESKLAR_13_01");	//Пока да!
+		AI_Output(self,other,"DIA_Parcival_ALLESKLAR_13_01");	//Up to now!
 	}
 	else if(DIA_Parcival_ALLESKLAR_NervCounter == 1)
 	{
-		AI_Output(self,other,"DIA_Parcival_ALLESKLAR_13_02");	//Да, черт тебя побери.
+		AI_Output(self,other,"DIA_Parcival_ALLESKLAR_13_02");	//Yeah, damnit.
 	}
 	else if(Parcival_BRAVE_LaberCount > 6)
 	{
-		AI_Output(self,other,"DIA_Parcival_ALLESKLAR_13_03");	//(смеется) Ах. Теперь я понимаю, что ты задумал. Нет, дружок. Не на этот раз.
+		AI_Output(self,other,"DIA_Parcival_ALLESKLAR_13_03");	//(laughs) Ah. Now I understand what you've got in mind. No, my friend. Not this time.
 	}
 	else
 	{
-		AI_Output(self,other,"DIA_Parcival_ALLESKLAR_13_04");	//Не отвлекай меня.
+		AI_Output(self,other,"DIA_Parcival_ALLESKLAR_13_04");	//Don't bug me.
 	};
 	DIA_Parcival_ALLESKLAR_NervCounter += 1;
 };
@@ -252,7 +252,7 @@ instance DIA_Parcival_AnyNews(C_Info)
 	nr = 2;
 	condition = DIA_Parcival_AnyNews_Condition;
 	information = DIA_Parcival_AnyNews_Info;
-	description = "Ничего важного не произошло?";
+	description = "Did anything important happen?";
 };
 
 
@@ -266,49 +266,49 @@ func int DIA_Parcival_AnyNews_Condition()
 
 func void DIA_Parcival_AnyNews_Info()
 {
-	AI_Output(other,self,"DIA_Parcival_AnyNews_15_00");	//Ничего важного не произошло?
+	AI_Output(other,self,"DIA_Parcival_AnyNews_15_00");	//Did anything important happen?
 	if(other.guild == GIL_DJG)
 	{
-		AI_Output(self,other,"DIA_Parcival_AnyNews_13_01");	//Ты один из этих отбросов общества, что называют себя охотниками на драконов?
-		AI_Output(self,other,"DIA_Parcival_AnyNews_13_02");	//Вообще-то, я полагал, что у тебя хватит ума не связываться с этими недоумками.
+		AI_Output(self,other,"DIA_Parcival_AnyNews_13_01");	//You belong to those scum who call themselves DRAGON HUNTERS?
+		AI_Output(self,other,"DIA_Parcival_AnyNews_13_02");	//Really, I had expected that you had more honor in you than to join up with those people.
 	}
 	else
 	{
-		AI_Output(self,other,"DIA_Parcival_AnyNews_13_03");	//Я обеспокоен. Очень сильно обеспокоен.
-		AI_Output(other,self,"DIA_Parcival_AnyNews_15_04");	//Чем?
-		AI_Output(self,other,"DIA_Parcival_AnyNews_13_05");	//Недавно здесь появились эти люди. Они называют себя охотниками на драконов.
-		AI_Output(self,other,"DIA_Parcival_AnyNews_13_06");	//С моей точки зрения все они бездельники и преступники.
+		AI_Output(self,other,"DIA_Parcival_AnyNews_13_03");	//I'm worried. Very worried.
+		AI_Output(other,self,"DIA_Parcival_AnyNews_15_04");	//What for?
+		AI_Output(self,other,"DIA_Parcival_AnyNews_13_05");	//Recently these men showed up. They call themselves dragon hunters.
+		AI_Output(self,other,"DIA_Parcival_AnyNews_13_06");	//As far as I'm concerned, they're nothing but idlers and criminals.
 	};
-	AI_Output(self,other,"DIA_Parcival_AnyNews_13_07");	//Если бы это было в моей власти, я бы выгнал их всех из замка. Пусть орки позаботятся о них.
+	AI_Output(self,other,"DIA_Parcival_AnyNews_13_07");	//If it were up to me, I'd chase them all out of the castle. Let the orcs take care of them.
 	Info_ClearChoices(DIA_Parcival_AnyNews);
-	Info_AddChoice(DIA_Parcival_AnyNews,"Но в отличие от лорда Хагена, они все же здесь.",DIA_Parcival_AnyNews_LordHagen);
-	Info_AddChoice(DIA_Parcival_AnyNews,"Ты должен дать им шанс.",DIA_Parcival_AnyNews_Chance);
-	Info_AddChoice(DIA_Parcival_AnyNews,"Тебе не кажется, что ты преувеличиваешь?",DIA_Parcival_AnyNews_Overact);
+	Info_AddChoice(DIA_Parcival_AnyNews,"Unlike Lord Hagen, they are here.",DIA_Parcival_AnyNews_LordHagen);
+	Info_AddChoice(DIA_Parcival_AnyNews,"You should give them a chance.",DIA_Parcival_AnyNews_Chance);
+	Info_AddChoice(DIA_Parcival_AnyNews,"Don't you think you're exaggerating?",DIA_Parcival_AnyNews_Overact);
 };
 
 func void DIA_Parcival_AnyNews_LordHagen()
 {
-	AI_Output(other,self,"DIA_Parcival_AnyNews_LordHagen_15_00");	//Но в отличие от лорда Хагена, они все же здесь.
-	AI_Output(self,other,"DIA_Parcival_AnyNews_LordHagen_13_01");	//(горько смеется) Да, к сожалению, они все, что у нас есть.
-	AI_Output(self,other,"DIA_Parcival_AnyNews_LordHagen_13_02");	//Воистину Иннос подвергает нас суровому испытанию.
+	AI_Output(other,self,"DIA_Parcival_AnyNews_LordHagen_15_00");	//Unlike Lord Hagen, they are here.
+	AI_Output(self,other,"DIA_Parcival_AnyNews_LordHagen_13_01");	//(laughs bitterly) Yes, unfortunately they're all we have.
+	AI_Output(self,other,"DIA_Parcival_AnyNews_LordHagen_13_02");	//Innos is putting us through a very hard test indeed.
 	Info_ClearChoices(DIA_Parcival_AnyNews);
 };
 
 func void DIA_Parcival_AnyNews_Chance()
 {
-	AI_Output(other,self,"DIA_Parcival_AnyNews_Chance_15_00");	//Ты должен дать им шанс.
-	AI_Output(self,other,"DIA_Parcival_AnyNews_Chance_13_01");	//И они его получат. К сожалению.
-	AI_Output(self,other,"DIA_Parcival_AnyNews_Chance_13_02");	//Гаронд убежден, что они могут помочь нам.
-	AI_Output(self,other,"DIA_Parcival_AnyNews_Chance_13_03");	//Но я глаз с них не спущу. У нас и так хватает проблем с орками. И дополнительные неприятности нам совсем ни к чему.
+	AI_Output(other,self,"DIA_Parcival_AnyNews_Chance_15_00");	//You should give them a chance.
+	AI_Output(self,other,"DIA_Parcival_AnyNews_Chance_13_01");	//They're getting one. Unfortunately.
+	AI_Output(self,other,"DIA_Parcival_AnyNews_Chance_13_02");	//Garond is convinced they can be of help to us.
+	AI_Output(self,other,"DIA_Parcival_AnyNews_Chance_13_03");	//But I'll keep an eye on them. We have enough problems with the orcs, we really don't need more trouble.
 	Info_ClearChoices(DIA_Parcival_AnyNews);
 };
 
 func void DIA_Parcival_AnyNews_Overact()
 {
-	AI_Output(other,self,"DIA_Parcival_AnyNews_Overact_15_00");	//Тебе не кажется, что ты преувеличиваешь?
-	AI_Output(self,other,"DIA_Parcival_AnyNews_Overact_13_01");	//Абсолютно нет. В нашей ситуации нам нужны люди, являющие собой пример героизма.
-	AI_Output(self,other,"DIA_Parcival_AnyNews_Overact_13_02");	//Воины, которые пробудят огонь Инноса в сердцах наших бойцов.
-	AI_Output(self,other,"DIA_Parcival_AnyNews_Overact_13_03");	//А вместо этого эти проходимцы разлагают боевой дух моих солдат.
+	AI_Output(other,self,"DIA_Parcival_AnyNews_Overact_15_00");	//Don't you think you're exaggerating?
+	AI_Output(self,other,"DIA_Parcival_AnyNews_Overact_13_01");	//Absolutely not. In our situation we need men who set a shining example.
+	AI_Output(self,other,"DIA_Parcival_AnyNews_Overact_13_02");	//Warriors to wake the fire of Innos in our fighters' hearts.
+	AI_Output(self,other,"DIA_Parcival_AnyNews_Overact_13_03");	//Instead, these scum destroy the morale of my warriors.
 };
 
 
@@ -318,7 +318,7 @@ instance DIA_Parcival_Jan(C_Info)
 	nr = 2;
 	condition = DIA_Parcival_Jan_Condition;
 	information = DIA_Parcival_Jan_Info;
-	description = "Мне нужно поговорить с тобой о Яне.";
+	description = "I need to talk to you about Jan.";
 };
 
 
@@ -332,12 +332,12 @@ func int DIA_Parcival_Jan_Condition()
 
 func void DIA_Parcival_Jan_Info()
 {
-	AI_Output(other,self,"DIA_Parcival_Jan_15_00");	//Мне нужно поговорить с тобой о Яне.
-	AI_Output(self,other,"DIA_Parcival_Jan_13_01");	//Яне? Кто это?
-	AI_Output(other,self,"DIA_Parcival_Jan_15_02");	//Охотник на драконов. Он кузнец.
-	AI_Output(self,other,"DIA_Parcival_Jan_13_03");	//Ох, да. Я помню. Что насчет него?
-	AI_Output(other,self,"DIA_Parcival_Jan_15_04");	//Он хочет работать в кузнице.
-	AI_Output(self,other,"DIA_Parcival_Jan_13_05");	//Это даже не обсуждается. Он не наш человек и я не доверяю ему.
+	AI_Output(other,self,"DIA_Parcival_Jan_15_00");	//I need to talk to you about Jan.
+	AI_Output(self,other,"DIA_Parcival_Jan_13_01");	//Jan? Who's that?
+	AI_Output(other,self,"DIA_Parcival_Jan_15_02");	//A dragon hunter. He's a blacksmith.
+	AI_Output(self,other,"DIA_Parcival_Jan_13_03");	//Oh, yes, I remember. What about him?
+	AI_Output(other,self,"DIA_Parcival_Jan_15_04");	//He wants to work in the smithy.
+	AI_Output(self,other,"DIA_Parcival_Jan_13_05");	//Out of the question. He isn't one of us and I don't trust him.
 };
 
 
@@ -348,7 +348,7 @@ instance DIA_Parcival_ThinkAgain(C_Info)
 	condition = DIA_Parcival_ThinkAgain_Condition;
 	information = DIA_Parcival_ThinkAgain_Info;
 	permanent = TRUE;
-	description = "Ты не мог бы пересмотреть свое мнение насчет Яна?";
+	description = "Can't you reconsider the matter with Jan?";
 };
 
 
@@ -362,8 +362,8 @@ func int DIA_Parcival_ThinkAgain_Condition()
 
 func void DIA_Parcival_ThinkAgain_Info()
 {
-	AI_Output(other,self,"DIA_Parcival_ThinkAgain_15_00");	//Ты не мог бы пересмотреть свое мнение насчет Яна?
-	AI_Output(self,other,"DIA_Parcival_ThinkAgain_13_01");	//Нет, мое решение окончательно.
+	AI_Output(other,self,"DIA_Parcival_ThinkAgain_15_00");	//Can't you reconsider the matter with Jan?
+	AI_Output(self,other,"DIA_Parcival_ThinkAgain_13_01");	//No, my decision is firm.
 };
 
 
@@ -373,7 +373,7 @@ instance DIA_Parcival_TalkedGarond(C_Info)
 	nr = 2;
 	condition = DIA_Parcival_TalkedGarond_Condition;
 	information = DIA_Parcival_TalkedGarond_Info;
-	description = "Гаронд хочет, чтобы Ян работал в кузнице.";
+	description = "Garond wants Jan to take over the smithy.";
 };
 
 
@@ -387,9 +387,9 @@ func int DIA_Parcival_TalkedGarond_Condition()
 
 func void DIA_Parcival_TalkedGarond_Info()
 {
-	AI_Output(other,self,"DIA_Parcival_TalkedGarond_15_00");	//Гаронд хочет, чтобы Ян работал в кузнице.
-	AI_Output(self,other,"DIA_Parcival_TalkedGarond_13_01");	//Ммм. Если это действительно так, то я не имею ничего против этого.
-	AI_Output(self,other,"DIA_Parcival_TalkedGarond_13_02");	//Хотя я и считаю ошибкой доверять этому Яну.
+	AI_Output(other,self,"DIA_Parcival_TalkedGarond_15_00");	//Garond wants Jan to take over the smithy.
+	AI_Output(self,other,"DIA_Parcival_TalkedGarond_13_01");	//Mmh. If that's so, then as far as I'm concerned he can have the smithy.
+	AI_Output(self,other,"DIA_Parcival_TalkedGarond_13_02");	//Even if I do think it's a mistake to trust this Jan.
 };
 
 
@@ -400,7 +400,7 @@ instance DIA_Parcival_PERMKAP4(C_Info)
 	condition = DIA_Parcival_PERMKAP4_Condition;
 	information = DIA_Parcival_PERMKAP4_Info;
 	permanent = TRUE;
-	description = "А кроме этого?";
+	description = "And apart from that?";
 };
 
 
@@ -414,8 +414,8 @@ func int DIA_Parcival_PERMKAP4_Condition()
 
 func void DIA_Parcival_PERMKAP4_Info()
 {
-	AI_Output(other,self,"DIA_Parcival_PERMKAP4_15_00");	//А кроме этого?
-	AI_Output(self,other,"DIA_Parcival_PERMKAP4_13_01");	//Ах, оставь меня в покое!
+	AI_Output(other,self,"DIA_Parcival_PERMKAP4_15_00");	//And apart from that?
+	AI_Output(self,other,"DIA_Parcival_PERMKAP4_13_01");	//Aah, leave me alone!
 };
 
 
@@ -439,8 +439,8 @@ func int DIA_Parcival_VERRAETER_Condition()
 
 func void DIA_Parcival_VERRAETER_Info()
 {
-	AI_Output(self,other,"DIA_Parcival_VERRAETER_13_00");	//Предатель! Я точно знаю, что это ТЫ открыл ворота.
-	AI_Output(self,other,"DIA_Parcival_VERRAETER_13_01");	//Ты заплатишь за это.
+	AI_Output(self,other,"DIA_Parcival_VERRAETER_13_00");	//Traitor! I know for certain that it was YOU who opened the gate.
+	AI_Output(self,other,"DIA_Parcival_VERRAETER_13_01");	//You'll pay for that.
 	Npc_SetRefuseTalk(self,30);
 	AI_StopProcessInfos(self);
 	B_Attack(self,other,AR_KILL,1);

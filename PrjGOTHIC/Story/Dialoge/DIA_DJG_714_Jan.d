@@ -30,8 +30,8 @@ func int DIA_Jan_Hello_Condition()
 
 func void DIA_Jan_Hello_Info()
 {
-	AI_Output(self,other,"DIA_Jan_Hello_10_00");	//И какой идиот затащил меня сюда?!
-	AI_Output(self,other,"DIA_Jan_Hello_10_01");	//Я думал, здесь для меня действительно найдется настоящая работа. Но здесь ничего нет кроме нескольких высокомерных паладинов и банды орков.
+	AI_Output(self,other,"DIA_Jan_Hello_10_00");	//It was a really, really stupid idea to come here.
+	AI_Output(self,other,"DIA_Jan_Hello_10_01");	//I thought there was something to be had here. But there's nothing here but a few arrogant paladins and orcs.
 };
 
 
@@ -65,14 +65,14 @@ func int DIA_Jan_Dragons_Condition()
 
 func void DIA_Jan_Dragons_Info()
 {
-	AI_Output(other,self,"DIA_Jan_Dragons_15_00");	//Ты забыл о драконах!
-	AI_Output(self,other,"DIA_Jan_Dragons_10_01");	//(с издевкой) Как же я мог забыть?! Знаешь что? Я кузнец, а не воин.
-	AI_Output(self,other,"DIA_Jan_Dragons_10_02");	//Я делаю оружие. А сражаются им пусть другие.
-	AI_Output(other,self,"DIA_Jan_Dragons_15_03");	//Тогда почему ты не стоишь за этой наковальней?
-	AI_Output(self,other,"DIA_Jan_Dragons_10_04");	//Паладины не подпускают меня к кузнице. Если я подойду к ней, меня бросят за решетку.
+	AI_Output(other,self,"DIA_Jan_Dragons_15_00");	//You forgot about the dragons!
+	AI_Output(self,other,"DIA_Jan_Dragons_10_01");	//(mockingly) How could I forget. I'll tell you what. I'm a blacksmith, not a warrior.
+	AI_Output(self,other,"DIA_Jan_Dragons_10_02");	//I make weapons. The fighting I leave to others.
+	AI_Output(other,self,"DIA_Jan_Dragons_15_03");	//Then why aren't you standing behind an anvil?
+	AI_Output(self,other,"DIA_Jan_Dragons_10_04");	//The paladins here won't let me into the smithy. I can't make anything unless I want to wind up in the dungeon.
 	if(other.guild == GIL_PAL)
 	{
-		AI_Output(self,other,"DIA_Jan_Dragons_10_05");	//Ты ведь один из них. Можешь замолвить за меня словечко?
+		AI_Output(self,other,"DIA_Jan_Dragons_10_05");	//You're one of them, too. So how about putting in a good word for me?
 	};
 	Info_ClearChoices(DIA_Jan_Dragons);
 	Info_AddChoice(DIA_Jan_Dragons,Dialog_Ende_v2,DIA_Jan_Dragons_ShitHappen);
@@ -91,11 +91,11 @@ func void DIA_Jan_Dragons_HelpYou()
 		AI_Output(self,other,"DIA_Jan_Dragons_HelpYou_10_02");	//Никто не осмелится нарушить его.
 		AI_Output(other,self,"DIA_Jan_Dragons_HelpYou_15_03");	//Я сделаю все, что смогу.
 		AI_Output(self,other,"DIA_Jan_Dragons_HelpYou_10_04");	//Представить себе не могу, что он послушает тебя.
-		B_LogEntry(TOPIC_JanBecomesSmith,"Охотник на драконов Ян, находящийся в замке Долины Рудников, хочет работать в кузнице. Но Парсиваль запрещает ему это.");
+		B_LogEntry(TOPIC_JanBecomesSmith,"Jan, the Dragon Hunter in the castle in the Valley of Mines, wants to work at the smithy. But Parcival forbids it.");
 	}
 	else
 	{
-		B_LogEntry(TOPIC_JanBecomesSmith,"Охотник на драконов Ян, находящийся в замке Долины Рудников, хочет работать в кузнице. Но паладины запрещают ему это.");
+		B_LogEntry(TOPIC_JanBecomesSmith,"Jan, the Dragon Hunter in the castle in the Valley of Mines, wants to work at the smithy. But Parcival forbids it.");
 	};
 	MIS_JanBecomesSmith = LOG_RUNNING;
 	Info_ClearChoices(DIA_Jan_Dragons);
@@ -144,9 +144,9 @@ func int DIA_Jan_Home_Condition()
 
 func void DIA_Jan_Home_Info()
 {
-	AI_Output(other,self,"DIA_Jan_Home_15_00");	//Откуда ты пришел?
-	AI_Output(self,other,"DIA_Jan_Home_10_01");	//Я присоединился к парням с гор. И мы отправились в эту долину, чтобы разбогатеть, охотясь на драконов.
-	AI_Output(self,other,"DIA_Jan_Home_10_02");	//Их главаря звали Сильвио. Такая сволочь! Он обращался со мной как со своей собственностью.
+	AI_Output(other,self,"DIA_Jan_Home_15_00");	//Where do you come from?
+	AI_Output(self,other,"DIA_Jan_Home_10_01");	//I've joined up with some men from the mountains. We were headed for the valley to make a real profit hunting dragons.
+	AI_Output(self,other,"DIA_Jan_Home_10_02");	//Their leader went by the name of Sylvio. Boy, what an ass. He treated me like I was his property.
 };
 
 
@@ -171,8 +171,8 @@ func int DIA_Jan_OldCamp_Condition()
 
 func void DIA_Jan_OldCamp_Info()
 {
-	AI_Output(other,self,"DIA_Jan_OldCamp_15_00");	//А что произошло в замке?
-	AI_Output(self,other,"DIA_Jan_OldCamp_10_01");	//Ничего, насколько я слышал. Но, конечно, меня очень волнует, что произошло ВНЕ замка.
+	AI_Output(other,self,"DIA_Jan_OldCamp_15_00");	//What all happened in the castle?
+	AI_Output(self,other,"DIA_Jan_OldCamp_10_01");	//Nothing that I've heard. Of course, I'm worried about what's happened OUTSIDE the castle.
 };
 
 
@@ -196,18 +196,18 @@ func int DIA_Jan_Parcival_Condition()
 
 func void DIA_Jan_Parcival_Info()
 {
-	AI_Output(other,self,"DIA_Jan_Parcival_15_00");	//Я поговорил с Парсивалем.
-	AI_Output(self,other,"DIA_Jan_Parcival_10_01");	//И?
+	AI_Output(other,self,"DIA_Jan_Parcival_15_00");	//I talked to Parcival.
+	AI_Output(self,other,"DIA_Jan_Parcival_10_01");	//So?
 	if(other.guild == GIL_DJG)
 	{
-		AI_Output(other,self,"DIA_Jan_Parcival_15_02");	//Он не доверяет нам, охотникам на драконов.
+		AI_Output(other,self,"DIA_Jan_Parcival_15_02");	//He doesn't trust us dragon hunters.
 	}
 	else
 	{
-		AI_Output(other,self,"DIA_Jan_Parcival_15_03");	//Он не доверяет вам, охотникам на драконов.
+		AI_Output(other,self,"DIA_Jan_Parcival_15_03");	//He doesn't trust you dragon hunters.
 	};
-	AI_Output(self,other,"DIA_Jan_Parcival_10_04");	//Черт. Я так хочу работать.
-	AI_Output(self,other,"DIA_Jan_Parcival_10_05");	//Что ж, видимо, придется смириться. Только Гаронд может помочь мне теперь.
+	AI_Output(self,other,"DIA_Jan_Parcival_10_04");	//Damn. I just want to work.
+	AI_Output(self,other,"DIA_Jan_Parcival_10_05");	//Then I might as well give up. Only Garond could help me now.
 };
 
 
@@ -231,10 +231,10 @@ func int DIA_Jan_JanIsSmith_Condition()
 
 func void DIA_Jan_JanIsSmith_Info()
 {
-	AI_Output(other,self,"DIA_Jan_JanIsSmith_15_00");	//Берись за молот, для тебя есть работа.
-	AI_Output(self,other,"DIA_Jan_JanIsSmith_10_01");	//Ты сделал это? Как тебе удалось?
-	AI_Output(other,self,"DIA_Jan_JanIsSmith_15_02");	//Мне пришлось поручиться за тебя, так что не разочаруй меня.
-	AI_Output(self,other,"DIA_Jan_JanIsSmith_10_03");	//Не волнуйся. Я так рад, что опять могу работать.
+	AI_Output(other,self,"DIA_Jan_JanIsSmith_15_00");	//Go get your hammer, there's work for you.
+	AI_Output(self,other,"DIA_Jan_JanIsSmith_10_01");	//You did it? How did you manage that?
+	AI_Output(other,self,"DIA_Jan_JanIsSmith_15_02");	//I had to vouch for you, so don't disappoint me.
+	AI_Output(self,other,"DIA_Jan_JanIsSmith_10_03");	//Don't worry. I'm glad that I can work at all.
 	AI_StopProcessInfos(self);
 	Npc_ExchangeRoutine(self,"SMITH");
 	B_StartOtherRoutine(Ferros,"TRAIN");
@@ -262,16 +262,16 @@ func int DIA_Jan_SellWeapons_Condition()
 
 func void DIA_Jan_SellWeapons_Info()
 {
-	AI_Output(other,self,"DIA_Jan_SellWeapons_15_00");	//Ты продаешь оружие?
+	AI_Output(other,self,"DIA_Jan_SellWeapons_15_00");	//Are you selling any weapons?
 	if(other.guild == GIL_PAL)
 	{
-		AI_Output(self,other,"DIA_Jan_SellWeapons_10_01");	//Ни за что. Чтобы потом твои собратья бросили меня в темницу за торговлю из-под полы? Нет, забудь об этом!
+		AI_Output(self,other,"DIA_Jan_SellWeapons_10_01");	//No way. And then your colleagues here will stick me in jail for black-marketing, huh? Nah, forget about it.
 	}
 	else
 	{
-		AI_Output(self,other,"DIA_Jan_SellWeapons_10_02");	//Мог бы, если бы оно у меня было. Но сначала я должен обеспечить оружием паладинов в замке.
+		AI_Output(self,other,"DIA_Jan_SellWeapons_10_02");	//I would if I could. But first I have to provide the paladins here in the castle with weapons.
 	};
-	AI_Output(self,other,"DIA_Jan_SellWeapons_10_03");	//Но я могу показать тебе, как ковать хорошее оружие.
+	AI_Output(self,other,"DIA_Jan_SellWeapons_10_03");	//But I can show you how to forge your own weapon.
 	B_Jan_TeachPlayer();
 };
 
@@ -297,7 +297,7 @@ func int DIA_Jan_Training_Talente_Condition()
 
 func void DIA_Jan_Training_Talente_Info()
 {
-	AI_Output(other,self,"DIA_Jan_TeachPlayer_15_00");	//Обучи меня кузнечному делу.
+	AI_Output(other,self,"DIA_Jan_TeachPlayer_15_00");	//Teach me how to be a smith.
 	if((other.guild != GIL_SLD) && (other.guild != GIL_DJG) && (PLAYER_TALENT_SMITH[WEAPON_Common] == TRUE))
 	{
 		B_Say(self,other,"$NOLEARNOVERPERSONALMAX");
@@ -308,7 +308,7 @@ func void DIA_Jan_Training_Talente_Info()
 	}
 	else
 	{
-		AI_Output(self,other,"DIA_Jan_TeachPlayer_10_01");	//Что именно ты хочешь научиться ковать?
+		AI_Output(self,other,"DIA_Jan_TeachPlayer_10_01");	//What exactly do you plan to make?
 		Info_ClearChoices(DIA_Jan_Training_Talente);
 		Info_AddChoice(DIA_Jan_Training_Talente,Dialog_Back,DIA_Jan_Training_Smith_Back);
 		if(PLAYER_TALENT_SMITH[WEAPON_Common] == FALSE)
@@ -391,18 +391,18 @@ func int DIA_Jan_SellArmor_Condition()
 
 func void DIA_Jan_SellArmor_Info()
 {
-	AI_Output(other,self,"DIA_Jan_SellArmor_15_00");	//Могу я купить у тебя доспехи?
+	AI_Output(other,self,"DIA_Jan_SellArmor_15_00");	//Can I buy some armor from you?
 	if(other.guild == GIL_PAL)
 	{
-		AI_Output(self,other,"DIA_Jan_SellArmor_10_01");	//Мои доспехи не идут ни в какое сравнение с теми, что у тебя сейчас есть. Забудь об этом.
+		AI_Output(self,other,"DIA_Jan_SellArmor_10_01");	//Nothing that would be better than your armor. We should forget it.
 	}
 	else if(other.guild == GIL_KDF)
 	{
-		AI_Output(self,other,"DIA_Jan_SellArmor_10_02");	//Маг, который нуждается в доспехах? Забудь об этом - тебе лучше обратиться к портному. Я не могу сделать доспехи для тебя.
+		AI_Output(self,other,"DIA_Jan_SellArmor_10_02");	//A mage who wants armor? Forget it - go see a tailor. I can't make armor for you.
 	}
 	else if(other.guild == GIL_DJG)
 	{
-		AI_Output(self,other,"DIA_Jan_SellArmor_10_03");	//Если бы они у меня были, я бы продал их тебе. Но, к сожалению, у меня их нет.
+		AI_Output(self,other,"DIA_Jan_SellArmor_10_03");	//If I had any, I'd sell it to you. Unfortunately, I don't have any.
 		Info_ClearChoices(DIA_Jan_SellArmor);
 		Info_AddChoice(DIA_Jan_SellArmor,"Думаю, ничего не получится.",DIA_Jan_SellArmor_Sorry);
 		Info_AddChoice(DIA_Jan_SellArmor,"Ты можешь изготовить что-нибудь для меня?",DIA_Jan_SellArmor_BuildOne);
@@ -544,10 +544,10 @@ func int DIA_Jan_DJG_ARMOR_M_Condition()
 
 func void DIA_Jan_DJG_ARMOR_M_Info()
 {
-	AI_Output(other,self,"DIA_Jan_DJG_ARMOR_M_15_00");	//Я хочу купить эти доспехи.
+	AI_Output(other,self,"DIA_Jan_DJG_ARMOR_M_15_00");	//I want to buy the armor.
 	if(Npc_HasItems(other,ItMi_Gold) >= VALUE_ITAR_DJG_M)
 	{
-		AI_Output(self,other,"DIA_Jan_DJG_ARMOR_M_10_01");	//Ты увидишь, они стоят своих денег.
+		AI_Output(self,other,"DIA_Jan_DJG_ARMOR_M_10_01");	//You can see that it's worth every gold piece.
 		B_GiveInvItems(other,self,ItMi_Gold,VALUE_ITAR_DJG_M);
 		Npc_RemoveInvItems(self,ItMi_Gold,VALUE_ITAR_DJG_M);
 		if(Helmets_Enabled == TRUE)
@@ -563,7 +563,7 @@ func void DIA_Jan_DJG_ARMOR_M_Info()
 	}
 	else
 	{
-		AI_Output(self,other,"DIA_Jan_DJG_ARMOR_M_10_02");	//У тебя недостаточно золота.
+		AI_Output(self,other,"DIA_Jan_DJG_ARMOR_M_10_02");	//You don't have enough gold.
 	};
 };
 
@@ -574,7 +574,7 @@ instance DIA_Jan_DragonPlettBericht(C_Info)
 	nr = 3;
 	condition = DIA_Jan_DragonPlettBericht_Condition;
 	information = DIA_Jan_DragonPlettBericht_Info;
-	description = "Насчет драконов...";
+	description = "About the dragons...";
 };
 
 
@@ -602,30 +602,30 @@ func void DIA_Jan_DragonPlettBericht_Info()
 {
 	if(MIS_KilledDragons == 1)
 	{
-		AI_Output(other,self,"DIA_Jan_DragonPlettBericht_15_00");	//Я убил дракона.
+		AI_Output(other,self,"DIA_Jan_DragonPlettBericht_15_00");	//I've killed a dragon.
 	}
 	else if((MIS_KilledDragons == 2) || (MIS_KilledDragons == 3))
 	{
-		AI_Output(other,self,"DIA_Jan_DragonPlettBericht_15_01");	//Я убил несколько драконов.
+		AI_Output(other,self,"DIA_Jan_DragonPlettBericht_15_01");	//I've killed a few dragons.
 	}
 	else
 	{
-		AI_Output(other,self,"DIA_Jan_DragonPlettBericht_15_02");	//Я убил всех драконов.
+		AI_Output(other,self,"DIA_Jan_DragonPlettBericht_15_02");	//I've killed all the dragons.
 	};
 	if(other.guild == GIL_DJG)
 	{
-		AI_Output(self,other,"DIA_Jan_DragonPlettBericht_10_03");	//И что? Ты ведь охотник на драконов, разве нет?
-		AI_Output(other,self,"DIA_Jan_DragonPlettBericht_15_04");	//А ты разве нет?
+		AI_Output(self,other,"DIA_Jan_DragonPlettBericht_10_03");	//So what? You are a dragon hunter, aren't you?
+		AI_Output(other,self,"DIA_Jan_DragonPlettBericht_15_04");	//Aren't you one, too?
 	};
-	AI_Output(self,other,"DIA_Jan_DragonPlettBericht_10_05");	//Да, конечно, но если честно, то мне это не интересно.
+	AI_Output(self,other,"DIA_Jan_DragonPlettBericht_10_05");	//That's nice. But to be honest, I'm not particularly interested.
 	if(Npc_KnowsInfo(other,DIA_Jan_Dragons))
 	{
-		AI_Output(self,other,"DIA_Jan_DragonPlettBericht_10_06");	//Я уже говорил тебе, мне больше нравится делать оружие, чем убивать драконов.
+		AI_Output(self,other,"DIA_Jan_DragonPlettBericht_10_06");	//I already told you, I'd rather make weapons than set out myself to kill dragons.
 	};
 	if((other.guild != GIL_DJG) && (other.guild != GIL_SLD))
 	{
-		AI_Output(self,other,"DIA_Jan_DragonPlettBericht_10_07");	//Впрочем, есть кое-что, что может заинтересовать меня.
-		AI_Output(self,other,"DIA_Jan_DragonPlettBericht_10_08");	//Если бы ты принес мне драконьей крови, я бы хорошо заплатил за нее.
+		AI_Output(self,other,"DIA_Jan_DragonPlettBericht_10_07");	//There is one thing, however, that could interest me.
+		AI_Output(self,other,"DIA_Jan_DragonPlettBericht_10_08");	//If you could get me some dragon blood, I would pay a high price for it.
 		Jan_WantsDragonBlood = TRUE;
 	};
 };
@@ -638,7 +638,7 @@ instance DIA_Jan_DragonBlood(C_Info)
 	condition = DIA_Jan_DragonBlood_Condition;
 	information = DIA_Jan_DragonBlood_Info;
 	permanent = TRUE;
-	description = "Я принес тебе драконью кровь.";
+	description = "I've got some dragon blood for you.";
 };
 
 
@@ -655,8 +655,8 @@ func int DIA_Jan_DragonBlood_Condition()
 
 func void DIA_Jan_DragonBlood_Info()
 {
-	AI_Output(other,self,"DIA_Jan_DragonBlood_15_00");	//Я принес тебе драконью кровь.
-	AI_Output(self,other,"DIA_Jan_DragonBlood_10_01");	//Отлично. Приноси мне всю кровь, что найдешь.
+	AI_Output(other,self,"DIA_Jan_DragonBlood_15_00");	//I've got some dragon blood for you.
+	AI_Output(self,other,"DIA_Jan_DragonBlood_10_01");	//That's great. Sell me everything you have.
 	Info_ClearChoices(DIA_Jan_DragonBlood);
 	Info_AddChoice(DIA_Jan_DragonBlood,Dialog_Back,DIA_Jan_DragonBlood_BACK);
 	if(Npc_HasItems(other,ItAt_DragonBlood))
@@ -728,7 +728,7 @@ instance DIA_Jan_NACHOCGATEOPEN(C_Info)
 	condition = DIA_Jan_NACHOCGATEOPEN_Condition;
 	information = DIA_Jan_NACHOCGATEOPEN_Info;
 	permanent = TRUE;
-	description = "Все в порядке?";
+	description = "Everything all right?";
 };
 
 
@@ -742,15 +742,15 @@ func int DIA_Jan_NACHOCGATEOPEN_Condition()
 
 func void DIA_Jan_NACHOCGATEOPEN_Info()
 {
-	AI_Output(other,self,"DIA_Jan_NACHOCGATEOPEN_15_00");	//Все в порядке?
-	AI_Output(self,other,"DIA_Jan_NACHOCGATEOPEN_10_01");	//Абсолютно ничего не ясно!
+	AI_Output(other,self,"DIA_Jan_NACHOCGATEOPEN_15_00");	//Everything all right?
+	AI_Output(self,other,"DIA_Jan_NACHOCGATEOPEN_10_01");	//Absolutely nothing is clear!
 	if(other.guild == GIL_PAL)
 	{
-		AI_Output(self,other,"DIA_Jan_NACHOCGATEOPEN_10_02");	//Зачем эти идиоты открыли ворота? Вы, паладины, ни на что не годитесь!
+		AI_Output(self,other,"DIA_Jan_NACHOCGATEOPEN_10_02");	//Why did you idiots open the gate? You paladins are a few beans short of a fart!
 	}
 	else
 	{
-		AI_Output(self,other,"DIA_Jan_NACHOCGATEOPEN_10_03");	//Они вот так вот просто взяли и открыли ворота. Идиоты! Мне такое не понять.
+		AI_Output(self,other,"DIA_Jan_NACHOCGATEOPEN_10_03");	//So they just go ahead and open the gate. Dimwits! I just can't get over it.
 	};
 	AI_StopProcessInfos(self);
 };

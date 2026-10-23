@@ -17,7 +17,7 @@ instance DIA_Bennet_DI_Hello(C_Info)
 	condition = DIA_Bennet_DI_Hello_Condition;
 	information = DIA_Bennet_DI_Hello_Info;
 	permanent = TRUE;
-	description = "У тебя все в порядке?";
+	description = "Are you doing all right?";
 };
 
 
@@ -31,14 +31,14 @@ func int DIA_Bennet_DI_Hello_Condition()
 
 func void DIA_Bennet_DI_Hello_Info()
 {
-	AI_Output(other,self,"DIA_Bennet_DI_Hello_15_00");	//У тебя все в порядке?
+	AI_Output(other,self,"DIA_Bennet_DI_Hello_15_00");	//Are you doing all right?
 	if(OrkSturmDI == FALSE)
 	{
-		AI_Output(self,other,"DIA_Bennet_DI_Hello_06_01");	//Кузница на корабле немного проржавела. Морская соль разъедает ее. Здесь будет непросто выковать что-нибудь приличное. Ну, а кроме этого...
+		AI_Output(self,other,"DIA_Bennet_DI_Hello_06_01");	//The smithy on the ship is a little on the rusty side. It's the sea salt that does it. It may be a little difficult to produce anything decent here. But apart from that...
 	}
 	else
 	{
-		AI_Output(self,other,"DIA_Bennet_DI_Hello_06_02");	//Да. Если только орки не вернутся.
+		AI_Output(self,other,"DIA_Bennet_DI_Hello_06_02");	//Yes, provided the orcs don't come back.
 	};
 };
 
@@ -51,7 +51,7 @@ instance DIA_Bennet_DI_TRADE(C_Info)
 	information = DIA_Bennet_DI_TRADE_Info;
 	permanent = TRUE;
 	trade = TRUE;
-	description = "Какое оружие ты можешь продать мне?";
+	description = "What weapons can you sell me?";
 };
 
 
@@ -65,8 +65,8 @@ func int DIA_Bennet_DI_TRADE_Condition()
 
 func void DIA_Bennet_DI_TRADE_Info()
 {
-	AI_Output(other,self,"DIA_Bennet_DI_TRADE_15_00");	//Какое оружие ты можешь продать мне?
-	AI_Output(self,other,"DIA_Bennet_DI_TRADE_06_01");	//Только лучшее. Ты же знаешь.
+	AI_Output(other,self,"DIA_Bennet_DI_TRADE_15_00");	//What weapons can you sell me?
+	AI_Output(self,other,"DIA_Bennet_DI_TRADE_06_01");	//Only the best. You know that.
 	B_GiveTradeInv(self);
 	Trade_IsActive = TRUE;
 };
@@ -79,7 +79,7 @@ instance DIA_Bennet_DI_Smith(C_Info)
 	condition = DIA_Bennet_DI_Smith_Condition;
 	information = DIA_Bennet_DI_Smith_Info;
 	permanent = TRUE;
-	description = "Ты можешь обучить меня своему мастерству?";
+	description = "Can you teach me your craft?";
 };
 
 
@@ -96,7 +96,7 @@ func void DIA_Bennet_DI_Smith_Info()
 {
 	var int abletolearn;
 	abletolearn = 0;
-	AI_Output(other,self,"DIA_Bennet_DI_Smith_15_00");	//Ты можешь обучить меня своему мастерству?
+	AI_Output(other,self,"DIA_Bennet_DI_Smith_15_00");	//Can you teach me your craft?
 	Info_ClearChoices(DIA_Bennet_DI_Smith);
 	Info_AddChoice(DIA_Bennet_DI_Smith,Dialog_Back,DIA_Bennet_DI_Smith_BACK);
 	if(PLAYER_TALENT_SMITH[WEAPON_Common] == FALSE)
@@ -156,7 +156,7 @@ func void DIA_Bennet_DI_Smith_Info()
 		}
 		else
 		{
-			AI_Output(self,other,"DIA_Bennet_DI_Smith_06_01");	//Это зависит от того, что ты хочешь научиться делать.
+			AI_Output(self,other,"DIA_Bennet_DI_Smith_06_01");	//Depends on what you want to make.
 		};
 	};
 };
@@ -228,7 +228,7 @@ instance DIA_Bennet_TeachSTR(C_Info)
 	condition = DIA_Bennet_TeachSTR_Condition;
 	information = DIA_Bennet_TeachSTR_Info;
 	permanent = TRUE;
-	description = "Я хочу стать сильнее.";
+	description = "I want to get stronger.";
 };
 
 
@@ -242,8 +242,8 @@ func int DIA_Bennet_TeachSTR_Condition()
 
 func void DIA_Bennet_TeachSTR_Info()
 {
-	AI_Output(other,self,"DIA_Bennet_TeachSTR_15_00");	//Я хочу стать сильнее.
-	AI_Output(self,other,"DIA_Bennet_TeachSTR_06_01");	//В наше время твердая рука никогда не помешает.
+	AI_Output(other,self,"DIA_Bennet_TeachSTR_15_00");	//I want to become stronger.
+	AI_Output(self,other,"DIA_Bennet_TeachSTR_06_01");	//In times like these, a strong arm is what's needed.
 	B_BuildLearnDialog_Bennet_DI();
 };
 
@@ -274,7 +274,7 @@ instance DIA_Bennet_DI_DragonEgg(C_Info)
 	nr = 99;
 	condition = DIA_Bennet_DI_DragonEgg_Condition;
 	information = DIA_Bennet_DI_DragonEgg_Info;
-	description = "У меня есть драконье яйцо.";
+	description = "I've got a dragon egg here.";
 };
 
 
@@ -288,10 +288,10 @@ func int DIA_Bennet_DI_DragonEgg_Condition()
 
 func void DIA_Bennet_DI_DragonEgg_Info()
 {
-	AI_Output(other,self,"DIA_Bennet_DI_DragonEgg_15_00");	//У меня есть драконье яйцо.
-	AI_Output(self,other,"DIA_Bennet_DI_DragonEgg_06_01");	//И?
-	AI_Output(other,self,"DIA_Bennet_DI_DragonEgg_15_02");	//Ну. Я подумал...
-	AI_Output(self,other,"DIA_Bennet_DI_DragonEgg_06_03");	//Я знаю, о чем ты думаешь. Забудь об этом и оставь яйцо себе. Мне оно не нужно.
+	AI_Output(other,self,"DIA_Bennet_DI_DragonEgg_15_00");	//I've got a dragon egg here.
+	AI_Output(self,other,"DIA_Bennet_DI_DragonEgg_06_01");	//Well?
+	AI_Output(other,self,"DIA_Bennet_DI_DragonEgg_15_02");	//Well. I thought...
+	AI_Output(self,other,"DIA_Bennet_DI_DragonEgg_06_03");	//I know what you're thinking. Forget it, keep the thing. I don't want it.
 	B_GivePlayerXP(XP_AmbientKap6);
 };
 
@@ -303,7 +303,7 @@ instance DIA_Bennet_DI_UndeadDragonDead(C_Info)
 	condition = DIA_Bennet_DI_UndeadDragonDead_Condition;
 	information = DIA_Bennet_DI_UndeadDragonDead_Info;
 	permanent = TRUE;
-	description = "Мы сделали все, что было нужно сделать.";
+	description = "We've done all we needed to do.";
 };
 
 
@@ -317,8 +317,8 @@ func int DIA_Bennet_DI_UndeadDragonDead_Condition()
 
 func void DIA_Bennet_DI_UndeadDragonDead_Info()
 {
-	AI_Output(other,self,"DIA_Bennet_DI_UndeadDragonDead_15_00");	//Мы сделали все, что было нужно сделать.
-	AI_Output(self,other,"DIA_Bennet_DI_UndeadDragonDead_06_01");	//Рад слышать это. Мне уже успела надоесть эта старая кузница. Я хочу опять стоять на твердой земле.
+	AI_Output(other,self,"DIA_Bennet_DI_UndeadDragonDead_15_00");	//We've done all we needed to do.
+	AI_Output(self,other,"DIA_Bennet_DI_UndeadDragonDead_06_01");	//I'm glad to hear that. I've had just about enough of this old smithy. I need to plant my feet on firm ground once more.
 	AI_StopProcessInfos(self);
 };
 
@@ -329,7 +329,7 @@ instance DIA_Bennet_DI_BetterArmor(C_Info)
 	nr = 700;
 	condition = DIA_Bennet_DI_BetterArmor_Condition;
 	information = DIA_Bennet_BetterArmor_Info;
-	description = "Я знаю, как можно еще улучшить доспехи.";
+	description = "I know how the armor can be improved even further.";
 };
 
 

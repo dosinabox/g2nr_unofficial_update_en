@@ -27,7 +27,7 @@ instance DIA_Fernando_Hello(C_Info)
 	nr = 5;
 	condition = DIA_Fernando_Hello_Condition;
 	information = DIA_Fernando_Hello_Info;
-	description = "Как идут дела?";
+	description = "How's business?";
 };
 
 
@@ -41,11 +41,11 @@ func int DIA_Fernando_Hello_Condition()
 
 func void DIA_Fernando_Hello_Info()
 {
-	AI_Output(other,self,"DIA_Fernando_Hello_15_00");	//Как идут дела?
-	AI_Output(self,other,"DIA_Fernando_Hello_14_01");	//Не сказать, чтобы очень хорошо. Когда Барьер все еще стоял, времена были получше.
-	AI_Output(self,other,"DIA_Fernando_Hello_14_02");	//Заключенные добывали руду в шахтах, а мои корабли доставляли ее на материк.
-	AI_Output(self,other,"DIA_Fernando_Hello_14_03");	//А на обратном пути они доставляли пищу и другие товары.
-	AI_Output(self,other,"DIA_Fernando_Hello_14_04");	//Но сейчас мы отрезаны от материка, и нам приходится рассчитывать только на фермеров в том, что касается припасов.
+	AI_Output(other,self,"DIA_Fernando_Hello_15_00");	//How's business?
+	AI_Output(self,other,"DIA_Fernando_Hello_14_01");	//Not so great. Back when the Barrier was still in place, times were better.
+	AI_Output(self,other,"DIA_Fernando_Hello_14_02");	//The prisoners would scrape boxes and boxes of ore from the mines, and my ships then brought it to the mainland.
+	AI_Output(self,other,"DIA_Fernando_Hello_14_03");	//And on their way back, they brought food and other wares.
+	AI_Output(self,other,"DIA_Fernando_Hello_14_04");	//But now we're cut off from the mainland and have to rely on the farmers for supplies.
 };
 
 
@@ -56,7 +56,7 @@ instance DIA_Fernando_Perm(C_Info)
 	condition = DIA_Fernando_Perm_Condition;
 	information = DIA_Fernando_Perm_Info;
 	permanent = TRUE;
-	description = "И чем ты сейчас зарабатываешь на жизнь?";
+	description = "How do you make a living now?";
 };
 
 
@@ -70,18 +70,18 @@ func int DIA_Fernando_Perm_Condition()
 
 func void DIA_Fernando_Perm_Info()
 {
-	AI_Output(other,self,"DIA_Fernando_Perm_15_00");	//И чем ты сейчас зарабатываешь на жизнь?
+	AI_Output(other,self,"DIA_Fernando_Perm_15_00");	//How do you make a living now?
 	if(Fernando_HatsZugegeben == TRUE)
 	{
-		AI_Output(self,other,"DIA_Addon_Fernando_Perm_14_00");	//Пока ничем. Но в любом случае, темными делами я больше не занимаюсь. Это точно.
+		AI_Output(self,other,"DIA_Addon_Fernando_Perm_14_00");	//I don't know. But at any rate, no more shady dealings for me. That much is clear.
 	}
 	else if(!Npc_KnowsInfo(other,DIA_Fernando_Success))
 	{
-		AI_Output(self,other,"DIA_Fernando_Perm_14_01");	//Ничем! Сейчас я живу только за счет накопленного ранее. Но если я не смогу найти источник дохода, скоро для меня настанут тяжелые времена.
+		AI_Output(self,other,"DIA_Fernando_Perm_14_01");	//Right now, I'm living off of my savings. But if I can't get back into business, times are going to get rough for me.
 	}
 	else
 	{
-		AI_Output(self,other,"DIA_Fernando_Perm_14_02");	//Я разорен. Мне стоило послушать моего отца и держаться подальше от этого горнодобывающего бизнеса.
+		AI_Output(self,other,"DIA_Fernando_Perm_14_02");	//I am ruined. I should have listened to my father and kept out of this mining business.
 	};
 };
 
@@ -106,24 +106,24 @@ func int DIA_Fernando_Minental_Condition()
 
 func void DIA_Fernando_Minental_Info()
 {
-	AI_Output(self,other,"DIA_Fernando_Minental_14_00");	//Эй, ты - подожди минутку. Ты ведь направляешься в Долину Рудников, да?
-	AI_Output(other,self,"DIA_Fernando_Minental_15_01");	//И?
-	AI_Output(self,other,"DIA_Fernando_Minental_14_02");	//Я хочу предложить тебе сделку. Ты приносишь мне доклад о том, что там происходит с рудой, а за это я дам тебе...
+	AI_Output(self,other,"DIA_Fernando_Minental_14_00");	//Hey you - wait a minute. You are headed for the Valley of Mines, aren't you?
+	AI_Output(other,self,"DIA_Fernando_Minental_15_01");	//And?
+	AI_Output(self,other,"DIA_Fernando_Minental_14_02");	//Here's a bargain. You give me a report of what's going on with the ore, and for that I get you ...
 	if(other.guild == GIL_KDF)
 	{
-		AI_Output(self,other,"DIA_Fernando_Minental_14_03");	//... рунный камень.
+		AI_Output(self,other,"DIA_Fernando_Minental_14_03");	//... a runestone.
 	}
 	else
 	{
-		AI_Output(self,other,"DIA_Fernando_Minental_14_04");	//... кольцо, которое повысит твои жизненные силы.
+		AI_Output(self,other,"DIA_Fernando_Minental_14_04");	//... a ring that increases your life energy.
 	};
-	AI_Output(other,self,"DIA_Fernando_Minental_15_05");	//Я посмотрю, что можно сделать.
+	AI_Output(other,self,"DIA_Fernando_Minental_15_05");	//I'll see what I can do.
 	B_NpcClearObsessionByDMT(self);
 	Npc_ExchangeRoutine(self,"START");
 	MIS_Fernando_Erz = LOG_RUNNING;
 	Log_CreateTopic(TOPIC_Fernando,LOG_MISSION);
 	Log_SetTopicStatus(TOPIC_Fernando,LOG_RUNNING);
-	B_LogEntry(TOPIC_Fernando,"Торговец Фернандо хочет знать, как обстоят дела с рудой в Долине Рудников.");
+	B_LogEntry(TOPIC_Fernando,"Fernando no longer wants the information. And I'm not going to get paid, either.");
 };
 
 
@@ -134,7 +134,7 @@ instance DIA_Addon_Fernando_BanditTrader(C_Info)
 	condition = DIA_Addon_Fernando_BanditTrader_Condition;
 	information = DIA_Addon_Fernando_BanditTrader_Info;
 	permanent = TRUE;
-	description = "Ты продаешь оружие бандитам.";
+	description = "You've been selling weapons to the bandits.";
 };
 
 
@@ -151,33 +151,33 @@ func int DIA_Addon_Fernando_BanditTrader_Condition()
 
 func void DIA_Addon_Fernando_BanditTrader_Info()
 {
-	AI_Output(other,self,"DIA_Addon_Fernando_BanditTrader_15_00");	//Ты продаешь оружие бандитам.
-	AI_Output(self,other,"DIA_Addon_Fernando_BanditTrader_14_01");	//(недоуменно) Почему это ты так решил?
+	AI_Output(other,self,"DIA_Addon_Fernando_BanditTrader_15_00");	//You've been selling weapons to the bandits.
+	AI_Output(self,other,"DIA_Addon_Fernando_BanditTrader_14_01");	//(baffled) But - what makes you think THAT?
 	FernandoMajorEvidenceCount = 0;
 	if(Npc_HasItems(other,ItWr_Addon_BanditTrader) && (BanditTrader_Lieferung_Gelesen == TRUE))
 	{
-		AI_Output(other,self,"DIA_Addon_Fernando_BanditTrader_15_02");	//На списке проданных товаров, который я нашел у бандитов, стоит твоя подпись.
+		AI_Output(other,self,"DIA_Addon_Fernando_BanditTrader_15_02");	//This list of merchandise that I took from a bandit bears YOUR signature.
 		FernandoMajorEvidenceCount += 3;
 	};
 	if(Npc_HasItems(other,ItRi_Addon_BanditTrader))
 	{
-		AI_Output(other,self,"DIA_Addon_Fernando_BanditTrader_15_03");	//У бандитов я нашел кольцо гильдии морских торговцев Араксоса. Ты - морской торговец.
+		AI_Output(other,self,"DIA_Addon_Fernando_BanditTrader_15_03");	//I found this ring of the overseas traders' guild Araxos with the bandits. You're an overseas trader.
 		FernandoMajorEvidenceCount += 1;
 		if(Npc_HasItems(other,ItMw_Addon_BanditTrader))
 		{
-			AI_Output(other,self,"DIA_Addon_Fernando_BanditTrader_15_04");	//А на мечах, которые были у бандитов, стоят твои инициалы.
+			AI_Output(other,self,"DIA_Addon_Fernando_BanditTrader_15_04");	//And the swords which the bandits were carrying bore your initials.
 			FernandoMajorEvidenceCount += 1;
 		};
 	}
 	else if(Npc_HasItems(other,ItMw_Addon_BanditTrader))
 	{
-		AI_Output(other,self,"DIA_Addon_Fernando_BanditTrader_15_05");	//На мечах, которые были у бандитов, стоят твои инициалы.
+		AI_Output(other,self,"DIA_Addon_Fernando_BanditTrader_15_05");	//The swords which the bandits were carrying bore your initials.
 		FernandoMajorEvidenceCount += 1;
 	};
 	if(FernandoMajorEvidenceCount < 2)
 	{
 		DIA_Cord_And();
-		AI_Output(other,self,"DIA_Addon_Cavalorn_Banditen_15_02");	//Э-э...
+		AI_Output(other,self,"DIA_Addon_Cavalorn_Banditen_15_02");	//Eh...
 		if((other.guild == GIL_MIL) || (other.guild == GIL_PAL) || (other.guild == GIL_KDF))
 		{
 			B_Say(self,other,"$SPAREME");
@@ -190,53 +190,53 @@ func void DIA_Addon_Fernando_BanditTrader_Info()
 	}
 	else
 	{
-		AI_Output(other,self,"DIA_Addon_Fernando_BanditTrader_15_06");	//Теперь тебе не отвертеться. Я тебя раскрыл.
-		B_LogEntry(TOPIC_Addon_Bandittrader,"Крупный торговец Фернандо признал, что поставлял оружие бандитам.");
+		AI_Output(other,self,"DIA_Addon_Fernando_BanditTrader_15_06");	//You can admit it now. I've blown your cover.
+		B_LogEntry(TOPIC_Addon_Bandittrader,"I decided not to give up Fernando to the militia, I gave up the evidence against him.");
 		B_GivePlayerXP(XP_Addon_Fernando_HatsZugegeben);
 		FernandoBlame_noPerm = TRUE;
 		Fernando_HatsZugegeben = TRUE;
-		AI_Output(self,other,"DIA_Addon_Fernando_BanditTrader_14_10");	//(умоляюще) Я не хотел этого делать! Поверь мне!
-		AI_Output(self,other,"DIA_Addon_Fernando_BanditTrader_14_11");	//(умоляюще) Сначала я продавал им только еду. Дела у меня шли неважно, и это было для меня единственным выходом.
-		AI_Output(self,other,"DIA_Addon_Fernando_BanditTrader_14_12");	//(умоляюще) Но потом бандиты стали агрессивными и даже угрожали убить меня, если я не продам им оружие.
-		AI_Output(self,other,"DIA_Addon_Fernando_BanditTrader_14_13");	//(умоляюще) Ты не можешь обвинять меня! Я всего лишь жертва обстоятельств.
+		AI_Output(self,other,"DIA_Addon_Fernando_BanditTrader_14_10");	//(pleading) I didn't mean to do that, believe me.
+		AI_Output(self,other,"DIA_Addon_Fernando_BanditTrader_14_11");	//(pleading) First, all they wanted from me was food supplies. Business was really slow, so I got involved with them.
+		AI_Output(self,other,"DIA_Addon_Fernando_BanditTrader_14_12");	//(pleading) Then they became more aggressive and threatened to kill me if I didn't sell them the swords they wanted.
+		AI_Output(self,other,"DIA_Addon_Fernando_BanditTrader_14_13");	//(pleading) You can't blame me for this. I am a victim of circumstances.
 		Info_ClearChoices(DIA_Addon_Fernando_BanditTrader);
-		Info_AddChoice(DIA_Addon_Fernando_BanditTrader,"Сколько ты мне заплатишь, если я тебя отпущу?",DIA_Addon_Fernando_BanditTrader_preis);
-		Info_AddChoice(DIA_Addon_Fernando_BanditTrader,"С тобой разберется ополчение.",DIA_Addon_Fernando_BanditTrader_mil);
-		Info_AddChoice(DIA_Addon_Fernando_BanditTrader,"Не пытайся взять меня на жалость. Ты просто отвратительный и жадный торгаш.",DIA_Addon_Fernando_BanditTrader_Uptown);
+		Info_AddChoice(DIA_Addon_Fernando_BanditTrader,"What will you pay me if I let you go?",DIA_Addon_Fernando_BanditTrader_preis);
+		Info_AddChoice(DIA_Addon_Fernando_BanditTrader,"The militia is going to deal with you.",DIA_Addon_Fernando_BanditTrader_mil);
+		Info_AddChoice(DIA_Addon_Fernando_BanditTrader,"I'm shaking, I'm shaking.",DIA_Addon_Fernando_BanditTrader_Uptown);
 	};
 };
 
 func void DIA_Addon_Fernando_BanditTrader_Uptown()
 {
-	AI_Output(other,self,"DIA_Addon_Fernando_BanditTrader_Uptown_15_00");	//Не пытайся взять меня на жалость. Ты просто отвратительный и жадный торгаш.
-	AI_Output(other,self,"DIA_Addon_Fernando_BanditTrader_Uptown_15_01");	//За пригоршню золотых ты душу готов продать.
-	AI_Output(self,other,"DIA_Addon_Fernando_BanditTrader_Uptown_14_02");	//Но у меня множество расходов! Если я не буду платить, меня могут попросту пустить на корм рыбам.
+	AI_Output(other,self,"DIA_Addon_Fernando_BanditTrader_Uptown_15_00");	//Don't make me weep. You're pretty repulsive for someone who lives in the upper quarter.
+	AI_Output(other,self,"DIA_Addon_Fernando_BanditTrader_Uptown_15_01");	//You'd sell your soul for a fistful of gold pieces.
+	AI_Output(self,other,"DIA_Addon_Fernando_BanditTrader_Uptown_14_02");	//I've got my expenses to cover. If I'm not liquid, they're going to feed me to the mob from the harbor district.
 };
 
 func void DIA_Addon_Fernando_BanditTrader_mil()
 {
-	AI_Output(other,self,"DIA_Addon_Fernando_BanditTrader_mil_15_00");	//С тобой разберется ополчение.
-	AI_Output(self,other,"DIA_Addon_Fernando_BanditTrader_mil_14_01");	//Ты не можешь так поступить!
-	AI_Output(other,self,"DIA_Addon_Fernando_BanditTrader_mil_15_02");	//Еще как могу. Сам увидишь.
-	AI_Output(self,other,"DIA_Addon_Fernando_BanditTrader_mil_14_03");	//О, Иннос! Я пропал!
+	AI_Output(other,self,"DIA_Addon_Fernando_BanditTrader_mil_15_00");	//The militia is going to deal with you.
+	AI_Output(self,other,"DIA_Addon_Fernando_BanditTrader_mil_14_01");	//You can't do this.
+	AI_Output(other,self,"DIA_Addon_Fernando_BanditTrader_mil_15_02");	//I should say I can. You'll be amazed.
+	AI_Output(self,other,"DIA_Addon_Fernando_BanditTrader_mil_14_03");	//By Innos. I'm ruined.
 	Fernando_Betrayal = TRUE;
 	B_NpcClearObsessionByDMT(self);
 };
 
 func void DIA_Addon_Fernando_BanditTrader_preis()
 {
-	AI_Output(other,self,"DIA_Addon_Fernando_BanditTrader_preis_15_00");	//Сколько ты мне заплатишь, если я тебя отпущу?
-	AI_Output(self,other,"DIA_Addon_Fernando_BanditTrader_preis_14_01");	//Дела у меня идут неважно. Много я заплатить не смогу.
-	AI_Output(self,other,"DIA_Addon_Fernando_BanditTrader_preis_14_02");	//Скажем, 200 золотых и ценное кольцо?
-	AI_Output(self,other,"DIA_Addon_Fernando_BanditTrader_preis_14_03");	//Этого должно хватить. Ну что, ты отдашь мне свои улики?
+	AI_Output(other,self,"DIA_Addon_Fernando_BanditTrader_preis_15_00");	//What will you pay me if I let you go?
+	AI_Output(self,other,"DIA_Addon_Fernando_BanditTrader_preis_14_01");	//You know I'm not doing too well. I can't give you much.
+	AI_Output(self,other,"DIA_Addon_Fernando_BanditTrader_preis_14_02");	//I'll give you 200 gold coins and a valuable ring.
+	AI_Output(self,other,"DIA_Addon_Fernando_BanditTrader_preis_14_03");	//That will have to do. Will you give me the incriminating material now?
 	Info_ClearChoices(DIA_Addon_Fernando_BanditTrader);
-	Info_AddChoice(DIA_Addon_Fernando_BanditTrader,"Нет, пожалуй, я оставлю их себе.",DIA_Addon_Fernando_BanditTrader_nein);
-	Info_AddChoice(DIA_Addon_Fernando_BanditTrader,"Ну хорошо, я согласен.",DIA_Addon_Fernando_BanditTrader_ja);
+	Info_AddChoice(DIA_Addon_Fernando_BanditTrader,"Forget it. I'm not going to give that away.",DIA_Addon_Fernando_BanditTrader_nein);
+	Info_AddChoice(DIA_Addon_Fernando_BanditTrader,"Well, all right. Agreed.",DIA_Addon_Fernando_BanditTrader_ja);
 };
 
 func void DIA_Addon_Fernando_BanditTrader_ja()
 {
-	AI_Output(other,self,"DIA_Addon_Fernando_BanditTrader_ja_15_00");	//Ну хорошо, я согласен.
+	AI_Output(other,self,"DIA_Addon_Fernando_BanditTrader_ja_15_00");	//Well, all right. Agreed.
 	B_RemoveEveryInvItem(other,ItMw_Addon_BanditTrader);
 	FernandoMajorEvidenceCount = 0;
 	if(Npc_HasItems(other,ItRi_Addon_BanditTrader))
@@ -250,10 +250,10 @@ func void DIA_Addon_Fernando_BanditTrader_ja()
 		FernandoMajorEvidenceCount += 1;
 	};
 	AI_PrintScreen(PRINT_Addon_EvidenceGiven,-1,YPOS_ItemGiven,FONT_ScreenSmall,2);
-	AI_Output(self,other,"DIA_Addon_Fernando_BanditTrader_ja_14_01");	//Хорошо, вот золото.
+	AI_Output(self,other,"DIA_Addon_Fernando_BanditTrader_ja_14_01");	//Fine, here's your gold.
 	CreateInvItems(self,ItMi_Gold,200);
 	B_GiveInvItems(self,other,ItMi_Gold,200);
-	AI_Output(self,other,"DIA_Addon_Fernando_BanditTrader_ja_14_02");	//И кольцо. Мы в расчете.
+	AI_Output(self,other,"DIA_Addon_Fernando_BanditTrader_ja_14_02");	//And the ring. We're even now.
 	if(FernandoMajorEvidenceCount < 2)
 	{
 		CreateInvItems(self,ItRi_Prot_Point_01,1);
@@ -265,7 +265,7 @@ func void DIA_Addon_Fernando_BanditTrader_ja()
 		B_GiveInvItems(self,other,ItRi_Prot_Total_03,1);
 		MIS_Martin_FindTheBanditTrader = LOG_FAILED;
 		MIS_Vatras_FindTheBanditTrader = LOG_FAILED;
-		B_LogEntry(TOPIC_Addon_Bandittrader,"Я решил не отправлять Фернандо в тюрьму и отдал ему все улики.");
+		B_LogEntry(TOPIC_Addon_Bandittrader,"I decided not to give up Fernando to the militia, I gave up the evidence against him.");
 	};
 	B_GivePlayerXP(XP_Ambient);
 	Info_ClearChoices(DIA_Addon_Fernando_BanditTrader);
@@ -273,8 +273,8 @@ func void DIA_Addon_Fernando_BanditTrader_ja()
 
 func void DIA_Addon_Fernando_BanditTrader_nein()
 {
-	AI_Output(other,self,"DIA_Addon_Fernando_BanditTrader_nein_15_00");	//Нет, пожалуй, я оставлю их себе.
-	AI_Output(self,other,"DIA_Addon_Fernando_BanditTrader_nein_14_01");	//Как хочешь. Но предупреждаю: если ты меня выдашь, тебе не поздоровится.
+	AI_Output(other,self,"DIA_Addon_Fernando_BanditTrader_nein_15_00");	//No. I think I'd rather keep it.
+	AI_Output(self,other,"DIA_Addon_Fernando_BanditTrader_nein_14_01");	//Fine. Keep it then, but woe betide you if you rat on me.
 	Fernando_Betrayal = TRUE;
 	Info_ClearChoices(DIA_Addon_Fernando_BanditTrader);
 };
@@ -282,7 +282,7 @@ func void DIA_Addon_Fernando_BanditTrader_nein()
 
 func void B_FailFernandoErz()
 {
-	B_LogEntry(TOPIC_Fernando,"Фернандо больше не нуждается в информации. И денег за нее он мне не заплатит.");
+	B_LogEntry(TOPIC_Fernando,"Fernando no longer wants the information. And I'm not going to get paid, either.");
 	MIS_Fernando_Erz = LOG_FAILED;
 	B_CheckLog();
 };
@@ -293,7 +293,7 @@ instance DIA_Fernando_Success(C_Info)
 	nr = 5;
 	condition = DIA_Fernando_Success_Condition;
 	information = DIA_Fernando_Success_Info;
-	description = "Я был в Долине Рудников.";
+	description = "I've been to the Valley of Mines.";
 };
 
 
@@ -307,24 +307,24 @@ func int DIA_Fernando_Success_Condition()
 
 func void DIA_Fernando_Success_Info()
 {
-	AI_Output(other,self,"DIA_Fernando_Success_15_00");	//Я был в Долине Рудников.
+	AI_Output(other,self,"DIA_Fernando_Success_15_00");	//I've been to the Valley of Mines.
 	if((Fernando_ImKnast == FALSE) && (NpcObsessedByDMT_Fernando == FALSE))
 	{
-		AI_Output(self,other,"DIA_Fernando_Success_14_01");	//И? Как там обстоят дела?
-		AI_Output(other,self,"DIA_Fernando_Success_15_02");	//Шахты истощены, там можно добыть всего каких-нибудь несколько ящиков руды. Вряд ли эта овчинка стоит выделки.
-		AI_Output(self,other,"DIA_Fernando_Success_14_03");	//Этого не может быть! Это означает, что я разорен...
-		AI_Output(other,self,"DIA_Fernando_Success_15_04");	//Что насчет нашей сделки?
+		AI_Output(self,other,"DIA_Fernando_Success_14_01");	//And? How is the situation there?
+		AI_Output(other,self,"DIA_Fernando_Success_15_02");	//The mines are all depleted, there's barely more than a few chests full of ore. It's hardly worth digging for that.
+		AI_Output(self,other,"DIA_Fernando_Success_14_03");	//That can't be true! That means I'm ruined...
+		AI_Output(other,self,"DIA_Fernando_Success_15_04");	//What about our deal?
 		if(Fernando_Betrayal == FALSE)
 		{
-			AI_Output(self,other,"DIA_Fernando_Success_14_05");	//Ах, да, твое вознаграждение...
+			AI_Output(self,other,"DIA_Fernando_Success_14_05");	//Now, about your reward...
 			if(other.guild == GIL_KDF)
 			{
-				AI_Output(self,other,"DIA_Fernando_Minental_14_06");	//Вот, держи этот рунный камень.
+				AI_Output(self,other,"DIA_Fernando_Minental_14_06");	//Here, take this runestone.
 				B_GiveInvItems(self,other,ItMi_RuneBlank,1);
 			}
 			else
 			{
-				AI_Output(self,other,"DIA_Fernando_Minental_14_07");	//Вот твое кольцо.
+				AI_Output(self,other,"DIA_Fernando_Minental_14_07");	//Here's your ring.
 				B_GiveInvItems(self,other,ItRi_HP_02,1);
 			};
 		}
@@ -376,11 +376,11 @@ func void DIA_Fernando_Prison_Info()
 {
 	if(Fernando_ThreatFromPrison == FALSE)
 	{
-		AI_Output(self,other,"DIA_Addon_Fernando_BanditTrader_14_07");	//Так это сделал ТЫ! Ты меня выдал! Я заставлю тебя заплатить за это.
-		AI_Output(other,self,"DIA_Addon_Fernando_BanditTrader_15_08");	//Сначала тебе придется отсюда выйти, а я думаю, что вряд ли тебя отпустят в ближайшее время.
+		AI_Output(self,other,"DIA_Addon_Fernando_BanditTrader_14_07");	//So YOU did this. YOU'RE the one who gave me away. I'm going to make you pay for this.
+		AI_Output(other,self,"DIA_Addon_Fernando_BanditTrader_15_08");	//You'd first have to get out of here, and I hardly think they're going to let you go any time soon.
 		Fernando_ThreatFromPrison = TRUE;
 	};
-	AI_Output(self,other,"DIA_Addon_Fernando_BanditTrader_14_09");	//(зло) Ничего, мое время еще придет.
+	AI_Output(self,other,"DIA_Addon_Fernando_BanditTrader_14_09");	//(angrily, to himself) My time will come.
 	if(MIS_Fernando_Erz == LOG_RUNNING)
 	{
 		B_FailFernandoErz();
@@ -395,7 +395,7 @@ instance DIA_Fernando_Obsession(C_Info)
 	nr = 30;
 	condition = DIA_Fernando_Obsession_Condition;
 	information = DIA_Fernando_Obsession_Info;
-	description = "Все в порядке?";
+	description = "Are you all right?";
 };
 
 
@@ -421,7 +421,7 @@ instance DIA_Fernando_Heilung(C_Info)
 	condition = DIA_Fernando_Heilung_Condition;
 	information = DIA_Fernando_Heilung_Info;
 	permanent = TRUE;
-	description = "Ты одержим!";
+	description = "You're possessed!";
 };
 
 
@@ -435,8 +435,8 @@ func int DIA_Fernando_Heilung_Condition()
 
 func void DIA_Fernando_Heilung_Info()
 {
-	AI_Output(other,self,"DIA_Fernando_Heilung_15_00");	//Ты одержим!
-	AI_Output(self,other,"DIA_Fernando_Heilung_14_01");	//Уходи. Уходи немедленно.
+	AI_Output(other,self,"DIA_Fernando_Heilung_15_00");	//You're possessed!
+	AI_Output(self,other,"DIA_Fernando_Heilung_14_01");	//Go away. Go already.
 	B_NpcClearObsessionByDMT(self);
 };
 

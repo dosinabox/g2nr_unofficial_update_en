@@ -27,34 +27,34 @@ func int DIA_Landstreicher_HALLO_Condition()
 
 func void DIA_Landstreicher_HALLO_Info()
 {
-	AI_Output(self,other,"DIA_Landstreicher_HALLO_09_00");	//Что происходит?
-	AI_Output(other,self,"DIA_Landstreicher_HALLO_15_01");	//Что ты имеешь в виду?
-	AI_Output(self,other,"DIA_Landstreicher_HALLO_09_02");	//Ты уже второй здесь, кто несется, как будто ужаленный кровавой мухой.
+	AI_Output(self,other,"DIA_Landstreicher_HALLO_09_00");	//What's going on here?
+	AI_Output(other,self,"DIA_Landstreicher_HALLO_15_01");	//What do you mean?
+	AI_Output(self,other,"DIA_Landstreicher_HALLO_09_02");	//You're the second fellow to rush past here like he's been stung by bloodflies.
 	Info_ClearChoices(DIA_Landstreicher_HALLO);
 	Info_AddChoice(DIA_Landstreicher_HALLO,Dialog_Ende_v2,DIA_Landstreicher_HALLO_weg);
-	Info_AddChoice(DIA_Landstreicher_HALLO,"А куда первый побежал?",DIA_Landstreicher_HALLO_wo);
-	Info_AddChoice(DIA_Landstreicher_HALLO,"А кто это был?",DIA_Landstreicher_HALLO_wer);
+	Info_AddChoice(DIA_Landstreicher_HALLO,"Where did the other one go?",DIA_Landstreicher_HALLO_wo);
+	Info_AddChoice(DIA_Landstreicher_HALLO,"Who was the other guy?",DIA_Landstreicher_HALLO_wer);
 };
 
 func void DIA_Landstreicher_HALLO_wo()
 {
-	AI_Output(other,self,"DIA_Landstreicher_HALLO_wo_15_00");	//А куда первый побежал?
-	AI_Output(self,other,"DIA_Landstreicher_HALLO_wo_09_01");	//Вон туда. Бежал - это еще мягко сказано.
+	AI_Output(other,self,"DIA_Landstreicher_HALLO_wo_15_00");	//Where did the other one go?
+	AI_Output(self,other,"DIA_Landstreicher_HALLO_wo_09_01");	//He ran up that way like lightning.
 };
 
 func void DIA_Landstreicher_HALLO_wer()
 {
-	AI_Output(other,self,"DIA_Landstreicher_HALLO_wer_15_00");	//А кто это был?
-	AI_Output(self,other,"DIA_Landstreicher_HALLO_wer_09_01");	//Он был похож на одного из этих головастых послушников из монастыря.
-	AI_Output(self,other,"DIA_Landstreicher_HALLO_wer_09_02");	//Можешь говорить что угодно, но, по-моему, у этих парней не все в порядке с головой.
+	AI_Output(other,self,"DIA_Landstreicher_HALLO_wer_15_00");	//Who was the other guy?
+	AI_Output(self,other,"DIA_Landstreicher_HALLO_wer_09_01");	//He looked like one of those brainy novices from the monastery back there.
+	AI_Output(self,other,"DIA_Landstreicher_HALLO_wer_09_02");	//You can say what you like, but somehow those guys aren't quite right in the head.
 	if(other.guild == GIL_NOV)
 	{
-		Info_AddChoice(DIA_Landstreicher_HALLO,"Придержи язык.",DIA_Landstreicher_HALLO_wer_vorsicht);
+		Info_AddChoice(DIA_Landstreicher_HALLO,"Be careful what you say. I used to be a novice in the monastery myself.",DIA_Landstreicher_HALLO_wer_vorsicht);
 	}
 	else if(other.guild == GIL_KDF)
 	{
-		AI_Output(self,other,"DIA_Landstreicher_HALLO_wer_09_03");	//Только посмотри на их дурацкое одеяние. Я бы не хотел быть пойманным на улице ночью в такой одежке. (смеется)
-		Info_AddChoice(DIA_Landstreicher_HALLO,"Попридержи язык. Я сам был послушником в монастыре.",DIA_Landstreicher_HALLO_wer_vorsicht);
+		AI_Output(self,other,"DIA_Landstreicher_HALLO_wer_09_03");	//Just look at their silly clothes. I wouldn't want to be caught in the street at night in those. (laughs)
+		Info_AddChoice(DIA_Landstreicher_HALLO,"Be careful what you say. I used to be a novice in the monastery myself.",DIA_Landstreicher_HALLO_wer_vorsicht);
 	};
 };
 
@@ -66,18 +66,18 @@ func void DIA_Landstreicher_HALLO_wer_vorsicht()
 	}
 	else
 	{
-		AI_Output(other,self,"DIA_Landstreicher_HALLO_wer_vorsicht_15_00");	//Попридержи язык. Я сам был послушником в монастыре.
-		AI_Output(self,other,"DIA_Landstreicher_HALLO_wer_vorsicht_09_01");	//(смеется) Ах ты, бедняга. Это объясняет кое-что.
+		AI_Output(other,self,"DIA_Landstreicher_HALLO_wer_vorsicht_15_00");	//Be careful what you say. I used to be a novice in the monastery myself.
+		AI_Output(self,other,"DIA_Landstreicher_HALLO_wer_vorsicht_09_01");	//(laughs) You poor swine. That certainly explains a few things.
 	};
-	AI_Output(self,other,"DIA_Landstreicher_HALLO_wer_vorsicht_09_02");	//Ничего личного. Ступай с богом. Ты занятой человек, не буду задерживать тебя.
-	Info_AddChoice(DIA_Landstreicher_HALLO,"Кто-нибудь должен поучить тебя хорошим манерам.",DIA_Landstreicher_HALLO_wer_vorsicht_Manieren);
+	AI_Output(self,other,"DIA_Landstreicher_HALLO_wer_vorsicht_09_02");	//No offense. Be on your way. You're a busy man, don't let me keep you.
+	Info_AddChoice(DIA_Landstreicher_HALLO,"Somebody should teach you some manners.",DIA_Landstreicher_HALLO_wer_vorsicht_Manieren);
 };
 
 func void DIA_Landstreicher_HALLO_wer_vorsicht_Manieren()
 {
-	AI_Output(other,self,"DIA_Landstreicher_HALLO_wer_vorsicht_Manieren_15_00");	//Кто-нибудь должен поучить тебя хорошим манерам.
-	AI_Output(self,other,"DIA_Landstreicher_HALLO_wer_vorsicht_Manieren_09_01");	//Ладно, не обижайся. Но если ты так уж хочешь сразиться, то давай.
-	AI_Output(self,other,"DIA_Landstreicher_HALLO_wer_vorsicht_Manieren_09_02");	//Покажи мне, на что вы, послушники, способны.
+	AI_Output(other,self,"DIA_Landstreicher_HALLO_wer_vorsicht_Manieren_15_00");	//Somebody should teach you some manners.
+	AI_Output(self,other,"DIA_Landstreicher_HALLO_wer_vorsicht_Manieren_09_01");	//Now don't be offended. All right, if you absolutely want a fight, you can have one.
+	AI_Output(self,other,"DIA_Landstreicher_HALLO_wer_vorsicht_Manieren_09_02");	//So show me what you've got, novice.
 	AI_StopProcessInfos(self);
 	B_Attack(self,other,AR_NONE,1);
 };
@@ -85,7 +85,7 @@ func void DIA_Landstreicher_HALLO_wer_vorsicht_Manieren()
 func void DIA_Landstreicher_HALLO_weg()
 {
 	DIA_Common_IHaveToGo_v2();
-	AI_Output(self,other,"DIA_Landstreicher_HALLO_weg_09_01");	//Хе. Нет проблем.
+	AI_Output(self,other,"DIA_Landstreicher_HALLO_weg_09_01");	//Hey. No problem.
 	AI_StopProcessInfos(self);
 };
 
@@ -97,7 +97,7 @@ instance DIA_Landstreicher_WASMACHSTDU(C_Info)
 	condition = DIA_Landstreicher_WASMACHSTDU_Condition;
 	information = DIA_Landstreicher_WASMACHSTDU_Info;
 	permanent = TRUE;
-	description = "Что ты делаешь здесь?";
+	description = "What's your business here?";
 };
 
 
@@ -108,10 +108,10 @@ func int DIA_Landstreicher_WASMACHSTDU_Condition()
 
 func void DIA_Landstreicher_WASMACHSTDU_Info()
 {
-	AI_Output(other,self,"DIA_Landstreicher_WASMACHSTDU_15_00");	//Что ты делаешь здесь?
-	AI_Output(self,other,"DIA_Landstreicher_WASMACHSTDU_09_01");	//Ты задаешь слишком много вопросов, молокосос.
-	AI_Output(self,other,"DIA_Landstreicher_WASMACHSTDU_09_02");	//Назови пещеру гоблинов, в которой мы ползали вместе, и я расскажу тебе все свои тайны.
-	AI_Output(self,other,"DIA_Landstreicher_WASMACHSTDU_09_03");	//А в противном случае, это не твое дело.
+	AI_Output(other,self,"DIA_Landstreicher_WASMACHSTDU_15_00");	//What's your business here?
+	AI_Output(self,other,"DIA_Landstreicher_WASMACHSTDU_09_01");	//You ask a damn lot of questions for such a young whippersnapper.
+	AI_Output(self,other,"DIA_Landstreicher_WASMACHSTDU_09_02");	//Name the goblin cave we crawled through together, and I'll tell you my secrets.
+	AI_Output(self,other,"DIA_Landstreicher_WASMACHSTDU_09_03");	//Otherwise, mind your own business.
 	AI_StopProcessInfos(self);
 };
 

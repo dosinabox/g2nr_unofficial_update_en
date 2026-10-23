@@ -28,7 +28,7 @@ instance DIA_Rick_HALLO(C_Info)
 	condition = DIA_Rick_HALLO_Condition;
 	information = DIA_Rick_HALLO_Info;
 	permanent = TRUE;
-	description = "Как дела?";
+	description = "What's up?";
 };
 
 
@@ -39,10 +39,10 @@ func int DIA_Rick_HALLO_Condition()
 
 func void DIA_Rick_HALLO_Info()
 {
-	AI_Output(other,self,"DIA_Rick_HALLO_15_00");	//Как дела?
+	AI_Output(other,self,"DIA_Rick_HALLO_15_00");	//How's it going?
 	if(!Npc_IsDead(Rumbold) && (MIS_Torlof_BengarMilizKlatschen == LOG_RUNNING) && (ScaredRick == FALSE) && (Kapitel < 3))
 	{
-		AI_Output(self,other,"DIA_Rick_HALLO_10_01");	//Если тебе хочется поговорить, говори с Румболдом. Я здесь просто на случай, если кто-нибудь вздумает бунтовать.
+		AI_Output(self,other,"DIA_Rick_HALLO_10_01");	//If you want to talk, talk to Rumbold. I'm just here in case anyone makes trouble.
 	}
 	else
 	{

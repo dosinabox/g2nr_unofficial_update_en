@@ -40,7 +40,7 @@ func void DIA_Cornelius_Hello_Info()
 {
 	if(MIS_RescueBennet != LOG_SUCCESS)
 	{
-		AI_Output(self,other,"DIA_Cornelius_WhatYouSee_13_01");	//(возбужденно) Послушай, у меня нет времени на болтовню с тобой.
+		AI_Output(self,other,"DIA_Cornelius_WhatYouSee_13_01");	//(hectically) Really, I haven't got any time now.
 	}
 	else
 	{
@@ -56,7 +56,7 @@ instance DIA_Cornelius_SeeMurder(C_Info)
 	nr = 4;
 	condition = DIA_Cornelius_SeeMurder_Condition;
 	information = DIA_Cornelius_SeeMurder_Info;
-	description = "Ты видел, как убили Лотара, да?";
+	description = "You saw the murder of Lothar, didn't you?";
 };
 
 
@@ -70,9 +70,9 @@ func int DIA_Cornelius_SeeMurder_Condition()
 
 func void DIA_Cornelius_SeeMurder_Info()
 {
-	AI_Output(other,self,"DIA_Cornelius_SeeMurder_15_00");	//Ты видел, как убили Лотара, да?
-	AI_Output(self,other,"DIA_Cornelius_SeeMurder_13_01");	//(нервно) Я не обязан отвечать на такие вопросы.
-	AI_Output(self,other,"DIA_Cornelius_SeeMurder_13_02");	//Лорд Хаген уже допрашивал меня.
+	AI_Output(other,self,"DIA_Cornelius_SeeMurder_15_00");	//You saw the murder of Lothar, didn't you?
+	AI_Output(self,other,"DIA_Cornelius_SeeMurder_13_01");	//(nervously) I need not answer any questions about a current investigation.
+	AI_Output(self,other,"DIA_Cornelius_SeeMurder_13_02");	//Lord Hagen already has everything I know on record.
 	AI_StopProcessInfos(self);
 };
 
@@ -83,7 +83,7 @@ instance DIA_Cornelius_WhatYouSee(C_Info)
 	nr = 5;
 	condition = DIA_Cornelius_WhatYouSee_Condition;
 	information = DIA_Cornelius_WhatYouSee_Info;
-	description = "Что именно ты видел?";
+	description = "What was it you saw?";
 };
 
 
@@ -97,10 +97,10 @@ func int DIA_Cornelius_WhatYouSee_Condition()
 
 func void DIA_Cornelius_WhatYouSee_Info()
 {
-	AI_Output(other,self,"DIA_Cornelius_WhatYouSee_15_00");	//Что именно ты видел?
-	AI_Output(self,other,"DIA_Cornelius_WhatYouSee_13_01");	//(возбужденно) Послушай, у меня нет времени на болтовню с тобой.
-	AI_Output(self,other,"DIA_Cornelius_WhatYouSee_13_02");	//(возбужденно) Уходи, я сейчас никого не принимаю.
-	B_LogEntry(TOPIC_RescueBennet,"Корнелиус отказывается разговаривать со мной.");
+	AI_Output(other,self,"DIA_Cornelius_WhatYouSee_15_00");	//What was it you saw?
+	AI_Output(self,other,"DIA_Cornelius_WhatYouSee_13_01");	//(hectically) Really, I haven't got any time now.
+	AI_Output(self,other,"DIA_Cornelius_WhatYouSee_13_02");	//(hectically) You need to go now, the office is closing.
+	B_LogEntry(TOPIC_RescueBennet,"Cornelius lied. He was paid to get Bennet into jail. But he won't tell me who bribed him. He's trembling with fear.");
 	AI_StopProcessInfos(self);
 };
 
@@ -111,7 +111,7 @@ instance DIA_Cornelius_Enough(C_Info)
 	nr = 6;
 	condition = DIA_Cornelius_Enough_Condition;
 	information = DIA_Cornelius_Enough_Info;
-	description = "Хватит! ЧТО ТЫ ВИДЕЛ?";
+	description = "Enough of that! What did you see?";
 };
 
 
@@ -125,12 +125,12 @@ func int DIA_Cornelius_Enough_Condition()
 
 func void DIA_Cornelius_Enough_Info()
 {
-	AI_Output(other,self,"DIA_Cornelius_Enough_15_00");	//Хватит! ЧТО ТЫ ВИДЕЛ?
-	AI_Output(self,other,"DIA_Cornelius_Enough_13_01");	//(нервно) Я... я видел, как наемник... нанес удар в спину паладину.
-	AI_Output(self,other,"DIA_Cornelius_Enough_13_02");	//(нервно) А затем он вынул свой меч и вонзил его ему в грудь.
-	AI_Output(other,self,"DIA_Cornelius_Enough_15_03");	//Ты в этом совершенно уверен?
-	AI_Output(self,other,"DIA_Cornelius_Enough_13_04");	//(испуганно) Да, конечно. Я видел это своими собственными глазами.
-	AI_Output(self,other,"DIA_Cornelius_Enough_13_05");	//(испуганно) Но мне правда сейчас некогда. Мне нужно работать с документами.
+	AI_Output(other,self,"DIA_Cornelius_Enough_15_00");	//Enough of that! What did you see?
+	AI_Output(self,other,"DIA_Cornelius_Enough_13_01");	//(nervously) I... I saw how the mercenary struck down the paladin from behind.
+	AI_Output(self,other,"DIA_Cornelius_Enough_13_02");	//(nervously) And then he took his sword and rammed it through his chest.
+	AI_Output(other,self,"DIA_Cornelius_Enough_15_03");	//Are you completely sure?
+	AI_Output(self,other,"DIA_Cornelius_Enough_13_04");	//(scared) Yes, of course. I saw it with my own eyes.
+	AI_Output(self,other,"DIA_Cornelius_Enough_13_05");	//(scared) But I really haven't got any time now, there's a huge pile of paperwork I need to do.
 	AI_StopProcessInfos(self);
 };
 
@@ -142,7 +142,7 @@ instance DIA_Cornelius_DontBelieveYou(C_Info)
 	condition = DIA_Cornelius_DontBelieveYou_Condition;
 	information = DIA_Cornelius_DontBelieveYou_Info;
 	permanent = TRUE;
-	description = "Я тебе не верю.";
+	description = "I don't believe you.";
 };
 
 
@@ -156,75 +156,75 @@ func int DIA_Cornelius_DontBelieveYou_Condition()
 
 func void DIA_Cornelius_DontBelieveYou_Info()
 {
-	AI_Output(other,self,"DIA_Cornelius_DontBelieveYou_15_00");	//Я тебе не верю.
-	AI_Output(self,other,"DIA_Cornelius_DontBelieveYou_13_01");	//(с напускной уверенностью) И что? Что ты собираешься делать?
+	AI_Output(other,self,"DIA_Cornelius_DontBelieveYou_15_00");	//I don't believe you.
+	AI_Output(self,other,"DIA_Cornelius_DontBelieveYou_13_01");	//(with fake confidence) So what, what are you going to do about it?
 	Info_ClearChoices(DIA_Cornelius_DontBelieveYou);
-	Info_AddChoice(DIA_Cornelius_DontBelieveYou,"Сколько ты хочешь?",DIA_Cornelius_DontBelieveYou_WhatYouWant);
-	Info_AddChoice(DIA_Cornelius_DontBelieveYou,"Ты ведь очень дорожишь своей жизнью, правда?",DIA_Cornelius_DontBelieveYou_WantSurvive);
+	Info_AddChoice(DIA_Cornelius_DontBelieveYou,"What are you asking?",DIA_Cornelius_DontBelieveYou_WhatYouWant);
+	Info_AddChoice(DIA_Cornelius_DontBelieveYou,"You hold your life dear, don't you?",DIA_Cornelius_DontBelieveYou_WantSurvive);
 	if(other.guild == GIL_KDF)
 	{
-		Info_AddChoice(DIA_Cornelius_DontBelieveYou,"Тебя могли бы заставить говорить в монастыре.",DIA_Cornelius_DontBelieveYou_Monastery);
+		Info_AddChoice(DIA_Cornelius_DontBelieveYou,"They could make you talk in the monastery.",DIA_Cornelius_DontBelieveYou_Monastery);
 	}
 	else if(other.guild == GIL_SLD)
 	{
-		Info_AddChoice(DIA_Cornelius_DontBelieveYou,"Я могу сказать наемникам, где ты живешь.",DIA_Cornelius_DontBelieveYou_KnowYourHome);
+		Info_AddChoice(DIA_Cornelius_DontBelieveYou,"I could tell the mercenaries where you live.",DIA_Cornelius_DontBelieveYou_KnowYourHome);
 	}
 	else if(other.guild == GIL_MIL)
 	{
-		Info_AddChoice(DIA_Cornelius_DontBelieveYou,"За лжесвидетельство тебя посадят в тюрьму - и надолго!",DIA_Cornelius_DontBelieveYou_Perjury);
+		Info_AddChoice(DIA_Cornelius_DontBelieveYou,"Perjury will land you in the slammer - for a long time!",DIA_Cornelius_DontBelieveYou_Perjury);
 	};
 };
 
 func void DIA_Cornelius_DontBelieveYou_WhatYouWant()
 {
-	AI_Output(other,self,"DIA_Cornelius_DontBelieveYou_WhatYouWant_15_00");	//Сколько ты хочешь?
+	AI_Output(other,self,"DIA_Cornelius_DontBelieveYou_WhatYouWant_15_00");	//What is it you want?
 	if(Cornelius_PayForProof == FALSE)
 	{
-		AI_Output(self,other,"DIA_Cornelius_DontBelieveYou_WhatYouWant_13_01");	//(надменно) У тебя не хватит золота, чтобы заплатить мне.
-		AI_Output(other,self,"DIA_Cornelius_DontBelieveYou_WhatYouWant_15_02");	//Сколько?
-		B_LogEntry(TOPIC_RescueBennet,"Корнелиус готов разговаривать со мной за 2000 золотых.");
+		AI_Output(self,other,"DIA_Cornelius_DontBelieveYou_WhatYouWant_13_01");	//(arrogantly) You don't even have enough gold to pay me.
+		AI_Output(other,self,"DIA_Cornelius_DontBelieveYou_WhatYouWant_15_02");	//How much?
+		B_LogEntry(TOPIC_RescueBennet,"Cornelius lied. He was paid to get Bennet into jail. But he won't tell me who bribed him. He's trembling with fear.");
 		Cornelius_PayForProof = TRUE;
 	};
-	AI_Output(self,other,"DIA_Cornelius_DontBelieveYou_WhatYouWant_13_03");	//2000 золотых. Ну... Тогда я, возможно, пересмотрю свою точку зрения.
+	AI_Output(self,other,"DIA_Cornelius_DontBelieveYou_WhatYouWant_13_03");	//2000 gold pieces. Well, that could make me rethink the matter.
 	Info_ClearChoices(DIA_Cornelius_DontBelieveYou);
 };
 
 func void DIA_Cornelius_DontBelieveYou_WantSurvive()
 {
-	AI_Output(other,self,"DIA_Cornelius_DontBelieveYou_WantSurvive_15_00");	//Ты ведь очень дорожишь своей жизнью, правда?
-	AI_Output(self,other,"DIA_Cornelius_DontBelieveYou_WantSurvive_13_01");	//(испуганно) Если ты нападешь на меня, тебя повесят.
-	AI_Output(self,other,"DIA_Cornelius_DontBelieveYou_WantSurvive_13_02");	//У меня очень влиятельные друзья. Так что даже не думай тронуть меня хотя бы пальцем.
-	AI_Output(self,other,"DIA_Cornelius_DontBelieveYou_WantSurvive_13_03");	//А теперь убирайся отсюда! Или я позову стражу!
+	AI_Output(other,self,"DIA_Cornelius_DontBelieveYou_WantSurvive_15_00");	//You hold your life dear, don't you?
+	AI_Output(self,other,"DIA_Cornelius_DontBelieveYou_WantSurvive_13_01");	//(scared) If you attack me, they'll hang you.
+	AI_Output(self,other,"DIA_Cornelius_DontBelieveYou_WantSurvive_13_02");	//I have powerful friends. So don't you dare lay a finger on me.
+	AI_Output(self,other,"DIA_Cornelius_DontBelieveYou_WantSurvive_13_03");	//Now get out of here! Or I'll call the guards!
 	AI_StopProcessInfos(self);
 };
 
 func void DIA_Cornelius_DontBelieveYou_Monastery()
 {
-	AI_Output(other,self,"DIA_Cornelius_DontBelieveYou_Monastery_15_00");	//Тебя могли бы заставить говорить в монастыре.
-	AI_Output(self,other,"DIA_Cornelius_DontBelieveYou_Monastery_13_01");	//(белый как мел) Что ты этим хочешь сказать?
-	AI_Output(other,self,"DIA_Cornelius_DontBelieveYou_Monastery_15_02");	//Ну, у нас есть методы заставить говорить правду. Очень болезненные методы.
-	AI_Output(self,other,"DIA_Cornelius_DontBelieveYou_Monastery_13_03");	//Нет, пожалуйста, не нужно. Я скажу тебе все, что ты хочешь узнать.
+	AI_Output(other,self,"DIA_Cornelius_DontBelieveYou_Monastery_15_00");	//They could make you talk in the monastery.
+	AI_Output(self,other,"DIA_Cornelius_DontBelieveYou_Monastery_13_01");	//(white as chalk) What do you mean by that?
+	AI_Output(other,self,"DIA_Cornelius_DontBelieveYou_Monastery_15_02");	//Well, we have ways to bring out the truth. Painful ways.
+	AI_Output(self,other,"DIA_Cornelius_DontBelieveYou_Monastery_13_03");	//No, please don't. I'll tell you everything you want.
 	Cornelius_TellTruth = TRUE;
 	Info_ClearChoices(DIA_Cornelius_DontBelieveYou);
 };
 
 func void DIA_Cornelius_DontBelieveYou_KnowYourHome()
 {
-	AI_Output(other,self,"DIA_Cornelius_DontBelieveYou_KnowYourHome_15_00");	//Я могу сказать наемникам, где ты живешь.
-	AI_Output(self,other,"DIA_Cornelius_DontBelieveYou_KnowYourHome_13_01");	//(белый как мел) Что ты этим хочешь сказать?
-	AI_Output(other,self,"DIA_Cornelius_DontBelieveYou_KnowYourHome_15_02");	//Ручаюсь, они жаждут познакомиться с тобой. Им очень не нравится эта ситуация.
-	AI_Output(self,other,"DIA_Cornelius_DontBelieveYou_KnowYourHome_13_03");	//Ты не можешь сделать это. Они убьют меня!
-	AI_Output(other,self,"DIA_Cornelius_DontBelieveYou_KnowYourHome_15_04");	//Вполне вероятно.
-	AI_Output(self,other,"DIA_Cornelius_DontBelieveYou_KnowYourHome_13_05");	//Я скажу все, что ты хочешь, только не делай этого.
+	AI_Output(other,self,"DIA_Cornelius_DontBelieveYou_KnowYourHome_15_00");	//I could tell the mercenaries where you live.
+	AI_Output(self,other,"DIA_Cornelius_DontBelieveYou_KnowYourHome_13_01");	//(white as chalk) What is that supposed to mean?
+	AI_Output(other,self,"DIA_Cornelius_DontBelieveYou_KnowYourHome_15_02");	//I bet they're dying to make your acquaintance. They are not very happy at all.
+	AI_Output(self,other,"DIA_Cornelius_DontBelieveYou_KnowYourHome_13_03");	//You can't do that, they would kill me.
+	AI_Output(other,self,"DIA_Cornelius_DontBelieveYou_KnowYourHome_15_04");	//That is very well possible.
+	AI_Output(self,other,"DIA_Cornelius_DontBelieveYou_KnowYourHome_13_05");	//I'll say whatever you want, but you mustn't do that.
 	Cornelius_TellTruth = TRUE;
 	Info_ClearChoices(DIA_Cornelius_DontBelieveYou);
 };
 
 func void DIA_Cornelius_DontBelieveYou_Perjury()
 {
-	AI_Output(other,self,"DIA_Cornelius_DontBelieveYou_Perjury_15_00");	//За лжесвидетельство тебя посадят в тюрьму - и надолго!
-	AI_Output(self,other,"DIA_Cornelius_DontBelieveYou_Perjury_13_01");	//Ты пытаешься угрожать мне? Какой-то жалкий стражник угрожает мне, секретарю губернатора?
-	AI_Output(self,other,"DIA_Cornelius_DontBelieveYou_Perjury_13_02");	//Если ты немедленно не исчезнешь, я позабочусь, чтобы тебя разжаловали.
+	AI_Output(other,self,"DIA_Cornelius_DontBelieveYou_Perjury_15_00");	//Perjury will land you in the slammer - for a long time!
+	AI_Output(self,other,"DIA_Cornelius_DontBelieveYou_Perjury_13_01");	//You're trying to threaten me? A little guardsman is threatening me, the secretary to the governor?
+	AI_Output(self,other,"DIA_Cornelius_DontBelieveYou_Perjury_13_02");	//If you don't get lost right now, I'll see to it that you are demoted.
 	AI_StopProcessInfos(self);
 };
 
@@ -235,7 +235,7 @@ instance DIA_Cornelius_PayCornelius(C_Info)
 	nr = 4;
 	condition = DIA_Cornelius_PayCornelius_Condition;
 	information = DIA_Cornelius_PayCornelius_Info;
-	description = "Вот золото.";
+	description = "Here's the gold.";
 };
 
 
@@ -252,11 +252,11 @@ func int DIA_Cornelius_PayCornelius_Condition()
 
 func void DIA_Cornelius_PayCornelius_Info()
 {
-	AI_Output(other,self,"DIA_Cornelius_PayCornelius_15_00");	//Вот золото.
+	AI_Output(other,self,"DIA_Cornelius_PayCornelius_15_00");	//Here's the gold.
 	B_GiveInvItems(other,self,ItMi_Gold,2000);
-	AI_Output(self,other,"DIA_Cornelius_PayCornelius_13_01");	//Лучше я не буду спрашивать, где ты его взял.
-	AI_Output(self,other,"DIA_Cornelius_PayCornelius_13_02");	//Правда, если честно, меня это совсем не волнует.
-	AI_Output(self,other,"DIA_Cornelius_PayCornelius_13_03");	//Главное, что оно теперь мое.
+	AI_Output(self,other,"DIA_Cornelius_PayCornelius_13_01");	//It's better if I don't ask you where you got that.
+	AI_Output(self,other,"DIA_Cornelius_PayCornelius_13_02");	//To be honest, I don't really care.
+	AI_Output(self,other,"DIA_Cornelius_PayCornelius_13_03");	//But we're in business.
 	Cornelius_TellTruth = TRUE;
 };
 
@@ -268,7 +268,7 @@ instance DIA_Cornelius_RealStory(C_Info)
 	condition = DIA_Cornelius_RealStory_Condition;
 	information = DIA_Cornelius_RealStory_Info;
 	permanent = TRUE;
-	description = "Так что произошло на самом деле?";
+	description = "So what really happened?";
 };
 
 
@@ -282,19 +282,19 @@ func int DIA_Cornelius_RealStory_Condition()
 
 func void DIA_Cornelius_RealStory_Info()
 {
-	AI_Output(other,self,"DIA_Cornelius_RealStory_15_00");	//Так что произошло на самом деле?
-	AI_Output(self,other,"DIA_Cornelius_RealStory_13_01");	//Я не видел, что произошло. Я получил золото за то, что обвиню этого наемника.
-	AI_Output(self,other,"DIA_Cornelius_RealStory_13_02");	//В нынешние времена каждый сам за себя. А мне нужны были деньги.
-	AI_Output(other,self,"DIA_Cornelius_RealStory_15_03");	//Кто заплатил тебе?
-	AI_Output(self,other,"DIA_Cornelius_RealStory_13_04");	//Тебе достаточно того, что я сказал. Он убьет меня, если я проговорюсь.
-	AI_Output(other,self,"DIA_Cornelius_RealStory_15_05");	//Ты готов подтвердить сказанное тобой перед лордом Хагеном?
-	AI_Output(self,other,"DIA_Cornelius_RealStory_13_06");	//Я пока еще не выжил из ума. Я не собираюсь оставаться в городе.
+	AI_Output(other,self,"DIA_Cornelius_RealStory_15_00");	//So what really happened?
+	AI_Output(self,other,"DIA_Cornelius_RealStory_13_01");	//I didn't see what happened. I received some gold for blaming that mercenary.
+	AI_Output(self,other,"DIA_Cornelius_RealStory_13_02");	//In times like these, it's everyone for himself. I needed the money.
+	AI_Output(other,self,"DIA_Cornelius_RealStory_15_03");	//Who paid you?
+	AI_Output(self,other,"DIA_Cornelius_RealStory_13_04");	//That's enough. He'll kill me if I rat him out.
+	AI_Output(other,self,"DIA_Cornelius_RealStory_15_05");	//Are you ready to tell that to Lord Hagen, too?
+	AI_Output(self,other,"DIA_Cornelius_RealStory_13_06");	//I'm not a lunatic. I can't stay in town now.
 	if(Npc_HasItems(self,ItWr_CorneliusTagebuch_MIS))
 	{
-		AI_Output(self,other,"DIA_Cornelius_RealStory_13_07");	//Я дам тебе мой дневник, он послужит достаточным доказательством.
+		AI_Output(self,other,"DIA_Cornelius_RealStory_13_07");	//I'll give you my diary, that should be proof enough.
 		B_GiveInvItems(self,other,ItWr_CorneliusTagebuch_MIS,1);
 	};
-	B_LogEntry(TOPIC_RescueBennet,"Корнелиус солгал. Ему заплатили, чтобы упечь Беннета в тюрьму. Но он не говорит мне, кто подкупил его. Он весь дрожит от страха.");
+	B_LogEntry(TOPIC_RescueBennet,"Cornelius lied. He was paid to get Bennet into jail. But he won't tell me who bribed him. He's trembling with fear.");
 	CorneliusFlee = TRUE;
 	self.aivar[AIV_EnemyOverride] = TRUE;
 	self.guild = GIL_BDT;

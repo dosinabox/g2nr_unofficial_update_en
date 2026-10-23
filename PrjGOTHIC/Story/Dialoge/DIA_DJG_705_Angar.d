@@ -12,11 +12,11 @@ instance DIA_AngarDJG_EXIT(C_Info)
 
 func void B_Angar_HALLO()
 {
-	AI_Output(other,self,"DIA_AngarDJG_HALLO_15_00");	//Я знаю тебя. Ты Кор Ангар. Ты был храмовником в болотном лагере.
-	AI_Output(self,other,"DIA_AngarDJG_HALLO_04_01");	//(смиренно) Зови меня просто Ангаром. Я потерял свой титул. Братства Спящего больше нет.
-	AI_Output(self,other,"DIA_AngarDJG_HALLO_04_02");	//Забавно, но мне кажется, что я тебя тоже знаю. Но я точно не помню откуда.
-	AI_Output(other,self,"DIA_AngarDJG_HALLO_15_03");	//Что с тобой?
-	AI_Output(self,other,"DIA_AngarDJG_HALLO_04_04");	//Ох. Я уже давно не мог нормально спать. Эти постоянные кошмары...
+	AI_Output(other,self,"DIA_AngarDJG_HALLO_15_00");	//Don't I know you? You are Cor Angar. You used to be a templar in the swamp camp.
+	AI_Output(self,other,"DIA_AngarDJG_HALLO_04_01");	//(resigned) Call me Angar. I have set aside my title. The Brotherhood of the Sleeper has disbanded.
+	AI_Output(self,other,"DIA_AngarDJG_HALLO_04_02");	//Curious, but you seem somehow familiar to me. Yet, I cannot quite recall you.
+	AI_Output(other,self,"DIA_AngarDJG_HALLO_15_03");	//What's the matter with you?
+	AI_Output(self,other,"DIA_AngarDJG_HALLO_04_04");	//(dismissively) Oh. I haven't been able to sleep properly for some time. These constant nightmares.
 };
 
 instance DIA_AngarDJG_HALLO(C_Info)
@@ -25,7 +25,7 @@ instance DIA_AngarDJG_HALLO(C_Info)
 	nr = 5;
 	condition = DIA_AngarDJG_HALLO_Condition;
 	information = DIA_AngarDJG_HALLO_Info;
-	description = "Я знаю тебя. Ты Кор Ангар. Ты был храмовником в болотном лагере.";
+	description = "Don't I know you?";
 };
 
 
@@ -37,16 +37,16 @@ func int DIA_AngarDJG_HALLO_Condition()
 func void DIA_AngarDJG_HALLO_Info()
 {
 	B_Angar_HALLO();
-	B_LogEntry(TOPIC_Dragonhunter,"Я нашел Ангара в Долине Рудников.");
+	B_LogEntry(TOPIC_Dragonhunter,"I met Angar again, he's still stuck in the Valley of Mines.");
 };
 
 func void B_SCTellsAngarAboutMadPsi()
 {
 	if(Angar_KnowsMadPsi == FALSE)
 	{
-		AI_Output(other,self,"DIA_Angar_B_SCTellsAngarAboutMadPsi_15_00");	//Братство Спящего было порабощено Злом.
-		AI_Output(other,self,"DIA_Angar_B_SCTellsAngarAboutMadPsi_15_01");	//Твои бывшие друзья из болотного лагеря наводнили землю, одевшись в черные рясы, и атакуют все, что движется.
-		AI_Output(self,other,"DIA_Angar_B_SCTellsAngarAboutMadPsi_04_02");	//О чем ты говоришь?
+		AI_Output(other,self,"DIA_Angar_B_SCTellsAngarAboutMadPsi_15_00");	//The Brotherhood of the Sleeper has been enslaved by evil.
+		AI_Output(other,self,"DIA_Angar_B_SCTellsAngarAboutMadPsi_15_01");	//Your former friends from the swamp camp roam the land wearing black robes and feeling really irritated by anything that moves.
+		AI_Output(self,other,"DIA_Angar_B_SCTellsAngarAboutMadPsi_04_02");	//What are you talking about?
 	};
 };
 
@@ -54,8 +54,8 @@ func void B_SCTellsAngarAboutMadPsi2()
 {
 	if(Angar_KnowsMadPsi == FALSE)
 	{
-		AI_Output(other,self,"DIA_Angar_B_SCTellsAngarAboutMadPsi2_15_00");	//Теперь они служат врагу и стали бездушными воинами Зла.
-		AI_Output(self,other,"DIA_Angar_B_SCTellsAngarAboutMadPsi2_04_01");	//Боги всевышние! И почему я был так слеп! Со мной никогда больше такого не повторится, клянусь.
+		AI_Output(other,self,"DIA_Angar_B_SCTellsAngarAboutMadPsi2_15_00");	//They serve the enemy now and are nothing but soulless warriors of evil.
+		AI_Output(self,other,"DIA_Angar_B_SCTellsAngarAboutMadPsi2_04_01");	//By all the gods. Would that I had not allowed myself to be blinded so. That will never happen to me again, that I swear.
 		B_GivePlayerXP(XP_Angar_KnowsMadPsi);
 		Angar_KnowsMadPsi = TRUE;
 	};
@@ -65,10 +65,10 @@ func void B_AngarTellsAboutAmulett()
 {
 	if(SC_KnowsAngarsAmulett == FALSE)
 	{
-		AI_Output(self,other,"DIA_Angar_WIEKOMMSTDUHIERHER_04_03");	//И что еще хуже, я также потерял амулет, который был со мной многие годы. Я сойду с ума, если не найду его.
+		AI_Output(self,other,"DIA_Angar_WIEKOMMSTDUHIERHER_04_03");	//To make matters worse, I have also lost the amulet which I have had for years. I shall go mad if I do not find it again.
 		Log_CreateTopic(TOPIC_AngarsAmulett,LOG_MISSION);
 		Log_SetTopicStatus(TOPIC_AngarsAmulett,LOG_RUNNING);
-		B_LogEntry(TOPIC_AngarsAmulett,"Ангар потерял свой амулет и теперь в отчаянии пытается найти его.");
+		B_LogEntry(TOPIC_AngarsAmulett,"The amulet is near a rock tomb in the south of the Valley of Mines.");
 		SC_KnowsAngarsAmulett = TRUE;
 	};
 };
@@ -79,7 +79,7 @@ instance DIA_Angar_WIEKOMMSTDUHIERHER(C_Info)
 	nr = 6;
 	condition = DIA_Angar_WIEKOMMSTDUHIERHER_Condition;
 	information = DIA_Angar_WIEKOMMSTDUHIERHER_Info;
-	description = "Как ты оказался здесь?";
+	description = "How did you get here?";
 };
 
 
@@ -93,47 +93,47 @@ func int DIA_Angar_WIEKOMMSTDUHIERHER_Condition()
 
 func void DIA_Angar_WIEKOMMSTDUHIERHER_Info()
 {
-	AI_Output(other,self,"DIA_Angar_WIEKOMMSTDUHIERHER_15_00");	//Как ты оказался здесь?
-	AI_Output(self,other,"DIA_Angar_WIEKOMMSTDUHIERHER_04_01");	//После обрушения магического барьера я спрятался в горах. Затем пришло время что-то делать.
-	AI_Output(self,other,"DIA_Angar_WIEKOMMSTDUHIERHER_04_02");	//Я бесцельно брел четыре дня, пока неожиданно не очнулся в замке. Не спрашивай меня, что произошло, я не знаю.
+	AI_Output(other,self,"DIA_Angar_WIEKOMMSTDUHIERHER_15_00");	//How did you get here?
+	AI_Output(self,other,"DIA_Angar_WIEKOMMSTDUHIERHER_04_01");	//After the collapse of the magic barrier, I hid myself in the mountains. It became time for me to do something.
+	AI_Output(self,other,"DIA_Angar_WIEKOMMSTDUHIERHER_04_02");	//I strayed about for days, until I suddenly awoke in the castle. Do not ask me what happened. I don't know.
 	B_AngarTellsAboutAmulett();
 	Info_AddChoice(DIA_Angar_WIEKOMMSTDUHIERHER,Dialog_Back,DIA_Angar_WIEKOMMSTDUHIERHER_gehen);
-	Info_AddChoice(DIA_Angar_WIEKOMMSTDUHIERHER,"А где именно ты потерял свой амулет?",DIA_Angar_WIEKOMMSTDUHIERHER_amulett);
+	Info_AddChoice(DIA_Angar_WIEKOMMSTDUHIERHER,"Where exactly did you lose your amulet?",DIA_Angar_WIEKOMMSTDUHIERHER_amulett);
 	if(SC_KnowsMadPsi == TRUE)
 	{
-		Info_AddChoice(DIA_Angar_WIEKOMMSTDUHIERHER,"Братство Спящего было порабощено Злом.",DIA_Angar_WIEKOMMSTDUHIERHER_andere);
+		Info_AddChoice(DIA_Angar_WIEKOMMSTDUHIERHER,"What happened to the others from the swamp camp?",DIA_Angar_WIEKOMMSTDUHIERHER_andere);
 	}
 	else
 	{
-		Info_AddChoice(DIA_Angar_WIEKOMMSTDUHIERHER,"А что произошло с другими из болотного лагеря?",DIA_Angar_WIEKOMMSTDUHIERHER_andere);
+		Info_AddChoice(DIA_Angar_WIEKOMMSTDUHIERHER,"What happened to the others from the swamp camp?",DIA_Angar_WIEKOMMSTDUHIERHER_andere);
 	};
 	if(DJG_Angar_SentToStones == FALSE)
 	{
-		Info_AddChoice(DIA_Angar_WIEKOMMSTDUHIERHER,"А что ты будешь делать дальше?",DIA_Angar_WIEKOMMSTDUHIERHER_nun);
+		Info_AddChoice(DIA_Angar_WIEKOMMSTDUHIERHER,"What will you do next?",DIA_Angar_WIEKOMMSTDUHIERHER_nun);
 	};
 };
 
 func void DIA_Angar_WIEKOMMSTDUHIERHER_amulett()
 {
-	AI_Output(other,self,"DIA_Angar_WIEKOMMSTDUHIERHER_amulett_15_00");	//А где именно ты потерял свой амулет?
+	AI_Output(other,self,"DIA_Angar_WIEKOMMSTDUHIERHER_amulett_15_00");	//Where exactly did you lose your amulet?
 	if((DJG_Angar_SentToStones == FALSE) || (CurrentLevel != OLDWORLD_ZEN))
 	{
-		AI_Output(self,other,"DIA_Angar_WIEKOMMSTDUHIERHER_amulett_04_01");	//Где-то на юге, вскоре после того, как я очнулся в замке.
+		AI_Output(self,other,"DIA_Angar_WIEKOMMSTDUHIERHER_amulett_04_01");	//Somewhere in the south, shortly before I awoke here in the castle.
 		if(CurrentLevel == OLDWORLD_ZEN)
 		{
-			B_LogEntry(TOPIC_AngarsAmulett,"Этот амулет должен быть где-то на юге. Ангар собирается отправиться на его поиски.");
+			B_LogEntry(TOPIC_AngarsAmulett,"The amulet is near a rock tomb in the south of the Valley of Mines.");
 		}
 		else
 		{
-			B_LogEntry(TOPIC_AngarsAmulett,"Этот амулет должен быть где-то на юге Долины Рудников.");
+			B_LogEntry(TOPIC_AngarsAmulett,"The amulet is near a rock tomb in the south of the Valley of Mines.");
 		};
 	}
 	else
 	{
-		AI_Output(self,other,"DIA_Angar_WIEKOMMSTDUHIERHER_amulett_04_02");	//Он должен быть где-то там.
-		B_LogEntry(TOPIC_AngarsAmulett,"Амулет находится около склепа на юге Долины Рудников.");
+		AI_Output(self,other,"DIA_Angar_WIEKOMMSTDUHIERHER_amulett_04_02");	//It must be here somewhere.
+		B_LogEntry(TOPIC_AngarsAmulett,"The amulet is near a rock tomb in the south of the Valley of Mines.");
 	};
-	AI_Output(self,other,"DIA_Angar_WIEKOMMSTDUHIERHER_amulett_04_03");	//Я подозреваю, что он был украден. Мне крайне необходимо вернуть его себе.
+	AI_Output(self,other,"DIA_Angar_WIEKOMMSTDUHIERHER_amulett_04_03");	//I suspect it was stolen. I absolutely must have it back.
 };
 
 func void DIA_Angar_WIEKOMMSTDUHIERHER_andere()
@@ -144,12 +144,12 @@ func void DIA_Angar_WIEKOMMSTDUHIERHER_andere()
 	}
 	else
 	{
-		AI_Output(other,self,"DIA_Angar_WIEKOMMSTDUHIERHER_andere_15_00");	//А что произошло с другими из болотного лагеря?
+		AI_Output(other,self,"DIA_Angar_WIEKOMMSTDUHIERHER_andere_15_00");	//What happened to the others from the swamp camp?
 	};
-	AI_Output(self,other,"DIA_Angar_WIEKOMMSTDUHIERHER_andere_04_01");	//Последнее, что я помню - это обрушение Барьера, сопровождавшееся душераздирающим воплем.
-	AI_Output(self,other,"DIA_Angar_WIEKOMMSTDUHIERHER_andere_04_02");	//Нас охватил панический страх. Мы упали на землю, корчась от боли. Этот голос, он... становился все громче.
-	AI_Output(self,other,"DIA_Angar_WIEKOMMSTDUHIERHER_andere_04_03");	//И затем вдруг все кончилось, все побежали как безумные и исчезли в ночи, вопя истошными голосами.
-	AI_Output(self,other,"DIA_Angar_WIEKOMMSTDUHIERHER_andere_04_04");	//И больше я их не видел.
+	AI_Output(self,other,"DIA_Angar_WIEKOMMSTDUHIERHER_andere_04_01");	//The last thing I remember is that the Barrier collapsed, accompanied by a nerve-shattering scream.
+	AI_Output(self,other,"DIA_Angar_WIEKOMMSTDUHIERHER_andere_04_02");	//Stricken with panicked fear, we fell to the ground, writhing in pain. That voice. It grew ever louder.
+	AI_Output(self,other,"DIA_Angar_WIEKOMMSTDUHIERHER_andere_04_03");	//And then when it was over, they all ran mad and disappeared into the bleak night, screaming loudly.
+	AI_Output(self,other,"DIA_Angar_WIEKOMMSTDUHIERHER_andere_04_04");	//I have not seen them again.
 	if(SC_KnowsMadPsi == TRUE)
 	{
 		B_SCTellsAngarAboutMadPsi2();
@@ -158,11 +158,11 @@ func void DIA_Angar_WIEKOMMSTDUHIERHER_andere()
 
 func void DIA_Angar_WIEKOMMSTDUHIERHER_nun()
 {
-	AI_Output(other,self,"DIA_Angar_WIEKOMMSTDUHIERHER_nun_15_00");	//А что ты будешь делать дальше?
-	AI_Output(self,other,"DIA_Angar_WIEKOMMSTDUHIERHER_nun_04_01");	//Я сначала немного отдохну, а затем продолжу поиски моего амулета.
-	AI_Output(self,other,"DIA_Angar_WIEKOMMSTDUHIERHER_nun_04_02");	//Я слышал что-то о драконах.
-	AI_Output(self,other,"DIA_Angar_WIEKOMMSTDUHIERHER_nun_04_03");	//Также говорят, что в Долину Рудников пришло много воинов - охотиться на них.
-	AI_Output(self,other,"DIA_Angar_WIEKOMMSTDUHIERHER_nun_04_04");	//Я думаю присоединиться к ним.
+	AI_Output(other,self,"DIA_Angar_WIEKOMMSTDUHIERHER_nun_15_00");	//What will you do next?
+	AI_Output(self,other,"DIA_Angar_WIEKOMMSTDUHIERHER_nun_04_01");	//I shall rest a while first, so that I may take up the search for my lost amulet.
+	AI_Output(self,other,"DIA_Angar_WIEKOMMSTDUHIERHER_nun_04_02");	//I have heard something of dragons.
+	AI_Output(self,other,"DIA_Angar_WIEKOMMSTDUHIERHER_nun_04_03");	//It is also being said that many warriors have come to the Valley of Mines to hunt them.
+	AI_Output(self,other,"DIA_Angar_WIEKOMMSTDUHIERHER_nun_04_04");	//I am thinking of joining them.
 	Angar_willDJGwerden = TRUE;
 };
 
@@ -178,7 +178,7 @@ instance DIA_Angar_SCTellsAngarAboutMadPsi2(C_Info)
 	nr = 7;
 	condition = DIA_Angar_SCTellsAngarAboutMadPsi2_Condition;
 	information = DIA_Angar_SCTellsAngarAboutMadPsi2_Info;
-	description = "Братство Спящего было порабощено Злом.";
+	description = "The Brotherhood of the Sleeper has been enslaved by evil.";
 };
 
 
@@ -199,8 +199,8 @@ func void DIA_Angar_SCTellsAngarAboutMadPsi2_Info()
 
 func void B_AngarsAmulettAbgeben()
 {
-	AI_Output(other,self,"DIA_Angar_FOUNDAMULETT_15_00");	//Я нашел твой амулет.
-	AI_Output(self,other,"DIA_Angar_FOUNDAMULETT_04_01");	//Спасибо. Я уж думал, что больше никогда не увижу его.
+	AI_Output(other,self,"DIA_Angar_FOUNDAMULETT_15_00");	//I found your amulet.
+	AI_Output(self,other,"DIA_Angar_FOUNDAMULETT_04_01");	//Thank you. I thought I would never see it again.
 	B_GiveInvItems(other,self,ItAm_Mana_Angar_MIS,1);
 	DJG_AngarGotAmulett = TRUE;
 	B_GivePlayerXP(XP_AngarDJGUndeadMage);
@@ -212,7 +212,7 @@ instance DIA_Angar_FOUNDAMULETT(C_Info)
 	nr = 7;
 	condition = DIA_Angar_FOUNDAMULETT_Condition;
 	information = DIA_Angar_FOUNDAMULETT_Info;
-	description = "Я нашел твой амулет.";
+	description = "I found your amulet.";
 };
 
 
@@ -230,22 +230,22 @@ func int DIA_Angar_FOUNDAMULETT_Condition()
 func void DIA_Angar_FOUNDAMULETT_Info()
 {
 	B_AngarsAmulettAbgeben();
-	Info_AddChoice(DIA_Angar_FOUNDAMULETT,"А чем он такой особенный?",DIA_Angar_FOUNDAMULETT_besonders);
-	Info_AddChoice(DIA_Angar_FOUNDAMULETT,"Что ты планируешь делать теперь?",DIA_Angar_FOUNDAMULETT_nun);
+	Info_AddChoice(DIA_Angar_FOUNDAMULETT,"What makes it so special for you?",DIA_Angar_FOUNDAMULETT_besonders);
+	Info_AddChoice(DIA_Angar_FOUNDAMULETT,"What are you planning to do now?",DIA_Angar_FOUNDAMULETT_nun);
 };
 
 func void DIA_Angar_FOUNDAMULETT_besonders()
 {
-	AI_Output(other,self,"DIA_Angar_FOUNDAMULETT_besonders_15_00");	//А чем он такой особенный?
-	AI_Output(self,other,"DIA_Angar_FOUNDAMULETT_besonders_04_01");	//Это подарок.
-	AI_Output(other,self,"DIA_Angar_FOUNDAMULETT_besonders_15_02");	//Понимаю.
+	AI_Output(other,self,"DIA_Angar_FOUNDAMULETT_besonders_15_00");	//What makes it so special for you?
+	AI_Output(self,other,"DIA_Angar_FOUNDAMULETT_besonders_04_01");	//It was a gift.
+	AI_Output(other,self,"DIA_Angar_FOUNDAMULETT_besonders_15_02");	//I see.
 };
 
 func void DIA_Angar_FOUNDAMULETT_nun()
 {
-	AI_Output(other,self,"DIA_Angar_FOUNDAMULETT_nun_15_00");	//Что ты планируешь делать теперь?
-	AI_Output(self,other,"DIA_Angar_FOUNDAMULETT_nun_04_01");	//Выбираться из этой проклятой долины.
-	AI_Output(self,other,"DIA_Angar_FOUNDAMULETT_nun_04_02");	//Может быть, мы еще встретимся. Прощай.
+	AI_Output(other,self,"DIA_Angar_FOUNDAMULETT_nun_15_00");	//What are you planning to do now?
+	AI_Output(self,other,"DIA_Angar_FOUNDAMULETT_nun_04_01");	//Get out of this accursed valley.
+	AI_Output(self,other,"DIA_Angar_FOUNDAMULETT_nun_04_02");	//Perhaps we shall meet again. Farewell.
 	AI_StopProcessInfos(self);
 	if(Npc_GetDistToWP(self,"OC_TO_MAGE") >= 1000)
 	{
@@ -260,7 +260,7 @@ instance DIA_Angar_DJG_ANWERBEN(C_Info)
 	nr = 8;
 	condition = DIA_Angar_DJG_ANWERBEN_Condition;
 	information = DIA_Angar_DJG_ANWERBEN_Info;
-	description = "Может быть, я смогу помочь тебе найти амулет?";
+	description = "Maybe I can help you find your amulet.";
 };
 
 
@@ -277,43 +277,43 @@ func int DIA_Angar_DJG_ANWERBEN_Condition()
 
 func void DIA_Angar_DJG_ANWERBEN_Info()
 {
-	AI_Output(other,self,"DIA_Angar_DJG_ANWERBEN_15_00");	//Может быть, я смогу помочь тебе найти амулет?
-	AI_Output(self,other,"DIA_Angar_DJG_ANWERBEN_04_01");	//Почему бы и нет. Помощь никогда не помешает.
+	AI_Output(other,self,"DIA_Angar_DJG_ANWERBEN_15_00");	//Maybe I can help you find your amulet.
+	AI_Output(self,other,"DIA_Angar_DJG_ANWERBEN_04_01");	//Why not. Some help cannot hurt.
 	if(DJG_Angar_SentToStones == FALSE)
 	{
 		Info_AddChoice(DIA_Angar_DJG_ANWERBEN,Dialog_Ende_v2,DIA_Angar_DJG_ANWERBEN_gehen);
-		Info_AddChoice(DIA_Angar_DJG_ANWERBEN,"Где ты собираешься искать?",DIA_Angar_DJG_ANWERBEN_wo);
-		Info_AddChoice(DIA_Angar_DJG_ANWERBEN,"Когда ты отправляешься в путь?",DIA_Angar_DJG_ANWERBEN_wann);
+		Info_AddChoice(DIA_Angar_DJG_ANWERBEN,"Where do you want to look?",DIA_Angar_DJG_ANWERBEN_wo);
+		Info_AddChoice(DIA_Angar_DJG_ANWERBEN,"When will you go?",DIA_Angar_DJG_ANWERBEN_wann);
 	};
 	if(Angar_willDJGwerden == TRUE)
 	{
-		Info_AddChoice(DIA_Angar_DJG_ANWERBEN,"Что насчет охотников на драконов?",DIA_Angar_DJG_ANWERBEN_DJG);
+		Info_AddChoice(DIA_Angar_DJG_ANWERBEN,"What about the dragon hunters?",DIA_Angar_DJG_ANWERBEN_DJG);
 	};
 };
 
 func void DIA_Angar_DJG_ANWERBEN_DJG()
 {
-	AI_Output(other,self,"DIA_Angar_DJG_ANWERBEN_DJG_15_00");	//Что насчет охотников на драконов?
-	AI_Output(self,other,"DIA_Angar_DJG_ANWERBEN_DJG_04_01");	//Я поговорю с ними позже. Может, им пригодится хороший воин.
+	AI_Output(other,self,"DIA_Angar_DJG_ANWERBEN_DJG_15_00");	//What about the dragon hunters?
+	AI_Output(self,other,"DIA_Angar_DJG_ANWERBEN_DJG_04_01");	//I will speak with them later. Maybe they can use a strong arm.
 };
 
 func void DIA_Angar_DJG_ANWERBEN_wann()
 {
-	AI_Output(other,self,"DIA_Angar_DJG_ANWERBEN_wann_15_00");	//Когда ты отправляешься в путь?
-	AI_Output(self,other,"DIA_Angar_DJG_ANWERBEN_wann_04_01");	//Чем быстрее, тем лучше.
+	AI_Output(other,self,"DIA_Angar_DJG_ANWERBEN_wann_15_00");	//When will you go?
+	AI_Output(self,other,"DIA_Angar_DJG_ANWERBEN_wann_04_01");	//As soon as I feel better.
 };
 
 func void DIA_Angar_DJG_ANWERBEN_wo()
 {
-	AI_Output(other,self,"DIA_Angar_DJG_ANWERBEN_wo_15_00");	//Где ты собираешься искать?
-	AI_Output(self,other,"DIA_Angar_DJG_ANWERBEN_wo_04_01");	//Я пойду на юг, туда, где я его потерял.
-	AI_Output(self,other,"DIA_Angar_DJG_ANWERBEN_wo_04_02");	//Там есть склеп в пещере, окруженной кучей валунов.
+	AI_Output(other,self,"DIA_Angar_DJG_ANWERBEN_wo_15_00");	//Where do you want to look?
+	AI_Output(self,other,"DIA_Angar_DJG_ANWERBEN_wo_04_01");	//I shall go to the south, where I was last.
+	AI_Output(self,other,"DIA_Angar_DJG_ANWERBEN_wo_04_02");	//There is a cave tomb there, surrounded by many boulders.
 };
 
 func void DIA_Angar_DJG_ANWERBEN_gehen()
 {
-	AI_Output(other,self,"DIA_Angar_DJG_ANWERBEN_gehen_15_00");	//Мне нужно идти.
-	AI_Output(self,other,"DIA_Angar_DJG_ANWERBEN_gehen_04_01");	//Будь осторожен!
+	AI_Output(other,self,"DIA_Angar_DJG_ANWERBEN_gehen_15_00");	//I've got to go.
+	AI_Output(self,other,"DIA_Angar_DJG_ANWERBEN_gehen_04_01");	//Watch your back.
 	AI_StopProcessInfos(self);
 };
 
@@ -324,7 +324,7 @@ instance DIA_AngarDJG_WASMACHSTDU(C_Info)
 	nr = 9;
 	condition = DIA_AngarDJG_WASMACHSTDU_Condition;
 	information = DIA_AngarDJG_WASMACHSTDU_Info;
-	description = "Что-то не так?";
+	description = "Is something wrong?";
 };
 
 
@@ -341,23 +341,23 @@ func int DIA_AngarDJG_WASMACHSTDU_Condition()
 
 func void DIA_AngarDJG_WASMACHSTDU_Info()
 {
-	AI_Output(other,self,"DIA_AngarDJG_WASMACHSTDU_15_00");	//Что-то не так?
-	AI_Output(self,other,"DIA_AngarDJG_WASMACHSTDU_04_01");	//Ты слышишь это? В жизни никогда не слышал такого ужасного шума!
-	AI_Output(other,self,"DIA_AngarDJG_WASMACHSTDU_15_02");	//Что ты имеешь в виду? Я ничего не слышу!
-	AI_Output(self,other,"DIA_AngarDJG_WASMACHSTDU_04_03");	//Все здесь пропитано смертью и разрушениями. Грязные твари охраняют вход в склеп перед нами.
-	AI_Output(self,other,"DIA_AngarDJG_WASMACHSTDU_04_04");	//Там затаилась какая-то мерзость, она посылает своих прихвостней на поверхность этого мира.
-	AI_Output(self,other,"DIA_AngarDJG_WASMACHSTDU_04_05");	//Я почти уверен, что мой амулет был потерян где-то здесь.
+	AI_Output(other,self,"DIA_AngarDJG_WASMACHSTDU_15_00");	//Is something wrong?
+	AI_Output(self,other,"DIA_AngarDJG_WASMACHSTDU_04_01");	//Do you hear that? Never in my life have I heard such a dreadful noise!
+	AI_Output(other,self,"DIA_AngarDJG_WASMACHSTDU_15_02");	//What do you mean? I don't hear a thing!
+	AI_Output(self,other,"DIA_AngarDJG_WASMACHSTDU_04_03");	//The whole area here stinks of death and destruction. The putrid creatures guard the rocky entrance to the crypt in front of us.
+	AI_Output(self,other,"DIA_AngarDJG_WASMACHSTDU_04_04");	//Something ghastly is concealing itself in there and sending its henchmen to the surface of this world.
+	AI_Output(self,other,"DIA_AngarDJG_WASMACHSTDU_04_05");	//I am almost certain that my amulet was lost somewhere here.
 	if(Angar_willDJGwerden == TRUE)
 	{
-		Info_AddChoice(DIA_AngarDJG_WASMACHSTDU,"Ты говорил с охотниками на драконов?",DIA_AngarDJG_WASMACHSTDU_DJG);
+		Info_AddChoice(DIA_AngarDJG_WASMACHSTDU,"Have you talked to the dragon hunters?",DIA_AngarDJG_WASMACHSTDU_DJG);
 	};
 };
 
 func void DIA_AngarDJG_WASMACHSTDU_DJG()
 {
-	AI_Output(other,self,"DIA_AngarDJG_WASMACHSTDU_DJG_15_00");	//Ты говорил с охотниками на драконов?
-	AI_Output(self,other,"DIA_AngarDJG_WASMACHSTDU_DJG_04_01");	//Да. Но я ожидал, что это будет братство, подобное тому, что было у нас в болотном лагере.
-	AI_Output(self,other,"DIA_AngarDJG_WASMACHSTDU_DJG_04_02");	//А эти парни - просто дикая пестрая толпа идиотов. Мне нечего с ними делать.
+	AI_Output(other,self,"DIA_AngarDJG_WASMACHSTDU_DJG_15_00");	//Have you talked to the dragon hunters?
+	AI_Output(self,other,"DIA_AngarDJG_WASMACHSTDU_DJG_04_01");	//Yes. But I had expected a fellowship like the one we had in the Swamp Camp.
+	AI_Output(self,other,"DIA_AngarDJG_WASMACHSTDU_DJG_04_02");	//The boys are nothing but a wild, motley collection of idiots. It's nothing for me.
 };
 
 
@@ -367,7 +367,7 @@ instance DIA_AngarDJG_WHATSINTHERE(C_Info)
 	nr = 10;
 	condition = DIA_AngarDJG_WHATSINTHERE_Condition;
 	information = DIA_AngarDJG_WHATSINTHERE_Info;
-	description = "Что скрывается в этой пещере в скалах?";
+	description = "What's hiding in the cave in the rocks?";
 };
 
 
@@ -381,14 +381,14 @@ func int DIA_AngarDJG_WHATSINTHERE_Condition()
 
 func void DIA_AngarDJG_WHATSINTHERE_Info()
 {
-	AI_Output(other,self,"DIA_AngarDJG_WHATSINTHERE_15_00");	//Что скрывается в этой пещере в скалах?
-	AI_Output(self,other,"DIA_AngarDJG_WHATSINTHERE_04_01");	//Что-то, что не позволяет мне приблизиться к входу!
+	AI_Output(other,self,"DIA_AngarDJG_WHATSINTHERE_15_00");	//What's hiding in the cave in the rocks?
+	AI_Output(self,other,"DIA_AngarDJG_WHATSINTHERE_04_01");	//Something will not let me get close to the entrance!
 	if(!Npc_IsDead(Shadowbeast_Skeleton_Angar) || !Npc_IsDead(SkeletonMage_Angar))
 	{
-		AI_Output(self,other,"DIA_AngarDJG_WHATSINTHERE_04_02");	//Его охраняет магическое существо. Я видел его ночью, он тут рыскал. Отвратительное создание.
-		AI_Output(self,other,"DIA_AngarDJG_WHATSINTHERE_04_03");	//Он шнырял между деревьями, и у меня было впечатление, что он высасывает всю жизнь вокруг и впитывает ее, как губка.
+		AI_Output(self,other,"DIA_AngarDJG_WHATSINTHERE_04_02");	//It is guarded by a magical creature. I have seen it at night, searching the area. A disgusting thing.
+		AI_Output(self,other,"DIA_AngarDJG_WHATSINTHERE_04_03");	//It glides back and forth between the trees, and you get the impression that it sucks up all life in its surroundings like a sponge.
 	};
-	B_LogEntry(TOPIC_Dragonhunter,"В поисках своего амулета Ангар намеревался спуститься в какой-то жуткий склеп, но слишком напуган для этого.");
+	B_LogEntry(TOPIC_Dragonhunter,"I met Angar again, he's still stuck in the Valley of Mines.");
 };
 
 
@@ -398,7 +398,7 @@ instance DIA_AngarDJG_WANTTOGOINTHERE(C_Info)
 	nr = 11;
 	condition = DIA_AngarDJG_WANTTOGOINTHERE_Condition;
 	information = DIA_AngarDJG_WANTTOGOINTHERE_Info;
-	description = "Пойдем вместе.";
+	description = "Let's go together.";
 };
 
 
@@ -412,8 +412,8 @@ func int DIA_AngarDJG_WANTTOGOINTHERE_Condition()
 
 func void DIA_AngarDJG_WANTTOGOINTHERE_Info()
 {
-	AI_Output(other,self,"DIA_AngarDJG_WANTTOGOINTHERE_15_00");	//Пойдем вместе.
-	AI_Output(self,other,"DIA_AngarDJG_WANTTOGOINTHERE_04_01");	//Я попробую. Но нужно быть осторожными.
+	AI_Output(other,self,"DIA_AngarDJG_WANTTOGOINTHERE_15_00");	//Let's go together.
+	AI_Output(self,other,"DIA_AngarDJG_WANTTOGOINTHERE_04_01");	//I shall try it. But be careful.
 	self.aivar[AIV_PARTYMEMBER] = TRUE;
 	AI_StopProcessInfos(self);
 	if(Npc_IsDead(SkeletonMage_Angar))
@@ -454,7 +454,7 @@ func int DIA_AngarDJG_UndeadMageDead_Condition()
 
 func void DIA_AngarDJG_UndeadMageDead_Info()
 {
-	AI_Output(self,other,"DIA_AngarDJG_UndeadMageDead_04_00");	//(тяжело дышит) Здесь только смерть и разрушение. Я должен уходить отсюда.
+	AI_Output(self,other,"DIA_AngarDJG_UndeadMageDead_04_00");	//(bellows) Only death and destruction. I must get out of here.
 	self.aivar[AIV_PARTYMEMBER] = FALSE;
 	AI_StopProcessInfos(self);
 	Npc_ExchangeRoutine(self,"RUNTOENTRANCE");
@@ -487,7 +487,7 @@ func int DIA_AngarDJG_UNDEADMAGECOMES_Condition()
 
 func void DIA_AngarDJG_UNDEADMAGECOMES_Info()
 {
-	AI_Output(self,other,"DIA_AngarDJG_UNDEADMAGECOMES_04_00");	//(шепчет) Вот, опять! Ты слышишь это?
+	AI_Output(self,other,"DIA_AngarDJG_UNDEADMAGECOMES_04_00");	//(whispers) There it is! Do you hear that?
 	AI_StopProcessInfos(self);
 	Npc_ExchangeRoutine(self,"GOTOSTONEHENDGEENTRANCE");
 };
@@ -499,7 +499,7 @@ instance DIA_Angar_WASISTLOS(C_Info)
 	nr = 14;
 	condition = DIA_Angar_WASISTLOS_Condition;
 	information = DIA_Angar_WASISTLOS_Info;
-	description = "В чем дело?";
+	description = "What's the matter?";
 };
 
 
@@ -519,20 +519,20 @@ func int DIA_Angar_WASISTLOS_Condition()
 
 func void DIA_Angar_WASISTLOS_Info()
 {
-	AI_Output(other,self,"DIA_Angar_WASISTLOS_15_00");	//В чем дело?
-	AI_Output(self,other,"DIA_Angar_WASISTLOS_04_01");	//Я не могу идти дальше с тобой.
-	AI_Output(self,other,"DIA_Angar_WASISTLOS_04_02");	//Что-то подсказывает мне, что мне не выбраться отсюда живым.
-	AI_Output(self,other,"DIA_Angar_WASISTLOS_04_03");	//Я не могу объяснить это, но...
+	AI_Output(other,self,"DIA_Angar_WASISTLOS_15_00");	//What's the matter?
+	AI_Output(self,other,"DIA_Angar_WASISTLOS_04_01");	//I cannot go farther with you.
+	AI_Output(self,other,"DIA_Angar_WASISTLOS_04_02");	//Something tells me that I will never get out of here alive.
+	AI_Output(self,other,"DIA_Angar_WASISTLOS_04_03");	//I can't explain it, but ...
 	AI_PlayAni(self,"T_SEARCH");
 	if(Angar_KnowsMadPsi == TRUE)
 	{
-		AI_Output(self,other,"DIA_Angar_WASISTLOS_04_04");	//Я должен уходить из этой проклятой земли как можно быстрее, иначе меня ждет та же судьба, что и моих братьев.
+		AI_Output(self,other,"DIA_Angar_WASISTLOS_04_04");	//I have to get out of this accursed land as quickly as possible, otherwise I'm going to suffer the same fate as my brethren.
 	}
 	else
 	{
-		AI_Output(self,other,"DIA_Angar_WASISTLOS_04_05");	//Каждый раз, когда я вижу одного из этих... отродий ада, у меня появляется чувство, что я сражаюсь против своих.
+		AI_Output(self,other,"DIA_Angar_WASISTLOS_04_05");	//Every time I face one of these... hellspawn, I have the feeling that I am fighting my own people.
 	};
-	B_LogEntry(TOPIC_Dragonhunter,"Ангар только что ушел. Из-за всей этой нежити у него появилось чувство, что он сражается против своих же людей.");
+	B_LogEntry(TOPIC_Dragonhunter,"I met Angar again, he's still stuck in the Valley of Mines.");
 	self.aivar[AIV_PARTYMEMBER] = FALSE;
 	AI_StopProcessInfos(self);
 	Npc_ExchangeRoutine(self,"LEAVINGOW");
@@ -545,7 +545,7 @@ instance DIA_Angar_WHYAREYOUHERE(C_Info)
 	nr = 15;
 	condition = DIA_Angar_WHYAREYOUHERE_Condition;
 	information = DIA_Angar_WHYAREYOUHERE_Info;
-	description = "Ангар? Что ты делаешь здесь?";
+	description = "Angar? What are you doing here?";
 };
 
 
@@ -559,10 +559,10 @@ func int DIA_Angar_WHYAREYOUHERE_Condition()
 
 func void DIA_Angar_WHYAREYOUHERE_Info()
 {
-	AI_Output(other,self,"DIA_Angar_WHYAREYOUHERE_15_00");	//Ангар? Что ты делаешь здесь?
-	AI_Output(self,other,"DIA_Angar_WHYAREYOUHERE_04_01");	//Я шел к Проходу, когда неожиданно наткнулся на орков. Я не смог оторваться от них.
-	AI_Output(self,other,"DIA_Angar_WHYAREYOUHERE_04_02");	//Я подожду немного, а затем пойду через Проход. Увидимся на другой стороне!
-	B_LogEntry(TOPIC_Dragonhunter,"Я встретил Ангара опять, он застрял в Долине Рудников.");
+	AI_Output(other,self,"DIA_Angar_WHYAREYOUHERE_15_00");	//Angar? What are you doing here?
+	AI_Output(self,other,"DIA_Angar_WHYAREYOUHERE_04_01");	//I was on my way to the pass when I bumped into the orcs. I couldn't shake off the god-forsaken brutes.
+	AI_Output(self,other,"DIA_Angar_WHYAREYOUHERE_04_02");	//I'll wait a while and then move across the pass. I'll see you on the other side!
+	B_LogEntry(TOPIC_Dragonhunter,"I met Angar again, he's still stuck in the Valley of Mines.");
 	B_GivePlayerXP(XP_AngarDJGAgain);
 	AI_StopProcessInfos(self);
 };
@@ -575,7 +575,7 @@ instance DIA_Angar_PERMKAP4(C_Info)
 	condition = DIA_Angar_PERMKAP4_Condition;
 	information = DIA_Angar_PERMKAP4_Info;
 	permanent = TRUE;
-	description = "Ты действительно справишься один?";
+	description = "I don't like to leave you alone!";
 };
 
 
@@ -589,8 +589,8 @@ func int DIA_Angar_PERMKAP4_Condition()
 
 func void DIA_Angar_PERMKAP4_Info()
 {
-	AI_Output(other,self,"DIA_Angar_PERMKAP4_15_00");	//Ты действительно справишься один?
-	AI_Output(self,other,"DIA_Angar_PERMKAP4_04_01");	//Конечно. Ты можешь идти. Еще увидимся.
+	AI_Output(other,self,"DIA_Angar_PERMKAP4_15_00");	//I don't like to leave you alone!
+	AI_Output(self,other,"DIA_Angar_PERMKAP4_04_01");	//Sure. Off you go. I'll see you.
 	AI_StopProcessInfos(self);
 };
 

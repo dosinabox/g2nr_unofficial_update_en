@@ -21,25 +21,25 @@ func void DIA_Addon_Morgan_EXIT_Info()
 {
 	if(GregIsBack == FALSE)
 	{
-		AI_Output(other,self,"DIA_Addon_Morgan_Perm_15_00");	//Можешь отправляться спать дальше.
+		AI_Output(other,self,"DIA_Addon_Morgan_Perm_15_00");	//Go lie back down.
 		if(Morgan_Perm_Counter == 0)
 		{
-			AI_Output(self,other,"DIA_Addon_Morgan_Perm_07_01");	//(зевает) Отличная мысль.
+			AI_Output(self,other,"DIA_Addon_Morgan_Perm_07_01");	//(yawning) Great idea.
 			Morgan_Perm_Counter = 1;
 		}
 		else if(Morgan_Perm_Counter == 1)
 		{
-			AI_Output(self,other,"DIA_Addon_Morgan_Perm_07_02");	//(сонно) Что ж, спокойной ночи.
+			AI_Output(self,other,"DIA_Addon_Morgan_Perm_07_02");	//(sleepily) Well, good night then.
 			Morgan_Perm_Counter = 2;
 		}
 		else if(Morgan_Perm_Counter == 2)
 		{
-			AI_Output(self,other,"DIA_Addon_Morgan_Perm_07_03");	//(устало) С огромным удовольствием.
+			AI_Output(self,other,"DIA_Addon_Morgan_Perm_07_03");	//(tired) With the greatest pleasure.
 			Morgan_Perm_Counter = 3;
 		}
 		else if(Morgan_Perm_Counter == 3)
 		{
-			AI_Output(self,other,"DIA_Addon_Morgan_Perm_07_04");	//Разбуди меня, если что-нибудь произойдет.
+			AI_Output(self,other,"DIA_Addon_Morgan_Perm_07_04");	//Wake me if anything happens.
 			Morgan_Perm_Counter = 0;
 		};
 	};
@@ -70,10 +70,10 @@ func int DIA_Addon_Morgan_Anheuern_Condition()
 
 func void DIA_Addon_Morgan_Anheuern_Info()
 {
-	AI_Output(self,other,"DIA_Addon_Morgan_Anheuern_07_00");	//Замечательно! Теперь Грег заставит меня пилить доски!
+	AI_Output(self,other,"DIA_Addon_Morgan_Anheuern_07_00");	//Great, now Greg is making me saw planks!
 	if((MIS_Addon_Greg_ClearCanyon == LOG_RUNNING) || (MIS_Addon_MorganLurker == LOG_RUNNING))
 	{
-		AI_Output(self,other,"DIA_Addon_Morgan_Anheuern_07_01");	//(с сарказмом) Удачи в потрошении монстров!
+		AI_Output(self,other,"DIA_Addon_Morgan_Anheuern_07_01");	//(sarcastic) Have fun slaughtering monsters!
 	};
 };
 
@@ -102,10 +102,10 @@ func int DIA_Addon_Morgan_Hello_Condition()
 
 func void DIA_Addon_Morgan_Hello_Info()
 {
-	AI_Output(other,self,"DIA_Addon_Morgan_Hello_15_00");	//Эй, ты!
-	AI_Output(self,other,"DIA_Addon_Morgan_Hello_07_01");	//(сонно) А? Что тебе нужно?
-	AI_Output(self,other,"DIA_Addon_Morgan_Hello_07_02");	//(сонно) Аллигатор Джек уже вернулся?
-	AI_Output(self,other,"DIA_Addon_Morgan_Hello_07_03");	//(сонно) Нет? Ну, значит, скоро вернется. Приятных снов.
+	AI_Output(other,self,"DIA_Addon_Morgan_Hello_15_00");	//Hey you!
+	AI_Output(self,other,"DIA_Addon_Morgan_Hello_07_01");	//(sleepily) Huh? What do you want?
+	AI_Output(self,other,"DIA_Addon_Morgan_Hello_07_02");	//(sleepily) Is Alligator Jack back, then?
+	AI_Output(self,other,"DIA_Addon_Morgan_Hello_07_03");	//(sleepily) No? Then he'll certainly be here soon. Good night.
 	AI_StopProcessInfos(self);
 };
 
@@ -116,7 +116,7 @@ instance DIA_Addon_Morgan_Meat(C_Info)
 	nr = 2;
 	condition = DIA_Addon_Morgan_Meat_Condition;
 	information = DIA_Addon_Morgan_Meat_Info;
-	description = "Я принес мясо.";
+	description = "I'm here to deliver some meat.";
 };
 
 
@@ -134,16 +134,16 @@ func int DIA_Addon_Morgan_Meat_Condition()
 func void DIA_Addon_Morgan_Meat_Info()
 {
 	var int GivenMeat;
-	AI_Output(other,self,"DIA_Addon_Morgan_Meat_15_00");	//Я принес мясо.
+	AI_Output(other,self,"DIA_Addon_Morgan_Meat_15_00");	//I'm here to deliver some meat.
 	if(GregIsBack == FALSE)
 	{
-		AI_Output(self,other,"DIA_Addon_Morgan_Meat_07_01");	//(просыпается) А-а-а. Мне нужно глотнуть рома, чтобы проснуться.
+		AI_Output(self,other,"DIA_Addon_Morgan_Meat_07_01");	//(waking up) Argh. I need a sip to wake me up.
 		CreateInvItems(self,ItFo_Addon_Rum,1);
 		B_UseItem(self,ItFo_Addon_Rum);
-		AI_Output(self,other,"DIA_Addon_Morgan_Meat_07_02");	//Так-то лучше. Еще раз, что ты хотел?
-		AI_Output(other,self,"DIA_Addon_Morgan_Meat_15_03");	//Я принес мясо. От Аллигатора Джека.
+		AI_Output(self,other,"DIA_Addon_Morgan_Meat_07_02");	//That's better. So, again - what do you want?
+		AI_Output(other,self,"DIA_Addon_Morgan_Meat_15_03");	//I'm here to deliver some meat. From Alligator Jack.
 	};
-	AI_Output(self,other,"DIA_Addon_Morgan_Meat_07_04");	//Точно! Я вспомнил! Мясо! Давай его сюда.
+	AI_Output(self,other,"DIA_Addon_Morgan_Meat_07_04");	//I remember. Right! The meat! Give it here.
 	GivenMeat = Npc_HasItems(other,ItFoMuttonRaw);
 	if(GivenMeat > 10)
 	{
@@ -152,9 +152,9 @@ func void DIA_Addon_Morgan_Meat_Info()
 	B_GiveInvItems(other,self,ItFoMuttonRaw,GivenMeat);
 	if(GivenMeat < 10)
 	{
-		AI_Output(self,other,"DIA_Addon_Morgan_Meat_07_05");	//Это все? Остальное, наверное, сам съел? Ну ладно...
+		AI_Output(self,other,"DIA_Addon_Morgan_Meat_07_05");	//What, is that all? Ate the rest yourself, huh? Oh well, never mind ...
 	};
-	B_LogEntry(TOPIC_Addon_BringMeat,"Я принес мясо Моргану.");
+	B_LogEntry(TOPIC_Addon_BringMeat,"I have brought Morgan the meat.");
 	MIS_AlligatorJack_BringMeat = LOG_SUCCESS;
 	B_GivePlayerXP(XP_Addon_AlligatorJAck_BringMeat);
 };
@@ -166,7 +166,7 @@ instance DIA_Addon_Morgan_Job(C_Info)
 	nr = 3;
 	condition = DIA_Addon_Morgan_Job_Condition;
 	information = DIA_Addon_Morgan_Job_Info;
-	description = "Что ты здесь делаешь?";
+	description = "What are you doing here?";
 };
 
 
@@ -177,17 +177,17 @@ func int DIA_Addon_Morgan_Job_Condition()
 
 func void DIA_Addon_Morgan_Job_Info()
 {
-	AI_Output(other,self,"DIA_Addon_Morgan_Job_15_01");	//Что ты здесь делаешь?
-	AI_Output(self,other,"DIA_Addon_Morgan_Job_07_01");	//Грег назначил меня командиром одного из боевых отрядов.
+	AI_Output(other,self,"DIA_Addon_Morgan_Job_15_01");	//What are you doing here?
+	AI_Output(self,other,"DIA_Addon_Morgan_Job_07_01");	//Greg made me commander of one of the two raiding troops.
 	if(!Npc_IsDead(AlligatorJack))
 	{
-		AI_Output(self,other,"DIA_Addon_Morgan_Job_07_02");	//Я отвечаю за снабжение лагеря. Мясо мне поставляет Аллигатор Джек.
+		AI_Output(self,other,"DIA_Addon_Morgan_Job_07_02");	//I'm responsible for keeping the camp supplied - Alligator Jack sees to that.
 	};
-	AI_Output(self,other,"DIA_Addon_Morgan_Job_07_03");	//Еще я слежу за тем, чтобы к лагерю не подходили дикие звери, которых тут полно.
-	AI_Output(self,other,"DIA_Addon_Morgan_Job_07_04");	//За этим следят мои парни.
+	AI_Output(self,other,"DIA_Addon_Morgan_Job_07_03");	//I'm also responsible for keeping those beasts you find out here well away from the camp.
+	AI_Output(self,other,"DIA_Addon_Morgan_Job_07_04");	//That's what the BOYS do.
 	if(GregIsBack == FALSE)
 	{
-		AI_Output(self,other,"DIA_Addon_Morgan_Job_07_05");	//Я сказал им, что к возвращению Грега здесь не должно быть (зевает) ни одного зверя.
+		AI_Output(self,other,"DIA_Addon_Morgan_Job_07_05");	//I told them I don't want to see a single beast left around here (yawns) when Greg comes back.
 	};
 };
 
@@ -198,7 +198,7 @@ instance DIA_Addon_Morgan_Sleep(C_Info)
 	nr = 4;
 	condition = DIA_Addon_Morgan_Sleep_Condition;
 	information = DIA_Addon_Morgan_Sleep_Info;
-	description = "А сам ты что-нибудь делаешь?";
+	description = "Do you ever do anything yourself?";
 };
 
 
@@ -212,13 +212,13 @@ func int DIA_Addon_Morgan_Sleep_Condition()
 
 func void DIA_Addon_Morgan_Sleep_Info()
 {
-	AI_Output(other,self,"DIA_Addon_Morgan_Sleep_15_00");	//А сам ты что-нибудь делаешь?
-	AI_Output(self,other,"DIA_Addon_Morgan_Sleep_07_01");	//На что это ты намекаешь?!
-	AI_Output(self,other,"DIA_Addon_Morgan_Sleep_07_02");	//Да моя работа здесь самая важная.
-	AI_Output(self,other,"DIA_Addon_Morgan_Sleep_07_03");	//Я обучаю своих людей.
-	AI_Output(self,other,"DIA_Addon_Morgan_Sleep_07_04");	//Я делаю из них лучших и самых отважных бойцов, которых когда-либо видели эти воды.
-	AI_Output(self,other,"DIA_Addon_Morgan_Sleep_07_05");	//Но они не из тех, кто продает себя по дешевке.
-	AI_Output(self,other,"DIA_Addon_Morgan_Sleep_07_06");	//За свой труд они получают порядочный куш золота.
+	AI_Output(other,self,"DIA_Addon_Morgan_Sleep_15_00");	//Do you ever do anything yourself?
+	AI_Output(self,other,"DIA_Addon_Morgan_Sleep_07_01");	//Hey, none of that lip!
+	AI_Output(self,other,"DIA_Addon_Morgan_Sleep_07_02");	//Mine is the most important task of all.
+	AI_Output(self,other,"DIA_Addon_Morgan_Sleep_07_03");	//I train my people.
+	AI_Output(self,other,"DIA_Addon_Morgan_Sleep_07_04");	//I make them into the best and most fearless fighters who ever sailed these waters.
+	AI_Output(self,other,"DIA_Addon_Morgan_Sleep_07_05");	//And it's not like the lads do all that work for nothing.
+	AI_Output(self,other,"DIA_Addon_Morgan_Sleep_07_06");	//They get a good-sized bag of gold for their efforts.
 };
 
 
@@ -228,7 +228,7 @@ instance DIA_Addon_Morgan_JoinMorgan(C_Info)
 	nr = 5;
 	condition = DIA_Addon_Morgan_JoinMorgan_Condition;
 	information = DIA_Addon_Morgan_JoinMorgan_Info;
-	description = "Я хочу вступить в твой отряд.";
+	description = "I want to join your troop.";
 };
 
 
@@ -242,24 +242,24 @@ func int DIA_Addon_Morgan_JoinMorgan_Condition()
 
 func void DIA_Addon_Morgan_JoinMorgan_Info()
 {
-	AI_Output(other,self,"DIA_Addon_Morgan_JoinMorgan_15_00");	//Я хочу вступить в твой отряд.
-	AI_Output(self,other,"DIA_Addon_Morgan_JoinMorgan_07_01");	//(смеется) Мой отряд? Мой отряд сейчас валяется на пляже.
+	AI_Output(other,self,"DIA_Addon_Morgan_JoinMorgan_15_00");	//I want to join your troop.
+	AI_Output(self,other,"DIA_Addon_Morgan_JoinMorgan_07_01");	//(laughs) My troop? My troop is hanging out at the beach.
 	if(GregIsBack == FALSE)
 	{
-		AI_Output(self,other,"DIA_Addon_Morgan_JoinMorgan_07_03");	//Они палец о палец не ударят до тех пор, пока капитан не вернется. Это я тебе точно говорю.
+		AI_Output(self,other,"DIA_Addon_Morgan_JoinMorgan_07_03");	//Those boys won't lift a finger until the Captain is back, you can count on that.
 	};
-	AI_Output(self,other,"DIA_Addon_Morgan_JoinMorgan_07_04");	//Но если ты хочешь показать всем остальным, из чего ты сделан, то ступай на северный пляж.
-	AI_Output(self,other,"DIA_Addon_Morgan_JoinMorgan_07_05");	//Там полно луркеров... и черт знает, чего еще.
+	AI_Output(self,other,"DIA_Addon_Morgan_JoinMorgan_07_04");	//But if you want to show everybody what you're made of, feel free to work on the northern beach.
+	AI_Output(self,other,"DIA_Addon_Morgan_JoinMorgan_07_05");	//It's full of lurkers and who knows what else.
 	if(GregIsBack == FALSE)
 	{
-		AI_Output(self,other,"DIA_Addon_Morgan_JoinMorgan_07_06");	//Разберись с ними, и ты заработаешь... (зевает) уважение людей...
-		AI_Output(self,other,"DIA_Addon_Morgan_JoinMorgan_07_07");	//Добро пожаловать в мой отряд. Хе-хе. А я (зевает) еще посплю...
+		AI_Output(self,other,"DIA_Addon_Morgan_JoinMorgan_07_06");	//Take them on by yourself and you'll earn the respect (yawns) of the people...
+		AI_Output(self,other,"DIA_Addon_Morgan_JoinMorgan_07_07");	//Welcome to my troop. Ha! I'll go lie back down...
 	};
 	if(MIS_Addon_MorganLurker != LOG_SUCCESS)
 	{
 		Log_CreateTopic(TOPIC_Addon_MorganBeach,LOG_MISSION);
 		Log_SetTopicStatus(TOPIC_Addon_MorganBeach,LOG_RUNNING);
-		B_LogEntry(TOPIC_Addon_MorganBeach,"Я присоединился к боевой группе Моргана. Он хочет, чтобы я очистил северный пляж от монстров.");
+		B_LogEntry(TOPIC_Addon_MorganBeach,"Morgan also wants me to take care of the cave.");
 		MIS_Addon_MorganLurker = LOG_RUNNING;
 	};
 	AI_StopProcessInfos(self);
@@ -275,7 +275,7 @@ instance DIA_Addon_Morgan_LurkerPlatt(C_Info)
 	condition = DIA_Addon_Morgan_LurkerPlatt_Condition;
 	information = DIA_Addon_Morgan_LurkerPlatt_Info;
 	permanent = TRUE;
-	description = "На северном пляже теперь безопасно.";
+	description = "The northern beach is all cleared.";
 };
 
 
@@ -292,26 +292,26 @@ func int DIA_Addon_Morgan_LurkerPlatt_Condition()
 
 func void DIA_Addon_Morgan_LurkerPlatt_Info()
 {
-	AI_Output(other,self,"DIA_Addon_Morgan_LurkerPlatt_15_00");	//На северном пляже теперь безопасно.
-	AI_Output(self,other,"DIA_Addon_Morgan_LurkerPlatt_07_01");	//А пещера? Там ты тоже побывал?
+	AI_Output(other,self,"DIA_Addon_Morgan_LurkerPlatt_15_00");	//The northern beach is all cleared.
+	AI_Output(self,other,"DIA_Addon_Morgan_LurkerPlatt_07_01");	//What about the cave? Have you been there, too?
 	if(Npc_IsDead(BeachShadowbeast1))
 	{
-		AI_Output(other,self,"DIA_Addon_Morgan_LurkerPlatt_15_02");	//Конечно.
-		AI_Output(self,other,"DIA_Addon_Morgan_LurkerPlatt_07_03");	//Отлично. Ты хороший человек.
-		AI_Output(self,other,"DIA_Addon_Morgan_LurkerPlatt_07_04");	//Вот твоя награда.
+		AI_Output(other,self,"DIA_Addon_Morgan_LurkerPlatt_15_02");	//Sure thing.
+		AI_Output(self,other,"DIA_Addon_Morgan_LurkerPlatt_07_03");	//Great. You're a good man.
+		AI_Output(self,other,"DIA_Addon_Morgan_LurkerPlatt_07_04");	//Here's your reward.
 		CreateInvItems(self,ItMi_Gold,150);
 		B_GiveInvItems(self,other,ItMi_Gold,150);
-		B_LogEntry(TOPIC_Addon_MorganBeach,"Все чудовища на пляже убиты.");
+		B_LogEntry(TOPIC_Addon_MorganBeach,"Morgan also wants me to take care of the cave.");
 		MIS_Addon_MorganLurker = LOG_SUCCESS;
 		B_GivePlayerXP(XP_Addon_Morgan_LurkerPlatt);
 	}
 	else
 	{
-		AI_Output(other,self,"DIA_Addon_Morgan_LurkerPlatt_15_05");	//Э-э-э...
-		AI_Output(self,other,"DIA_Addon_Morgan_LurkerPlatt_07_06");	//Это тоже часть твоего задания. Возвращайся, когда закончишь.
+		AI_Output(other,self,"DIA_Addon_Morgan_LurkerPlatt_15_05");	//Er...
+		AI_Output(self,other,"DIA_Addon_Morgan_LurkerPlatt_07_06");	//Well, that's part of it, too. Come back when you're done.
 		if(Morgan_CaveComment == FALSE)
 		{
-			B_LogEntry(TOPIC_Addon_MorganBeach,"Морган попросил меня заняться пещерой.");
+			B_LogEntry(TOPIC_Addon_MorganBeach,"Morgan also wants me to take care of the cave.");
 			Morgan_CaveComment = TRUE;
 		};
 		AI_StopProcessInfos(self);
@@ -326,7 +326,7 @@ instance DIA_Addon_Morgan_Auftrag2(C_Info)
 	condition = DIA_Addon_Morgan_Auftrag2_Condition;
 	information = DIA_Addon_Morgan_Auftrag2_Info;
 	permanent = TRUE;
-	description = "Для меня есть еще какая-нибудь работа?";
+	description = "Is there anything else for me to do?";
 };
 
 
@@ -340,18 +340,18 @@ func int DIA_Addon_Morgan_Auftrag2_Condition()
 
 func void DIA_Addon_Morgan_Auftrag2_Info()
 {
-	AI_Output(other,self,"DIA_Addon_Morgan_Auftrag2_15_00");	//Для меня есть еще какая-нибудь работа?
+	AI_Output(other,self,"DIA_Addon_Morgan_Auftrag2_15_00");	//Is there anything else for me to do?
 	if(GregIsBack == FALSE)
 	{
-		AI_Output(self,other,"DIA_Addon_Morgan_Auftrag2_07_01");	//Пока нет.
-		AI_Output(self,other,"DIA_Addon_Morgan_Auftrag2_07_02");	//Отдохни, полежи, выпей рома!
+		AI_Output(self,other,"DIA_Addon_Morgan_Auftrag2_07_01");	//Not at the moment.
+		AI_Output(self,other,"DIA_Addon_Morgan_Auftrag2_07_02");	//Go find yourself a bunk and have a decent bottle of rum!
 		CreateInvItems(self,ItFo_Addon_Rum,1);
 		B_UseItem(self,ItFo_Addon_Rum);
-		AI_Output(self,other,"DIA_Addon_Morgan_Auftrag2_07_03");	//Ух! Чертовски забористая вещь!
+		AI_Output(self,other,"DIA_Addon_Morgan_Auftrag2_07_03");	//Aaah. This is good stuff.
 	}
 	else
 	{
-		AI_Output(self,other,"DIA_Addon_Morgan_Auftrag2_07_04");	//Тебе лучше спросить капитана.
+		AI_Output(self,other,"DIA_Addon_Morgan_Auftrag2_07_04");	//You'd better go ask the Captain.
 	};
 	AI_StopProcessInfos(self);
 };
@@ -366,7 +366,7 @@ instance DIA_Addon_Morgan_FOUNDTHEM(C_Info)
 	condition = DIA_Addon_Morgan_FOUNDTHEM_Condition;
 	information = DIA_Addon_Morgan_FOUNDTHEM_Info;
 	permanent = TRUE;
-	description = "Насчет Хэнка и Ангуса...";
+	description = "About Angus and Hank...";
 };
 
 
@@ -380,53 +380,53 @@ func int DIA_Addon_Morgan_FOUNDTHEM_Condition()
 
 func void DIA_Addon_Morgan_FOUNDTHEM_Info()
 {
-	AI_Output(other,self,"DIA_Addon_Morgan_FOUNDTHEM_15_00");	//Насчет Хэнка и Ангуса...
+	AI_Output(other,self,"DIA_Addon_Morgan_FOUNDTHEM_15_00");	//About Angus and Hank...
 	if(Morgan_AngusStory == FALSE)
 	{
-		AI_Output(self,other,"DIA_Addon_Morgan_FOUNDTHEM_07_01");	//Не напоминай мне о них.
-		AI_Output(self,other,"DIA_Addon_Morgan_FOUNDTHEM_07_02");	//Наверняка они попали в руки бандитов.
-		AI_Output(self,other,"DIA_Addon_Morgan_FOUNDTHEM_07_03");	//А у Ангуса было мое кольцо.
-		AI_Output(self,other,"DIA_Addon_Morgan_FOUNDTHEM_07_04");	//Нет, конечно, это было уже ЕГО кольцо. Он выиграл его у меня в кости.
-		AI_Output(self,other,"DIA_Addon_Morgan_FOUNDTHEM_07_05");	//Но я бы обязательно отыгрался. А теперь оно пропало навсегда!
+		AI_Output(self,other,"DIA_Addon_Morgan_FOUNDTHEM_07_01");	//Don't remind me of THEM.
+		AI_Output(self,other,"DIA_Addon_Morgan_FOUNDTHEM_07_02");	//They probably got themselves killed by bandits.
+		AI_Output(self,other,"DIA_Addon_Morgan_FOUNDTHEM_07_03");	//And Angus had my ring on him.
+		AI_Output(self,other,"DIA_Addon_Morgan_FOUNDTHEM_07_04");	//Well, sure, it was HIS ring in a way. He won it from me playing dice.
+		AI_Output(self,other,"DIA_Addon_Morgan_FOUNDTHEM_07_05");	//But I would have gotten it back, and now it's GONE!
 		Morgan_AngusStory = TRUE;
 	};
 	if(Npc_HasItems(other,ItRi_Addon_MorgansRing_Mission))
 	{
 		Info_ClearChoices(DIA_Addon_Morgan_FOUNDTHEM);
-		Info_AddChoice(DIA_Addon_Morgan_FOUNDTHEM,"Я нашел их.",DIA_Addon_Morgan_FOUNDTHEM_Now);
+		Info_AddChoice(DIA_Addon_Morgan_FOUNDTHEM,"I found them.",DIA_Addon_Morgan_FOUNDTHEM_Now);
 	}
 	else
 	{
-		AI_Output(self,other,"DIA_Addon_Morgan_FOUNDTHEM_07_06");	//Если найдешь мое кольцо, принеси его мне. Я тебе достойно заплачу!
+		AI_Output(self,other,"DIA_Addon_Morgan_FOUNDTHEM_07_06");	//If you find my ring, bring it back to me. I'll certainly make it up to you!
 	};
 };
 
 func void DIA_Addon_Morgan_FOUNDTHEM_Now()
 {
-	AI_Output(other,self,"DIA_Addon_Morgan_FOUNDTHEM_15_01");	//Я нашел их.
-	AI_Output(self,other,"DIA_Addon_Morgan_FOUNDTHEM_07_07");	//Ну, говори. Что с ними?
-	AI_Output(other,self,"DIA_Addon_Morgan_FOUNDTHEM_15_03");	//Они мертвы.
-	AI_Output(self,other,"DIA_Addon_Morgan_FOUNDTHEM_07_08");	//А кольцо? Что с кольцом?
+	AI_Output(other,self,"DIA_Addon_Morgan_FOUNDTHEM_15_01");	//I found them.
+	AI_Output(self,other,"DIA_Addon_Morgan_FOUNDTHEM_07_07");	//So tell me already. Where are they?
+	AI_Output(other,self,"DIA_Addon_Morgan_FOUNDTHEM_15_03");	//They are dead.
+	AI_Output(self,other,"DIA_Addon_Morgan_FOUNDTHEM_07_08");	//The ring, what about the ring?
 	Info_ClearChoices(DIA_Addon_Morgan_FOUNDTHEM);
-	Info_AddChoice(DIA_Addon_Morgan_FOUNDTHEM,"Вот оно.",DIA_Addon_Morgan_FOUNDTHEM_GiveRing);
-	Info_AddChoice(DIA_Addon_Morgan_FOUNDTHEM,"У них его не было.",DIA_Addon_Morgan_FOUNDTHEM_NoRing);
+	Info_AddChoice(DIA_Addon_Morgan_FOUNDTHEM,"Here it is.",DIA_Addon_Morgan_FOUNDTHEM_GiveRing);
+	Info_AddChoice(DIA_Addon_Morgan_FOUNDTHEM,"They didn't have it.",DIA_Addon_Morgan_FOUNDTHEM_NoRing);
 };
 
 func void DIA_Addon_Morgan_FOUNDTHEM_NoRing()
 {
-	AI_Output(other,self,"DIA_Addon_Morgan_FOUNDTHEM_NoRing_15_00");	//У них его не было.
-	AI_Output(self,other,"DIA_Addon_Morgan_FOUNDTHEM_NoRing_07_01");	//(в ужасе) Что? Возвращайся и поищи получше. Оно должно было быть у Ангуса.
-	AI_Output(self,other,"DIA_Addon_Morgan_FOUNDTHEM_NoRing_07_02");	//Это небольшое кольцо, украшенное сложными узорами.
-	AI_Output(self,other,"DIA_Addon_Morgan_FOUNDTHEM_NoRing_07_03");	//Ты должен найти его! Должен!
+	AI_Output(other,self,"DIA_Addon_Morgan_FOUNDTHEM_NoRing_15_00");	//They didn't have it.
+	AI_Output(self,other,"DIA_Addon_Morgan_FOUNDTHEM_NoRing_07_01");	//(horrified) What? Go back and look again. They must have had it.
+	AI_Output(self,other,"DIA_Addon_Morgan_FOUNDTHEM_NoRing_07_02");	//It's a small ring with many intricate ornaments.
+	AI_Output(self,other,"DIA_Addon_Morgan_FOUNDTHEM_NoRing_07_03");	//You've GOT to find it. You've GOT to!
 	Info_ClearChoices(DIA_Addon_Morgan_FOUNDTHEM);
 };
 
 func void DIA_Addon_Morgan_FOUNDTHEM_GiveRing()
 {
-	AI_Output(other,self,"DIA_Addon_Morgan_FOUNDTHEM_GiveRing_15_00");	//Вот оно.
+	AI_Output(other,self,"DIA_Addon_Morgan_FOUNDTHEM_GiveRing_15_00");	//Here it is.
 	B_GiveInvItems(other,self,ItRi_Addon_MorgansRing_Mission,1);
-	AI_Output(self,other,"DIA_Addon_Morgan_FOUNDTHEM_GiveRing_07_01");	//(радостно) Да, это оно! Спасибо тебе!
-	AI_Output(self,other,"DIA_Addon_Morgan_FOUNDTHEM_GiveRing_07_02");	//Вот, возьми эту каменную табличку. Возможно, она на первый взгляд и бесполезна, но Гаретт тебе за нее хорошо заплатит.
+	AI_Output(self,other,"DIA_Addon_Morgan_FOUNDTHEM_GiveRing_07_01");	//(happy like a child) Yes, that's it. Good man!
+	AI_Output(self,other,"DIA_Addon_Morgan_FOUNDTHEM_GiveRing_07_02");	//Here, take this stone tablet. It may look like a piece of junk, but Garett will shell out a lot of gold for it.
 	B_GiveInvItems(self,other,ItWr_StonePlateCommon_Addon,1);
 	Morgan_GotRing = TRUE;
 	B_GivePlayerXP(XP_Addon_MorgansRing);
@@ -440,7 +440,7 @@ instance DIA_Addon_Morgan_Francis(C_Info)
 	nr = 5;
 	condition = DIA_Addon_Morgan_Francis_Condition;
 	information = DIA_Addon_Morgan_Francis_Info;
-	description = "Что ты думаешь о Фрэнсисе?";
+	description = "What do you think of Francis?";
 };
 
 
@@ -454,13 +454,13 @@ func int DIA_Addon_Morgan_Francis_Condition()
 
 func void DIA_Addon_Morgan_Francis_Info()
 {
-	AI_Output(other,self,"DIA_Addon_Morgan_Francis_15_00");	//Что ты думаешь о Фрэнсисе?
-	AI_Output(self,other,"DIA_Addon_Morgan_Francis_07_01");	//Я ничего не имею против него, (угрожающе) пока он ко мне не лезет!
+	AI_Output(other,self,"DIA_Addon_Morgan_Francis_15_00");	//What do you think of Francis?
+	AI_Output(self,other,"DIA_Addon_Morgan_Francis_07_01");	//I don't mind him (menacingly) as long as he leaves me alone!
 	if(GregIsBack == FALSE)
 	{
-		AI_Output(other,self,"DIA_Addon_Morgan_Francis_15_02");	//Он здесь начальник?
-		AI_Output(self,other,"DIA_Addon_Morgan_Francis_07_03");	//(смеется) Он ДУМАЕТ, что он главный.
-		AI_Output(self,other,"DIA_Addon_Morgan_Francis_07_04");	//Но когда вернется Грег, Фрэнсис снова займется своей обычной работой - пилением досок.
+		AI_Output(other,self,"DIA_Addon_Morgan_Francis_15_02");	//Isn't he the boss around here?
+		AI_Output(self,other,"DIA_Addon_Morgan_Francis_07_03");	//(dirty laugh) He THINKS he's the boss.
+		AI_Output(self,other,"DIA_Addon_Morgan_Francis_07_04");	//(gloating) But at some point Greg will return, and then Francis gets to go back to sawing planks.
 	};
 };
 
@@ -471,7 +471,7 @@ instance DIA_Addon_Morgan_TRAIN(C_Info)
 	nr = 5;
 	condition = DIA_Addon_Morgan_TRAIN_Condition;
 	information = DIA_Addon_Morgan_TRAIN_Info;
-	description = "А меня ты можешь чему-нибудь научить?";
+	description = "Can you train ME as well?";
 };
 
 
@@ -485,8 +485,8 @@ func int DIA_Addon_Morgan_TRAIN_Condition()
 
 func void DIA_Addon_Morgan_TRAIN_Info()
 {
-	AI_Output(other,self,"DIA_Addon_Morgan_TRAIN_15_00");	//А меня ты можешь чему-нибудь научить?
-	AI_Output(self,other,"DIA_Addon_Morgan_TRAIN_07_01");	//Конечно. Я могу улучшить твое умение обращаться с одноручным оружием.
+	AI_Output(other,self,"DIA_Addon_Morgan_TRAIN_15_00");	//Can you train ME as well?
+	AI_Output(self,other,"DIA_Addon_Morgan_TRAIN_07_01");	//Sure, I can show you how to fight with one-handed weapons.
 	if(!Npc_KnowsInfo(other,DIA_Addon_Bones_Teacher))
 	{
 		Log_CreateTopic(TOPIC_Addon_PIR_Teacher,LOG_NOTE);
@@ -518,7 +518,7 @@ func void B_BuildLearnDialog_Morgan()
 		if(VisibleTalentValue(NPC_TALENT_1H) < 100)
 		{
 			PrintScreen(ConcatStrings(PRINT_NoLearnMAXReached,IntToString(TeachLimit_1H_Morgan)),-1,53,FONT_Screen,2);
-			AI_Output(self,other,"DIA_Addon_Morgan_Teach_Back_07_00");	//Если ты хочешь стать еще лучше, ты должен найти более опытного учителя.
+			AI_Output(self,other,"DIA_Addon_Morgan_Teach_Back_07_00");	//If you want to get even better, you'll have to learn from somebody else.
 		}
 		else
 		{
@@ -533,12 +533,12 @@ func void B_TeachComments_Morgan()
 {
 	if(Morgan_Labercount == 0)
 	{
-		AI_Output(self,other,"DIA_Addon_Morgan_CommentFightSkill_07_00");	//Итак, забудь всю эту ерунду насчет чести и всего прочего. Либо ты убиваешь врага, либо он тебя.
+		AI_Output(self,other,"DIA_Addon_Morgan_CommentFightSkill_07_00");	//Forget all that bullshit about honor and such. Either you kill him, or he kills you.
 		Morgan_Labercount = 1;
 	}
 	else if(Morgan_Labercount == 1)
 	{
-		AI_Output(self,other,"DIA_Addon_Morgan_CommentFightSkill_07_01");	//Ты научишься вкладывать больше силы в свои удары.
+		AI_Output(self,other,"DIA_Addon_Morgan_CommentFightSkill_07_01");	//In the future you must learn to put more strength into your strikes.
 		Morgan_Labercount = 0;
 	};
 };
@@ -550,7 +550,7 @@ instance DIA_Addon_Morgan_Teach(C_Info)
 	condition = DIA_Addon_Morgan_Teach_Condition;
 	information = DIA_Addon_Morgan_Teach_Info;
 	permanent = TRUE;
-	description = "Я готов учиться!";
+	description = "Teach me!";
 };
 
 
@@ -564,7 +564,7 @@ func int DIA_Addon_Morgan_Teach_Condition()
 
 func void DIA_Addon_Morgan_Teach_Info()
 {
-	AI_Output(other,self,"DIA_Addon_Morgan_Teach_15_00");	//Я готов учиться!
+	AI_Output(other,self,"DIA_Addon_Morgan_Teach_15_00");	//Teach me!
 	Morgan_merke1h = other.HitChance[NPC_TALENT_1H];
 	B_BuildLearnDialog_Morgan();
 };
@@ -573,7 +573,7 @@ func void DIA_Addon_Morgan_Teach_Back()
 {
 	if(other.HitChance[NPC_TALENT_1H] > Morgan_merke1h)
 	{
-		AI_Output(self,other,"DIA_Addon_Morgan_CommentFightSkill_07_02");	//Ха-ха-ха-ха! Ну, теперь ты хотя бы знаешь, с какой стороны браться за меч.
+		AI_Output(self,other,"DIA_Addon_Morgan_CommentFightSkill_07_02");	//Ha ha ha, at least you now know how to hold a sword.
 	};
 	Info_ClearChoices(DIA_Addon_Morgan_Teach);
 };

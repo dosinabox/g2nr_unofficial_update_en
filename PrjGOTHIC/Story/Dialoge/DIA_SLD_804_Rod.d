@@ -28,7 +28,7 @@ instance DIA_Rod_Hello(C_Info)
 	nr = 1;
 	condition = DIA_Rod_Hello_Condition;
 	information = DIA_Rod_Hello_Info;
-	description = "Как дела?";
+	description = "Everything all right?";
 };
 
 
@@ -39,13 +39,13 @@ func int DIA_Rod_Hello_Condition()
 
 func void DIA_Rod_Hello_Info()
 {
-	AI_Output(other,self,"DIA_Rod_Hello_15_00");	//Как дела?
+	AI_Output(other,self,"DIA_Rod_Hello_15_00");	//How are things?
 	if(other.guild != GIL_SLD)
 	{
-		AI_Output(self,other,"DIA_Rod_Hello_06_01");	//Что ТЕБЕ нужно от меня, детка?
+		AI_Output(self,other,"DIA_Rod_Hello_06_01");	//(dismissively) What do YOU want from me, weenie?
 		if((other.guild == GIL_NOV) || (other.guild == GIL_KDF))
 		{
-			AI_Output(self,other,"DIA_Rod_Hello_06_02");	//Что, для тебя не нашлось места в монастыре?
+			AI_Output(self,other,"DIA_Rod_Hello_06_02");	//Couldn't they find room for you in a monastery?
 		};
 	}
 	else if(Wld_IsRaining())
@@ -70,7 +70,7 @@ instance DIA_Rod_WannaLearn(C_Info)
 	condition = DIA_Rod_WannaLearn_Condition;
 	information = DIA_Rod_WannaLearn_Info;
 	permanent = TRUE;
-	description = "Ты можешь обучить меня владению двуручным оружием?";
+	description = "Can you teach me how to handle two-handed weapons?";
 };
 
 
@@ -84,12 +84,12 @@ func int DIA_Rod_WannaLearn_Condition()
 
 func void DIA_Rod_WannaLearn_Info()
 {
-	AI_Output(other,self,"DIA_Rod_WannaLearn_15_00");	//Ты можешь обучить меня владению двуручным оружием?
+	AI_Output(other,self,"DIA_Rod_WannaLearn_15_00");	//Can you teach me how to handle two-handed weapons?
 	if((MIS_RodSword == LOG_SUCCESS) || (self.aivar[AIV_DefeatedByPlayer] == TRUE))
 	{
 		if(!Npc_HasItems(self,ItMw_2H_Rod))
 		{
-			AI_Output(self,other,"DIA_Rod_WannaLearn_06_03");	//Да, если ты отдашь мне назад мой меч.
+			AI_Output(self,other,"DIA_Rod_WannaLearn_06_03");	//That is, if you give me back my sword.
 		}
 		else if(RealTalentValue(NPC_TALENT_2H) >= TeachLimit_2H_Rod)
 		{
@@ -99,17 +99,17 @@ func void DIA_Rod_WannaLearn_Info()
 		}
 		else
 		{
-			AI_Output(self,other,"DIA_Rod_WannaLearn_06_01");	//Я неплохой боец, но это не означает, что я хороший учитель.
-			AI_Output(self,other,"DIA_Rod_WannaLearn_06_02");	//И все же я думаю, я могу показать тебе основы боя двуручным оружием.
+			AI_Output(self,other,"DIA_Rod_WannaLearn_06_01");	//I'm not a bad fighter, but that doesn't mean I'm a good teacher.
+			AI_Output(self,other,"DIA_Rod_WannaLearn_06_02");	//Still, I think I can show you the basics of two-handed combat anyway.
 			Rod_Teach2H = TRUE;
 			Log_CreateTopic(TOPIC_SoldierTeacher,LOG_NOTE);
-			B_LogEntry(TOPIC_SoldierTeacher,"Род может показать мне, как лучше владеть двуручным оружием.");
+			B_LogEntry(TOPIC_SoldierTeacher,"Rod can show me how to fight with two haded weapons.");
 		};
 	}
 	else
 	{
-		AI_Output(self,other,"DIA_Rod_WannaLearn_06_04");	//Послушай, мальчик. Чтобы владеть двуручным оружием, нужно обладать недюжинной силой.
-		AI_Output(self,other,"DIA_Rod_WannaLearn_06_05");	//Почему бы тебе не пойти на пастбище и не поиграть в хоровод с овечками?
+		AI_Output(self,other,"DIA_Rod_WannaLearn_06_04");	//Listen, boy. It takes a lot of strength to wield a two-handed weapon.
+		AI_Output(self,other,"DIA_Rod_WannaLearn_06_05");	//Why don't you slink off to the pasture for a game of ring-around-a-rosy with the sheep?
 		Rod_SchwachGesagt = TRUE;
 	};
 };
@@ -143,7 +143,7 @@ instance DIA_Rod_Teach(C_Info)
 	condition = DIA_Rod_Teach_Condition;
 	information = DIA_Rod_Teach_Info;
 	permanent = TRUE;
-	description = "Я хочу научиться лучше владеть двуручным оружием!";
+	description = "I want to improve my two-handed fighting skills!";
 };
 
 
@@ -157,7 +157,7 @@ func int DIA_Rod_Teach_Condition()
 
 func void DIA_Rod_Teach_Info()
 {
-	AI_Output(other,self,"DIA_Rod_Teach_15_00");	//Я хочу научиться лучше владеть двуручным оружием!
+	AI_Output(other,self,"DIA_Rod_Teach_15_00");	//I want to improve my two-handed fighting skills!
 	Rod_Merke_2h = other.HitChance[NPC_TALENT_2H];
 	B_BuildLearnDialog_Rod();
 };
@@ -166,7 +166,7 @@ func void DIA_Rod_Teach_Back()
 {
 	if(Rod_Merke_2h < other.HitChance[NPC_TALENT_2H])
 	{
-		AI_Output(self,other,"DIA_Rod_Teach_BACK_06_00");	//Ты уже владеешь им лучше.
+		AI_Output(self,other,"DIA_Rod_Teach_BACK_06_00");	//You're getting better already.
 	};
 	Info_ClearChoices(DIA_Rod_Teach);
 };
@@ -196,7 +196,7 @@ instance DIA_Rod_WannaJoin(C_Info)
 	condition = DIA_Rod_WannaJoin_Condition;
 	information = DIA_Rod_WannaJoin_Info;
 	permanent = TRUE;
-	description = "Я хочу присоединиться к наемникам!";
+	description = "I want to join the mercenaries!";
 };
 
 
@@ -210,36 +210,36 @@ func int DIA_Rod_WannaJoin_Condition()
 
 func void DIA_Rod_WannaJoin_Info()
 {
-	AI_Output(other,self,"DIA_Rod_WannaJoin_15_00");	//Я хочу присоединиться к наемникам!
+	AI_Output(other,self,"DIA_Rod_WannaJoin_15_00");	//I want to join the mercenaries!
 	if(!Npc_HasItems(self,ItMw_2H_Rod))
 	{
-		AI_Output(self,other,"DIA_Rod_WannaJoin_06_01");	//А как насчет того, чтобы сначала вернуть мне мой меч, а?
+		AI_Output(self,other,"DIA_Rod_WannaJoin_06_01");	//So what about handing me my sword back first, eh?
 	}
 	else if((self.aivar[AIV_DefeatedByPlayer] == TRUE) || (MIS_RodSword == LOG_SUCCESS))
 	{
 		if(self.aivar[AIV_DefeatedByPlayer] == TRUE)
 		{
-			AI_Output(self,other,"DIA_Rod_WannaJoin_06_02");	//Хорошо. Я не держу обиды.
-			AI_Output(self,other,"DIA_Rod_WannaJoin_06_03");	//Ты умеешь сражаться, и только это имеет значение.
-			AI_Output(self,other,"DIA_Rod_WannaJoin_06_04");	//Большинство парней здесь не обращает внимание на мелкие стычки между друзьями. Ты привыкнешь к этому.
+			AI_Output(self,other,"DIA_Rod_WannaJoin_06_02");	//OK. I don't carry grudges.
+			AI_Output(self,other,"DIA_Rod_WannaJoin_06_03");	//You can fight, and that's what counts.
+			AI_Output(self,other,"DIA_Rod_WannaJoin_06_04");	//Most of the lads here think nothing of a little brawl among friends. You'll get used to that.
 		}
 		else
 		{
-			AI_Output(self,other,"DIA_Rod_WannaJoin_06_05");	//Ох, да, у тебя неплохой меч. Остальному ты научишься.
+			AI_Output(self,other,"DIA_Rod_WannaJoin_06_05");	//Oh well, you wield a decent sword. You'll learn the rest.
 		};
-		AI_Output(self,other,"DIA_Rod_WannaJoin_06_06");	//Если тебе интересно мое мнение, то я не против.
+		AI_Output(self,other,"DIA_Rod_WannaJoin_06_06");	//As far as I'm concerned, you're in.
 		if(Torlof_GenugStimmen == FALSE)
 		{
 			Log_CreateTopic(TOPIC_SLDRespekt,LOG_MISSION);
 			Log_SetTopicStatus(TOPIC_SLDRespekt,LOG_RUNNING);
 		};
 		SCKnowsSLDVotes = TRUE;
-		B_LogEntry(TOPIC_SLDRespekt,"Я получу голос Рода, если я захочу присоединиться к наемникам.");
+		B_LogEntry(TOPIC_SLDRespekt,"I'll get Rod's vote if I want to join the mercenaries.");
 		DIA_Rod_WannaJoin_noPerm = TRUE;
 	}
 	else
 	{
-		AI_Output(self,other,"DIA_Rod_WannaJoin_06_07");	//У нас места не для слабаков!
+		AI_Output(self,other,"DIA_Rod_WannaJoin_06_07");	//There's no place for wimps around here!
 		Rod_SchwachGesagt = TRUE;
 	};
 };
@@ -252,7 +252,7 @@ instance DIA_Rod_Duell(C_Info)
 	condition = DIA_Rod_Duell_Condition;
 	information = DIA_Rod_Duell_Info;
 	permanent = TRUE;
-	description = "Похоже, мне нужно поучить тебя хорошим манерам, ты не против?";
+	description = "Looks like I'll have to teach you some manners, doesn't it?";
 };
 
 
@@ -273,14 +273,14 @@ func int DIA_Rod_Duell_Condition()
 
 func void DIA_Rod_Duell_Info()
 {
-	AI_Output(other,self,"DIA_Rod_Duell_15_00");	//Похоже, мне нужно поучить тебя хорошим манерам, ты не против?
+	AI_Output(other,self,"DIA_Rod_Duell_15_00");	//Looks like I'll have to teach you some manners, doesn't it?
 	if(self.aivar[AIV_LastFightAgainstPlayer] == FIGHT_NONE)
 	{
-		AI_Output(self,other,"DIA_Rod_Duell_06_01");	//Давай, попробуй!
+		AI_Output(self,other,"DIA_Rod_Duell_06_01");	//Go ahead, give it a try!
 	}
 	else
 	{
-		AI_Output(self,other,"DIA_Rod_Duell_06_02");	//Ты ничему не учишься!
+		AI_Output(self,other,"DIA_Rod_Duell_06_02");	//You're just not going to learn this!
 	};
 	AI_StopProcessInfos(self);
 	B_Attack(self,other,AR_NONE,1);
@@ -293,7 +293,7 @@ instance DIA_Rod_StarkGenug(C_Info)
 	nr = 5;
 	condition = DIA_Rod_StarkGenug_Condition;
 	information = DIA_Rod_StarkGenug_Info;
-	description = "Я достаточно силен!";
+	description = "I am strong enough!";
 };
 
 
@@ -310,8 +310,8 @@ func int DIA_Rod_StarkGenug_Condition()
 
 func void DIA_Rod_StarkGenug_Info()
 {
-	AI_Output(other,self,"DIA_Rod_StarkGenug_15_00");	//Я достаточно силен!
-	AI_Output(self,other,"DIA_Rod_StarkGenug_06_01");	//Чушь! Ты даже не смог ПОДНЯТЬ приличный меч вроде моего!
+	AI_Output(other,self,"DIA_Rod_StarkGenug_15_00");	//I am strong enough!
+	AI_Output(self,other,"DIA_Rod_StarkGenug_06_01");	//Nonsense! You couldn't even LIFT a decent sword like mine!
 	MIS_RodSword = LOG_RUNNING;
 	Log_CreateTopic(TOPIC_RodWette,LOG_MISSION);
 	Log_SetTopicStatus(TOPIC_RodWette,LOG_RUNNING);
@@ -325,7 +325,7 @@ instance DIA_Rod_BINStarkGenug(C_Info)
 	nr = 5;
 	condition = DIA_Rod_BINStarkGenug_Condition;
 	information = DIA_Rod_BINStarkGenug_Info;
-	description = "Я сказал, я достаточно силен!";
+	description = "I said I AM strong enough!";
 };
 
 
@@ -342,8 +342,8 @@ func int DIA_Rod_BINStarkGenug_Condition()
 
 func void DIA_Rod_BINStarkGenug_Info()
 {
-	AI_Output(other,self,"DIA_Rod_BINStarkGenug_15_00");	//Я сказал, я достаточно силен!
-	AI_Output(self,other,"DIA_Rod_BINStarkGenug_06_01");	//Охх, ты разбиваешь мое сердце! Рискнешь заключить небольшое пари?
+	AI_Output(other,self,"DIA_Rod_BINStarkGenug_15_00");	//I said I AM strong enough!
+	AI_Output(self,other,"DIA_Rod_BINStarkGenug_06_01");	//Ooh, you're killing me. Want to risk a little bet?
 };
 
 
@@ -356,7 +356,7 @@ instance DIA_Rod_Wette(C_Info)
 	condition = DIA_Rod_Wette_Condition;
 	information = DIA_Rod_Wette_Info;
 	permanent = TRUE;
-	description = "Готов поспорить, что смогу удержать твой меч!";
+	description = "I bet I can handle your sword!";
 };
 
 
@@ -373,34 +373,34 @@ func int DIA_Rod_Wette_Condition()
 
 func void DIA_Rod_Wette_Info()
 {
-	AI_Output(other,self,"DIA_Rod_Wette_15_00");	//Готов поспорить, что смогу удержать твой меч!
-	AI_Output(self,other,"DIA_Rod_Wette_06_01");	//Точно? Хмм... (думает) И сколько же мне с тебя взять?
-	AI_Output(self,other,"DIA_Rod_Wette_06_02");	//Ну... ты похож на нищего сосунка. Скажем, это будет 30 монет! У тебя есть хотя бы столько?
+	AI_Output(other,self,"DIA_Rod_Wette_15_00");	//I bet I can handle your sword!
+	AI_Output(self,other,"DIA_Rod_Wette_06_01");	//Really? Hmm... (thinking) How much should I relieve you of?
+	AI_Output(self,other,"DIA_Rod_Wette_06_02");	//Well, you look like a poor sucker. Let's make it 30 gold pieces! Do you even have that much?
 	if(Rod_Gold == FALSE)
 	{
 		B_LogEntry(TOPIC_RodWette,"Род ставит 30 золотых монет на то, что я не смогу удержать его меч.");
 		Rod_Gold = TRUE;
 	};
 	Info_ClearChoices(DIA_Rod_Wette);
-	Info_AddChoice(DIA_Rod_Wette,"Нет.",DIA_Rod_Wette_No);
-	Info_AddChoice(DIA_Rod_Wette,"Конечно.",DIA_Rod_Wette_Yes);
+	Info_AddChoice(DIA_Rod_Wette,"No.",DIA_Rod_Wette_No);
+	Info_AddChoice(DIA_Rod_Wette,"Sure.",DIA_Rod_Wette_Yes);
 };
 
 func void DIA_Rod_Wette_No()
 {
-	AI_Output(other,self,"DIA_Rod_Wette_No_15_00");	//Нет.
-	AI_Output(self,other,"DIA_Rod_Wette_No_06_01");	//Ох, тогда проваливай.
+	AI_Output(other,self,"DIA_Rod_Wette_No_15_00");	//No.
+	AI_Output(self,other,"DIA_Rod_Wette_No_06_01");	//Oh, just go away.
 	Info_ClearChoices(DIA_Rod_Wette);
 };
 
 func void DIA_Rod_Wette_Yes()
 {
-	AI_Output(other,self,"DIA_Rod_Wette_Yes_15_00");	//Конечно.
-	AI_Output(self,other,"DIA_Rod_Wette_Yes_06_01");	//Покажи...
+	AI_Output(other,self,"DIA_Rod_Wette_Yes_15_00");	//Sure.
+	AI_Output(self,other,"DIA_Rod_Wette_Yes_06_01");	//Let me see, then ...
 	if(B_GiveInvItems(other,self,ItMi_Gold,30))
 	{
-		AI_Output(other,self,"DIA_Rod_Wette_Yes_15_02");	//Вот!
-		AI_Output(self,other,"DIA_Rod_Wette_Yes_06_03");	//(злорадно) Хорошо, давай посмотрим, насколько ты силен...
+		AI_Output(other,self,"DIA_Rod_Wette_Yes_15_02");	//Here!
+		AI_Output(self,other,"DIA_Rod_Wette_Yes_06_03");	//(gloating) All right, let's see then how strong you are...
 		B_GiveInvItems(self,other,ItMw_2H_Rod,1);
 		if(other.attribute[ATR_STRENGTH] >= Condition_Rod)
 		{
@@ -412,10 +412,10 @@ func void DIA_Rod_Wette_Yes()
 			CreateInvItem(other,ItMw_2H_Rod_Fake);
 			AI_UseItem(other,ItMw_2H_Rod_Fake);
 			AI_Wait(other,0.5);
-			AI_Output(other,self,"DIA_Rod_Wette_Yes_15_04");	//Так достаточно?!
-			AI_Output(self,other,"DIA_Rod_Wette_Yes_06_05");	//(сбитый с толку) Похоже, ты побил меня.
-			AI_Output(self,other,"DIA_Rod_Wette_Yes_06_06");	//Я никак не ожидал от тебя такого. Ты не похож на человека, обладающего такой силой.
-			AI_Output(self,other,"DIA_Rod_Wette_Yes_06_07");	//Ну, похоже, я только что потерял 30 золотых монет. Держи.
+			AI_Output(other,self,"DIA_Rod_Wette_Yes_15_04");	//About this strong?!
+			AI_Output(self,other,"DIA_Rod_Wette_Yes_06_05");	//(perplexed) Looks like you got me there.
+			AI_Output(self,other,"DIA_Rod_Wette_Yes_06_06");	//I never expected that. You really don't look like you have that much strength in you.
+			AI_Output(self,other,"DIA_Rod_Wette_Yes_06_07");	//Well - I guess I just lost 30 gold pieces. Here you are.
 			B_GiveInvItems(self,other,ItMi_Gold,60);
 			B_LogEntry(TOPIC_RodWette,"Я смог удержать меч Рода.");
 			MIS_RodSword = LOG_SUCCESS;
@@ -423,21 +423,21 @@ func void DIA_Rod_Wette_Yes()
 		}
 		else
 		{
-			AI_Output(other,self,"DIA_Rod_Wette_Yes_15_08");	//Я не могу поднять это оружие.
-			AI_Output(self,other,"DIA_Rod_Wette_Yes_06_09");	//(смеется) Что я и говорил!
+			AI_Output(other,self,"DIA_Rod_Wette_Yes_15_08");	//I can't wield this weapon.
+			AI_Output(self,other,"DIA_Rod_Wette_Yes_06_09");	//(laughs) That's what I'm saying!
 			B_LogEntry(TOPIC_RodWette,"Я не смог удержать меч Рода.");
 			MIS_RodSword = LOG_FAILED;
 			B_CheckLog();
 		};
-		AI_Output(self,other,"DIA_Rod_Wette_Yes_06_10");	//А теперь отдай мне мое оружие назад.
+		AI_Output(self,other,"DIA_Rod_Wette_Yes_06_10");	//And now give me back my weapon.
 		Info_ClearChoices(DIA_Rod_Wette);
-		Info_AddChoice(DIA_Rod_Wette,"Думаю, что нет...",DIA_Rod_Wette_KeepIt);
-		Info_AddChoice(DIA_Rod_Wette,"Вот, держи.",DIA_Rod_Wette_GiveBack);
+		Info_AddChoice(DIA_Rod_Wette,"I think not ...",DIA_Rod_Wette_KeepIt);
+		Info_AddChoice(DIA_Rod_Wette,"Here you are.",DIA_Rod_Wette_GiveBack);
 	}
 	else
 	{
-		AI_Output(other,self,"DIA_Rod_Wette_Yes_15_11");	//И куда же я дел его...
-		AI_Output(self,other,"DIA_Rod_Wette_Yes_06_12");	//Ха. Возвращайся, когда у тебя будет достаточно золота, чтобы сделать ставку.
+		AI_Output(other,self,"DIA_Rod_Wette_Yes_15_11");	//Now where did I put it ...
+		AI_Output(self,other,"DIA_Rod_Wette_Yes_06_12");	//That figures. Come back when you have gold to bet with.
 		Info_ClearChoices(DIA_Rod_Wette);
 	};
 };
@@ -445,7 +445,7 @@ func void DIA_Rod_Wette_Yes()
 func void DIA_Rod_Wette_GiveBack()
 {
 	B_ClearFakeItems(other);
-	AI_Output(other,self,"DIA_Rod_Wette_GiveBack_15_00");	//Вот, держи.
+	AI_Output(other,self,"DIA_Rod_Wette_GiveBack_15_00");	//Here you are.
 	B_GiveWeapon(other,self,ItMw_2H_Rod,1);
 	if(MIS_RodSword != LOG_SUCCESS)
 	{
@@ -459,10 +459,10 @@ func void DIA_Rod_Wette_KeepIt()
 {
 	B_ClearFakeItems(other);
 	DIA_Common_IThinkNo();
-	AI_Output(self,other,"DIA_Rod_Wette_KeepIt_06_01");	//(угрожающе) Что это значит?
-	AI_Output(other,self,"DIA_Rod_Wette_KeepIt_15_02");	//Лучше я подержу его у себя немного.
-	AI_Output(self,other,"DIA_Rod_Wette_GiveBack_06_01");	//Да ты просто подлец после этого!
-	AI_Output(self,other,"DIA_Rod_Wette_KeepIt_06_03");	//Ну, подожди, ублюдок...
+	AI_Output(self,other,"DIA_Rod_Wette_KeepIt_06_01");	//(threatening) What was that?
+	AI_Output(other,self,"DIA_Rod_Wette_KeepIt_15_02");	//I think I'm going to keep it a little longer.
+	AI_Output(self,other,"DIA_Rod_Wette_GiveBack_06_01");	//You're nothing but a wimp after all!
+	AI_Output(self,other,"DIA_Rod_Wette_KeepIt_06_03");	//Just you wait, you bastard!
 	Info_ClearChoices(DIA_Rod_Wette);
 	AI_StopProcessInfos(self);
 	B_Attack(self,other,AR_NONE,1);
@@ -476,7 +476,7 @@ instance DIA_Rod_GiveItBack(C_Info)
 	condition = DIA_Rod_GiveItBack_Condition;
 	information = DIA_Rod_GiveItBack_Info;
 	permanent = TRUE;
-	description = "Вот, держи свой меч!";
+	description = "Here's your sword back!";
 };
 
 
@@ -490,9 +490,9 @@ func int DIA_Rod_GiveItBack_Condition()
 
 func void DIA_Rod_GiveItBack_Info()
 {
-	AI_Output(other,self,"DIA_Rod_GiveItBack_15_00");	//Вот, держи свой меч!
+	AI_Output(other,self,"DIA_Rod_GiveItBack_15_00");	//Here's your sword back!
 	B_GiveWeapon(other,self,ItMw_2H_Rod,1);
-	AI_Output(self,other,"DIA_Rod_GiveItBack_06_01");	//Вовремя!
+	AI_Output(self,other,"DIA_Rod_GiveItBack_06_01");	//High time, too!
 	AI_EquipBestMeleeWeapon(self);
 	if(Rod_SchwertXPGiven == FALSE)
 	{
@@ -516,7 +516,7 @@ instance DIA_Rod_PERM(C_Info)
 	condition = DIA_Rod_PERM_Condition;
 	information = DIA_Rod_PERM_Info;
 	permanent = TRUE;
-	description = "Как дела?";
+	description = "What's up?";
 };
 
 
@@ -530,33 +530,33 @@ func int DIA_Rod_PERM_Condition()
 
 func void DIA_Rod_PERM_Info()
 {
-	AI_Output(other,self,"DIA_Rod_PERM_15_00");	//Как дела?
+	AI_Output(other,self,"DIA_Rod_PERM_15_00");	//How's it going?
 	if(Kapitel <= 2)
 	{
 		if(other.guild == GIL_NONE)
 		{
 			if((self.aivar[AIV_DefeatedByPlayer] == FALSE) && (MIS_RodSword != LOG_SUCCESS))
 			{
-				AI_Output(self,other,"DIA_Rod_PERM_06_01");	//Это не твое дело, слабак.
+				AI_Output(self,other,"DIA_Rod_PERM_06_01");	//That's none of your business, weakling.
 				Rod_SchwachGesagt = TRUE;
 			}
 			else
 			{
-				AI_Output(self,other,"DIA_Rod_PERM_06_02");	//Мне интересно, позволят ли тебе присоединиться к нам.
+				AI_Output(self,other,"DIA_Rod_PERM_06_02");	//I'm curious to see whether they'll let you join.
 			};
 		}
 		else if((other.guild == GIL_SLD) || (other.guild == GIL_DJG))
 		{
-			AI_Output(self,other,"DIA_Rod_PERM_06_03");	//Теперь ты один из нас, малыш. Скоро мы к тебе привыкнем.
+			AI_Output(self,other,"DIA_Rod_PERM_06_03");	//You're one of us now, kid. We'll get that settled somehow.
 		}
 		else
 		{
-			AI_Output(self,other,"DIA_Rod_PERM_06_04");	//Ты не наш человек. Ошивался бы ты лучше в другом месте!
+			AI_Output(self,other,"DIA_Rod_PERM_06_04");	//You don't belong here, you'd better go hang out somewhere else!
 		};
 	}
 	else
 	{
-		AI_Output(self,other,"DIA_Rod_PERM_06_05");	//Если все эти истории о драконах действительно правда, нам нужно собрать отряд и прикончить этих тварей!
+		AI_Output(self,other,"DIA_Rod_PERM_06_05");	//If all those stories about dragons are actually true, we should get a few people together and go flatten those beasts!
 	};
 };
 

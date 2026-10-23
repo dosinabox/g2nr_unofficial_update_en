@@ -30,13 +30,13 @@ func int DIA_Tandor_Hallo_Condition()
 
 func void DIA_Tandor_Hallo_Info()
 {
-	AI_Output(self,other,"DIA_Tandor_Hallo_08_00");	//Ты пришел через Проход? Это хорошо. Мы уже потеряли там много хороших людей.
-	AI_Output(self,other,"DIA_Tandor_Hallo_08_01");	//Я хорошо знаю, каково там - я служил в разведотряде некоторое время.
-	AI_Output(self,other,"DIA_Tandor_Hallo_08_02");	//У тебя есть оружие? Если тебе нужно хорошее оружие, обратись ко мне.
+	AI_Output(self,other,"DIA_Tandor_Hallo_08_00");	//You came over the pass? Well done. We have already lost a lot of men out there.
+	AI_Output(self,other,"DIA_Tandor_Hallo_08_01");	//I know myself what it's like out there - I accompanied a reconnaissance unit for a while.
+	AI_Output(self,other,"DIA_Tandor_Hallo_08_02");	//Do you have a weapon? If you need a good weapon, I'm your man.
 	if(!Npc_KnowsInfo(other,DIA_Garond_Equipment) && !Npc_KnowsInfo(other,DIA_Keroloth_WantTeach) && !Npc_KnowsInfo(other,DIA_Dobar_Waffe))
 	{
 		Log_CreateTopic(TOPIC_Trader_OC,LOG_NOTE);
-		B_LogEntry(TOPIC_Trader_OC,"Тандор продает оружие в замке.");
+		B_LogEntry(TOPIC_Trader_OC,"Tandor trades in weapons at the castle.");
 	};
 };
 
@@ -47,7 +47,7 @@ instance DIA_Tandor_Trupp(C_Info)
 	nr = 2;
 	condition = DIA_Tandor_Trupp_Condition;
 	information = DIA_Tandor_Trupp_Info;
-	description = "Что стало с этим отрядом?";
+	description = "What became of the unit?";
 };
 
 
@@ -61,11 +61,11 @@ func int DIA_Tandor_Trupp_Condition()
 
 func void DIA_Tandor_Trupp_Info()
 {
-	AI_Output(other,self,"DIA_Tandor_Trupp_15_00");	//Что стало с этим отрядом?
-	AI_Output(self,other,"DIA_Tandor_Trupp_08_01");	//Мы проводили разведку местности и собирались продвинуться к побережью. Мы разбили лагерь в пещере.
-	AI_Output(self,other,"DIA_Tandor_Trupp_08_02");	//Но поздно ночью пришли орки. Они осветили склон факелами и обнаружили нас.
-	AI_Output(self,other,"DIA_Tandor_Trupp_08_03");	//Мы попытались скрыться, но я единственный, кому удалось пробиться к своим...
-	AI_Output(self,other,"DIA_Tandor_Trupp_08_04");	//Вскоре после этого орки возвели огромный частокол, и нам пришлось отступить в замок.
+	AI_Output(other,self,"DIA_Tandor_Trupp_15_00");	//What became of the unit?
+	AI_Output(self,other,"DIA_Tandor_Trupp_08_01");	//We scouted the area and wanted to advance to the coast. We set up our camp in a cave.
+	AI_Output(self,other,"DIA_Tandor_Trupp_08_02");	//It was late at night when the orcs came. They charged up the slope with torches and drums - and discovered us.
+	AI_Output(self,other,"DIA_Tandor_Trupp_08_03");	//We tried to flee, but I was the only one who got through ...
+	AI_Output(self,other,"DIA_Tandor_Trupp_08_04");	//Soon after that, the orcs erected their big palisade and we pulled back into the castle.
 };
 
 
@@ -88,7 +88,7 @@ func int DIA_Tandor_Trade_Condition()
 
 func void DIA_Tandor_Trade_Info()
 {
-	AI_Output(other,self,"DIA_Tandor_Trade_15_00");	//Покажи мне свои товары.
+	AI_Output(other,self,"DIA_Tandor_Trade_15_00");	//Show me your wares.
 	B_GiveTradeInv(self);
 	Trade_IsActive = TRUE;
 };
@@ -100,7 +100,7 @@ instance DIA_Tandor_Equipment(C_Info)
 	nr = 3;
 	condition = DIA_Tandor_Equipment_Condition;
 	information = DIA_Tandor_Equipment_Info;
-	description = "Меня послал Гаронд - мне нужно снаряжение.";
+	description = "Garond sent me - I need some gear.";
 };
 
 
@@ -114,35 +114,35 @@ func int DIA_Tandor_Equipment_Condition()
 
 func void DIA_Tandor_Equipment_Info()
 {
-	AI_Output(other,self,"DIA_Tandor_Equipment_15_00");	//Меня послал Гаронд - мне нужно снаряжение.
-	AI_Output(self,other,"DIA_Tandor_Equipment_08_01");	//Для ближнего или дальнего боя?
+	AI_Output(other,self,"DIA_Tandor_Equipment_15_00");	//Garond sent me - I need some gear.
+	AI_Output(self,other,"DIA_Tandor_Equipment_08_01");	//Close or long-range combat?
 	Info_ClearChoices(DIA_Tandor_Equipment);
-	Info_AddChoice(DIA_Tandor_Equipment,"Для ближнего боя.",DIA_Tandor_Equipment_Nah);
-	Info_AddChoice(DIA_Tandor_Equipment,"Для дальнего боя.",DIA_Tandor_Equipment_Fern);
+	Info_AddChoice(DIA_Tandor_Equipment,"Close combat.",DIA_Tandor_Equipment_Nah);
+	Info_AddChoice(DIA_Tandor_Equipment,"Long-range combat.",DIA_Tandor_Equipment_Fern);
 };
 
 func void DIA_Tandor_Equipment_Nah()
 {
-	AI_Output(other,self,"DIA_Tandor_Equipment_Nah_15_00");	//Для ближнего боя.
-	AI_Output(self,other,"DIA_Tandor_Equipment_Nah_08_01");	//Одноручное или двуручное?
+	AI_Output(other,self,"DIA_Tandor_Equipment_Nah_15_00");	//Close combat.
+	AI_Output(self,other,"DIA_Tandor_Equipment_Nah_08_01");	//One-handed or two-handed fighter?
 	Info_ClearChoices(DIA_Tandor_Equipment);
-	Info_AddChoice(DIA_Tandor_Equipment,"Одноручное.",DIA_Tandor_Equipment_Ein);
-	Info_AddChoice(DIA_Tandor_Equipment,"Двуручное.",DIA_Tandor_Equipment_Zwei);
+	Info_AddChoice(DIA_Tandor_Equipment,"One-handed.",DIA_Tandor_Equipment_Ein);
+	Info_AddChoice(DIA_Tandor_Equipment,"Two-handed.",DIA_Tandor_Equipment_Zwei);
 };
 
 func void DIA_Tandor_Equipment_Fern()
 {
-	AI_Output(other,self,"DIA_Tandor_Equipment_Fern_15_00");	//Для дальнего боя.
-	AI_Output(self,other,"DIA_Tandor_Equipment_Fern_08_01");	//Лук или арбалет?
+	AI_Output(other,self,"DIA_Tandor_Equipment_Fern_15_00");	//Long-range combat.
+	AI_Output(self,other,"DIA_Tandor_Equipment_Fern_08_01");	//Bow or crossbow?
 	Info_ClearChoices(DIA_Tandor_Equipment);
-	Info_AddChoice(DIA_Tandor_Equipment,"Лук.",DIA_Tandor_Equipment_Bow);
-	Info_AddChoice(DIA_Tandor_Equipment,"Арбалет.",DIA_Tandor_Equipment_Crossbow);
+	Info_AddChoice(DIA_Tandor_Equipment,"Bow",DIA_Tandor_Equipment_Bow);
+	Info_AddChoice(DIA_Tandor_Equipment,"Crossbow",DIA_Tandor_Equipment_Crossbow);
 };
 
 func void DIA_Tandor_Equipment_Ein()
 {
-	AI_Output(other,self,"DIA_Tandor_Equipment_Ein_15_00");	//Одноручное.
-	AI_Output(self,other,"DIA_Tandor_Equipment_Ein_08_01");	//Тогда возьми этот Дробитель камней. Это хорошее оружие.
+	AI_Output(other,self,"DIA_Tandor_Equipment_Ein_15_00");	//One-handed.
+	AI_Output(self,other,"DIA_Tandor_Equipment_Ein_08_01");	//Then take this stonebreaker. A good weapon.
 	CreateInvItems(self,ItMw_Steinbrecher,1);
 	B_GiveInvItems(self,other,ItMw_Steinbrecher,1);
 	Info_ClearChoices(DIA_Tandor_Equipment);
@@ -150,8 +150,8 @@ func void DIA_Tandor_Equipment_Ein()
 
 func void DIA_Tandor_Equipment_Zwei()
 {
-	AI_Output(other,self,"DIA_Tandor_Equipment_Zwei_15_00");	//Двуручное.
-	AI_Output(self,other,"DIA_Tandor_Equipment_Zwei_08_01");	//Тебе понравится этот двуручник.
+	AI_Output(other,self,"DIA_Tandor_Equipment_Zwei_15_00");	//Two-handed.
+	AI_Output(self,other,"DIA_Tandor_Equipment_Zwei_08_01");	//You are well-armed with this two-hander.
 	CreateInvItems(self,ItMw_Zweihaender1,1);
 	B_GiveInvItems(self,other,ItMw_Zweihaender1,1);
 	Info_ClearChoices(DIA_Tandor_Equipment);
@@ -159,8 +159,8 @@ func void DIA_Tandor_Equipment_Zwei()
 
 func void DIA_Tandor_Equipment_Bow()
 {
-	AI_Output(other,self,"DIA_Tandor_Equipment_Bow_15_00");	//Лук.
-	AI_Output(self,other,"DIA_Tandor_Equipment_Bow_08_01");	//Этот охотничий лук как нельзя лучше подойдет тебе. Я также дам тебе колчан стрел.
+	AI_Output(other,self,"DIA_Tandor_Equipment_Bow_15_00");	//Bow.
+	AI_Output(self,other,"DIA_Tandor_Equipment_Bow_08_01");	//This hunting bow is exactly right for you. And I'll give you some arrows, too.
 	CreateInvItems(self,ItRw_Bow_L_03,1);
 	B_GiveInvItems(self,other,ItRw_Bow_L_03,1);
 	CreateInvItems(other,ItMi_ArrowPack,1);
@@ -170,8 +170,8 @@ func void DIA_Tandor_Equipment_Bow()
 
 func void DIA_Tandor_Equipment_Crossbow()
 {
-	AI_Output(other,self,"DIA_Tandor_Equipment_Crossbow_15_00");	//Арбалет.
-	AI_Output(self,other,"DIA_Tandor_Equipment_Crossbow_08_01");	//Тогда возьми этот легкий арбалет. И болты к нему в придачу.
+	AI_Output(other,self,"DIA_Tandor_Equipment_Crossbow_15_00");	//Crossbow.
+	AI_Output(self,other,"DIA_Tandor_Equipment_Crossbow_08_01");	//Then take this light crossbow. You can also get bolts from me.
 	CreateInvItems(self,ItRw_Crossbow_L_02,1);
 	B_GiveInvItems(self,other,ItRw_Crossbow_L_02,1);
 	CreateInvItems(other,ItRw_Bolt,50);
@@ -187,7 +187,7 @@ instance DIA_Tandor_News(C_Info)
 	condition = DIA_Tandor_News_Condition;
 	information = DIA_Tandor_News_Info;
 	permanent = TRUE;
-	description = "Есть какие-нибудь новости?";
+	description = "Do you have any news?";
 };
 
 
@@ -201,15 +201,15 @@ func int DIA_Tandor_News_Condition()
 
 func void DIA_Tandor_News_Info()
 {
-	AI_Output(other,self,"DIA_Tandor_News_15_00");	//Есть какие-нибудь новости?
+	AI_Output(other,self,"DIA_Tandor_News_15_00");	//Do you have any news?
 	if(other.guild == GIL_DJG)
 	{
-		AI_Output(self,other,"DIA_Tandor_News_08_01");	//Единственная новость за последнее время - то, что вы, охотники на драконов, появились здесь.
+		AI_Output(self,other,"DIA_Tandor_News_08_01");	//The only thing that's happened recently is you dragon hunters coming here.
 	}
 	else
 	{
-		AI_Output(self,other,"DIA_Tandor_News_08_02");	//Сюда прибыли охотники на драконов.
-		AI_Output(self,other,"DIA_Tandor_News_08_03");	//Похоже, это крепкие ублюдки. Надеюсь, это действительно так, иначе вряд ли им удастся выжить здесь.
+		AI_Output(self,other,"DIA_Tandor_News_08_02");	//The dragon hunters have arrived.
+		AI_Output(self,other,"DIA_Tandor_News_08_03");	//They strike me as tough bastards - and I hope they are, because otherwise they won't survive for long.
 	};
 };
 
@@ -221,7 +221,7 @@ instance DIA_Tandor_WASISTLOS(C_Info)
 	condition = DIA_Tandor_WASISTLOS_Condition;
 	information = DIA_Tandor_WASISTLOS_Info;
 	permanent = TRUE;
-	description = "Что-то ты не весел.";
+	description = "That's not a happy face you're making.";
 };
 
 
@@ -235,14 +235,14 @@ func int DIA_Tandor_WASISTLOS_Condition()
 
 func void DIA_Tandor_WASISTLOS_Info()
 {
-	AI_Output(other,self,"DIA_Tandor_WASISTLOS_15_00");	//Что-то ты не весел.
+	AI_Output(other,self,"DIA_Tandor_WASISTLOS_15_00");	//That's not a happy face you're making.
 	if(MIS_OCGateOpen == TRUE)
 	{
-		AI_Output(self,other,"DIA_Tandor_WASISTLOS_08_01");	//Орки валят толпами. Скоро нам всем настанет конец.
+		AI_Output(self,other,"DIA_Tandor_WASISTLOS_08_01");	//The orcs will keep on coming. Until we're all dead.
 	}
 	else
 	{
-		AI_Output(self,other,"DIA_Tandor_WASISTLOS_08_02");	//Запасы продовольствия кончаются. Мы голодаем.
+		AI_Output(self,other,"DIA_Tandor_WASISTLOS_08_02");	//No decent food for weeks. I'm starving.
 	};
 };
 

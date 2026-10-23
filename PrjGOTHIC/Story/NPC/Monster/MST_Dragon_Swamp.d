@@ -41,7 +41,7 @@ func void B_SetVisuals_Dragon_Swamp()
 
 instance Dragon_Swamp(Mst_Default_Dragon_Swamp)
 {
-	name[0] = "Пандродор";
+	name[0] = "Pandrodor";
 	flags = NPC_FLAG_IMMORTAL;
 	B_SetVisuals_Dragon_Swamp();
 	Npc_SetToFistMode(self);

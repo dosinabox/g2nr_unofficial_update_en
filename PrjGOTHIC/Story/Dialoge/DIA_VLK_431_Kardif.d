@@ -24,7 +24,7 @@ instance DIA_Kardif_Hi(C_Info)
 	nr = 2;
 	condition = DIA_Kardif_Hi_Condition;
 	information = DIA_Kardif_Hi_Info;
-	description = "Как дела?";
+	description = "What's up?";
 };
 
 
@@ -35,17 +35,17 @@ func int DIA_Kardif_Hi_Condition()
 
 func void DIA_Kardif_Hi_Info()
 {
-	AI_Output(other,self,"DIA_Kardif_Hi_15_00");	//Как дела?
+	AI_Output(other,self,"DIA_Kardif_Hi_15_00");	//How are things?
 	if(self.aivar[AIV_LastFightAgainstPlayer] != FIGHT_LOST)
 	{
-		AI_Output(self,other,"DIA_Kardif_Hi_14_01");	//Если ты хочешь что-нибудь выпить, заказывай.
+		AI_Output(self,other,"DIA_Kardif_Hi_14_01");	//If you want something to drink, you'll have to order it.
 	}
 	else
 	{
-		AI_Output(self,other,"DIA_Kardif_Hallo_14_01");	//А тебе какое до этого дело?
+		AI_Output(self,other,"DIA_Kardif_Hallo_14_01");	//So, what's that to you?
 	};
 	Log_CreateTopic(TOPIC_CityTrader,LOG_NOTE);
-	B_LogEntry(TOPIC_CityTrader,"Кардиф торгует напитками в таверне в гавани.");
+	B_LogEntry(TOPIC_CityTrader,"Brahim draws and sells maps near the harbor.");
 };
 
 
@@ -55,7 +55,7 @@ instance DIA_Kardif_Hallo(C_Info)
 	nr = 2;
 	condition = DIA_Kardif_Hallo_Condition;
 	information = DIA_Kardif_Hallo_Info;
-	description = "Готов побиться об заклад, ты многое здесь слышишь...";
+	description = "I bet you overhear a lot of things...";
 };
 
 
@@ -69,76 +69,76 @@ func int DIA_Kardif_Hallo_Condition()
 
 func void DIA_Kardif_Hallo_Info()
 {
-	AI_Output(other,self,"DIA_Kardif_Hallo_15_00");	//Готов побиться об заклад, ты многое здесь слышишь...
-	AI_Output(self,other,"DIA_Kardif_Hallo_14_01");	//А тебе какое до этого дело?
-	AI_Output(other,self,"DIA_Kardif_Hallo_15_02");	//Мои уши всегда открыты для новостей.
-	AI_Output(self,other,"DIA_Kardif_Hallo_14_03");	//А кошелек у тебя тоже открыт?
-	AI_Output(self,other,"DIA_Kardif_Hallo_14_04");	//Каждая информация, которую я сообщу тебе, будет стоить 10 золотых монет.
+	AI_Output(other,self,"DIA_Kardif_Hallo_15_00");	//I bet you overhear a lot of things ...
+	AI_Output(self,other,"DIA_Kardif_Hallo_14_01");	//So, what's that to you?
+	AI_Output(other,self,"DIA_Kardif_Hallo_15_02");	//I've always got an open ear for news.
+	AI_Output(self,other,"DIA_Kardif_Hallo_14_03");	//Have you got your purse open, then?
+	AI_Output(self,other,"DIA_Kardif_Hallo_14_04");	//Every piece of information I give you will cost 10 gold pieces.
 	if(!Npc_KnowsInfo(other,DIA_Meldor_Interessantes))
 	{
 		Log_CreateTopic(TOPIC_CityTrader,LOG_NOTE);
-		B_LogEntry(TOPIC_CityTrader,"Кардиф, владелец кабака в гавани, приторговывает информацией.");
+		B_LogEntry(TOPIC_CityTrader,"Brahim draws and sells maps near the harbor.");
 	};
 	Info_ClearChoices(DIA_Kardif_Hallo);
-	Info_AddChoice(DIA_Kardif_Hallo,"Я не готов платить за информацию больше 5 монет.",DIA_Kardif_Hallo_Angebot);
-	Info_AddChoice(DIA_Kardif_Hallo,"Забудь об этом - я найду нужную мне информацию в другом месте.",DIA_Kardif_Hallo_Hart);
-	Info_AddChoice(DIA_Kardif_Hallo,"Хорошо, договорились.",DIA_Kardif_Hallo_Zehn);
+	Info_AddChoice(DIA_Kardif_Hallo,"I'll give you no more than 5 for your info.",DIA_Kardif_Hallo_Angebot);
+	Info_AddChoice(DIA_Kardif_Hallo,"Forget it - I'll get my info elsewhere.",DIA_Kardif_Hallo_Hart);
+	Info_AddChoice(DIA_Kardif_Hallo,"All right, agreed.",DIA_Kardif_Hallo_Zehn);
 };
 
 func void DIA_Kardif_Hallo_Zehn()
 {
-	AI_Output(other,self,"DIA_Kardif_Hallo_Zehn_15_00");	//Хорошо, договорились.
-	AI_Output(self,other,"DIA_Kardif_Hallo_Zehn_14_01");	//Ты заключил выгодную сделку. (усмехается) Я всегда к твоим услугам.
+	AI_Output(other,self,"DIA_Kardif_Hallo_Zehn_15_00");	//All right, agreed.
+	AI_Output(self,other,"DIA_Kardif_Hallo_Zehn_14_01");	//You struck a good bargain (grins). I'm always at your service.
 	Kardif_Deal = 10;
 	Info_ClearChoices(DIA_Kardif_Hallo);
 };
 
 func void DIA_Kardif_Hallo_Angebot()
 {
-	AI_Output(other,self,"DIA_Kardif_Hallo_Angebot_15_00");	//Я не готов платить за информацию больше 5 монет.
-	AI_Output(self,other,"DIA_Kardif_Hallo_Angebot_14_01");	//Что, 5 золотых монет? Ты хочешь разорить меня? (делает задумчивый вид) Давай сойдемся на 7.
+	AI_Output(other,self,"DIA_Kardif_Hallo_Angebot_15_00");	//I'll give you no more than 5 for your information.
+	AI_Output(self,other,"DIA_Kardif_Hallo_Angebot_14_01");	//What, 5 gold pieces? Are you trying to ruin me? (thinks briefly) - Let's make it 7.
 	Info_ClearChoices(DIA_Kardif_Hallo);
-	Info_AddChoice(DIA_Kardif_Hallo,"Нет, так не пойдет. Давай лучше 6!",DIA_Kardif_Hallo_KeinDeal);
-	Info_AddChoice(DIA_Kardif_Hallo,"Договорились, 7 золотых монет - неплохая цена.",DIA_Kardif_Hallo_Sieben);
+	Info_AddChoice(DIA_Kardif_Hallo,"No, it doesn't work that way. Let's say 6!",DIA_Kardif_Hallo_KeinDeal);
+	Info_AddChoice(DIA_Kardif_Hallo,"OK, 7 gold pieces sounds fair.",DIA_Kardif_Hallo_Sieben);
 };
 
 func void DIA_Kardif_Hallo_Hart()
 {
-	AI_Output(other,self,"DIA_Kardif_Hallo_Hart_15_00");	//Забудь об этом - я найду нужную мне информацию в другом месте.
-	AI_Output(self,other,"DIA_Kardif_Hallo_Hart_14_01");	//Хорошо, хорошо... я согласен и на 7.
+	AI_Output(other,self,"DIA_Kardif_Hallo_Hart_15_00");	//Forget it - I'll get my information elsewhere.
+	AI_Output(self,other,"DIA_Kardif_Hallo_Hart_14_01");	//All right, all right ... I'll go down to 7.
 	Info_ClearChoices(DIA_Kardif_Hallo);
-	Info_AddChoice(DIA_Kardif_Hallo,"Договорились, 7 золотых монет - неплохая цена.",DIA_Kardif_Hallo_Sieben);
-	Info_AddChoice(DIA_Kardif_Hallo,"Нет, мне не так уж сильно нужна твоя информация.",DIA_Kardif_Hallo_Ablehnen);
+	Info_AddChoice(DIA_Kardif_Hallo,"OK, 7 gold pieces sounds fair.",DIA_Kardif_Hallo_Sieben);
+	Info_AddChoice(DIA_Kardif_Hallo,"No, I don't need your information that bad.",DIA_Kardif_Hallo_Ablehnen);
 };
 
 func void DIA_Kardif_Hallo_Sieben()
 {
-	AI_Output(other,self,"DIA_Kardif_Hallo_Sieben_15_00");	//Договорились, 7 золотых монет - неплохая цена.
-	AI_Output(self,other,"DIA_Kardif_Hallo_Sieben_14_01");	//(усмехается) Мудрое решение. Ну, если тебе нужно будет что-то узнать, обращайся ко мне.
+	AI_Output(other,self,"DIA_Kardif_Hallo_Sieben_15_00");	//OK, 7 gold pieces sounds fair.
+	AI_Output(self,other,"DIA_Kardif_Hallo_Sieben_14_01");	//(grins) A wise decision. Well, so if there's anything you want to know, ask me.
 	Kardif_Deal = 7;
 	Info_ClearChoices(DIA_Kardif_Hallo);
 };
 
 func void DIA_Kardif_Hallo_Ablehnen()
 {
-	AI_Output(other,self,"DIA_Kardif_Hallo_Ablehnen_15_00");	//Нет, мне не так уж сильно нужна твоя информация.
-	AI_Output(self,other,"DIA_Kardif_Hallo_Ablehnen_14_01");	//Эй, подожди... (вздыхает) - хорошо, 5 золотых монет. Но это моя последняя цена!
+	AI_Output(other,self,"DIA_Kardif_Hallo_Ablehnen_15_00");	//No, I don't need your information that bad.
+	AI_Output(self,other,"DIA_Kardif_Hallo_Ablehnen_14_01");	//Hey, wait ... (sigh) - all right, 5 gold pieces. But that's my final offer!
 	Info_ClearChoices(DIA_Kardif_Hallo);
-	Info_AddChoice(DIA_Kardif_Hallo,"И почему нельзя было сразу сказать об этом?",DIA_Kardif_Hallo_Fuenf);
+	Info_AddChoice(DIA_Kardif_Hallo,"Why couldn't you say that right away?",DIA_Kardif_Hallo_Fuenf);
 };
 
 func void DIA_Kardif_Hallo_Fuenf()
 {
-	AI_Output(other,self,"DIA_Kardif_Hallo_Fuenf_15_00");	//И почему нельзя было сразу сказать об этом?
-	AI_Output(self,other,"DIA_Kardif_Hallo_Fuenf_14_01");	//Ох, я просто сейчас не в лучшей форме. Но, как бы то ни было - сделка есть сделка.
+	AI_Output(other,self,"DIA_Kardif_Hallo_Fuenf_15_00");	//Why couldn't you say that right away?
+	AI_Output(self,other,"DIA_Kardif_Hallo_Fuenf_14_01");	//Oh, I'm simply out of shape. But whatever - it's a deal.
 	Kardif_Deal = 5;
 	Info_ClearChoices(DIA_Kardif_Hallo);
 };
 
 func void DIA_Kardif_Hallo_KeinDeal()
 {
-	AI_Output(other,self,"DIA_Kardif_Hallo_KeinDeal_15_00");	//Нет, так не пойдет. Давай лучше 6!
-	AI_Output(self,other,"DIA_Kardif_Hallo_KeinDeal_14_01");	//Ты отъявленный негодяй, скажу я тебе. Ну, если ты так настаиваешь, информация тебе обойдется в 6 золотых монет.
+	AI_Output(other,self,"DIA_Kardif_Hallo_KeinDeal_15_00");	//No, it doesn't work that way. Let's say 6!
+	AI_Output(self,other,"DIA_Kardif_Hallo_KeinDeal_14_01");	//You're a scoundrel, you know that? Well, if you insist, let's say 6 gold pieces for each piece of information.
 	Kardif_Deal = 6;
 	Info_ClearChoices(DIA_Kardif_Hallo);
 };
@@ -152,7 +152,7 @@ instance DIA_Kardif_TRADE(C_Info)
 	information = DIA_Kardif_TRADE_Info;
 	permanent = TRUE;
 	trade = TRUE;
-	description = "Дай мне что-нибудь выпить.";
+	description = "Give me something to drink.";
 };
 
 
@@ -166,7 +166,7 @@ func int DIA_Kardif_TRADE_Condition()
 
 func void DIA_Kardif_TRADE_Info()
 {
-	AI_Output(other,self,"DIA_Kardif_TRADE_15_00");	//Дай мне что-нибудь выпить.
+	AI_Output(other,self,"DIA_Kardif_TRADE_15_00");	//Give me something to drink.
 	B_GiveTradeInv(self);
 	Trade_IsActive = TRUE;
 };
@@ -226,7 +226,7 @@ func void B_BuildInfoDialog_Kardif()
 
 func void B_SayKardifZuwenigGold()
 {
-	AI_Output(self,other,"B_SayKardifZuwenigGold_14_00");	//Возвращайся, когда у тебя будет достаточно золота.
+	AI_Output(self,other,"B_SayKardifZuwenigGold_14_00");	//Come back when you have enough gold.
 	Info_ClearChoices(DIA_Kardif_TradeInfo);
 };
 
@@ -237,7 +237,7 @@ instance DIA_Kardif_TradeInfo(C_Info)
 	condition = DIA_Kardif_TradeInfo_Condition;
 	information = DIA_Kardif_TradeInfo_Info;
 	permanent = TRUE;
-	description = "Мне нужна информация.";
+	description = "I need some information.";
 };
 
 
@@ -251,18 +251,18 @@ func int DIA_Kardif_TradeInfo_Condition()
 
 func void DIA_Kardif_TradeInfo_Info()
 {
-	AI_Output(other,self,"DIA_Kardif_TradeInfo_15_00");	//Мне нужна информация.
+	AI_Output(other,self,"DIA_Kardif_TradeInfo_15_00");	//I need information.
 	B_BuildInfoDialog_Kardif();
 };
 
 func void DIA_Kardif_Buerger_Info()
 {
-	AI_Output(other,self,"DIA_Kardif_Buerger_15_00");	//Кого считают влиятельными людьми в этом городе?
+	AI_Output(other,self,"DIA_Kardif_Buerger_15_00");	//Who counts among the influential citizens in this town?
 	if(B_GiveInvItems(other,self,ItMi_Gold,Kardif_Deal))
 	{
-		AI_Output(self,other,"DIA_Kardif_Buerger_14_01");	//Здесь, в порту, ты никого из них не найдешь. Единственный влиятельный человек здесь - это Лемар.
-		AI_Output(self,other,"DIA_Kardif_Buerger_14_02");	//Этот ростовщик не очень популярен, но у него есть золото, и другие влиятельные горожане должны ему деньги.
-		AI_Output(self,other,"DIA_Kardif_Buerger_14_03");	//Торговцы и мастера тоже очень влиятельные люди - и даже слишком, если тебе интересно мое мнение.
+		AI_Output(self,other,"DIA_Kardif_Buerger_14_01");	//You won't find anyone down here at the harbor. The only powerful man here is Lehmar.
+		AI_Output(self,other,"DIA_Kardif_Buerger_14_02");	//The moneylender is not very popular, but he has gold, and other influential citizens owe him money.
+		AI_Output(self,other,"DIA_Kardif_Buerger_14_03");	//The merchants and craftsmen also have a lot of influence - too much if you ask me.
 		DIA_Kardif_Buerger_permanent = TRUE;
 		B_BuildInfoDialog_Kardif();
 	}
@@ -274,12 +274,12 @@ func void DIA_Kardif_Buerger_Info()
 
 func void DIA_Kardif_Lehmar_Info()
 {
-	AI_Output(other,self,"DIA_Kardif_Add_15_00");	//Кто должен Лемару?
+	AI_Output(other,self,"DIA_Kardif_Add_15_00");	//Who's in debt to Lehmar?
 	if(B_GiveInvItems(other,self,ItMi_Gold,Kardif_Deal))
 	{
-		AI_Output(self,other,"DIA_Kardif_Add_14_01");	//(смеется) Если ты хочешь узнать это, тебе стоит заглянуть в его гроссбух.
-		AI_Output(self,other,"DIA_Kardif_Add_14_02");	//Только это будет очень непросто сделать незаметно.
-		AI_Output(self,other,"DIA_Kardif_Add_14_03");	//Насколько мне известно, он всегда носит его с собой...
+		AI_Output(self,other,"DIA_Kardif_Add_14_01");	//(laughs) If you want to know that, you should take a look in his ledger.
+		AI_Output(self,other,"DIA_Kardif_Add_14_02");	//Only it might be pretty difficult to do that without him noticing.
+		AI_Output(self,other,"DIA_Kardif_Add_14_03");	//As far as I know, he always carries it with him...
 		DIA_Kardif_Lehmar_permanent = TRUE;
 		B_BuildInfoDialog_Kardif();
 	}
@@ -291,13 +291,13 @@ func void DIA_Kardif_Lehmar_Info()
 
 func void DIA_Kardif_Arbeit_Info()
 {
-	AI_Output(other,self,"DIA_Kardif_Arbeit_15_00");	//Где я могу найти работу?
+	AI_Output(other,self,"DIA_Kardif_Arbeit_15_00");	//Where can I find work?
 	if(B_GiveInvItems(other,self,ItMi_Gold,Kardif_Deal))
 	{
-		AI_Output(self,other,"DIA_Kardif_Arbeit_14_01");	//Ты вряд ли найдешь работу здесь, в порту. Тебе нужно обратиться к мастерам в нижней части города.
+		AI_Output(self,other,"DIA_Kardif_Arbeit_14_01");	//You're not likely to find work down here at the harbor. You need to go to the craftsmen in the lower part of town for that.
 		if(!Npc_IsDead(VLK_438_Alrik))
 		{
-			AI_Output(self,other,"DIA_Kardif_Arbeit_14_02");	//Но если у тебя есть приличный меч, ты можешь вызвать Альрика на поединок. Ты найдешь его за складом, он сражается за золото.
+			AI_Output(self,other,"DIA_Kardif_Arbeit_14_02");	//But if you wield a decent blade, you could go challenge Alrik. He fights for gold, behind the warehouse.
 		};
 		DIA_Kardif_Arbeit_permanent = TRUE;
 		B_BuildInfoDialog_Kardif();
@@ -310,24 +310,24 @@ func void DIA_Kardif_Arbeit_Info()
 
 func void DIA_Addon_Kardif_MissingPeople_Info()
 {
-	AI_Output(other,self,"DIA_Addon_Kardif_MissingPeople_15_00");	//Что ты знаешь о пропавших горожанах?
+	AI_Output(other,self,"DIA_Addon_Kardif_MissingPeople_15_00");	//What do you know about the missing citizens?
 	if(B_GiveInvItems(other,self,ItMi_Gold,Kardif_Deal))
 	{
-		AI_Output(self,other,"DIA_Addon_Kardif_MissingPeople_14_01");	//Все, что я знаю - это то, что за последние дни исчезли несколько людей.
-		AI_Output(self,other,"DIA_Addon_Kardif_MissingPeople_14_02");	//Говорят, что больше всего пропавших здесь, в порту. Думаю, тебе стоит расспросить местных.
-		AI_Output(self,other,"DIA_Addon_Kardif_MissingPeople_14_03");	//В нижней части города тоже исчезли люди.
-		AI_Output(self,other,"DIA_Addon_Kardif_MissingPeople_14_04");	//Если хочешь знать больше, поговори с Корагоном.
-		AI_Output(self,other,"DIA_Addon_Kardif_MissingPeople_14_05");	//У него пивная в нижней части города, и думаю, что от его уха не укрываются такие новости.
+		AI_Output(self,other,"DIA_Addon_Kardif_MissingPeople_14_01");	//All I know is that some people have vanished during the last few days.
+		AI_Output(self,other,"DIA_Addon_Kardif_MissingPeople_14_02");	//It's especially bad down here at the harbor, they say. Maybe you should ask around here a bit.
+		AI_Output(self,other,"DIA_Addon_Kardif_MissingPeople_14_03");	//There were some cases in the lower part of the city, too.
+		AI_Output(self,other,"DIA_Addon_Kardif_MissingPeople_14_04");	//If you want to know more, you should talk to Coragon.
+		AI_Output(self,other,"DIA_Addon_Kardif_MissingPeople_14_05");	//He has his pub in the lower part of town, and he's likely to hear a thing or two.
 		Log_CreateTopic(TOPIC_Addon_WhoStolePeople,LOG_MISSION);
 		Log_SetTopicStatus(TOPIC_Addon_WhoStolePeople,LOG_RUNNING);
 		if((Halvor_Ausgeliefert == FALSE) && !Npc_IsDead(Halvor))
 		{
-			AI_Output(self,other,"DIA_Addon_Kardif_MissingPeople_14_06");	//Халвор, торговец рыбой из лавки на пристани, тоже может кое-что знать - к нему заходит много людей.
-			B_LogEntry(TOPIC_Addon_WhoStolePeople,"Кардиф говорит, что мне стоит поговорить о пропавших людях с Корагоном, владельцем трактира в нижней части города, а также с Халвором, торгующим рыбой в гавани.");
+			AI_Output(self,other,"DIA_Addon_Kardif_MissingPeople_14_06");	//Halvor, the fish merchant down by the quay, might know something, too. Many people frequent him.
+			B_LogEntry(TOPIC_Addon_WhoStolePeople,"Kardif says I should ask Coragon, the tavern landlord from the lower part of town.");
 		}
 		else
 		{
-			B_LogEntry(TOPIC_Addon_WhoStolePeople,"Кардиф говорит, что мне стоит поговорить о пропавших людях с Корагоном, владельцем трактира в нижней части города.");
+			B_LogEntry(TOPIC_Addon_WhoStolePeople,"Kardif says I should ask Coragon, the tavern landlord from the lower part of town.");
 		};
 		DIA_Addon_Kardif_MissingPeople_permanent = TRUE;
 		B_BuildInfoDialog_Kardif();
@@ -345,13 +345,13 @@ func void DIA_Kardif_Lernen_Info()
 	var int Kardif_Log_Lares;
 	var int Kardif_Log_Ignaz;
 	var int Kardif_Log_Brahim;
-	AI_Output(other,self,"DIA_Kardif_Lernen_15_00");	//А у кого здесь можно поучиться чему-нибудь?
+	AI_Output(other,self,"DIA_Kardif_Lernen_15_00");	//Who can teach me something here?
 	if(B_GiveInvItems(other,self,ItMi_Gold,Kardif_Deal))
 	{
-		AI_Output(self,other,"DIA_Kardif_Lernen_14_01");	//Здесь, в портовом районе, есть несколько знающих людей.
+		AI_Output(self,other,"DIA_Kardif_Lernen_14_01");	//There are a few competent people here in the harbor district.
 		if(!Npc_IsDead(VLK_461_Carl))
 		{
-			AI_Output(self,other,"DIA_Kardif_Lernen_14_02");	//Карл, кузнец - крепкий парень. Ручаюсь, он сможет помочь тебе стать сильнее.
+			AI_Output(self,other,"DIA_Kardif_Lernen_14_02");	//Carl the blacksmith is a sturdy fellow. I bet he can show you how to get stronger.
 			if(!Npc_KnowsInfo(other,DIA_Carl_Lernen))
 			{
 				Kardif_Log_Carl = TRUE;
@@ -359,7 +359,7 @@ func void DIA_Kardif_Lernen_Info()
 		};
 		if(!Npc_IsDead(VLK_438_Alrik))
 		{
-			AI_Output(self,other,"DIA_Kardif_Lernen_14_03");	//Альрик опытен в боевых искусствах. А Ларес - мошенник, каких свет не видывал. Он тоже заходит иногда в порт.
+			AI_Output(self,other,"DIA_Kardif_Lernen_14_03");	//Alrik knows a lot about fighting. And Lares is a cunning rogue. He's down here at the harbor sometimes as well.
 			if(Alrik_Teach1H == FALSE)
 			{
 				Kardif_Log_Alrik = TRUE;
@@ -375,18 +375,18 @@ func void DIA_Kardif_Lernen_Info()
 		};
 		if(!Npc_IsDead(Ignaz))
 		{
-			AI_Output(self,other,"DIA_Kardif_Lernen_14_04");	//А если ты настолько выжил из ума, чтоб пойти к старому Игнацу - он знает толк в алхем... алхим... ну, как это... зельях.
+			AI_Output(self,other,"DIA_Kardif_Lernen_14_04");	//And if you're crazy enough to go see old Ignaz - he knows all about aleche ... almich ... potions.
 			if(Ignaz_TeachAlchemy == FALSE)
 			{
 				Kardif_Log_Ignaz = TRUE;
 			};
 		};
-		AI_Output(other,self,"DIA_Kardif_Lernen_15_05");	//И где мне найти всех этих людей?
-		AI_Output(self,other,"DIA_Kardif_Lernen_14_06");	//(стонет) Боже, король успеет выиграть войну против орков, прежде чем я тебе объясню все это.
+		AI_Output(other,self,"DIA_Kardif_Lernen_15_05");	//Where can I find all these people?
+		AI_Output(self,other,"DIA_Kardif_Lernen_14_06");	//(groans) Boy, the King will have won his war against the orcs before I'm done explaining that to you.
 		if(!Npc_IsDead(Brahim))
 		{
-			AI_Output(self,other,"DIA_Kardif_Lernen_14_07");	//Просто осмотрись в портовом районе, ты обязательно найдешь их. А если ты хочешь лучше ориентироваться здесь, зайди к Ибрагиму и купи у него карту.
-			AI_Output(self,other,"DIA_Kardif_Lernen_14_08");	//Его совсем легко найти. Он живет в соседнем доме направо от моего трактира. (бормочет) Я должен был взять в два раза больше за эту информацию.
+			AI_Output(self,other,"DIA_Kardif_Lernen_14_07");	//Just look around the harbor district, and you're bound to find them. And if you don't know your way about, go to Brahim and buy yourself a map.
+			AI_Output(self,other,"DIA_Kardif_Lernen_14_08");	//HE is easy to find. His hut is right next to my pub. (murmurs) I should have charged double for that one.
 			if(Brahim_Trade == FALSE)
 			{
 				Kardif_Log_Brahim = TRUE;
@@ -425,7 +425,7 @@ func void DIA_Kardif_Lernen_Info()
 		else if(Kardif_Log_Brahim == TRUE)
 		{
 			Log_CreateTopic(TOPIC_CityTrader,LOG_NOTE);
-			B_LogEntry(TOPIC_CityTrader,"Ибрагим рисует карты и продает их в гавани.");
+			B_LogEntry(TOPIC_CityTrader,"Brahim draws and sells maps near the harbor.");
 			Brahim_Trade = TRUE;
 		};
 		DIA_Kardif_Lernen_permanent = TRUE;
@@ -439,12 +439,12 @@ func void DIA_Kardif_Lernen_Info()
 
 func void DIA_Kardif_Diebeswerk_Info()
 {
-	AI_Output(other,self,"DIA_Kardif_Diebeswerk_15_00");	//А нет ли здесь какой-нибудь 'особой' работы? Мне бы хотелось побыстрее заработать денег.
+	AI_Output(other,self,"DIA_Kardif_Diebeswerk_15_00");	//Is there any 'special' work to be had around here where I could make some quick money?
 	if(B_GiveInvItems(other,self,ItMi_Gold,Kardif_Deal))
 	{
-		AI_Output(self,other,"DIA_Kardif_Diebeswerk_14_01");	//Что-нибудь особого, говоришь? Хмм...
+		AI_Output(self,other,"DIA_Kardif_Diebeswerk_14_01");	//Something special, you say? Hmmm...
 		AI_PlayAni(self,"T_SEARCH");
-		AI_Output(self,other,"DIA_Kardif_Diebeswerk_14_02");	//... попробуй поговорить с Нагуром. Возможно, он сможет помочь тебе.
+		AI_Output(self,other,"DIA_Kardif_Diebeswerk_14_02");	//...go talk to Nagur then. Maybe he can help you.
 		DIA_Kardif_Diebeswerk_permanent = TRUE;
 		B_BuildInfoDialog_Kardif();
 	}
@@ -456,32 +456,32 @@ func void DIA_Kardif_Diebeswerk_Info()
 
 func void B_Kardif_AboutDaronChest()
 {
-	AI_Output(self,other,"DIA_Kardif_Diebeswerk2_14_03");	//Ну, у Зуриса, торговца зельями на рынке, сейчас гостит Дарон, маг Огня.
+	AI_Output(self,other,"DIA_Kardif_Diebeswerk2_14_03");	//Well, Zuris, the potion vendor in the marketplace, currently has a guest - Daron the Fire Magician.
 	DIA_Common_So();
-	AI_Output(self,other,"DIA_Kardif_Diebeswerk2_14_05");	//При нем есть новый сундучок, сделанный специально для него Торбеном, плотником.
-	AI_Output(self,other,"DIA_Kardif_Diebeswerk2_14_06");	//Говорят, что этот Дарон носит с собой несметные сокровища. Но ты ничего не слышал от меня, понятно?
+	AI_Output(self,other,"DIA_Kardif_Diebeswerk2_14_05");	//He had a new chest made specially for him by Thorben the carpenter.
+	AI_Output(self,other,"DIA_Kardif_Diebeswerk2_14_06");	//They say that this Daron has brought a bunch of valuable stuff with him. But you didn't hear that from me, understand?
 	DIA_Kardif_Diebeswerk2_permanent = TRUE;
 };
 
 func void DIA_Kardif_Diebeswerk2_Info()
 {
-	AI_Output(other,self,"DIA_Kardif_Diebeswerk2_15_00");	//Есть что-нибудь 'особенное' для меня?
+	AI_Output(other,self,"DIA_Kardif_Diebeswerk2_15_00");	//Got anything 'special' for me to do?
 	if(Kardif_Busted == TRUE)
 	{
-		AI_Output(self,other,"DIA_Kardif_Crew_14_04");	//Ты обращаешься не по адресу. Я простой трактирщик.
+		AI_Output(self,other,"DIA_Kardif_Crew_14_04");	//You're asking the wrong guy. I just run this pub.
 	}
 	else if(C_MartinIsInTavern())
 	{
 		AI_WaitTillEnd(self,other);
 		AI_PlayAni(self,"T_SEARCH");
-		AI_Output(self,other,"DIA_Kardif_Crew_14_04");	//Ты обращаешься не по адресу. Я простой трактирщик.
+		AI_Output(self,other,"DIA_Kardif_Crew_14_04");	//You're asking the wrong guy. I just run this pub.
 	}
 	else if((Kardif_KnowsSCAsThief == TRUE) || B_GiveInvItems(other,self,ItMi_Gold,Kardif_Deal))
 	{
 		if(Kardif_KnowsSCAsThief == FALSE)
 		{
-			AI_Output(self,other,"DIA_Kardif_Diebeswerk2_14_01");	//Да, есть кое-что - но это заинтересует тебя, только если ты блещешь разносторонними талантами.
-			AI_Output(other,self,"DIA_Kardif_Diebeswerk2_15_02");	//Выкладывай, что там у тебя?
+			AI_Output(self,other,"DIA_Kardif_Diebeswerk2_14_01");	//I've got something for you - but that should only interest you if you're a man of versatile talents.
+			AI_Output(other,self,"DIA_Kardif_Diebeswerk2_15_02");	//What have you got?
 		};
 		B_Kardif_AboutDaronChest();
 		B_BuildInfoDialog_Kardif();
@@ -494,14 +494,14 @@ func void DIA_Kardif_Diebeswerk2_Info()
 
 func void DIA_Kardif_Kerl_Info()
 {
-	AI_Output(other,self,"DIA_Kardif_Kerl_15_00");	//Как выглядел этот парень?
+	AI_Output(other,self,"DIA_Kardif_Kerl_15_00");	//What did the guy look like?
 	if(B_GiveInvItems(other,self,ItMi_Gold,Kardif_Deal))
 	{
-		AI_Output(self,other,"DIA_Kardif_Kerl_14_01");	//Ну, он довольно высокий, темнокожий и сильный. Он не носит униформы. Какой-то он... зловещий.
-		AI_Output(other,self,"DIA_Kardif_Kerl_15_02");	//А его лицо?
-		AI_Output(self,other,"DIA_Kardif_Kerl_14_03");	//Его лицо? Когда он глядел на меня, я был рад, что он пришел не за мной.
-		AI_Output(self,other,"DIA_Kardif_Kerl_14_04");	//В его глазах было что-то пугающее. Ну, как бы то ни было, я думаю... ты должен пойти, повидаться с ним. Это должно быть интересно.
-		AI_Output(other,self,"DIA_Kardif_Kerl_15_05");	//Да... весь вопрос в том, для кого...
+		AI_Output(self,other,"DIA_Kardif_Kerl_14_01");	//Well, rather tall, dark-skinned and strong - but no uniform. Somehow... menacing.
+		AI_Output(other,self,"DIA_Kardif_Kerl_15_02");	//And his face?
+		AI_Output(self,other,"DIA_Kardif_Kerl_14_03");	//His face? When he looked at me I was glad that it wasn't me he had come for.
+		AI_Output(self,other,"DIA_Kardif_Kerl_14_04");	//There was something scary in his eyes - anyway, I think you should go see him. This is bound to be interesting.
+		AI_Output(other,self,"DIA_Kardif_Kerl_15_05");	//Yeah... the question is, for whom...
 		DIA_Kardif_Kerl_permanent = TRUE;
 		B_BuildInfoDialog_Kardif();
 	}
@@ -513,18 +513,18 @@ func void DIA_Kardif_Kerl_Info()
 
 func void DIA_Kardif_DOPE_Info()
 {
-	AI_Output(other,self,"DIA_Kardif_DOPE_15_01");	//Где мне здесь купить травки?
+	AI_Output(other,self,"DIA_Kardif_DOPE_15_01");	//Where can I buy weed here?
 	if(Kardif_Busted == TRUE)
 	{
-		AI_Output(self,other,"DIA_Kardif_DOPE_14_00");	//Только не здесь - я не имею дела с подобными вещами.
+		AI_Output(self,other,"DIA_Kardif_DOPE_14_00");	//Certainly not here - I've nothing to do with stuff like that.
 		Undercover_Failed_Kardif = TRUE;
 		B_CheckRedLightUndercover();
 	}
 	else if(B_GiveInvItems(other,self,ItMi_Gold,Kardif_Deal))
 	{
-		AI_Output(self,other,"DIA_Kardif_DOPE_14_02");	//Только не здесь.
-		AI_Output(other,self,"DIA_Kardif_DOPE_15_03");	//Ладно, тогда где?
-		AI_Output(self,other,"DIA_Kardif_DOPE_14_04");	//Я бы на твоем месте поговорил с Мелдором - он дымит тут днями напролет.
+		AI_Output(self,other,"DIA_Kardif_DOPE_14_02");	//Certainly not here.
+		AI_Output(other,self,"DIA_Kardif_DOPE_15_03");	//All right, where then?
+		AI_Output(self,other,"DIA_Kardif_DOPE_14_04");	//I'd talk to Meldor if I were you - after all, he smokes all day.
 		DIA_Kardif_DOPE_perm = TRUE;
 		B_BuildInfoDialog_Kardif();
 	}
@@ -536,16 +536,16 @@ func void DIA_Kardif_DOPE_Info()
 
 func void DIA_Kardif_Paket_Info()
 {
-	AI_Output(other,self,"DIA_Kardif_Paket_15_00");	//Ты что-нибудь слышал о тюке болотной травы?
+	AI_Output(other,self,"DIA_Kardif_Paket_15_00");	//What do you know about a package of swampweed?
 	if(B_GiveInvItems(other,self,ItMi_Gold,Kardif_Deal))
 	{
-		AI_Output(self,other,"DIA_Kardif_Paket_14_01");	//Тот, кто владеет этим тюком - богатый человек. И, возможно, весьма расслабленный тоже!
-		AI_Output(other,self,"DIA_Kardif_Paket_15_02");	//Не пытайся провести меня. Ты что-то знаешь. Давай, выкладывай!
-		AI_Output(self,other,"DIA_Kardif_Paket_14_03");	//Хорошо, хорошо - этот парень недавно заходил в мой трактир. Он из наемников.
-		AI_Output(self,other,"DIA_Kardif_Paket_14_04");	//Он сказал, что продал тюк болотной травы в гавани, но, конечно же, он был обкуренный в хлам. Это все, что я знаю.
+		AI_Output(self,other,"DIA_Kardif_Paket_14_01");	//Whoever owns such a package is a rich man. And probably a very relaxed man as well!
+		AI_Output(other,self,"DIA_Kardif_Paket_15_02");	//Don't try to fool me. You know something. So spit it out!
+		AI_Output(self,other,"DIA_Kardif_Paket_14_03");	//All right, all right - this fellow came to my pub the other day. One of the mercenaries.
+		AI_Output(self,other,"DIA_Kardif_Paket_14_04");	//He said that he'd sold a package of swampweed at the harbor, but of course he was completely stoned. That's all I know.
 		if(MIS_Andre_WAREHOUSE == LOG_RUNNING)
 		{
-			B_LogEntry(TOPIC_Warehouse,"Кардиф говорил с наемником. У этого парня был тюк болотной травы, который он хотел продать.");
+			B_LogEntry(TOPIC_Warehouse,"Kardif's been talking to a mercenary. The guy had a package of swampweed he was looking to sell.");
 		};
 		DIA_Kardif_Paket_perm = TRUE;
 		B_BuildInfoDialog_Kardif();
@@ -581,20 +581,20 @@ func int DIA_Kardif_SENDATTILA_Condition()
 
 func void DIA_Kardif_SENDATTILA_Info()
 {
-	AI_Output(self,other,"DIA_Kardif_SENDATTILA_14_00");	//Эй, ты, иди сюда. У меня есть кое-что для тебя.
+	AI_Output(self,other,"DIA_Kardif_SENDATTILA_14_00");	//Hey you, come over here. I've got something for you.
 	AI_Output(self,other,"DIA_Kardif_SENDATTILA_14_01_add");	//Один парень очень хочет поговорить с тобой. За рыбной лавкой Халвора.
-//	AI_Output(self,other,"DIA_Kardif_SENDATTILA_14_01");	//Один парень очень хочет поговорить с тобой.
-//	AI_Output(self,other,"DIA_Kardif_SENDATTILA_14_02");	//Так как он не нашел тебя здесь, он попросил меня передать тебе записку.
-//	AI_Output(self,other,"DIA_Kardif_SENDATTILA_14_03");	//Он хочет встретиться с тобой. За рыбной лавкой Халвора.
+//	AI_Output(self,other,"DIA_Kardif_SENDATTILA_14_01");	//There was a fellow here who insisted on talking to you.
+//	AI_Output(self,other,"DIA_Kardif_SENDATTILA_14_02");	//Since you weren't here, he told me to give you a message.
+//	AI_Output(self,other,"DIA_Kardif_SENDATTILA_14_03");	//He wants to meet you. Behind Halvor's fish shop.
 	if(Kardif_Deal > 0)
 	{
-		AI_Output(self,other,"DIA_Kardif_SENDATTILA_14_04");	//Эта информация бесплатна - но это исключение! Цена на все остальное осталась прежней.
+		AI_Output(self,other,"DIA_Kardif_SENDATTILA_14_04");	//This piece of information is free - but that's an exception, kid! Anything beyond that will cost you.
 	};
-	AI_Output(other,self,"DIA_Kardif_SENDATTILA_15_05");	//Как выглядел этот парень?
-	AI_Output(self,other,"DIA_Kardif_SENDATTILA_14_06");	//Я мог бы сказать тебе - но тебе придется заплатить за это, мой друг. (усмехается)
+	AI_Output(other,self,"DIA_Kardif_SENDATTILA_15_05");	//What did the guy look like?
+	AI_Output(self,other,"DIA_Kardif_SENDATTILA_14_06");	//I could tell you that - but you need to pay for it, my friend. (grins)
 	if(Kardif_Deal == 0)
 	{
-		AI_Output(self,other,"DIA_Kardif_Hallo_14_04");	//Каждая информация, которую я сообщу тебе, будет стоить 10 золотых монет.
+		AI_Output(self,other,"DIA_Kardif_Hallo_14_04");	//Every piece of information I give you will cost 10 gold pieces.
 		Kardif_Deal = 10;
 	};
 	Wld_InsertNpc(VLK_494_Attila,"NW_CITY_HABOUR_POOR_AREA_BACK_ALLEY_02");
@@ -612,7 +612,7 @@ instance DIA_Kardif_DEFEATEDATTILA(C_Info)
 	nr = 2;
 	condition = DIA_Kardif_DEFEATEDATTILA_Condition;
 	information = DIA_Kardif_DEFEATEDATTILA_Info;
-	description = "Этот ублюдок пытался убить меня!";
+	description = "That bastard tried to kill me!";
 };
 
 
@@ -633,9 +633,9 @@ func int DIA_Kardif_DEFEATEDATTILA_Condition()
 
 func void DIA_Kardif_DEFEATEDATTILA_Info()
 {
-	AI_Output(other,self,"DIA_Kardif_DEFEATEDATTILA_15_00");	//Этот ублюдок пытался убить меня!
-	AI_Output(self,other,"DIA_Kardif_DEFEATEDATTILA_14_01");	//Эй, откуда мне было знать? Я просто передал информацию.
-	AI_Output(self,other,"DIA_Kardif_DEFEATEDATTILA_14_02");	//Если кто-то решил насолить тебе, я думаю, у него были веские причины.
+	AI_Output(other,self,"DIA_Kardif_DEFEATEDATTILA_15_00");	//That bastard tried to kill me!
+	AI_Output(self,other,"DIA_Kardif_DEFEATEDATTILA_14_01");	//Hey, how would that be my fault? All I did was pass on some information.
+	AI_Output(self,other,"DIA_Kardif_DEFEATEDATTILA_14_02");	//If anyone is determined to step on your toes, I guess he'll have his reasons.
 	B_GivePlayerXP(XP_Kardif_Blame4Attila);
 };
 
@@ -661,13 +661,13 @@ func int DIA_Kardif_Zeichen_Condition()
 func void DIA_Kardif_Zeichen_Info()
 {
 	AI_PlayAni(other,"T_YES");
-	AI_Output(self,other,"DIA_Kardif_Zeichen_14_00");	//Ах, ты имеешь дела с бандой. Хорошо. В таком случае, у меня кое-что есть для тебя.
-	AI_Output(self,other,"DIA_Kardif_Zeichen_14_01");	//(вкрадчиво) Если тебе понадобятся отмычки, намекни. Я припас несколько на всякий случай. Просто попроси меня налить тебе выпивки.
+	AI_Output(self,other,"DIA_Kardif_Zeichen_14_00");	//Ah, you're involved with the gang. All right. In that case, I've got something for you.
+	AI_Output(self,other,"DIA_Kardif_Zeichen_14_01");	//(quietly) If you ever need some lock picks, come to me. I still have a few around. Just ask me for something to drink.
 	if(DIA_Kardif_Diebeswerk2_permanent == FALSE)
 	{
 		if(!C_MartinIsInTavern())
 		{
-			AI_Output(other,self,"DIA_Kardif_Diebeswerk2_15_00");	//Есть что-нибудь 'особенное' для меня?
+			AI_Output(other,self,"DIA_Kardif_Diebeswerk2_15_00");	//Got anything 'special' for me to do?
 			B_Kardif_AboutDaronChest();
 		};
 	};
@@ -684,7 +684,7 @@ instance DIA_Kardif_Crew(C_Info)
 	nr = 51;
 	condition = DIA_Kardif_Crew_Condition;
 	information = DIA_Kardif_Crew_Info;
-	description = "Мне все еще нужны матросы.";
+	description = "I still need a few sailors.";
 };
 
 
@@ -698,16 +698,16 @@ func int DIA_Kardif_Crew_Condition()
 
 func void DIA_Kardif_Crew_Info()
 {
-	AI_Output(other,self,"DIA_Kardif_Crew_15_00");	//Мне все еще нужны матросы.
-	AI_Output(self,other,"DIA_Kardif_Crew_14_01");	//Настали плохие времена, дружище. Ты не найдешь матросов во всем Хоринисе. Большинство из них давно покинули город.
-	AI_Output(self,other,"DIA_Kardif_Crew_14_02");	//Но с хорошим капитаном будет нетрудно набрать несколько смышленых парней и довольно быстро сделать из них неплохую команду.
+	AI_Output(other,self,"DIA_Kardif_Crew_15_00");	//I still need a few sailors.
+	AI_Output(self,other,"DIA_Kardif_Crew_14_01");	//Bad times, my friend. You won't find enough sailors in all of Khorinis. Most of them have left the city.
+	AI_Output(self,other,"DIA_Kardif_Crew_14_02");	//But with a good captain, it shouldn't be too hard to find yourself a few bright lads and make them into a decent crew before too long.
 	if(SCGotCaptain == FALSE)
 	{
-		AI_Output(other,self,"DIA_Kardif_Crew_15_03");	//Где я могу найти капитана?
-		AI_Output(self,other,"DIA_Kardif_Crew_14_04");	//Ты обращаешься не по адресу. Я простой трактирщик.
+		AI_Output(other,self,"DIA_Kardif_Crew_15_03");	//Where can I find a captain?
+		AI_Output(self,other,"DIA_Kardif_Crew_14_04");	//You're asking the wrong guy. I just run this pub.
 		if(!Npc_IsDead(Jack))
 		{
-			AI_Output(self,other,"DIA_Kardif_Crew_14_05");	//Иди, поговори со старым Джеком. Он ошивается в этом порту, сколько я себя помню. В том, что касается морского дела, это тот человек, что тебе нужен.
+			AI_Output(self,other,"DIA_Kardif_Crew_14_05");	//Go talk to Old Jack. He's been hanging around this harbor for as long as I can think. When it comes to seafaring, he's your man.
 			if(MIS_Jack_NewLighthouseOfficer == FALSE)
 			{
 				B_LogEntry(TOPIC_Captain,"Кардиф отправил меня к старому Джеку. Возможно, он сможет помочь мне.");

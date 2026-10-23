@@ -30,9 +30,9 @@ func int DIA_Fajeth_First_Condition()
 
 func void DIA_Fajeth_First_Info()
 {
-	AI_Output(self,other,"DIA_Fajeth_First_12_00");	//Кто ты такой и что ты делаешь здесь?
-	AI_Output(other,self,"DIA_Fajeth_First_15_01");	//Я пришел по приказу лорда Хагена...
-	AI_Output(self,other,"DIA_Fajeth_First_12_02");	//Тогда тебе нужно попытаться добраться до замка. Командующий Гаронд там. Он главнокомандующий этой экспедицией.
+	AI_Output(self,other,"DIA_Fajeth_First_12_00");	//Who are you and what are you doing here?
+	AI_Output(other,self,"DIA_Fajeth_First_15_01");	//I am traveling by order of Lord Hagen ...
+	AI_Output(self,other,"DIA_Fajeth_First_12_02");	//Then you should try to reach the castle. That's where Commander Garond is. He is the chief commander of this expedition.
 	AI_StopProcessInfos(self);
 };
 
@@ -57,47 +57,47 @@ func int DIA_Fajeth_Hallo_Condition()
 
 func void DIA_Fajeth_Hallo_Info()
 {
-	AI_Output(self,other,"DIA_Fajeth_Hallo_12_00");	//Откуда ты пришел?
-	AI_Output(other,self,"DIA_Fajeth_Hallo_15_01");	//Я пришел по приказу Гаронда...
-	AI_Output(self,other,"DIA_Fajeth_Hallo_12_02");	//Очень хорошо. Мне очень нужны новые люди.
-	AI_Output(other,self,"DIA_Fajeth_Hallo_15_03");	//Я здесь не для того, чтобы помогать тебе.
-	AI_Output(self,other,"DIA_Fajeth_Hallo_12_04");	//Нет? Тогда зачем ты пришел?
-	AI_Output(other,self,"DIA_Fajeth_Hallo_15_05");	//В мою задачу входит выяснить, сколько руды добыто к настоящему моменту.
+	AI_Output(self,other,"DIA_Fajeth_Hallo_12_00");	//Where do you come from?
+	AI_Output(other,self,"DIA_Fajeth_Hallo_15_01");	//I am here on behalf of Garond ...
+	AI_Output(self,other,"DIA_Fajeth_Hallo_12_02");	//Very good. I can certainly use new men.
+	AI_Output(other,self,"DIA_Fajeth_Hallo_15_03");	//I am not here to assist you.
+	AI_Output(self,other,"DIA_Fajeth_Hallo_12_04");	//No? Then why did you come?
+	AI_Output(other,self,"DIA_Fajeth_Hallo_15_05");	//My mission is to find out how much ore you have mined so far.
 	if(other.guild == GIL_KDF)
 	{
-		AI_Output(self,other,"DIA_Fajeth_Hallo_12_06");	//О, достопочтенный маг. Твое присутствие вселяет в меня и моих людей уверенность.
-		AI_Output(self,other,"DIA_Fajeth_Hallo_12_07");	//Мы были бы очень благодарны, если бы ты смог использовать данную тебе Инносом силу, чтобы помочь нам.
-		Info_AddChoice(DIA_Fajeth_Hallo,"Что я могу сделать для тебя?",DIA_Fajeth_Hallo_Tun);
-		Info_AddChoice(DIA_Fajeth_Hallo,"Мое задание важнее. Я не могу помочь тебе.",DIA_Fajeth_Hallo_KDFNein);
+		AI_Output(self,other,"DIA_Fajeth_Hallo_12_06");	//Honored magician. Your presence gives me and my men confidence.
+		AI_Output(self,other,"DIA_Fajeth_Hallo_12_07");	//It would certainly be helpful to us if you could use your Innos-given power for us.
+		Info_AddChoice(DIA_Fajeth_Hallo,"What can I do for you?",DIA_Fajeth_Hallo_Tun);
+		Info_AddChoice(DIA_Fajeth_Hallo,"My mission is more urgent.",DIA_Fajeth_Hallo_KDFNein);
 	}
 	else if((other.guild == GIL_MIL) || (other.guild == GIL_NOV))
 	{
-		AI_Output(self,other,"DIA_Fajeth_Hallo_12_08");	//Моя задача - принимать все меры, которые я сочту необходимыми для добычи руды и для ее защиты.
-		AI_Output(self,other,"DIA_Fajeth_Hallo_12_09");	//Это включает и реквизицию людей. Ты служишь Инносу - следовательно, ты обязан выполнять мои приказы.
-		Info_AddChoice(DIA_Fajeth_Hallo,"Что я могу сделать для тебя?",DIA_Fajeth_Hallo_Tun);
-		Info_AddChoice(DIA_Fajeth_Hallo,"У меня уже есть приказ. От Гаронда.",DIA_Fajeth_Hallo_MILNein);
+		AI_Output(self,other,"DIA_Fajeth_Hallo_12_08");	//And my mission is to do everything I deem necessary in order to mine the ore and protect it.
+		AI_Output(self,other,"DIA_Fajeth_Hallo_12_09");	//That includes the requisitioning of men. You are in the service of Innos - therefore you will follow my orders.
+		Info_AddChoice(DIA_Fajeth_Hallo,"What can I do for you?",DIA_Fajeth_Hallo_Tun);
+		Info_AddChoice(DIA_Fajeth_Hallo,"I already have an order, from Garond.",DIA_Fajeth_Hallo_MILNein);
 	}
 	else
 	{
-		AI_Output(self,other,"DIA_Fajeth_Hallo_12_10");	//Послушай - я не знаю, зачем Гаронд прислал мне наемника, но, должно быть, у него были на то причины.
-		AI_Output(self,other,"DIA_Fajeth_Hallo_12_11");	//Но прежде чем я отправлю тебя назад, ты должен выполнить одно задание для меня.
-		Info_AddChoice(DIA_Fajeth_Hallo,"У всего есть своя цена. Если ты заплатишь мне, возможно, я и соглашусь.",DIA_Fajeth_Hallo_SLDJa);
-		Info_AddChoice(DIA_Fajeth_Hallo,"Нет, у меня нет времени на то, чтобы решать твои проблемы.",DIA_Fajeth_Hallo_SLDNein);
+		AI_Output(self,other,"DIA_Fajeth_Hallo_12_10");	//Listen - I don't know why Garond sent me a mercenary - but he must have a reason.
+		AI_Output(self,other,"DIA_Fajeth_Hallo_12_11");	//But before I send you back, you will carry out a mission for me.
+		Info_AddChoice(DIA_Fajeth_Hallo,"Everything has its price.",DIA_Fajeth_Hallo_SLDJa);
+		Info_AddChoice(DIA_Fajeth_Hallo,"No, I've got no time ...",DIA_Fajeth_Hallo_SLDNein);
 	};
 };
 
 func void DIA_Fajeth_Hallo_Tun()
 {
-	AI_Output(other,self,"DIA_Fajeth_Hallo_Tun_15_00");	//Что я могу сделать для тебя?
-	AI_Output(self,other,"DIA_Fajeth_Hallo_Tun_12_01");	//Вот уже несколько дней орда снепперов бродит вокруг нашего лагеря. Похоже, они просто выжидают подходящей возможности для нападения.
-	AI_Output(self,other,"DIA_Fajeth_Hallo_Tun_12_02");	//Я не знаю, чего они ждут - но пока они здесь, в лагере не будет спокойствия.
+	AI_Output(other,self,"DIA_Fajeth_Hallo_Tun_15_00");	//What can I do for you?
+	AI_Output(self,other,"DIA_Fajeth_Hallo_Tun_12_01");	//For days, a horde of snappers has been roaming around our camp. Looks like they're just waiting for a good opportunity to attack.
+	AI_Output(self,other,"DIA_Fajeth_Hallo_Tun_12_02");	//I don't know what they're waiting for - but as long as they're here, there's no peace to be had in the camp.
 	if(!Npc_IsDead(Fed))
 	{
-		AI_Output(self,other,"DIA_Fajeth_Hallo_Tun_12_03");	//Фед, помимо всего прочего, напуган ими до смерти - и сводит с ума остальных каторжников.
+		AI_Output(self,other,"DIA_Fajeth_Hallo_Tun_12_03");	//That Fed, above all the rest, is scared out of his mind - and driving the other convicts crazy.
 	};
 	if(!Npc_IsDead(Bilgot))
 	{
-		AI_Output(self,other,"DIA_Fajeth_Hallo_Tun_12_04");	//И кого мне послать? Билгота? Ха - он тоже слабак.
+		AI_Output(self,other,"DIA_Fajeth_Hallo_Tun_12_04");	//So who should I send? Bilgot? Ha - he's a wreck, too.
 	}
 	else
 	{
@@ -105,51 +105,51 @@ func void DIA_Fajeth_Hallo_Tun()
 	};
 	if(!Npc_IsDead(Tengron))
 	{
-		AI_Output(self,other,"DIA_Fajeth_Hallo_Tun_12_05");	//Тенгрона? Конечно, он умеет сражаться, но он не обладает хитростью охотника.
+		AI_Output(self,other,"DIA_Fajeth_Hallo_Tun_12_05");	//And Tengron? Sure he can fight, but he lacks the necessary guile.
 	};
-	AI_Output(self,other,"DIA_Fajeth_Hallo_Tun_12_06");	//Ты единственный, кто может сделать это. Я хочу, чтобы ты выследил этих чертовых тварей и убил их.
+	AI_Output(self,other,"DIA_Fajeth_Hallo_Tun_12_06");	//The only one who can do it is you. I want you to hunt down those damn beasts and kill them.
 	Wld_InsertNpc(NewMine_Snapper7,"OW_PATH_333");
 	Wld_InsertNpc(NewMine_Snapper8,"OW_PATH_333");
 	Wld_InsertNpc(NewMine_Snapper3,"SPAWN_OW_BLOCKGOBBO_CAVE_DM6");
 	MIS_Fajeth_Kill_Snapper = LOG_RUNNING;
 	Log_CreateTopic(TOPIC_FajethKillSnapper,LOG_MISSION);
 	Log_SetTopicStatus(TOPIC_FajethKillSnapper,LOG_RUNNING);
-	B_LogEntry(TOPIC_FajethKillSnapper,"Фаджет дал мне задание: поохотиться на снепперов, которые стаями бродят вокруг шахты.");
+	B_LogEntry(TOPIC_FajethKillSnapper,"Fajeth has instructed me to hunt the snappers that have been roaming around the camp for days.");
 	Info_ClearChoices(DIA_Fajeth_Hallo);
 };
 
 func void DIA_Fajeth_Hallo_KDFNein()
 {
-	AI_Output(other,self,"DIA_Fajeth_Hallo_KDFNein_15_00");	//Мое задание важнее. Я не могу помочь тебе.
-	AI_Output(self,other,"DIA_Fajeth_Hallo_KDFNein_12_01");	//Конечно, о, достопочтенный. Я сообщу тебе все, что ты желаешь знать.
+	AI_Output(other,self,"DIA_Fajeth_Hallo_KDFNein_15_00");	//My mission is more urgent than that. I can't help you.
+	AI_Output(self,other,"DIA_Fajeth_Hallo_KDFNein_12_01");	//Naturally, honored one. I will inform you about everything you wish to know.
 	MIS_Fajeth_Kill_Snapper = LOG_OBSOLETE;
 	Info_ClearChoices(DIA_Fajeth_Hallo);
 };
 
 func void DIA_Fajeth_Hallo_MILNein()
 {
-	AI_Output(other,self,"DIA_Fajeth_Hallo_MILNein_15_00");	//У меня уже есть приказ. От Гаронда.
-	AI_Output(self,other,"DIA_Fajeth_Hallo_MILNein_12_01");	//И ты выполнишь его. Но только после того, как я отпущу тебя.
-	AI_Output(self,other,"DIA_Fajeth_Hallo_MILNein_12_02");	//Единственное, что я хочу слышать от тебя - это 'Что я могу сделать?'. Понятно?
+	AI_Output(other,self,"DIA_Fajeth_Hallo_MILNein_15_00");	//I already have an order, from Garond.
+	AI_Output(self,other,"DIA_Fajeth_Hallo_MILNein_12_01");	//And you will carry it out. But only when I send you back.
+	AI_Output(self,other,"DIA_Fajeth_Hallo_MILNein_12_02");	//All I want to hear from you now is, 'What can I do for you?' Understood?
 };
 
 func void DIA_Fajeth_Hallo_SLDJa()
 {
-	AI_Output(other,self,"DIA_Fajeth_Hallo_SLDJa_15_00");	//У всего есть своя цена. Если ты заплатишь мне, возможно, я и соглашусь.
-	AI_Output(self,other,"DIA_Fajeth_Hallo_SLDJa_12_01");	//Я не привык вести дела с наемниками. Я ненавижу торговаться, чтобы снизить цену.
-	AI_Output(self,other,"DIA_Fajeth_Hallo_SLDJa_12_02");	//Но в знак проявления моей доброй воли, я заплачу тебе 100 золотых, если ты выполнишь эту работу для меня.
-	AI_Output(self,other,"DIA_Fajeth_Hallo_SLDJa_12_03");	//Ну как, по рукам?
+	AI_Output(other,self,"DIA_Fajeth_Hallo_SLDJa_15_00");	//Everything has its price. If you can pay me, I might consider it.
+	AI_Output(self,other,"DIA_Fajeth_Hallo_SLDJa_12_01");	//I am not accustomed to doing business with mercenaries. I hate haggling for a better price.
+	AI_Output(self,other,"DIA_Fajeth_Hallo_SLDJa_12_02");	//But as a token of my good will, I'll pay you 100 gold pieces if you work for me.
+	AI_Output(self,other,"DIA_Fajeth_Hallo_SLDJa_12_03");	//Do we have an agreement?
 	Fajeth_Pay = TRUE;
 	Info_ClearChoices(DIA_Fajeth_Hallo);
-	Info_AddChoice(DIA_Fajeth_Hallo,"Что я могу сделать для тебя?",DIA_Fajeth_Hallo_Tun);
-	Info_AddChoice(DIA_Fajeth_Hallo,"Нет, у меня нет времени на то, чтобы решать твои проблемы.",DIA_Fajeth_Hallo_SLDNein);
+	Info_AddChoice(DIA_Fajeth_Hallo,"What can I do for you?",DIA_Fajeth_Hallo_Tun);
+	Info_AddChoice(DIA_Fajeth_Hallo,"No, I've got no time ...",DIA_Fajeth_Hallo_SLDNein);
 };
 
 func void DIA_Fajeth_Hallo_SLDNein()
 {
-	AI_Output(other,self,"DIA_Fajeth_Hallo_SLDNein_15_00");	//Нет, у меня нет времени на то, чтобы решать твои проблемы.
-	AI_Output(self,other,"DIA_Fajeth_Hallo_SLDNein_12_01");	//Ты готов так легко отказаться от легких денег? Не ожидал такого от наемника.
-	AI_Output(self,other,"DIA_Fajeth_Hallo_SLDNein_12_02");	//Так как ты не хочешь помочь нам, задавай свои вопросы и проваливай.
+	AI_Output(other,self,"DIA_Fajeth_Hallo_SLDNein_15_00");	//No, I've got no time to take care of your problem.
+	AI_Output(self,other,"DIA_Fajeth_Hallo_SLDNein_12_01");	//You're turning down easy money? I would never have expected that from a mercenary.
+	AI_Output(self,other,"DIA_Fajeth_Hallo_SLDNein_12_02");	//Since you don't want to help us, I suggest you ask your questions and then clear off again.
 	MIS_Fajeth_Kill_Snapper = LOG_OBSOLETE;
 	Info_ClearChoices(DIA_Fajeth_Hallo);
 };
@@ -161,7 +161,7 @@ instance DIA_Fajeth_Leader(C_Info)
 	nr = 2;
 	condition = DIA_Fajeth_Leader_Condition;
 	information = DIA_Fajeth_Leader_Info;
-	description = "Я убил вожака стаи.";
+	description = "I killed the leader of the pack.";
 };
 
 
@@ -178,11 +178,11 @@ func int DIA_Fajeth_Leader_Condition()
 
 func void DIA_Fajeth_Leader_Info()
 {
-	AI_Output(other,self,"DIA_Fajeth_Leader_15_00");	//Я убил вожака стаи.
-	AI_Output(self,other,"DIA_Fajeth_Leader_12_01");	//Хорошо. Без вожака они будут не так опасны. Я не думаю, что теперь они решатся напасть на нас.
+	AI_Output(other,self,"DIA_Fajeth_Leader_15_00");	//I killed the leader of the pack.
+	AI_Output(self,other,"DIA_Fajeth_Leader_12_01");	//Good. Without a leader, they're only half as dangerous. I don't think they'll attack us any more.
 	if(Fajeth_Pay == TRUE)
 	{
-		AI_Output(self,other,"DIA_Fajeth_Leader_12_02");	//Вот мое золото - как договаривались.
+		AI_Output(self,other,"DIA_Fajeth_Leader_12_02");	//Here is your gold - as agreed.
 		B_GiveInvItems(self,other,ItMi_Gold,100);
 	};
 	self.flags = 0;
@@ -198,7 +198,7 @@ instance DIA_Fajeth_SNAPPER_KILLED(C_Info)
 	condition = DIA_Fajeth_SNAPPER_KILLED_Condition;
 	information = DIA_Fajeth_SNAPPER_KILLED_Info;
 	permanent = TRUE;
-	description = "Со снепперами покончено.";
+	description = "The snappers are done for.";
 };
 
 
@@ -215,11 +215,11 @@ func int DIA_Fajeth_SNAPPER_KILLED_Condition()
 
 func void DIA_Fajeth_SNAPPER_KILLED_Info()
 {
-	AI_Output(other,self,"DIA_Fajeth_SNAPPER_KILLED_15_00");	//Со снепперами покончено.
-	AI_Output(self,other,"DIA_Fajeth_SNAPPER_KILLED_12_01");	//Отличная работа. А с остальными зверями мы сами разберемся.
+	AI_Output(other,self,"DIA_Fajeth_SNAPPER_KILLED_15_00");	//The snappers are done for.
+	AI_Output(self,other,"DIA_Fajeth_SNAPPER_KILLED_12_01");	//Good job. We should be able to handle all the other beasts out there.
 	if(Fajeth_Pay == TRUE)
 	{
-		AI_Output(self,other,"DIA_Fajeth_SNAPPER_KILLED_12_02");	//Ты заработал свое золото - вот 100 монет, как и договаривались.
+		AI_Output(self,other,"DIA_Fajeth_SNAPPER_KILLED_12_02");	//You have earned your gold - here are 100 gold pieces, as agreed.
 		B_GiveInvItems(self,other,ItMi_Gold,100);
 	};
 	self.flags = 0;
@@ -235,7 +235,7 @@ instance DIA_Fajeth_Running(C_Info)
 	condition = DIA_Fajeth_Running_Condition;
 	information = DIA_Fajeth_Running_Info;
 	permanent = TRUE;
-	description = "Как настроение у твоих людей?";
+	description = "How's the morale of your men?";
 };
 
 
@@ -249,9 +249,9 @@ func int DIA_Fajeth_Running_Condition()
 
 func void DIA_Fajeth_Running_Info()
 {
-	AI_Output(other,self,"DIA_Fajeth_Running_15_00");	//Как настроение у твоих людей?
-	AI_Output(self,other,"DIA_Fajeth_Running_12_01");	//Ты хочешь узнать, каково настроение моих людей? Да они еле могут работать от страха!
-	AI_Output(self,other,"DIA_Fajeth_Running_12_02");	//Разберись с этими снепперами, или кто-нибудь сорвется!
+	AI_Output(other,self,"DIA_Fajeth_Running_15_00");	//How's the morale of your men?
+	AI_Output(self,other,"DIA_Fajeth_Running_12_01");	//You want to know how my men's morale is? They can hardly work for fear!
+	AI_Output(self,other,"DIA_Fajeth_Running_12_02");	//Deal with these snappers, or someone's bound to crack!
 };
 
 
@@ -261,7 +261,7 @@ instance DIA_Fajeth_BELOHNUNG(C_Info)
 	nr = 3;
 	condition = DIA_Fajeth_BELOHNUNG_Condition;
 	information = DIA_Fajeth_BELOHNUNG_Info;
-	description = "Скажи мне, сколько руды удалось вам добыть.";
+	description = "Tell me how much ore you have mined so far.";
 };
 
 
@@ -275,14 +275,14 @@ func int DIA_Fajeth_BELOHNUNG_Condition()
 
 func void DIA_Fajeth_BELOHNUNG_Info()
 {
-	AI_Output(other,self,"DIA_Fajeth_BELOHNUNG_15_00");	//Скажи мне, сколько руды удалось вам добыть.
-	AI_Output(self,other,"DIA_Fajeth_BELOHNUNG_12_01");	//Доложи Гаронду, что мы смогли добыть только ДВА ящика руды.
-	AI_Output(self,other,"DIA_Fajeth_BELOHNUNG_12_02");	//Из-за постоянных нападений на нас мы потеряли очень много людей.
-	AI_Output(self,other,"DIA_Fajeth_BELOHNUNG_12_03");	//Если Гаронд сможет прислать подкрепление, мы сможем добывать больше руды.
-	AI_Output(other,self,"DIA_Fajeth_BELOHNUNG_15_04");	//Понятно. Я так и передам ему.
-	AI_Output(self,other,"DIA_Fajeth_BELOHNUNG_12_05");	//Хорошо. Мы надеемся на тебя. И будем удерживать наши позиции до последнего.
+	AI_Output(other,self,"DIA_Fajeth_BELOHNUNG_15_00");	//Tell me how much ore you have mined so far.
+	AI_Output(self,other,"DIA_Fajeth_BELOHNUNG_12_01");	//Report to Garond that so far we've only been able to mine TWO chests of ore.
+	AI_Output(self,other,"DIA_Fajeth_BELOHNUNG_12_02");	//I've already taken too many losses thanks to the constant attacks.
+	AI_Output(self,other,"DIA_Fajeth_BELOHNUNG_12_03");	//If Garond can send me more men, then we can mine more ore.
+	AI_Output(other,self,"DIA_Fajeth_BELOHNUNG_15_04");	//I see. I'll let him know.
+	AI_Output(self,other,"DIA_Fajeth_BELOHNUNG_12_05");	//Good. Then the rest is up to you. We'll hold the position here for as long as we can.
 	Fajeth_Ore = TRUE;
-	B_LogEntry(TOPIC_ScoutMine,"Старатели Фаджета смогли добыть ДВА ящика руды.");
+	B_LogEntry(TOPIC_ScoutMine,"Fajeth's scrapers have mined TWO crates of ore so far.");
 	AI_StopProcessInfos(self);
 };
 
@@ -294,7 +294,7 @@ instance DIA_Fajeth_Perm2(C_Info)
 	condition = DIA_Fajeth_Perm2_Condition;
 	information = DIA_Fajeth_Perm2_Info;
 	permanent = TRUE;
-	description = "Как идет добыча руды?";
+	description = "How's the ore production going?";
 };
 
 
@@ -308,10 +308,10 @@ func int DIA_Fajeth_Perm2_Condition()
 
 func void DIA_Fajeth_Perm2_Info()
 {
-	AI_Output(other,self,"DIA_Fajeth_Perm2_15_00");	//Как идет добыча руды?
-	AI_Output(self,other,"DIA_Fajeth_Perm2_12_01");	//Плохо. Прогресса почти нет.
-	AI_Output(self,other,"DIA_Fajeth_Perm2_12_02");	//Когда мы прибыли сюда, сначала все шло хорошо - но теперь мои парни не добывают почти ничего, кроме обломков. Ничего стоящего.
-	AI_Output(self,other,"DIA_Fajeth_Perm2_12_03");	//Но мы не отступим - по крайней мере, пока я командую здесь.
+	AI_Output(other,self,"DIA_Fajeth_Perm2_15_00");	//How's the ore production going?
+	AI_Output(self,other,"DIA_Fajeth_Perm2_12_01");	//Badly. We aren't making any progress.
+	AI_Output(self,other,"DIA_Fajeth_Perm2_12_02");	//When we first arrived, it went well - but since then, my boys have mined practically nothing but splinters. Nothing useable.
+	AI_Output(self,other,"DIA_Fajeth_Perm2_12_03");	//But we won't give up - at least not as long as I'm in command here.
 };
 
 
@@ -322,7 +322,7 @@ instance DIA_Fajeth_ERZABBAU(C_Info)
 	condition = DIA_Fajeth_ERZABBAU_Condition;
 	information = DIA_Fajeth_ERZABBAU_Info;
 	permanent = TRUE;
-	description = "Как идет добыча руды?";
+	description = "How's the ore mining going?";
 };
 
 
@@ -336,16 +336,16 @@ func int DIA_Fajeth_ERZABBAU_Condition()
 
 func void DIA_Fajeth_ERZABBAU_Info()
 {
-	AI_Output(other,self,"DIA_Fajeth_ERZABBAU_15_00");	//Как идет добыча руды?
+	AI_Output(other,self,"DIA_Fajeth_ERZABBAU_15_00");	//How's the ore mining going?
 	if(MIS_AllDragonsDead == TRUE)
 	{
-		AI_Output(self,other,"DIA_Fajeth_ERZABBAU_12_01");	//Здесь стало спокойнее. С чего бы это?
-		AI_Output(other,self,"DIA_Fajeth_ERZABBAU_15_02");	//Драконы мертвы.
-		AI_Output(self,other,"DIA_Fajeth_ERZABBAU_12_03");	//Ох, тогда я надеюсь, что подкрепления ждать недолго. Я все время теряю своих людей.
+		AI_Output(self,other,"DIA_Fajeth_ERZABBAU_12_01");	//It has gotten quieter here. Why might that be?
+		AI_Output(other,self,"DIA_Fajeth_ERZABBAU_15_02");	//The dragons are dead.
+		AI_Output(self,other,"DIA_Fajeth_ERZABBAU_12_03");	//Well, then I hope my relief comes soon. I'm slowly losing my mind here.
 	}
 	else
 	{
-		AI_Output(self,other,"DIA_Fajeth_ERZABBAU_12_04");	//Да ты сам это видишь...
+		AI_Output(self,other,"DIA_Fajeth_ERZABBAU_12_04");	//You can see that for yourself. Lousy.
 	};
 };
 

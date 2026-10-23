@@ -58,7 +58,7 @@ instance OrcShaman_Sit(Mst_Default_OrcShaman)
 
 instance OrcShaman_Hosh_Pak(Mst_Default_OrcShaman)
 {
-	name[0] = "Хош-Пак";
+	name[0] = "Hosh-Pak";
 	level = 40;
 	attribute[ATR_STRENGTH] = 105;
 	attribute[ATR_HITPOINTS_MAX] = 400;
@@ -72,7 +72,7 @@ instance OrcShaman_Hosh_Pak(Mst_Default_OrcShaman)
 
 instance OrcShaman_Sit_CanyonLibraryKey(Mst_Default_OrcShaman)
 {
-	name[0] = "Главарь орды";
+	name[0] = "Leader of the Horde";
 	level = 40;
 	attribute[ATR_STRENGTH] = 105;
 	attribute[ATR_HITPOINTS_MAX] = 400;

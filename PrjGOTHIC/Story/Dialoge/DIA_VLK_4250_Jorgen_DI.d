@@ -17,7 +17,7 @@ instance DIA_Jorgen_DI_Hallo(C_Info)
 	condition = DIA_Jorgen_DI_Hallo_Condition;
 	information = DIA_Jorgen_DI_Hallo_Info;
 	permanent = TRUE;
-	description = "Все в порядке?";
+	description = "Everything all right?";
 };
 
 
@@ -31,14 +31,14 @@ func int DIA_Jorgen_DI_Hallo_Condition()
 
 func void DIA_Jorgen_DI_Hallo_Info()
 {
-	AI_Output(other,self,"DIA_Jorgen_DI_Hallo_15_00");	//Все в порядке?
+	AI_Output(other,self,"DIA_Jorgen_DI_Hallo_15_00");	//Everything all right?
 	if(OrkSturmDI == FALSE)
 	{
-		AI_Output(self,other,"DIA_Jorgen_DI_Hallo_07_01");	//Конечно - пока эти монстры не приближаются к нам...
+		AI_Output(self,other,"DIA_Jorgen_DI_Hallo_07_01");	//Sure enough - just as long as all those monsters stay away from us ...
 	}
 	else
 	{
-		AI_Output(self,other,"DIA_Jorgen_DI_Hallo_07_02");	//Нам не пережить следующую атаку орков. Так что поторопись - нужно убираться отсюда.
+		AI_Output(self,other,"DIA_Jorgen_DI_Hallo_07_02");	//We're not going to survive another orc attack like that. So hurry up - we need to get out of here.
 	};
 	AI_StopProcessInfos(self);
 };
@@ -51,7 +51,7 @@ instance DIA_Jorgen_DI_UndeadDragonDead(C_Info)
 	condition = DIA_Jorgen_DI_UndeadDragonDead_Condition;
 	information = DIA_Jorgen_DI_UndeadDragonDead_Info;
 	permanent = TRUE;
-	description = "Врагу настал конец.";
+	description = "The enemy is dead.";
 };
 
 
@@ -65,17 +65,17 @@ func int DIA_Jorgen_DI_UndeadDragonDead_Condition()
 
 func void DIA_Jorgen_DI_UndeadDragonDead_Info()
 {
-	AI_Output(other,self,"DIA_Jorgen_DI_UndeadDragonDead_15_00");	//Врагу настал конец.
-	AI_Output(self,other,"DIA_Jorgen_DI_UndeadDragonDead_07_01");	//Это хорошие новости. Надеюсь, нам больше ничего не нужно на этом острове?
+	AI_Output(other,self,"DIA_Jorgen_DI_UndeadDragonDead_15_00");	//The enemy is dead.
+	AI_Output(self,other,"DIA_Jorgen_DI_UndeadDragonDead_07_01");	//That's good news. Is that all we needed to do on this island?
 	Info_ClearChoices(DIA_Jorgen_DI_UndeadDragonDead);
-	Info_AddChoice(DIA_Jorgen_DI_UndeadDragonDead,"Подожди минутку. Я забыл сделать кое-что.",DIA_Jorgen_DI_UndeadDragonDead_moment);
-	Info_AddChoice(DIA_Jorgen_DI_UndeadDragonDead,"Все, мы можем отправляться в путь.",DIA_Jorgen_DI_UndeadDragonDead_over);
+	Info_AddChoice(DIA_Jorgen_DI_UndeadDragonDead,"One more minute. I've still got to take care of something.",DIA_Jorgen_DI_UndeadDragonDead_moment);
+	Info_AddChoice(DIA_Jorgen_DI_UndeadDragonDead,"Yes, That's it. Let's go.",DIA_Jorgen_DI_UndeadDragonDead_over);
 };
 
 func void DIA_Jorgen_DI_UndeadDragonDead_moment()
 {
-	AI_Output(other,self,"DIA_Jorgen_DI_UndeadDragonDead_moment_15_00");	//Подожди минутку. Я забыл сделать кое-что.
-	AI_Output(self,other,"DIA_Jorgen_DI_UndeadDragonDead_moment_07_01");	//Хорошо. Но поторопись.
+	AI_Output(other,self,"DIA_Jorgen_DI_UndeadDragonDead_moment_15_00");	//One more minute. I've still got to take care of something.
+	AI_Output(self,other,"DIA_Jorgen_DI_UndeadDragonDead_moment_07_01");	//All right. But hurry.
 	AI_StopProcessInfos(self);
 };
 

@@ -35,7 +35,7 @@ func void DIA_Addon_Elvrich_BanditsThere_Info()
 {
 	if(C_ElvrichBanditsDead())
 	{
-		AI_Output(self,other,"DIA_Addon_Elvrich_BanditsThere_04_00");	//Слава богам! С бандитами покончено. Ты спас мне жизнь.
+		AI_Output(self,other,"DIA_Addon_Elvrich_BanditsThere_04_00");	//Thank goodness. The bandits are done for. You have saved my life.
 		DIA_Addon_Elvrich_BanditsThere_NoPerm = TRUE;
 		self.aivar[AIV_NoFightParker] = FALSE;
 	}
@@ -53,7 +53,7 @@ instance DIA_Addon_Elvrich_Wer(C_Info)
 	nr = 5;
 	condition = DIA_Addon_Elvrich_Wer_Condition;
 	information = DIA_Addon_Elvrich_Wer_Info;
-	description = "Кто ты такой?";
+	description = "Who are you?";
 };
 
 
@@ -64,13 +64,13 @@ func int DIA_Addon_Elvrich_Wer_Condition()
 
 func void DIA_Addon_Elvrich_Wer_Info()
 {
-	AI_Output(other,self,"DIA_Addon_Elvrich_Wer_15_00");	//Кто ты такой?
-	AI_Output(self,other,"DIA_Addon_Elvrich_Wer_04_01");	//Меня зовут Элврих. Я из города.
+	AI_Output(other,self,"DIA_Addon_Elvrich_Wer_15_00");	//Who are you?
+	AI_Output(self,other,"DIA_Addon_Elvrich_Wer_04_01");	//My name is Elvrich. I come from town.
 	if(MIS_Thorben_BringElvrichBack == LOG_RUNNING)
 	{
-		AI_Output(other,self,"DIA_Addon_Elvrich_Wer_15_02");	//Мастер Торбен говорил, что ты пропал.
+		AI_Output(other,self,"DIA_Addon_Elvrich_Wer_15_02");	//Master Thorben told me that you had disappeared.
 	};
-	AI_Output(self,other,"DIA_Addon_Elvrich_Wer_04_03");	//Эти подонки притащили меня сюда и держали в плену.
+	AI_Output(self,other,"DIA_Addon_Elvrich_Wer_04_03");	//Those lowly scum dragged me off here and were keeping me prisoner.
 };
 
 
@@ -80,7 +80,7 @@ instance DIA_Addon_Elvrich_MissingPeople(C_Info)
 	nr = 5;
 	condition = DIA_Addon_Elvrich_MissingPeople_Condition;
 	information = DIA_Addon_Elvrich_MissingPeople_Info;
-	description = "В городе пропадали и другие люди.";
+	description = "Lots of people are missing in town.";
 };
 
 
@@ -94,8 +94,8 @@ func int DIA_Addon_Elvrich_MissingPeople_Condition()
 
 func void DIA_Addon_Elvrich_MissingPeople_Info()
 {
-	AI_Output(other,self,"DIA_Addon_Elvrich_MissingPeople_15_00");	//В городе пропадали и другие люди.
-	AI_Output(self,other,"DIA_Addon_Elvrich_MissingPeople_04_01");	//Не знаю ничего о других людях. Могу рассказать только, что случилось со МНОЙ.
+	AI_Output(other,self,"DIA_Addon_Elvrich_MissingPeople_15_00");	//Lots of people are missing in town.
+	AI_Output(self,other,"DIA_Addon_Elvrich_MissingPeople_04_01");	//I don't know anything about missing people. I can only tell you what happened to ME.
 };
 
 
@@ -108,7 +108,7 @@ instance DIA_Addon_Elvrich_WhatExactly(C_Info)
 	nr = 5;
 	condition = DIA_Addon_Elvrich_WhatExactly_Condition;
 	information = DIA_Addon_Elvrich_WhatExactly_Info;
-	description = "И что же с тобой случилось?";
+	description = "What exactly happened to you?";
 };
 
 
@@ -122,50 +122,50 @@ func int DIA_Addon_Elvrich_WhatExactly_Condition()
 
 func void DIA_Addon_Elvrich_WhatExactly_Info()
 {
-	AI_Output(other,self,"DIA_Addon_Elvrich_WhatExactly_15_00");	//И что же с тобой случилось?
-	AI_Output(self,other,"DIA_Addon_Elvrich_WhatExactly_04_01");	//Я шел на свидание. Я должен был встретиться со своей девушкой.
-	AI_Output(self,other,"DIA_Addon_Elvrich_WhatExactly_04_02");	//Ее зовут Люсия. Мы собирались направиться к горам, подальше от города и всех, кто там живет.
-	AI_Output(self,other,"DIA_Addon_Elvrich_WhatExactly_04_03");	//Я дошел до места, где ждала меня Люсия, и вдруг появились бандиты и схватили нас обоих.
-	AI_Output(self,other,"DIA_Addon_Elvrich_WhatExactly_04_04");	//Конечно, я сопротивлялся, но их было слишком много. Ты, кстати, их не встречал?
+	AI_Output(other,self,"DIA_Addon_Elvrich_WhatExactly_15_00");	//What exactly happened to you?
+	AI_Output(self,other,"DIA_Addon_Elvrich_WhatExactly_04_01");	//I was on my way to the rendezvous I had set up with my girl.
+	AI_Output(self,other,"DIA_Addon_Elvrich_WhatExactly_04_02");	//Her name is Lucia. We had been planning to get away to the mountains. Away from the town and all those who live there.
+	AI_Output(self,other,"DIA_Addon_Elvrich_WhatExactly_04_03");	//I had just arrived at the meeting point when suddenly some of these bandits sprang out from the underbrush and captured us both.
+	AI_Output(self,other,"DIA_Addon_Elvrich_WhatExactly_04_04");	//I put up a fight, of course, but to no avail. There were just too many of them. You didn't happen to see them?
 	LuciaMentionedInKhorinis = TRUE;
 	Info_ClearChoices(DIA_Addon_Elvrich_WhatExactly);
 	Info_AddChoice(DIA_Addon_Elvrich_WhatExactly,"Расскажи мне о Люсии.",DIA_Addon_Elvrich_WhatExactly_Lucia);
-	Info_AddChoice(DIA_Addon_Elvrich_WhatExactly,"Что хотели от тебя бандиты?",DIA_Addon_Elvrich_WhatExactly_Want);
+	Info_AddChoice(DIA_Addon_Elvrich_WhatExactly,"What did the bandits want with you?",DIA_Addon_Elvrich_WhatExactly_Want);
 };
 
 func void DIA_Addon_Elvrich_WhatExactly_Want()
 {
-	AI_Output(other,self,"DIA_Addon_Elvrich_WhatExactly_Want_15_00");	//Что хотели от тебя бандиты?
-	AI_Output(self,other,"DIA_Addon_Elvrich_WhatExactly_Want_04_01");	//Несколько раз мне удавалось подслушать их беседы. Из них я понял, что нас собирались продать в рабство.
-	Info_AddChoice(DIA_Addon_Elvrich_WhatExactly,"Куда вас собирались увезти?",DIA_Addon_Elvrich_WhatExactly_Pirates);
+	AI_Output(other,self,"DIA_Addon_Elvrich_WhatExactly_Want_15_00");	//What did the bandits want with you?
+	AI_Output(self,other,"DIA_Addon_Elvrich_WhatExactly_Want_04_01");	//Sometimes I could overhear them at night. I didn't get everything, but I think they wanted to make us slaves.
+	Info_AddChoice(DIA_Addon_Elvrich_WhatExactly,"Where were they going to take you?",DIA_Addon_Elvrich_WhatExactly_Pirates);
 };
 
 func void DIA_Addon_Elvrich_WhatExactly_Pirates()
 {
-	AI_Output(other,self,"DIA_Addon_Elvrich_WhatExactly_Pirates_15_00");	//Куда вас собирались увезти?
-	AI_Output(self,other,"DIA_Addon_Elvrich_WhatExactly_Pirates_04_01");	//Это место находится где-то здесь, на острове. Но похоже, что без корабля туда не добраться.
-	AI_Output(self,other,"DIA_Addon_Elvrich_WhatExactly_Pirates_04_02");	//Меня привели на побережье. На нем расположился небольшой пиратский лагерь.
-	AI_Output(self,other,"DIA_Addon_Elvrich_WhatExactly_Pirates_04_03");	//Один из бандитов подошел к пиратам и начал переговоры. У них разгорелся яростный спор.
-	AI_Output(self,other,"DIA_Addon_Elvrich_WhatExactly_Pirates_04_04");	//Я думаю, что бандит хотел, чтобы пираты куда-то нас перевезли.
-	AI_Output(self,other,"DIA_Addon_Elvrich_WhatExactly_Pirates_04_05");	//Но пираты отказались, и бандитам пришлось уйти. С тех пор мы здесь и сидим.
-	AI_Output(self,other,"DIA_Addon_Elvrich_WhatExactly_Pirates_04_06");	//По-моему, бандиты просто не знали, что им делать дальше. А потом пришел ты.
+	AI_Output(other,self,"DIA_Addon_Elvrich_WhatExactly_Pirates_15_00");	//Where were they going to take you?
+	AI_Output(self,other,"DIA_Addon_Elvrich_WhatExactly_Pirates_04_01");	//To a place somewhere here, on the island of Khorinis. But I think one can't get there without a ship.
+	AI_Output(self,other,"DIA_Addon_Elvrich_WhatExactly_Pirates_04_02");	//They brought me to a mooring place on the coast. Some pirates were camped out there.
+	AI_Output(self,other,"DIA_Addon_Elvrich_WhatExactly_Pirates_04_03");	//One of the bandits approached the pirates to negotiate. They were having a fierce argument.
+	AI_Output(self,other,"DIA_Addon_Elvrich_WhatExactly_Pirates_04_04");	//I think that the bandit wanted the pirates to ferry him somewhere, along with me.
+	AI_Output(self,other,"DIA_Addon_Elvrich_WhatExactly_Pirates_04_05");	//But the pirates wouldn't have it. So the bandits withdrew, and we've been sitting around here ever since.
+	AI_Output(self,other,"DIA_Addon_Elvrich_WhatExactly_Pirates_04_06");	//They seemed to be rather at a loss. And then you came.
 	Elvrich_SCKnowsPirats = TRUE;
 	if(MIS_Addon_Vatras_WhereAreMissingPeople != LOG_SUCCESS)
 	{
 		Log_CreateTopic(TOPIC_Addon_WhoStolePeople,LOG_MISSION);
 		Log_SetTopicStatus(TOPIC_Addon_WhoStolePeople,LOG_RUNNING);
 	};
-	B_LogEntry(TOPIC_Addon_WhoStolePeople,"Элврих, ученик плотника из Хориниса Торбена, был похищен бандитами. Похоже, что пираты и бандиты в сговоре.");
-	Info_AddChoice(DIA_Addon_Elvrich_WhatExactly,"Пираты в Хоринисе?",DIA_Addon_Elvrich_WhatExactly_Here);
-	Info_AddChoice(DIA_Addon_Elvrich_WhatExactly,"Где находится лагерь пиратов?",DIA_Addon_Elvrich_WhatExactly_pirat);
+	B_LogEntry(TOPIC_Addon_WhoStolePeople,"To get to the pirates' mooring one has to go to the harbor of Khorinis. If you stand on the quay wall and look towards the sea, you have to swim to the right along the coast.");
+	Info_AddChoice(DIA_Addon_Elvrich_WhatExactly,"Pirates in Khorinis?",DIA_Addon_Elvrich_WhatExactly_Here);
+	Info_AddChoice(DIA_Addon_Elvrich_WhatExactly,"Where's the pirates' mooring place?",DIA_Addon_Elvrich_WhatExactly_pirat);
 };
 
 func void DIA_Addon_Elvrich_WhatExactly_Here()
 {
-	AI_Output(other,self,"DIA_Addon_Elvrich_WhatExactly_Here_15_00");	//Пираты в Хоринисе?
-	AI_Output(self,other,"DIA_Addon_Elvrich_WhatExactly_Here_04_01");	//Известно мне о них немного. Честно говоря, я тогда первый раз увидел пиратов.
-	AI_Output(self,other,"DIA_Addon_Elvrich_WhatExactly_Here_04_02");	//Они стараются оставаться в тени. Практически каждый из них - находящийся в розыске преступник.
-	AI_Output(self,other,"DIA_Addon_Elvrich_WhatExactly_Here_04_03");	//У пиратов есть суеверие - они боятся виселиц, так что в городе их не встретишь.
+	AI_Output(other,self,"DIA_Addon_Elvrich_WhatExactly_Here_15_00");	//Pirates in Khorinis?
+	AI_Output(self,other,"DIA_Addon_Elvrich_WhatExactly_Here_04_01");	//I don't know very much about them. I first clapped eyes on one of them at the mooring place.
+	AI_Output(self,other,"DIA_Addon_Elvrich_WhatExactly_Here_04_02");	//They always stay in the background. Every single one of them is a wanted criminal in Khorinis.
+	AI_Output(self,other,"DIA_Addon_Elvrich_WhatExactly_Here_04_03");	//They're afraid of the gallows. That's why you're never going to meet one of them in town.
 	Elvrich_AskedPirates = TRUE;
 };
 
@@ -178,11 +178,11 @@ func void DIA_Addon_Elvrich_WhatExactly_Lucia()
 
 func void DIA_Addon_Elvrich_WhatExactly_pirat()
 {
-	AI_Output(other,self,"DIA_Addon_Elvrich_WhatExactly_pirat_15_00");	//Где находится лагерь пиратов?
-	AI_Output(self,other,"DIA_Addon_Elvrich_WhatExactly_pirat_04_01");	//Недалеко от гавани Хориниса.
-	AI_Output(self,other,"DIA_Addon_Elvrich_WhatExactly_pirat_04_02");	//Если ты встанешь на набережной лицом к морю, то он будет справа.
-	AI_Output(self,other,"DIA_Addon_Elvrich_WhatExactly_pirat_04_03");	//Первый небольшой залив, который встретится тебе на пути, и будет нужным тебе местом.
-	B_LogEntry(TOPIC_Addon_WhoStolePeople,"Чтобы найти место встречи с пиратами, нужно пойти в порт Хориниса и встать на набережной лицом к морю. Затем нужно спрыгнуть в море и поплыть вдоль берега направо.");
+	AI_Output(other,self,"DIA_Addon_Elvrich_WhatExactly_pirat_15_00");	//Where's the pirates' mooring place?
+	AI_Output(self,other,"DIA_Addon_Elvrich_WhatExactly_pirat_04_01");	//Not far from the harbor of Khorinis.
+	AI_Output(self,other,"DIA_Addon_Elvrich_WhatExactly_pirat_04_02");	//When you stand on the quay and look out to sea, all you need to do is get a boat and go to the right, along the coast.
+	AI_Output(self,other,"DIA_Addon_Elvrich_WhatExactly_pirat_04_03");	//The first small bay you come across is the mooring place I was talking about.
+	B_LogEntry(TOPIC_Addon_WhoStolePeople,"To get to the pirates' mooring one has to go to the harbor of Khorinis. If you stand on the quay wall and look towards the sea, you have to swim to the right along the coast.");
 	Info_ClearChoices(DIA_Addon_Elvrich_WhatExactly);
 	Info_AddChoice(DIA_Addon_Elvrich_WhatExactly,Dialog_Back,DIA_Addon_Elvrich_WhatExactly_Back);
 	if(Elvrich_AskedLucia == FALSE)
@@ -191,7 +191,7 @@ func void DIA_Addon_Elvrich_WhatExactly_pirat()
 	};
 	if(Elvrich_AskedPirates == FALSE)
 	{
-		Info_AddChoice(DIA_Addon_Elvrich_WhatExactly,"Пираты в Хоринисе?",DIA_Addon_Elvrich_WhatExactly_Here);
+		Info_AddChoice(DIA_Addon_Elvrich_WhatExactly,"Pirates in Khorinis?",DIA_Addon_Elvrich_WhatExactly_Here);
 	};
 };
 
@@ -207,7 +207,7 @@ instance DIA_Addon_Elvrich_Bromor(C_Info)
 	nr = 5;
 	condition = DIA_Addon_Elvrich_Bromor_Condition;
 	information = DIA_Addon_Elvrich_Bromor_Info;
-	description = "Бромор сказал, что Люсия украла у него золотое блюдо...";
+	description = "Bromor says Lucia walked off with a golden dish ...";
 };
 
 
@@ -221,9 +221,9 @@ func int DIA_Addon_Elvrich_Bromor_Condition()
 
 func void DIA_Addon_Elvrich_Bromor_Info()
 {
-	AI_Output(other,self,"DIA_Addon_Elvrich_Bromor_15_00");	//Бромор сказал, что Люсия украла у него золотое блюдо...
-	AI_Output(self,other,"DIA_Addon_Elvrich_Bromor_04_01");	//Ну, если Люсия что-то и украла у Бромора, у нее отобрали это бандиты.
-	B_LogEntry(TOPIC_Addon_BromorsGold,"Золотое блюдо Бромора, по всей видимости, находится у бандитов, живущих в лесном лагере к северу от фермы Секоба.");
+	AI_Output(other,self,"DIA_Addon_Elvrich_Bromor_15_00");	//Bromor says Lucia walked off with a golden dish ...
+	AI_Output(self,other,"DIA_Addon_Elvrich_Bromor_04_01");	//Well. If Lucia really stole from Bromor, the bandits will certainly have taken the thing from her.
+	B_LogEntry(TOPIC_Addon_BromorsGold,"Bromor's golden bowl is probably now in possession of the bandits in the northern woods behind Sekob's farm.");
 };
 
 
@@ -233,7 +233,7 @@ instance DIA_Addon_Elvrich_WhereIsLucia(C_Info)
 	nr = 5;
 	condition = DIA_Addon_Elvrich_WhereIsLucia_Condition;
 	information = DIA_Addon_Elvrich_WhereIsLucia_Info;
-	description = "Где сейчас Люсия?";
+	description = "Where's Lucia now?";
 };
 
 
@@ -247,10 +247,10 @@ func int DIA_Addon_Elvrich_WhereIsLucia_Condition()
 
 func void DIA_Addon_Elvrich_WhereIsLucia_Info()
 {
-	AI_Output(other,self,"DIA_Addon_Elvrich_WhereIsLucia_15_00");	//Где сейчас Люсия?
-	AI_Output(self,other,"DIA_Addon_Elvrich_WhereIsLucia_04_01");	//Мы разделились на большом перекрестке перед фермой Онара.
-	AI_Output(self,other,"DIA_Addon_Elvrich_WhereIsLucia_04_02");	//Люсию бандиты утащили в лес за фермой Секоба.
-	AI_Output(self,other,"DIA_Addon_Elvrich_WhereIsLucia_04_03");	//Да защитит ее Иннос.
+	AI_Output(other,self,"DIA_Addon_Elvrich_WhereIsLucia_15_00");	//Where's Lucia now?
+	AI_Output(self,other,"DIA_Addon_Elvrich_WhereIsLucia_04_01");	//We parted ways at the big crossroads in front of Onar's farm.
+	AI_Output(self,other,"DIA_Addon_Elvrich_WhereIsLucia_04_02");	//The bandits dragged Lucia off to the woods behind Sekob's farm.
+	AI_Output(self,other,"DIA_Addon_Elvrich_WhereIsLucia_04_03");	//May Innos protect her.
 	if(MIS_LookingForLucia == FALSE)
 	{
 		Log_CreateTopic(TOPIC_Addon_Lucia,LOG_MISSION);
@@ -259,7 +259,7 @@ func void DIA_Addon_Elvrich_WhereIsLucia_Info()
 	};
 	if(MIS_LookingForLucia == LOG_RUNNING)
 	{
-		B_LogEntry(TOPIC_Addon_Lucia,"Люсию увели бандиты. Они направились в лес, который находится к северу от фермы Секоба.");
+		B_LogEntry(TOPIC_Addon_Lucia,"Elvrich doesn't want to believe that Lucia went with the bandits voluntarily. He still hopes for her return, in spite of the farewell letter she wrote him..");
 	};
 	SC_KnowsLuciaCaughtByBandits = TRUE;
 };
@@ -271,7 +271,7 @@ instance DIA_Addon_Elvrich_FernandosWaffen(C_Info)
 	nr = 5;
 	condition = DIA_Addon_Elvrich_FernandosWaffen_Condition;
 	information = DIA_Addon_Elvrich_FernandosWaffen_Info;
-	description = "Бандиты, которые держали тебя в плену, получали груз оружия?";
+	description = "Did the bandits who held you captive receive a shipment of weapons?";
 };
 
 
@@ -285,11 +285,11 @@ func int DIA_Addon_Elvrich_FernandosWaffen_Condition()
 
 func void DIA_Addon_Elvrich_FernandosWaffen_Info()
 {
-	AI_Output(other,self,"DIA_Addon_Elvrich_FernandosWaffen_15_00");	//Бандиты, которые держали тебя в плену, получали груз оружия?
-	AI_Output(self,other,"DIA_Addon_Elvrich_FernandosWaffen_04_01");	//О да. Оружия было столько, что они еле его унесли.
-	AI_Output(self,other,"DIA_Addon_Elvrich_FernandosWaffen_04_02");	//Все это оружие они утащили в направлении фермы Секоба.
+	AI_Output(other,self,"DIA_Addon_Elvrich_FernandosWaffen_15_00");	//Did the bandits who held you captive receive a shipment of weapons?
+	AI_Output(self,other,"DIA_Addon_Elvrich_FernandosWaffen_04_01");	//Oh yes. So many that they could barely carry them.
+	AI_Output(self,other,"DIA_Addon_Elvrich_FernandosWaffen_04_02");	//They took the whole kaboodle and disappeared towards Sekob's farm.
 	B_GivePlayerXP(XP_Ambient);
-	B_LogEntry(TOPIC_Addon_Bandittrader,"След ведет меня в лес, который находится к северу от фермы Секоба. Там разместились бандиты, получившие недавно большую партию оружия.");
+	B_LogEntry(TOPIC_Addon_Bandittrader,"The trail leads me to the woods behind Sekob's farm somewhere in the north. They say there are bandits there who have received a lot of weapons.");
 };
 
 
@@ -299,7 +299,7 @@ instance DIA_Addon_Elvrich_LuciaLetter(C_Info)
 	nr = 4;
 	condition = DIA_Addon_Elvrich_LuciaLetter_Condition;
 	information = DIA_Addon_Elvrich_LuciaLetter_Info;
-	description = "Я нашел письмо от Люсии.";
+	description = "I found a letter from your Lucia.";
 };
 
 
@@ -316,13 +316,13 @@ func int DIA_Addon_Elvrich_LuciaLetter_Condition()
 
 func void DIA_Addon_Elvrich_LuciaLetter_Info()
 {
-	AI_Output(other,self,"DIA_Addon_Elvrich_LuciaLetter_15_00");	//Я нашел письмо от Люсии.
-	AI_Output(self,other,"DIA_Addon_Elvrich_LuciaLetter_04_01");	//(возбужденно) Что? Дай его сюда!
+	AI_Output(other,self,"DIA_Addon_Elvrich_LuciaLetter_15_00");	//I found a letter from your Lucia.
+	AI_Output(self,other,"DIA_Addon_Elvrich_LuciaLetter_04_01");	//(excited) What? Give it here!
 	AI_PrintScreen("Прощальное письмо Люсии отдано",-1,YPOS_ItemGiven,FONT_ScreenSmall,2);
 	B_ReadFakeItem(self,other,FakeScroll,1);
-	AI_Output(self,other,"DIA_Addon_Elvrich_LuciaLetter_04_02");	//(в отчаянии) Нет! Я не верю! Я просто не могу поверить.
-	AI_Output(self,other,"DIA_Addon_Elvrich_LuciaLetter_04_03");	//(в отчаянии) Она не может меня вот так вот бросить.
-	AI_Output(self,other,"DIA_Addon_Elvrich_LuciaLetter_04_04");	//Забери это письмо! Я не хочу его видеть. Я верю, что когда-нибудь она ко мне вернется.
+	AI_Output(self,other,"DIA_Addon_Elvrich_LuciaLetter_04_02");	//(desperate) NO! I don't believe this. No. I just can't believe it.
+	AI_Output(self,other,"DIA_Addon_Elvrich_LuciaLetter_04_03");	//(desperate) She can't just leave me behind like this.
+	AI_Output(self,other,"DIA_Addon_Elvrich_LuciaLetter_04_04");	//(desperate) Take this letter back. I don't want it. I firmly believe that she's going to come back to me some day.
 	AI_PrintScreen("Прощальное письмо Люсии получено",-1,YPOS_ItemTaken,FONT_ScreenSmall,2);
 	MIS_LuciasLetter = LOG_SUCCESS;
 	if(MIS_LookingForLucia == FALSE)
@@ -333,7 +333,7 @@ func void DIA_Addon_Elvrich_LuciaLetter_Info()
 	};
 	if((MIS_LookingForLucia == LOG_RUNNING) || (MIS_LookingForLucia == LOG_SUCCESS))
 	{
-		B_LogEntry(TOPIC_Addon_Lucia,"Элврих не хочет верить, что Люсия ушла с бандитами добровольно. Несмотря на письмо, которое она ему написала, он все еще надеется на ее возвращение.");
+		B_LogEntry(TOPIC_Addon_Lucia,"Elvrich doesn't want to believe that Lucia went with the bandits voluntarily. He still hopes for her return, in spite of the farewell letter she wrote him..");
 	};
 	B_GivePlayerXP(XP_Addon_LuciasLetter);
 };
@@ -345,7 +345,7 @@ instance DIA_Addon_Elvrich_WasNun(C_Info)
 	nr = 5;
 	condition = DIA_Addon_Elvrich_WasNun_Condition;
 	information = DIA_Addon_Elvrich_WasNun_Info;
-	description = "Ты должен вернуться в город!";
+	description = "You should get yourself back to town in a hurry!";
 };
 
 
@@ -359,12 +359,12 @@ func int DIA_Addon_Elvrich_WasNun_Condition()
 
 func void DIA_Addon_Elvrich_WasNun_Info()
 {
-	AI_Output(other,self,"DIA_Addon_Elvrich_WasNun_15_00");	//Ты должен вернуться в город!
-	AI_Output(self,other,"DIA_Addon_Elvrich_WasNun_04_01");	//Именно это я и собираюсь сделать! Я возвращаюсь к мастеру Торбену.
-	AI_Output(self,other,"DIA_Addon_Elvrich_WasNun_04_02");	//Ты пойдешь искать бандитов?
-	AI_Output(other,self,"DIA_Addon_Elvrich_WasNun_15_03");	//Думаю, что да...
-	AI_Output(self,other,"DIA_Addon_Elvrich_WasNun_04_04");	//Если найдешь Люсию, отведи ее в город, хорошо?
-	AI_Output(other,self,"DIA_Addon_Elvrich_WasNun_15_05");	//Я посмотрю, что смогу сделать.
+	AI_Output(other,self,"DIA_Addon_Elvrich_WasNun_15_00");	//You should get yourself back to town in a hurry!
+	AI_Output(self,other,"DIA_Addon_Elvrich_WasNun_04_01");	//What else would I be doing? I'm going straight back to my Master Thorben.
+	AI_Output(self,other,"DIA_Addon_Elvrich_WasNun_04_02");	//Will you go look for the bandits?
+	AI_Output(other,self,"DIA_Addon_Elvrich_WasNun_15_03");	//Well, yes, I think so ...
+	AI_Output(self,other,"DIA_Addon_Elvrich_WasNun_04_04");	//If you find Lucia, get her safely back to town, will you?
+	AI_Output(other,self,"DIA_Addon_Elvrich_WasNun_15_05");	//I'll see what I can do.
 	AI_Output(self,other,"OUTRO_Xardas_04_00");	//До встречи!
 	CreateInvItem(self,ItMw_1H_VLK_Axe);
 	AI_EquipBestMeleeWeapon(self);
@@ -373,7 +373,7 @@ func void DIA_Addon_Elvrich_WasNun_Info()
 		Log_CreateTopic(TOPIC_Addon_MissingPeople,LOG_MISSION);
 		Log_SetTopicStatus(TOPIC_Addon_MissingPeople,LOG_RUNNING);
 	};
-	B_LogEntry(TOPIC_Addon_MissingPeople,"Элврих отправился обратно к мастеру Торбену.");
+	B_LogEntry(TOPIC_Addon_MissingPeople,"Elvrich has gone back to the master carpenter Thorben.");
 	Elvrich_GoesBack2Thorben = TRUE;
 	AI_StopProcessInfos(self);
 	Npc_ExchangeRoutine(self,"BACKINTHECITY");
@@ -387,7 +387,7 @@ instance DIA_Addon_Elvrich_PERM(C_Info)
 	condition = DIA_Addon_Elvrich_PERM_Condition;
 	information = DIA_Addon_Elvrich_PERM_Info;
 	permanent = TRUE;
-	description = "Все в порядке?";
+	description = "Are you all right?";
 };
 
 
@@ -402,7 +402,7 @@ func int DIA_Addon_Elvrich_PERM_Condition()
 func void DIA_Addon_Elvrich_PERM_Info()
 {
 	DIA_Common_IsEverythingOk();
-	AI_Output(self,other,"DIA_Addon_Elvrich_PERM_04_00");	//Спасибо, что спас меня!
+	AI_Output(self,other,"DIA_Addon_Elvrich_PERM_04_00");	//Thanks for saving me!
 	AI_StopProcessInfos(self);
 };
 

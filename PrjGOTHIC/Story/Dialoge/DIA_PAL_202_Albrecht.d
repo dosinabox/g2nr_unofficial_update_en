@@ -27,7 +27,7 @@ instance DIA_Albrecht_Hagen(C_Info)
 	nr = 1;
 	condition = DIA_Albrecht_Hagen_Condition;
 	information = DIA_Albrecht_Hagen_Info;
-	description = "ћне нужно поговорить с лордом ’агеном!";
+	description = "I need to talk to Lord Hagen!";
 };
 
 
@@ -44,9 +44,9 @@ func int DIA_Albrecht_Hagen_Condition()
 
 func void DIA_Albrecht_Hagen_Info()
 {
-	AI_Output(other,self,"DIA_Albrecht_Hagen_15_00");	//ћне нужно поговорить с лордом ’агеном!
-	AI_Output(self,other,"DIA_Albrecht_Hagen_03_01");	//ќн в главном зале, иди пр€мо, и не ошибешьс€.
-	AI_Output(self,other,"DIA_Albrecht_Hagen_03_02");	//Ќе знаю, что тебе нужно от него, но будь краток - он зан€той человек!
+	AI_Output(other,self,"DIA_Albrecht_Hagen_15_00");	//I need to talk to Lord Hagen!
+	AI_Output(self,other,"DIA_Albrecht_Hagen_03_01");	//He's in the great hall, straight through there.
+	AI_Output(self,other,"DIA_Albrecht_Hagen_03_02");	//Whatever it is you want from him, keep it short - he is a busy man!
 };
 
 
@@ -56,7 +56,7 @@ instance DIA_Albrecht_Hallo(C_Info)
 	nr = 2;
 	condition = DIA_Albrecht_Hallo_Condition;
 	information = DIA_Albrecht_Hallo_Info;
-	description = " аково это, быть паладином?";
+	description = "What does it mean to be a paladin?";
 };
 
 
@@ -67,9 +67,9 @@ func int DIA_Albrecht_Hallo_Condition()
 
 func void DIA_Albrecht_Hallo_Info()
 {
-	AI_Output(other,self,"DIA_Albrecht_Hallo_15_00");	// аково это, быть паладином?
-	AI_Output(self,other,"DIA_Albrecht_Hallo_03_01");	//ѕаладины - воины »нноса. ќни живут ради того, чтобы служить ему, и сражаютс€ в его честь.
-	AI_Output(self,other,"DIA_Albrecht_Hallo_03_02");	//¬замен все мы наделены даром магии. ћагии рун, которые даруютс€ в знак признани€ наших заслуг.
+	AI_Output(other,self,"DIA_Albrecht_Hallo_15_00");	//What does it mean to be a paladin?
+	AI_Output(self,other,"DIA_Albrecht_Hallo_03_01");	//A paladin is a warrior of Innos. He lives in order to serve him, and fights in order to do him honor.
+	AI_Output(self,other,"DIA_Albrecht_Hallo_03_02");	//In return, the gift of magic is bestowed upon us. The magic of runes - which we are granted as recognition for our deeds.
 };
 
 
@@ -80,7 +80,7 @@ instance DIA_Albrecht_CanTeach(C_Info)
 	condition = DIA_Albrecht_CanTeach_Condition;
 	information = DIA_Albrecht_CanTeach_Info;
 	permanent = TRUE;
-	description = "“ы можешь научить мен€ чему-нибудь?";
+	description = "Can you teach me something?";
 };
 
 
@@ -94,18 +94,18 @@ func int DIA_Albrecht_CanTeach_Condition()
 
 func void DIA_Albrecht_CanTeach_Info()
 {
-	AI_Output(other,self,"DIA_Albrecht_CanTeach_15_00");	//“ы можешь научить мен€ чему-нибудь?
+	AI_Output(other,self,"DIA_Albrecht_CanTeach_15_00");	//Can you teach me something?
 	if(other.guild == GIL_PAL)
 	{
-		AI_Output(self,other,"DIA_Albrecht_CanTeach_03_01");	//≈сли ты докажешь, что достоин этого, € награжу теб€ магическими рунами паладинов.
-		AI_Output(self,other,"DIA_Albrecht_CanTeach_03_02");	// роме того, € могу научить теб€, как повысить свои магические способности.
+		AI_Output(self,other,"DIA_Albrecht_CanTeach_03_01");	//If you prove yourself worthy, I shall bestow the magic runes of the paladins upon you.
+		AI_Output(self,other,"DIA_Albrecht_CanTeach_03_02");	//Beyond that, I can teach you to increase your magic power.
 		Albrecht_TeachMANA = TRUE;
 		Log_CreateTopic(TOPIC_CityTeacher,LOG_NOTE);
-		B_LogEntry(TOPIC_CityTeacher,"ѕаладин јльбрехт может помочь мне повысить мои магические способности.");
+		B_LogEntry(TOPIC_CityTeacher,"The paladin Albrecht can help me increase my magic powers.");
 	}
 	else
 	{
-		AI_Output(self,other,"DIA_Albrecht_CanTeach_03_03");	//я обучаю только паладинов.
+		AI_Output(self,other,"DIA_Albrecht_CanTeach_03_03");	//I only instruct paladins.
 	};
 };
 
@@ -117,7 +117,7 @@ instance DIA_Albrecht_TEACHPalRunes(C_Info)
 	condition = DIA_Albrecht_TEACHPalRunes_Condition;
 	information = DIA_Albrecht_TEACHPalRunes_Info;
 	permanent = TRUE;
-	description = "я достоин получить руну?";
+	description = "Am I worthy of receiving a rune?";
 };
 
 
@@ -131,24 +131,24 @@ func int DIA_Albrecht_TEACHPalRunes_Condition()
 
 func void DIA_Albrecht_TEACHPalRunes_Info()
 {
-	AI_Output(other,self,"DIA_Albrecht_TEACHPalRunes_15_00");	//я достоин получить руну?
+	AI_Output(other,self,"DIA_Albrecht_TEACHPalRunes_15_00");	//Am I worthy of receiving a rune?
 	if(PLAYER_TALENT_RUNES[SPL_PalLight] == FALSE)
 	{
-		AI_Output(self,other,"DIA_Albrecht_TEACHPalRunes_03_01");	//¬ знак признани€ твоего ранга € награждаю теб€ руной —вета. Ёто символ истины и правосуди€.
-		AI_Output(self,other,"DIA_Albrecht_TEACHPalRunes_03_02");	//ќсвещай путь тем, кто следует пути »нноса.
-		AI_Output(self,other,"DIA_Albrecht_TEACHPalRunes_03_03");	//ќстальные руны ты должен заслужить. ѕриходи, когда сочтешь, что достоин их.
+		AI_Output(self,other,"DIA_Albrecht_TEACHPalRunes_03_01");	//As a sign of your rank, I bestow upon you the Rune of Light. It is the symbol of truth and justice.
+		AI_Output(self,other,"DIA_Albrecht_TEACHPalRunes_03_02");	//Light the way for all those who walk the path of Innos.
+		AI_Output(self,other,"DIA_Albrecht_TEACHPalRunes_03_03");	//You must earn all other runes. Come again when you think you have proven yourself worthy.
 		PLAYER_TALENT_RUNES[SPL_PalLight] = TRUE;
 		CreateInvItems(self,ItRu_PalLight,1);
 		B_GiveInvItems(self,other,ItRu_PalLight,1);
 	}
 	else
 	{
-		AI_Output(self,other,"DIA_Albrecht_TEACHPalRunes_03_04");	// акой путь ты выбираешь?
-		AI_Output(self,other,"DIA_Albrecht_TEACHPalRunes_03_05");	//ѕуть исцелени€ или путь битвы?
+		AI_Output(self,other,"DIA_Albrecht_TEACHPalRunes_03_04");	//Which way have you chosen?
+		AI_Output(self,other,"DIA_Albrecht_TEACHPalRunes_03_05");	//The way of healing or the way of battle?
 		Info_ClearChoices(DIA_Albrecht_TEACHPalRunes);
 		Info_AddChoice(DIA_Albrecht_TEACHPalRunes,Dialog_Back,DIA_Albrecht_TEACHPalRunes_BACK);
-		Info_AddChoice(DIA_Albrecht_TEACHPalRunes,"я выбираю путь исцелени€.",DIA_Albrecht_TEACHPalRunes_Heal);
-		Info_AddChoice(DIA_Albrecht_TEACHPalRunes,"я выбираю путь битвы.",DIA_Albrecht_TEACHPalRunes_Combat);
+		Info_AddChoice(DIA_Albrecht_TEACHPalRunes,"I choose the path of healing.",DIA_Albrecht_TEACHPalRunes_Heal);
+		Info_AddChoice(DIA_Albrecht_TEACHPalRunes,"I choose the path of combat.",DIA_Albrecht_TEACHPalRunes_Combat);
 	};
 };
 
@@ -159,12 +159,12 @@ func void DIA_Albrecht_TEACHPalRunes_BACK()
 
 func void B_Albrecht_YouAreNotWorthy()
 {
-	AI_Output(self,other,"B_Albrecht_YouAreNotWorthy_03_00");	//“ы пока недостоин получить следующее заклинание этого пути.
+	AI_Output(self,other,"B_Albrecht_YouAreNotWorthy_03_00");	//You are not yet worthy of receiving the next spell for this path.
 };
 
 func void DIA_Albrecht_TEACHPalRunes_Heal()
 {
-	AI_Output(other,self,"DIA_Albrecht_TEACHPalRunes_Heal_15_00");	//я выбираю путь исцелени€.
+	AI_Output(other,self,"DIA_Albrecht_TEACHPalRunes_Heal_15_00");	//I choose the path of healing.
 	if((PLAYER_TALENT_RUNES[SPL_PalLightHeal] == FALSE) && (MIS_ReadyforChapter4 == TRUE))
 	{
 		Info_ClearChoices(DIA_Albrecht_TEACHPalRunes);
@@ -185,7 +185,7 @@ func void DIA_Albrecht_TEACHPalRunes_Heal()
 
 func void DIA_Albrecht_TEACHPalRunes_Combat()
 {
-	AI_Output(other,self,"DIA_Albrecht_TEACHPalRunes_Combat_15_00");	//я выбираю путь битвы.
+	AI_Output(other,self,"DIA_Albrecht_TEACHPalRunes_Combat_15_00");	//I choose the path of combat.
 	if((PLAYER_TALENT_RUNES[SPL_PalHolyBolt] == FALSE) && (MIS_ReadyforChapter4 == TRUE))
 	{
 		Info_ClearChoices(DIA_Albrecht_TEACHPalRunes);
@@ -231,7 +231,7 @@ func void B_BuildLearnDialog_Albrecht()
 {
 	if(RealAttributeValue(ATR_MANA_MAX) >= T_MED)
 	{
-		AI_Output(self,other,"DIA_Albrecht_Teach_03_00");	//≈сли ты хочешь повысить свои магические способности еще больше, тебе придетс€ поискать другого учител€.
+		AI_Output(self,other,"DIA_Albrecht_Teach_03_00");	//If you want to increase your magic power even further, you must seek another teacher.
 		Albrecht_TeachMANA_NoPerm = TRUE;
 	}
 	else
@@ -250,7 +250,7 @@ instance DIA_Albrecht_Teach(C_Info)
 	condition = DIA_Albrecht_Teach_Condition;
 	information = DIA_Albrecht_Teach_Info;
 	permanent = TRUE;
-	description = "я хочу повысить свои магические способности.";
+	description = "I want to increase my magic powers.";
 };
 
 
@@ -264,7 +264,7 @@ func int DIA_Albrecht_Teach_Condition()
 
 func void DIA_Albrecht_Teach_Info()
 {
-	AI_Output(other,self,"DIA_Albrecht_Teach_15_00");	//я хочу повысить свои магические способности.
+	AI_Output(other,self,"DIA_Albrecht_Teach_15_00");	//I want to increase my magic power.
 	B_BuildLearnDialog_Albrecht();
 };
 

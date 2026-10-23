@@ -16,7 +16,7 @@ instance DIA_Cipher_HALLO(C_Info)
 	nr = 1;
 	condition = DIA_Cipher_HALLO_Condition;
 	information = DIA_Cipher_HALLO_Info;
-	description = "Отличный лагерь.";
+	description = "Nice camp.";
 };
 
 
@@ -27,8 +27,8 @@ func int DIA_Cipher_HALLO_Condition()
 
 func void DIA_Cipher_HALLO_Info()
 {
-	AI_Output(other,self,"DIA_Cipher_HALLO_15_00");	//Отличный лагерь.
-	AI_Output(self,other,"DIA_Cipher_HALLO_07_01");	//Скажешь тоже. Здесь воняет, как на скотобойне. Повсюду трупы животных и сгнившие деревья.
+	AI_Output(other,self,"DIA_Cipher_HALLO_15_00");	//Nice camp.
+	AI_Output(self,other,"DIA_Cipher_HALLO_07_01");	//You said it. It stinks like a slaughterhouse here. Dead animals and rotten trees everywhere.
 };
 
 
@@ -38,7 +38,7 @@ instance DIA_CipherDJG_HELLOAGAIN(C_Info)
 	nr = 1;
 	condition = DIA_CipherDJG_HELLOAGAIN_Condition;
 	information = DIA_CipherDJG_HELLOAGAIN_Info;
-	description = "Что ты делаешь здесь?";
+	description = "What are you doing here?";
 };
 
 
@@ -52,42 +52,42 @@ func int DIA_CipherDJG_HELLOAGAIN_Condition()
 
 func void DIA_CipherDJG_HELLOAGAIN_Info()
 {
-	AI_Output(other,self,"DIA_CipherDJG_HELLOAGAIN_15_00");	//Что ты делаешь здесь?
-	AI_Output(self,other,"DIA_CipherDJG_HELLOAGAIN_07_01");	//Я давно уже здесь сижу. Выжидаю подходящий момент.
-	AI_Output(other,self,"DIA_CipherDJG_HELLOAGAIN_15_02");	//Подходящий момент? Для чего?
-	AI_Output(self,other,"DIA_CipherDJG_HELLOAGAIN_07_03");	//Там где-то должен прятаться дракон. Это вонючее болото затопило все вокруг вскоре после того, как он появился здесь.
-	AI_Output(self,other,"DIA_CipherDJG_HELLOAGAIN_07_04");	//Я еще хорошо помню время, когда здесь невозможно было ноги замочить.
-	AI_Output(self,other,"DIA_CipherDJG_HELLOAGAIN_07_05");	//Но теперь я ни за что не пойду туда один.
+	AI_Output(other,self,"DIA_CipherDJG_HELLOAGAIN_15_00");	//What are you doing here?
+	AI_Output(self,other,"DIA_CipherDJG_HELLOAGAIN_07_01");	//I've been sitting here for some time just waiting for the right moment.
+	AI_Output(other,self,"DIA_CipherDJG_HELLOAGAIN_15_02");	//Right moment? For what?
+	AI_Output(self,other,"DIA_CipherDJG_HELLOAGAIN_07_03");	//There's supposed to be a dragon holed up over there. A pretty vile swamp has built up there since he came.
+	AI_Output(self,other,"DIA_CipherDJG_HELLOAGAIN_07_04");	//I can well remember a time when you wouldn't get your feet wet around here.
+	AI_Output(self,other,"DIA_CipherDJG_HELLOAGAIN_07_05");	//But now, I'd never go in there alone.
 	if(!Npc_IsDead(DJG_Rod))
 	{
-		AI_Output(self,other,"DIA_CipherDJG_HELLOAGAIN_07_06");	//Правда, со мной Род. Но он побежит сломя голову даже при виде мясного жука.
+		AI_Output(self,other,"DIA_CipherDJG_HELLOAGAIN_07_06");	//Well. Rod is still here. But he'd run at the first sight of meatbugs.
 	};
-	AI_Output(self,other,"DIA_CipherDJG_HELLOAGAIN_07_07");	//А как насчет тебя? Ты ведь тоже пришел сюда не на прогулку, правда? Пойдем туда вместе.
+	AI_Output(self,other,"DIA_CipherDJG_HELLOAGAIN_07_07");	//What about you? You didn't just come here for the pleasure of it, did you? Let's go in there together.
 	if(!Npc_IsDead(SwampDragon))
 	{
-		B_LogEntry(TOPIC_Dragonhunter,"Сифер сказал мне, что в болотах Долины Рудников живет дракон.");
+		B_LogEntry(TOPIC_Dragonhunter,"When the swamp dragon was dead, Cipher said he'd now make big bucks as the great 'hero'. Yeah right. We'll see.");
 		Info_ClearChoices(DIA_CipherDJG_HELLOAGAIN);
-		Info_AddChoice(DIA_CipherDJG_HELLOAGAIN,"Я предпочитаю действовать в одиночку.",DIA_CipherDJG_HELLOAGAIN_GoAlone);
-		Info_AddChoice(DIA_CipherDJG_HELLOAGAIN,"Почему бы и нет. Помощь мне не помешает.",DIA_CipherDJG_HELLOAGAIN_GoTogether);
+		Info_AddChoice(DIA_CipherDJG_HELLOAGAIN,"I prefer to stay alone.",DIA_CipherDJG_HELLOAGAIN_GoAlone);
+		Info_AddChoice(DIA_CipherDJG_HELLOAGAIN,"Why not - I could use some help.",DIA_CipherDJG_HELLOAGAIN_GoTogether);
 	};
 };
 
 func void DIA_CipherDJG_HELLOAGAIN_GoAlone()
 {
-	AI_Output(other,self,"DIA_CipherDJG_HELLOAGAIN_GoAlone_15_00");	//Я предпочитаю действовать в одиночку.
-	AI_Output(self,other,"DIA_CipherDJG_HELLOAGAIN_GoAlone_07_01");	//Как знаешь. Значит, я ошибался в тебе!
+	AI_Output(other,self,"DIA_CipherDJG_HELLOAGAIN_GoAlone_15_00");	//I prefer to stay alone.
+	AI_Output(self,other,"DIA_CipherDJG_HELLOAGAIN_GoAlone_07_01");	//Suit yourself. So I was mistaken about you!
 	Info_ClearChoices(DIA_CipherDJG_HELLOAGAIN);
 	AI_StopProcessInfos(self);
 };
 
 func void B_CipherDJG_GetOutOfHere()
 {
-	AI_Output(self,other,"DIA_CipherDJG_HELLOAGAIN_GoTogether_07_01");	//Это хорошо. Тогда я, наконец, смогу выбраться отсюда. Эта вонь невыносима.
+	AI_Output(self,other,"DIA_CipherDJG_HELLOAGAIN_GoTogether_07_01");	//That's good. Then I can finally get out of here. This stink is unbearable. Just give the word!
 };
 
 func void DIA_CipherDJG_HELLOAGAIN_GoTogether()
 {
-	AI_Output(other,self,"DIA_CipherDJG_HELLOAGAIN_GoTogether_15_00");	//Почему бы и нет. Помощь мне не помешает.
+	AI_Output(other,self,"DIA_CipherDJG_HELLOAGAIN_GoTogether_15_00");	//Why not - I could use some help.
 	B_CipherDJG_GetOutOfHere();
 	Cipher_ReadyForSwampParty = TRUE;
 	Info_ClearChoices(DIA_CipherDJG_HELLOAGAIN);
@@ -100,7 +100,7 @@ instance DIA_CipherDJG_GOTOGETHERAGAIN(C_Info)
 	nr = 1;
 	condition = DIA_CipherDJG_GOTOGETHERAGAIN_Condition;
 	information = DIA_CipherDJG_GOTOGETHERAGAIN_Info;
-	description = "Я передумал! Пойдем вместе!";
+	description = "I changed my mind! Let's go together!";
 };
 
 
@@ -117,8 +117,8 @@ func int DIA_CipherDJG_GOTOGETHERAGAIN_Condition()
 
 func void DIA_CipherDJG_GOTOGETHERAGAIN_Info()
 {
-	AI_Output(other,self,"DIA_CipherDJG_GOTOGETHERAGAIN_15_00");	//Я передумал! Пойдем вместе!
-//	AI_Output(self,other,"DIA_CipherDJG_GOTOGETHERAGAIN_07_01");	//Просто дай мне слово!
+	AI_Output(other,self,"DIA_CipherDJG_GOTOGETHERAGAIN_15_00");	//I changed my mind! Let's go together!
+//	AI_Output(self,other,"DIA_CipherDJG_GOTOGETHERAGAIN_07_01");	//Just give the word!
 	AI_Output(self,other,"DIA_Biff_KnowWhereEnemy_No_07_01");	//Да, да. Тогда повеселимся.
 	Cipher_ReadyForSwampParty = TRUE;
 };
@@ -130,7 +130,7 @@ instance DIA_CipherDJG_GO(C_Info)
 	nr = 2;
 	condition = DIA_CipherDJG_GO_Condition;
 	information = DIA_CipherDJG_GO_Info;
-	description = "Сейчас самый подходящий момент, чтобы идти туда!";
+	description = "Now would be a good moment to get going!";
 };
 
 
@@ -147,8 +147,8 @@ func int DIA_CipherDJG_GO_Condition()
 
 func void DIA_CipherDJG_GO_Info()
 {
-	AI_Output(other,self,"DIA_CipherDJG_GO_15_00");	//Сейчас самый подходящий момент, чтобы идти туда!
-	AI_Output(self,other,"DIA_CipherDJG_GO_07_01");	//Тогда пойдем!
+	AI_Output(other,self,"DIA_CipherDJG_GO_15_00");	//Now would be a good moment to get going!
+	AI_Output(self,other,"DIA_CipherDJG_GO_07_01");	//Let's go, then!
 	if(C_BodyStateContains(self,BS_SIT))
 	{
 		AI_UseMob(self,"BENCH",-1);
@@ -193,9 +193,9 @@ func int DIA_CipherDJG_SwampWait2_Condition()
 
 func void DIA_CipherDJG_SwampWait2_Info()
 {
-	AI_Output(self,other,"DIA_CipherDJG_SwampWait2_07_00");	//Болото начинается сразу за последующим поворотом. Я предлагаю идти прямо туда!
-	AI_Output(self,other,"DIA_CipherDJG_SwampWait2_07_01");	//Ну, ты также можешь проверить вон тот проход, чтобы эти твари не напали на нас сзади. Что ты выбираешь?
-	AI_Output(other,self,"DIA_CipherDJG_SwampWait2_15_02");	//Не будем терять времени!
+	AI_Output(self,other,"DIA_CipherDJG_SwampWait2_07_00");	//The swamp starts just behind the next bend here. I suggest we go straight through here.
+	AI_Output(self,other,"DIA_CipherDJG_SwampWait2_07_01");	//Or you can also check the passage over there, so none of the beasts can attack us from the rear. What do you prefer?
+	AI_Output(other,self,"DIA_CipherDJG_SwampWait2_15_02");	//Let's not waste any time!
 	Info_ClearChoices(DIA_CipherDJG_SwampWait2);
 	Info_AddChoice(DIA_CipherDJG_SwampWait2,Dialog_Ende,DIA_CipherDJG_SwampWait2_weiter);
 };
@@ -235,15 +235,15 @@ func void DIA_CipherDJG_GoForSwampDragon_Info()
 {
 	if(!C_NpcIsImmortal(SwampDragon))
 	{
-		AI_Output(self,other,"DIA_CipherDJG_GoForSwampDragon_07_00");	//(рычит) В атаку!
+		AI_Output(self,other,"DIA_CipherDJG_GoForSwampDragon_07_00");	//(bellows) Attack!
 		AI_StopProcessInfos(self);
 		Npc_ExchangeRoutine(self,"SWAMPDRAGON");
 		B_StartOtherRoutine(DJG_Rod,"SWAMPDRAGON");
 	}
 	else
 	{
-		AI_Output(self,other,"DIA_CipherDJG_GoForSwampDragon_07_01");	//Я уже слышу эту тварь. Мы должны быть осторожны!
-		AI_Output(self,other,"DIA_CipherDJG_GoForSwampDragon_07_02");	//Иди вперед и посмотри, можем ли мы атаковать.
+		AI_Output(self,other,"DIA_CipherDJG_GoForSwampDragon_07_01");	//I can already hear the creature. We must be careful!
+		AI_Output(self,other,"DIA_CipherDJG_GoForSwampDragon_07_02");	//Go ahead and see if we can attack.
 		AI_StopProcessInfos(self);
 	};
 };
@@ -271,9 +271,9 @@ func int DIA_CipherDJG_SWAMPDRAGONDEAD_Condition()
 
 func void DIA_CipherDJG_SWAMPDRAGONDEAD_Info()
 {
-	AI_Output(self,other,"DIA_CipherDJG_SWAMPDRAGONDEAD_07_00");	//Черт. Он мертв?
-	AI_Output(other,self,"DIA_CipherDJG_SWAMPDRAGONDEAD_15_01");	//Успокойся. Все кончено!
-	AI_Output(self,other,"DIA_CipherDJG_SWAMPDRAGONDEAD_07_02");	//Ух, ну и громадина.
+	AI_Output(self,other,"DIA_CipherDJG_SWAMPDRAGONDEAD_07_00");	//Damn. Is it dead?
+	AI_Output(other,self,"DIA_CipherDJG_SWAMPDRAGONDEAD_15_01");	//Calm down. It's over!
+	AI_Output(self,other,"DIA_CipherDJG_SWAMPDRAGONDEAD_07_02");	//Boy, what a humdinger.
 	B_GivePlayerXP(XP_CipherDJGDeadDragon);
 	DJG_SwampParty = FALSE;
 	self.aivar[AIV_PARTYMEMBER] = FALSE;
@@ -297,7 +297,7 @@ instance DIA_CipherDJG_WHATNEXT(C_Info)
 	condition = DIA_CipherDJG_WHATNEXT_Condition;
 	information = DIA_CipherDJG_WHATNEXT_Info;
 	permanent = TRUE;
-	description = "Болотный дракон мертв! Что ты будешь делать дальше?";
+	description = "The swamp dragon is dead! What are you going to do now?";
 };
 
 
@@ -314,14 +314,14 @@ func int DIA_CipherDJG_WHATNEXT_Condition()
 
 func void DIA_CipherDJG_WHATNEXT_Info()
 {
-	AI_Output(other,self,"DIA_CipherDJG_WHATNEXT_15_00");	//Болотный дракон мертв! Что ты будешь делать дальше?
+	AI_Output(other,self,"DIA_CipherDJG_WHATNEXT_15_00");	//The swamp dragon is dead! What are you going to do now?
 	if(Npc_KnowsInfo(other,DIA_CipherDJG_SWAMPDRAGONDEAD))
 	{
-		AI_Output(self,other,"DIA_CipherDJG_WHATNEXT_07_01");	//Понятия не имею. Я еще об этом не думал. А ты теперь можешь вернуться в Хоринис как герой.
-		AI_Output(self,other,"DIA_CipherDJG_WHATNEXT_07_02");	//Ручаюсь, на этом можно сделать состояние. Подумай над этим.
+		AI_Output(self,other,"DIA_CipherDJG_WHATNEXT_07_01");	//No idea. I haven't thought about it, really. At any rate, you could now return to Khorinis as a hero.
+		AI_Output(self,other,"DIA_CipherDJG_WHATNEXT_07_02");	//I bet there's a pile to be made out of this. Think about it.
 		if(DIA_CipherDJG_WHATNEXT_Once == FALSE)
 		{
-			B_LogEntry(TOPIC_Dragonhunter,"Сифер думает, что теперь, когда болотный дракон мертв, он может заработать кучу денег как великий 'герой'. Что ж, посмотрим.");
+			B_LogEntry(TOPIC_Dragonhunter,"When the swamp dragon was dead, Cipher said he'd now make big bucks as the great 'hero'. Yeah right. We'll see.");
 			DIA_CipherDJG_WHATNEXT_Once = TRUE;
 		};
 	}
@@ -339,7 +339,7 @@ instance DIA_Cipher_KrautPaket_OW(C_Info)
 	nr = 800;
 	condition = DIA_Cipher_KrautPaket_Condition;
 	information = DIA_Cipher_KrautPaket_Info;
-	description = "Это случайно не твой тюк болотной травы?";
+	description = "Would this package of swampweed happen to be yours?";
 };
 
 instance DIA_Cipher_DarDieb_OW(C_Info)

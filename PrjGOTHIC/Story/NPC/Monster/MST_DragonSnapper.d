@@ -44,7 +44,7 @@ instance DragonSnapper(Mst_Default_DragonSnapper)
 
 instance Gaans_Snapper(Mst_Default_DragonSnapper)
 {
-	name[0] = "‘ыркающий драконий снеппер";
+	name[0] = "Snorting Dragon Snapper";
 	B_SetVisuals_DragonSnapper();
 	Npc_SetToFistMode(self);
 };

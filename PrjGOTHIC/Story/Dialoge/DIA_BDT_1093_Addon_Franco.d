@@ -19,7 +19,7 @@ func void DIA_Addon_Franco_EXIT_Info()
 {
 	if((Franco_Exit == FALSE) && (MIS_HlpLogan == LOG_RUNNING))
 	{
-		AI_Output(self,other,"DIA_Addon_Franco_EXIT_08_00");	//Не потеряйся, или пойдешь на корм болотным акулам.
+		AI_Output(self,other,"DIA_Addon_Franco_EXIT_08_00");	//Don't get lost or you'll wind up as food for the sharks.
 		Franco_Exit = TRUE;
 	};
 	AI_StopProcessInfos(self);
@@ -43,16 +43,16 @@ func int DIA_Addon_Franco_HI_Condition()
 
 func void DIA_Addon_Franco_HI_Info()
 {
-	AI_Output(self,other,"DIA_Addon_Franco_HI_08_00");	//Эй, что ты здесь делаешь? Ты хочешь попасть в лагерь?
-	AI_Output(other,self,"DIA_Addon_Franco_HI_15_01");	//Да, я...
-	AI_Output(self,other,"DIA_Addon_Franco_HI_08_02");	//Меня не интересует, кто ты такой. Меня зовут Франко. Я здесь командую.
-	AI_Output(self,other,"DIA_Addon_Franco_HI_08_03");	//Если ты будешь хорошо работать, я отправлю тебя в лагерь.
+	AI_Output(self,other,"DIA_Addon_Franco_HI_08_00");	//Hey, what are you doing here? Do you want to get into the camp.
+	AI_Output(other,self,"DIA_Addon_Franco_HI_15_01");	//Yes, I am...
+	AI_Output(self,other,"DIA_Addon_Franco_HI_08_02");	//I don't care who you are. I'm Franco, I'm the leader here.
+	AI_Output(self,other,"DIA_Addon_Franco_HI_08_03");	//So, if you do a good job out here, I'll take you into the camp.
 	Log_CreateTopic(TOPIC_Addon_Franco,LOG_MISSION);
 	Log_SetTopicStatus(TOPIC_Addon_Franco,LOG_RUNNING);
 	B_LogEntry(TOPIC_Addon_Franco,"Если я выполню задания Франко, он впустит меня в лагерь.");
 	if(Ramon_News == FALSE)
 	{
-		AI_Output(self,other,"DIA_Addon_Franco_HI_08_04");	//Стражник Рамон может тебе сказать, нужны ли в лагере новые люди. Поговори с ним.
+		AI_Output(self,other,"DIA_Addon_Franco_HI_08_04");	//Ramon, the gatekeeper, will tell you if they need new people in the camp. Talk to him.
 		Log_AddEntry(TOPIC_Addon_Franco,"Я должен спросить Рамона, нужны ли в лагере еще люди.");
 	};
 };
@@ -64,7 +64,7 @@ instance DIA_Addon_Franco_Hai(C_Info)
 	nr = 2;
 	condition = DIA_Addon_Franco_Hai_Condition;
 	information = DIA_Addon_Franco_Hai_Info;
-	description = "Торусу нужен новый человек.";
+	description = "Thorus needs a new man.";
 };
 
 
@@ -78,13 +78,13 @@ func int DIA_Addon_Franco_Hai_Condition()
 
 func void DIA_Addon_Franco_Hai_Info()
 {
-	AI_Output(other,self,"DIA_Addon_Franco_Hai_15_00");	//Торусу нужен новый человек.
-	AI_Output(self,other,"DIA_Addon_Franco_Hai_08_01");	//Хорошо, я позабочусь об этом.
-	AI_Output(other,self,"DIA_Addon_Franco_Hai_15_02");	//Минуточку, а как же я?
-	AI_Output(self,other,"DIA_Addon_Franco_Hai_08_03");	//Ты еще ничего не сделал.
-	AI_Output(other,self,"DIA_Addon_Franco_Hai_15_04");	//Я сделал довольно много, вот только ты об этом не знаешь.
-	AI_Output(self,other,"DIA_Addon_Franco_Hai_08_05");	//Ну хорошо. Тебе нужен шанс? Ты его получишь. Тащи свою задницу к Логану. Его замучили болотные акулы.
-	AI_Output(self,other,"DIA_Addon_Franco_Hai_08_06");	//Помоги ему расправиться с чудовищами и считай, что ты в лагере.
+	AI_Output(other,self,"DIA_Addon_Franco_Hai_15_00");	//Thorus needs a new man.
+	AI_Output(self,other,"DIA_Addon_Franco_Hai_08_01");	//Good. I'll take care of it.
+	AI_Output(other,self,"DIA_Addon_Franco_Hai_15_02");	//Wait a minute, what about me?
+	AI_Output(self,other,"DIA_Addon_Franco_Hai_08_03");	//You haven't done anything yet.
+	AI_Output(other,self,"DIA_Addon_Franco_Hai_15_04");	//I've done a lot, only YOU don't know about it.
+	AI_Output(self,other,"DIA_Addon_Franco_Hai_08_05");	//Okay, you want a chance? You'll get your chance. Move your butt to Logan. The swampsharks are breathing down his neck.
+	AI_Output(self,other,"DIA_Addon_Franco_Hai_08_06");	//Help him finish off the beasts and you're as good as in the camp.
 	B_LogEntry(TOPIC_Addon_Franco,"Франко хочет, чтобы я помог Логану.");
 };
 
@@ -95,7 +95,7 @@ instance DIA_Addon_Franco_Wo(C_Info)
 	nr = 3;
 	condition = DIA_Addon_Franco_Wo_Condition;
 	information = DIA_Addon_Franco_Wo_Info;
-	description = "Где мне найти Логана?";
+	description = "Where do I find Logan?";
 };
 
 
@@ -112,8 +112,8 @@ func int DIA_Addon_Franco_Wo_Condition()
 
 func void DIA_Addon_Franco_Wo_Info()
 {
-	AI_Output(other,self,"DIA_Addon_Franco_Wo_15_00");	//Где мне найти Логана?
-	AI_Output(self,other,"DIA_Addon_Franco_Wo_08_01");	//Если ты стоишь лицом к входу в лагерь, то тебе надо идти налево, вдоль скалы. Чтобы встретиться с Логаном, пройди немного вглубь болота.
+	AI_Output(other,self,"DIA_Addon_Franco_Wo_15_00");	//Where do I find Logan?
+	AI_Output(self,other,"DIA_Addon_Franco_Wo_08_01");	//If you're standing in front of the camp entrance, follow the rock wall to the left. It's a bit farther into the swamp.
 	AI_StopProcessInfos(self);
 };
 
@@ -163,7 +163,7 @@ instance DIA_Addon_Franco_HaiSuccess(C_Info)
 	nr = 6;
 	condition = DIA_Addon_Franco_HaiSuccess_Condition;
 	information = DIA_Addon_Franco_HaiSuccess_Info;
-	description = "Я помог Логану.";
+	description = "I helped Logan...";
 };
 
 
@@ -177,13 +177,13 @@ func int DIA_Addon_Franco_HaiSuccess_Condition()
 
 func void DIA_Addon_Franco_HaiSuccess_Info()
 {
-	AI_Output(other,self,"DIA_Addon_Franco_HaiSuccess_15_00");	//Я помог Логану.
+	AI_Output(other,self,"DIA_Addon_Franco_HaiSuccess_15_00");	//I helped Logan...
 	if(Npc_IsDead(Logan))
 	{
-		AI_Output(other,self,"DIA_Addon_Franco_HaiSuccess_15_01");	//Но он не выжил.
+		AI_Output(other,self,"DIA_Addon_Franco_HaiSuccess_15_01");	//... but he didn't survive.
 		B_LoganIsDead();
 	};
-	AI_Output(self,other,"DIA_Addon_Franco_HaiSuccess_08_02");	//Итак, ты победил болотных акул. Следовательно, ты полезен... но по крайней мере, полезнее, чем большинство местных бездельников.
+	AI_Output(self,other,"DIA_Addon_Franco_HaiSuccess_08_02");	//Okay, so you fought the swampsharks - you're useful - at least more so than most of the guys here.
 	B_GivePlayerXP(XP_Addon_HlpLogan);
 	B_LogEntry(TOPIC_Addon_Franco,"Одной помощи Логану оказалось недостаточно для того, чтобы попасть в лагерь.");
 };
@@ -209,11 +209,11 @@ func int DIA_Addon_Franco_MIS2_Condition()
 
 func void DIA_Addon_Franco_MIS2_Info()
 {
-	AI_Output(other,self,"DIA_Addon_Franco_MIS2_15_00");	//Теперь я могу пройти в лагерь?
-	AI_Output(self,other,"DIA_Addon_Franco_MIS2_08_01");	//Послушай, мне нужно, чтобы ты выполнил еще одно мое поручение.
-	AI_Output(self,other,"DIA_Addon_Franco_MIS2_08_02");	//Несколько дней назад я послал на болото Эдгора.
-	AI_Output(self,other,"DIA_Addon_Franco_MIS2_08_03");	//Он должен был добыть для меня древнюю каменную табличку. Но с тех пор его никто не видел.
-	AI_Output(self,other,"DIA_Addon_Franco_MIS2_08_04");	//Узнай, что он делает, и принеси мне эту чертову табличку!
+	AI_Output(other,self,"DIA_Addon_Franco_MIS2_15_00");	//So can I go to the camp now?
+	AI_Output(self,other,"DIA_Addon_Franco_MIS2_08_01");	//Listen - there's another thing I need you for.
+	AI_Output(self,other,"DIA_Addon_Franco_MIS2_08_02");	//A few days ago, I sent Edgor into the swamp.
+	AI_Output(self,other,"DIA_Addon_Franco_MIS2_08_03");	//He was supposed to get me an old stone tablet - but he hasn't been seen since.
+	AI_Output(self,other,"DIA_Addon_Franco_MIS2_08_04");	//See what he's doing and bring me that damned stone tablet.
 	MIS_HlpEdgor = LOG_RUNNING;
 	Log_CreateTopic(TOPIC_Addon_Stoneplate,LOG_MISSION);
 	Log_SetTopicStatus(TOPIC_Addon_Stoneplate,LOG_RUNNING);
@@ -228,7 +228,7 @@ instance DIA_Addon_Franco_While(C_Info)
 	nr = 8;
 	condition = DIA_Addon_Franco_While_Condition;
 	information = DIA_Addon_Franco_While_Info;
-	description = "А что насчет золота?";
+	description = "What about gold?";
 };
 
 
@@ -242,12 +242,12 @@ func int DIA_Addon_Franco_While_Condition()
 
 func void DIA_Addon_Franco_While_Info()
 {
-	AI_Output(other,self,"DIA_Addon_Franco_While_15_00");	//А что насчет золота?
-	AI_Output(self,other,"DIA_Addon_Franco_While_08_01");	//Что?
-	AI_Output(other,self,"DIA_Addon_Franco_While_15_02");	//Что я получу за свою работу на болоте?
-	AI_Output(self,other,"DIA_Addon_Franco_While_08_03");	//(дружелюбно) А, тебе нужно золото? Ну конечно! Сколько ты хочешь? Пятьдесят самородков? Сто? Я дам тебе столько, сколько ты сможешь унести...
-	AI_Output(self,other,"DIA_Addon_Franco_While_08_04");	//(кричит) Да кто ты такой?! Ты что, хочешь сделать из меня идиота?!
-	AI_Output(self,other,"DIA_Addon_Franco_While_08_05");	//Шевели своей задницей и делай, что тебе говорят! Иначе ты к золоту и близко не подойдешь!
+	AI_Output(other,self,"DIA_Addon_Franco_While_15_00");	//What about gold?
+	AI_Output(self,other,"DIA_Addon_Franco_While_08_01");	//What?
+	AI_Output(other,self,"DIA_Addon_Franco_While_15_02");	//Do I get anything for my work here in the swamp?
+	AI_Output(self,other,"DIA_Addon_Franco_While_08_03");	//(extremely friendly) You want gold? Sure, how much do you want? Fifty gold nuggets? A hundred? I'll give you as much gold as you can carry...
+	AI_Output(self,other,"DIA_Addon_Franco_While_08_04");	//(loudly) Who do you think you are? Are you trying to make a fool out of me?
+	AI_Output(self,other,"DIA_Addon_Franco_While_08_05");	//Now push off and do something! Otherwise, you won't get so much as one CRUMB OF GOLD!!
 	AI_StopProcessInfos(self);
 };
 
@@ -259,7 +259,7 @@ instance DIA_Addon_Franco_WOEDGOR(C_Info)
 	condition = DIA_Addon_Franco_WOEDGOR_Condition;
 	information = DIA_Addon_Franco_WOEDGOR_Info;
 	permanent = TRUE;
-	description = "И где же мне найти этого Эдгора?";
+	description = "So WHERE can I find this Edgor?";
 };
 
 
@@ -276,32 +276,32 @@ func int DIA_Addon_Franco_WOEDGOR_Condition()
 
 func void DIA_Addon_Franco_WOEDGOR_Info()
 {
-	AI_Output(other,self,"DIA_Addon_Franco_WOEDGOR_15_00");	//(вздыхает) И где же мне найти этого Эдгора?
-	AI_Output(self,other,"DIA_Addon_Franco_WOEDGOR_08_01");	//Тебе легкий путь или быстрый?
+	AI_Output(other,self,"DIA_Addon_Franco_WOEDGOR_15_00");	//(sighs) So, WHERE do I find this Edgor?
+	AI_Output(self,other,"DIA_Addon_Franco_WOEDGOR_08_01");	//Do you want the easy way or the fast way?
 	Info_ClearChoices(DIA_Addon_Franco_WOEDGOR);
-	Info_AddChoice(DIA_Addon_Franco_WOEDGOR,"Я выбираю быстрый путь.",DIA_Addon_Franco_WOEDGOR_Fast);
-	Info_AddChoice(DIA_Addon_Franco_WOEDGOR,"Скажи мне легкий путь.",DIA_Addon_Franco_WOEDGOR_Easy);
+	Info_AddChoice(DIA_Addon_Franco_WOEDGOR,"I'll take the fast way.",DIA_Addon_Franco_WOEDGOR_Fast);
+	Info_AddChoice(DIA_Addon_Franco_WOEDGOR,"Tell me the easy way.",DIA_Addon_Franco_WOEDGOR_Easy);
 };
 
 func void B_Addon_Franco_There()
 {
-	AI_Output(self,other,"DIA_Addon_Franco_There_08_00");	//Здесь везде развалины. Он наверняка сидит где-то там.
-	AI_Output(self,other,"DIA_Addon_Franco_There_08_01");	//Думаю, ему хватило ума развести костер. Надеюсь, костер-то ты сможешь найти?
+	AI_Output(self,other,"DIA_Addon_Franco_There_08_00");	//There are ruins everywhere. He's sitting around somewhere there.
+	AI_Output(self,other,"DIA_Addon_Franco_There_08_01");	//I assume he was smart enough to build himself a fire. You should be able to find THAT.
 };
 
 func void DIA_Addon_Franco_WOEDGOR_Easy()
 {
-	AI_Output(other,self,"DIA_Addon_Franco_WOEDGOR_Easy_15_00");	//Скажи мне легкий путь.
-	AI_Output(self,other,"DIA_Addon_Franco_WOEDGOR_Easy_08_01");	//Иди по пути, ведущему к главным воротам. Там ты встретишь Санчо.
-	AI_Output(self,other,"DIA_Addon_Franco_WOEDGOR_Easy_08_02");	//Оттуда иди налево по деревянной дорожке.
+	AI_Output(other,self,"DIA_Addon_Franco_WOEDGOR_Easy_15_00");	//Tell me the easy way.
+	AI_Output(self,other,"DIA_Addon_Franco_WOEDGOR_Easy_08_01");	//Follow the path to the front gate. Sancho should be standing there.
+	AI_Output(self,other,"DIA_Addon_Franco_WOEDGOR_Easy_08_02");	//Go left from there and follow the boardwalk
 	B_Addon_Franco_There();
 	Info_ClearChoices(DIA_Addon_Franco_WOEDGOR);
 };
 
 func void DIA_Addon_Franco_WOEDGOR_Fast()
 {
-	AI_Output(other,self,"DIA_Addon_Franco_WOEDGOR_Fast_15_00");	//Я выбираю быстрый путь.
-	AI_Output(self,other,"DIA_Addon_Franco_WOEDGOR_Fast_08_01");	//Хорошо. Иди отсюда по диагонали налево. Направляйся вглубь болота, минуя деревянную дорожку.
+	AI_Output(other,self,"DIA_Addon_Franco_WOEDGOR_Fast_15_00");	//I'll take the fast way.
+	AI_Output(self,other,"DIA_Addon_Franco_WOEDGOR_Fast_08_01");	//Okay. From here go diagonally left past the boardwalk, into the swamp.
 	B_Addon_Franco_There();
 	Info_ClearChoices(DIA_Addon_Franco_WOEDGOR);
 };
@@ -345,7 +345,7 @@ instance DIA_Addon_Franco_JemandAnderen(C_Info)
 	nr = 11;
 	condition = DIA_Addon_Franco_JemandAnderen_Condition;
 	information = DIA_Addon_Franco_JemandAnderen_Info;
-	description = "Ну что, теперь-то наконец я попаду в лагерь?";
+	description = "What about the camp now? Can I finally go in?";
 };
 
 
@@ -359,20 +359,20 @@ func int DIA_Addon_Franco_JemandAnderen_Condition()
 
 func void DIA_Addon_Franco_JemandAnderen_Info()
 {
-	AI_Output(other,self,"DIA_Addon_Franco_JemandAnderen_15_00");	//Ну что, теперь-то наконец я попаду в лагерь?
+	AI_Output(other,self,"DIA_Addon_Franco_JemandAnderen_15_00");	//What about the camp now? Can I finally go in?
 	if(!Npc_IsDead(Logan))
 	{
-		AI_Output(self,other,"DIA_Addon_Franco_JemandAnderen_08_01");	//Нет, я уже отправил туда Логана. Он был перед тобой в списке.
+		AI_Output(self,other,"DIA_Addon_Franco_JemandAnderen_08_01");	//No, I already sent Logan in. He was ahead of you in the list.
 		Logan_Inside = TRUE;
 		AI_Teleport(Logan,"BL_INN_03_B");
 		B_StartOtherRoutine(Logan,"LAGER");
 	}
 	else
 	{
-		AI_Output(self,other,"DIA_Addon_Franco_JemandAnderen_08_02");	//Нет, я уже послал в лагерь другого человека.
+		AI_Output(self,other,"DIA_Addon_Franco_JemandAnderen_08_02");	//No, I already sent someone else in.
 	};
-	AI_Output(self,other,"DIA_Addon_Franco_JemandAnderen_08_03");	//И больше люди в лагере не нужны.
-	AI_Output(self,other,"DIA_Addon_Franco_JemandAnderen_08_04");	//К тому же теперь, когда Логана больше здесь нет, я смогу использовать вместо него тебя.
+	AI_Output(self,other,"DIA_Addon_Franco_JemandAnderen_08_03");	//And at the moment, there's no need for another man in the camp.
+	AI_Output(self,other,"DIA_Addon_Franco_JemandAnderen_08_04");	//Besides, I can really use you here, (grins) now that Logan isn't here any more.
 	B_LogEntry(TOPIC_Addon_Franco,"Франко не пускает меня в лагерь. Думаю, придется с ним разобраться...");
 };
 
@@ -384,7 +384,7 @@ instance DIA_Addon_Franco_Fight(C_Info)
 	condition = DIA_Addon_Franco_Fight_Condition;
 	information = DIA_Addon_Franco_Fight_Info;
 	permanent = TRUE;
-	description = "Немедленно впусти меня в лагерь!";
+	description = "Send me in NOW!";
 };
 
 
@@ -398,17 +398,17 @@ func int DIA_Addon_Franco_Fight_Condition()
 
 func void DIA_Addon_Franco_Fight_Info()
 {
-	AI_Output(other,self,"DIA_Addon_Franco_Fight_15_00");	//Немедленно впусти меня в лагерь!
-	AI_Output(self,other,"DIA_Addon_Franco_Fight_08_01");	//А что, если я откажусь?
+	AI_Output(other,self,"DIA_Addon_Franco_Fight_15_00");	//Send me in NOW!
+	AI_Output(self,other,"DIA_Addon_Franco_Fight_08_01");	//(dangerously friendly) And what if I say no?
 	Info_ClearChoices(DIA_Addon_Franco_Fight);
-	Info_AddChoice(DIA_Addon_Franco_Fight,"Ладно, я подожду...",DIA_Addon_Franco_Fight_Nothing);
-	Info_AddChoice(DIA_Addon_Franco_Fight,"Тогда ты об этом пожалеешь.",DIA_Addon_Franco_Fight_Duel);
+	Info_AddChoice(DIA_Addon_Franco_Fight,"Then I'll just wait a bit...",DIA_Addon_Franco_Fight_Nothing);
+	Info_AddChoice(DIA_Addon_Franco_Fight,"Then you'll simply regret it.",DIA_Addon_Franco_Fight_Duel);
 };
 
 func void DIA_Addon_Franco_Fight_Duel()
 {
-	AI_Output(other,self,"DIA_Addon_Franco_Fight_Duel_15_00");	//Тогда ты об этом пожалеешь.
-	AI_Output(self,other,"DIA_Addon_Franco_Fight_Duel_08_01");	//Ты что, мне угрожаешь? ТЫ угрожаешь МНЕ? Придется преподать тебе урок...
+	AI_Output(other,self,"DIA_Addon_Franco_Fight_Duel_15_00");	//Then you'll simply regret it.
+	AI_Output(self,other,"DIA_Addon_Franco_Fight_Duel_08_01");	//Are you threatening me? YOU? Want to threaten ME? - It's time for a lesson...
 	Info_ClearChoices(DIA_Addon_Franco_Fight);
 	AI_StopProcessInfos(self);
 	B_Attack(self,other,AR_NONE,1);
@@ -416,8 +416,8 @@ func void DIA_Addon_Franco_Fight_Duel()
 
 func void DIA_Addon_Franco_Fight_Nothing()
 {
-	AI_Output(other,self,"DIA_Addon_Franco_Fight_Nothing_15_00");	//Ладно, я подожду...
-	AI_Output(self,other,"DIA_Addon_Franco_Fight_Nothing_08_01");	//Именно так.
+	AI_Output(other,self,"DIA_Addon_Franco_Fight_Nothing_15_00");	//Then I'll just wait a bit...
+	AI_Output(self,other,"DIA_Addon_Franco_Fight_Nothing_08_01");	//(mockingly) Exactly.
 	Info_ClearChoices(DIA_Addon_Franco_Fight);
 	AI_StopProcessInfos(self);
 };
@@ -430,7 +430,7 @@ instance DIA_Addon_Franco_Pig(C_Info)
 	condition = DIA_Addon_Franco_Pig_Condition;
 	information = DIA_Addon_Franco_Pig_Info;
 	permanent = TRUE;
-	description = "Свинья! Я разделаюсь с тобой!";
+	description = "You swine! I'll get you!";
 };
 
 
@@ -447,8 +447,8 @@ func int DIA_Addon_Franco_Pig_Condition()
 
 func void DIA_Addon_Franco_Pig_Info()
 {
-	AI_Output(other,self,"DIA_Addon_Franco_Pig_15_00");	//Свинья! Я разделаюсь с тобой!
-	AI_Output(self,other,"DIA_Addon_Franco_Pig_08_01");	//Ах ты, жалкий ублюдок! Ты посмел угрожать мне? Тебе конец!
+	AI_Output(other,self,"DIA_Addon_Franco_Pig_15_00");	//You swine! I'll get you!
+	AI_Output(self,other,"DIA_Addon_Franco_Pig_08_01");	//(strained) You miserable little wretch, you want to mess with ME? Just you wait!
 	AI_StopProcessInfos(self);
 	B_Attack(self,other,AR_NONE,1);
 };

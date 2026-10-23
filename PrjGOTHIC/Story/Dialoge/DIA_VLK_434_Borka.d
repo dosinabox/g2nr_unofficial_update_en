@@ -29,14 +29,14 @@ func int DIA_Borka_PISSOFF_Condition()
 
 func void DIA_Borka_PISSOFF_Info()
 {
-	AI_Output(self,other,"DIA_Borka_PISSOFF_11_00");	//Эй ты! Куда ты идешь? Не важно, какие у тебя планы - они могут подождать.
+	AI_Output(self,other,"DIA_Borka_PISSOFF_11_00");	//Hey, you! Where are you going? No matter what your plans are - there'll be plenty of time later.
 	if(Npc_GetDistToWP(other,"NW_CITY_HABOUR_PUFF_IN_01") > 200)
 	{
-		AI_Output(self,other,"DIA_Borka_PISSOFF_11_01");	//Ты стоишь перед входом в жемчужину Хориниса - КРАСНЫЙ ФОНАРЬ. Это самый шикарный бордель во всей Миртане, будь я проклят!
+		AI_Output(self,other,"DIA_Borka_PISSOFF_11_01");	//You're right in front of the pearl of Khorinis - the RED LANTERN. This is the most beautiful brothel in all of Myrtana, damnit!
 	};
-	AI_Output(self,other,"DIA_Borka_PISSOFF_11_02");	//Моряки из самых дальних уголков света приплывают сюда, чтобы провести несколько незабываемых ночей в 'Красном Фонаре'.
-	AI_Output(self,other,"DIA_Borka_PISSOFF_11_03");	//А теперь и у тебя появился такой шанс - нет, честь - провести ночь с Надей, самым страстным цветком богов!
-	AI_Output(self,other,"DIA_Borka_PISSOFF_11_04");	//Заходи же, и ты познаешь наслаждение, о котором другие не могут даже и мечтать!
+	AI_Output(self,other,"DIA_Borka_PISSOFF_11_02");	//Sailors from the most remote corners of the world dock here just to spend a few nights in the Red Lantern.
+	AI_Output(self,other,"DIA_Borka_PISSOFF_11_03");	//And now it's you who has the chance - nay, the honor - of spending a night with Nadja, the most passionate flower of the gods!
+	AI_Output(self,other,"DIA_Borka_PISSOFF_11_04");	//Come on in and you're going to experience what others cannot even dream of!
 	if(MIS_Andre_REDLIGHT != LOG_RUNNING)
 	{
 		AI_StopProcessInfos_Pickpocket();
@@ -68,8 +68,8 @@ func int DIA_Borka_TROUBLE_Condition()
 
 func void DIA_Borka_TROUBLE_Info()
 {
-	AI_Output(self,other,"DIA_Borka_TROUBLE_11_00");	//Что ты стоишь здесь и колеблешься? Заходи внутрь, познакомься с нашей любвеобильной Надей.
-	AI_Output(self,other,"DIA_Borka_TROUBLE_11_01");	//Это страстное создание ночи придаст твоей жизни новый смысл!
+	AI_Output(self,other,"DIA_Borka_TROUBLE_11_00");	//What are you standing around for out here? Go on in and meet our passionate Nadja.
+	AI_Output(self,other,"DIA_Borka_TROUBLE_11_01");	//This hot creature of the night will give your life a new meaning!
 	if(MIS_Andre_REDLIGHT != LOG_RUNNING)
 	{
 		AI_StopProcessInfos_Pickpocket();
@@ -83,7 +83,7 @@ instance DIA_Borka_Smoke(C_Info)
 	nr = 3;
 	condition = DIA_Borka_Smoke_Condition;
 	information = DIA_Borka_Smoke_Info;
-	description = "Ты не знаешь, где можно купить травки?";
+	description = "Do you know where I can buy some weed?";
 };
 
 
@@ -97,15 +97,15 @@ func int DIA_Borka_Smoke_Condition()
 
 func void DIA_Borka_Smoke_Info()
 {
-	AI_Output(other,self,"DIA_Borka_Smoke_15_00");	//Ты не знаешь, где можно купить травки?
-	AI_Output(self,other,"DIA_Borka_Smoke_11_01");	//Нет, проваливай!
+	AI_Output(other,self,"DIA_Borka_Smoke_15_00");	//Do you know where I could buy some weed?
+	AI_Output(self,other,"DIA_Borka_Smoke_11_01");	//No, piss off!
 	AI_StopProcessInfos(self);
 };
 
 
 func void B_Borka_RefuseToTalk()
 {
-	AI_Output(self,other,"DIA_Borka_BUYHERB_11_01");	//Извините, мистер стражник, сэр. Это, должно быть, какая-то ошибка. Я ничего не знаю ни о какой травке.
+	AI_Output(self,other,"DIA_Borka_BUYHERB_11_01");	//I'm sorry, Mr. City Guard, sir. There must have been a mistake. I know nothing about weed.
 	Borka_RefuseToTalk = TRUE;
 };
 
@@ -116,7 +116,7 @@ instance DIA_Borka_BUYHERB(C_Info)
 	condition = DIA_Borka_BUYHERB_Condition;
 	information = DIA_Borka_BUYHERB_Info;
 	permanent = TRUE;
-	description = "Я слышал, ты продаешь травку.";
+	description = "I've heard you're selling weed.";
 };
 
 
@@ -130,33 +130,33 @@ func int DIA_Borka_BUYHERB_Condition()
 
 func void DIA_Borka_BUYHERB_Info()
 {
-	AI_Output(other,self,"DIA_Borka_BUYHERB_15_00");	//Я слышал, ты продаешь травку.
+	AI_Output(other,self,"DIA_Borka_BUYHERB_15_00");	//'ve heard you're selling weed.
 	if(Undercover_Failed_Borka == TRUE)
 	{
 		B_Borka_RefuseToTalk();
 	}
 	else
 	{
-		AI_Output(self,other,"DIA_Borka_BUYHERB_11_02");	//Кто это сказал?
+		AI_Output(self,other,"DIA_Borka_BUYHERB_11_02");	//Says who?
 		Info_ClearChoices(DIA_Borka_BUYHERB);
-		Info_AddChoice(DIA_Borka_BUYHERB,"Я думаю, это не важно.",DIA_Borka_BUYHERB_Egal);
-		Info_AddChoice(DIA_Borka_BUYHERB,"Надя сказала.",DIA_Borka_BUYHERB_Nadja);
+		Info_AddChoice(DIA_Borka_BUYHERB,"That's not important.",DIA_Borka_BUYHERB_Egal);
+		Info_AddChoice(DIA_Borka_BUYHERB,"Says Nadja.",DIA_Borka_BUYHERB_Nadja);
 	};
 };
 
 func void DIA_Borka_BUYHERB_Egal()
 {
-	AI_Output(other,self,"DIA_Borka_BUYHERB_Egal_15_00");	//Я думаю, это не важно.
-	AI_Output(self,other,"DIA_Borka_BUYHERB_Egal_11_01");	//Я просто хочу знать, кто прислал тебя, чтобы удостовериться, что тебе можно доверять.
+	AI_Output(other,self,"DIA_Borka_BUYHERB_Egal_15_00");	//That is besides the point.
+	AI_Output(self,other,"DIA_Borka_BUYHERB_Egal_11_01");	//I just want to know who sent you so I can be sure you're all right.
 	Info_ClearChoices(DIA_Borka_BUYHERB);
-	Info_AddChoice(DIA_Borka_BUYHERB,"Надя сказала.",DIA_Borka_BUYHERB_Nadja);
-	Info_AddChoice(DIA_Borka_BUYHERB,"Так мы с тобой договоримся или нет?",DIA_Borka_BUYHERB_Deal);
+	Info_AddChoice(DIA_Borka_BUYHERB,"Says Nadja.",DIA_Borka_BUYHERB_Nadja);
+	Info_AddChoice(DIA_Borka_BUYHERB,"So do you want to cut a deal, or not?",DIA_Borka_BUYHERB_Deal);
 };
 
 func void DIA_Borka_BUYHERB_Nadja()
 {
-	AI_Output(other,self,"DIA_Borka_BUYHERB_NADJA_15_00");	//Надя сказала.
-	AI_Output(self,other,"DIA_Borka_BUYHERB_NADJA_11_01");	//Ну, эта пташка еще и не такое напоет. Знаешь, тебе не стоит верить всему, что болтает эта девка.
+	AI_Output(other,self,"DIA_Borka_BUYHERB_NADJA_15_00");	//Says Nadja.
+	AI_Output(self,other,"DIA_Borka_BUYHERB_NADJA_11_01");	//What do you know, the little bird has sung. You know, you shouldn't believe everything this gal tells you.
 	Nadja_Victim = TRUE;
 	Undercover_Failed = TRUE;
 	Info_ClearChoices(DIA_Borka_BUYHERB);
@@ -164,10 +164,10 @@ func void DIA_Borka_BUYHERB_Nadja()
 
 func void DIA_Borka_BUYHERB_Deal()
 {
-	AI_Output(other,self,"DIA_Borka_BUYHERB_Deal_15_00");	//Так мы с тобой договоримся или нет?
+	AI_Output(other,self,"DIA_Borka_BUYHERB_Deal_15_00");	//So do you want to cut a deal, or not?
 	AI_WaitTillEnd(self,other);
 	AI_PlayAni(self,"T_SEARCH");
-	AI_Output(self,other,"DIA_Borka_BUYHERB_Deal_11_01");	//Хорошо... договоримся. Ты даешь мне 50 золотых монет, и получаешь свою травку. Никакой торговли.
+	AI_Output(self,other,"DIA_Borka_BUYHERB_Deal_11_01");	//... all right ... let's make a deal. You give me 50 gold pieces, and then you'll get your weed. No haggling.
 	Info_ClearChoices(DIA_Borka_BUYHERB);
 	Borka_Deal = TRUE;
 };
@@ -197,7 +197,7 @@ func int DIA_Borka_SECOND_CHANCE_Condition()
 
 func void DIA_Borka_SECOND_CHANCE_Info()
 {
-	AI_Output(other,self,"DIA_Borka_SECOND_CHANCE_15_00");	//Договорились. Вот твое золото.
+	AI_Output(other,self,"DIA_Borka_SECOND_CHANCE_15_00");	//Let's make a deal. Here's the gold.
 	if(Undercover_Failed_Borka == TRUE)
 	{
 		B_Borka_RefuseToTalk();
@@ -205,9 +205,9 @@ func void DIA_Borka_SECOND_CHANCE_Info()
 	else
 	{
 		B_GiveInvItems(other,self,ItMi_Gold,50);
-		AI_Output(self,other,"DIA_Borka_SECOND_CHANCE_11_01");	//Хорошо...
+		AI_Output(self,other,"DIA_Borka_SECOND_CHANCE_11_01");	//All right...
 		AI_PlayAni(self,"T_SEARCH");
-		AI_Output(self,other,"DIA_Borka_SECOND_CHANCE_11_02");	//... вот, держи свежий, смолистый косячок.
+		AI_Output(self,other,"DIA_Borka_SECOND_CHANCE_11_02");	//...here's a fresh, resinous stalk of weed.
 		B_GiveInvItems(self,other,ItMi_Joint,1);
 		Borka_Deal = 2;
 	};

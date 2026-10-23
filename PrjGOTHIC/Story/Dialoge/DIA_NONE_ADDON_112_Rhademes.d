@@ -6,7 +6,7 @@ instance DIA_Addon_Rhademes_EXIT(C_Info)
 	condition = DIA_Addon_Rhademes_EXIT_Condition;
 	information = DIA_Addon_Rhademes_EXIT_Info;
 	permanent = TRUE;
-	description = "Я сам найду путь!";
+	description = "I shall find my own way! (THE END)";
 };
 
 
@@ -17,8 +17,8 @@ func int DIA_Addon_Rhademes_EXIT_Condition()
 
 func void DIA_Addon_Rhademes_EXIT_Info()
 {
-	AI_Output(other,self,"DIA_Addon_Rhademes_EXIT_15_00");	//Я сам найду путь!
-	AI_Output(self,other,"DIA_Addon_Rhademes_EXIT_03_01");	//Как пожелаешь...
+	AI_Output(other,self,"DIA_Addon_Rhademes_EXIT_15_00");	//I'll find a way myself!
+	AI_Output(self,other,"DIA_Addon_Rhademes_EXIT_03_01");	//As you will ...
 	AI_StopProcessInfos(self);
 };
 
@@ -48,20 +48,20 @@ func void DIA_Addon_Rhademes_First_Info()
 {
 	if(C_SCHasStPlSkill(LANGUAGE_1))
 	{
-		AI_Output(self,other,"DIA_Addon_Rhademes_First_03_00");	//Мой дух был заперт здесь целую вечность.
-		AI_Output(self,other,"DIA_Addon_Rhademes_First_03_01");	//Теперь я наконец-то свободен. У меча новый хозяин!
-		AI_Output(self,other,"DIA_Addon_Rhademes_First_03_02");	//Проход в последний зал открыт.
-		AI_Output(other,self,"DIA_Addon_Rhademes_First_15_03");	//Но ворота закрыты!
-		AI_Output(self,other,"DIA_Addon_Rhademes_First_03_04");	//Эти ворота не ведут в последний зал.
-		AI_Output(self,other,"DIA_Addon_Rhademes_First_03_05");	//Они ведут в небольшой вестибюль.
-		AI_Output(self,other,"DIA_Addon_Rhademes_First_03_06");	//Владелец меча... закрыл их за собой.
+		AI_Output(self,other,"DIA_Addon_Rhademes_First_03_00");	//My spirit has been held captive for an eternity.
+		AI_Output(self,other,"DIA_Addon_Rhademes_First_03_01");	//At last I am free. The sword has a NEW bearer.
+		AI_Output(self,other,"DIA_Addon_Rhademes_First_03_02");	//The final chamber has been opened.
+		AI_Output(other,self,"DIA_Addon_Rhademes_First_15_03");	//But the gate appears closed!
+		AI_Output(self,other,"DIA_Addon_Rhademes_First_03_04");	//This is not the gate to the final chamber.
+		AI_Output(self,other,"DIA_Addon_Rhademes_First_03_05");	//THIS gate merely leads to the antechamber.
+		AI_Output(self,other,"DIA_Addon_Rhademes_First_03_06");	//The bearer... has closed it behind him.
 		Rhademes_Understood = TRUE;
 	}
 	else
 	{
-		AI_Output(self,other,"DIA_Addon_Rhademes_First_03_07");	//Ганима эн кандра Аданос?
+		AI_Output(self,other,"DIA_Addon_Rhademes_First_03_07");	//(strained) Ghanima en Kandra Adanos?!
 		B_Say(other,self,"$CANTUNDERSTANDTHIS");
-		AI_Output(self,other,"DIA_Addon_Rhademes_First_03_08");	//Бенгла антани!
+		AI_Output(self,other,"DIA_Addon_Rhademes_First_03_08");	//(angry) Bengla anthani!
 		AI_StopProcessInfos(self);
 	};
 };
@@ -73,7 +73,7 @@ instance DIA_Addon_Rhademes_Pforte(C_Info)
 	nr = 2;
 	condition = DIA_Addon_Rhademes_Pforte_Condition;
 	information = DIA_Addon_Rhademes_Pforte_Info;
-	description = "Как открыть ворота?";
+	description = "How do I open the gate?";
 };
 
 
@@ -84,10 +84,10 @@ func int DIA_Addon_Rhademes_Pforte_Condition()
 
 func void DIA_Addon_Rhademes_Pforte_Info()
 {
-	AI_Output(other,self,"DIA_Addon_Rhademes_Pforte_15_00");	//Как открыть ворота?
-	AI_Output(self,other,"DIA_Addon_Rhademes_Pforte_03_01");	//Потяни... за один из рычагов.
-	AI_Output(other,self,"DIA_Addon_Rhademes_Pforte_15_02");	//Любой?
-	AI_Output(self,other,"DIA_Addon_Rhademes_Pforte_03_03");	//Да. Любой из них открывает ворота.
+	AI_Output(other,self,"DIA_Addon_Rhademes_Pforte_15_00");	//How do I open the gate?
+	AI_Output(self,other,"DIA_Addon_Rhademes_Pforte_03_01");	//Move... one of the levers.
+	AI_Output(other,self,"DIA_Addon_Rhademes_Pforte_15_02");	//Any one?
+	AI_Output(self,other,"DIA_Addon_Rhademes_Pforte_03_03");	//All of these levers open the gate.
 };
 
 
@@ -97,7 +97,7 @@ instance DIA_Addon_Rhademes_Hebel(C_Info)
 	nr = 3;
 	condition = DIA_Addon_Rhademes_Hebel_Condition;
 	information = DIA_Addon_Rhademes_Hebel_Info;
-	description = "Но не все активируют ловушку, верно?";
+	description = "Not all of the levers trigger the trap, right?";
 };
 
 
@@ -111,8 +111,8 @@ func int DIA_Addon_Rhademes_Hebel_Condition()
 
 func void DIA_Addon_Rhademes_Hebel_Info()
 {
-	AI_Output(other,self,"DIA_Addon_Rhademes_Hebel_15_00");	//Но не все активируют ловушку, верно?
-//	AI_Output(self,other,"DIA_Addon_Rhademes_Hebel_03_01");	//Все!
+	AI_Output(other,self,"DIA_Addon_Rhademes_Hebel_15_00");	//Not all of the levers trigger the trap, right?
+//	AI_Output(self,other,"DIA_Addon_Rhademes_Hebel_03_01");	//Yes, they do!
 	AI_Output(self,other,"DIA_Addon_Rhademes_Hebel_03_01_add");	//Да...
 };
 
@@ -123,7 +123,7 @@ instance DIA_Addon_Rhademes_DontBelieve(C_Info)
 	nr = 4;
 	condition = DIA_Addon_Rhademes_DontBelieve_Condition;
 	information = DIA_Addon_Rhademes_DontBelieve_Info;
-	description = "Я не верю тебе!";
+	description = "I don't believe you!";
 };
 
 
@@ -137,8 +137,8 @@ func int DIA_Addon_Rhademes_DontBelieve_Condition()
 
 func void DIA_Addon_Rhademes_DontBelieve_Info()
 {
-	AI_Output(other,self,"DIA_Addon_Rhademes_DontBelieve_15_00");	//Я не верю тебе!
-	AI_Output(self,other,"DIA_Addon_Rhademes_DontBelieve_03_01");	//И все же я говорю правду.
+	AI_Output(other,self,"DIA_Addon_Rhademes_DontBelieve_15_00");	//I don't believe you!
+	AI_Output(self,other,"DIA_Addon_Rhademes_DontBelieve_03_01");	//Yet, I... speak only the truth.
 };
 
 
@@ -148,7 +148,7 @@ instance DIA_Addon_Rhademes_DeinVater(C_Info)
 	nr = 5;
 	condition = DIA_Addon_Rhademes_DeinVater_Condition;
 	information = DIA_Addon_Rhademes_DeinVater_Info;
-	description = "Твой отец создал эту ловушку. Откуда тебе знать, как она работает?!";
+	description = "Your father built the trap, how would YOU know how it works?!";
 };
 
 
@@ -162,21 +162,21 @@ func int DIA_Addon_Rhademes_DeinVater_Condition()
 
 func void DIA_Addon_Rhademes_DeinVater_Info()
 {
-	AI_Output(other,self,"DIA_Addon_Rhademes_DeinVater_15_00");	//Твой отец создал эту ловушку. Откуда тебе знать, как она работает?!
-	AI_Output(self,other,"DIA_Addon_Rhademes_DeinVater_03_01");	//Куарходрон! Я все еще помню стук молотков... на другой стороне ворот... спустя столько времени...
-	AI_Output(self,other,"DIA_Addon_Rhademes_DeinVater_03_02");	//Меч... отомстил мне... за то, что я не справился...
-	AI_Output(other,self,"DIA_Addon_Rhademes_DeinVater_15_03");	//Ты помнишь, какой из рычагов - правильный?
-	AI_Output(self,other,"DIA_Addon_Rhademes_DeinVater_03_04");	//Я давно все забыл.
+	AI_Output(other,self,"DIA_Addon_Rhademes_DeinVater_15_00");	//Your father built the trap, how would YOU know how it works?!
+	AI_Output(self,other,"DIA_Addon_Rhademes_DeinVater_03_01");	//QUARHODRON! I can still hear the pounding of the hammers... on the other side of the gate... after so long a time...
+	AI_Output(self,other,"DIA_Addon_Rhademes_DeinVater_03_02");	//The sword... showed me... revenge... for my failure...
+	AI_Output(other,self,"DIA_Addon_Rhademes_DeinVater_15_03");	//You mean you have seen which lever is the right one?
+	AI_Output(self,other,"DIA_Addon_Rhademes_DeinVater_03_04");	//I have long forgotten it.
 	Info_ClearChoices(DIA_Addon_Rhademes_DeinVater);
-	Info_AddChoice(DIA_Addon_Rhademes_DeinVater,"Тогда попробуй догадаться!",DIA_Addon_Rhademes_DeinVater_Guess);
-	Info_AddChoice(DIA_Addon_Rhademes_DeinVater,"Вспоминай!",DIA_Addon_Rhademes_DeinVater_Remember);
-	Info_AddChoice(DIA_Addon_Rhademes_DeinVater,"Думай!",DIA_Addon_Rhademes_DeinVater_Think);
+	Info_AddChoice(DIA_Addon_Rhademes_DeinVater,"Then guess!",DIA_Addon_Rhademes_DeinVater_Guess);
+	Info_AddChoice(DIA_Addon_Rhademes_DeinVater,"Try to remember!",DIA_Addon_Rhademes_DeinVater_Remember);
+	Info_AddChoice(DIA_Addon_Rhademes_DeinVater,"Think!",DIA_Addon_Rhademes_DeinVater_Think);
 };
 
 
 func void B_Addon_Rhademes_Lever(var int choice)
 {
-	AI_Output(self,other,"DIA_Addon_Rhademes_Lever_03_00");	//Это было так давно...
+	AI_Output(self,other,"DIA_Addon_Rhademes_Lever_03_00");	//It was so long ago...
 	if(choice <= 1)
 	{
 		AI_GotoWP(self,"ADW_ADANOSTEMPEL_RHADEMES_04");
@@ -198,19 +198,19 @@ func void B_Addon_Rhademes_Lever(var int choice)
 
 func void DIA_Addon_Rhademes_DeinVater_Think()
 {
-	AI_Output(other,self,"DIA_Addon_Rhademes_DeinVater_Think_15_00");	//Думай!
+	AI_Output(other,self,"DIA_Addon_Rhademes_DeinVater_Think_15_00");	//Think!
 	B_Addon_Rhademes_Lever(1);
 };
 
 func void DIA_Addon_Rhademes_DeinVater_Remember()
 {
-	AI_Output(other,self,"DIA_Addon_Rhademes_DeinVater_Remember_15_00");	//Вспоминай!
+	AI_Output(other,self,"DIA_Addon_Rhademes_DeinVater_Remember_15_00");	//Try to remember!
 	B_Addon_Rhademes_Lever(2);
 };
 
 func void DIA_Addon_Rhademes_DeinVater_Guess()
 {
-	AI_Output(other,self,"DIA_Addon_Rhademes_DeinVater_Guess_15_00");	//Тогда попробуй догадаться!
+	AI_Output(other,self,"DIA_Addon_Rhademes_DeinVater_Guess_15_00");	//Then guess!
 	B_Addon_Rhademes_Lever(3);
 };
 
@@ -235,7 +235,7 @@ func int DIA_Addon_Rhademes_PERM_Condition()
 
 func void DIA_Addon_Rhademes_PERM_Info()
 {
-	AI_Output(self,other,"DIA_Addon_Rhademes_PERM_03_00");	//Если ты обладаешь силой... утопи... меч... в глубинах моря...
+	AI_Output(self,other,"DIA_Addon_Rhademes_PERM_03_00");	//If you have the strength... sink it... in the depths of the sea...
 	SC_TalkedToRhademAfter = TRUE;
 	AI_StopProcessInfos(self);
 };

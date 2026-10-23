@@ -41,7 +41,7 @@ func int DIA_Agon_Hello_Condition()
 
 func void DIA_Agon_Hello_Info()
 {
-	AI_Output(self,other,"DIA_Agon_Hello_07_00");	//(презрительно) Что тебе нужно?
+	AI_Output(self,other,"DIA_Agon_Hello_07_00");	//(scornful) What do you want?
 };
 
 
@@ -51,7 +51,7 @@ instance DIA_Agon_Wurst(C_Info)
 	nr = 2;
 	condition = DIA_Agon_Wurst_Condition;
 	information = DIA_Agon_Wurst_Info;
-	description = "Вот, у меня есть баранья колбаса для тебя.";
+	description = "Here, I've got a mutton sausage for you.";
 };
 
 
@@ -65,10 +65,10 @@ func int DIA_Agon_Wurst_Condition()
 
 func void DIA_Agon_Wurst_Info()
 {
-	AI_Output(other,self,"DIA_Agon_Wurst_15_00");	//Вот, у меня есть баранья колбаса для тебя.
-	AI_Output(self,other,"DIA_Agon_Wurst_07_01");	//Овечья колбаса, овечий сыр... овечье молоко... меня уже тошнит от одного их вида.
-	AI_Output(other,self,"DIA_Agon_Wurst_15_02");	//Так ты хочешь колбасу или нет?
-	AI_Output(self,other,"DIA_Agon_Wurst_07_03");	//Ладно, давай ее сюда!
+	AI_Output(other,self,"DIA_Agon_Wurst_15_00");	//Here, I've got a mutton sausage for you.
+	AI_Output(self,other,"DIA_Agon_Wurst_07_01");	//Sheep sausage, sheep cheese ... sheep milk ... it's getting so I can't stand the sight of it.
+	AI_Output(other,self,"DIA_Agon_Wurst_15_02");	//So do you want the sausage, or not?
+	AI_Output(self,other,"DIA_Agon_Wurst_07_03");	//Oh, give it here already!
 	B_FeedNOV(self);
 };
 
@@ -79,7 +79,7 @@ instance DIA_Agon_New(C_Info)
 	nr = 1;
 	condition = DIA_Agon_New_Condition;
 	information = DIA_Agon_New_Info;
-	description = "Я новичок здесь.";
+	description = "I'm new here.";
 };
 
 
@@ -93,9 +93,9 @@ func int DIA_Agon_New_Condition()
 
 func void DIA_Agon_New_Info()
 {
-	AI_Output(other,self,"DIA_Agon_New_15_00");	//Я новичок здесь.
-	AI_Output(self,other,"DIA_Agon_New_07_01");	//Я вижу.
-	AI_Output(self,other,"DIA_Agon_New_07_02");	//Если у тебя еще нет работы, поговори с Парланом. Он поручит тебе что-нибудь.
+	AI_Output(other,self,"DIA_Agon_New_15_00");	//I'm new here.
+	AI_Output(self,other,"DIA_Agon_New_07_01");	//So I see.
+	AI_Output(self,other,"DIA_Agon_New_07_02");	//If you still don't have any work, talk to Parlan. He'll assign you some.
 };
 
 
@@ -105,7 +105,7 @@ instance DIA_Agon_YouAndBabo(C_Info)
 	nr = 1;
 	condition = DIA_Agon_YouAndBabo_Condition;
 	information = DIA_Agon_YouAndBabo_Info;
-	description = "Что произошло между тобой и Бабо?";
+	description = "What happened between you and Babo?";
 };
 
 
@@ -119,35 +119,35 @@ func int DIA_Agon_YouAndBabo_Condition()
 
 func void DIA_Agon_YouAndBabo_Info()
 {
-	AI_Output(other,self,"DIA_Agon_YouAndBabo_15_00");	//Что произошло между тобой и Бабо?
-	AI_Output(self,other,"DIA_Agon_YouAndBabo_07_01");	//Тебе не стоит верить всему, что ты слышишь.
-	AI_Output(self,other,"DIA_Agon_YouAndBabo_07_02");	//(настойчиво) Давай проясним кое-что: я буду поступать так, как сочту нужным. Так, как предопределил мне Иннос.
-	AI_Output(self,other,"DIA_Agon_YouAndBabo_07_03");	//Я никому не позволю встать у меня на пути, и уж конечно не этому простофиле Бабо.
+	AI_Output(other,self,"DIA_Agon_YouAndBabo_15_00");	//What happened between you and Babo?
+	AI_Output(self,other,"DIA_Agon_YouAndBabo_07_01");	//You shouldn't believe everything you hear.
+	AI_Output(self,other,"DIA_Agon_YouAndBabo_07_02");	//(insistently) Let's get something straight: I shall go my own way. The way that Innos foreordained for me.
+	AI_Output(self,other,"DIA_Agon_YouAndBabo_07_03");	//I won't allow anyone to stand in my way, and certainly not that simpleton Babo.
 	Info_ClearChoices(DIA_Agon_YouAndBabo);
-	Info_AddChoice(DIA_Agon_YouAndBabo,"Разве мы, послушники, не должны поддерживать друг друга?",DIA_Agon_YouAndBabo_AllTogether);
-	Info_AddChoice(DIA_Agon_YouAndBabo,"Одному Инносу ведомо, каким путем должны мы идти.",DIA_Agon_YouAndBabo_InnosWay);
-	Info_AddChoice(DIA_Agon_YouAndBabo,"Я думаю, мы поладим.",DIA_Agon_YouAndBabo_Understand);
+	Info_AddChoice(DIA_Agon_YouAndBabo,"Shouldn't we novices stick together?",DIA_Agon_YouAndBabo_AllTogether);
+	Info_AddChoice(DIA_Agon_YouAndBabo,"Innos alone knows which path we shall take.",DIA_Agon_YouAndBabo_InnosWay);
+	Info_AddChoice(DIA_Agon_YouAndBabo,"We'll get along just fine.",DIA_Agon_YouAndBabo_Understand);
 };
 
 func void DIA_Agon_YouAndBabo_AllTogether()
 {
-	AI_Output(other,self,"DIA_Agon_YouAndBabo_AllTogether_15_00");	//Разве мы, послушники, не должны поддерживать друг друга?
-	AI_Output(self,other,"DIA_Agon_YouAndBabo_AllTogether_07_01");	//Вы, остальные, можете поддерживать друг друга сколько хотите.
-	AI_Output(self,other,"DIA_Agon_YouAndBabo_AllTogether_07_02");	//Но, пожалуйста, не трать мое время. (холодно) Никто не смеет стоять у меня на пути.
+	AI_Output(other,self,"DIA_Agon_YouAndBabo_AllTogether_15_00");	//Shouldn't we novices stick together?
+	AI_Output(self,other,"DIA_Agon_YouAndBabo_AllTogether_07_01");	//The rest of you can stick together as much as you like.
+	AI_Output(self,other,"DIA_Agon_YouAndBabo_AllTogether_07_02");	//But please, don't waste my time. (cold) And no one should get in my way.
 	Info_ClearChoices(DIA_Agon_YouAndBabo);
 };
 
 func void DIA_Agon_YouAndBabo_InnosWay()
 {
-	AI_Output(other,self,"DIA_Agon_YouAndBabo_InnosWay_15_00");	//Одному Инносу ведомо, каким путем должны мы идти.
-	AI_Output(self,other,"DIA_Agon_YouAndBabo_InnosWay_07_01");	//Моя семья всегда пользовалась благосклонностью Инноса, и ничто не изменит это.
+	AI_Output(other,self,"DIA_Agon_YouAndBabo_InnosWay_15_00");	//Innos alone knows which path we shall take.
+	AI_Output(self,other,"DIA_Agon_YouAndBabo_InnosWay_07_01");	//My family has always stood highly in Innos' favor and nothing about that is going to change.
 	Info_ClearChoices(DIA_Agon_YouAndBabo);
 };
 
 func void DIA_Agon_YouAndBabo_Understand()
 {
-	AI_Output(other,self,"DIA_Agon_YouAndBabo_Understand_15_00");	//Я думаю, мы поладим.
-	AI_Output(self,other,"DIA_Agon_YouAndBabo_Understand_07_01");	//Надеюсь. Когда я стану магом, я замолвлю за тебя словечко.
+	AI_Output(other,self,"DIA_Agon_YouAndBabo_Understand_15_00");	//We'll get along just fine.
+	AI_Output(self,other,"DIA_Agon_YouAndBabo_Understand_07_01");	//I hope so. Once I'm a magician, I can put in a good word for you.
 	Info_ClearChoices(DIA_Agon_YouAndBabo);
 };
 
@@ -159,7 +159,7 @@ instance DIA_Agon_GetHerb(C_Info)
 	condition = DIA_Agon_GetHerb_Condition;
 	information = DIA_Agon_GetHerb_Info;
 	permanent = TRUE;
-	description = "Что ты выращиваешь здесь?";
+	description = "What are you planting here?";
 };
 
 
@@ -187,9 +187,9 @@ func void DIA_Agon_GetHerb_Info()
 	}
 	else
 	{
-		AI_Output(other,self,"DIA_Agon_GetHerb_15_00");	//Что ты выращиваешь здесь?
+		AI_Output(other,self,"DIA_Agon_GetHerb_15_00");	//What are you planting here?
 	};
-	AI_Output(self,other,"DIA_Agon_GetHerb_07_01");	//Мы пытаемся вырастить лечебные травы, из которых мастер Неорас готовит зелья.
+	AI_Output(self,other,"DIA_Agon_GetHerb_07_01");	//We're trying to grow healing plants that Master Neoras can use to brew potions.
 };
 
 
@@ -216,56 +216,56 @@ func int DIA_Agon_GolemDead_Condition()
 
 func void DIA_Agon_GolemDead_Info()
 {
-	AI_Output(self,other,"DIA_Agon_GolemDead_07_00");	//(торжествующе) Ты опоздал!
-	AI_Output(self,other,"DIA_Agon_GolemDead_07_01");	//Я был здесь первым! Я победил!
+	AI_Output(self,other,"DIA_Agon_GolemDead_07_00");	//(triumphant) You are too late!
+	AI_Output(self,other,"DIA_Agon_GolemDead_07_01");	//I was here first! I have won!
 	Info_ClearChoices(DIA_Agon_GolemDead);
-	Info_AddChoice(DIA_Agon_GolemDead,"Только если тебе удастся выбраться отсюда живым.",DIA_Agon_GolemDead_NoWay);
-	Info_AddChoice(DIA_Agon_GolemDead,"Заткнись!",DIA_Agon_GolemDead_ShutUp);
-	Info_AddChoice(DIA_Agon_GolemDead,"Поздравляю, ты действительно заслужил это.",DIA_Agon_GolemDead_Congrat);
+	Info_AddChoice(DIA_Agon_GolemDead,"(menacing) Only if you get out of here alive.",DIA_Agon_GolemDead_NoWay);
+	Info_AddChoice(DIA_Agon_GolemDead,"Shut up!",DIA_Agon_GolemDead_ShutUp);
+	Info_AddChoice(DIA_Agon_GolemDead,"Congratulations, you have really deserved it.",DIA_Agon_GolemDead_Congrat);
 };
 
 func void DIA_Agon_GolemDead_NoWay()
 {
-	AI_Output(other,self,"DIA_Agon_GolemDead_NoWay_15_00");	//(угрожающе) Только если тебе удастся выбраться отсюда живым.
-	AI_Output(self,other,"DIA_Agon_GolemDead_NoWay_07_01");	//Ты хочешь убить меня? У тебя ничего не получится.
+	AI_Output(other,self,"DIA_Agon_GolemDead_NoWay_15_00");	//(menacing) Only if you get out of here alive.
+	AI_Output(self,other,"DIA_Agon_GolemDead_NoWay_07_01");	//Do you want to kill me? You will never succeed.
 	AI_StopProcessInfos(self);
 	B_Attack(self,other,AR_KILL,1);
 };
 
 func void DIA_Agon_GolemDead_ShutUp()
 {
-	AI_Output(other,self,"DIA_Agon_GolemDead_ShutUp_15_00");	//Заткнись!
-	AI_Output(self,other,"DIA_Agon_GolemDead_ShutUp_07_01");	//(насмешливо) Это бесполезно, ты проиграл! Смирись с этим.
-	AI_Output(self,other,"DIA_Agon_GolemDead_ShutUp_07_02");	//Только мне суждено стать магом.
+	AI_Output(other,self,"DIA_Agon_GolemDead_ShutUp_15_00");	//Shut up!
+	AI_Output(self,other,"DIA_Agon_GolemDead_ShutUp_07_01");	//(mocking) It is hopeless, you have lost! Resign yourself to it.
+	AI_Output(self,other,"DIA_Agon_GolemDead_ShutUp_07_02");	//Only I am destined to become a magician.
 	Info_ClearChoices(DIA_Agon_GolemDead);
-	Info_AddChoice(DIA_Agon_GolemDead,"Черта с два. Этот сундук мой.",DIA_Agon_GolemDead_ShutUp_MyChest);
-	Info_AddChoice(DIA_Agon_GolemDead,"Ты победил.",DIA_Agon_GolemDead_ShutUp_YouWin);
+	Info_AddChoice(DIA_Agon_GolemDead,"Destined my ass. The chest is mine.",DIA_Agon_GolemDead_ShutUp_MyChest);
+	Info_AddChoice(DIA_Agon_GolemDead,"You win.",DIA_Agon_GolemDead_ShutUp_YouWin);
 };
 
 func void DIA_Agon_GolemDead_ShutUp_MyChest()
 {
-	AI_Output(other,self,"DIA_Agon_GolemDead_ShutUp_MyChest_15_00");	//Черта с два. Этот сундук мой.
-	AI_Output(self,other,"DIA_Agon_GolemDead_ShutUp_MyChest_07_01");	//(в ярости) Нет, ты не сделаешь этого. Я убью тебя.
+	AI_Output(other,self,"DIA_Agon_GolemDead_ShutUp_MyChest_15_00");	//Destined my ass. The chest is mine.
+	AI_Output(self,other,"DIA_Agon_GolemDead_ShutUp_MyChest_07_01");	//(furious) No, you cannot do that, I will kill you first.
 	AI_StopProcessInfos(self);
 	B_Attack(self,other,AR_KILL,1);
 };
 
 func void DIA_Agon_GolemDead_ShutUp_YouWin()
 {
-	AI_Output(other,self,"DIA_Agon_GolemDead_ShutUp_YouWin_15_00");	//Ты победил.
-	AI_Output(self,other,"DIA_Agon_GolemDead_ShutUp_YouWin_07_01");	//(в ярости) Нет, тебе не обмануть меня. Ты пытаешься избавиться от меня.
-	AI_Output(self,other,"DIA_Agon_GolemDead_ShutUp_YouWin_07_02");	//Я не допущу этого!
+	AI_Output(other,self,"DIA_Agon_GolemDead_ShutUp_YouWin_15_00");	//You win.
+	AI_Output(self,other,"DIA_Agon_GolemDead_ShutUp_YouWin_07_01");	//(furious) No, you cannot deceive me. You're trying to get rid of me.
+	AI_Output(self,other,"DIA_Agon_GolemDead_ShutUp_YouWin_07_02");	//I shall prevent that!
 	AI_StopProcessInfos(self);
 	B_Attack(self,other,AR_KILL,1);
 };
 
 func void DIA_Agon_GolemDead_Congrat()
 {
-	AI_Output(other,self,"DIA_Agon_GolemDead_Congrat_15_00");	//Поздравляю, ты действительно заслужил это.
-	AI_Output(self,other,"DIA_Agon_GolemDead_Congrat_07_01");	//(недоверчиво) Что это значит? Что ты задумал?
-	AI_Output(other,self,"DIA_Agon_GolemDead_Congrat_15_02");	//Ты о чем это?
-	AI_Output(self,other,"DIA_Agon_GolemDead_Congrat_07_03");	//(нервно) Ты хочешь оспорить мою победу. Ты хочешь убить меня и забрать всю славу себе!
-	AI_Output(self,other,"DIA_Agon_GolemDead_Congrat_07_04");	//У тебя ничего не выйдет!
+	AI_Output(other,self,"DIA_Agon_GolemDead_Congrat_15_00");	//Congratulations, you have really deserved it.
+	AI_Output(self,other,"DIA_Agon_GolemDead_Congrat_07_01");	//(distrustful) What does that mean? What are you planning?
+	AI_Output(other,self,"DIA_Agon_GolemDead_Congrat_15_02");	//What are you talking about?
+	AI_Output(self,other,"DIA_Agon_GolemDead_Congrat_07_03");	//(nervous) You want to dispute my victory. You want to kill me and take all the glory for yourself!
+	AI_Output(self,other,"DIA_Agon_GolemDead_Congrat_07_04");	//You will never succeed!
 	AI_StopProcessInfos(self);
 	B_Attack(self,other,AR_KILL,1);
 };
@@ -294,9 +294,9 @@ func int DIA_Agon_GolemLives_Condition()
 
 func void DIA_Agon_GolemLives_Info()
 {
-	AI_Output(self,other,"DIA_Agon_GolemLives_07_00");	//(удивленно) Ты нашел это место раньше меня. Этого не может быть...
-	AI_Output(self,other,"DIA_Agon_GolemLives_07_01");	//(решительно) Этого не может быть! Я не позволю это.
-	AI_Output(self,other,"DIA_Agon_GolemLives_07_02");	//Твой труп никогда никто не найдет.
+	AI_Output(self,other,"DIA_Agon_GolemLives_07_00");	//(surprised) You found the hiding place before me. That cannot be ...
+	AI_Output(self,other,"DIA_Agon_GolemLives_07_01");	//(determined) That must not be! I shall not permit it.
+	AI_Output(self,other,"DIA_Agon_GolemLives_07_02");	//They won't even find your corpse.
 	AI_StopProcessInfos(self);
 	B_Attack(self,other,AR_KILL,0);
 };
@@ -309,7 +309,7 @@ instance DIA_Agon_Perm(C_Info)
 	condition = DIA_Agon_Perm_Condition;
 	information = DIA_Agon_Perm_Info;
 	permanent = TRUE;
-	description = "Как дела?";
+	description = "So how are things?";
 };
 
 
@@ -323,14 +323,14 @@ func int DIA_Agon_Perm_Condition()
 
 func void DIA_Agon_Perm_Info()
 {
-	AI_Output(other,self,"DIA_Agon_Perm_15_00");	//Как дела?
+	AI_Output(other,self,"DIA_Agon_Perm_15_00");	//So how's it going?
 	if(other.guild == GIL_PAL)
 	{
-		AI_Output(self,other,"DIA_Agon_Perm_07_01");	//Ох, спасибо за твою заботу, о, паладин. Я наслаждаюсь работой, и я уверен, что скоро меня выберут в маги.
+		AI_Output(self,other,"DIA_Agon_Perm_07_01");	//Oh - thank you for your concern, Sir Paladin. I enjoy the work and I am certain to be selected as a magician soon.
 	}
 	else
 	{
-		AI_Output(self,other,"DIA_Agon_Perm_07_02");	//(надменно) Ты всего лишь гость здесь, в монастыре Инноса. Поэтому ты должен вести себя соответствующе и не отрывать меня от работы. Прощай.
+		AI_Output(self,other,"DIA_Agon_Perm_07_02");	//(arrogant) You are only a guest here in the monastery of Innos. Therefore you should act accordingly and not disturb me while I am working. Good day.
 	};
 	AI_StopProcessInfos(self);
 };

@@ -27,7 +27,7 @@ instance DIA_Addon_Monty_NW_Hi(C_Info)
 	nr = 2;
 	condition = DIA_Addon_Monty_NW_Hi_Condition;
 	information = DIA_Addon_Monty_NW_Hi_Info;
-	description = "Ну что, ты вернулся к своей работе?";
+	description = "And? Back to work, are you?";
 };
 
 
@@ -38,9 +38,9 @@ func int DIA_Addon_Monty_NW_Hi_Condition()
 
 func void DIA_Addon_Monty_NW_Hi_Info()
 {
-	AI_Output(other,self,"DIA_Addon_Monty_NW_Hi_15_00");	//Ну что, ты вернулся к своей работе?
-	AI_Output(self,other,"DIA_Addon_Monty_NW_Hi_08_01");	//Представляешь, пока меня не было, они ничуть не продвинулись вперед. Мне пришлось снова засесть за чертежи.
-	AI_Output(other,self,"DIA_Addon_Monty_NW_Hi_15_02");	//Что ж, не буду тебя отвлекать.
-	AI_Output(self,other,"DIA_Addon_Monty_NW_Hi_08_03");	//(смеется) Спасибо. Удачи!
+	AI_Output(other,self,"DIA_Addon_Monty_NW_Hi_15_00");	//And? Back to work, are you?
+	AI_Output(self,other,"DIA_Addon_Monty_NW_Hi_08_01");	//Oh man - they didn't get anything done while I was gone. Now I have to delve into those construction plans again.
+	AI_Output(other,self,"DIA_Addon_Monty_NW_Hi_15_02");	//Oh well. Don't let me keep you, then.
+	AI_Output(self,other,"DIA_Addon_Monty_NW_Hi_08_03");	//(laughs) All right. Have a good trip.
 };
 

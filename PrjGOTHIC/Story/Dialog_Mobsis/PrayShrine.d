@@ -199,7 +199,7 @@ instance PC_PrayShrine_HEALSHRINE(C_Info)
 	condition = PC_PrayShrine_HEALSHRINE_Condition;
 	information = PC_PrayShrine_HEALSHRINE_Info;
 	permanent = TRUE;
-	description = "Очистить алтарь";
+	description = "Purify shrine";
 };
 
 
@@ -285,7 +285,7 @@ instance PC_PrayShrine_Paladine(C_Info)
 	nr = 3;
 	condition = PC_PrayShrine_Paladine_Condition;
 	information = PC_PrayShrine_Paladine_Info;
-	description = "Помолиться за паладинов";
+	description = "Say a prayer for the paladins.";
 };
 
 

@@ -30,25 +30,25 @@ func int DIA_Addon_Greg_NW_Hallo_Condition()
 
 func void DIA_Addon_Greg_NW_Hallo_Info()
 {
-	AI_Output(self,other,"DIA_Addon_Greg_NW_Hallo_01_00");	//Пст! Эй, ты! Подойди-ка сюда.
-	AI_Output(other,self,"DIA_Addon_Greg_NW_Hallo_15_01");	//В чем дело?
-	AI_Output(self,other,"DIA_Addon_Greg_NW_Hallo_01_02");	//Ты идешь в город? У тебя там дела?
-	AI_Output(self,other,"DIA_Addon_Greg_NW_Hallo_01_03");	//Послушай, ты выглядишь сообразительным парнем. Уверен, ты в жизни далеко пойдешь.
-	AI_Output(self,other,"DIA_Addon_Greg_NW_Hallo_01_04");	//Ты не дурак, я вижу это по твоим глазам.
-	AI_Output(self,other,"DIA_Addon_Greg_NW_Hallo_01_05");	//Наверняка ты хочешь заработать пригоршню золотых монет, не так ли?
+	AI_Output(self,other,"DIA_Addon_Greg_NW_Hallo_01_00");	//Psst. Hey, you. Come here.
+	AI_Output(other,self,"DIA_Addon_Greg_NW_Hallo_15_01");	//What is it?
+	AI_Output(self,other,"DIA_Addon_Greg_NW_Hallo_01_02");	//On your way to the city? And really busy, too.
+	AI_Output(self,other,"DIA_Addon_Greg_NW_Hallo_01_03");	//(slimily) Listen. You look like a smart guy to me. I bet you'll go far in life.
+	AI_Output(self,other,"DIA_Addon_Greg_NW_Hallo_01_04");	//You're certainly nobody's fool. I could see that right away.
+	AI_Output(self,other,"DIA_Addon_Greg_NW_Hallo_01_05");	//Say, you'd probably like to earn a couple of gold coins, wouldn't you?
 	B_InsertGregWolfs();
 	Info_ClearChoices(DIA_Addon_Greg_NW_Hallo);
-	Info_AddChoice(DIA_Addon_Greg_NW_Hallo,"Мне надо идти.",DIA_Addon_Greg_NW_Hallo_weg);
-	Info_AddChoice(DIA_Addon_Greg_NW_Hallo,"Довольно болтать. Говори, чего ты хочешь.",DIA_Addon_Greg_NW_Hallo_schleim);
-	Info_AddChoice(DIA_Addon_Greg_NW_Hallo,"Не похоже, чтобы у тебя водились деньги.",DIA_Addon_Greg_NW_Hallo_vorsicht);
-	Info_AddChoice(DIA_Addon_Greg_NW_Hallo,"Ты от кого-то прячешься?",DIA_Addon_Greg_NW_Hallo_hide);
-	Info_AddChoice(DIA_Addon_Greg_NW_Hallo,"Почему бы и нет?",DIA_Addon_Greg_NW_Hallo_ja);
+	Info_AddChoice(DIA_Addon_Greg_NW_Hallo,"I've got to be going.",DIA_Addon_Greg_NW_Hallo_weg);
+	Info_AddChoice(DIA_Addon_Greg_NW_Hallo,"Cut the crap. Tell me what you want.",DIA_Addon_Greg_NW_Hallo_schleim);
+	Info_AddChoice(DIA_Addon_Greg_NW_Hallo,"You don't look like someone who has gold.",DIA_Addon_Greg_NW_Hallo_vorsicht);
+	Info_AddChoice(DIA_Addon_Greg_NW_Hallo,"Are you hiding from someone?",DIA_Addon_Greg_NW_Hallo_hide);
+	Info_AddChoice(DIA_Addon_Greg_NW_Hallo,"Why not?",DIA_Addon_Greg_NW_Hallo_ja);
 };
 
 func void DIA_Addon_Greg_NW_Hallo_weg()
 {
-	AI_Output(other,self,"DIA_Addon_Greg_NW_Hallo_weg_15_00");	//Мне надо идти.
-	AI_Output(self,other,"DIA_Addon_Greg_NW_Hallo_weg_01_01");	//Итак, ты отказываешься мне помогать, верно? Хорошо, я это запомню. Мы еще встретимся!
+	AI_Output(other,self,"DIA_Addon_Greg_NW_Hallo_weg_15_00");	//I've got to be going.
+	AI_Output(self,other,"DIA_Addon_Greg_NW_Hallo_weg_01_01");	//(annoyed) So you won't help me. I'll remember that, pal. We'll meet again.
 	Greg_NoHelpInNW += 1;
 	MIS_Addon_Greg_BringMeToTheCity = LOG_FAILED;
 	AI_StopProcessInfos(self);
@@ -57,40 +57,40 @@ func void DIA_Addon_Greg_NW_Hallo_weg()
 func void DIA_Addon_Greg_NW_Hallo_ja()
 {
 	DIA_Common_WhyNot();
-	AI_Output(self,other,"DIA_Addon_Greg_NW_Hallo_ja_01_01");	//Ты должен простить невежественного старого моряка! Я чужой в ваших краях и не знаю местных законов.
-	AI_Output(self,other,"DIA_Addon_Greg_NW_Hallo_ja_01_02");	//Поэтому мне пришлось на своей шкуре испытать, как стражники встречают в этом городе простых путников.
-	AI_Output(self,other,"DIA_Addon_Greg_NW_Hallo_ja_01_03");	//И вот теперь мне нужно попасть в город, а я не знаю, как это сделать.
-	AI_Output(self,other,"DIA_Addon_Greg_NW_Hallo_ja_01_04");	//В городе у меня чрезвычайно важное дело. Мой клиент не потерпит задержки даже на день!
-	AI_Output(self,other,"DIA_Addon_Greg_NW_Hallo_ja_01_05");	//Ты же поможешь мне пройти мимо стражников, правда?
+	AI_Output(self,other,"DIA_Addon_Greg_NW_Hallo_ja_01_01");	//You'll have to forgive an ignorant old seaman, I'm a stranger in these parts and I don't really know all the rules.
+	AI_Output(self,other,"DIA_Addon_Greg_NW_Hallo_ja_01_02");	//So I had to find out the hard way that traveling strangers aren't welcome in the harbor city.
+	AI_Output(self,other,"DIA_Addon_Greg_NW_Hallo_ja_01_03");	//(exaggerated self pity) Now I'm standing here with no idea how I'm supposed to get into the city.
+	AI_Output(self,other,"DIA_Addon_Greg_NW_Hallo_ja_01_04");	//I have some extremely important business to conduct and my client won't tolerate a delay, you see?
+	AI_Output(self,other,"DIA_Addon_Greg_NW_Hallo_ja_01_05");	//You'll help me find a way to get past the city guard, won't you?
 	Info_ClearChoices(DIA_Addon_Greg_NW_Hallo);
 	Log_CreateTopic(TOPIC_Addon_Greg_NW,LOG_MISSION);
 	Log_SetTopicStatus(TOPIC_Addon_Greg_NW,LOG_RUNNING);
-	B_LogEntry(TOPIC_Addon_Greg_NW,"Странный человек с повязкой на глазу хочет, чтобы я помог ему попасть в город. Я должен найти для него способ пройти мимо стражников.");
+	B_LogEntry(TOPIC_Addon_Greg_NW,"There is more than one place where he buried something:");
 	MIS_Addon_Greg_BringMeToTheCity = LOG_RUNNING;
 };
 
 func void DIA_Addon_Greg_NW_Hallo_vorsicht()
 {
-	AI_Output(other,self,"DIA_Addon_Greg_NW_Hallo_vorsicht_15_00");	//Не похоже, чтобы у тебя водились деньги.
-	AI_Output(self,other,"DIA_Addon_Greg_NW_Hallo_vorsicht_01_01");	//Ну, конечно, я не вращаюсь, подобно тебе, в высших кругах общества.
-	AI_Output(self,other,"DIA_Addon_Greg_NW_Hallo_vorsicht_01_02");	//Но ты же не откажешься увеличить свое состояние на небольшую сумму, которую я мог бы тебе дать?
-	AI_Output(self,other,"DIA_Addon_Greg_NW_Hallo_vorsicht_01_03");	//Ну, что скажешь? Я могу на тебя рассчитывать?
+	AI_Output(other,self,"DIA_Addon_Greg_NW_Hallo_vorsicht_15_00");	//You don't look like someone who has gold.
+	AI_Output(self,other,"DIA_Addon_Greg_NW_Hallo_vorsicht_01_01");	//(exaggerated modesty) Well, I certainly don't move in the same circles as a gentleman like you.
+	AI_Output(self,other,"DIA_Addon_Greg_NW_Hallo_vorsicht_01_02");	//But you won't refuse my small contribution to your surely considerable fortune, will you?
+	AI_Output(self,other,"DIA_Addon_Greg_NW_Hallo_vorsicht_01_03");	//Well, what do you say? Can I count on you?
 };
 
 func void DIA_Addon_Greg_NW_Hallo_schleim()
 {
-	AI_Output(other,self,"DIA_Addon_Greg_NW_Hallo_schleim_15_00");	//Довольно болтать. Говори, чего ты хочешь.
-	AI_Output(self,other,"DIA_Addon_Greg_NW_Hallo_schleim_01_01");	//Вот видишь, это именно то, что я имею в виду.
-	AI_Output(self,other,"DIA_Addon_Greg_NW_Hallo_schleim_01_02");	//Одни красивые слова никуда тебя не приведут.
-	AI_Output(self,other,"DIA_Addon_Greg_NW_Hallo_schleim_01_03");	//Я знал, что имею дело с настоящим деловым человеком.
-	AI_Output(self,other,"DIA_Addon_Greg_NW_Hallo_schleim_01_04");	//И уж наверняка этот деловой человек не откажется от небольшого вознаграждения?
+	AI_Output(other,self,"DIA_Addon_Greg_NW_Hallo_schleim_15_00");	//Cut the crap. Tell me what you want.
+	AI_Output(self,other,"DIA_Addon_Greg_NW_Hallo_schleim_01_01");	//You see? That's exactly what I mean.
+	AI_Output(self,other,"DIA_Addon_Greg_NW_Hallo_schleim_01_02");	//Nobody gets anywhere with you just by using pretty words.
+	AI_Output(self,other,"DIA_Addon_Greg_NW_Hallo_schleim_01_03");	//I knew it. I'm dealing with a tough businessman here.
+	AI_Output(self,other,"DIA_Addon_Greg_NW_Hallo_schleim_01_04");	//You're a businessman, and certainly interested in a small addition to your purse, aren't you?
 };
 
 func void DIA_Addon_Greg_NW_Hallo_hide()
 {
-	AI_Output(other,self,"DIA_Addon_Greg_NW_Hallo_hide_15_00");	//Ты от кого-то прячешься?
-	AI_Output(self,other,"DIA_Addon_Greg_NW_Hallo_hide_01_01");	//Нет, конечно нет! Что за абсурд?! Мне просто нравится стоять среди деревьев - так мне ветер не дует в лицо.
-	AI_Output(self,other,"DIA_Addon_Greg_NW_Hallo_hide_01_02");	//Но давай лучше поговорим о тебе. Ты берешь работу?
+	AI_Output(other,self,"DIA_Addon_Greg_NW_Hallo_hide_15_00");	//Are you hiding from someone?
+	AI_Output(self,other,"DIA_Addon_Greg_NW_Hallo_hide_01_01");	//Of course not. What nonsense. I just enjoy standing among the trees so the wind won't blow right into my face.
+	AI_Output(self,other,"DIA_Addon_Greg_NW_Hallo_hide_01_02");	//But what about you, now? Do you want the job?
 };
 
 var int DIA_Addon_Greg_NW_Stadtwachen_ChoiceClose_geld;
@@ -104,7 +104,7 @@ instance DIA_Addon_Greg_NW_Stadtwachen(C_Info)
 	condition = DIA_Addon_Greg_NW_Stadtwachen_Condition;
 	information = DIA_Addon_Greg_NW_Stadtwachen_Info;
 	permanent = TRUE;
-	description = "Насчет городских стражников...";
+	description = "About the city guards...";
 };
 
 
@@ -118,31 +118,31 @@ func int DIA_Addon_Greg_NW_Stadtwachen_Condition()
 
 func void DIA_Addon_Greg_NW_Stadtwachen_Info()
 {
-	AI_Output(other,self,"DIA_Addon_Greg_NW_Stadtwachen_15_00");	//Насчет городских стражников...
-	AI_Output(self,other,"DIA_Addon_Greg_NW_Stadtwachen_01_01");	//Да? У тебя есть мысль?
+	AI_Output(other,self,"DIA_Addon_Greg_NW_Stadtwachen_15_00");	//About the city guards ...
+	AI_Output(self,other,"DIA_Addon_Greg_NW_Stadtwachen_01_01");	//Yes? Got an idea?
 	Info_ClearChoices(DIA_Addon_Greg_NW_Stadtwachen);
-	Info_AddChoice(DIA_Addon_Greg_NW_Stadtwachen,"Я должен еще подумать.",DIA_Addon_Greg_NW_Stadtwachen_nochnicht);
+	Info_AddChoice(DIA_Addon_Greg_NW_Stadtwachen,"I'll have to think about it first.",DIA_Addon_Greg_NW_Stadtwachen_nochnicht);
 	if(DIA_Addon_Greg_NW_Stadtwachen_ChoiceClose_geld == FALSE)
 	{
-		Info_AddChoice(DIA_Addon_Greg_NW_Stadtwachen,"Ты не думал о подкупе?",DIA_Addon_Greg_NW_Stadtwachen_geld);
+		Info_AddChoice(DIA_Addon_Greg_NW_Stadtwachen,"What about bribery?",DIA_Addon_Greg_NW_Stadtwachen_geld);
 	};
 	if((DIA_Addon_Greg_NW_Stadtwachen_ChoiceClose_Schein == FALSE) && Npc_HasItems(other,ItWr_Passierschein))
 	{
-		Info_AddChoice(DIA_Addon_Greg_NW_Stadtwachen,"У меня есть пропуск в город.",DIA_Addon_Greg_NW_Stadtwachen_Schein);
+		Info_AddChoice(DIA_Addon_Greg_NW_Stadtwachen,"I have a pass for the city.",DIA_Addon_Greg_NW_Stadtwachen_Schein);
 	};
 	if((MIS_Addon_Lester_PickForConstantino != FALSE) && (DIA_Addon_Greg_NW_Stadtwachen_ChoiceClose_constantino == FALSE))
 	{
-		Info_AddChoice(DIA_Addon_Greg_NW_Stadtwachen,"Ты можешь попасть в город, сказав, что ты сборщик трав.",DIA_Addon_Greg_NW_Stadtwachen_constantino);
+		Info_AddChoice(DIA_Addon_Greg_NW_Stadtwachen,"You could get into the city as a herb gatherer.",DIA_Addon_Greg_NW_Stadtwachen_constantino);
 	};
 	if(Npc_HasItems(other,ITAR_BAU_L) || Npc_HasItems(other,ITAR_BAU_M))
 	{
-		Info_AddChoice(DIA_Addon_Greg_NW_Stadtwachen,"Они пропустят тебя, если на тебе будет одежда крестьянина.",DIA_Addon_Greg_NW_Stadtwachen_klamotten);
+		Info_AddChoice(DIA_Addon_Greg_NW_Stadtwachen,"They should let you pass if you're wearing these farmer's clothes.",DIA_Addon_Greg_NW_Stadtwachen_klamotten);
 	};
 };
 
 func void DIA_Addon_Greg_NW_Stadtwachen_klamotten()
 {
-	AI_Output(other,self,"DIA_Addon_Greg_NW_Stadtwachen_klamotten_15_00");	//Они пропустят тебя, если на тебе будет одежда крестьянина.
+	AI_Output(other,self,"DIA_Addon_Greg_NW_Stadtwachen_klamotten_15_00");	//They should let you pass if you're wearing these farmer's clothes.
 	if(Npc_HasItems(other,ITAR_BAU_L))
 	{
 		B_GiveInvItems(other,self,ITAR_BAU_L,1);
@@ -151,8 +151,8 @@ func void DIA_Addon_Greg_NW_Stadtwachen_klamotten()
 	{
 		B_GiveInvItems(other,self,ITAR_BAU_M,1);
 	};
-	AI_Output(self,other,"DIA_Addon_Greg_NW_Stadtwachen_klamotten_01_01");	//Это как раз то, что мне нужно! Я знал, что могу на тебя положиться, приятель.
-	AI_Output(self,other,"DIA_Addon_Greg_NW_Stadtwachen_klamotten_01_02");	//Если я буду одет как местный деревенский мужлан, никто не будет обращать на меня внимания.
+	AI_Output(self,other,"DIA_Addon_Greg_NW_Stadtwachen_klamotten_01_01");	//That's just what I need. Man, I knew I could count on you.
+	AI_Output(self,other,"DIA_Addon_Greg_NW_Stadtwachen_klamotten_01_02");	//(maliciously) Nobody will bother me disguised as a local yokel. Ha ha.
 	if(Npc_HasItems(self,ITAR_BAU_L))
 	{
 		AI_EquipArmor(self,ITAR_BAU_L);
@@ -161,16 +161,16 @@ func void DIA_Addon_Greg_NW_Stadtwachen_klamotten()
 	{
 		AI_EquipArmor(self,ITAR_BAU_M);
 	};
-	AI_Output(self,other,"DIA_Addon_Greg_NW_Stadtwachen_klamotten_01_03");	//Отлично! Вот твоя награда.
+	AI_Output(self,other,"DIA_Addon_Greg_NW_Stadtwachen_klamotten_01_03");	//Excellent. You did really well. Here's your promised reward.
 	CreateInvItems(self,ItMi_Gold,50);
 	B_GiveInvItems(self,other,ItMi_Gold,50);
-	AI_Output(other,self,"DIA_Addon_Greg_NW_Stadtwachen_klamotten_15_04");	//Что? Жалкие 50 монет? Да ты, должно быть, шутишь.
-	AI_Output(self,other,"DIA_Addon_Greg_NW_Stadtwachen_klamotten_01_05");	//Золото - это не самое важное на свете, друг мой. Возьми пока то, что я тебе предлагаю.
-	AI_Output(self,other,"DIA_Addon_Greg_NW_Stadtwachen_klamotten_01_06");	//У меня есть предчувствие, что мы скоро встретимся снова.
-	AI_Output(self,other,"DIA_Addon_Greg_NW_Stadtwachen_klamotten_01_07");	//И кто знает, может быть, у меня будет возможность отплатить тебе услугой за услугу. Береги себя!
+	AI_Output(other,self,"DIA_Addon_Greg_NW_Stadtwachen_klamotten_15_04");	//(annoyed) What? 50 measly gold coins? You can't be serious.
+	AI_Output(self,other,"DIA_Addon_Greg_NW_Stadtwachen_klamotten_01_05");	//(patronizingly) Gold isn't everything, my friend. Take them for now.
+	AI_Output(self,other,"DIA_Addon_Greg_NW_Stadtwachen_klamotten_01_06");	//I have the feeling that we'll be seeing one another soon.
+	AI_Output(self,other,"DIA_Addon_Greg_NW_Stadtwachen_klamotten_01_07");	//And who knows? Maybe I'll return the favor. Look after yourself.
 	MIS_Addon_Greg_BringMeToTheCity = LOG_SUCCESS;
 	B_GivePlayerXP(XP_Greg_NW_GiveBauArmor);
-	B_LogEntry(TOPIC_Addon_Greg_NW,"Я дал ему одежду крестьянина. В ней он может пройти в город.");
+	B_LogEntry(TOPIC_Addon_Greg_NW,"There is more than one place where he buried something:");
 	AI_StopProcessInfos(self);
 	Npc_ExchangeRoutine(self,"MARKT");
 };
@@ -178,29 +178,29 @@ func void DIA_Addon_Greg_NW_Stadtwachen_klamotten()
 func void DIA_Addon_Greg_NW_Stadtwachen_nochnicht()
 {
 	DIA_Common_INeedToThinkAboutIt();
-	AI_Output(self,other,"DIA_Addon_Greg_NW_Stadtwachen_nochnicht_01_01");	//Хорошо. Но поспеши, у меня мало времени.
+	AI_Output(self,other,"DIA_Addon_Greg_NW_Stadtwachen_nochnicht_01_01");	//(seriously) All right. But hurry up about it. I've got no time to lose.
 	AI_StopProcessInfos(self);
 };
 
 func void DIA_Addon_Greg_NW_Stadtwachen_Schein()
 {
-	AI_Output(other,self,"DIA_Addon_Greg_NW_Stadtwachen_Schein_15_00");	//У меня есть пропуск в город.
-	AI_Output(self,other,"DIA_Addon_Greg_NW_Stadtwachen_Schein_01_01");	//(саркастически) Ага. Ты хочешь сказать, что я должен выдать себя за горожанина?
-	AI_Output(self,other,"DIA_Addon_Greg_NW_Stadtwachen_Schein_01_02");	//Посмотри на меня, мальчик! В это не поверит даже последний идиот.
+	AI_Output(other,self,"DIA_Addon_Greg_NW_Stadtwachen_Schein_15_00");	//I have a pass for the city.
+	AI_Output(self,other,"DIA_Addon_Greg_NW_Stadtwachen_Schein_01_01");	//(cynically) Oh, I see. I'm supposed to act like I'm a citizen of the town, or what?
+	AI_Output(self,other,"DIA_Addon_Greg_NW_Stadtwachen_Schein_01_02");	//(annoyed) Take a look at me, boy. Nobody is going to believe that.
 	DIA_Addon_Greg_NW_Stadtwachen_ChoiceClose_Schein = TRUE;
 };
 
 func void DIA_Addon_Greg_NW_Stadtwachen_constantino()
 {
-	AI_Output(other,self,"DIA_Addon_Greg_NW_Stadtwachen_constantino_15_00");	//Ты можешь попасть в город, сказав, что ты сборщик трав.
-	AI_Output(self,other,"DIA_Addon_Greg_NW_Stadtwachen_constantino_01_01");	//Что? Я что, похож на человека, который собирает в лесах цветочки?
+	AI_Output(other,self,"DIA_Addon_Greg_NW_Stadtwachen_constantino_15_00");	//You could get into the city as a herb gatherer.
+	AI_Output(self,other,"DIA_Addon_Greg_NW_Stadtwachen_constantino_01_01");	//(annoyed) What? Do I look like I'd be picking flowers in the woods?
 	DIA_Addon_Greg_NW_Stadtwachen_ChoiceClose_constantino = TRUE;
 };
 
 func void DIA_Addon_Greg_NW_Stadtwachen_geld()
 {
-	AI_Output(other,self,"DIA_Addon_Greg_NW_Stadtwachen_geld_15_00");	//Ты не думал о подкупе?
-	AI_Output(self,other,"DIA_Addon_Greg_NW_Stadtwachen_geld_01_01");	//Если бы я мог подкупить стражников, я был бы уже в городе.
+	AI_Output(other,self,"DIA_Addon_Greg_NW_Stadtwachen_geld_15_00");	//What about bribery?
+	AI_Output(self,other,"DIA_Addon_Greg_NW_Stadtwachen_geld_01_01");	//(roguishly) Well, if that worked for me, I'd have tried it already.
 	DIA_Addon_Greg_NW_Stadtwachen_ChoiceClose_geld = TRUE;
 };
 
@@ -212,7 +212,7 @@ instance DIA_Addon_Greg_NW_PERM(C_Info)
 	condition = DIA_Addon_Greg_NW_PERM_Condition;
 	information = DIA_Addon_Greg_NW_PERM_Info;
 	permanent = TRUE;
-	description = "Еще кое-что...";
+	description = "One more thing ...";
 };
 
 
@@ -233,9 +233,9 @@ func int DIA_Addon_Greg_NW_PERM_Condition()
 
 func void DIA_Addon_Greg_NW_PERM_Info()
 {
-	AI_Output(other,self,"DIA_Addon_Greg_NW_PERM_15_00");	//Еще кое-что...
-	AI_Output(self,other,"DIA_Addon_Greg_NW_PERM_01_01");	//Послушай, сынок. У меня есть неотложные дела.
-	AI_Output(self,other,"DIA_Addon_Greg_NW_PERM_01_02");	//Мы поговорим попозже. Понятно?
+	AI_Output(other,self,"DIA_Addon_Greg_NW_PERM_15_00");	//One more thing ...
+	AI_Output(self,other,"DIA_Addon_Greg_NW_PERM_01_01");	//arrogantly) Listen, kid. I've got important things to do right now.
+	AI_Output(self,other,"DIA_Addon_Greg_NW_PERM_01_02");	//(threatening) We'll talk again later. Got it?
 	AI_StopProcessInfos(self);
 };
 
@@ -260,23 +260,23 @@ func int DIA_Addon_Greg_NW_MeetGregSecondTime_Condition()
 
 func void DIA_Addon_Greg_NW_MeetGregSecondTime_Info()
 {
-	AI_Output(self,other,"DIA_Addon_Greg_NW_MeetGregSecondTime_01_00");	//Вы только посмотрите!
+	AI_Output(self,other,"DIA_Addon_Greg_NW_MeetGregSecondTime_01_00");	//Look who just turned up.
 	if(MIS_Addon_Greg_BringMeToTheCity == LOG_SUCCESS)
 	{
-		AI_Output(self,other,"DIA_Addon_Greg_NW_MeetGregSecondTime_01_01");	//Мальчик-фермер.
+		AI_Output(self,other,"DIA_Addon_Greg_NW_MeetGregSecondTime_01_01");	//The farmer boy.
 	}
 	else if(MIS_Addon_Greg_BringMeToTheCity == LOG_FAILED)
 	{
-		AI_Output(self,other,"DIA_Addon_Greg_NW_MeetGregSecondTime_01_02");	//Паренек, который так грубо отказался мне помочь. Итак, мы встретились снова...
+		AI_Output(self,other,"DIA_Addon_Greg_NW_MeetGregSecondTime_01_02");	//The fellow who brushed me off so blatantly. So we meet again, eh?
 	}
 	else if(MIS_Addon_Greg_BringMeToTheCity == LOG_RUNNING)
 	{
-		AI_Output(self,other,"DIA_Addon_Greg_NW_MeetGregSecondTime_01_03");	//(зло) Я думал, что ты хочешь мне помочь! А ты просто сбежал.
-		AI_Output(self,other,"DIA_Addon_Greg_NW_MeetGregSecondTime_01_04");	//Ты думал, я так там и застряну, верно?
-		AI_Output(self,other,"DIA_Addon_Greg_NW_MeetGregSecondTime_01_05");	//Что ж, это очередной раз доказывает, что никто не поможет тебе, кроме тебя самого. Но на этот раз ты от меня просто так не уйдешь.
+		AI_Output(self,other,"DIA_Addon_Greg_NW_MeetGregSecondTime_01_03");	//(angry) I thought you wanted to help me. Instead, you just slipped away.
+		AI_Output(self,other,"DIA_Addon_Greg_NW_MeetGregSecondTime_01_04");	//You thought I'd be stuck there forever, didn't you?
+		AI_Output(self,other,"DIA_Addon_Greg_NW_MeetGregSecondTime_01_05");	//It just goes to show. Help yourself or no one else will help you. But I won't let you get away with it again.
 		Greg_NoHelpInNW += 1;
 	};
-	AI_Output(self,other,"DIA_Addon_Greg_NW_MeetGregSecondTime_01_06");	//Ты как раз вовремя.
+	AI_Output(self,other,"DIA_Addon_Greg_NW_MeetGregSecondTime_01_06");	//You're just in time.
 };
 
 
@@ -286,7 +286,7 @@ instance DIA_Addon_Greg_NW_wer(C_Info)
 	nr = 5;
 	condition = DIA_Addon_Greg_NW_wer_Condition;
 	information = DIA_Addon_Greg_NW_wer_Info;
-	description = "А кто ты вообще такой?";
+	description = "Who are you, anyway?";
 };
 
 
@@ -300,20 +300,20 @@ func int DIA_Addon_Greg_NW_wer_Condition()
 
 func void DIA_Addon_Greg_NW_wer_Info()
 {
-	AI_Output(other,self,"DIA_Addon_Greg_NW_wer_15_00");	//А кто ты вообще такой?
-	AI_Output(self,other,"DIA_Addon_Greg_NW_wer_01_01");	//Это не твое дело.
-	AI_Output(self,other,"DIA_Addon_Greg_NW_wer_01_02");	//Если бы я хотел тебе представиться, я бы, наверное, это уже сделал, не так ли?
+	AI_Output(other,self,"DIA_Addon_Greg_NW_wer_15_00");	//Who are you, anyway?
+	AI_Output(self,other,"DIA_Addon_Greg_NW_wer_01_01");	//That's none of your business.
+	AI_Output(self,other,"DIA_Addon_Greg_NW_wer_01_02");	//If I wanted to tell you who I am, I'd have done it already, got it?
 };
 
 
 func void B_Greg_Search_Dexter()
 {
-	AI_Output(self,other,"DIA_Addon_Greg_NW_Search_Dexter_01_00");	//Мне нужно найти одного человека. В городе его нет, и где его искать, тоже никто не знает.
-	AI_Output(self,other,"DIA_Addon_Greg_NW_Search_Dexter_01_01");	//Он тощий, волосы у него черные, и он носит доспехи красного цвета.
-	AI_Output(self,other,"DIA_Addon_Greg_NW_Search_Dexter_01_02");	//Насколько мне известно, он был заключенным в колонии. А имя его вроде бы начинается с буквы 'Д'.
+	AI_Output(self,other,"DIA_Addon_Greg_NW_Search_Dexter_01_00");	//I'm looking for a fellow. He isn't anywhere to be found in the city, and these losers here don't have a clue either.
+	AI_Output(self,other,"DIA_Addon_Greg_NW_Search_Dexter_01_01");	//He's thin, dark-haired and usually wears red armor.
+	AI_Output(self,other,"DIA_Addon_Greg_NW_Search_Dexter_01_02");	//As far as I know, he used to be a prisoner in the colony. I think his name starts with a 'D'.
 	Log_CreateTopic(TOPIC_Addon_Greg_NW,LOG_MISSION);
 	Log_SetTopicStatus(TOPIC_Addon_Greg_NW,LOG_RUNNING);
-	B_LogEntry(TOPIC_Addon_Greg_NW,"Человек с повязкой на глазу ищет кого-то, чье имя начинается на букву 'Д'.");
+	B_LogEntry(TOPIC_Addon_Greg_NW,"There is more than one place where he buried something:");
 	SC_KnowsGregsSearchsDexter = TRUE;
 };
 
@@ -323,7 +323,7 @@ instance DIA_Addon_Greg_NW_was(C_Info)
 	nr = 5;
 	condition = DIA_Addon_Greg_NW_was_Condition;
 	information = DIA_Addon_Greg_NW_was_Info;
-	description = "Что тебе от меня нужно?";
+	description = "What do you want from me?";
 };
 
 
@@ -337,61 +337,61 @@ func int DIA_Addon_Greg_NW_was_Condition()
 
 func void DIA_Addon_Greg_NW_was_Info()
 {
-	AI_Output(other,self,"DIA_Addon_Greg_NW_was_15_00");	//Что тебе от меня нужно?
+	AI_Output(other,self,"DIA_Addon_Greg_NW_was_15_00");	//What do you want from me?
 	if(MIS_Addon_Greg_BringMeToTheCity != FALSE)
 	{
-		AI_Output(other,self,"DIA_Addon_Greg_NW_was_15_01");	//У тебя все еще проблемы с городской стражей?
-		AI_Output(self,other,"DIA_Addon_Greg_NW_was_01_02");	//(угрожающе) Сейчас у ТЕБЯ начнутся проблемы, придурок.
+		AI_Output(other,self,"DIA_Addon_Greg_NW_was_15_01");	//Are you still having problems with the city guards?
+		AI_Output(self,other,"DIA_Addon_Greg_NW_was_01_02");	//(threatening) I'll GIVE you problems, you punk.
 	};
 	B_Greg_Search_Dexter();
 	Info_ClearChoices(DIA_Addon_Greg_NW_was);
-	Info_AddChoice(DIA_Addon_Greg_NW_was,"Ты говоришь о Диего?",DIA_Addon_Greg_NW_was_Diego);
+	Info_AddChoice(DIA_Addon_Greg_NW_was,"You're talking about Diego.",DIA_Addon_Greg_NW_was_Diego);
 	if(Ranger_SCKnowsDexter == TRUE)
 	{
-		Info_AddChoice(DIA_Addon_Greg_NW_was,"Тебе нужен Декстер?",DIA_Addon_Greg_NW_was_Dexter);
+		Info_AddChoice(DIA_Addon_Greg_NW_was,"Is his name maybe Dexter?",DIA_Addon_Greg_NW_was_Dexter);
 	};
-	Info_AddChoice(DIA_Addon_Greg_NW_was,"Не знаю никого, кто подходит под это описание.",DIA_Addon_Greg_NW_was_no);
+	Info_AddChoice(DIA_Addon_Greg_NW_was,"I don't know anyone who meets that description.",DIA_Addon_Greg_NW_was_no);
 };
 
 func void DIA_Addon_Greg_NW_was_GregUnsicher()
 {
-	AI_Output(self,other,"DIA_Addon_Greg_NW_was_GregUnsicher_01_00");	//Может быть, и так. Я не помню, как его зовут...
-	AI_Output(self,other,"DIA_Addon_Greg_NW_was_GregUnsicher_01_01");	//Мне нужно увидеть его, чтобы узнать.
+	AI_Output(self,other,"DIA_Addon_Greg_NW_was_GregUnsicher_01_00");	//It could be that that's his name. I'm not sure.
+	AI_Output(self,other,"DIA_Addon_Greg_NW_was_GregUnsicher_01_01");	//I'll probably only know when I see him.
 };
 
 func void DIA_Addon_Greg_NW_was_UnNun()
 {
-	AI_Output(other,self,"DIA_Addon_Greg_NW_was_UnNun_15_00");	//Что-нибудь еще?
-	AI_Output(self,other,"DIA_Addon_Greg_NW_was_UnNun_01_01");	//Да, господин болтун. Есть кое-что еще.
-	AI_Output(self,other,"DIA_Addon_Greg_NW_was_UnNun_01_02");	//Мне нужно оружие. Мне нужна провизия. Золото мне тоже не помешает.
+	AI_Output(other,self,"DIA_Addon_Greg_NW_was_UnNun_15_00");	//Anything else?
+	AI_Output(self,other,"DIA_Addon_Greg_NW_was_UnNun_01_01");	//(angry) Yeah, you big mouth. There is something else.
+	AI_Output(self,other,"DIA_Addon_Greg_NW_was_UnNun_01_02");	//I need weapons. I need provisions. Gold wouldn't be bad either.
 	Info_ClearChoices(DIA_Addon_Greg_NW_was);
-	Info_AddChoice(DIA_Addon_Greg_NW_was,"Я не могу тебе помочь.",DIA_Addon_Greg_NW_was_NoHelp);
-	Info_AddChoice(DIA_Addon_Greg_NW_was,"Провизия? Ты в таверне!",DIA_Addon_Greg_NW_was_Orlan);
-	Info_AddChoice(DIA_Addon_Greg_NW_was,"Оружие? Оружие можно купить у наемников.",DIA_Addon_Greg_NW_was_SLD);
+	Info_AddChoice(DIA_Addon_Greg_NW_was,"I can't help you.",DIA_Addon_Greg_NW_was_NoHelp);
+	Info_AddChoice(DIA_Addon_Greg_NW_was,"Provisions? You're in a tavern.",DIA_Addon_Greg_NW_was_Orlan);
+	Info_AddChoice(DIA_Addon_Greg_NW_was,"Weapons? The mercenaries have weapons.",DIA_Addon_Greg_NW_was_SLD);
 	if(Npc_HasItems(other,ItMi_Gold) < 10)
 	{
-		Info_AddChoice(DIA_Addon_Greg_NW_was,"Я только что понял, что у меня не осталось даже десяти монет.",DIA_Addon_Greg_NW_was_HierGold);
+		Info_AddChoice(DIA_Addon_Greg_NW_was,"Here's 10 gold coins.",DIA_Addon_Greg_NW_was_HierGold);
 	}
 	else
 	{
-		Info_AddChoice(DIA_Addon_Greg_NW_was,"Вот тебе 10 золотых.",DIA_Addon_Greg_NW_was_HierGold);
+		Info_AddChoice(DIA_Addon_Greg_NW_was,"Here's 10 gold coins.",DIA_Addon_Greg_NW_was_HierGold);
 	};
-	Info_AddChoice(DIA_Addon_Greg_NW_was,"А ты не мог купить оружие в городе?",DIA_Addon_Greg_NW_was_Waffenhaendler);
-	Info_AddChoice(DIA_Addon_Greg_NW_was,"Золото? Всем нам нужно золото.",DIA_Addon_Greg_NW_was_Gold);
+	Info_AddChoice(DIA_Addon_Greg_NW_was,"Didn't you find a weapons dealer in the city?",DIA_Addon_Greg_NW_was_Waffenhaendler);
+	Info_AddChoice(DIA_Addon_Greg_NW_was,"Gold? We all want gold.",DIA_Addon_Greg_NW_was_Gold);
 };
 
 func void DIA_Addon_Greg_NW_was_NoHelp()
 {
-	AI_Output(other,self,"DIA_Addon_Greg_NW_was_NoHelp_15_00");	//Я не могу тебе помочь.
-	AI_Output(self,other,"DIA_Addon_Greg_NW_was_NoHelp_01_01");	//(зло) Нет, ты не ХОЧЕШЬ мне помочь.
+	AI_Output(other,self,"DIA_Addon_Greg_NW_was_NoHelp_15_00");	//I can't help you.
+	AI_Output(self,other,"DIA_Addon_Greg_NW_was_NoHelp_01_01");	//(angry) Oh. You don't WANT to.
 	if(Greg_NoHelpInNW == 1)
 	{
-		AI_Output(self,other,"DIA_Addon_Greg_NW_was_NoHelp_01_02");	//Второй раз ты отказываешься выполнить мою просьбу.
-		AI_Output(self,other,"DIA_Addon_Greg_NW_was_NoHelp_01_03");	//Мой тебе совет: постарайся сделать так, чтобы я тебя больше не видел.
+		AI_Output(self,other,"DIA_Addon_Greg_NW_was_NoHelp_01_02");	//This is the second time you've left me hanging.
+		AI_Output(self,other,"DIA_Addon_Greg_NW_was_NoHelp_01_03");	//Let me give you some good advice: Be careful that we don't meet again.
 	}
 	else
 	{
-		AI_Output(self,other,"DIA_Addon_Greg_NW_was_NoHelp_01_04");	//Я запомню это, будь уверен.
+		AI_Output(self,other,"DIA_Addon_Greg_NW_was_NoHelp_01_04");	//I'll remember that. You can count on it.
 	};
 	Greg_NoHelpInNW += 1;
 	MIS_Addon_Greg_RakeCave = LOG_OBSOLETE;
@@ -408,17 +408,17 @@ func void DIA_Addon_Greg_NW_was_NoHelp()
 
 func void DIA_Addon_Greg_NW_was_Gold()
 {
-	AI_Output(other,self,"DIA_Addon_Greg_NW_was_Gold_15_00");	//Золото? Всем нам нужно золото.
-	AI_Output(self,other,"DIA_Addon_Greg_NW_was_Gold_01_01");	//Возможно. Но что бы ты сделал, если бы оно у тебя было? Уверен, ты спустил бы его по кабакам и борделям.
-	AI_Output(other,self,"DIA_Addon_Greg_NW_was_Gold_15_02");	//А у тебя, конечно, есть мысли получше...
-	AI_Output(self,other,"DIA_Addon_Greg_NW_was_Gold_01_03");	//Да ты бы залез от страха под камень, если бы узнал, кто я такой.
-	AI_Output(self,other,"DIA_Addon_Greg_NW_was_Gold_01_04");	//Так что прекрати болтать, или я отрежу твой неугомонный язык.
+	AI_Output(other,self,"DIA_Addon_Greg_NW_was_Gold_15_00");	//Gold? We all want gold.
+	AI_Output(self,other,"DIA_Addon_Greg_NW_was_Gold_01_01");	//Could be. And what would you do with it? Drink your way through it in the tavern or blow it in the brothel if I'm any judge.
+	AI_Output(other,self,"DIA_Addon_Greg_NW_was_Gold_15_02");	//And you have a better plan, eh?
+	AI_Output(self,other,"DIA_Addon_Greg_NW_was_Gold_01_03");	//(angry) You would crawl under a rock if you knew all I've done.
+	AI_Output(self,other,"DIA_Addon_Greg_NW_was_Gold_01_04");	//So none of that cheek, or I'll shut your big mouth for you.
 };
 
 func void DIA_Addon_Greg_NW_was_Waffenhaendler()
 {
-	AI_Output(other,self,"DIA_Addon_Greg_NW_was_Waffenhaendler_15_00");	//А ты не мог купить оружие в городе?
-	AI_Output(self,other,"DIA_Addon_Greg_NW_was_Waffenhaendler_01_01");	//Ты шутишь? Городские торговцы продают один хлам!
+	AI_Output(other,self,"DIA_Addon_Greg_NW_was_Waffenhaendler_15_00");	//Didn't you find a weapons dealer in the city?
+	AI_Output(self,other,"DIA_Addon_Greg_NW_was_Waffenhaendler_01_01");	//You can't be serious! They only have junk.
 };
 
 func void DIA_Addon_Greg_NW_was_HierGold()
@@ -429,47 +429,47 @@ func void DIA_Addon_Greg_NW_was_HierGold()
 	}
 	else
 	{
-		AI_Output(other,self,"DIA_Addon_Greg_NW_was_HierGold_15_00");	//Вот тебе 10 золотых.
+		AI_Output(other,self,"DIA_Addon_Greg_NW_was_HierGold_15_00");	//Here's 10 gold coins.
 	};
-	AI_Output(self,other,"DIA_Addon_Greg_NW_was_HierGold_01_01");	//(смеется) Можешь оставить себе свои жалкие сбережения. У меня есть мысль получше.
-	AI_Output(self,other,"DIA_Addon_Greg_NW_was_HierGold_01_02");	//Неподалеку отсюда есть пещера. Это одно из тех мест, где я когда-то зарыл свои сокровища.
-	AI_Output(self,other,"DIA_Addon_Greg_NW_was_HierGold_01_03");	//Пещера для меня слишком опасна. Я хочу, чтобы ты мне помог.
-	B_LogEntry(TOPIC_Addon_Greg_NW,"Я предложил человеку с повязкой на глазу золото, но он отказался. Я должен пойти с ним в его пещеру.");
+	AI_Output(self,other,"DIA_Addon_Greg_NW_was_HierGold_01_01");	//(laughs) You poor sucker, you can keep your dough. I have a better idea.
+	AI_Output(self,other,"DIA_Addon_Greg_NW_was_HierGold_01_02");	//There's a cave not far from here! I've been around here before, and I buried my stuff in a few places.
+	AI_Output(self,other,"DIA_Addon_Greg_NW_was_HierGold_01_03");	//The cave is too dangerous for me alone. I want you to help me with it.
+	B_LogEntry(TOPIC_Addon_Greg_NW,"There is more than one place where he buried something:");
 	MIS_Addon_Greg_RakeCave = LOG_RUNNING;
 	Info_ClearChoices(DIA_Addon_Greg_NW_was);
 };
 
 func void DIA_Addon_Greg_NW_was_SLD()
 {
-	AI_Output(other,self,"DIA_Addon_Greg_NW_was_SLD_15_00");	//Оружие? Оружие можно купить у наемников.
-	AI_Output(self,other,"DIA_Addon_Greg_NW_was_SLD_01_01");	//Интересно. Я уже слышал, что толстяк Онар нанял ребят для охраны.
-	AI_Output(self,other,"DIA_Addon_Greg_NW_was_SLD_01_02");	//Неплохо для сухопутной крысы.
-	AI_Output(self,other,"DIA_Addon_Greg_NW_was_SLD_01_03");	//Да, идея хорошая. Думаю, я действительно нанесу им визит.
+	AI_Output(other,self,"DIA_Addon_Greg_NW_was_SLD_15_00");	//Weapons? The mercenaries have weapons.
+	AI_Output(self,other,"DIA_Addon_Greg_NW_was_SLD_01_01");	//Interesting. I heard that the fat farmer Onar had hired the boys.
+	AI_Output(self,other,"DIA_Addon_Greg_NW_was_SLD_01_02");	//(laughs) Not too bad for a landlubber.
+	AI_Output(self,other,"DIA_Addon_Greg_NW_was_SLD_01_03");	//Not a bad idea. Maybe I really should pay them a visit.
 };
 
 func void DIA_Addon_Greg_NW_was_Orlan()
 {
-	AI_Output(other,self,"DIA_Addon_Greg_NW_was_Orlan_15_00");	//Провизия? Ты в таверне!
-	AI_Output(self,other,"DIA_Addon_Greg_NW_was_Orlan_01_01");	//Дурак-трактирщик не даст тебе ни крошки, пока ты ему не заплатишь.
+	AI_Output(other,self,"DIA_Addon_Greg_NW_was_Orlan_15_00");	//Provisions? You're in a tavern.
+	AI_Output(self,other,"DIA_Addon_Greg_NW_was_Orlan_01_01");	//The stupid barman won't hand anything over unless you pay him for it.
 };
 
 func void DIA_Addon_Greg_NW_was_no()
 {
-	AI_Output(other,self,"DIA_Addon_Greg_NW_was_no_15_00");	//Не знаю никого, кто подходит под это описание.
-	AI_Output(self,other,"DIA_Addon_Greg_NW_was_no_01_01");	//Я так и знал.
+	AI_Output(other,self,"DIA_Addon_Greg_NW_was_no_15_00");	//I don't know anyone who meets that description.
+	AI_Output(self,other,"DIA_Addon_Greg_NW_was_no_01_01");	//I might have known.
 	DIA_Addon_Greg_NW_was_UnNun();
 };
 
 func void DIA_Addon_Greg_NW_was_Diego()
 {
-	AI_Output(other,self,"DIA_Addon_Greg_NW_was_Diego_15_00");	//Ты говоришь о Диего?
+	AI_Output(other,self,"DIA_Addon_Greg_NW_was_Diego_15_00");	//You're talking about Diego.
 	DIA_Addon_Greg_NW_was_GregUnsicher();
 	DIA_Addon_Greg_NW_was_UnNun();
 };
 
 func void DIA_Addon_Greg_NW_was_Dexter()
 {
-	AI_Output(other,self,"DIA_Addon_Greg_NW_was_Dexter_15_00");	//Тебе нужен Декстер?
+	AI_Output(other,self,"DIA_Addon_Greg_NW_was_Dexter_15_00");	//Is his name maybe Dexter?
 	DIA_Addon_Greg_NW_was_GregUnsicher();
 	DIA_Addon_Greg_NW_was_UnNun();
 };
@@ -481,7 +481,7 @@ instance DIA_Addon_Greg_NW_RakeCaveLos(C_Info)
 	nr = 5;
 	condition = DIA_Addon_Greg_NW_RakeCaveLos_Condition;
 	information = DIA_Addon_Greg_NW_RakeCaveLos_Info;
-	description = "Пойдем в твою пещеру.";
+	description = "Let's visit the cave.";
 };
 
 
@@ -495,8 +495,8 @@ func int DIA_Addon_Greg_NW_RakeCaveLos_Condition()
 
 func void DIA_Addon_Greg_NW_RakeCaveLos_Info()
 {
-	AI_Output(other,self,"DIA_Addon_Greg_NW_RakeCaveLos_15_00");	//Пойдем в твою пещеру.
-	AI_Output(self,other,"DIA_Addon_Greg_NW_RakeCaveLos_01_01");	//Следуй за мной.
+	AI_Output(other,self,"DIA_Addon_Greg_NW_RakeCaveLos_15_00");	//Let's visit the cave.
+	AI_Output(self,other,"DIA_Addon_Greg_NW_RakeCaveLos_01_01");	//Come with me.
 	AI_StopProcessInfos(self);
 	if(C_BodyStateContains(self,BS_SIT))
 	{
@@ -507,7 +507,7 @@ func void DIA_Addon_Greg_NW_RakeCaveLos_Info()
 
 func void B_Greg_GoNow()
 {
-	AI_Output(self,other,"DIA_Addon_Greg_NW_RakeCaveThere_01_03");	//Ну и чего ты ждешь? Иди внутрь и забирай вещи.
+	AI_Output(self,other,"DIA_Addon_Greg_NW_RakeCaveThere_01_03");	//(commanding) What are you waiting for? Go inside and get the stuff.
 };
 
 
@@ -534,15 +534,15 @@ func int DIA_Addon_Greg_NW_RakeCaveThere_Condition()
 
 func void DIA_Addon_Greg_NW_RakeCaveThere_Info()
 {
-	AI_Output(self,other,"DIA_Addon_Greg_NW_RakeCaveThere_01_00");	//Ну что, приятель, вот и пещера.
-	AI_Output(self,other,"DIA_Addon_Greg_NW_RakeCaveThere_01_01");	//Вот тебе кирка.
+	AI_Output(self,other,"DIA_Addon_Greg_NW_RakeCaveThere_01_00");	//All right, friend. Here's the cave.
+	AI_Output(self,other,"DIA_Addon_Greg_NW_RakeCaveThere_01_01");	//And here's a pick for you.
 	AI_WaitTillEnd(other,self);
 	B_GiveInvItems(self,other,ItMw_2H_Axe_L_01,1);
-	AI_Output(self,other,"DIA_Addon_Greg_NW_RakeCaveThere_01_02");	//Я закопал свои вещи где-то внутри. Место отмечено крестом.
+	AI_Output(self,other,"DIA_Addon_Greg_NW_RakeCaveThere_01_02");	//I buried the stuff somewhere in there. X marks the spot.
 	B_Greg_GoNow();
-	AI_Output(other,self,"DIA_Addon_Greg_NW_RakeCaveThere_15_04");	//А как же ты?
-	AI_Output(self,other,"DIA_Addon_Greg_NW_RakeCaveThere_01_05");	//Кто-то же должен защищать тыл. А теперь иди внутрь.
-	B_LogEntry(TOPIC_Addon_Greg_NW,"Этот парень хочет, чтобы я достал из пещеры его вещи. Он закопал их, а место пометил крестом. Для работы он дал мне кирку.");
+	AI_Output(other,self,"DIA_Addon_Greg_NW_RakeCaveThere_15_04");	//What about you, then?
+	AI_Output(self,other,"DIA_Addon_Greg_NW_RakeCaveThere_01_05");	//Someone has to guard our backs. And now, in you go.
+	B_LogEntry(TOPIC_Addon_Greg_NW,"There is more than one place where he buried something:");
 	MIS_Addon_Greg_RakeCave_Day = Wld_GetDay();
 };
 
@@ -570,24 +570,24 @@ func int DIA_Addon_Greg_NW_RakeCavePlundered_Condition()
 
 func void DIA_Addon_Greg_NW_RakeCavePlundered_Info()
 {
-	AI_Output(self,other,"DIA_Addon_Greg_NW_RakeCavePlundered_01_00");	//Что ты там так долго делал? Нашел то, что я тебя просил?
+	AI_Output(self,other,"DIA_Addon_Greg_NW_RakeCavePlundered_01_00");	//What took you so long? Found anything yet?
 	if(RAKEPLACE[1] == TRUE)
 	{
-		Info_AddChoice(DIA_Addon_Greg_NW_RakeCavePlundered,"Да, я выкопал кошелек с золотом.",DIA_Addon_Greg_NW_RakeCavePlundered_gold);
+		Info_AddChoice(DIA_Addon_Greg_NW_RakeCavePlundered,"Yes. I dug up a small bag of gold.",DIA_Addon_Greg_NW_RakeCavePlundered_gold);
 	};
-	Info_AddChoice(DIA_Addon_Greg_NW_RakeCavePlundered,"Нет.",DIA_Addon_Greg_NW_RakeCavePlundered_No);
+	Info_AddChoice(DIA_Addon_Greg_NW_RakeCavePlundered,"No.",DIA_Addon_Greg_NW_RakeCavePlundered_No);
 };
 
 func void DIA_Addon_Greg_NW_RakeCavePlundered_No()
 {
-	AI_Output(other,self,"DIA_Addon_Greg_NW_RakeCavePlundered_No_15_00");	//Нет.
+	AI_Output(other,self,"DIA_Addon_Greg_NW_RakeCavePlundered_No_15_00");	//No.
 	if(RAKEPLACE[1] == TRUE)
 	{
 		DIA_Common_01_AreYouTryingToPissMeOff();
-		AI_Output(other,self,"DIA_Addon_Greg_NW_RakeCavePlundered_No_15_02");	//Э-э... там ничего не было.
+		AI_Output(other,self,"DIA_Addon_Greg_NW_RakeCavePlundered_No_15_02");	//(acting innocent) There was nothing THERE.
 	};
-	AI_Output(self,other,"DIA_Addon_Greg_NW_RakeCavePlundered_No_01_03");	//Тысяча чертей! Я так и знал! Меня опять опередили.
-	AI_Output(self,other,"DIA_Addon_Greg_NW_RakeCavePlundered_No_01_04");	//Ну ладно. Мне нужно идти. Увидимся.
+	AI_Output(self,other,"DIA_Addon_Greg_NW_RakeCavePlundered_No_01_03");	//Damnit. I knew it. Those vultures were faster than me - again.
+	AI_Output(self,other,"DIA_Addon_Greg_NW_RakeCavePlundered_No_01_04");	//Oh well. Never mind, kiddo. Gotta go. Catch you later.
 	MIS_Addon_Greg_RakeCave = LOG_OBSOLETE;
 	B_CheckLog();
 	GregLocation = Greg_Bigcross;
@@ -601,14 +601,14 @@ var int B_Greg_RakePlaceBriefing_OneTime;
 
 func void B_Greg_RakePlaceBriefing()
 {
-	AI_Output(self,other,"DIA_Addon_Greg_NW_RakePlaceBriefing_01_00");	//Так, посмотрим... На озере с двумя водопадами есть небольшой островок.
-	AI_Output(self,other,"DIA_Addon_Greg_NW_RakePlaceBriefing_01_01");	//На верхних пастбищах есть еще два места, где я закопал сокровища.
-	AI_Output(self,other,"DIA_Addon_Greg_NW_RakePlaceBriefing_01_02");	//Одно - за находящейся там фермой, а второе - рядом с входом в Проход, у водопада.
-	AI_Output(self,other,"DIA_Addon_Greg_NW_RakePlaceBriefing_01_03");	//От верхних пастбищ к полям Онара ведет лестница.
-	AI_Output(self,other,"DIA_Addon_Greg_NW_RakePlaceBriefing_01_04");	//В долине, в которую она спускается, есть еще один тайник.
+	AI_Output(self,other,"DIA_Addon_Greg_NW_RakePlaceBriefing_01_00");	//Let's see. There's an islet in the small lake with the two waterfalls. One of my caches should be there.
+	AI_Output(self,other,"DIA_Addon_Greg_NW_RakePlaceBriefing_01_01");	//There are two more spots where I buried something further up, in the high pastures.
+	AI_Output(self,other,"DIA_Addon_Greg_NW_RakePlaceBriefing_01_02");	//One spot is behind the farm up there, and the other one's next to the entrance to the pass by the waterfalls.
+	AI_Output(self,other,"DIA_Addon_Greg_NW_RakePlaceBriefing_01_03");	//There are stairs leading down from the fields of the farmer up there to those of the landowner.
+	AI_Output(self,other,"DIA_Addon_Greg_NW_RakePlaceBriefing_01_04");	//There's another cache in the hollow where the stairs end.
 	if(B_Greg_RakePlaceBriefing_OneTime == FALSE)
 	{
-		B_LogEntry(TOPIC_Addon_Greg_NW,"Человек рассказал мне, что есть несколько мест, где он закопал свои вещи:");
+		B_LogEntry(TOPIC_Addon_Greg_NW,"There is more than one place where he buried something:");
 		Log_AddEntry(TOPIC_Addon_Greg_NW,"1) На маленьком острове на озере с двумя водопадами.");
 		Log_AddEntry(TOPIC_Addon_Greg_NW,"2) На верхнем пастбище за фермой.");
 		Log_AddEntry(TOPIC_Addon_Greg_NW,"3) У водопадов неподалеку от ворот Прохода.");
@@ -620,8 +620,8 @@ func void B_Greg_RakePlaceBriefing()
 
 func void DIA_Addon_Greg_NW_RakeCavePlundered_gold()
 {
-	AI_Output(other,self,"DIA_Addon_Greg_NW_RakeCavePlundered_gold_15_00");	//Да, я выкопал кошелек с золотом.
-	AI_Output(self,other,"DIA_Addon_Greg_NW_RakeCavePlundered_gold_01_01");	//(жадно) Давай его сюда.
+	AI_Output(other,self,"DIA_Addon_Greg_NW_RakeCavePlundered_gold_15_00");	//Yes. I dug up a small bag of gold.
+	AI_Output(self,other,"DIA_Addon_Greg_NW_RakeCavePlundered_gold_01_01");	//(greedily) Give it here.
 	if(Npc_HasItems(other,ItSe_GoldPocket25) || (Npc_HasItems(other,ItMi_Gold) >= 25))
 	{
 		if(B_GiveInvItems(other,self,ItSe_GoldPocket25,1))
@@ -630,14 +630,14 @@ func void DIA_Addon_Greg_NW_RakeCavePlundered_gold()
 		}
 		else if(B_GiveInvItems(other,self,ItMi_Gold,25))
 		{
-			AI_Output(other,self,"DIA_Addon_Greg_NW_RakeCavePlundered_gold_15_03");	//Я его открыл, внутри было 25 золотых. Вот они.
+			AI_Output(other,self,"DIA_Addon_Greg_NW_RakeCavePlundered_gold_15_03");	//There were 25 gold pieces in it. Here, take them.
 		};
-		AI_Output(self,other,"DIA_Addon_Greg_NW_RakeCavePlundered_gold_01_04");	//Очень хорошо.
-		AI_Output(self,other,"DIA_Addon_Greg_NW_RakeCavePlundered_gold_01_05");	//От тебя, оказывается, может быть хоть какой-то толк.
-		AI_Output(self,other,"DIA_Addon_Greg_NW_RakeCavePlundered_gold_01_06");	//Ладно, слушай внимательно. Есть еще несколько мест, где я закопал свои вещи. И я хочу, чтобы ты мне их принес.
+		AI_Output(self,other,"DIA_Addon_Greg_NW_RakeCavePlundered_gold_01_04");	//Great. So they're still there.
+		AI_Output(self,other,"DIA_Addon_Greg_NW_RakeCavePlundered_gold_01_05");	//You're not all that useless after all.
+		AI_Output(self,other,"DIA_Addon_Greg_NW_RakeCavePlundered_gold_01_06");	//Okay, listen. I've buried even more. And I want you to get it for me.
 		B_Greg_RakePlaceBriefing();
 		Greg_SuchWeiter = TRUE;
-		AI_Output(self,other,"DIA_Addon_Greg_NW_RakeCavePlundered_gold_01_07");	//Я буду ждать тебя у перекрестка на полях Онара. Не подведи меня - ты об этом пожалеешь.
+		AI_Output(self,other,"DIA_Addon_Greg_NW_RakeCavePlundered_gold_01_07");	//I'll wait for you at the crossroads by the landowner's fields. Don't fail me. You'd regret that, buster.
 		AI_StopProcessInfos(self);
 		GregLocation = Greg_Bigcross;
 		Npc_ExchangeRoutine(self,"BIGCROSS");
@@ -645,8 +645,8 @@ func void DIA_Addon_Greg_NW_RakeCavePlundered_gold()
 	}
 	else
 	{
-		AI_Output(other,self,"DIA_Addon_Greg_NW_RakeCavePlundered_gold_15_08");	//У меня уже ничего нет.
-		AI_Output(self,other,"DIA_Addon_Greg_NW_RakeCavePlundered_gold_01_09");	//Дерьмо собачье! Мне что, заставить тебя отдать мои вещи силой?
+		AI_Output(other,self,"DIA_Addon_Greg_NW_RakeCavePlundered_gold_15_08");	//I don't have it any more.
+		AI_Output(self,other,"DIA_Addon_Greg_NW_RakeCavePlundered_gold_01_09");	//Bullshit. Do I have to beat it out of you, then?
 		MIS_Addon_Greg_RakeCave = LOG_FAILED;
 		B_CheckLog();
 		GregLocation = Greg_Bigcross;
@@ -696,7 +696,7 @@ instance DIA_Addon_Greg_NW_WhereTreasures(C_Info)
 	condition = DIA_Addon_Greg_NW_WhereTreasures_Condition;
 	information = DIA_Addon_Greg_NW_WhereTreasures_Info;
 	permanent = TRUE;
-	description = "Повтори, где ты зарыл свои вещи?";
+	description = "Where exactly did you bury your stuff again?";
 };
 
 
@@ -710,7 +710,7 @@ func int DIA_Addon_Greg_NW_WhereTreasures_Condition()
 
 func void DIA_Addon_Greg_NW_WhereTreasures_Info()
 {
-	AI_Output(other,self,"DIA_Addon_Greg_NW_WhereTreasures_15_00");	//Повтори, где ты зарыл свои вещи?
+	AI_Output(other,self,"DIA_Addon_Greg_NW_WhereTreasures_15_00");	//Where exactly did you bury your stuff again?
 	B_Greg_RakePlaceBriefing();
 };
 
@@ -722,7 +722,7 @@ instance DIA_Addon_Greg_NW_PermTaverne(C_Info)
 	condition = DIA_Addon_Greg_NW_PermTaverne_Condition;
 	information = DIA_Addon_Greg_NW_PermTaverne_Info;
 	permanent = TRUE;
-	description = "Еще кое-что...";
+	description = "One more thing...";
 };
 
 
@@ -747,18 +747,18 @@ func int DIA_Addon_Greg_NW_PermTaverne_Condition()
 
 func void DIA_Addon_Greg_NW_PermTaverne_Info()
 {
-	AI_Output(other,self,"DIA_Addon_Greg_NW_PermTaverne_15_00");	//Еще кое-что...
+	AI_Output(other,self,"DIA_Addon_Greg_NW_PermTaverne_15_00");	//One more thing ...
 	if((MIS_Addon_Greg_RakeCave == LOG_RUNNING) && (Greg_SuchWeiter == TRUE))
 	{
-		AI_Output(self,other,"DIA_Addon_Greg_NW_PermTaverne_01_01");	//Сначала принеси мне все мои вещи. Потом мы поговорим.
+		AI_Output(self,other,"DIA_Addon_Greg_NW_PermTaverne_01_01");	//First, get me the stuff I buried. Then we can talk.
 	}
 	else if(MIS_Addon_Greg_RakeCave == LOG_SUCCESS)
 	{
-		AI_Output(self,other,"DIA_Addon_Greg_NW_PermTaverne_01_02");	//Конечно, я благодарен, что ты мне помог. Но это не делает нас друзьями. Понимаешь, о чем я?
+		AI_Output(self,other,"DIA_Addon_Greg_NW_PermTaverne_01_02");	//I'm grateful that you helped me. But that doesn't make us friends, if you get my drift.
 	}
 	else
 	{
-		AI_Output(self,other,"DIA_Addon_Greg_NW_PermTaverne_01_03");	//Мы и так слишком долго болтаем.
+		AI_Output(self,other,"DIA_Addon_Greg_NW_PermTaverne_01_03");	//We've been gabbing too much already.
 	};
 };
 
@@ -769,7 +769,7 @@ instance DIA_Addon_Greg_NW_Bigcross(C_Info)
 	nr = 5;
 	condition = DIA_Addon_Greg_NW_Bigcross_Condition;
 	information = DIA_Addon_Greg_NW_Bigcross_Info;
-	description = "Как дела?";
+	description = "How are things?";
 };
 
 
@@ -786,21 +786,21 @@ func int DIA_Addon_Greg_NW_Bigcross_Condition()
 
 func void DIA_Addon_Greg_NW_Bigcross_Info()
 {
-	AI_Output(other,self,"DIA_Addon_Greg_NW_Bigcross_15_01");	//Как дела?
+	AI_Output(other,self,"DIA_Addon_Greg_NW_Bigcross_15_01");	//How are things?
 	if(Greg_NoHelpInNW > 0)
 	{
-		AI_Output(self,other,"DIA_Addon_Greg_NW_Bigcross_01_00");	//Это же наш господин Ненадежность!
+		AI_Output(self,other,"DIA_Addon_Greg_NW_Bigcross_01_00");	//Look, if it ain't Mr. Unreliable.
 	};
-	AI_Output(self,other,"DIA_Addon_Greg_NW_Bigcross_01_02");	//Так себе. От наемников оказалось мало пользы.
-	AI_Output(self,other,"DIA_Addon_Greg_NW_Bigcross_01_03");	//Я ожидал, что они - храбрые ребята.
-	AI_Output(self,other,"DIA_Addon_Greg_NW_Bigcross_01_04");	//Но на поверку оказалось, что это всего лишь болтливые хвастуны.
+	AI_Output(self,other,"DIA_Addon_Greg_NW_Bigcross_01_02");	//So-so. Those mercenaries aren't much help, really.
+	AI_Output(self,other,"DIA_Addon_Greg_NW_Bigcross_01_03");	//I had expected them to have a little more guts at least.
+	AI_Output(self,other,"DIA_Addon_Greg_NW_Bigcross_01_04");	//But they're just a bunch of braggarts and loudmouths, if you ask me.
 	if((MIS_Addon_Greg_RakeCave == LOG_RUNNING) && (Greg_SuchWeiter == TRUE))
 	{
-		AI_Output(self,other,"DIA_Addon_Greg_NW_Bigcross_01_05");	//Ну что, ты нашел мои вещи?
+		AI_Output(self,other,"DIA_Addon_Greg_NW_Bigcross_01_05");	//So what about those things I buried? Have you found them yet?
 		if((RAKEPLACE[1] == FALSE) || (RAKEPLACE[2] == FALSE) || (RAKEPLACE[3] == FALSE) || (RAKEPLACE[4] == FALSE) || (RAKEPLACE[5] == FALSE))
 		{
-			AI_Output(other,self,"DIA_Addon_Greg_NW_Bigcross_15_06");	//Нет, еще не все.
-			AI_Output(self,other,"DIA_Addon_Greg_NW_Bigcross_01_07");	//Так поторопись! Не так уж это и сложно.
+			AI_Output(other,self,"DIA_Addon_Greg_NW_Bigcross_15_06");	//No, not all of them.
+			AI_Output(self,other,"DIA_Addon_Greg_NW_Bigcross_01_07");	//Then hurry up, will you? It can't be all that difficult.
 		};
 	};
 };
@@ -812,7 +812,7 @@ instance DIA_Addon_Greg_NW_WhatWantFromSLD(C_Info)
 	nr = 5;
 	condition = DIA_Addon_Greg_NW_WhatWantFromSLD_Condition;
 	information = DIA_Addon_Greg_NW_WhatWantFromSLD_Info;
-	description = "Что тебе было нужно от наемников?";
+	description = "What was your business with the mercenaries?";
 };
 
 
@@ -829,15 +829,15 @@ func int DIA_Addon_Greg_NW_WhatWantFromSLD_Condition()
 
 func void DIA_Addon_Greg_NW_WhatWantFromSLD_Info()
 {
-	AI_Output(other,self,"DIA_Addon_Greg_NW_WhatWantFromSLD_15_00");	//Что тебе было нужно от наемников?
+	AI_Output(other,self,"DIA_Addon_Greg_NW_WhatWantFromSLD_15_00");	//What was your business with the mercenaries?
 	if(SC_KnowsGregsSearchsDexter == FALSE)
 	{
 		B_Greg_Search_Dexter();
 	}
 	else
 	{
-		AI_Output(self,other,"DIA_Addon_Greg_NW_WhatWantFromSLD_01_01");	//Я тебе уже говорил. Я ищу человека в красной броне.
-		AI_Output(self,other,"DIA_Addon_Greg_NW_WhatWantFromSLD_01_02");	//Но эти кретины даже не поняли, о ком я говорю.
+		AI_Output(self,other,"DIA_Addon_Greg_NW_WhatWantFromSLD_01_01");	//I already told you. I'm looking for this fellow in red armor.
+		AI_Output(self,other,"DIA_Addon_Greg_NW_WhatWantFromSLD_01_02");	//But the idiots here have no idea what I'm talking about.
 	};
 };
 
@@ -848,7 +848,7 @@ instance DIA_Addon_Greg_NW_DexterFound(C_Info)
 	nr = 5;
 	condition = DIA_Addon_Greg_NW_DexterFound_Condition;
 	information = DIA_Addon_Greg_NW_DexterFound_Info;
-	description = "Я думаю, что тебе нужен человек по имени Декстер.";
+	description = "I take it you're looking for someone named Dexter.";
 };
 
 
@@ -862,24 +862,24 @@ func int DIA_Addon_Greg_NW_DexterFound_Condition()
 
 func void DIA_Addon_Greg_NW_DexterFound_Info()
 {
-	AI_Output(other,self,"DIA_Addon_Greg_NW_DexterFound_15_00");	//Я думаю, что тебе нужен человек по имени Декстер.
+	AI_Output(other,self,"DIA_Addon_Greg_NW_DexterFound_15_00");	//I take it you're looking for someone named Dexter.
 	if(GregLocation == Greg_Dexter)
 	{
 		DIA_Common_01_AreYouTryingToPissMeOff();
 	}
 	else
 	{
-		AI_Output(self,other,"DIA_Addon_Greg_NW_DexterFound_01_01");	//Черт возьми, откуда мне знать его имя?!
+		AI_Output(self,other,"DIA_Addon_Greg_NW_DexterFound_01_01");	//Damnit. How would I know the fellow's name?
 		Info_ClearChoices(DIA_Addon_Greg_NW_DexterFound);
-		Info_AddChoice(DIA_Addon_Greg_NW_DexterFound,"Ну, я просто предположил.",DIA_Addon_Greg_NW_DexterFound_weg);
-		Info_AddChoice(DIA_Addon_Greg_NW_DexterFound,"Давай пойдем вместе.",DIA_Addon_Greg_NW_DexterFound_together);
-		Info_AddChoice(DIA_Addon_Greg_NW_DexterFound,"Думаю, я могу помочь тебе его найти.",DIA_Addon_Greg_NW_DexterFound_wo);
+		Info_AddChoice(DIA_Addon_Greg_NW_DexterFound,"It was just a thought.",DIA_Addon_Greg_NW_DexterFound_weg);
+		Info_AddChoice(DIA_Addon_Greg_NW_DexterFound,"Maybe we should go see him together?",DIA_Addon_Greg_NW_DexterFound_together);
+		Info_AddChoice(DIA_Addon_Greg_NW_DexterFound,"I know where you can find him.",DIA_Addon_Greg_NW_DexterFound_wo);
 	};
 };
 
 func void DIA_Addon_Greg_NW_DexterFound_weg()
 {
-	AI_Output(other,self,"DIA_Addon_Greg_NW_DexterFound_weg_15_00");	//Ну, я просто предположил.
+	AI_Output(other,self,"DIA_Addon_Greg_NW_DexterFound_weg_15_00");	//It was just a thought.
 	Greg_Rejected = TRUE;
 	Info_ClearChoices(DIA_Addon_Greg_NW_DexterFound);
 };
@@ -887,30 +887,30 @@ func void DIA_Addon_Greg_NW_DexterFound_weg()
 func void DIA_Addon_Greg_NW_DexterFound_together()
 {
 	DIA_Common_LetsGoTogether();
-	AI_Output(self,other,"DIA_Addon_Greg_NW_DexterFound_together_01_01");	//Нет, я пойду один. У меня с ним свои личные счеты.
+	AI_Output(self,other,"DIA_Addon_Greg_NW_DexterFound_together_01_01");	//I've still got a bone to pick with him. I can handle that by myself.
 };
 
 func void DIA_Addon_Greg_NW_DexterFound_wo()
 {
 	AI_Output(other,self,"DIA_Addon_Greg_NW_DexterFound_wo_15_00");	//Думаю, я могу помочь тебе его найти.
-	AI_Output(self,other,"DIA_Addon_Greg_NW_DexterFound_wo_01_01");	//Действительно? И где же он сейчас?
+	AI_Output(self,other,"DIA_Addon_Greg_NW_DexterFound_wo_01_01");	//(surprised) Really? TELL ME!
 	if(GregLocation == Greg_Bigcross)
 	{
-		AI_Output(other,self,"DIA_Addon_Greg_NW_DexterFound_wo_15_02");	//Недалеко отсюда.
+		AI_Output(other,self,"DIA_Addon_Greg_NW_DexterFound_wo_15_02");	//Not far from here.
 	}
 	else
 	{
 		AI_Output(other,self,"DIA_Rosi_HILFE_15_02");	//Я отведу тебя на ферму лендлорда.
-		AI_Output(self,other,"DIA_Addon_Greg_NW_PERM_01_01");	//Послушай, сынок. У меня есть неотложные дела.
+		AI_Output(self,other,"DIA_Addon_Greg_NW_PERM_01_01");	//arrogantly) Listen, kid. I've got important things to do right now.
 	};
-	AI_Output(other,self,"DIA_Addon_Greg_NW_DexterFound_wo_15_03");	//Похоже, он стал главарем шайки бандитов.
-	AI_Output(self,other,"DIA_Addon_Greg_NW_DexterFound_wo_01_04");	//Ха! Да, похоже, это он.
+	AI_Output(other,self,"DIA_Addon_Greg_NW_DexterFound_wo_15_03");	//He seems to be the leader of an evil gang of bandits.
+	AI_Output(self,other,"DIA_Addon_Greg_NW_DexterFound_wo_01_04");	//(sneering) HAH. Yep. That's him.
 	if(GregLocation == Greg_Bigcross)
 	{
-		AI_Output(self,other,"DIA_Addon_Greg_NW_DexterFound_wo_01_05");	//Я знал, что этот трус прячется где-то здесь.
+		AI_Output(self,other,"DIA_Addon_Greg_NW_DexterFound_wo_01_05");	//I knew the old landlubber had holed up here somewhere.
 	};
-	AI_Output(self,other,"DIA_Addon_Greg_NW_DexterFound_wo_01_06");	//Теперь все, что мне осталось сделать - обыскать все убежища и тайные укрытия в округе.
-	AI_Output(self,other,"DIA_Addon_Greg_NW_DexterFound_wo_01_07");	//Я найду этого ублюдка, и твоя помощь мне не нужна.
+	AI_Output(self,other,"DIA_Addon_Greg_NW_DexterFound_wo_01_06");	//Now all I need to do is scour all the hideouts and ratholes around here.
+	AI_Output(self,other,"DIA_Addon_Greg_NW_DexterFound_wo_01_07");	//I'll find that bastard - don't need your help for that.
 	Info_ClearChoices(DIA_Addon_Greg_NW_DexterFound);
 	B_GivePlayerXP(XP_Ambient);
 };
@@ -942,9 +942,9 @@ func int DIA_Addon_Greg_NW_CaughtDexter_Condition()
 
 func void DIA_Addon_Greg_NW_CaughtDexter_Info()
 {
-	AI_Output(self,other,"DIA_Addon_Greg_NW_CaughtDexter_01_00");	//(громко) Ну и где эта свинья?
-	AI_Output(other,self,"DIA_Addon_Greg_NW_CaughtDexter_15_01");	//Кто, главарь? Прямо здесь.
-	AI_Output(self,other,"DIA_Addon_Greg_NW_CaughtDexter_01_02");	//Тогда прочь с моей дороги!
+	AI_Output(self,other,"DIA_Addon_Greg_NW_CaughtDexter_01_00");	//(loudly) Where is that swine?
+	AI_Output(other,self,"DIA_Addon_Greg_NW_CaughtDexter_15_01");	//Who? The captain? He's right here.
+	AI_Output(self,other,"DIA_Addon_Greg_NW_CaughtDexter_01_02");	//(loudly) Then get out of my way.
 	Greg_TalkedToInDexterCamp = TRUE;
 	AI_StopProcessInfos(self);
 	Npc_ExchangeRoutine(self,"DEXTERHOUSERUN");
@@ -977,9 +977,9 @@ func int DIA_Addon_Greg_NW_WodennNu_Condition()
 
 func void DIA_Addon_Greg_NW_WodennNu_Info()
 {
-	AI_Output(self,other,"DIA_Addon_Greg_NW_WodennNu_01_00");	//И куда же он делся?
-	AI_Output(other,self,"DIA_Addon_Greg_NW_WodennNu_15_01");	//Был здесь.
-	AI_Output(self,other,"DIA_Addon_Greg_NW_WodennNu_01_02");	//Ну так пойди и отыщи его!
+	AI_Output(self,other,"DIA_Addon_Greg_NW_WodennNu_01_00");	//(angrily) Now where did he go?
+	AI_Output(other,self,"DIA_Addon_Greg_NW_WodennNu_15_01");	//He was here.
+	AI_Output(self,other,"DIA_Addon_Greg_NW_WodennNu_01_02");	//(commanding) Well, go and find him then!
 	Greg_TalkedToInDexterCamp = TRUE;
 	AI_StopProcessInfos(self);
 	Npc_ExchangeRoutine(self,"DEXTERHOUSEWALK");
@@ -1009,9 +1009,9 @@ func int DIA_Addon_Greg_NW_CaughtDexter2_Condition()
 
 func void DIA_Addon_Greg_NW_CaughtDexter2_Info()
 {
-	AI_Output(self,other,"DIA_Addon_Greg_NW_CaughtDexter2_01_00");	//Ага. Значит, Декстер свое получил?
-	AI_Output(other,self,"DIA_Addon_Greg_NW_CaughtDexter2_15_01");	//Похоже, он мертв.
-	AI_Output(self,other,"DIA_Addon_Greg_NW_CaughtDexter2_01_02");	//Не могу сказать, что мне его жалко. Проверь, что у него было с собой.
+	AI_Output(self,other,"DIA_Addon_Greg_NW_CaughtDexter2_01_00");	//Ah. Dexter has bought it, right?
+	AI_Output(other,self,"DIA_Addon_Greg_NW_CaughtDexter2_15_01");	//Looks like he's dead.
+	AI_Output(self,other,"DIA_Addon_Greg_NW_CaughtDexter2_01_02");	//None too soon, either. Go check out what he's got on him.
 	if(!Npc_KnowsInfo(other,DIA_Addon_Greg_NW_WodennNu))
 	{
 		Npc_ExchangeRoutine(self,"DEXTERHOUSEWALK");
@@ -1025,16 +1025,16 @@ func void B_GregTalksAboutPortal()
 {
 	if(Greg_KnowsPortal == FALSE)
 	{
-		AI_Output(self,other,"DIA_Addon_Greg_NW_RavensLetter_01_04");	//Скажи, ты, случайно, не знаешь, как попасть за горный хребет на северо-востоке Хориниса?
+		AI_Output(self,other,"DIA_Addon_Greg_NW_RavensLetter_01_04");	//You wouldn't happen to know how to cross those mountains in the north-east of Khorinis?
 		if(SC_KnowsPortal == TRUE)
 		{
-			AI_Output(other,self,"DIA_Addon_Greg_NW_RavensLetter_15_05");	//Возможно, через портал, который обнаружили маги Воды.
-			AI_Output(self,other,"DIA_Addon_Greg_NW_RavensLetter_01_06");	//Что это за бред?
-			AI_Output(self,other,"DIA_Addon_Greg_NW_RavensLetter_01_07");	//Маги Воды... А мысли получше у тебя есть?
+			AI_Output(other,self,"DIA_Addon_Greg_NW_RavensLetter_15_05");	//Maybe through an underground tunnel. The Water Mages are currently studying a portal which leads to the mountains in the north-east.
+			AI_Output(self,other,"DIA_Addon_Greg_NW_RavensLetter_01_06");	//(angrily) What's this nonsense?
+			AI_Output(self,other,"DIA_Addon_Greg_NW_RavensLetter_01_07");	//(mockingly) Bah. Water Mages. Can't you come up with something better?
 		};
-		AI_Output(other,self,"DIA_Addon_Greg_NW_RavensLetter_15_08");	//Нет.
-		AI_Output(self,other,"DIA_Addon_Greg_NW_RavensLetter_01_09");	//(вздыхает) Значит, я здесь застрял.
-		AI_Output(self,other,"DIA_Addon_Greg_NW_RavensLetter_01_10");	//На Декстера у меня была последняя надежда.
+		AI_Output(other,self,"DIA_Addon_Greg_NW_RavensLetter_15_08");	//No.
+		AI_Output(self,other,"DIA_Addon_Greg_NW_RavensLetter_01_09");	//(with a resigned sigh) So I'm stranded here.
+		AI_Output(self,other,"DIA_Addon_Greg_NW_RavensLetter_01_10");	//Dexter was my last hope.
 		Greg_KnowsPortal = TRUE;
 	};
 };
@@ -1046,7 +1046,7 @@ instance DIA_Addon_Greg_NW_RavensLetter(C_Info)
 	nr = 5;
 	condition = DIA_Addon_Greg_NW_RavensLetter_Condition;
 	information = DIA_Addon_Greg_NW_RavensLetter_Info;
-	description = "Я нашел только это письмо.";
+	description = "Dexter carried nothing but this letter.";
 };
 
 
@@ -1063,12 +1063,12 @@ func int DIA_Addon_Greg_NW_RavensLetter_Condition()
 
 func void DIA_Addon_Greg_NW_RavensLetter_Info()
 {
-	AI_Output(other,self,"DIA_Addon_Greg_NW_RavensLetter_15_00");	//Я нашел только это письмо.
-	AI_Output(self,other,"DIA_Addon_Greg_NW_RavensLetter_01_01");	//Покажи.
+	AI_Output(other,self,"DIA_Addon_Greg_NW_RavensLetter_15_00");	//Dexter carried nothing but this letter.
+	AI_Output(self,other,"DIA_Addon_Greg_NW_RavensLetter_01_01");	//Show me that thing.
 	AI_PrintScreen("Приказы отдано",-1,YPOS_ItemGiven,FONT_ScreenSmall,2);
 	B_ReadFakeItem(self,other,FakeScroll,1);
-	AI_Output(self,other,"DIA_Addon_Greg_NW_RavensLetter_01_02");	//Черт возьми! Это мне совсем не поможет.
-	AI_Output(self,other,"DIA_Addon_Greg_NW_RavensLetter_01_03");	//Нельзя было его просто так убивать.
+	AI_Output(self,other,"DIA_Addon_Greg_NW_RavensLetter_01_02");	//Aw, damnit. That doesn't help me at all.
+	AI_Output(self,other,"DIA_Addon_Greg_NW_RavensLetter_01_03");	//We shouldn't have just let him croak like that.
 	B_GregTalksAboutPortal();
 	AI_PrintScreen("Приказы получено",-1,YPOS_ItemTaken,FONT_ScreenSmall,2);
 };
@@ -1080,7 +1080,7 @@ instance DIA_Addon_Greg_NW_WasWillstDu(C_Info)
 	nr = 5;
 	condition = DIA_Addon_Greg_NW_WasWillstDu_Condition;
 	information = DIA_Addon_Greg_NW_WasWillstDu_Info;
-	description = "А что тебе было нужно от Декстера?";
+	description = "What did you want from Dexter?";
 };
 
 
@@ -1101,9 +1101,9 @@ func int DIA_Addon_Greg_NW_WasWillstDu_Condition()
 
 func void DIA_Addon_Greg_NW_WasWillstDu_Info()
 {
-	AI_Output(other,self,"DIA_Addon_Greg_NW_WasWillstDu_15_00");	//А что тебе было нужно от Декстера?
-	AI_Output(self,other,"DIA_Addon_Greg_NW_WasWillstDu_01_01");	//Я приплыл сюда из-за северо-восточных гор. И я хочу туда вернуться.
-	AI_Output(self,other,"DIA_Addon_Greg_NW_WasWillstDu_01_02");	//Я надеялся, что этот ублюдок расскажет мне, как добраться туда без корабля.
+	AI_Output(other,self,"DIA_Addon_Greg_NW_WasWillstDu_15_00");	//What did you want from Dexter?
+	AI_Output(self,other,"DIA_Addon_Greg_NW_WasWillstDu_01_01");	//I've come from beyond the mountains in the north-east of this island. And I want to go back.
+	AI_Output(self,other,"DIA_Addon_Greg_NW_WasWillstDu_01_02");	//I had hoped that the bastard would know how to get there without a ship.
 	B_GregTalksAboutPortal();
 	Npc_ExchangeRoutine(self,"DEXTERTHRONE");
 };
@@ -1114,7 +1114,7 @@ instance DIA_Addon_Greg_NW_Loc(C_Info)
 	nr = 5;
 	condition = DIA_Addon_Greg_NW_Loc_Condition;
 	information = DIA_Addon_Greg_NW_Loc_Info;
-	description = "А что находится за этими горами?";
+	description = "What is there beyond those mountains?";
 };
 
 
@@ -1128,9 +1128,9 @@ func int DIA_Addon_Greg_NW_Loc_Condition()
 
 func void DIA_Addon_Greg_NW_Loc_Info()
 {
-	AI_Output(other,self,"DIA_Addon_Greg_NW_WasWillstDu_da_15_00");	//А что находится за этими горами?
-	AI_Output(self,other,"DIA_Addon_Greg_NW_WasWillstDu_da_01_01");	//Э-э, тебе даже не стоит пытаться туда попасть.
-	AI_Output(self,other,"DIA_Addon_Greg_NW_WasWillstDu_da_01_02");	//Земли там суровые. Такому человеку, как ты, долго там не протянуть.
+	AI_Output(other,self,"DIA_Addon_Greg_NW_WasWillstDu_da_15_00");	//What is there beyond those mountains?
+	AI_Output(self,other,"DIA_Addon_Greg_NW_WasWillstDu_da_01_01");	//You had better not try to go there.
+	AI_Output(self,other,"DIA_Addon_Greg_NW_WasWillstDu_da_01_02");	//Those are rough lands. A wimp like you wouldn't last long.
 };
 
 instance DIA_Addon_Greg_NW_Skip(C_Info)
@@ -1139,7 +1139,7 @@ instance DIA_Addon_Greg_NW_Skip(C_Info)
 	nr = 6;
 	condition = DIA_Addon_Greg_NW_Skip_Condition;
 	information = DIA_Addon_Greg_NW_Skip_Info;
-	description = "Недалеко от города я встретил пирата по имени Скип.";
+	description = "I saw a pirate named Skip near the port.";
 };
 
 
@@ -1153,31 +1153,31 @@ func int DIA_Addon_Greg_NW_Skip_Condition()
 
 func void DIA_Addon_Greg_NW_Skip_Info()
 {
-	AI_Output(other,self,"DIA_Addon_Greg_NW_WasWillstDu_Skip_15_00");	//Недалеко от города я встретил пирата по имени Скип.
-	AI_Output(self,other,"DIA_Addon_Greg_NW_WasWillstDu_Skip_01_01");	//А, этот идиот. Я ждал его три дня, почему он не появился раньше?
-	AI_Output(self,other,"DIA_Addon_Greg_NW_WasWillstDu_Skip_01_02");	//Ничего, я ему еще покажу, что к чему.
+	AI_Output(other,self,"DIA_Addon_Greg_NW_WasWillstDu_Skip_15_00");	//I saw a pirate named Skip near the port.
+	AI_Output(self,other,"DIA_Addon_Greg_NW_WasWillstDu_Skip_01_01");	//That moron. I waited there for 3 days. So why's he coming so late?
+	AI_Output(self,other,"DIA_Addon_Greg_NW_WasWillstDu_Skip_01_02");	//Once I get my strength back, I'll give him what for.
 	SC_KnowsConnectionSkipGreg = TRUE;
 	B_GivePlayerXP(XP_Ambient);
 };
 
 func void B_GiveGregsItems()
 {
-	AI_Output(other,self,"DIA_Addon_Greg_NW_FoundTreasure_ja_15_00");	//Вот твои вещи.
+	AI_Output(other,self,"DIA_Addon_Greg_NW_FoundTreasure_ja_15_00");	//Here's your stuff.
 	if(B_GiveInvItems(other,self,ItSe_GoldPocket100,1))
 	{
-		AI_Output(other,self,"DIA_Addon_Greg_NW_FoundTreasure_ja_15_01");	//Кошелек со ста золотыми.
+		AI_Output(other,self,"DIA_Addon_Greg_NW_FoundTreasure_ja_15_01");	//A bag with 100 gold coins.
 	}
 	else if(B_GiveInvItems(other,self,ItMi_Gold,100))
 	{
-		AI_Output(other,self,"DIA_Addon_Greg_NW_FoundTreasure_ja_15_02");	//100 золотых.
+		AI_Output(other,self,"DIA_Addon_Greg_NW_FoundTreasure_ja_15_02");	//100 gold coins.
 	};
 	B_GiveInvItems(other,self,ItMi_GoldChalice,1);
-	AI_Output(other,self,"DIA_Addon_Greg_NW_FoundTreasure_ja_15_03");	//Золотая чаша.
+	AI_Output(other,self,"DIA_Addon_Greg_NW_FoundTreasure_ja_15_03");	//A golden chalice.
 	B_GiveInvItems(other,self,ItMi_GregsSilverPlate,1);
-	AI_Output(other,self,"DIA_Addon_Greg_NW_FoundTreasure_ja_15_04");	//Серебряное блюдо.
+	AI_Output(other,self,"DIA_Addon_Greg_NW_FoundTreasure_ja_15_04");	//A silver dish.
 	B_GiveInvItems(other,self,ItAm_Addon_Greg,1);
-	AI_Output(other,self,"DIA_Addon_Greg_NW_FoundTreasure_ja_15_05");	//И амулет.
-	AI_Output(self,other,"DIA_Addon_Greg_NW_FoundTreasure_ja_01_06");	//Очень хорошо. Вижу, тебе хватило ума не присваивать себе мои вещи.
+	AI_Output(other,self,"DIA_Addon_Greg_NW_FoundTreasure_ja_15_05");	//And an amulet.
+	AI_Output(self,other,"DIA_Addon_Greg_NW_FoundTreasure_ja_01_06");	//Very good. You're lucky that you weren't dumb enough to simply take the stuff and run.
 	MIS_Addon_Greg_RakeCave = LOG_SUCCESS;
 };
 
@@ -1189,7 +1189,7 @@ instance DIA_Addon_Greg_NW_FoundTreasure(C_Info)
 	condition = DIA_Addon_Greg_NW_FoundTreasure_Condition;
 	information = DIA_Addon_Greg_NW_FoundTreasure_Info;
 	permanent = TRUE;
-	description = "Я нашел все закопанные вещи.";
+	description = "I found your buried things.";
 };
 
 
@@ -1203,20 +1203,20 @@ func int DIA_Addon_Greg_NW_FoundTreasure_Condition()
 
 func void DIA_Addon_Greg_NW_FoundTreasure_Info()
 {
-	AI_Output(other,self,"DIA_Addon_Greg_NW_FoundTreasure_15_00");	//Я нашел все закопанные вещи.
-	AI_Output(self,other,"DIA_Addon_Greg_NW_FoundTreasure_01_01");	//Тогда у тебя должно быть около ста золотых, золотая чаша, серебряное блюдо и амулет. Давай их сюда!
+	AI_Output(other,self,"DIA_Addon_Greg_NW_FoundTreasure_15_00");	//I found your buried things.
+	AI_Output(self,other,"DIA_Addon_Greg_NW_FoundTreasure_01_01");	//Then you should be carrying about 100 gold coins, a golden chalice, a silver dish and an amulet, and they're all mine. Give them here.
 	Info_ClearChoices(DIA_Addon_Greg_NW_FoundTreasure);
-	Info_AddChoice(DIA_Addon_Greg_NW_FoundTreasure,"У меня с собой их нет.",DIA_Addon_Greg_NW_FoundTreasure_not);
+	Info_AddChoice(DIA_Addon_Greg_NW_FoundTreasure,"I don't happen to have it on me.",DIA_Addon_Greg_NW_FoundTreasure_not);
 	if(C_SCHasGregsItems())
 	{
-		Info_AddChoice(DIA_Addon_Greg_NW_FoundTreasure,"Вот твои вещи.",DIA_Addon_Greg_NW_FoundTreasure_ja);
+		Info_AddChoice(DIA_Addon_Greg_NW_FoundTreasure,"Here's your stuff.",DIA_Addon_Greg_NW_FoundTreasure_ja);
 	};
 };
 
 func void DIA_Addon_Greg_NW_FoundTreasure_ja()
 {
 	B_GiveGregsItems();
-	AI_Output(self,other,"DIA_Addon_Greg_NW_FoundTreasure_ja_01_07");	//Вот твоя доля.
+	AI_Output(self,other,"DIA_Addon_Greg_NW_FoundTreasure_ja_01_07");	//Here's your stuff.
 	B_GiveInvItems(self,other,ItMi_Gold,30);
 	B_GivePlayerXP(XP_Addon_Greg_RakeCave);
 	Info_ClearChoices(DIA_Addon_Greg_NW_FoundTreasure);
@@ -1224,8 +1224,8 @@ func void DIA_Addon_Greg_NW_FoundTreasure_ja()
 
 func void DIA_Addon_Greg_NW_FoundTreasure_not()
 {
-	AI_Output(other,self,"DIA_Addon_Greg_NW_FoundTreasure_not_15_00");	//У меня с собой их нет.
-	AI_Output(self,other,"DIA_Addon_Greg_NW_FoundTreasure_not_01_01");	//Тогда поторопись и принеси их мне, пока я не рассердился.
+	AI_Output(other,self,"DIA_Addon_Greg_NW_FoundTreasure_not_15_00");	//I don't happen to have it on me.
+	AI_Output(self,other,"DIA_Addon_Greg_NW_FoundTreasure_not_01_01");	//Then get me those things before I get mad.
 	AI_StopProcessInfos(self);
 };
 

@@ -1,7 +1,7 @@
 
 instance SH(Npc_Default)
 {
-	name[0] = "Помощник по сюжету";
+	name[0] = "Story Helper";
 	guild = GIL_NONE;
 	id = 9999;
 	voice = 15;
@@ -326,7 +326,7 @@ instance StoryHelper_PatchSettings(C_Info)
 	condition = StoryHelper_PatchSettings_Condition;
 	information = StoryHelper_PatchSettings_Info;
 	permanent = TRUE;
-	description = "Настройки неофициального обновления";
+	description = "(Script-Patch settings)";
 };
 
 

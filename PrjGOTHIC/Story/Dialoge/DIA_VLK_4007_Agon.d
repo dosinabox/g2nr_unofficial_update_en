@@ -31,7 +31,7 @@ func int DIA_Agon_VLK_BackToCity_Condition()
 
 func void DIA_Agon_VLK_BackToCity_Info()
 {
-	AI_Output(self,other,"DIA_Agon_YouAndBabo_InnosWay_07_01");	//Моя семья всегда пользовалась благосклонностью Инноса, и ничто не изменит это.
+	AI_Output(self,other,"DIA_Agon_YouAndBabo_InnosWay_07_01");	//My family has always stood highly in Innos' favor and nothing about that is going to change.
 	AI_StopProcessInfos(self);
 };
 

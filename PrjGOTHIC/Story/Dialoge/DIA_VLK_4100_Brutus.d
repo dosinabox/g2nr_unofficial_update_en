@@ -44,16 +44,16 @@ func void DIA_Brutus_AFTER_FIGHT_Info()
 {
 	if(self.aivar[AIV_LastFightAgainstPlayer] == FIGHT_LOST)
 	{
-		AI_Output(other,self,"DIA_Brutus_AFTER_FIGHT_15_00");	//У тебя еще все зубы на месте?
-		AI_Output(self,other,"DIA_Brutus_AFTER_FIGHT_06_01");	//Да, я знаю, ты крутой! Я не хотел бы сразиться с тобой в бою.
+		AI_Output(other,self,"DIA_Brutus_AFTER_FIGHT_15_00");	//So, still got all your teeth?
+		AI_Output(self,other,"DIA_Brutus_AFTER_FIGHT_06_01");	//Man, you're a tough one! I wouldn't want to face you in battle.
 	}
 	else if(self.aivar[AIV_LastFightAgainstPlayer] == FIGHT_WON)
 	{
-		AI_Output(other,self,"DIA_Brutus_AFTER_FIGHT_15_02");	//Мне кажется, ты мне все ребра переломал.
-		AI_Output(self,other,"DIA_Brutus_AFTER_FIGHT_06_03");	//А я даже не бил тебя в полную силу. Ладно, забудь, мне нравятся парни, способные выдержать несколько моих ударов подряд.
+		AI_Output(other,self,"DIA_Brutus_AFTER_FIGHT_15_02");	//I think you broke every single one of my ribs.
+		AI_Output(self,other,"DIA_Brutus_AFTER_FIGHT_06_03");	//And I didn't even hit you all that hard. Oh well, never mind, I like a guy who can take a few blows in stride.
 		if(Brutus_einmalig == FALSE)
 		{
-			AI_Output(self,other,"DIA_Brutus_AFTER_FIGHT_06_04");	//Вот это зелье поможет тебе встать на ноги. Также оно сотворит чудеса с твоими внутренностями!
+			AI_Output(self,other,"DIA_Brutus_AFTER_FIGHT_06_04");	//This here potion will help you get back on your feet. It also works wonders for your bowels!
 			CreateInvItems(self,ItPo_Health_01,1);
 			B_GiveInvItems(self,other,ItPo_Health_01,1);
 			Brutus_einmalig = TRUE;
@@ -61,7 +61,7 @@ func void DIA_Brutus_AFTER_FIGHT_Info()
 	}
 	else
 	{
-		AI_Output(self,other,"DIA_Brutus_AFTER_FIGHT_06_05");	//Я ничего не имею против хорошей драки. Но когда я начинаю драку, я же ее и заканчиваю.
+		AI_Output(self,other,"DIA_Brutus_AFTER_FIGHT_06_05");	//I have nothing against a good fight. But when I start a fight, I end it, too.
 	};
 	self.aivar[AIV_LastFightComment] = TRUE;
 };
@@ -73,7 +73,7 @@ instance DIA_Brutus_PRISONER(C_Info)
 	nr = 2;
 	condition = DIA_Brutus_PRISONER_Condition;
 	information = DIA_Brutus_PRISONER_Info;
-	description = "Чем ты занимаешься здесь?";
+	description = "What's your job here?";
 };
 
 
@@ -87,15 +87,15 @@ func int DIA_Brutus_PRISONER_Condition()
 
 func void DIA_Brutus_PRISONER_Info()
 {
-	AI_Output(other,self,"DIA_Brutus_PRISONER_15_00");	//Чем ты занимаешься здесь?
-	AI_Output(self,other,"DIA_Brutus_PRISONER_06_01");	//Чем занимаюсь? Я тренирую парней. Я учу их, как накачать стальные мускулы.
-	AI_Output(self,other,"DIA_Brutus_PRISONER_06_02");	//Также я присматриваю за заключенными. Я для них как отец родной, черт меня побери.
-	AI_Output(self,other,"DIA_Brutus_PRISONER_06_03");	//Но моя настоящая работа - заставлять их говорить. И поверь мне, я знаю способы разговорить кого угодно.
-	AI_Output(other,self,"DIA_Brutus_PRISONER_15_04");	//Звучит ужасно мило...
-	AI_Output(self,other,"DIA_Brutus_PRISONER_06_05");	//Но этим блохастым болванам, что сейчас сидят за решеткой, все равно особенно нечего сказать.
+	AI_Output(other,self,"DIA_Brutus_PRISONER_15_00");	//What's your task here?
+	AI_Output(self,other,"DIA_Brutus_PRISONER_06_01");	//My job? I'm training the lads. I teach them how to get muscles of steel.
+	AI_Output(self,other,"DIA_Brutus_PRISONER_06_02");	//I also take care of the prisoners. I'm like a damn father to those bastards.
+	AI_Output(self,other,"DIA_Brutus_PRISONER_06_03");	//But my real art is to get them to talk. And believe me - I have ways to make anyone talk.
+	AI_Output(other,self,"DIA_Brutus_PRISONER_15_04");	//Sounds awfully nice ...
+	AI_Output(self,other,"DIA_Brutus_PRISONER_06_05");	//But those flea-infested blockheads we have currently locked up don't have much to say anyway.
 	if((MIS_RescueGorn != LOG_SUCCESS) && (Kapitel < 3))
 	{
-		AI_Output(self,other,"DIA_Brutus_PRISONER_06_06");	//А к этому Горну меня не подпускают.
+		AI_Output(self,other,"DIA_Brutus_PRISONER_06_06");	//And they won't let me deal with that Gorn.
 		KnowsAboutGorn = TRUE;
 	};
 };
@@ -108,7 +108,7 @@ instance DIA_Brutus_PERM(C_Info)
 	condition = DIA_Brutus_PERM_Condition;
 	information = DIA_Brutus_PERM_Info;
 	permanent = TRUE;
-	description = "Есть что-нибудь новенькое?";
+	description = "Any news?";
 };
 
 
@@ -122,8 +122,8 @@ func int DIA_Brutus_PERM_Condition()
 
 func void DIA_Brutus_PERM_Info()
 {
-	AI_Output(other,self,"DIA_Brutus_PERM_15_00");	//Есть что-нибудь новенькое?
-	AI_Output(self,other,"DIA_Brutus_PERM_06_01");	//Все спокойно. Новых заключенных нет - нет никого, кому нужно было бы помочь подобрать правильные слова. Очень жаль.
+	AI_Output(other,self,"DIA_Brutus_PERM_15_00");	//Anything new?
+	AI_Output(self,other,"DIA_Brutus_PERM_06_01");	//Everything seems quiet. No new prisoners - nobody who needs help finding the right words - too bad.
 	B_NpcClearObsessionByDMT(self);
 };
 
@@ -134,7 +134,7 @@ instance DIA_Brutus_Kasse(C_Info)
 	nr = 2;
 	condition = DIA_Brutus_Kasse_Condition;
 	information = DIA_Brutus_Kasse_Info;
-	description = "Ты не мог бы потренировать меня?";
+	description = "Could you train me?";
 };
 
 
@@ -148,16 +148,16 @@ func int DIA_Brutus_Kasse_Condition()
 
 func void DIA_Brutus_Kasse_Info()
 {
-	AI_Output(other,self,"DIA_Brutus_Kasse_15_00");	//Ты не мог бы потренировать меня?
-	AI_Output(self,other,"DIA_Brutus_Kasse_06_01");	//Конечно. Я могу помочь тебе стать сильнее, но это будет не бесплатно.
-	AI_Output(other,self,"DIA_Brutus_Kasse_15_02");	//Сколько ты хочешь?
-	AI_Output(self,other,"DIA_Brutus_Kasse_06_03");	//Хммм... ты ведь бегаешь вокруг замка, да? Вот что я предлагаю...
-	AI_Output(self,other,"DIA_Brutus_Kasse_06_04");	//Мой помощник, Ден, слинял во время последней атаки орков. Вот подлец!
-	AI_Output(self,other,"DIA_Brutus_Kasse_06_05");	//Но он улизнул не с пустыми руками. Он забрал с собой содержимое нашей кассы.
-	AI_Output(other,self,"DIA_Brutus_Kasse_15_06");	//Что еще за кассы?
-	AI_Output(self,other,"DIA_Brutus_Kasse_06_07");	//Ну, у нас был сундучок, где мы держали вещи, которые мы... э-э... собрали за все это время.
-	AI_Output(self,other,"DIA_Brutus_Kasse_06_08");	//Это была приличная сумма. В сундуке было 200 золотых монет, а также ценные ювелирные изделия.
-	AI_Output(self,other,"DIA_Brutus_Kasse_06_09");	//Если ты вернешь мне это золото, драгоценности можешь оставить себе. И тогда я буду готов обучить тебя.
+	AI_Output(other,self,"DIA_Brutus_Kasse_15_00");	//Could you train me?
+	AI_Output(self,other,"DIA_Brutus_Kasse_06_01");	//Sure I can help you become stronger, but I don't give away anything for free.
+	AI_Output(other,self,"DIA_Brutus_Kasse_15_02");	//How much do you want?
+	AI_Output(self,other,"DIA_Brutus_Kasse_06_03");	//Hmm ... you run around outside of the castle, don't you? Here's what I suggest.
+	AI_Output(self,other,"DIA_Brutus_Kasse_06_04");	//My assistant, Den, made himself scarce during the last attack. What a quitter.
+	AI_Output(self,other,"DIA_Brutus_Kasse_06_05");	//But he didn't run for it empty-handed. He took the contents of our cash-box with him.
+	AI_Output(other,self,"DIA_Brutus_Kasse_15_06");	//What cash-box?
+	AI_Output(self,other,"DIA_Brutus_Kasse_06_07");	//We have this chest where we keep the stuff that we have ... er ... collected over the course of time.
+	AI_Output(self,other,"DIA_Brutus_Kasse_06_08");	//And that was a tidy sum. The chest contained 200 gold pieces, along with some precious jewelry.
+	AI_Output(self,other,"DIA_Brutus_Kasse_06_09");	//If you bring me back the gold, you can keep the jewels, and I'll train you.
 	Log_CreateTopic(TOPIC_BrutusKasse,LOG_MISSION);
 	Log_SetTopicStatus(TOPIC_BrutusKasse,LOG_RUNNING);
 	B_LogEntry(TOPIC_BrutusKasse,"Партнер Брутуса Ден скрылся с 200 золотыми монетами и кое-какими драгоценностями. Если я верну ему 200 золотых монет, он поможет мне стать сильнее.");
@@ -170,7 +170,7 @@ instance DIA_Brutus_Den(C_Info)
 	nr = 2;
 	condition = DIA_Brutus_Den_Condition;
 	information = DIA_Brutus_Den_Info;
-	description = "Ты знаешь, куда направился этот Ден?";
+	description = "Do you know where Den was headed?";
 };
 
 
@@ -187,10 +187,10 @@ func int DIA_Brutus_Den_Condition()
 
 func void DIA_Brutus_Den_Info()
 {
-	AI_Output(other,self,"DIA_Brutus_Den_15_00");	//Ты знаешь, куда направился этот Ден?
-	AI_Output(self,other,"DIA_Brutus_Den_06_01");	//Как можно дальше отсюда, как я понимаю. Я думаю, он мог попытаться пробраться через Проход.
-	AI_Output(other,self,"DIA_Brutus_Den_15_02");	//Спасибо. Исчерпывающая информация.
-	AI_Output(self,other,"DIA_Brutus_Den_06_03");	//А что я еще могу сказать? Я понятия не имею, куда он направился.
+	AI_Output(other,self,"DIA_Brutus_Den_15_00");	//Do you know where Den was headed?
+	AI_Output(self,other,"DIA_Brutus_Den_06_01");	//As far away from here as possible. I guess he may have tried to get through to the pass.
+	AI_Output(other,self,"DIA_Brutus_Den_15_02");	//Thanks, that's very helpful.
+	AI_Output(self,other,"DIA_Brutus_Den_06_03");	//Well, what can I say? I have no idea where he went.
 	B_LogEntry(TOPIC_BrutusKasse,"Ден мог попытаться пробраться через Проход.");
 };
 
@@ -202,7 +202,7 @@ instance DIA_Brutus_Gold(C_Info)
 	condition = DIA_Brutus_Gold_Condition;
 	information = DIA_Brutus_Gold_Info;
 	permanent = TRUE;
-	description = "У меня есть кое-что для тебя. (вернуть 200 золотых)";
+	description = "I've got something for you (give 200 gold).";
 };
 
 
@@ -216,18 +216,18 @@ func int DIA_Brutus_Gold_Condition()
 
 func void DIA_Brutus_Gold_Info()
 {
-	AI_Output(other,self,"DIA_Brutus_Gold_15_00");	//У меня есть кое-что для тебя.
+	AI_Output(other,self,"DIA_Brutus_Gold_15_00");	//I've got something for you.
 	if(B_GiveInvItems(other,self,ItMi_Gold,200))
 	{
-		AI_Output(self,other,"DIA_Brutus_Gold_06_01");	//Превосходно. Теперь я могу потренировать тебя, если хочешь.
+		AI_Output(self,other,"DIA_Brutus_Gold_06_01");	//Excellent. I can train you if you like.
 		Brutus_TeachSTR = TRUE;
 		Log_CreateTopic(TOPIC_Teacher_OC,LOG_NOTE);
-		B_LogEntry(TOPIC_Teacher_OC,"Брутус может помочь мне стать сильнее.");
+		B_LogEntry(TOPIC_Teacher_OC,"Brutus can help me to become stronger.");
 		B_GivePlayerXP(XP_Ambient);
 	}
 	else
 	{
-		AI_Output(self,other,"DIA_Brutus_Gold_06_02");	//Послушай, просто принеси мне 200 монет. Меня не интересует, где ты возьмешь их, только бы это было золото.
+		AI_Output(self,other,"DIA_Brutus_Gold_06_02");	//Listen, just bring me 200 gold pieces. I don't care where you get them - just as long as it's gold.
 	};
 };
 
@@ -247,7 +247,7 @@ instance DIA_Brutus_Teach(C_Info)
 	condition = DIA_Brutus_Teach_Condition;
 	information = DIA_Brutus_Teach_Info;
 	permanent = TRUE;
-	description = "Я хочу стать сильнее.";
+	description = "I want to become stronger.";
 };
 
 
@@ -261,7 +261,7 @@ func int DIA_Brutus_Teach_Condition()
 
 func void DIA_Brutus_Teach_Info()
 {
-	AI_Output(other,self,"DIA_Brutus_Teach_15_00");	//Я хочу стать сильнее.
+	AI_Output(other,self,"DIA_Brutus_Teach_15_00");	//I want to become stronger.
 	B_BuildLearnDialog_Brutus();
 };
 
@@ -293,7 +293,7 @@ instance DIA_Brutus_DUSCHONWIEDER(C_Info)
 	condition = DIA_Brutus_DUSCHONWIEDER_Condition;
 	information = DIA_Brutus_DUSCHONWIEDER_Info;
 	permanent = TRUE;
-	description = "Пытал кого-нибудь сегодня?";
+	description = "Tortured anyone today?";
 };
 
 
@@ -307,8 +307,8 @@ func int DIA_Brutus_DUSCHONWIEDER_Condition()
 
 func void DIA_Brutus_DUSCHONWIEDER_Info()
 {
-	AI_Output(other,self,"DIA_Brutus_DUSCHONWIEDER_15_00");	//Пытал кого-нибудь сегодня?
-	AI_Output(self,other,"DIA_Brutus_DUSCHONWIEDER_06_01");	//Ты не видишь, я занят?! Заходи попозже.
+	AI_Output(other,self,"DIA_Brutus_DUSCHONWIEDER_15_00");	//Tortured anyone today?
+	AI_Output(self,other,"DIA_Brutus_DUSCHONWIEDER_06_01");	//Can't you see I'm busy? Come back later.
 	B_NpcClearObsessionByDMT(self);
 };
 
@@ -319,7 +319,7 @@ instance DIA_Brutus_WARUMNICHTARBBEIT(C_Info)
 	nr = 40;
 	condition = DIA_Brutus_WARUMNICHTARBBEIT_Condition;
 	information = DIA_Brutus_WARUMNICHTARBBEIT_Info;
-	description = "Почему ты не работаешь?";
+	description = "Why aren't you at work?";
 };
 
 
@@ -333,14 +333,14 @@ func int DIA_Brutus_WARUMNICHTARBBEIT_Condition()
 
 func void DIA_Brutus_WARUMNICHTARBBEIT_Info()
 {
-	AI_Output(other,self,"DIA_Brutus_WARUMNICHTARBBEIT_15_00");	//Почему ты не работаешь?
-	AI_Output(self,other,"DIA_Brutus_WARUMNICHTARBBEIT_06_01");	//(огорченно) Это ужасно!
-	AI_Output(self,other,"DIA_Brutus_WARUMNICHTARBBEIT_06_02");	//Ты не заглядывал в мою комнату? Эти грязные мясные жуки там повсюду.
-	AI_Output(self,other,"DIA_Brutus_WARUMNICHTARBBEIT_06_03");	//Я не знаю, кто жил там раньше, но ноги моей не будет в этом грязном хлеву.
-	AI_Output(self,other,"DIA_Brutus_WARUMNICHTARBBEIT_06_04");	//Я ненавижу этих тварей. И хватит ржать, как идиот.
+	AI_Output(other,self,"DIA_Brutus_WARUMNICHTARBBEIT_15_00");	//Why aren't you at work?
+	AI_Output(self,other,"DIA_Brutus_WARUMNICHTARBBEIT_06_01");	//(distraught) But that's disgusting!
+	AI_Output(self,other,"DIA_Brutus_WARUMNICHTARBBEIT_06_02");	//Have you had a look in my chamber? Those filthy meatbugs are everywhere.
+	AI_Output(self,other,"DIA_Brutus_WARUMNICHTARBBEIT_06_03");	//I have no idea who set up quarters in there before, but I'm certainly not going back into that filthy sty.
+	AI_Output(self,other,"DIA_Brutus_WARUMNICHTARBBEIT_06_04");	//I hate those beasts. And stop grinning like an idiot.
 	Log_CreateTopic(TOPIC_BrutusMeatbugs,LOG_MISSION);
 	Log_SetTopicStatus(TOPIC_BrutusMeatbugs,LOG_RUNNING);
-	B_LogEntry(TOPIC_BrutusMeatbugs,"Брутус, палач замка, говорит, что от безобидных мясных жуков в его комнате, у него мурашки по коже. А он казался мне таким крепким парнем.");
+	B_LogEntry(TOPIC_BrutusMeatbugs,"Brutus, the torturer in the castle, says the harmless meatbugs in his torture chamber give him the creeps. He's a real tough guy.");
 };
 
 
@@ -350,7 +350,7 @@ instance DIA_Brutus_MEATBUGSWEG(C_Info)
 	nr = 31;
 	condition = DIA_Brutus_MEATBUGSWEG_Condition;
 	information = DIA_Brutus_MEATBUGSWEG_Info;
-	description = "С мясными жуками покончено.";
+	description = "The meatbugs are gone.";
 };
 
 
@@ -367,13 +367,13 @@ func int DIA_Brutus_MEATBUGSWEG_Condition()
 
 func void DIA_Brutus_MEATBUGSWEG_Info()
 {
-	AI_Output(other,self,"DIA_Brutus_MEATBUGSWEG_15_00");	//С мясными жуками покончено. Ты можешь продолжать полировать свои орудия для пыток или чем ты там занимался.
-	AI_Output(self,other,"DIA_Brutus_MEATBUGSWEG_06_01");	//Ты действительно уверен, что ни одного из этих монстров не осталось?
-	AI_Output(other,self,"DIA_Brutus_MEATBUGSWEG_15_02");	//Абсолютно.
-	AI_Output(self,other,"DIA_Brutus_MEATBUGSWEG_06_03");	//Хорошо. Вот, возьми это золото в знак моей благодарности.
+	AI_Output(other,self,"DIA_Brutus_MEATBUGSWEG_15_00");	//The meatbugs are gone. You can go back to polishing your thumbscrews, or whatever.
+	AI_Output(self,other,"DIA_Brutus_MEATBUGSWEG_06_01");	//Are you really sure that not one of those monsters is left?
+	AI_Output(other,self,"DIA_Brutus_MEATBUGSWEG_15_02");	//Pretty sure.
+	AI_Output(self,other,"DIA_Brutus_MEATBUGSWEG_06_03");	//All right, then. Here, take this gold as a token of my gratitude.
 	CreateInvItems(self,ItMi_Gold,150);
 	B_GiveInvItems(self,other,ItMi_Gold,150);
-	AI_Output(other,self,"DIA_Brutus_MEATBUGSWEG_15_04");	//Ах, не заставляй меня плакать.
+	AI_Output(other,self,"DIA_Brutus_MEATBUGSWEG_15_04");	//Aw, don't make me cry.
 	TOPIC_END_BrutusMeatbugs = TRUE;
 	B_GivePlayerXP(XP_BrutusMeatbugs);
 	B_NpcClearObsessionByDMT(self);
@@ -401,7 +401,7 @@ instance DIA_Brutus_PERM4(C_Info)
 	condition = DIA_Brutus_PERM4_Condition;
 	information = DIA_Brutus_PERM4_Info;
 	permanent = TRUE;
-	description = "Все в порядке?";
+	description = "Are you all right?";
 };
 
 
@@ -422,9 +422,9 @@ func void DIA_Brutus_PERM4_Info()
 	}
 	else
 	{
-		AI_Output(self,other,"DIA_Brutus_PERM4_06_01");	//(нерешительно) Ты уверен, что со всеми мясными жуками покончено?
-		AI_Output(other,self,"DIA_Brutus_PERM4_15_02");	//Ах... смотри, вон один сзади тебя.
-		AI_Output(self,other,"DIA_Brutus_PERM4_06_03");	//(ревет) Чтооо?
+		AI_Output(self,other,"DIA_Brutus_PERM4_06_01");	//(apprehensively) And you are sure that those meatbugs are gone?
+		AI_Output(other,self,"DIA_Brutus_PERM4_15_02");	//Ahem... look, there's one right behind you.
+		AI_Output(self,other,"DIA_Brutus_PERM4_06_03");	//(bellows) What?
 		B_Brutus_Panic();
 	};
 };
@@ -437,7 +437,7 @@ instance DIA_Brutus_BESSEN(C_Info)
 	condition = DIA_Brutus_BESSEN_Condition;
 	information = DIA_Brutus_BESSEN_Info;
 	permanent = TRUE;
-	description = "Да ты одержим!";
+	description = "You're possessed!";
 };
 
 
@@ -451,17 +451,17 @@ func int DIA_Brutus_BESSEN_Condition()
 
 func void DIA_Brutus_BESSEN_Info()
 {
-	AI_Output(other,self,"DIA_Brutus_BESSEN_15_00");	//Да ты одержим!
+	AI_Output(other,self,"DIA_Brutus_BESSEN_15_00");	//You're possessed!
 	if((other.guild == GIL_KDF) || (other.guild == GIL_PAL))
 	{
-		AI_Output(other,self,"DIA_Brutus_BESSEN_15_01");	//Отправляйся в монастырь, пусть они вылечат тебя.
-		AI_Output(self,other,"DIA_Brutus_BESSEN_06_02");	//Мне никто не может помочь. Убирайся!
+		AI_Output(other,self,"DIA_Brutus_BESSEN_15_01");	//Go to the monastery and have them heal you.
+		AI_Output(self,other,"DIA_Brutus_BESSEN_06_02");	//I'm beyond help. Go away!
 		B_NpcClearObsessionByDMT(self);
 	}
 	else
 	{
-		AI_Output(other,self,"DIA_Brutus_BESSEN_15_03");	//Кто-нибудь должен выбить демонов из твоей головы.
-		AI_Output(self,other,"DIA_Brutus_BESSEN_06_04");	//(вопит) НЕЕТ!
+		AI_Output(other,self,"DIA_Brutus_BESSEN_15_03");	//Somebody needs to cut those demons out of your head.
+		AI_Output(self,other,"DIA_Brutus_BESSEN_06_04");	//(screams) NO!
 		B_Brutus_Panic();
 	};
 };

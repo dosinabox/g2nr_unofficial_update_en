@@ -12,9 +12,9 @@ instance ItSe_XardasNotfallBeutel_MIS(C_Item)
 	effect = "SPELLFX_ITEMGLIMMER";
 	on_state[0] = Use_XardasNotfallBeutel;
 	description = name;
-	text[0] = "Очень странный мешок.";
-	text[1] = "Похоже, что в нем находятся";
-	text[2] = "твердый предмет и документ.";
+	text[0] = "The bag seems to";
+	text[1] = "contain a hard object";
+	text[2] = "and a document.";
 };
 
 
@@ -28,7 +28,7 @@ func void Use_XardasNotfallBeutel()
 
 instance ItWr_XardasErmahnungFuerIdioten_MIS(C_Item)
 {
-	name = "Письмо с предупреждениями Ксардаса";
+	name = "Xardas' Warning Letter";
 	mainflag = ITEM_KAT_DOCS;
 	flags = ITEM_MISSION;
 	value = 0;
@@ -64,7 +64,7 @@ func void Use_XardasErmahnungFuerIdioten()
 
 instance ItWr_Krypta_Garon(C_Item)
 {
-	name = "Старое письмо";
+	name = "Old letter";
 	mainflag = ITEM_KAT_DOCS;
 	flags = ITEM_MISSION;
 	value = 0;
@@ -107,7 +107,7 @@ instance ItKe_OrkKnastDI_MIS(C_Item)
 	value = 0;
 	visual = "ItKe_Key_01.3ds";
 	material = MAT_METAL;
-	description = "Ключ полковника орков";
+	description = "Key of the Orcish Colonel";
 	inv_rotz = -45;
 	inv_rotx = -25;
 	inv_roty = 0;
@@ -122,7 +122,7 @@ instance ItKe_EVT_UNDEAD_01(C_Item)
 	value = 0;
 	visual = "ItKe_Key_03.3ds";
 	material = MAT_METAL;
-	description = "Ключ Архола";
+	description = "Key of Archol";
 	inv_rotz = -45;
 	inv_rotx = -25;
 	inv_roty = 0;
@@ -137,7 +137,7 @@ instance ItKe_EVT_UNDEAD_02(C_Item)
 	value = 0;
 	visual = "ItKe_Key_02.3ds";
 	material = MAT_METAL;
-	description = "Ключ ключника";
+	description = "Key of the Key Master";
 	inv_rotz = -45;
 	inv_rotx = -25;
 	inv_roty = 0;
@@ -146,7 +146,7 @@ instance ItKe_EVT_UNDEAD_02(C_Item)
 
 instance ItWr_LastDoorToUndeadDrgDI_MIS(C_Item)
 {
-	name = "Свиток черного мага";
+	name = "Black Magician's Scroll";
 	mainflag = ITEM_KAT_DOCS;
 	flags = ITEM_MISSION;
 	value = 0;
@@ -197,7 +197,7 @@ instance ItKe_ChestMasterDementor_MIS(C_Item)
 	value = 0;
 	visual = "ItKe_Key_03.3ds";
 	material = MAT_METAL;
-	description = "Ключ от сундука черного мага";
+	description = "Black Magician's Chest Key";
 	inv_rotz = -45;
 	inv_rotx = -25;
 	inv_roty = 0;
@@ -206,7 +206,7 @@ instance ItKe_ChestMasterDementor_MIS(C_Item)
 
 instance ItWr_Rezept_MegaDrink_MIS(C_Item)
 {
-	name = "Рецепт 'Эмбарла фиргасто'";
+	name = "Recipe 'Embarla Figastro'";
 	mainflag = ITEM_KAT_DOCS;
 	flags = ITEM_MISSION;
 	value = 0;
@@ -250,7 +250,7 @@ func void Use_RezeptFuerMegaTrank()
 
 instance ItWr_Diary_BlackNovice_MIS(C_Item)
 {
-	name = "Дневник";
+	name = "Diary";
 	mainflag = ITEM_KAT_DOCS;
 	flags = ITEM_MISSION;
 	value = 0;
@@ -258,7 +258,7 @@ instance ItWr_Diary_BlackNovice_MIS(C_Item)
 	material = MAT_LEATHER;
 	scemeName = "MAP";
 	description = name;
-	text[0] = "Дневник послушника черного мага.";
+	text[0] = "Diary of the Black Magician's apprentice.";
 	on_state[0] = Use_Diary_BlackNovice;
 };
 
@@ -294,7 +294,7 @@ func void Use_Diary_BlackNovice()
 
 instance ItWr_ZugBruecke_MIS(C_Item)
 {
-	name = "Старое письмо";
+	name = "Old letter";
 	mainflag = ITEM_KAT_DOCS;
 	flags = ITEM_MISSION;
 	value = 0;
@@ -303,7 +303,7 @@ instance ItWr_ZugBruecke_MIS(C_Item)
 	on_state[0] = Use_ZugBruecke;
 	scemeName = "MAP";
 	description = name;
-	text[0] = "из большой пещеры на Ирдорате.";
+	text[0] = "From the huge cave in on the Isle of Irdorath.";
 	inv_rotz = 180;
 	inv_rotx = 90;
 	inv_roty = 180;
@@ -335,7 +335,7 @@ func void Use_ZugBruecke()
 
 instance ItMi_PowerEye(C_Item)
 {
-	name = "Глаз Силы";
+	name = "Eye of Power";
 	mainflag = ITEM_KAT_NONE;
 	flags = ITEM_MULTI | ITEM_MISSION;
 	value = 0;

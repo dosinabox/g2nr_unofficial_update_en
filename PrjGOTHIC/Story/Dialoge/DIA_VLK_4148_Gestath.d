@@ -19,7 +19,7 @@ func void DIA_Gestath_EXIT_Info()
 {
 	if(ArmorEquipped(other,ITAR_DJG_Crawler))
 	{
-		AI_Output(self,other,"DIA_Gestath_EXIT_09_00");	//(сухо) Хорошие доспехи!
+		AI_Output(self,other,"DIA_Gestath_EXIT_09_00");	//(dryly) Cool armor!
 	};
 	AI_StopProcessInfos(self);
 };
@@ -37,19 +37,19 @@ func void B_BuildGestathDialog()
 	};
 	if(Wolf_ProduceCrawlerArmor == FALSE)
 	{
-		Info_AddChoice(DIA_Gestath_HALLO,"У тебя хорошие доспехи.",DIA_Gestath_HALLO_plate);
+		Info_AddChoice(DIA_Gestath_HALLO,"That's some armor you're wearing.",DIA_Gestath_HALLO_plate);
 	};
 	if(Gestath_WhatsInteresting == FALSE)
 	{
-		Info_AddChoice(DIA_Gestath_HALLO,"Что здесь есть интересного?",DIA_Gestath_HALLO_waszusehen);
+		Info_AddChoice(DIA_Gestath_HALLO,"What is there to see here?",DIA_Gestath_HALLO_waszusehen);
 	};
 	if(Gestath_TeachAnimalTrophy == FALSE)
 	{
-		Info_AddChoice(DIA_Gestath_HALLO,"А что ты делаешь здесь?",DIA_Gestath_HALLO_was);
+		Info_AddChoice(DIA_Gestath_HALLO,"What are you doing up here?",DIA_Gestath_HALLO_was);
 	};
 	if((Gestath_WhereIsWolf == FALSE) && (Wolf_ProduceCrawlerArmor == TRUE))
 	{
-		Info_AddChoice(DIA_Gestath_HALLO,"А где сейчас Вольф?",DIA_Gestath_HALLO_plate_woWolf);
+		Info_AddChoice(DIA_Gestath_HALLO,"Where's this Wolf now?",DIA_Gestath_HALLO_plate_woWolf);
 	};
 };
 
@@ -59,7 +59,7 @@ instance DIA_Gestath_HALLO(C_Info)
 	nr = 3;
 	condition = DIA_Gestath_HALLO_Condition;
 	information = DIA_Gestath_HALLO_Info;
-	description = "Как дела?";
+	description = "What's up?";
 };
 
 
@@ -70,45 +70,45 @@ func int DIA_Gestath_HALLO_Condition()
 
 func void DIA_Gestath_HALLO_Info()
 {
-	AI_Output(other,self,"DIA_Gestath_HALLO_15_00");	//Как дела?
-	AI_Output(self,other,"DIA_Gestath_HALLO_09_01");	//(сухо) Это мужественный поступок - прийти сюда. А ты не заблудился, часом?
+	AI_Output(other,self,"DIA_Gestath_HALLO_15_00");	//How's it going?
+	AI_Output(self,other,"DIA_Gestath_HALLO_09_01");	//(dryly) Brave of you to come here. You got lost, huh?
 	B_BuildGestathDialog();
 };
 
 func void DIA_Gestath_HALLO_plate()
 {
-	AI_Output(other,self,"DIA_Gestath_HALLO_plate_15_00");	//У тебя хорошие доспехи.
-	AI_Output(self,other,"DIA_Gestath_HALLO_plate_09_01");	//Да. Такие нелегко найти. Они из панцирей краулеров. Парень по имени Вольф сделал их для меня.
-	AI_Output(self,other,"DIA_Gestath_HALLO_plate_09_02");	//Я был каторжником здесь, в колонии. Дал ему пару панцирей краулеров, и пару дней спустя доспехи были готовы. Этот парень - мастер.
+	AI_Output(other,self,"DIA_Gestath_HALLO_plate_15_00");	//That's some armor you're wearing.
+	AI_Output(self,other,"DIA_Gestath_HALLO_plate_09_01");	//Yeah. Hard to get. It's made of minecrawler plates. A guy named Wolf made it for me.
+	AI_Output(self,other,"DIA_Gestath_HALLO_plate_09_02");	//I used to be a convict here in the colony. Gave him a couple of minecrawler plates and a few days later the thing was finished. The guy's okay.
 	Wolf_ProduceCrawlerArmor = TRUE;
 	B_BuildGestathDialog();
 };
 
 func void DIA_Gestath_HALLO_plate_woWolf()
 {
-	AI_Output(other,self,"DIA_Gestath_HALLO_plate_woWolf_15_00");	//А где сейчас Вольф?
-	AI_Output(self,other,"DIA_Gestath_HALLO_plate_woWolf_09_01");	//Я давно уже не видел его. Раньше он был наемником здесь, в колонии.
-	AI_Output(self,other,"DIA_Gestath_HALLO_plate_woWolf_09_02");	//Я думаю, он все еще со своими парнями.
+	AI_Output(other,self,"DIA_Gestath_HALLO_plate_woWolf_15_00");	//Where's this Wolf now?
+	AI_Output(self,other,"DIA_Gestath_HALLO_plate_woWolf_09_01");	//It's been a while since I've seen him. Back then he was a mercenary here in the colony.
+	AI_Output(self,other,"DIA_Gestath_HALLO_plate_woWolf_09_02");	//I suppose he still hangs around with the boys.
 	Gestath_WhereIsWolf = TRUE;
 	B_BuildGestathDialog();
 };
 
 func void DIA_Gestath_HALLO_was()
 {
-	AI_Output(other,self,"DIA_Gestath_HALLO_was_15_00");	//А что ты делаешь здесь?
-	AI_Output(self,other,"DIA_Gestath_HALLO_was_09_01");	//Зарабатываю деньги.
-	AI_Output(other,self,"DIA_Gestath_HALLO_was_15_02");	//Здесь, где нет ничего?
-	AI_Output(self,other,"DIA_Gestath_HALLO_was_09_03");	//Я охотник. Специализируюсь на сложных случаях.
-	AI_Output(self,other,"DIA_Gestath_HALLO_was_09_04");	//Огненные ящеры, краулеры, драконьи снепперы... Другие не охотятся на таких зверей. Это приносит неплохие деньги.
+	AI_Output(other,self,"DIA_Gestath_HALLO_was_15_00");	//What are you doing up here?
+	AI_Output(self,other,"DIA_Gestath_HALLO_was_09_01");	//I'm here to make money.
+	AI_Output(other,self,"DIA_Gestath_HALLO_was_15_02");	//Here, in the middle of nowhere?
+	AI_Output(self,other,"DIA_Gestath_HALLO_was_09_03");	//I'm a hunter. I specialize in difficult cases.
+	AI_Output(self,other,"DIA_Gestath_HALLO_was_09_04");	//Fire lizards, minecrawlers, dragon snappers... Anything nobody else will hunt. That brings in the money.
 	Gestath_TeachAnimalTrophy = TRUE;
 	B_BuildGestathDialog();
 };
 
 func void DIA_Gestath_HALLO_waszusehen()
 {
-	AI_Output(other,self,"DIA_Gestath_HALLO_waszusehen_15_00");	//Что здесь есть интересного?
-	AI_Output(self,other,"DIA_Gestath_HALLO_waszusehen_09_01");	//Куча огненных ящеров, орков и еще не знаю чего. Наверх я не ходил.
-	AI_Output(self,other,"DIA_Gestath_HALLO_waszusehen_09_02");	//И тебе бы не советовал. Твари, что живут там, не особенно дружелюбны.
+	AI_Output(other,self,"DIA_Gestath_HALLO_waszusehen_15_00");	//What is there to see here?
+	AI_Output(self,other,"DIA_Gestath_HALLO_waszusehen_09_01");	//A bunch of fire lizards, orcs and I don't know what all. Haven't been farther up on the high plain.
+	AI_Output(self,other,"DIA_Gestath_HALLO_waszusehen_09_02");	//I'd advise you against trying it. The things that live up there don't sound too friendly.
 	Gestath_WhatsInteresting = TRUE;
 	B_BuildGestathDialog();
 };
@@ -127,7 +127,7 @@ instance DIA_Gestath_Drachen(C_Info)
 	condition = DIA_Gestath_Drachen_Condition;
 	information = DIA_Gestath_Drachen_Info;
 	permanent = TRUE;
-	description = "Ты умеешь потрошить драконов?";
+	description = "Can you gut dragons, too?";
 };
 
 
@@ -141,16 +141,16 @@ func int DIA_Gestath_Drachen_Condition()
 
 func void DIA_Gestath_Drachen_Info()
 {
-	AI_Output(other,self,"DIA_Gestath_Drachen_15_00");	//Ты умеешь потрошить драконов?
+	AI_Output(other,self,"DIA_Gestath_Drachen_15_00");	//Can you gut dragons, too?
 	if(Kapitel < 4)
 	{
-		AI_Output(self,other,"DIA_Gestath_Drachen_09_01");	//(смеется) Спроси меня об этом попозже, когда будешь готов к чему-нибудь подобному, хорошо?
+		AI_Output(self,other,"DIA_Gestath_Drachen_09_01");	//(laughs) Ask me again later, when you're ready for something like that, okay?
 	}
 	else
 	{
-		AI_Output(self,other,"DIA_Gestath_Drachen_09_02");	//Конечно. Почему нет?
+		AI_Output(self,other,"DIA_Gestath_Drachen_09_02");	//Sure. Why not?
 		Log_CreateTopic(TOPIC_OutTeacher,LOG_NOTE);
-		B_LogEntry(TOPIC_OutTeacher,"Гестат из Долины Рудников может научить меня потрошить драконов.");
+		B_LogEntry(TOPIC_OutTeacher,"Gestath from the Valley of Mines can teach me how to take trophies grom Fire Lizards, Minecrawlers and Dragon Snappers.");
 		Gestath_DragonTrophy = TRUE;
 	};
 };
@@ -197,7 +197,7 @@ instance DIA_Gestath_TEACHHUNTING(C_Info)
 	condition = DIA_Gestath_TEACHHUNTING_Condition;
 	information = DIA_Gestath_TEACHHUNTING_Info;
 	permanent = TRUE;
-	description = "Научи меня потрошить животных.";
+	description = "Teach me how to gut animals.";
 };
 
 
@@ -211,19 +211,19 @@ func int DIA_Gestath_TEACHHUNTING_Condition()
 
 func void DIA_Gestath_TEACHHUNTING_Info()
 {
-	AI_Output(other,self,"DIA_Gestath_TEACHHUNTING_15_00");	//Научи меня потрошить животных.
+	AI_Output(other,self,"DIA_Gestath_TEACHHUNTING_15_00");	//Teach me how to gut animals.
 	if(C_Gestath_CanTeach())
 	{
 		if(DIA_Gestath_TEACHHUNTING_OneTime == FALSE)
 		{
-			AI_Output(self,other,"DIA_Gestath_TEACHHUNTING_09_01");	//Почему нет? У меня есть немного свободного времени.
+			AI_Output(self,other,"DIA_Gestath_TEACHHUNTING_09_01");	//Why not? I've got enough at the moment.
 			Log_CreateTopic(TOPIC_OutTeacher,LOG_NOTE);
-			B_LogEntry(TOPIC_OutTeacher,"Охотник в Долине Рудников по имени Гестат может обучить меня разделке огненных ящеров, краулеров и драконьих снепперов.");
+			B_LogEntry(TOPIC_OutTeacher,"Gestath from the Valley of Mines can teach me how to take trophies grom Fire Lizards, Minecrawlers and Dragon Snappers.");
 			DIA_Gestath_TEACHHUNTING_OneTime = TRUE;
 		}
 		else
 		{
-			AI_Output(self,other,"DIA_Gestath_TEACHHUNTING_09_02");	//Что ты хочешь узнать?
+			AI_Output(self,other,"DIA_Gestath_TEACHHUNTING_09_02");	//What do you want to know?
 		};
 		Info_AddChoice(DIA_Gestath_TEACHHUNTING,Dialog_Back,DIA_Gestath_TEACHHUNTING_BACK);
 		if(PLAYER_TALENT_TAKEANIMALTROPHY[TROPHY_FireTongue] == FALSE)
@@ -256,7 +256,7 @@ func void DIA_Gestath_TEACHHUNTING_Info()
 	}
 	else
 	{
-		AI_Output(self,other,"DIA_Gestath_TEACHHUNTING_09_03");	//Сейчас я даже не представляю, чему еще можно обучить тебя.
+		AI_Output(self,other,"DIA_Gestath_TEACHHUNTING_09_03");	//At the moment, I don't know what I could still teach you.
 	};
 };
 
@@ -269,7 +269,7 @@ func void DIA_Gestath_TEACHHUNTING_FireTongue()
 {
 	if(B_TeachPlayerTalentTakeAnimalTrophy(self,other,TROPHY_FireTongue))
 	{
-		AI_Output(self,other,"DIA_Gestath_TEACHHUNTING_FireTongue_09_00");	//Язык огненного ящера нужно вырезать одним точным движением ножа, удерживая его при этом другой рукой.
+		AI_Output(self,other,"DIA_Gestath_TEACHHUNTING_FireTongue_09_00");	//You cut a fire lizard's tongue out of its mouth with one stroke of the knife, while you hold it with your other hand.
 	};
 	Info_ClearChoices(DIA_Gestath_TEACHHUNTING);
 };
@@ -278,7 +278,7 @@ func void DIA_Gestath_TEACHHUNTING_CrawlerPlate()
 {
 	if(B_TeachPlayerTalentTakeAnimalTrophy(self,other,TROPHY_CrawlerPlate))
 	{
-		AI_Output(self,other,"DIA_Gestath_TEACHHUNTING_CrawlerPlate_09_00");	//Чтобы снять панцирь с краулера, нужен хороший прочный нож.
+		AI_Output(self,other,"DIA_Gestath_TEACHHUNTING_CrawlerPlate_09_00");	//You have to peel crawler plates off the beasts' backs with a sturdy knife.
 	};
 	Info_ClearChoices(DIA_Gestath_TEACHHUNTING);
 };
@@ -287,7 +287,7 @@ func void DIA_Gestath_TEACHHUNTING_Mandibles()
 {
 	if(B_TeachPlayerTalentTakeAnimalTrophy(self,other,TROPHY_Mandibles))
 	{
-		AI_Output(self,other,"DIA_Gestath_TEACHHUNTING_Mandibles_09_00");	//Мандибулы сидят глубоко в черепе полевых хищников и краулеров. Чтобы вытащить их, нужно приложить некоторое усилие.
+		AI_Output(self,other,"DIA_Gestath_TEACHHUNTING_Mandibles_09_00");	//Mandibles are lodged rather deeply in the skull of a field raider or minecrawler. It takes some effort to pry them out.
 	};
 	Info_ClearChoices(DIA_Gestath_TEACHHUNTING);
 };
@@ -296,7 +296,7 @@ func void DIA_Gestath_TEACHHUNTING_DrgSnapperHorn()
 {
 	if(B_TeachPlayerTalentTakeAnimalTrophy(self,other,TROPHY_DrgSnapperHorn))
 	{
-		AI_Output(self,other,"DIA_Gestath_TEACHHUNTING_DrgSnapperHorn_09_00");	//Лучше всего отделять рог драконьего снеппера от черепа при помощи толстого ножа.
+		AI_Output(self,other,"DIA_Gestath_TEACHHUNTING_DrgSnapperHorn_09_00");	//The best place to separate a dragon snapper's horn from the skull is at the top of its forehead. Use a sturdy knife.
 	};
 	Info_ClearChoices(DIA_Gestath_TEACHHUNTING);
 };
@@ -305,7 +305,7 @@ func void DIA_Gestath_TEACHHUNTING_DragonScale()
 {
 	if(B_TeachPlayerTalentTakeAnimalTrophy(self,other,TROPHY_DragonScale))
 	{
-		AI_Output(self,other,"DIA_Gestath_TEACHHUNTING_DragonScale_09_00");	//Чешую дракона очень сложно оторвать. Но когда ты уже думаешь, что у тебя ничего не получится, раз - и она все же отделяется.
+		AI_Output(self,other,"DIA_Gestath_TEACHHUNTING_DragonScale_09_00");	//Dragon scales are really stubborn, but just when you think you can't do it, the thing comes right off the dragon's back.
 	};
 	Info_ClearChoices(DIA_Gestath_TEACHHUNTING);
 };
@@ -314,7 +314,7 @@ func void DIA_Gestath_TEACHHUNTING_DragonBlood()
 {
 	if(B_TeachPlayerTalentTakeAnimalTrophy(self,other,TROPHY_DragonBlood))
 	{
-		AI_Output(self,other,"DIA_Gestath_TEACHHUNTING_DragonBlood_09_00");	//Лучше всего брать кровь из брюха. Найди слабое место и вонзи туда острый нож.
+		AI_Output(self,other,"DIA_Gestath_TEACHHUNTING_DragonBlood_09_00");	//The best place to take blood is from its underside. Look for a soft spot and stab with a sharp knife.
 	};
 	Info_ClearChoices(DIA_Gestath_TEACHHUNTING);
 };

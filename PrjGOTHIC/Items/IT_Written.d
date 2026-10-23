@@ -1,7 +1,7 @@
 
 instance ItWr_Map_NewWorld(C_Item)
 {
-	name = "Карта земель Хориниса";
+	name = "Land Map of Khorinis";
 	mainflag = ITEM_KAT_DOCS;
 	flags = ITEM_MISSION | ITEM_MULTI;
 	value = 250;
@@ -35,7 +35,7 @@ func void Use_Map_NewWorld()
 
 instance ItWr_Map_NewWorld_City(C_Item)
 {
-	name = "Карта города Хоринис";
+	name = "City Map of Khorinis";
 	mainflag = ITEM_KAT_DOCS;
 	flags = ITEM_MISSION | ITEM_MULTI;
 	value = 50;
@@ -69,7 +69,7 @@ func void Use_Map_NewWorld_City()
 
 instance ItWr_Map_OldWorld(C_Item)
 {
-	name = "Карта Долины Рудников";
+	name = "Map of the Valley of Mines";
 	mainflag = ITEM_KAT_DOCS;
 	flags = ITEM_MISSION | ITEM_MULTI;
 	value = 350;
@@ -106,7 +106,7 @@ var int Lerne_Zweihand;
 
 instance ItWr_EinhandBuch(C_Item)
 {
-	name = "Южное искусство обороны";
+	name = "Art of Fighting";
 	mainflag = ITEM_KAT_DOCS;
 	flags = 0;
 	value = 5000;
@@ -114,8 +114,8 @@ instance ItWr_EinhandBuch(C_Item)
 	material = MAT_LEATHER;
 	scemeName = "MAP";
 	description = name;
-	text[2] = "Книга, посвященная искусству";
-	text[3] = "сражения одноручным оружием.";
+	text[2] = "A book on the art of";
+	text[3] = "one-handed fighting.";
 	text[5] = NAME_Value;
 	count[5] = value;
 	on_state[0] = UseEinhandBuch;
@@ -153,7 +153,7 @@ func void UseEinhandBuch()
 
 instance ItWr_ZweihandBuch(C_Item)
 {
-	name = "Двойные блоки";
+	name = "Fighting Tactics";
 	mainflag = ITEM_KAT_DOCS;
 	flags = 0;
 	value = 5000;
@@ -161,8 +161,8 @@ instance ItWr_ZweihandBuch(C_Item)
 	material = MAT_LEATHER;
 	scemeName = "MAP";
 	description = name;
-	text[2] = "Книга, посвященная искусству";
-	text[3] = "сражения двуручным оружием.";
+	text[2] = "A book on the art of";
+	text[3] = "two-handed fighting.";
 	text[5] = NAME_Value;
 	count[5] = value;
 	on_state[0] = UseZweihandBuch;

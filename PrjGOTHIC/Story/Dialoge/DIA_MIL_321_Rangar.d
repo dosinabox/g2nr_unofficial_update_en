@@ -27,7 +27,7 @@ instance DIA_Rangar_Hallo(C_Info)
 	nr = 2;
 	condition = DIA_Rangar_Hallo_Condition;
 	information = DIA_Rangar_Hallo_Info;
-	description = "Эй, как дела?";
+	description = "Hey, what's up?";
 };
 
 
@@ -41,10 +41,10 @@ func int DIA_Rangar_Hallo_Condition()
 
 func void DIA_Rangar_Hallo_Info()
 {
-	AI_Output(other,self,"DIA_Rangar_Hallo_15_00");	//Эй, как дела?
-	AI_Output(self,other,"DIA_Rangar_Hallo_07_01");	//Пока у паладинов нет никаких заданий для меня, я могу расслабиться и попить пивка. А что еще делать? (усмехается)
-	AI_Output(other,self,"DIA_Rangar_Hallo_15_02");	//Ты работаешь на паладинов?
-	AI_Output(self,other,"DIA_Rangar_Hallo_07_03");	//Да, я докладываю им о ситуации в городе. В настоящий момент все спокойно.
+	AI_Output(other,self,"DIA_Rangar_Hallo_15_00");	//Hey, what's up?
+	AI_Output(self,other,"DIA_Rangar_Hallo_07_01");	//As long as the paladins don't have any new assignments for me, I can have myself a couple of beers here. What more could you ask? (grins)
+	AI_Output(other,self,"DIA_Rangar_Hallo_15_02");	//You're working for the paladins?
+	AI_Output(self,other,"DIA_Rangar_Hallo_07_03");	//Yeah, I report to them on the situation in the city. At the moment, everything is quiet.
 };
 
 
@@ -52,10 +52,10 @@ func void B_AskRangarAboutCityOrk()
 {
 	if((Knows_Ork == TRUE) && !Npc_IsDead(CityOrc) && (RangarToldAboutOrc == FALSE))
 	{
-		AI_Output(other,self,"DIA_Rangar_Bier_15_07");	//Говорят, орков видели у самого города.
-		AI_Output(self,other,"DIA_Rangar_Bier_07_08");	//Да, точно, опасный орк около города. Этот орк - настоящий монстр. Он скоро нападет на город.
-		AI_Output(self,other,"DIA_Rangar_Bier_07_09");	//Послушай, мы порвем этого орка как тузик тряпку, если он подойдет близко к городу. Понял?
-		AI_Output(other,self,"DIA_Rangar_Bier_15_10");	//Понял.
+		AI_Output(other,self,"DIA_Rangar_Bier_15_07");	//They've even spotted an orc outside of town.
+		AI_Output(self,other,"DIA_Rangar_Bier_07_08");	//Yeah, right, the dangerous orc outside the city. A real monster of an orc. He's bound to attack the city soon.
+		AI_Output(self,other,"DIA_Rangar_Bier_07_09");	//Listen, we'll kick that fat orc in his fat ass if he comes too close to the city. Got it?
+		AI_Output(other,self,"DIA_Rangar_Bier_15_10");	//I see.
 		RangarToldAboutOrc = TRUE;
 	};
 };
@@ -66,7 +66,7 @@ instance DIA_Rangar_Ork(C_Info)
 	nr = 3;
 	condition = DIA_Rangar_Ork_Condition;
 	information = DIA_Rangar_Ork_Info;
-	description = "А как ситуация с орками?";
+	description = "How are things with the orcs?";
 };
 
 
@@ -83,11 +83,11 @@ func int DIA_Rangar_Ork_Condition()
 
 func void DIA_Rangar_Ork_Info()
 {
-	AI_Output(other,self,"DIA_Rangar_Ork_15_00");	//А как ситуация с орками?
-	AI_Output(self,other,"DIA_Rangar_Ork_07_01");	//Нет причин для беспокойства - городская стража и паладины держат ситуацию под контролем.
+	AI_Output(other,self,"DIA_Rangar_Ork_15_00");	//How are things with the orcs?
+	AI_Output(self,other,"DIA_Rangar_Ork_07_01");	//No reason to worry - we in the city guard and the paladins have everything under control.
 	if((other.guild != GIL_MIL) && (other.guild != GIL_PAL))
 	{
-		AI_Output(self,other,"DIA_Rangar_Ork_07_02");	//Иди спокойно домой и оставь нашу работу нам. Мы отвечаем за город и его граждан. Ик!
+		AI_Output(self,other,"DIA_Rangar_Ork_07_02");	//Go home and let us do our work. We're watching over the town and its citizens. -HIC-
 	};
 	if(MIS_Garvell_Infos == FALSE)
 	{
@@ -103,7 +103,7 @@ instance DIA_Rangar_Bier(C_Info)
 	condition = DIA_Rangar_Bier_Condition;
 	information = DIA_Rangar_Bier_Info;
 	permanent = TRUE;
-	description = "Хочешь еще пива?";
+	description = "Would you like another beer?";
 };
 
 
@@ -127,31 +127,31 @@ func int DIA_Rangar_Bier_Condition()
 
 func void DIA_Rangar_Bier_Info()
 {
-	AI_Output(other,self,"DIA_Rangar_Bier_15_00");	//Хочешь еще пива?
+	AI_Output(other,self,"DIA_Rangar_Bier_15_00");	//Would you like another beer?
 	if(B_GiveInvItems(other,self,ItFo_Beer,1))
 	{
 		if((RangarToldAboutPaladins == FALSE) && (MIS_Garvell_Infos == LOG_RUNNING))
 		{
-			AI_Output(self,other,"DIA_Rangar_Bier_07_01");	//Ах, нет ничего лучше, чем холодный эль.
+			AI_Output(self,other,"DIA_Rangar_Bier_07_01");	//Ah - there's nothing better than a cool ale.
 			B_UseItem(self,ItFo_Beer);
-			AI_Output(self,other,"DIA_Rangar_Bier_07_12");	//Знаешь, нечасто встретишь парня, готового угостить тебя пивом. Ты наш человек.
-			AI_Output(other,self,"DIA_Rangar_Bier_15_02");	//Ты что-то хотел сказать насчет орков...
-			AI_Output(self,other,"DIA_Rangar_Bier_07_03");	//Ах, да, точно. Орки не представляют угрозы для города.
-			AI_Output(self,other,"DIA_Rangar_Bier_07_04");	//Они застряли в Долине Рудников. А Проход охраняется паладинами.
-			AI_Output(self,other,"DIA_Rangar_Bier_07_05");	//Даже мясной жук не просочится там.
+			AI_Output(self,other,"DIA_Rangar_Bier_07_12");	//You know, you don't often meet someone who'll treat you to a beer. You're all right.
+			AI_Output(other,self,"DIA_Rangar_Bier_15_02");	//You were about to say something about the orcs...
+			AI_Output(self,other,"DIA_Rangar_Bier_07_03");	//Oh, yeah, right. The orcs are absolutely no threat to the city.
+			AI_Output(self,other,"DIA_Rangar_Bier_07_04");	//They're stuck in the Valley of Mines. And the pass is held by the paladins.
+			AI_Output(self,other,"DIA_Rangar_Bier_07_05");	//Not even a meatbug could get through there.
 			RangarToldAboutPaladins = TRUE;
 		}
 		else if((RangarToldAboutPaladins == TRUE) || (MIS_Garvell_Infos == FALSE))
 		{
-			AI_Output(self,other,"DIA_Rangar_Bier_07_06");	//Я бы не отказался еще от одной пинты.
+			AI_Output(self,other,"DIA_Rangar_Bier_07_06");	//I won't say no to a decent pint.
 			B_UseItem(self,ItFo_Beer);
-			AI_Output(self,other,"DIA_Rangar_Bier_07_11");	//Горький эль - однозначно лучший.
+			AI_Output(self,other,"DIA_Rangar_Bier_07_11");	//A tasty bitter ale is absolutely the best.
 			B_AskRangarAboutCityOrk();
 		};
 	}
 	else
 	{
-		AI_Output(self,other,"DIA_Rangar_Bier_07_13");	//Я... (вздох) хочу еще пива.
+		AI_Output(self,other,"DIA_Rangar_Bier_07_13");	//Sure I want another beer. Get me one.
 		AI_StopProcessInfos(self);
 	};
 };
@@ -163,7 +163,7 @@ instance DIA_Addon_Rangar_Erwischt(C_Info)
 	nr = 5;
 	condition = DIA_Addon_Rangar_Erwischt_Condition;
 	information = DIA_Addon_Rangar_Erwischt_Info;
-	description = "Что ты здесь делаешь?";
+	description = "What are you doing there?";
 };
 
 
@@ -180,10 +180,10 @@ func int DIA_Addon_Rangar_Erwischt_Condition()
 
 func void DIA_Addon_Rangar_Erwischt_Info()
 {
-	AI_Output(other,self,"DIA_Addon_Rangar_Erwischt_15_00");	//Что ты здесь делаешь?
-	AI_Output(self,other,"DIA_Addon_Rangar_Erwischt_07_01");	//(испуганно) Э-э-э... Я... Это не твое дело! Проваливай!
-	AI_Output(other,self,"DIA_Addon_Rangar_Erwischt_15_02");	//Мартин будет просто счастлив, когда я расскажу, кто копается в вещах, пока его нет.
-	AI_Output(self,other,"DIA_Addon_Rangar_Erwischt_07_03");	//(печально) Делай, что хочешь. Я ухожу отсюда.
+	AI_Output(other,self,"DIA_Addon_Rangar_Erwischt_15_00");	//What are you doing there?
+	AI_Output(self,other,"DIA_Addon_Rangar_Erwischt_07_01");	//(feeling caught) Uuhm. I... Er... It's none of your business. Get lost.
+	AI_Output(other,self,"DIA_Addon_Rangar_Erwischt_15_02");	//Martin will be so happy when I tell him who's rummaging through his belongings while he's gone.
+	AI_Output(self,other,"DIA_Addon_Rangar_Erwischt_07_03");	//(scornfully) You do whatever you want. I'll be on my way then, little man.
 	SC_GotRangar = TRUE;
 	B_GivePlayerXP(XP_Addon_Martin_GotRangar);
 	AI_StopProcessInfos(self);
@@ -198,7 +198,7 @@ instance DIA_Addon_Rangar_nachhaken(C_Info)
 	condition = DIA_Addon_Rangar_nachhaken_Condition;
 	information = DIA_Addon_Rangar_nachhaken_Info;
 	permanent = TRUE;
-	description = "Ты действительно думаешь, что тебе это сойдет с рук?";
+	description = "Do you really think you're going to get away with this?";
 };
 
 
@@ -212,7 +212,7 @@ func int DIA_Addon_Rangar_nachhaken_Condition()
 
 func void DIA_Addon_Rangar_nachhaken_Info()
 {
-	AI_Output(other,self,"DIA_Addon_Rangar_nachhaken_15_00");	//Ты действительно думаешь, что тебе это сойдет с рук?
-	AI_Output(self,other,"DIA_Addon_Rangar_nachhaken_07_01");	//(безразлично) Не поднимай столько шума из-за жалкой кучки хлама.
+	AI_Output(other,self,"DIA_Addon_Rangar_nachhaken_15_00");	//Do you really think you're going to get away with this?
+	AI_Output(self,other,"DIA_Addon_Rangar_nachhaken_07_01");	//(indifferently) Don't make such a fuss about a little bit of grub.
 };
 

@@ -16,7 +16,7 @@ instance DIA_Addon_Riordian_Hallo(C_Info)
 	nr = 5;
 	condition = DIA_Addon_Riordian_Hallo_Condition;
 	information = DIA_Addon_Riordian_Hallo_Info;
-	description = "Чем ты занимаешься?";
+	description = "What are you doing?";
 };
 
 
@@ -27,11 +27,11 @@ func int DIA_Addon_Riordian_Hallo_Condition()
 
 func void DIA_Addon_Riordian_Hallo_Info()
 {
-	AI_Output(other,self,"DIA_Addon_Riordian_Hallo_15_00");	//Чем ты занимаешься?
-	AI_Output(self,other,"DIA_Addon_Riordian_Hallo_10_01");	//Я изучаю культуру древнего народа.
-	AI_Output(self,other,"DIA_Addon_Riordian_Hallo_10_02");	//Судя по их записям, они жили здесь в далеком прошлом.
-	AI_Output(self,other,"DIA_Addon_Riordian_Hallo_10_03");	//Я точно не знаю, когда именно они возвели эти залы, но уже в то время их цивилизация была достаточно высокоразвитой.
-	AI_Output(self,other,"DIA_Addon_Riordian_Hallo_10_04");	//На другой стороне гор они построили свой город и, по-видимому, воздвигли храм Аданоса.
+	AI_Output(other,self,"DIA_Addon_Riordian_Hallo_15_00");	//What are you doing?
+	AI_Output(self,other,"DIA_Addon_Riordian_Hallo_10_01");	//I am studying the culture of the ancient people.
+	AI_Output(self,other,"DIA_Addon_Riordian_Hallo_10_02");	//Based on the inscriptions, they lived long before our time.
+	AI_Output(self,other,"DIA_Addon_Riordian_Hallo_10_03");	//I don't know exactly WHEN they erected these halls, but their civilization was highly developed.
+	AI_Output(self,other,"DIA_Addon_Riordian_Hallo_10_04");	//They built a city on the other side of the mountains. (considering) And a temple for Adanos.
 };
 
 
@@ -41,7 +41,7 @@ instance DIA_Addon_Riordian_Alter(C_Info)
 	nr = 6;
 	condition = DIA_Addon_Riordian_Alter_Condition;
 	information = DIA_Addon_Riordian_Alter_Info;
-	description = "Как ты думаешь, сколько лет этому зданию?";
+	description = "How old do you think the building here is?";
 };
 
 
@@ -55,8 +55,8 @@ func int DIA_Addon_Riordian_Alter_Condition()
 
 func void DIA_Addon_Riordian_Alter_Info()
 {
-	AI_Output(other,self,"DIA_Addon_Riordian_Alter_15_00");	//Как ты думаешь, сколько лет этому зданию?
-	AI_Output(self,other,"DIA_Addon_Riordian_Alter_10_01");	//Не могу сказать точно. Несколько сотен.
+	AI_Output(other,self,"DIA_Addon_Riordian_Alter_15_00");	//How old do you think the building here is?
+	AI_Output(self,other,"DIA_Addon_Riordian_Alter_10_01");	//Well. I still can't say exactly, but it must be several hundred years old.
 };
 
 
@@ -66,7 +66,7 @@ instance DIA_Addon_Riordian_Atlantis(C_Info)
 	nr = 4;
 	condition = DIA_Addon_Riordian_Atlantis_Condition;
 	information = DIA_Addon_Riordian_Atlantis_Info;
-	description = "Затерянный город на Хоринисе?";
+	description = "A lost city on the island of Khorinis?";
 };
 
 
@@ -80,19 +80,19 @@ func int DIA_Addon_Riordian_Atlantis_Condition()
 
 func void DIA_Addon_Riordian_Atlantis_Info()
 {
-	AI_Output(other,self,"DIA_Addon_Riordian_Atlantis_15_00");	//Затерянный город на Хоринисе?
-	AI_Output(self,other,"DIA_Addon_Riordian_Atlantis_10_01");	//Да. До последнего времени мы были уверены, что знаем об острове все.
-	AI_Output(self,other,"DIA_Addon_Riordian_Atlantis_10_02");	//Мы считали, что весь северо-восток острова - один большой горный массив.
-	AI_Output(self,other,"DIA_Addon_Riordian_Atlantis_10_03");	//Но мы ошибались.
-	AI_Output(self,other,"DIA_Addon_Riordian_Atlantis_10_04");	//За этими горами лежит долина. Там и располагается этот древний город.
-	AI_Output(self,other,"DIA_Addon_Riordian_Atlantis_10_05");	//(вздыхает) Я бы очень хотел взглянуть на его старинные здания, но они наверняка давно рассыпались в прах...
+	AI_Output(other,self,"DIA_Addon_Riordian_Atlantis_15_00");	//A lost city on the island of Khorinis?
+	AI_Output(self,other,"DIA_Addon_Riordian_Atlantis_10_01");	//Yes. Until now, we lived in the belief that we knew the whole island.
+	AI_Output(self,other,"DIA_Addon_Riordian_Atlantis_10_02");	//We assumed that the entire northeast of the island was one enormous mountain range.
+	AI_Output(self,other,"DIA_Addon_Riordian_Atlantis_10_03");	//But we were wrong.
+	AI_Output(self,other,"DIA_Addon_Riordian_Atlantis_10_04");	//Behind these mountains lies a valley. The city of the ancient people was located there.
+	AI_Output(self,other,"DIA_Addon_Riordian_Atlantis_10_05");	//(sighs) I would only too gladly see the buildings of the city, but they have probably fallen to dust long ago...
 	if(SC_KnowsPortal == FALSE)
 	{
 		if(Npc_KnowsInfo(other,DIA_Addon_Merdarion_Aufgabe) || Npc_KnowsInfo(other,DIA_Addon_Saturas_WhatsOrnament))
 		{
 			Log_CreateTopic(TOPIC_Addon_KDW,LOG_MISSION);
 			Log_SetTopicStatus(TOPIC_Addon_KDW,LOG_RUNNING);
-			B_LogEntry(TOPIC_Addon_KDW,"Маги Воды считают, что за порталом находится древний затерянный город.");
+			B_LogEntry(TOPIC_Addon_KDW,"The Water Mages suspect that an ancient lost city lies behind the portal.");
 			SC_KnowsPortal = TRUE;
 		};
 	};
@@ -105,7 +105,7 @@ instance DIA_Addon_Riordian_SaturasWantYou(C_Info)
 	nr = 5;
 	condition = DIA_Addon_Riordian_SaturasWantYou_Condition;
 	information = DIA_Addon_Riordian_SaturasWantYou_Info;
-	description = "Сатурас хочет тебя видеть.";
+	description = "Saturas wants to see you.";
 };
 
 
@@ -119,21 +119,21 @@ func int DIA_Addon_Riordian_SaturasWantYou_Condition()
 
 func void DIA_Addon_Riordian_SaturasWantYou_Info()
 {
-	AI_Output(other,self,"DIA_Addon_Riordian_SaturasWantYou_15_00");	//Сатурас хочет тебя видеть.
+	AI_Output(other,self,"DIA_Addon_Riordian_SaturasWantYou_15_00");	//Saturas wants to see you.
 	if(MIS_Addon_Nefarius_BringMissingOrnaments == LOG_SUCCESS)
 	{
-		AI_Output(self,other,"DIA_Addon_Riordian_FoundAllHouses_10_04");	//Благодарю тебя.
+		AI_Output(self,other,"DIA_Addon_Riordian_FoundAllHouses_10_04");	//Thank you.
 		AI_StopProcessInfos(self);
 	}
 	else
 	{
-		AI_Output(self,other,"DIA_Addon_Riordian_SaturasWantYou_10_01");	//Ему удалось добиться прогресса в исследованиях? В таком случае я отправляюсь к нему немедленно.
+		AI_Output(self,other,"DIA_Addon_Riordian_SaturasWantYou_10_01");	//Has he gotten further with his investigation? Then I will go to him immediately.
 		if(!Npc_IsDead(Nefarius_NW))
 		{
 			if(Nefarius_NW.aivar[AIV_TalkedToPlayer] == FALSE)
 			{
-				AI_Output(self,other,"DIA_Addon_Riordian_SaturasWantYou_10_02");	//Если ты хочешь узнать об этих строениях больше, поговори с Нефариусом.
-				AI_Output(self,other,"DIA_Addon_Riordian_SaturasWantYou_10_03");	//Ты найдешь его в дальней части залов.
+				AI_Output(self,other,"DIA_Addon_Riordian_SaturasWantYou_10_02");	//If you want to learn more about this complex, talk to Nefarius.
+				AI_Output(self,other,"DIA_Addon_Riordian_SaturasWantYou_10_03");	//You'll find him farther back in these vaults.
 			};
 		};
 		AI_StopProcessInfos(self);
@@ -153,7 +153,7 @@ instance DIA_Addon_Riordian_Perm(C_Info)
 	condition = DIA_Addon_Riordian_Perm_Condition;
 	information = DIA_Addon_Riordian_Perm_Info;
 	permanent = TRUE;
-	description = "Есть что-нибудь новое?";
+	description = "Found out anything new?";
 };
 
 
@@ -167,15 +167,15 @@ func int DIA_Addon_Riordian_Perm_Condition()
 
 func void DIA_Addon_Riordian_Perm_Info()
 {
-	AI_Output(other,self,"DIA_Addon_Riordian_Perm_15_00");	//Есть что-нибудь новое?
+	AI_Output(other,self,"DIA_Addon_Riordian_Perm_15_00");	//Found out anything new?
 	if(Riordian_PermNews == FALSE)
 	{
-		AI_Output(self,other,"DIA_Addon_Riordian_Perm_10_01");	//Да! Я нашел подтверждение, что эта древняя цивилизация действительно поклонялась Аданосу!
+		AI_Output(self,other,"DIA_Addon_Riordian_Perm_10_01");	//It has been confirmed. The ancient culture did indeed believe in Adanos!
 		Riordian_PermNews = TRUE;
 	}
 	else
 	{
-		AI_Output(self,other,"DIA_Addon_Riordian_Perm_10_02");	//Нет, пока нет. Приходи позже.
+		AI_Output(self,other,"DIA_Addon_Riordian_Perm_10_02");	//Not really. Come back again later.
 	};
 	AI_StopProcessInfos(self);
 };
@@ -187,7 +187,7 @@ instance DIA_Addon_Riordian_TeachPre(C_Info)
 	nr = 5;
 	condition = DIA_Addon_Riordian_TeachPre_Condition;
 	information = DIA_Addon_Riordian_TeachPre_Info;
-	description = "Ватрас дал мне этот амулет ищущего огонька...";
+	description = "Vatras gave me this amulet of the searching will-o'-the-wisp...";
 };
 
 
@@ -204,10 +204,10 @@ func int DIA_Addon_Riordian_TeachPre_Condition()
 
 func void DIA_Addon_Riordian_TeachPre_Info()
 {
-	AI_Output(other,self,"DIA_Addon_Riordian_TeachPre_15_00");	//Ватрас дал мне этот амулет ищущего огонька...
-	AI_Output(self,other,"DIA_Addon_Riordian_TeachPre_10_01");	//Ага! (заинтересованно) Это редкий артефакт... Ты знаешь, что ты можешь обучать своего огонька?
-	AI_Output(other,self,"DIA_Addon_Riordian_TeachPre_15_02");	//Ты можешь научить меня этому?
-	AI_Output(self,other,"DIA_Addon_Riordian_TeachPre_10_03");	//Да, конечно. Я долгое время занимался этой областью магии.
+	AI_Output(other,self,"DIA_Addon_Riordian_TeachPre_15_00");	//Vatras gave me this amulet of the searching will-o'-the-wisp...
+	AI_Output(self,other,"DIA_Addon_Riordian_TeachPre_10_01");	//Ah! (circumspectly) A rare artifact. You can use it to train the will-o'-the-wisp, did you know that?
+	AI_Output(other,self,"DIA_Addon_Riordian_TeachPre_15_02");	//Can you help me with that?
+	AI_Output(self,other,"DIA_Addon_Riordian_TeachPre_10_03");	//Gladly. I have worked with this sort of magic for a long time.
 	Riordian_Addon_TeachWisp = TRUE;
 	Log_CreateTopic(TOPIC_Addon_KDWTeacher,LOG_NOTE);
 	B_LogEntry(TOPIC_Addon_KDWTeacher,LogText_Addon_RiordianTeachWisp);
@@ -221,7 +221,7 @@ instance DIA_Addon_Riordian_Teach(C_Info)
 	condition = DIA_Addon_Riordian_Teach_Condition;
 	information = DIA_Addon_Riordian_Teach_Info;
 	permanent = TRUE;
-	description = "Покажи мне, как тренировать моего блуждающего огонька.";
+	description = "Show me how I can train my will-o'-the-wisp.";
 };
 
 

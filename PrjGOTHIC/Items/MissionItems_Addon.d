@@ -10,7 +10,7 @@ instance ItWr_SaturasFirstMessage_Addon_Sealed(C_Item)
 	on_state[0] = Use_SaturasFirstMessage_Sealed;
 	scemeName = "MAPSEALED";
 	description = name;
-	text[0] = "Это письмо тщательно запечатано.";
+	text[0] = "This message was carefully sealed.";
 };
 
 
@@ -75,8 +75,8 @@ instance ItWr_SaturasFirstMessage_Addon(C_Item)
 	on_state[0] = Use_SaturasFirstMessage;
 	scemeName = "MAP";
 	description = name;
-	text[0] = "Письмо Сатураса Ватрасу.";
-	text[1] = "Печать сломана.";
+	text[0] = "Saturas' letter to Vatras.";
+	text[1] = "The seal was broken.";
 	inv_rotz = 180;
 	inv_rotx = 90;
 	inv_roty = 180;
@@ -84,34 +84,34 @@ instance ItWr_SaturasFirstMessage_Addon(C_Item)
 
 instance ItMi_Ornament_Addon(C_Item)
 {
-	name = "Орнамент";
+	name = "Ornament";
 	mainflag = ITEM_KAT_NONE;
 	flags = ITEM_MISSION | ITEM_MULTI;
 	value = 0;
 	visual = "ItMi_PortalRing_05.3DS";
 	material = MAT_STONE;
 	description = name;
-	text[0] = "Фрагмент большого, богато украшенного кольца.";
+	text[0] = "Fragment of a large ornamental ring.";
 	inv_zbias = 270;
 };
 
 instance ItMi_Ornament_Addon_Vatras(C_Item)
 {
-	name = "Орнамент";
+	name = "Ornament";
 	mainflag = ITEM_KAT_NONE;
 	flags = ITEM_MISSION | ITEM_MULTI;
 	value = 0;
 	visual = "ItMi_PortalRing_05.3DS";
 	material = MAT_STONE;
 	description = name;
-	text[0] = "Фрагмент большого, богато украшенного кольца.";
-	text[1] = "Его дал мне Ватрас.";
+	text[0] = "Fragment of a large ornamental ring.";
+	text[1] = "It was given to me by Vatras.";
 	inv_zbias = 270;
 };
 
 instance ItWr_Map_NewWorld_Ornaments_Addon(C_Item)
 {
-	name = "Карта Нефариуса";
+	name = "Nefarius' map";
 	mainflag = ITEM_KAT_DOCS;
 	flags = ITEM_MULTI;
 	value = 200;
@@ -120,8 +120,8 @@ instance ItWr_Map_NewWorld_Ornaments_Addon(C_Item)
 	scemeName = "MAP";
 	on_state[0] = Use_Map_NewWorld_Ornaments;
 	description = name;
-	text[0] = "На этой карте отмечены места, где, как полагает";
-	text[1] = "Нефариус, можно найти недостающие орнаменты.";
+	text[0] = "The places where Nefarius assumes the missing";
+	text[1] = "ornaments can be found are marked on this map";
 	text[5] = NAME_Value;
 	count[5] = value;
 	inv_rotz = 180;
@@ -147,7 +147,7 @@ func void Use_Map_NewWorld_Ornaments()
 
 instance ItWr_Map_NewWorld_Dexter(C_Item)
 {
-	name = "Карта земель Хориниса";
+	name = "Land Map of Khorinis";
 	mainflag = ITEM_KAT_DOCS;
 	flags = ITEM_MULTI;
 	value = 200;
@@ -156,9 +156,9 @@ instance ItWr_Map_NewWorld_Dexter(C_Item)
 	scemeName = "MAP";
 	on_state[0] = Use_Map_NewWorld_Dexter;
 	description = name;
-	text[0] = "Пират Скип пометил место,";
-	text[1] = "где я могу найти предводителя";
-	text[2] = "бандитов Декстера.";
+	text[0] = "Skip has marked the place";
+	text[1] = "where I can find the bandit chief - Dexter.";
+	text[2] = "";
 	text[5] = NAME_Value;
 	count[5] = value;
 	inv_rotz = 180;
@@ -255,39 +255,39 @@ instance ItRi_Ranger_Lares_Addon(Rangerring_Prototype)
 {
 	on_equip = Equip_ItRi_Ranger_Lares;
 	on_unequip = UnEquip_ItRi_Ranger_Lares;
-	text[1] = "Это кольцо принадлежит Ларесу.";
+	text[1] = "This ring belongs to Lares.";
 };
 
 instance ItRi_Ranger_Addon(Rangerring_Prototype)
 {
 	on_equip = Equip_ItRi_Ranger_My;
 	on_unequip = UnEquip_ItRi_Ranger_My;
-	text[1] = "Это кольцо принадлежит мне.";
+	text[1] = "This ring belongs to me.";
 };
 
 instance ItRi_Ranger_Lance_Addon(Rangerring_Prototype)
 {
 	on_equip = Equip_ItRi_Ranger_Lance;
 	on_unequip = UnEquip_ItRi_Ranger_Lance;
-	text[1] = "Это кольцо принадлежит Лансу.";
+	text[1] = "This ring belongs to Lance";
 };
 
 instance ItMi_PortalRing_Addon(C_Item)
 {
-	name = "Украшенное кольцо";
+	name = "Ornamental ring";
 	mainflag = ITEM_KAT_NONE;
 	flags = ITEM_MULTI | ITEM_MISSION;
 	value = 0;
 	visual = "ItMi_PortalRing_01.3DS";
 	material = MAT_STONE;
 	description = name;
-	text[0] = "Это кольцо открывает портал.";
+	text[0] = "This ring opens the portal.";
 	inv_zbias = 190;
 };
 
 instance ItWr_Martin_MilizEmpfehlung_Addon(C_Item)
 {
-	name = "Рекомендательное письмо Мартина";
+	name = "Martin's letter of recommendation";
 	mainflag = ITEM_KAT_DOCS;
 	flags = ITEM_MISSION;
 	value = 0;
@@ -296,8 +296,8 @@ instance ItWr_Martin_MilizEmpfehlung_Addon(C_Item)
 	on_state[0] = Use_MartinMilizEmpfehlung_Addon;
 	scemeName = "MAP";
 	description = name;
-	text[0] = "Это письмо поможет мне";
-	text[1] = "присоединиться к ополчению.";
+	text[0] = "This letter should help me be";
+	text[1] = "accepted in the militia";
 	inv_rotz = 180;
 	inv_rotx = 90;
 	inv_roty = 180;
@@ -328,7 +328,7 @@ func void Use_MartinMilizEmpfehlung_Addon()
 
 instance ItWr_RavensKidnapperMission_Addon(C_Item)
 {
-	name = "Приказы";
+	name = "Orders";
 	mainflag = ITEM_KAT_DOCS;
 	flags = ITEM_MISSION;
 	value = 0;
@@ -337,8 +337,8 @@ instance ItWr_RavensKidnapperMission_Addon(C_Item)
 	on_state[0] = Use_RavensKidnapperMission_Addon;
 	scemeName = "MAP";
 	description = name;
-	text[0] = "Я забрал это письмо у Декстера,";
-	text[1] = "предводителя бандитов.";
+	text[0] = "I took this letter from";
+	text[1] = "the bandit Dexter.";
 	inv_rotz = 180;
 	inv_rotx = 90;
 	inv_roty = 180;
@@ -383,7 +383,7 @@ func void Use_RavensKidnapperMission_Addon()
 
 instance ItWr_Vatras_KDFEmpfehlung_Addon(C_Item)
 {
-	name = "Рекомендательное письмо Ватраса";
+	name = "Vatras' letter of recommendation";
 	mainflag = ITEM_KAT_DOCS;
 	flags = ITEM_MISSION;
 	value = 0;
@@ -392,9 +392,9 @@ instance ItWr_Vatras_KDFEmpfehlung_Addon(C_Item)
 	on_state[0] = Use_VatrasKDFEmpfehlung_Addon;
 	scemeName = "MAP";
 	description = name;
-	text[0] = "Это письмо поможет мне";
-	text[1] = "попасть в монастырь магов Огня,";
-	text[2] = "не заплатив за вход.";
+	text[0] = "This letter should help me get into";
+	text[1] = "the Fire Magicians' monastery";
+	text[2] = "without tribute.";
 	inv_rotz = 180;
 	inv_rotx = 90;
 	inv_roty = 180;
@@ -430,15 +430,15 @@ instance ItMi_LostInnosStatue_Daron(C_Item)
 	visual = "ItMi_InnosStatue.3DS";
 	material = MAT_METAL;
 	description = name;
-	text[0] = "На нижней стороне выгравирован";
-	text[1] = "символ магов Огня.";
+	text[0] = "Bottom part is engraved";
+	text[1] = "with the symbol of fire mages.";
 	text[5] = NAME_Value;
 	count[5] = value;
 };
 
 instance ItWr_LuciasLoveLetter_Addon(C_Item)
 {
-	name = "Прощальное письмо Люсии";
+	name = "Lucia's farewell letter";
 	mainflag = ITEM_KAT_DOCS;
 	flags = ITEM_MISSION;
 	value = 0;
@@ -528,9 +528,9 @@ instance ItRi_Addon_BanditTrader(C_Item)
 	visual = "ItRi_Addon_BanditTrader.3ds";
 	visual_skin = 0;
 	material = MAT_METAL;
-	description = "Кольцо гильдии";
-	text[0] = "Гравированное кольцо";
-	text[1] = "гильдии торговцев Араксоса.";
+	description = "Guild ring";
+	text[0] = "Engraved ring of the";
+	text[1] = "overseas-trader guild Araxos";
 	text[5] = NAME_Value;
 	count[5] = value;
 	inv_zbias = INVCAM_ENTF_RING_STANDARD;
@@ -540,7 +540,7 @@ instance ItRi_Addon_BanditTrader(C_Item)
 
 instance ItWr_Addon_BanditTrader(C_Item)
 {
-	name = "Список товаров";
+	name = "Delivery";
 	mainflag = ITEM_KAT_DOCS;
 	flags = ITEM_MISSION;
 	value = 0;
@@ -549,8 +549,8 @@ instance ItWr_Addon_BanditTrader(C_Item)
 	on_state[0] = Use_ItWr_Addon_BanditTrader;
 	scemeName = "MAP";
 	description = name;
-	text[0] = "Я нашел это письмо у бандитов";
-	text[1] = "за фермой Секоба.";
+	text[0] = "I found this letter with the";
+	text[1] = "bandits behind Sekob's farm.";
 };
 
 
@@ -595,7 +595,7 @@ instance ItWr_Vatras2Saturas_FindRaven(C_Item)
 	on_state[0] = Use_Vatras2Saturas_FindRaven_Sealed;
 	scemeName = "MAPSEALED";
 	description = name;
-	text[0] = "Письмо Ватраса Сатурасу.";
+	text[0] = "Vatras' letter for Saturas";
 };
 
 
@@ -639,8 +639,8 @@ instance ItWr_Vatras2Saturas_FindRaven_opened(C_Item)
 	on_state[0] = Use_Vatras2Saturas_FindRaven;
 	scemeName = "MAP";
 	description = name;
-	text[0] = "Письмо Ватраса Сатурасу.";
-	text[1] = "Печать сломана.";
+	text[0] = "Vatras' letter for Saturas";
+	text[1] = "The seal was broken.";
 	inv_rotz = 180;
 	inv_rotx = 90;
 	inv_roty = 180;
@@ -660,7 +660,7 @@ instance ItAm_Addon_WispDetector(C_Item)
 	on_equip = Equip_WispDetector;
 	on_unequip = UnEquip_WispDetector;
 	description = name;
-	text[0] = "Рудный амулет блуждающего огонька.";
+	text[0] = "Ore amulet of the searching will-o'-the-wisp.";
 	text[5] = NAME_Value;
 	count[5] = value;
 	inv_zbias = INVCAM_ENTF_AMULETTE_STANDARD;
@@ -705,7 +705,7 @@ func void UnEquip_WispDetector()
 
 instance ItFo_Addon_Krokofleisch_Mission(C_Item)
 {
-	name = "Мясо болотной крысы";
+	name = "Swamprat Meat";
 	mainflag = ITEM_KAT_NONE;
 	flags = ITEM_MULTI | ITEM_MISSION;
 	value = Value_Rawmeat;
@@ -713,7 +713,7 @@ instance ItFo_Addon_Krokofleisch_Mission(C_Item)
 	material = MAT_LEATHER;
 	scemeName = "MEAT";
 	description = name;
-	text[0] = "Это мясо пахнет рыбой!";
+	text[0] = "Smells fishy somehow!";
 	text[5] = NAME_Value;
 	count[5] = value;
 };
@@ -730,8 +730,8 @@ instance ItRi_Addon_MorgansRing_Mission(C_Item)
 	on_unequip = UnEquip_1H_10;
 	wear = WEAR_EFFECT;
 	effect = "SPELLFX_ITEMGLIMMER";
-	description = "Кольцо Моргана";
-	text[0] = "Кольцо украшено множеством рун.";
+	description = "Morgan's ring";
+	text[0] = "The ring is decorated with many fine runes.";
 	text[2] = NAME_ADDON_BONUS_1H;
 	count[2] = Waffenbonus_10;
 	text[5] = NAME_Value;
@@ -743,7 +743,7 @@ instance ItRi_Addon_MorgansRing_Mission(C_Item)
 
 instance ItMi_Focus(C_Item)
 {
-	name = "Фокусирующий камень";
+	name = "Focus stone";
 	mainflag = ITEM_KAT_NONE;
 	flags = ITEM_MULTI;
 	value = 0;
@@ -756,22 +756,22 @@ instance ItMi_Focus(C_Item)
 
 instance ItMi_Addon_Steel_Paket(C_Item)
 {
-	name = "Пакет со сталью";
+	name = "Steel Package";
 	mainflag = ITEM_KAT_NONE;
 	flags = ITEM_MISSION;
 	value = 300;
 	visual = "ItMi_SteelPacket.3ds";
 	material = MAT_STONE;
 	description = name;
-	text[0] = "Пакет очень тяжелый.";
-	text[1] = "В нем находится большой слиток стали.";
+	text[0] = "This package is REALLY heavy";
+	text[1] = "It contains a fat lump of steel";
 	text[5] = NAME_Value;
 	count[5] = value;
 };
 
 instance ItWr_StonePlateCommon_Addon(C_Item)
 {
-	name = "Старая каменная табличка";
+	name = "Old Stone Tablet";
 	mainflag = ITEM_KAT_NONE;
 	flags = ITEM_MISSION | ITEM_MULTI;
 	value = Value_StonePlateCommon;
@@ -783,7 +783,7 @@ instance ItWr_StonePlateCommon_Addon(C_Item)
 	inv_roty = 0;
 	inv_rotz = 0;
 	description = name;
-	text[0] = "Серая каменная табличка.";
+	text[0] = "A gray stone tablet.";
 	text[5] = NAME_Value;
 	count[5] = value;
 };
@@ -818,7 +818,7 @@ func void Use_StonePlateCommon()
 
 instance ItMi_Addon_Stone_01(C_Item)
 {
-	name = "Красная каменная табличка";
+	name = "Red Stone Tablet";
 	mainflag = ITEM_KAT_NONE;
 	flags = ITEM_MULTI | ITEM_MISSION;
 	value = 0;
@@ -858,7 +858,7 @@ func void Use_Addon_Stone_01()
 
 instance ItMi_Addon_Stone_02(C_Item)
 {
-	name = "Фиолетовая каменная табличка";
+	name = "Purple Stone Tablet";
 	mainflag = ITEM_KAT_NONE;
 	flags = ITEM_MULTI | ITEM_MISSION;
 	value = 0;
@@ -905,7 +905,7 @@ func void Use_Addon_Stone_02()
 
 instance ItMi_Addon_Stone_03(C_Item)
 {
-	name = "Синяя каменная табличка";
+	name = "Blue Stone Tablet";
 	mainflag = ITEM_KAT_NONE;
 	flags = ITEM_MULTI | ITEM_MISSION;
 	value = 0;
@@ -944,7 +944,7 @@ func void Use_Addon_Stone_03()
 
 instance ItMi_Addon_Stone_04(C_Item)
 {
-	name = "Зеленая каменная табличка";
+	name = "Green Stone Tablet";
 	mainflag = ITEM_KAT_NONE;
 	flags = ITEM_MULTI | ITEM_MISSION;
 	value = 0;
@@ -984,7 +984,7 @@ func void Use_Addon_Stone_04()
 
 instance ItMi_Addon_Stone_05(C_Item)
 {
-	name = "Желтая каменная табличка";
+	name = "Yellow Stone Tablet";
 	mainflag = ITEM_KAT_NONE;
 	flags = ITEM_MULTI | ITEM_MISSION;
 	value = 0;
@@ -1239,7 +1239,7 @@ instance ItKe_Addon_Heiler(C_Item)
 
 instance ItMi_TempelTorKey(C_Item)
 {
-	name = "Каменная табличка Куарходрона";
+	name = "Stone tablet of Quarhodron";
 	mainflag = ITEM_KAT_DOCS;
 	flags = ITEM_MISSION | ITEM_MULTI;
 	value = 0;
@@ -1248,7 +1248,7 @@ instance ItMi_TempelTorKey(C_Item)
 	scemeName = "MAP";
 	on_state[0] = Use_TempelTorKey;
 	description = name;
-	text[0] = "Ключ от храма Аданоса.";
+	text[0] = "The key to the temple of Adanos.";
 };
 
 
@@ -1269,7 +1269,7 @@ func void Use_TempelTorKey()
 
 instance ItMi_Addon_Bloodwyn_Kopf(C_Item)
 {
-	name = "Голова Бладвина";
+	name = "Bloodwyn's Head";
 	mainflag = ITEM_KAT_NONE;
 	flags = ITEM_MISSION;
 	value = 0;
@@ -1280,7 +1280,7 @@ instance ItMi_Addon_Bloodwyn_Kopf(C_Item)
 
 instance ItMi_FakeBloodwynHead(C_Item)
 {
-	name = "Голова Бладвина";
+	name = "Bloodwyn's Head";
 	mainflag = ITEM_KAT_NONE;
 	flags = ITEM_MULTI;
 	visual = "ItMi_Head_Bloodwyn_01.3ds";
@@ -1326,7 +1326,7 @@ func void Use_TreasureMap()
 
 instance ItMi_Addon_GregsTreasureBottle_MIS(C_Item)
 {
-	name = "Бутылка";
+	name = "Bottle";
 	mainflag = ITEM_KAT_NONE;
 	flags = ITEM_MISSION;
 	value = 0;
@@ -1335,7 +1335,7 @@ instance ItMi_Addon_GregsTreasureBottle_MIS(C_Item)
 	on_state[0] = Use_GregsBottle;
 	scemeName = "MAPSEALED";
 	description = name;
-	text[0] = "В бутылке находится листок бумаги.";
+	text[0] = "There is a piece of paper in the bottle.";
 };
 
 
@@ -1348,7 +1348,7 @@ func void Use_GregsBottle()
 
 instance ItMi_ErolsKelch(C_Item)
 {
-	name = "Поцарапанная серебряная чаша";
+	name = "Scratched Silver Bowl";
 	mainflag = ITEM_KAT_NONE;
 	flags = ITEM_MULTI;
 	value = 125;

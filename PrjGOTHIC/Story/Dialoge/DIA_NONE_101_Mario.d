@@ -260,7 +260,7 @@ instance DIA_Mario_LeaveMyShip(C_Info)
 	condition = DIA_Mario_LeaveMyShip_Condition;
 	information = DIA_Mario_LeaveMyShip_Info;
 	permanent = TRUE;
-	description = "Я понял, что ты мне не нужен!";
+	description = "I can't use you after all!";
 };
 
 
@@ -274,8 +274,8 @@ func int DIA_Mario_LeaveMyShip_Condition()
 
 func void DIA_Mario_LeaveMyShip_Info()
 {
-	AI_Output(other,self,"DIA_Mario_LeaveMyShip_15_00");	//Я понял, что ты мне не нужен!
-	AI_Output(self,other,"DIA_Mario_LeaveMyShip_07_01");	//Как скажешь. Ты знаешь, где искать меня!
+	AI_Output(other,self,"DIA_Mario_LeaveMyShip_15_00");	//I can't use you after all!
+	AI_Output(self,other,"DIA_Mario_LeaveMyShip_07_01");	//As you like. You know where to find me!
 	Mario_IsOnBoard = LOG_OBSOLETE;
 	CrewmemberFree_Count -= 1;
 	AI_StopProcessInfos(self);
@@ -291,7 +291,7 @@ instance DIA_Mario_StillNeedYou(C_Info)
 	condition = DIA_Mario_StillNeedYou_Condition;
 	information = DIA_Mario_StillNeedYou_Info;
 	permanent = TRUE;
-	description = "Ты мне все-таки нужен!";
+	description = "I can use you after all!";
 };
 
 
@@ -305,15 +305,15 @@ func int DIA_Mario_StillNeedYou_Condition()
 
 func void DIA_Mario_StillNeedYou_Info()
 {
-	AI_Output(other,self,"DIA_Mario_StillNeedYou_15_00");	//Ты мне все-таки нужен!
+	AI_Output(other,self,"DIA_Mario_StillNeedYou_15_00");	//I can use you after all!
 	if((Mario_IsOnBoard == LOG_OBSOLETE) && (self.aivar[AIV_Nerver] <= 2))
 	{
-		AI_Output(self,other,"DIA_Mario_StillNeedYou_07_01");	//Я знал! Увидимся на корабле!
+		AI_Output(self,other,"DIA_Mario_StillNeedYou_07_01");	//I knew it! I'll see you on the ship!
 		B_JoinShip(self);
 	}
 	else
 	{
-		AI_Output(self,other,"DIA_Mario_StillNeedYou_07_02");	//Ты не смеешь так обращаться со мной. Плевать я на тебя хотел!
+		AI_Output(self,other,"DIA_Mario_StillNeedYou_07_02");	//You can't treat me like that. I'll gut you!
 		AI_StopProcessInfos(self);
 		Mario_IsOnBoard = LOG_FAILED;
 		self.flags = 0;

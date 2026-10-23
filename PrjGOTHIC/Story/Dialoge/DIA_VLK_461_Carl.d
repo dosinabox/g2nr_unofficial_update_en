@@ -12,8 +12,8 @@ instance DIA_Carl_EXIT(C_Info)
 
 func void B_CarlSayHallo()
 {
-	AI_Output(self,other,"DIA_Carl_Hallo_05_00");	//Похоже, в городе есть несколько воров, которые крадут у зажиточных граждан.
-	AI_Output(self,other,"DIA_Carl_Hallo_05_01");	//Городская стража недавно перевернула портовый квартал вверх дном, но они ничего не нашли.
+	AI_Output(self,other,"DIA_Carl_Hallo_05_00");	//It would seem that we have a few thieves in the city who steal stuff from the rich people.
+	AI_Output(self,other,"DIA_Carl_Hallo_05_01");	//The city guard recently turned the harbor district upside-down - but they didn't find anything.
 };
 
 
@@ -37,24 +37,24 @@ func int DIA_Carl_Hallo_Condition()
 
 func void DIA_Carl_Hallo_Info()
 {
-	AI_Output(self,other,"DIA_Carl_Hallo_05_02");	//Что привело тебя в этот бедный район? Что ты ищешь здесь?
+	AI_Output(self,other,"DIA_Carl_Hallo_05_02");	//What led you into this poor area? What are looking for here?
 	Info_ClearChoices(DIA_Carl_Hallo);
-	Info_AddChoice(DIA_Carl_Hallo,"Я заблудился.",DIA_Carl_Hallo_verlaufen);
-	Info_AddChoice(DIA_Carl_Hallo,"Я просто брожу, осматриваю окрестности.",DIA_Carl_Hallo_umsehen);
+	Info_AddChoice(DIA_Carl_Hallo,"I've lost my way.",DIA_Carl_Hallo_verlaufen);
+	Info_AddChoice(DIA_Carl_Hallo,"I'm just looking around a bit.",DIA_Carl_Hallo_umsehen);
 };
 
 func void DIA_Carl_Hallo_verlaufen()
 {
-	AI_Output(other,self,"DIA_Carl_Hallo_verlaufen_15_00");	//Я заблудился.
-	AI_Output(self,other,"DIA_Carl_Hallo_verlaufen_05_01");	//Тогда смотри, чтобы тебя не ограбили.
+	AI_Output(other,self,"DIA_Carl_Hallo_verlaufen_15_00");	//I've lost my way.
+	AI_Output(self,other,"DIA_Carl_Hallo_verlaufen_05_01");	//Then watch out that you aren't robbed.
 	B_CarlSayHallo();
 	Info_ClearChoices(DIA_Carl_Hallo);
 };
 
 func void DIA_Carl_Hallo_umsehen()
 {
-	AI_Output(other,self,"DIA_Carl_Hallo_umsehen_15_00");	//Я просто брожу, осматриваю окрестности.
-	AI_Output(self,other,"DIA_Carl_Hallo_umsehen_05_01");	//Ага. Смотри, зазеваешься и лишишься кошелька.
+	AI_Output(other,self,"DIA_Carl_Hallo_umsehen_15_00");	//I'm just looking around a bit.
+	AI_Output(self,other,"DIA_Carl_Hallo_umsehen_05_01");	//Aha. Then you had better not be caught looking around.
 	B_CarlSayHallo();
 	Info_ClearChoices(DIA_Carl_Hallo);
 };
@@ -66,7 +66,7 @@ instance DIA_Carl_Diebe(C_Info)
 	nr = 3;
 	condition = DIA_Carl_Diebe_Condition;
 	information = DIA_Carl_Diebe_Info;
-	description = "Что ты знаешь о ворах?";
+	description = "What do you know about the thieves?";
 };
 
 
@@ -77,10 +77,10 @@ func int DIA_Carl_Diebe_Condition()
 
 func void DIA_Carl_Diebe_Info()
 {
-	AI_Output(other,self,"DIA_Carl_Diebe_15_00");	//Что ты знаешь о ворах?
-	AI_Output(self,other,"DIA_Carl_Diebe_05_01");	//Ничего. Но все горожане напуганы и становятся недоверчивыми - особенно к чужакам.
-	AI_Output(self,other,"DIA_Carl_Diebe_05_02");	//Смотри, чтобы тебя не застали в чужом доме. У нас этого не любят.
-	AI_Output(self,other,"DIA_Carl_Diebe_05_03");	//Да, ты должен сам защищаться от воров. Хорошая дубинка - лучше всего.
+	AI_Output(other,self,"DIA_Carl_Diebe_15_00");	//What do you know about the thieves?
+	AI_Output(self,other,"DIA_Carl_Diebe_05_01");	//Nothing. But all the citizens are scared and have become distrustful - particularly towards strangers.
+	AI_Output(self,other,"DIA_Carl_Diebe_05_02");	//Don't get caught in strange houses - no one takes kindly to that.
+	AI_Output(self,other,"DIA_Carl_Diebe_05_03");	//Yes, you have to protect yourself against thieves. A sturdy cudgel works best.
 };
 
 
@@ -90,7 +90,7 @@ instance DIA_Carl_Lernen(C_Info)
 	nr = 3;
 	condition = DIA_Carl_Lernen_Condition;
 	information = DIA_Carl_Lernen_Info;
-	description = "Ты можешь научить меня чему-нибудь?";
+	description = "Can you teach me something?";
 };
 
 
@@ -101,15 +101,15 @@ func int DIA_Carl_Lernen_Condition()
 
 func void DIA_Carl_Lernen_Info()
 {
-	AI_Output(other,self,"DIA_Carl_Lernen_15_00");	//Ты можешь научить меня чему-нибудь?
-	AI_Output(self,other,"DIA_Carl_Lernen_05_01");	//Ох, я всего лишь кую скобяные изделия и гвозди и чиню различные железяки.
-	AI_Output(self,other,"DIA_Carl_Lernen_05_02");	//Но я мало что знаю об изготовлении оружия, чтобы учить тебя этому.
-	AI_Output(self,other,"DIA_Carl_Lernen_05_03");	//Если ты хочешь обучиться этому ремеслу, поговори с Гарадом. Он-то уж точно знает, как ковать оружие!
-	AI_Output(self,other,"DIA_Carl_Lernen_05_04");	//Но если ты хочешь немного потренировать свои мускулы, тут я могу помочь.
+	AI_Output(other,self,"DIA_Carl_Lernen_15_00");	//Can you teach me anything?
+	AI_Output(self,other,"DIA_Carl_Lernen_05_01");	//Oh, I'm forging a few fittings and nails and repairing iron parts.
+	AI_Output(self,other,"DIA_Carl_Lernen_05_02");	//But I don't know enough about forging weapons to be able to instruct you.
+	AI_Output(self,other,"DIA_Carl_Lernen_05_03");	//If you want to learn that, then go see Harad. He sure knows how to forge weapons!
+	AI_Output(self,other,"DIA_Carl_Lernen_05_04");	//But if you want to train your muscles a bit, I can help you with that.
 	if(DIA_Kardif_Lernen_permanent == FALSE)
 	{
 		Log_CreateTopic(TOPIC_CityTeacher,LOG_NOTE);
-		B_LogEntry(TOPIC_CityTeacher,"Карл, кузнец в портовом квартале, может сделать меня сильнее.");
+		B_LogEntry(TOPIC_CityTeacher,"Carl, the smith in the harbor district, can help me become stronger.");
 	};
 };
 
@@ -137,7 +137,7 @@ instance DIA_Carl_Wieviel(C_Info)
 	nr = 3;
 	condition = DIA_Carl_Wieviel_Condition;
 	information = DIA_Carl_Wieviel_Info;
-	description = "Сколько ты берешь за обучение?";
+	description = "How much do you charge for the training?";
 };
 
 
@@ -151,15 +151,15 @@ func int DIA_Carl_Wieviel_Condition()
 
 func void DIA_Carl_Wieviel_Info()
 {
-	AI_Output(other,self,"DIA_Carl_Wieviel_15_00");	//Сколько ты берешь за обучение?
+	AI_Output(other,self,"DIA_Carl_Wieviel_15_00");	//How much do you charge for the training?
 	if(C_CarlCanTeachForFree())
 	{
-		AI_Output(self,other,"DIA_Carl_Wieviel_05_01");	//Я слышал, что ты сделал для Эдды. Я буду тренировать тебя бесплатно.
+		AI_Output(self,other,"DIA_Carl_Wieviel_05_01");	//I heard what you did for Edda. I'll train you for nothing.
 		Carl_TeachSTR = TRUE;
 	}
 	else
 	{
-		AI_Output(self,other,"DIA_Carl_Wieviel_05_02");	//50 золотых монет - и я помогу тебе стать сильнее.
+		AI_Output(self,other,"DIA_Carl_Wieviel_05_02");	//50 gold pieces and I'll help you to become stronger.
 	};
 };
 
@@ -185,20 +185,20 @@ func int DIA_Carl_bezahlen_Condition()
 
 func void DIA_Carl_bezahlen_Info()
 {
-	AI_Output(other,self,"DIA_Carl_bezahlen_15_00");	//Я хочу потренироваться с тобой.
+	AI_Output(other,self,"DIA_Carl_bezahlen_15_00");	//I want to train with you.
 	if(C_CarlCanTeachForFree())
 	{
-		AI_Output(self,other,"DIA_Carl_bezahlen_05_01");	//Я слышал, что ты сделал для Эдды. Я буду тренировать тебя бесплатно.
+		AI_Output(self,other,"DIA_Carl_bezahlen_05_01");	//I heard what you did for Edda. I'll train you for nothing.
 		Carl_TeachSTR = TRUE;
 	}
 	else if(B_GiveInvItems(other,self,ItMi_Gold,50))
 	{
-		AI_Output(self,other,"DIA_Carl_bezahlen_05_02");	//Хорошо, мы можем начать, как только ты будешь готов.
+		AI_Output(self,other,"DIA_Carl_bezahlen_05_02");	//Good, we can get started as soon as you're ready.
 		Carl_TeachSTR = TRUE;
 	}
 	else
 	{
-		AI_Output(self,other,"DIA_Carl_bezahlen_05_03");	//Принеси золото, и я потренирую тебя.
+		AI_Output(self,other,"DIA_Carl_bezahlen_05_03");	//Get the gold, then I'll train you.
 	};
 };
 
@@ -218,7 +218,7 @@ instance DIA_Carl_Teach(C_Info)
 	condition = DIA_Carl_Teach_Condition;
 	information = DIA_Carl_Teach_Info;
 	permanent = TRUE;
-	description = "Я хочу стать сильнее.";
+	description = "I want to become stronger.";
 };
 
 
@@ -232,7 +232,7 @@ func int DIA_Carl_Teach_Condition()
 
 func void DIA_Carl_Teach_Info()
 {
-	AI_Output(other,self,"DIA_Carl_Teach_15_00");	//Я хочу стать сильнее.
+	AI_Output(other,self,"DIA_Carl_Teach_15_00");	//I want to become stronger.
 	B_BuildLearnDialog_Carl();
 };
 
@@ -263,7 +263,7 @@ instance DIA_Carl_RepairNecklace(C_Info)
 	nr = 8;
 	condition = DIA_Carl_RepairNecklace_Condition;
 	information = DIA_Carl_RepairNecklace_Info;
-	description = "Ты можешь чинить драгоценности?";
+	description = "Can you repair jewlery?";
 };
 
 
@@ -285,7 +285,7 @@ func int DIA_Carl_RepairNecklace_Condition()
 func void DIA_Carl_RepairNecklace_Info()
 {
 	DIA_Common_CanYouRepairJewelry();
-	AI_Output(self,other,"DIA_Carl_Lernen_05_01");	//Ох, я всего лишь кую скобяные изделия и гвозди и чиню различные железяки.
+	AI_Output(self,other,"DIA_Carl_Lernen_05_01");	//Oh, I'm forging a few fittings and nails and repairing iron parts.
 	MIS_SCKnowsInnosEyeIsBroken = TRUE;
 };
 

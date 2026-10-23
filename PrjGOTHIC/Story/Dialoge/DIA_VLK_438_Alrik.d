@@ -16,7 +16,7 @@ instance DIA_Alrik_Hallo(C_Info)
 	nr = 1;
 	condition = DIA_Alrik_Hallo_Condition;
 	information = DIA_Alrik_Hallo_Info;
-	description = "Что ты делаешь здесь?";
+	description = "What are you doing here?";
 };
 
 
@@ -27,20 +27,20 @@ func int DIA_Alrik_Hallo_Condition()
 
 func void DIA_Alrik_Hallo_Info()
 {
-	AI_Output(other,self,"DIA_Alrik_Hallo_15_00");	//Что ты делаешь здесь?
+	AI_Output(other,self,"DIA_Alrik_Hallo_15_00");	//What are you doing here?
 	if(Npc_GetDistToWP(self,"NW_CITY_PATH_HABOUR_16_01") <= 500)
 	{
-		AI_Output(self,other,"DIA_Alrik_Hallo_09_01");	//(смеется) Это мой дом!
+		AI_Output(self,other,"DIA_Alrik_Hallo_09_01");	//(laughs) This is my home!
 	}
 	else if(Npc_GetDistToWP(self,"NW_CITY_HABOUR_TAVERN01_01") <= 500)
 	{
-		AI_Output(self,other,"DIA_Alrik_Hallo_09_02");	//А что мне еще делать здесь? Я пью.
+		AI_Output(self,other,"DIA_Alrik_Hallo_09_02");	//What am I supposed to do here? I'm drinking.
 	}
 	else
 	{
-		AI_Output(self,other,"DIA_Alrik_Hallo_09_03");	//Я собираюсь немного прогуляться.
+		AI_Output(self,other,"DIA_Alrik_Hallo_09_03");	//I'm going for a little walk.
 	};
-	AI_Output(self,other,"DIA_Alrik_Hallo_09_04");	//Но если ты имеешь в виду, что я делаю днем - то я устраиваю бои.
+	AI_Output(self,other,"DIA_Alrik_Hallo_09_04");	//But if you mean, what do I do all day - I arrange fights.
 };
 
 
@@ -50,7 +50,7 @@ instance DIA_Alrik_YouFight(C_Info)
 	nr = 1;
 	condition = DIA_Alrik_YouFight_Condition;
 	information = DIA_Alrik_YouFight_Info;
-	description = "Ты устраиваешь бои?";
+	description = "You arrange fights?";
 };
 
 
@@ -64,13 +64,13 @@ func int DIA_Alrik_YouFight_Condition()
 
 func void DIA_Alrik_YouFight_Info()
 {
-	AI_Output(other,self,"DIA_Alrik_YouFight_15_00");	//Ты устраиваешь бои?
-	AI_Output(self,other,"DIA_Alrik_YouFight_09_01");	//Каждый день, с полудня до вечера.
+	AI_Output(other,self,"DIA_Alrik_YouFight_15_00");	//You arrange fights?
+	AI_Output(self,other,"DIA_Alrik_YouFight_09_01");	//Every day, from noon until evening.
 	if(Npc_GetDistToWP(self,"NW_CITY_PATH_HABOUR_16_01") <= 500)
 	{
-		AI_Output(self,other,"DIA_Alrik_YouFight_09_02");	//И прямо здесь!
+		AI_Output(self,other,"DIA_Alrik_YouFight_09_02");	//And right here!
 	};
-	AI_Output(self,other,"DIA_Alrik_YouFight_09_03");	//За складом в портовом квартале - здесь мой дом!
+	AI_Output(self,other,"DIA_Alrik_YouFight_09_03");	//Behind the warehouse in the harbor district - home, sweet home!
 };
 
 
@@ -80,7 +80,7 @@ instance DIA_Alrik_Regeln(C_Info)
 	nr = 1;
 	condition = DIA_Alrik_Regeln_Condition;
 	information = DIA_Alrik_Regeln_Info;
-	description = "Каковы правила боев?";
+	description = "What are the rules for the fight?";
 };
 
 
@@ -94,13 +94,13 @@ func int DIA_Alrik_Regeln_Condition()
 
 func void DIA_Alrik_Regeln_Info()
 {
-	AI_Output(other,self,"DIA_Alrik_Regeln_15_00");	//Каковы правила боев?
-	AI_Output(self,other,"DIA_Alrik_Regeln_09_01");	//Это просто: разрешено все обычное оружие. Никаких луков, арбалетов и НИКАКОЙ магии!
-	AI_Output(self,other,"DIA_Alrik_Regeln_09_02");	//Мы сражаемся, пока один из нас не упадет. Как только один из нас окажется распростертым на земле, бой окончен, понятно?
-	AI_Output(self,other,"DIA_Alrik_Regeln_09_03");	//Кто сбежит - тот проиграл! То есть, если ты вышел из боя, то я победил!
-	AI_Output(self,other,"DIA_Alrik_Regeln_09_04");	//Ставка - 50 золотых. Если ты победишь, ты получишь 100 монет. Если нет - ну, тогда твои деньги останутся у меня. (ухмыляется)
-	AI_Output(self,other,"DIA_Alrik_Regeln_09_05");	//Понял?
-	AI_Output(other,self,"DIA_Alrik_Regeln_15_06");	//Да!
+	AI_Output(other,self,"DIA_Alrik_Regeln_15_00");	//What are the rules for the fight?
+	AI_Output(self,other,"DIA_Alrik_Regeln_09_01");	//Quite simple: All regular weapons are allowed. No bows or crossbows and NO magic!
+	AI_Output(self,other,"DIA_Alrik_Regeln_09_02");	//We fight until one of us drops. And as soon as one of us is flat on his back, it's over, got it?
+	AI_Output(self,other,"DIA_Alrik_Regeln_09_03");	//Whoever leaves the corner is out! So if you quit, I win!
+	AI_Output(self,other,"DIA_Alrik_Regeln_09_04");	//The stake is 50 gold coins. If you win, you get 100 back. If not - well - then your money is down the drain. (grins)
+	AI_Output(self,other,"DIA_Alrik_Regeln_09_05");	//Got it?
+	AI_Output(other,self,"DIA_Alrik_Regeln_15_06");	//Yep!
 };
 
 func void B_Alrik_Again()
@@ -112,7 +112,7 @@ func void B_Alrik_Again()
 	};
 	if(C_DaysSinceEvent(Alrik_ArenaKampfVerloren_Day,2))
 	{
-		AI_Output(self,other,"DIA_Alrik_Add_09_03");	//Как дела? Ты хочешь сразиться со мной еще раз? Я думаю, за это время я стал лучше...
+		AI_Output(self,other,"DIA_Alrik_Add_09_03");	//How's it going? Do you want to go up against me again? I think I've gotten better in the meantime ...
 	}
 	else
 	{
@@ -185,8 +185,8 @@ func void DIA_Alrik_NewFights5_Info()
 
 func void B_Alrik_Enough()
 {
-	AI_Output(self,other,"DIA_Alrik_WannaFight_09_05");	//Мне кажется, ты побеждаешь слишком часто.
-	AI_Output(self,other,"DIA_Alrik_WannaFight_09_06");	//Не пойми меня неверно, но моя башка все еще гудит после прошлого раза...
+	AI_Output(self,other,"DIA_Alrik_WannaFight_09_05");	//I think you've won often enough.
+	AI_Output(self,other,"DIA_Alrik_WannaFight_09_06");	//Don't get me wrong, but my skull's still buzzing from the last time...
 };
 
 var int Alrik_FightsIsOver;
@@ -199,7 +199,7 @@ instance DIA_Alrik_WannaFight(C_Info)
 	condition = DIA_Alrik_WannaFight_Condition;
 	information = DIA_Alrik_WannaFight_Info;
 	permanent = TRUE;
-	description = "Я хочу сразиться с тобой!";
+	description = "I want to fight against you!";
 };
 
 
@@ -213,27 +213,27 @@ func int DIA_Alrik_WannaFight_Condition()
 
 func void DIA_Alrik_WannaFight_Info()
 {
-	AI_Output(other,self,"DIA_Alrik_WannaFight_15_00");	//Я хочу сразиться с тобой!
+	AI_Output(other,self,"DIA_Alrik_WannaFight_15_00");	//I want to fight against you!
 	if(((Alrik_ArenaKampfVerloren > 0) && !Npc_HasItems(self,ItMw_AlriksSword_MIS)) || !Npc_HasEquippedMeleeWeapon(self))
 	{
 		if((MIS_Alrik_Sword == LOG_SUCCESS) || (Alrik_Sword_Once == TRUE))
 		{
-			AI_Output(self,other,"DIA_Alrik_WannaFight_09_01");	//Сначала верни мне мой меч. А там посмотрим...
+			AI_Output(self,other,"DIA_Alrik_WannaFight_09_01");	//First give me back my sword. Then we'll see...
 		}
 		else
 		{
-			AI_Output(self,other,"DIA_Alrik_WannaFight_09_02");	//Нет, нет. Прежде, чем выйти против тебя еще раз, мне нужно раздобыть оружие получше!
-			AI_Output(self,other,"DIA_Alrik_WannaFight_09_03");	//Мне несколько дней назад пришлось продать свой меч.
-			AI_Output(self,other,"DIA_Alrik_WannaFight_09_04");	//С ним я непобедим! Если ты вернешь его мне, я готов опять сражаться с тобой!
+			AI_Output(self,other,"DIA_Alrik_WannaFight_09_02");	//Nah, nah. Before I go up against you again, I need a better weapon!
+			AI_Output(self,other,"DIA_Alrik_WannaFight_09_03");	//I had to sell my sword a few days ago.
+			AI_Output(self,other,"DIA_Alrik_WannaFight_09_04");	//With that baby, I'm unbeatable! If you get it back for me, I'll take you on again!
 			Log_CreateTopic(TOPIC_AlrikSchwert,LOG_MISSION);
 			Log_SetTopicStatus(TOPIC_AlrikSchwert,LOG_RUNNING);
 			if(Npc_KnowsInfo(other,DIA_Alrik_WerSchwert))
 			{
-				B_LogEntry(TOPIC_AlrikSchwert,"Альрик продал свой меч торговцу Джоре. Он будет сражаться со мной, только если я верну ему его меч.");
+				B_LogEntry(TOPIC_AlrikSchwert,"Alrik sold his sword to the merchant Jora.");
 			}
 			else
 			{
-				B_LogEntry(TOPIC_AlrikSchwert,"Альрик будет сражаться со мной, только если я верну ему его меч.");
+				B_LogEntry(TOPIC_AlrikSchwert,"Alrik sold his sword to the merchant Jora.");
 			};
 			Alrik_VomSchwertErzaehlt = TRUE;
 			Alrik_Sword_Once = TRUE;
@@ -241,72 +241,72 @@ func void DIA_Alrik_WannaFight_Info()
 	}
 	else if((Kapitel <= 2) && (Alrik_ArenaKampfVerloren > 3))
 	{
-		AI_Output(self,other,"DIA_Alrik_Add_09_00");	//Я думаю, пока хватит...
+		AI_Output(self,other,"DIA_Alrik_Add_09_00");	//I think that should be enough for now...
 		if(Wld_IsTime(11,0,19,0))
 		{
-			AI_Output(self,other,"DIA_Alrik_Add_09_02");	//Заходи позже. А пока я потренируюсь...
+			AI_Output(self,other,"DIA_Alrik_Add_09_02");	//Let me have a short break.
 		}
 		else
 		{
-			AI_Output(self,other,"DIA_Alrik_Add_09_01");	//Дай мне немного передохнуть.
+			AI_Output(self,other,"DIA_Alrik_Add_09_01");	//Let me have a short break.
 		};
 	}
 	else if((Kapitel >= 3) && (Kapitel <= 4) && (Alrik_ArenaKampfVerloren > 6))
 	{
 		B_Alrik_Enough();
-		AI_Output(self,other,"DIA_Lehmar_NOCHMALGELD_09_03");	//Заходи через несколько дней!
+		AI_Output(self,other,"DIA_Lehmar_NOCHMALGELD_09_03");	//Come back in a few days!
 	}
 	else if((Kapitel >= 5) && (Alrik_ArenaKampfVerloren > 9))
 	{
 		B_Alrik_Enough();
-		AI_Output(self,other,"DIA_Alrik_Add_09_04");	//Кроме того, я сегодня заработал уже достаточно денег.
-		AI_Output(self,other,"DIA_Alrik_Add_09_05");	//С меня хватит. Я собираюсь подыскать себе другое местечко в городе...
-		AI_Output(self,other,"DIA_Alrik_Add_09_06");	//Кто знает, может, я открою оружейную лавку...
+		AI_Output(self,other,"DIA_Alrik_Add_09_04");	//Besides, I've scraped enough gold together by now.
+		AI_Output(self,other,"DIA_Alrik_Add_09_05");	//I'm quitting, and I'm going to find me a place to stay somewhere in the city...
+		AI_Output(self,other,"DIA_Alrik_Add_09_06");	//Who knows, maybe I'll open a weapons shop...
 		Alrik_FightsIsOver = TRUE;
 	}
 	else if(Wld_IsTime(11,0,19,0))
 	{
-		AI_Output(self,other,"DIA_Alrik_WannaFight_09_07");	//У тебя есть 50 золотых?
+		AI_Output(self,other,"DIA_Alrik_WannaFight_09_07");	//Do you have 50 gold pieces?
 		Info_ClearChoices(DIA_Alrik_WannaFight);
-		Info_AddChoice(DIA_Alrik_WannaFight,"Нет...",DIA_Alrik_WannaFight_NoGold);
+		Info_AddChoice(DIA_Alrik_WannaFight,"Nope...",DIA_Alrik_WannaFight_NoGold);
 		if(Npc_HasItems(other,ItMi_Gold) >= 50)
 		{
-			Info_AddChoice(DIA_Alrik_WannaFight,"Вот, держи...",DIA_Alrik_WannaFight_Gold);
+			Info_AddChoice(DIA_Alrik_WannaFight,"Here you are...",DIA_Alrik_WannaFight_Gold);
 		};
 	}
 	else
 	{
-		AI_Output(self,other,"DIA_Alrik_WannaFight_09_08");	//Я сражаюсь только с полудня до вечера.
-		AI_Output(self,other,"DIA_Alrik_WannaFight_09_09");	//Бои имеют смысл, только если есть достаточно зрителей, делающих ставки!
+		AI_Output(self,other,"DIA_Alrik_WannaFight_09_08");	//I only fight from noon until evening.
+		AI_Output(self,other,"DIA_Alrik_WannaFight_09_09");	//The fighting is only worth it if there are enough viewers to make bets!
 		if(Wld_IsTime(19,0,3,30))
 		{
-			AI_Output(self,other,"DIA_Alrik_WannaFight_09_10");	//Сейчас слишком поздно. Приходи завтра в полдень!
+			AI_Output(self,other,"DIA_Alrik_WannaFight_09_10");	//It's much too late now. Come back tomorrow at noon!
 		}
 		else
 		{
-			AI_Output(self,other,"DIA_Alrik_WannaFight_09_11");	//Все еще слишком рано, заходи позже!
+			AI_Output(self,other,"DIA_Alrik_WannaFight_09_11");	//It's still too early, come back later!
 		};
 	};
 };
 
 func void DIA_Alrik_WannaFight_Gold()
 {
-	AI_Output(other,self,"DIA_Alrik_WannaFight_Gold_15_00");	//Вот, держи...
+	AI_Output(other,self,"DIA_Alrik_WannaFight_Gold_15_00");	//Here you are ...
 	B_GiveInvItems(other,self,ItMi_Gold,50);
-	AI_Output(self,other,"DIA_Alrik_WannaFight_Gold_09_01");	//(громко) У нас новый боец!
-	AI_Output(self,other,"DIA_Alrik_WannaFight_Gold_09_02");	//Ставки сделаны...
+	AI_Output(self,other,"DIA_Alrik_WannaFight_Gold_09_01");	//(loudly) We have a new challenger!
+	AI_Output(self,other,"DIA_Alrik_WannaFight_Gold_09_02");	//The bets are placed...
 	B_RemoveEveryInvItem(self,ItMi_Gold);
 	CreateInvItems(self,ItMi_Gold,100);
-	AI_Output(self,other,"DIA_Alrik_WannaFight_Gold_09_03");	//Ты готов?
+	AI_Output(self,other,"DIA_Alrik_WannaFight_Gold_09_03");	//Are you ready?
 	Info_ClearChoices(DIA_Alrik_WannaFight);
-	Info_AddChoice(DIA_Alrik_WannaFight,"Подожди секундочку...",DIA_Alrik_WannaFight_Moment);
-	Info_AddChoice(DIA_Alrik_WannaFight,"Иди сюда!",DIA_Alrik_WannaFight_NOW);
+	Info_AddChoice(DIA_Alrik_WannaFight,"Just a second...",DIA_Alrik_WannaFight_Moment);
+	Info_AddChoice(DIA_Alrik_WannaFight,"Come here!",DIA_Alrik_WannaFight_NOW);
 };
 
 func void DIA_Alrik_WannaFight_NoGold()
 {
-	AI_Output(other,self,"DIA_Alrik_WannaFight_NoGold_15_00");	//Нет...
-	AI_Output(self,other,"DIA_Alrik_WannaFight_NoGold_09_01");	//Тогда найди их! Без ставок боя не будет!
+	AI_Output(other,self,"DIA_Alrik_WannaFight_NoGold_15_00");	//Nope ...
+	AI_Output(self,other,"DIA_Alrik_WannaFight_NoGold_09_01");	//Then go get them! No fighting without a stake!
 	Info_ClearChoices(DIA_Alrik_WannaFight);
 };
 
@@ -325,16 +325,16 @@ func void B_Alrik_StartFight()
 
 func void DIA_Alrik_WannaFight_NOW()
 {
-	AI_Output(other,self,"DIA_Alrik_WannaFight_NOW_15_00");	//Иди сюда!
-	AI_Output(self,other,"DIA_Alrik_WannaFight_NOW_09_01");	//Посмотрим, на что ты способен!
+	AI_Output(other,self,"DIA_Alrik_WannaFight_NOW_15_00");	//Come here!
+	AI_Output(self,other,"DIA_Alrik_WannaFight_NOW_09_01");	//Then let's see what you can do!
 	Info_ClearChoices(DIA_Alrik_WannaFight);
 	B_Alrik_StartFight();
 };
 
 func void DIA_Alrik_WannaFight_Moment()
 {
-	AI_Output(other,self,"DIA_Alrik_WannaFight_Moment_15_00");	//Подожди секундочку...
-	AI_Output(self,other,"DIA_Alrik_WannaFight_Moment_09_01");	//Как хочешь... а я начинаю сейчас!
+	AI_Output(other,self,"DIA_Alrik_WannaFight_Moment_15_00");	//Just a second ...
+	AI_Output(self,other,"DIA_Alrik_WannaFight_Moment_09_01");	//Take your time...I'm starting now!
 	Info_ClearChoices(DIA_Alrik_WannaFight);
 	B_Alrik_StartFight();
 };
@@ -372,21 +372,21 @@ func void DIA_Alrik_AfterFight_Info()
 	{
 		if(self.aivar[AIV_LastFightAgainstPlayer] == FIGHT_LOST)
 		{
-			AI_Output(self,other,"DIA_Alrik_AfterFight_09_00");	//Ох, парень! Ну и удары у тебя.
+			AI_Output(self,other,"DIA_Alrik_AfterFight_09_00");	//Oh man! You pack quite a punch.
 			if(Npc_HasItems(self,ItMi_Gold) >= 100)
 			{
-				AI_Output(self,other,"DIA_Alrik_AfterFight_09_01");	//Вот твои 100 золотых! Ты заработал их!
+				AI_Output(self,other,"DIA_Alrik_AfterFight_09_01");	//Here's your 100 gold pieces! You've earned them!
 				B_GiveInvItems(self,other,ItMi_Gold,100);
 			}
 			else if(!Npc_HasItems(self,ItMi_Gold))
 			{
-				AI_Output(self,other,"DIA_Alrik_AfterFight_09_02");	//Я вижу, ты уже забрал свое золото.
-				AI_Output(self,other,"DIA_Alrik_AfterFight_09_03");	//Ты мог бы подождать, пока я сам не отдам его тебе - я держу свое слово!
+				AI_Output(self,other,"DIA_Alrik_AfterFight_09_02");	//I see you already took your gold.
+				AI_Output(self,other,"DIA_Alrik_AfterFight_09_03");	//You could have waited until I gave it to you - I keep my word!
 			}
 			else
 			{
-				AI_Output(self,other,"DIA_Alrik_AfterFight_09_04");	//Ты пошарил в моих карманах, пока я был без сознания!
-				AI_Output(self,other,"DIA_Alrik_AfterFight_09_05");	//Это дурной тон! Но ладно, эти деньги все равно были твоими! Вот остальное.
+				AI_Output(self,other,"DIA_Alrik_AfterFight_09_04");	//You went through my pockets while I was unconscious!
+				AI_Output(self,other,"DIA_Alrik_AfterFight_09_05");	//That's bad form, man! No matter, the money was yours anyway! Here's the rest.
 				B_GiveAllInvItems(self,other,ItMi_Gold);
 			};
 			Alrik_ArenaKampfVerloren += 1;
@@ -394,18 +394,18 @@ func void DIA_Alrik_AfterFight_Info()
 		}
 		else if(self.aivar[AIV_LastFightAgainstPlayer] == FIGHT_WON)
 		{
-			AI_Output(self,other,"DIA_Alrik_AfterFight_09_06");	//Ты хорошо дрался. Но твоя ставка пропала - не расстраивайся особенно, она пойдет на доброе дело! (ухмыляется)
+			AI_Output(self,other,"DIA_Alrik_AfterFight_09_06");	//It was a good fight. Your stake is gone - don't make too much of it, it was for a good cause! (grins)
 		}
 		else
 		{
-			AI_Output(self,other,"DIA_Alrik_AfterFight_09_07");	//Эй, я же предупреждал: тот, кто убежит за угол, проигрывает! Если хочешь попробовать еще раз, я к твоим услугам!
+			AI_Output(self,other,"DIA_Alrik_AfterFight_09_07");	//Hey, like I said, whoever leaves the corner loses the fight! If you want to try again, I'm at your service!
 		};
 		if(Alrik_Kaempfe == 1)
 		{
-			AI_Output(self,other,"DIA_Alrik_AfterFight_09_08");	//И еще одно: никто не говорит о том, что происходит за складом.
+			AI_Output(self,other,"DIA_Alrik_AfterFight_09_08");	//And one more thing: No one talks about what goes on behind the warehouse.
 			if((other.guild != GIL_MIL) && (other.guild != GIL_PAL))
 			{
-				AI_Output(self,other,"DIA_Alrik_AfterFight_09_09");	//Ополчение готово за малейшее прегрешение засунуть тебя за решетку. А эти парни не любят, когда делаются ставки на бой.
+				AI_Output(self,other,"DIA_Alrik_AfterFight_09_09");	//The militia puts everyone who does the slightest thing here behind bars. And those boys don't like to see betting on fights.
 			};
 		};
 		self.aivar[AIV_ArenaFight] = AF_NONE;
@@ -415,21 +415,21 @@ func void DIA_Alrik_AfterFight_Info()
 	{
 		if(self.aivar[AIV_ArenaFight] == AF_AFTER_PLUS_DAMAGE)
 		{
-			AI_Output(self,other,"DIA_Alrik_AfterFight_09_10");	//Бой был окончен, ты, кретин!
-			AI_Output(self,other,"DIA_Alrik_AfterFight_09_11");	//Я не люблю, когда кто-нибудь не подчиняется моим правилам.
-			AI_Output(self,other,"DIA_Alrik_AfterFight_09_12");	//Убирайся отсюда!
+			AI_Output(self,other,"DIA_Alrik_AfterFight_09_10");	//The fight was over, you bum!
+			AI_Output(self,other,"DIA_Alrik_AfterFight_09_11");	//I don't like it when people don't obey the rules.
+			AI_Output(self,other,"DIA_Alrik_AfterFight_09_12");	//Get out of here!
 		}
 		else
 		{
 			if(Alrik_Kaempfe == 0)
 			{
-				AI_Output(self,other,"DIA_Alrik_AfterFight_09_13");	//Если ты хотел сразиться со мной, тебе нужно было вызвать меня.
+				AI_Output(self,other,"DIA_Alrik_AfterFight_09_13");	//If you wanted to fight me, you only needed to challenge me.
 			}
 			else
 			{
-				AI_Output(self,other,"DIA_Alrik_AfterFight_09_14");	//Если ты хотел сразиться еще раз, тебе нужно было вызвать меня!
+				AI_Output(self,other,"DIA_Alrik_AfterFight_09_14");	//If you wanted another fight, all you needed to do was challenge me!
 			};
-			AI_Output(self,other,"DIA_Alrik_AfterFight_09_15");	//Я не хочу иметь дела с таким дерьмом, как ты! Проваливай!
+			AI_Output(self,other,"DIA_Alrik_AfterFight_09_15");	//I don't want anything to do with lowlifes like you! Beat it!
 		};
 		self.aivar[AIV_ArenaFight] = AF_NONE;
 		AI_StopProcessInfos(self);
@@ -443,7 +443,7 @@ instance DIA_Alrik_DuWohnst(C_Info)
 	nr = 1;
 	condition = DIA_Alrik_DuWohnst_Condition;
 	information = DIA_Alrik_DuWohnst_Info;
-	description = "Ты 'живешь' за этим складом?";
+	description = "You 'live' behind the warehouse?";
 };
 
 
@@ -457,11 +457,11 @@ func int DIA_Alrik_DuWohnst_Condition()
 
 func void DIA_Alrik_DuWohnst_Info()
 {
-	AI_Output(other,self,"DIA_Alrik_DuWohnst_15_00");	//(удивленно) Ты 'живешь' за этим складом?
-	AI_Output(self,other,"DIA_Alrik_DuWohnst_09_01");	//Только временно. (ухмыляется) Когда имеешь столько денег, как у меня, можно позволить себе немного роскоши!
-	AI_Output(self,other,"DIA_Alrik_DuWohnst_09_02");	//Я был инструктором в армии, но я бросил это занятие и выбрал судьбу искателя приключений.
-	AI_Output(self,other,"DIA_Alrik_DuWohnst_09_03");	//И вот я застрял в этой дыре. Мои последние 100 золотых ушли в карман стражникам у городских ворот.
-	AI_Output(self,other,"DIA_Alrik_DuWohnst_09_04");	//И вот я пытаюсь опять разбогатеть. Мне даже пришлось продать свой меч.
+	AI_Output(other,self,"DIA_Alrik_DuWohnst_15_00");	//(surprised) You 'live' behind the warehouse?
+	AI_Output(self,other,"DIA_Alrik_DuWohnst_09_01");	//It's only temporary. (grins) When you have as much gold as I do, you can afford a bit of luxury!
+	AI_Output(self,other,"DIA_Alrik_DuWohnst_09_02");	//I was a drill instructor in the army, but I left that bunch to seek my fortune in adventure.
+	AI_Output(self,other,"DIA_Alrik_DuWohnst_09_03");	//Now I've wound up in this shithole. My last 100 gold pieces went to the guards at the city gate.
+	AI_Output(self,other,"DIA_Alrik_DuWohnst_09_04");	//So, I'm seeing to it that I come into money again. I even had to sell my sword.
 	Alrik_VomSchwertErzaehlt = TRUE;
 };
 
@@ -472,7 +472,7 @@ instance DIA_Alrik_WerSchwert(C_Info)
 	nr = 1;
 	condition = DIA_Alrik_WerSchwert_Condition;
 	information = DIA_Alrik_WerSchwert_Info;
-	description = "Кому ты продал свой меч?";
+	description = "To whom did you sell the sword?";
 };
 
 
@@ -489,13 +489,13 @@ func int DIA_Alrik_WerSchwert_Condition()
 
 func void DIA_Alrik_WerSchwert_Info()
 {
-	AI_Output(other,self,"DIA_Alrik_WerSchwert_15_00");	//Кому ты продал свой меч?
-	AI_Output(self,other,"DIA_Alrik_WerSchwert_09_01");	//Я обменял его у торговца с рыночной площади на кое-какие вещи.
-	AI_Output(self,other,"DIA_Alrik_WerSchwert_09_02");	//Его зовут Джора. Факелы и мясо, что он дал мне, давно закончились.
-	AI_Output(other,self,"DIA_Alrik_WerSchwert_15_03");	//Он вряд ли отдаст мне этот меч просто так...
+	AI_Output(other,self,"DIA_Alrik_WerSchwert_15_00");	//To whom did you sell the sword?
+	AI_Output(self,other,"DIA_Alrik_WerSchwert_09_01");	//I swapped it to a trader in the marketplace for some stuff.
+	AI_Output(self,other,"DIA_Alrik_WerSchwert_09_02");	//The guy's called Jora. The torches and the bit of meat that he gave me are long used up.
+	AI_Output(other,self,"DIA_Alrik_WerSchwert_15_03");	//He isn't likely to give me the sword for nothing ...
 	if(Npc_KnowsInfo(other,DIA_Alrik_Regeln))
 	{
-		AI_Output(self,other,"DIA_Alrik_WerSchwert_09_04");	//Это старый меч, он вряд ли много за него запросит. Просто думай об этих деньгах, как о дополнительной ставке. (ухмыляется)
+		AI_Output(self,other,"DIA_Alrik_WerSchwert_09_04");	//It's an old sword. He won't want much for it. Just think of the money as an extra stake for the fight. (grins)
 	}
 	else
 	{
@@ -503,7 +503,7 @@ func void DIA_Alrik_WerSchwert_Info()
 	};
 	if(Alrik_Sword_Once == TRUE)
 	{
-		B_LogEntry(TOPIC_AlrikSchwert,"Альрик продал свой меч торговцу Джоре.");
+		B_LogEntry(TOPIC_AlrikSchwert,"Alrik sold his sword to the merchant Jora.");
 	};
 	MIS_Alrik_Sword = LOG_RUNNING;
 };
@@ -518,7 +518,7 @@ instance DIA_Alrik_HaveSword(C_Info)
 	condition = DIA_Alrik_HaveSword_Condition;
 	information = DIA_Alrik_HaveSword_Info;
 	permanent = TRUE;
-	description = "Я принес твой меч!";
+	description = "I've got your sword!";
 };
 
 
@@ -535,7 +535,7 @@ func int DIA_Alrik_HaveSword_Condition()
 
 func void DIA_Alrik_HaveSword_Info()
 {
-	AI_Output(other,self,"DIA_Alrik_HaveSword_15_00");	//Я принес твой меч!
+	AI_Output(other,self,"DIA_Alrik_HaveSword_15_00");	//I've got your sword!
 	B_GiveWeapon(other,self,ItMw_AlriksSword_MIS,1);
 	AI_WaitTillEnd(self,other);
 	AI_EquipBestMeleeWeapon(self);
@@ -551,13 +551,13 @@ func void DIA_Alrik_HaveSword_Info()
 	};
 	if(MIS_Alrik_Sword != LOG_SUCCESS)
 	{
-		AI_Output(self,other,"DIA_Alrik_HaveSword_09_01");	//Ах! Им значительно удобнее сражаться, чем палкой!
+		AI_Output(self,other,"DIA_Alrik_HaveSword_09_01");	//Ah! That's much better than fighting with an old stick!
 		MIS_Alrik_Sword = LOG_SUCCESS;
 		B_GivePlayerXP(XP_AlriksSword);
 	}
 	else
 	{
-		AI_Output(self,other,"DIA_Alrik_HaveSword_09_02");	//Отлично! Интересно, осмелишься ли ты вызвать меня теперь!
+		AI_Output(self,other,"DIA_Alrik_HaveSword_09_02");	//Good! I'm curious whether you'll dare to challenge me again!
 	};
 };
 
@@ -568,7 +568,7 @@ instance DIA_Alrik_Krieg(C_Info)
 	nr = 1;
 	condition = DIA_Alrik_Krieg_Condition;
 	information = DIA_Alrik_Krieg_Info;
-	description = "Что ты знаешь о войне с орками?";
+	description = "What do you know about the war against the orcs?";
 };
 
 
@@ -582,10 +582,10 @@ func int DIA_Alrik_Krieg_Condition()
 
 func void DIA_Alrik_Krieg_Info()
 {
-	AI_Output(other,self,"DIA_Alrik_Krieg_15_00");	//Что ты знаешь о войне с орками?
-	AI_Output(self,other,"DIA_Alrik_Krieg_09_01");	//Мне почти нечего сказать. Эта война идет уже очень давно.
-	AI_Output(self,other,"DIA_Alrik_Krieg_09_02");	//Народ голодает. Повсюду поднимаются крестьянские восстания, которые безжалостно подавляются королем.
-	AI_Output(self,other,"DIA_Alrik_Krieg_09_03");	//Но их слишком много. Если война вскоре не закончится, королевство развалится.
+	AI_Output(other,self,"DIA_Alrik_Krieg_15_00");	//What do you know about the war against the orcs?
+	AI_Output(self,other,"DIA_Alrik_Krieg_09_01");	//There's not much to tell. The war has been going on for too long.
+	AI_Output(self,other,"DIA_Alrik_Krieg_09_02");	//The country people are starving. Everywhere there are peasant revolts that are put down mercilessly by the King.
+	AI_Output(self,other,"DIA_Alrik_Krieg_09_03");	//But there's just too many of them. If the war doesn't end soon, the realm will fall apart.
 };
 
 
@@ -601,7 +601,7 @@ instance DIA_Alrik_Ausbilden(C_Info)
 	condition = DIA_Alrik_Ausbilden_Condition;
 	information = DIA_Alrik_Ausbilden_Info;
 	permanent = TRUE;
-	description = "Ты можешь обучить меня?";
+	description = "Can you train me?";
 };
 
 
@@ -615,7 +615,7 @@ func int DIA_Alrik_Ausbilden_Condition()
 
 func void DIA_Alrik_Ausbilden_Info()
 {
-	AI_Output(other,self,"DIA_Alrik_Ausbilden_15_00");	//Ты можешь обучить меня?
+	AI_Output(other,self,"DIA_Alrik_Ausbilden_15_00");	//Can you train me?
 	if(RealTalentValue(NPC_TALENT_1H) >= TeachLimit_1H_Alrik)
 	{
 		B_Say(self,other,"$NOLEARNYOUREBETTER");
@@ -624,24 +624,24 @@ func void DIA_Alrik_Ausbilden_Info()
 	}
 	else if(Alrik_Kaempfe == 0)
 	{
-		AI_Output(self,other,"DIA_Alrik_Ausbilden_09_01");	//Если ты действительно хочешь научиться сражаться, то выходи против меня. (ухмыляется) За этот урок я не возьму дополнительной платы.
+		AI_Output(self,other,"DIA_Alrik_Ausbilden_09_01");	//If you really want to learn how to fight, then go up against me. (smirks) The lesson is no extra charge.
 		Alrik_VorausErzaehlt = TRUE;
 	}
 	else
 	{
 		if(Alrik_VorausErzaehlt == TRUE)
 		{
-			AI_Output(self,other,"DIA_Alrik_Ausbilden_09_02");	//Я держу свое слово. Я научу тебя всему, что я знаю - если у тебя достаточно опыта.
+			AI_Output(self,other,"DIA_Alrik_Ausbilden_09_02");	//I keep my word. I'll teach you everything I know - provided you have the necessary experience.
 		}
 		else
 		{
-			AI_Output(self,other,"DIA_Alrik_Ausbilden_09_03");	//Как только у тебя будет необходимый опыт - пожалуйста.
+			AI_Output(self,other,"DIA_Alrik_Ausbilden_09_03");	//As long as you have the necessary experience - sure.
 		};
 		Alrik_Teach1H = TRUE;
 		if(DIA_Kardif_Lernen_permanent == FALSE)
 		{
 			Log_CreateTopic(TOPIC_CityTeacher,LOG_NOTE);
-			B_LogEntry(TOPIC_CityTeacher,"Альрик может обучить меня искусству сражения одноручным оружием. Он ошивается за складом в портовом квартале.");
+			B_LogEntry(TOPIC_CityTeacher,"Alrik can train me to fight with one-handed weapons. He hangs round behind the storehouse in the harbor district.");
 		};
 	};
 };
@@ -680,7 +680,7 @@ instance DIA_Alrik_Teach(C_Info)
 	condition = DIA_Alrik_Teach_Condition;
 	information = DIA_Alrik_Teach_Info;
 	permanent = TRUE;
-	description = "Научи меня обращаться с мечом!";
+	description = "Train me as a swordfighter!";
 };
 
 
@@ -694,7 +694,7 @@ func int DIA_Alrik_Teach_Condition()
 
 func void DIA_Alrik_Teach_Info()
 {
-	AI_Output(other,self,"DIA_Alrik_Teach_15_00");	//Научи меня обращаться с мечом!
+	AI_Output(other,self,"DIA_Alrik_Teach_15_00");	//Train me as a swordfighter!
 	Alrik_Merke_1h = other.HitChance[NPC_TALENT_1H];
 	B_BuildLearnDialog_Alrik();
 };
@@ -705,12 +705,12 @@ func void DIA_Alrik_Teach_Back()
 	{
 		if(other.HitChance[NPC_TALENT_1H] >= 30)
 		{
-			AI_Output(self,other,"DIA_Alrik_Teach_Back_09_00");	//Ты больше не новичок!
+			AI_Output(self,other,"DIA_Alrik_Teach_Back_09_00");	//You're no longer a beginner!
 			Alrik_CommentedProgress = TRUE;
 		}
 		else
 		{
-			AI_Output(self,other,"DIA_Alrik_Teach_Back_09_01");	//У тебя уже лучше получается. Скоро ты станешь серьезным бойцом!
+			AI_Output(self,other,"DIA_Alrik_Teach_Back_09_01");	//You're already better. Soon you'll be a regular fighter!
 		};
 	};
 	Info_ClearChoices(DIA_Alrik_Teach);

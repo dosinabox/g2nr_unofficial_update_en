@@ -16,7 +16,7 @@ instance DIA_Bengar_HALLO(C_Info)
 	nr = 3;
 	condition = DIA_Bengar_HALLO_Condition;
 	information = DIA_Bengar_HALLO_Info;
-	description = "Ты здешний фермер?";
+	description = "You're the farmer here?";
 };
 
 
@@ -27,11 +27,11 @@ func int DIA_Bengar_HALLO_Condition()
 
 func void DIA_Bengar_HALLO_Info()
 {
-	AI_Output(other,self,"DIA_Bengar_HALLO_15_00");	//Ты здешний фермер?
-	AI_Output(self,other,"DIA_Bengar_HALLO_10_01");	//Можно сказать и так, хотя на самом деле, я простой арендатор.
+	AI_Output(other,self,"DIA_Bengar_HALLO_15_00");	//You're the farmer here?
+	AI_Output(self,other,"DIA_Bengar_HALLO_10_01");	//You could say so, but I'm really just a tenant.
 	if((other.guild == GIL_NONE) || (other.guild == GIL_NOV) || (other.guild == GIL_PAL))
 	{
-		AI_Output(self,other,"DIA_Bengar_HALLO_10_02");	//Вся земля здесь принадлежит одному крупному землевладельцу.
+		AI_Output(self,other,"DIA_Bengar_HALLO_10_02");	//All the land here is owned by one big farmer.
 	};
 };
 
@@ -42,7 +42,7 @@ instance DIA_Bengar_WOVONLEBTIHR(C_Info)
 	nr = 5;
 	condition = DIA_Bengar_WOVONLEBTIHR_Condition;
 	information = DIA_Bengar_WOVONLEBTIHR_Info;
-	description = "Как ты зарабатываешь на жизнь?";
+	description = "How do you make a living?";
 };
 
 
@@ -56,9 +56,9 @@ func int DIA_Bengar_WOVONLEBTIHR_Condition()
 
 func void DIA_Bengar_WOVONLEBTIHR_Info()
 {
-	AI_Output(other,self,"DIA_Bengar_WOVONLEBTIHR_15_00");	//Как ты зарабатываешь на жизнь?
-	AI_Output(self,other,"DIA_Bengar_WOVONLEBTIHR_10_01");	//В основном охотой и рубкой леса. Ну и, конечно же, мы также выращиваем овец и работаем в поле.
-	AI_Output(self,other,"DIA_Bengar_WOVONLEBTIHR_10_02");	//Онар навязал мне всех этих работников и мне приходится чем-то занимать их. Всего несколько из них хорошие охотники, понимаешь?
+	AI_Output(other,self,"DIA_Bengar_WOVONLEBTIHR_15_00");	//How do you make a living?
+	AI_Output(self,other,"DIA_Bengar_WOVONLEBTIHR_10_01");	//Mostly hunting and the wood we cut. Of course, we also raise sheep and work the land.
+	AI_Output(self,other,"DIA_Bengar_WOVONLEBTIHR_10_02");	//Onar saddles me with all these laborers, and I have to keep them busy somehow. Only a few of them are good hunters, you see?
 };
 
 
@@ -68,7 +68,7 @@ instance DIA_Bengar_TAGELOEHNER(C_Info)
 	nr = 6;
 	condition = DIA_Bengar_TAGELOEHNER_Condition;
 	information = DIA_Bengar_TAGELOEHNER_Info;
-	description = "Ты нанимаешь поденных рабочих?";
+	description = "You're employing day laborers?";
 };
 
 
@@ -82,9 +82,9 @@ func int DIA_Bengar_TAGELOEHNER_Condition()
 
 func void DIA_Bengar_TAGELOEHNER_Info()
 {
-	AI_Output(other,self,"DIA_Bengar_TAGELOEHNER_15_00");	//Ты нанимаешь поденных рабочих?
-	AI_Output(self,other,"DIA_Bengar_TAGELOEHNER_10_01");	//Онар увольняет работников, которые не нужны на его ферме.
-	AI_Output(self,other,"DIA_Bengar_TAGELOEHNER_10_02");	//Затем он посылает их ко мне. Я кормлю их, и они работают на меня.
+	AI_Output(other,self,"DIA_Bengar_TAGELOEHNER_15_00");	//You're employing day laborers?
+	AI_Output(self,other,"DIA_Bengar_TAGELOEHNER_10_01");	//Onar sends away the workers he can't use on his farm.
+	AI_Output(self,other,"DIA_Bengar_TAGELOEHNER_10_02");	//Then he sends them to me. I feed them and they work here for me.
 };
 
 
@@ -94,7 +94,7 @@ instance DIA_Addon_Bengar_MissingPeople(C_Info)
 	nr = 5;
 	condition = DIA_Addon_Bengar_MissingPeople_Condition;
 	information = DIA_Addon_Bengar_MissingPeople_Info;
-	description = "Не случалось ли здесь в последнее время что-нибудь необычное?";
+	description = "Has anything strange happened around here lately?";
 };
 
 
@@ -108,46 +108,46 @@ func int DIA_Addon_Bengar_MissingPeople_Condition()
 
 func void DIA_Addon_Bengar_MissingPeople_Info()
 {
-	AI_Output(other,self,"DIA_Addon_Bengar_MissingPeople_15_00");	//Не случалось ли здесь в последнее время что-нибудь необычное?
-	AI_Output(self,other,"DIA_Addon_Bengar_MissingPeople_10_01");	//В последние дни происходит много необычных вещей.
-	AI_Output(self,other,"DIA_Addon_Bengar_MissingPeople_10_02");	//Но самым необычным было исчезновение Пардоса.
-	AI_Output(self,other,"DIA_Addon_Bengar_MissingPeople_10_03");	//Это один из моих рабочих. Понимаешь, он не из тех, кто способен в один прекрасный момент все бросить и сбежать в неизвестном направлении.
+	AI_Output(other,self,"DIA_Addon_Bengar_MissingPeople_15_00");	//Has anything strange happened around here lately?
+	AI_Output(self,other,"DIA_Addon_Bengar_MissingPeople_10_01");	//Many strange things are happening these days.
+	AI_Output(self,other,"DIA_Addon_Bengar_MissingPeople_10_02");	//But none as strange as the mysterious disappearance of Pardos.
+	AI_Output(self,other,"DIA_Addon_Bengar_MissingPeople_10_03");	//He's one of my field workers, and certainly not the kind who would drop everything overnight and slink off just like that, you see.
 	Log_CreateTopic(TOPIC_Addon_MissingPeople,LOG_MISSION);
 	Log_SetTopicStatus(TOPIC_Addon_MissingPeople,LOG_RUNNING);
-	B_LogEntry(TOPIC_Addon_MissingPeople,"У фермера Бенгара пропал его работник - Пардос.");
+	B_LogEntry(TOPIC_Addon_MissingPeople,"The farmer Bengar is missing his field hand Pardos.");
 	MIS_Bengar_BringMissPeopleBack = LOG_RUNNING;
 	B_GivePlayerXP(XP_Ambient);
 	Info_ClearChoices(DIA_Addon_Bengar_MissingPeople);
 	Info_AddChoice(DIA_Addon_Bengar_MissingPeople,Dialog_Back,DIA_Addon_Bengar_MissingPeople_back);
-	Info_AddChoice(DIA_Addon_Bengar_MissingPeople,"Есть какие-нибудь мысли?",DIA_Addon_Bengar_MissingPeople_Hint);
-	Info_AddChoice(DIA_Addon_Bengar_MissingPeople,"Может быть, ему просто все надоело.",DIA_Addon_Bengar_MissingPeople_voll);
-	Info_AddChoice(DIA_Addon_Bengar_MissingPeople,"Что именно в его исчезновении показалось тебе странным?",DIA_Addon_Bengar_MissingPeople_was);
+	Info_AddChoice(DIA_Addon_Bengar_MissingPeople,"Any clues at all?",DIA_Addon_Bengar_MissingPeople_Hint);
+	Info_AddChoice(DIA_Addon_Bengar_MissingPeople,"Maybe he was simply fed up.",DIA_Addon_Bengar_MissingPeople_voll);
+	Info_AddChoice(DIA_Addon_Bengar_MissingPeople,"What exactly is so strange about his disappearance?",DIA_Addon_Bengar_MissingPeople_was);
 };
 
 func void DIA_Addon_Bengar_MissingPeople_was()
 {
-	AI_Output(other,self,"DIA_Addon_Bengar_MissingPeople_was_15_00");	//Что именно в его исчезновении показалось тебе странным?
-	AI_Output(self,other,"DIA_Addon_Bengar_MissingPeople_was_10_01");	//Пардос довольно труслив. Самое большое расстояние, на которое он уходил от фермы - граница дальнего поля.
-	AI_Output(self,other,"DIA_Addon_Bengar_MissingPeople_was_10_02");	//Он трясется от страха даже при виде мясного жука.
-	AI_Output(self,other,"DIA_Addon_Bengar_MissingPeople_was_10_03");	//Я понимаю, выглядят они довольно неприятно, но считать их опасными...
-	AI_Output(self,other,"DIA_Addon_Bengar_MissingPeople_was_10_04");	//(с отвращением) А еще говорят, кто-то их жрет. Мерзость.
-	AI_Output(other,self,"DIA_Addon_Bengar_MissingPeople_was_15_05");	//Человек ко всему привыкает.
+	AI_Output(other,self,"DIA_Addon_Bengar_MissingPeople_was_15_00");	//What exactly is so strange about his disappearance?
+	AI_Output(self,other,"DIA_Addon_Bengar_MissingPeople_was_10_01");	//Pardos is such a timid sort - the furthest he's ever been from the farm is to the end of my fields.
+	AI_Output(self,other,"DIA_Addon_Bengar_MissingPeople_was_10_02");	//He would run away at the mere sight of a meatbug.
+	AI_Output(self,other,"DIA_Addon_Bengar_MissingPeople_was_10_03");	//Those things may not be pretty to look at, but you really couldn't call them dangerous.
+	AI_Output(self,other,"DIA_Addon_Bengar_MissingPeople_was_10_04");	//(disgusted) They say there's people who eat them. Gross.
+	AI_Output(other,self,"DIA_Addon_Bengar_MissingPeople_was_15_05");	//You get used to it.
 };
 
 func void DIA_Addon_Bengar_MissingPeople_voll()
 {
-	AI_Output(other,self,"DIA_Addon_Bengar_MissingPeople_voll_15_00");	//Может быть, ему просто все надоело.
-	AI_Output(self,other,"DIA_Addon_Bengar_MissingPeople_voll_10_01");	//Работа на полях была всей его жизнью. Я не могу даже представить себе, чтобы он ушел работать к другому фермеру.
-	AI_Output(self,other,"DIA_Addon_Bengar_MissingPeople_voll_10_02");	//У меня он получал все, что хотел.
+	AI_Output(other,self,"DIA_Addon_Bengar_MissingPeople_voll_15_00");	//Maybe he was simply fed up.
+	AI_Output(self,other,"DIA_Addon_Bengar_MissingPeople_voll_10_01");	//Working in the fields was his life. I cannot imagine him having gone to work for another farmer.
+	AI_Output(self,other,"DIA_Addon_Bengar_MissingPeople_voll_10_02");	//With me, he could do whatever he wanted.
 };
 
 func void DIA_Addon_Bengar_MissingPeople_Hint()
 {
-	AI_Output(other,self,"DIA_Addon_Bengar_MissingPeople_Hint_15_00");	//Есть какие-нибудь мысли?
-	AI_Output(self,other,"DIA_Addon_Bengar_MissingPeople_Hint_10_01");	//Думаю, его похитили бандиты. В последнее время они повадились здесь шастать.
-	AI_Output(self,other,"DIA_Addon_Bengar_MissingPeople_Hint_10_02");	//Однажды я видел, как они тащили в свой лагерь горожанина.
-	AI_Output(self,other,"DIA_Addon_Bengar_MissingPeople_Hint_10_03");	//Похоже, что они собирались сделать его рабом.
-	Info_AddChoice(DIA_Addon_Bengar_MissingPeople,"Где находится лагерь бандитов?",DIA_Addon_Bengar_MissingPeople_Lager);
+	AI_Output(other,self,"DIA_Addon_Bengar_MissingPeople_Hint_15_00");	//Any clues at all?
+	AI_Output(self,other,"DIA_Addon_Bengar_MissingPeople_Hint_10_01");	//I think those bandits must have dragged him off. They've been roaming around this area for days now.
+	AI_Output(self,other,"DIA_Addon_Bengar_MissingPeople_Hint_10_02");	//I once saw them drag a citizen of the town off to their camp.
+	AI_Output(self,other,"DIA_Addon_Bengar_MissingPeople_Hint_10_03");	//It looked like they were going to make him a slave.
+	Info_AddChoice(DIA_Addon_Bengar_MissingPeople,"Where is this bandit camp?",DIA_Addon_Bengar_MissingPeople_Lager);
 };
 
 
@@ -155,10 +155,10 @@ var int Bengar_ToldAboutRangerBandits;
 
 func void DIA_Addon_Bengar_MissingPeople_Lager()
 {
-	AI_Output(other,self,"DIA_Addon_Bengar_MissingPeople_Lager_15_00");	//Где находится лагерь бандитов?
-	AI_Output(self,other,"DIA_Addon_Bengar_MissingPeople_Lager_10_01");	//Там, где кончаются мои поля, есть лестница, ведущая в небольшую лощину. Там они и обосновались.
-	AI_Output(self,other,"DIA_Addon_Bengar_MissingPeople_Lager_10_02");	//Я хотел поискать там Пардоса, но с этими парнями мне не справиться.
-	AI_Output(self,other,"DIA_Addon_Bengar_MissingPeople_Lager_10_03");	//Тебе, кстати, тоже лучше держаться от них подальше. Шутить они не любят.
+	AI_Output(other,self,"DIA_Addon_Bengar_MissingPeople_Lager_15_00");	//Where is this bandit camp?
+	AI_Output(self,other,"DIA_Addon_Bengar_MissingPeople_Lager_10_01");	//At the far end of my fields, some stairs lead down to a small hollow. That's where they have made themselves at home.
+	AI_Output(self,other,"DIA_Addon_Bengar_MissingPeople_Lager_10_02");	//I'd like to go look for Pardos there, but there's no way I'm going up against those guys.
+	AI_Output(self,other,"DIA_Addon_Bengar_MissingPeople_Lager_10_03");	//And you had better give them a wide berth, too. They're not known for their sense of humor.
 	Bengar_ToldAboutRangerBandits = TRUE;
 };
 
@@ -170,7 +170,7 @@ func void DIA_Addon_Bengar_MissingPeople_back()
 
 func void B_BengarToldOnarFewDaysAgo()
 {
-	AI_Output(self,other,"DIA_Bengar_MILIZ_10_05");	//Я сказал об этом Онару еще пару дней назад. И за что я плачу свою ренту?!
+	AI_Output(self,other,"DIA_Bengar_MILIZ_10_05");	//I already told Onar days ago. What am I paying my rent for?
 };
 
 instance DIA_Addon_Bengar_ReturnPardos(C_Info)
@@ -179,7 +179,7 @@ instance DIA_Addon_Bengar_ReturnPardos(C_Info)
 	nr = 5;
 	condition = DIA_Addon_Bengar_ReturnPardos_Condition;
 	information = DIA_Addon_Bengar_ReturnPardos_Info;
-	description = "Пардос вернулся?";
+	description = "Has Pardos come back?";
 };
 
 
@@ -196,11 +196,11 @@ func int DIA_Addon_Bengar_ReturnPardos_Condition()
 
 func void DIA_Addon_Bengar_ReturnPardos_Info()
 {
-	AI_Output(other,self,"DIA_Addon_Bengar_ReturnPardos_15_00");	//Пардос вернулся?
-	AI_Output(self,other,"DIA_Addon_Bengar_ReturnPardos_10_01");	//Да, он в доме, отдыхает. Спасибо за все...
-	AI_Output(other,self,"DIA_Addon_Bengar_ReturnPardos_15_02");	//Не стоит.
-	AI_Output(self,other,"DIA_Addon_Bengar_ReturnPardos_10_03");	//Я хотел бы наградить тебя, но у меня ничего нет...
-	AI_Output(other,self,"DIA_Addon_Bengar_ReturnPardos_15_04");	//Забудь об этом.
+	AI_Output(other,self,"DIA_Addon_Bengar_ReturnPardos_15_00");	//Has Pardos come back?
+	AI_Output(self,other,"DIA_Addon_Bengar_ReturnPardos_10_01");	//Yes, he's inside, resting. Thanks for everything you ..
+	AI_Output(other,self,"DIA_Addon_Bengar_ReturnPardos_15_02");	//Never mind.
+	AI_Output(self,other,"DIA_Addon_Bengar_ReturnPardos_10_03");	//Wait, I'd love to give you a reward, but I haven't got...
+	AI_Output(other,self,"DIA_Addon_Bengar_ReturnPardos_15_04");	//Forget it.
 	B_GivePlayerXP(XP_Ambient);
 };
 
@@ -211,7 +211,7 @@ instance DIA_Addon_Bengar_FernandosWeapons(C_Info)
 	nr = 5;
 	condition = DIA_Addon_Bengar_FernandosWeapons_Condition;
 	information = DIA_Addon_Bengar_FernandosWeapons_Info;
-	description = "Когда бандиты здесь проходили, у них было оружие?";
+	description = "Were the bandits carrying weapons when they passed by here?";
 };
 
 
@@ -225,11 +225,11 @@ func int DIA_Addon_Bengar_FernandosWeapons_Condition()
 
 func void DIA_Addon_Bengar_FernandosWeapons_Info()
 {
-	AI_Output(other,self,"DIA_Addon_Bengar_FernandosWeapons_15_00");	//Когда бандиты здесь проходили, у них было оружие?
-	AI_Output(self,other,"DIA_Addon_Bengar_FernandosWeapons_10_01");	//Что за глупый вопрос? Когда это бандиты ходили без оружия?
-	AI_Output(other,self,"DIA_Addon_Bengar_FernandosWeapons_15_02");	//Я имею в виду, МНОГО оружия. Большой груз.
-	AI_Output(self,other,"DIA_Addon_Bengar_FernandosWeapons_10_03");	//А, понимаю. Да, после того как ты об этом сказал, я вспоминаю, что оружия действительно было много.
-	AI_Output(self,other,"DIA_Addon_Bengar_FernandosWeapons_10_04");	//Часть была в бочках, часть - в мешках, а еще часть они везли на телеге.
+	AI_Output(other,self,"DIA_Addon_Bengar_FernandosWeapons_15_00");	//Were the bandits carrying weapons when they passed by here?
+	AI_Output(self,other,"DIA_Addon_Bengar_FernandosWeapons_10_01");	//What kind of a stupid question is that? How would they be bandits if they weren't armed?
+	AI_Output(other,self,"DIA_Addon_Bengar_FernandosWeapons_15_02");	//I mean a whole LOAD of weapons. A big delivery.
+	AI_Output(self,other,"DIA_Addon_Bengar_FernandosWeapons_10_03");	//I see. Yes, now that you mention it, they were carrying lots and lots.
+	AI_Output(self,other,"DIA_Addon_Bengar_FernandosWeapons_10_04");	//Some in barrels, some in bags, and some on the cart they brought.
 	B_GivePlayerXP(XP_Ambient);
 };
 
@@ -240,7 +240,7 @@ instance DIA_Bengar_REBELLIEREN(C_Info)
 	nr = 8;
 	condition = DIA_Bengar_REBELLIEREN_Condition;
 	information = DIA_Bengar_REBELLIEREN_Info;
-	description = "Что ты думаешь об Онаре?";
+	description = "What do you think of Onar?";
 };
 
 
@@ -254,15 +254,15 @@ func int DIA_Bengar_REBELLIEREN_Condition()
 
 func void DIA_Bengar_REBELLIEREN_Info()
 {
-	AI_Output(other,self,"DIA_Bengar_REBELLIEREN_15_00");	//Что ты думаешь об Онаре?
-	AI_Output(self,other,"DIA_Bengar_REBELLIEREN_10_01");	//Это жадный ублюдок. Из-за него нас всех повесят.
+	AI_Output(other,self,"DIA_Bengar_REBELLIEREN_15_00");	//What do you think of Onar?
+	AI_Output(self,other,"DIA_Bengar_REBELLIEREN_10_01");	//He's a greedy bastard who will get us all hanged in the end.
 	if(other.guild != GIL_PAL)
 	{
-		AI_Output(self,other,"DIA_Bengar_REBELLIEREN_10_02");	//Однажды придут паладины из города и заставят нас, мелких фермеров, расплачиваться за все, что он наделал.
+		AI_Output(self,other,"DIA_Bengar_REBELLIEREN_10_02");	//One of these days, the paladins will come out of the city and make us small farmers bleed for what he's doing here.
 	};
-	AI_Output(self,other,"DIA_Bengar_REBELLIEREN_10_03");	//Но у меня нет выбора. Ополчение приходит сюда только затем, чтобы собирать налоги, а не затем, чтобы защищать мою ферму.
-	AI_Output(self,other,"DIA_Bengar_REBELLIEREN_10_04");	//Если я буду проявлять лояльность к городу, я останусь совсем один.
-	AI_Output(self,other,"DIA_Bengar_REBELLIEREN_10_05");	//А так, Онар хотя бы иногда присылает наемников посмотреть, как мы тут живем.
+	AI_Output(self,other,"DIA_Bengar_REBELLIEREN_10_03");	//But I haven't got a choice. The militiamen only come here to collect and not to defend the farm.
+	AI_Output(self,other,"DIA_Bengar_REBELLIEREN_10_04");	//If I held myself loyal to the city, I'd be very much on my own.
+	AI_Output(self,other,"DIA_Bengar_REBELLIEREN_10_05");	//At least Onar sends some mercenaries now and then to see how we're faring.
 };
 
 
@@ -272,7 +272,7 @@ instance DIA_Bengar_PALADINE(C_Info)
 	nr = 9;
 	condition = DIA_Bengar_PALADINE_Condition;
 	information = DIA_Bengar_PALADINE_Info;
-	description = "А что ты имеешь против королевских войск?";
+	description = "What have you got against the royal troops?";
 };
 
 
@@ -286,16 +286,16 @@ func int DIA_Bengar_PALADINE_Condition()
 
 func void DIA_Bengar_PALADINE_Info()
 {
-	AI_Output(other,self,"DIA_Bengar_PALADINE_15_00");	//А что ты имеешь против королевских войск?
-	AI_Output(self,other,"DIA_Bengar_PALADINE_10_01");	//Это очевидно. С тех пор, как паладины прибыли в город, не видно никаких улучшений. Скорее наоборот.
+	AI_Output(other,self,"DIA_Bengar_PALADINE_15_00");	//What have you got against the royal troops?
+	AI_Output(self,other,"DIA_Bengar_PALADINE_10_01");	//It's obvious. There hasn't been any improvement now that the paladins are in the city. Just the opposite.
 	if(other.guild != GIL_MIL)
 	{
-		AI_Output(self,other,"DIA_Bengar_PALADINE_10_02");	//Теперь это чертово ополчение стало появляться у нас даже чаще. Они воруют все, что только могут, а паладины ничего не делают с этим.
+		AI_Output(self,other,"DIA_Bengar_PALADINE_10_02");	//Now these cursed militiamen come onto our land even more often and steal everything they can, and the paladins don't do anything about it.
 	};
-	AI_Output(self,other,"DIA_Bengar_PALADINE_10_03");	//Единственные паладины, что я вообще когда-либо видел, это вон те два стражника у Прохода.
+	AI_Output(self,other,"DIA_Bengar_PALADINE_10_03");	//The only paladins that I've ever seen are the two guards at the pass.
 	if(other.guild != GIL_MIL)
 	{
-		AI_Output(self,other,"DIA_Bengar_PALADINE_10_04");	//Они не пошевелятся, даже если ополчение вырежет нас всех.
+		AI_Output(self,other,"DIA_Bengar_PALADINE_10_04");	//They wouldn't budge an inch, even if the militia slaughtered us all.
 	};
 };
 
@@ -306,7 +306,7 @@ instance DIA_Bengar_PASS(C_Info)
 	nr = 10;
 	condition = DIA_Bengar_PASS_Condition;
 	information = DIA_Bengar_PASS_Info;
-	description = "У Прохода?";
+	description = "The pass?";
 };
 
 
@@ -320,11 +320,11 @@ func int DIA_Bengar_PASS_Condition()
 
 func void DIA_Bengar_PASS_Info()
 {
-	AI_Output(other,self,"DIA_Bengar_PASS_15_00");	//У Прохода?
-	AI_Output(self,other,"DIA_Bengar_PASS_10_01");	//Да. Проход в старую Долину Рудников находится у водопада в другом конце этого плоскогорья.
+	AI_Output(other,self,"DIA_Bengar_PASS_15_00");	//The pass?
+	AI_Output(self,other,"DIA_Bengar_PASS_10_01");	//Yeah. The pass to the old Valley of Mines by the waterfalls at the other end of the high pastures.
 	if(!Npc_IsDead(Malak) && (Kapitel < 3))
 	{
-		AI_Output(self,other,"DIA_Bengar_PASS_10_02");	//Спроси Малака о нем. Он там бывает пару раз в неделю.
+		AI_Output(self,other,"DIA_Bengar_PASS_10_02");	//Ask Malak about it. He was there a couple of times last week.
 	};
 };
 
@@ -343,7 +343,7 @@ instance DIA_Bengar_MILIZ(C_Info)
 	nr = 11;
 	condition = DIA_Bengar_MILIZ_Condition;
 	information = DIA_Bengar_MILIZ_Info;
-	description = "Я должен решить твою проблему с ополчением.";
+	description = "I'm supposed to deal with your militia problem.";
 };
 
 
@@ -357,23 +357,23 @@ func int DIA_Bengar_MILIZ_Condition()
 
 func void DIA_Bengar_MILIZ_Info()
 {
-	AI_Output(other,self,"DIA_Bengar_MILIZ_15_00");	//Я должен решить твою проблему с ополчением.
+	AI_Output(other,self,"DIA_Bengar_MILIZ_15_00");	//I'm supposed to deal with your militia problem.
 	if(Kapitel < 3)
 	{
 		if(other.guild == GIL_NONE)
 		{
-			AI_Output(self,other,"DIA_Bengar_MILIZ_10_01");	//Что?! Я сказал Онару, чтобы он прислал своих НАЕМНИКОВ.
-			AI_Output(other,self,"DIA_Bengar_MILIZ_15_02");	//Это мой шанс проявить себя.
-			AI_Output(self,other,"DIA_Bengar_MILIZ_10_03");	//Ужас! Да ты знаешь, что ополчение сделает со мной, если у тебя ничего не получится?
+			AI_Output(self,other,"DIA_Bengar_MILIZ_10_01");	//What? I told Onar he should send a couple of his MERCENARIES.
+			AI_Output(other,self,"DIA_Bengar_MILIZ_15_02");	//This is my chance to prove myself.
+			AI_Output(self,other,"DIA_Bengar_MILIZ_10_03");	//Terrific. Do you know what the militia will do to me if you screw it up?
 		}
 		else if(other.guild == GIL_SLD)
 		{
-			AI_Output(self,other,"DIA_Bengar_MILIZ_10_04");	//Я уж думал, что никто не придет.
+			AI_Output(self,other,"DIA_Bengar_MILIZ_10_04");	//Here I was thinking no one would come now.
 			B_BengarToldOnarFewDaysAgo();
 		};
-		AI_Output(self,other,"DIA_Bengar_MILIZ_10_06");	//Эти ублюдки заявляются сюда каждую неделю и собирают налоги в пользу города.
-		AI_Output(self,other,"DIA_Bengar_MILIZ_10_07");	//Ты как раз вовремя пришел.
-		AI_Output(self,other,"DIA_Bengar_MILIZ_10_08");	//Они могут появиться в любую минуту.
+		AI_Output(self,other,"DIA_Bengar_MILIZ_10_06");	//These bastards come by here once a week and collect the taxes for the city.
+		AI_Output(self,other,"DIA_Bengar_MILIZ_10_07");	//It's a good thing you came just now. This is their usual time.
+		AI_Output(self,other,"DIA_Bengar_MILIZ_10_08");	//They should be here any moment.
 	}
 	else
 	{
@@ -388,7 +388,7 @@ instance DIA_Bengar_Selber(C_Info)
 	nr = 11;
 	condition = DIA_Bengar_Selber_Condition;
 	information = DIA_Bengar_Selber_Info;
-	description = "Почему вы не можете справиться с ополчением сами?";
+	description = "Why don't you just go up against the militia yourself?";
 };
 
 
@@ -413,8 +413,8 @@ func int DIA_Bengar_Selber_Condition()
 
 func void DIA_Bengar_Selber_Info()
 {
-	AI_Output(other,self,"DIA_Bengar_Selber_15_00");	//Вас тут так много. Почему вы не можете справиться с ополчением сами?
-	AI_Output(self,other,"DIA_Bengar_Selber_10_01");	//Да, нас много. Но мы не сможем противостоять хорошо обученным бойцам ополчения.
+	AI_Output(other,self,"DIA_Bengar_Selber_15_00");	//There's so many of you. Why don't you just go up against the militia yourself?
+	AI_Output(self,other,"DIA_Bengar_Selber_10_01");	//It's true that there's a lot of us. But we're not trained fighters like the militia.
 };
 
 
@@ -424,7 +424,7 @@ instance DIA_Bengar_MILIZKLATSCHEN(C_Info)
 	nr = 12;
 	condition = DIA_Bengar_MILIZKLATSCHEN_Condition;
 	information = DIA_Bengar_MILIZKLATSCHEN_Info;
-	description = "Ну и где твое ополчение, я готов разобраться с ними!";
+	description = "Let the militia come, then, I'll deal with them!";
 };
 
 
@@ -445,17 +445,17 @@ func int DIA_Bengar_MILIZKLATSCHEN_Condition()
 
 func void DIA_Bengar_MILIZKLATSCHEN_Info()
 {
-	AI_Output(other,self,"DIA_Bengar_MILIZKLATSCHEN_15_00");	//Ну и где твое ополчение, я готов разобраться с ними!
+	AI_Output(other,self,"DIA_Bengar_MILIZKLATSCHEN_15_00");	//Let the militia come, then, I'll deal with them!
 	if(Kapitel < 3)
 	{
-		AI_Output(self,other,"DIA_Bengar_MILIZKLATSCHEN_10_01");	//Вон, они уже идут. Видишь, я же говорил тебе.
+		AI_Output(self,other,"DIA_Bengar_MILIZKLATSCHEN_10_01");	//I can't wait. Here they come now. See, I told you so.
 		if(other.guild == GIL_NONE)
 		{
-			AI_Output(self,other,"DIA_Bengar_MILIZKLATSCHEN_10_02");	//Только не подведи!
+			AI_Output(self,other,"DIA_Bengar_MILIZKLATSCHEN_10_02");	//Just don't screw it up!
 		}
 		else
 		{
-			AI_Output(self,other,"DIA_Bengar_MILIZKLATSCHEN_10_03");	//Удачи тебе! Покажи им, где раки зимуют.
+			AI_Output(self,other,"DIA_Bengar_MILIZKLATSCHEN_10_03");	//Well then, good luck! You show 'em.
 		};
 		AI_StopProcessInfos(self);
 		Npc_ExchangeRoutine(self,"MILCOMING");
@@ -478,7 +478,7 @@ instance DIA_Bengar_MILIZWEG(C_Info)
 	condition = DIA_Bengar_MILIZWEG_Condition;
 	information = DIA_Bengar_MILIZWEG_Info;
 	permanent = TRUE;
-	description = "Твои проблемы с ополчением уже в прошлом.";
+	description = "Your militia problem is a thing of the past.";
 };
 
 
@@ -499,11 +499,11 @@ func int DIA_Bengar_MILIZWEG_Condition()
 
 func void DIA_Bengar_MILIZWEG_Info()
 {
-	AI_Output(other,self,"DIA_Bengar_MILIZWEG_15_00");	//Твои проблемы с ополчением уже в прошлом.
+	AI_Output(other,self,"DIA_Bengar_MILIZWEG_15_00");	//Your militia problem is a thing of the past.
 	if(!C_BengarFarmIsFree())
 	{
-		AI_Output(self,other,"DIA_Bengar_MILIZWEG_10_01");	//Ты с ума сошел? Да ты знаешь, что они сделают со мной, когда ты уйдешь?
-		AI_Output(self,other,"DIA_Bengar_MILIZWEG_10_02");	//Они все еще стоят вон там. Скажи им, чтобы они исчезли, СОВСЕМ!
+		AI_Output(self,other,"DIA_Bengar_MILIZWEG_10_01");	//Are you crazy? Do you know what those guys will do to me when you're gone?
+		AI_Output(self,other,"DIA_Bengar_MILIZWEG_10_02");	//They're still standing around over there. Tell them they should disappear COMPLETELY!
 		AI_StopProcessInfos(self);
 	}
 	else if(Kapitel >= 3)
@@ -512,10 +512,10 @@ func void DIA_Bengar_MILIZWEG_Info()
 	}
 	else
 	{
-		AI_Output(self,other,"DIA_Bengar_MILIZWEG_10_03");	//Неплохо. Может быть, хотя бы этот месяц я буду не в убытке. Спасибо.
+		AI_Output(self,other,"DIA_Bengar_MILIZWEG_10_03");	//Not bad. Maybe there'll be something left over at the end of the month now for a change. Thanks.
 		if(Rumbold_Bezahlt == TRUE)
 		{
-			AI_Output(self,other,"DIA_Bengar_MILIZWEG_10_04");	//Ты даже готов был заплатить за меня. Это очень благородно с твоей стороны.
+			AI_Output(self,other,"DIA_Bengar_MILIZWEG_10_04");	//You even wanted to pay for me. That's very decent of you.
 			B_GivePlayerXP(XP_Bengar_MILIZKLATSCHEN + 50);
 		}
 		else
@@ -534,7 +534,7 @@ instance DIA_Bengar_BALTHASAR(C_Info)
 	nr = 13;
 	condition = DIA_Bengar_BALTHASAR_Condition;
 	information = DIA_Bengar_BALTHASAR_Info;
-	description = "Пастуху Бальтазару запрещено появляться на твоих пастбищах?";
+	description = "Balthasar the shepherd isn't allowed on your pasture?";
 };
 
 
@@ -548,10 +548,10 @@ func int DIA_Bengar_BALTHASAR_Condition()
 
 func void DIA_Bengar_BALTHASAR_Info()
 {
-	AI_Output(other,self,"DIA_Bengar_BALTHASAR_15_00");	//Пастуху Бальтазару запрещено появляться на твоих пастбищах?
-	AI_Output(self,other,"DIA_Bengar_BALTHASAR_10_01");	//Ох, да. Это долгая история. Я сказал ему, что Секоб должен платить деньги, если хочет пасти своих овец на моих пастбищах.
-	AI_Output(self,other,"DIA_Bengar_BALTHASAR_10_02");	//По правде говоря, это всего лишь отговорка. Я просто на дух не переношу Бальтазара.
-	B_LogEntry(TOPIC_BalthasarsSchafe,"Чтобы убедить Бенгара позволить Бальтазару вернуться на его пастбища, я должен оказать ему услугу. Я уверен, что такая возможность обязательно подвернется.");
+	AI_Output(other,self,"DIA_Bengar_BALTHASAR_15_00");	//Balthasar the shepherd isn't allowed on your pasture?
+	AI_Output(self,other,"DIA_Bengar_BALTHASAR_10_01");	//Oh, yes. That story. I told him Sekob should pay me money if he wanted to lead the sheep to my pasture.
+	AI_Output(self,other,"DIA_Bengar_BALTHASAR_10_02");	//To tell the truth, that's only harassment. I just can't stand Balthasar.
+	B_LogEntry(TOPIC_BalthasarsSchafe,"If I want to persuade Bengar to let Balthasar back on his pastures, I'm going to have to do him a favor. I'm sure an opportunity will present itself.");
 	B_GivePlayerXP(XP_Ambient);
 };
 
@@ -562,7 +562,7 @@ instance DIA_Bengar_BALTHASARDARFAUFWEIDE(C_Info)
 	nr = 14;
 	condition = DIA_Bengar_BALTHASARDARFAUFWEIDE_Condition;
 	information = DIA_Bengar_BALTHASARDARFAUFWEIDE_Info;
-	description = "Ополчение ушло, и Бальтазар может опять использовать твои пастбища.";
+	description = "The militia are gone, and Balthasar can use your land again.";
 };
 
 
@@ -587,17 +587,17 @@ func void DIA_Bengar_BALTHASARDARFAUFWEIDE_Info()
 {
 	if(Bengar_MilSuccess == TRUE)
 	{
-		AI_Output(other,self,"DIA_Bengar_BALTHASARDARFAUFWEIDE_15_00");	//Ополчение ушло, и Бальтазар может опять использовать твои пастбища.
+		AI_Output(other,self,"DIA_Bengar_BALTHASARDARFAUFWEIDE_15_00");	//The militia are gone, and Balthasar can use your land again.
 	}
 	else
 	{
-		AI_Output(other,self,"DIA_Bengar_BALTHASARDARFAUFWEIDE_15_00_add");	//Бальтазар может опять использовать твои пастбища.
+		AI_Output(other,self,"DIA_Bengar_BALTHASARDARFAUFWEIDE_15_00_add");	//Balthasar can use your land again.
 	};
-	AI_Output(self,other,"DIA_Bengar_BALTHASARDARFAUFWEIDE_10_01");	//Почему?
-	AI_Output(other,self,"DIA_Bengar_BALTHASARDARFAUFWEIDE_15_02");	//(угрожающе) Потому что я так сказал.
-	AI_Output(self,other,"DIA_Bengar_BALTHASARDARFAUFWEIDE_10_03");	//Ммм. Хорошо, как скажешь.
-	AI_Output(self,other,"DIA_Bengar_BALTHASARDARFAUFWEIDE_10_04");	//Только пусть он пасет своих овец где-нибудь за полем.
-	B_LogEntry(TOPIC_BalthasarsSchafe,"Я убедил Бенгара разрешить Бальтазару снова пасти овец на его пастбищах.");
+	AI_Output(self,other,"DIA_Bengar_BALTHASARDARFAUFWEIDE_10_01");	//Why?
+	AI_Output(other,self,"DIA_Bengar_BALTHASARDARFAUFWEIDE_15_02");	//(threatening) Because I said so.
+	AI_Output(self,other,"DIA_Bengar_BALTHASARDARFAUFWEIDE_10_03");	//Mmh. All right, whatever you say.
+	AI_Output(self,other,"DIA_Bengar_BALTHASARDARFAUFWEIDE_10_04");	//Let him find a place for his beasts somewhere behind the field.
+	B_LogEntry(TOPIC_BalthasarsSchafe,"If I want to persuade Bengar to let Balthasar back on his pastures, I'm going to have to do him a favor. I'm sure an opportunity will present itself.");
 	B_GivePlayerXP(XP_Ambient);
 };
 
@@ -609,7 +609,7 @@ instance DIA_Bengar_PERMKAP1(C_Info)
 	condition = DIA_Bengar_PERMKAP1_Condition;
 	information = DIA_Bengar_PERMKAP1_Info;
 	permanent = TRUE;
-	description = "Береги себя.";
+	description = "Take care.";
 };
 
 
@@ -630,8 +630,8 @@ func int DIA_Bengar_PERMKAP1_Condition()
 
 func void DIA_Bengar_PERMKAP1_Info()
 {
-	AI_Output(other,self,"DIA_Bengar_PERMKAP1_15_00");	//Береги себя.
-	AI_Output(self,other,"DIA_Bengar_PERMKAP1_10_01");	//Ты тоже.
+	AI_Output(other,self,"DIA_Bengar_PERMKAP1_15_00");	//Take care.
+	AI_Output(self,other,"DIA_Bengar_PERMKAP1_10_01");	//You too.
 	AI_StopProcessInfos(self);
 };
 
@@ -642,7 +642,7 @@ instance DIA_Bengar_ALLEIN(C_Info)
 	nr = 30;
 	condition = DIA_Bengar_ALLEIN_Condition;
 	information = DIA_Bengar_ALLEIN_Info;
-	description = "Как дела?";
+	description = "How are things?";
 };
 
 
@@ -656,11 +656,11 @@ func int DIA_Bengar_ALLEIN_Condition()
 
 func void DIA_Bengar_ALLEIN_Info()
 {
-	AI_Output(other,self,"DIA_Bengar_ALLEIN_15_00");	//Как дела?
+	AI_Output(other,self,"DIA_Bengar_ALLEIN_15_00");	//How are things?
 	if((Malak_isAlive_Kap3 == TRUE) && (Npc_GetDistToWP(Malak,"FARM3") >= 3000))
 	{
-		AI_Output(self,other,"DIA_Bengar_ALLEIN_10_01");	//Малак ушел от меня и забрал с собой всех, кто работал на меня. Он сказал, что направляется в горы.
-		AI_Output(self,other,"DIA_Bengar_ALLEIN_10_02");	//Он больше не мог находиться здесь.
+		AI_Output(self,other,"DIA_Bengar_ALLEIN_10_01");	//Malak has disappeared and taken everything and everybody who would work for me with him. He said he was headed for the mountains.
+		AI_Output(self,other,"DIA_Bengar_ALLEIN_10_02");	//He couldn't stand it here anymore.
 		if(MIS_GetMalakBack == FALSE)
 		{
 			MIS_GetMalakBack = LOG_RUNNING;
@@ -678,11 +678,11 @@ func void DIA_Bengar_ALLEIN_Info()
 	}
 	else
 	{
-		AI_Output(self,other,"DIA_Bengar_ALLEIN_10_03");	//Времена настали суровые. Я даже не знаю, сколько я так смогу продержаться.
+		AI_Output(self,other,"DIA_Bengar_ALLEIN_10_03");	//Times are tough. I don't know how much longer I can hang on.
 	};
-	AI_Output(self,other,"DIA_Bengar_ALLEIN_10_04");	//Новые орды монстров каждый день приходят через Проход. Скоро они всех нас сожрут.
-	AI_Output(self,other,"DIA_Bengar_ALLEIN_10_05");	//Если бы только меня защищали хотя бы несколько наемников...
-	AI_Output(self,other,"DIA_Bengar_ALLEIN_10_06");	//Один из них даже был готов работать на меня. Но он передумал, впрочем. Мне кажется, его звали Вольф.
+	AI_Output(self,other,"DIA_Bengar_ALLEIN_10_04");	//The hordes of monsters pouring out of the pass every day to haunt the high pastures are really getting to me.
+	AI_Output(self,other,"DIA_Bengar_ALLEIN_10_05");	//If at least I had a few helpers or mercenaries.
+	AI_Output(self,other,"DIA_Bengar_ALLEIN_10_06");	//There was even one who was willing to work for me. Changed his mind, though. I think his name was 'Wolf'.
 	if(!Npc_IsDead(SLD_Wolf))
 	{
 		MIS_BengarsHelpingSLD = LOG_RUNNING;
@@ -699,7 +699,7 @@ instance DIA_Bengar_MALAKTOT(C_Info)
 	nr = 32;
 	condition = DIA_Bengar_MALAKTOT_Condition;
 	information = DIA_Bengar_MALAKTOT_Info;
-	description = "Малак мертв.";
+	description = "Malak is dead.";
 };
 
 
@@ -716,8 +716,8 @@ func int DIA_Bengar_MALAKTOT_Condition()
 
 func void DIA_Bengar_MALAKTOT_Info()
 {
-	AI_Output(other,self,"DIA_Bengar_MALAKTOT_15_00");	//Малак мертв.
-	AI_Output(self,other,"DIA_Bengar_MALAKTOT_10_01");	//Теперь все станет еще хуже.
+	AI_Output(other,self,"DIA_Bengar_MALAKTOT_15_00");	//Malak is dead.
+	AI_Output(self,other,"DIA_Bengar_MALAKTOT_10_01");	//Then everything will just get even worse.
 };
 
 
@@ -727,7 +727,7 @@ instance DIA_Bengar_SLDDA(C_Info)
 	nr = 32;
 	condition = DIA_Bengar_SLDDA_Condition;
 	information = DIA_Bengar_SLDDA_Info;
-	description = "Я нашел тебе наемника, как ты и хотел.";
+	description = "I found you the mercenary you wanted.";
 };
 
 
@@ -747,9 +747,9 @@ func int DIA_Bengar_SLDDA_Condition()
 
 func void DIA_Bengar_SLDDA_Info()
 {
-	AI_Output(other,self,"DIA_Bengar_SLDDA_15_00");	//Я нашел тебе наемника, как ты и хотел.
-	AI_Output(self,other,"DIA_Bengar_SLDDA_10_01");	//У моей фермы еще никогда не было таких защитников. Надеюсь, он сможет помочь нам.
-	AI_Output(self,other,"DIA_Bengar_SLDDA_10_02");	//Вот, возьми. Я думаю, это тебе пригодится.
+	AI_Output(other,self,"DIA_Bengar_SLDDA_15_00");	//I found you the mercenary you wanted.
+	AI_Output(self,other,"DIA_Bengar_SLDDA_10_01");	//I've never seen anyone like that on my farm. I can only hope it will work out.
+	AI_Output(self,other,"DIA_Bengar_SLDDA_10_02");	//Here, take this. I think you'll find it useful.
 	CreateInvItems(self,ItMi_Gold,400);
 	B_GiveInvItems(self,other,ItMi_Gold,400);
 	B_GivePlayerXP(XP_BengarsHelpingSLDArrived);
@@ -762,7 +762,7 @@ instance DIA_Bengar_MALAKWIEDERDA(C_Info)
 	nr = 35;
 	condition = DIA_Bengar_MALAKWIEDERDA_Condition;
 	information = DIA_Bengar_MALAKWIEDERDA_Info;
-	description = "Малак вернулся.";
+	description = "Malak is back.";
 };
 
 
@@ -782,8 +782,8 @@ func int DIA_Bengar_MALAKWIEDERDA_Condition()
 
 func void DIA_Bengar_MALAKWIEDERDA_Info()
 {
-	AI_Output(other,self,"DIA_Bengar_MALAKWIEDERDA_15_00");	//Малак вернулся.
-	AI_Output(self,other,"DIA_Bengar_MALAKWIEDERDA_10_01");	//Очень хорошо. А я уж боялся, что больше никогда не увижу его.
+	AI_Output(other,self,"DIA_Bengar_MALAKWIEDERDA_15_00");	//Malak is back.
+	AI_Output(self,other,"DIA_Bengar_MALAKWIEDERDA_10_01");	//It's about time. I thought I'd never see him again.
 	MIS_GetMalakBack = LOG_SUCCESS;
 	B_GivePlayerXP(XP_GetMalakBack);
 };
@@ -796,7 +796,7 @@ instance DIA_Bengar_PERM(C_Info)
 	condition = DIA_Bengar_PERM_Condition;
 	information = DIA_Bengar_PERM_Info;
 	permanent = TRUE;
-	description = "Все будет в порядке.";
+	description = "It'll be all right.";
 };
 
 
@@ -813,19 +813,19 @@ func void DIA_Bengar_PERM_Info()
 	DIA_Common_EverythingWillBeAlright();
 	if(Npc_KnowsInfo(other,DIA_Bengar_MALAKWIEDERDA) && !Npc_IsDead(Malak))
 	{
-		AI_Output(self,other,"DIA_Bengar_PERM_10_01");	//Малак опять здесь, но ситуация почти не изменилась.
-		AI_Output(self,other,"DIA_Bengar_PERM_10_02");	//Если только не произойдет чудо, всем нам скоро настанет конец.
+		AI_Output(self,other,"DIA_Bengar_PERM_10_01");	//Malak is here again, but the situation has hardly changed.
+		AI_Output(self,other,"DIA_Bengar_PERM_10_02");	//Unless a miracle happens, all of us here will be wiped out.
 	}
 	else if(Npc_KnowsInfo(other,DIA_Bengar_SLDDA) && !Npc_IsDead(SLD_Wolf))
 	{
-		AI_Output(self,other,"DIA_Bengar_PERM_10_03");	//Вольф странный парень, но я надеюсь, он все же сможет помочь нам.
+		AI_Output(self,other,"DIA_Bengar_PERM_10_03");	//Wolf is a strange fellow, but I think it will work somehow.
 	}
 	else
 	{
-		AI_Output(self,other,"DIA_Bengar_PERM_10_04");	//Без Малака этой ферме скоро придет конец. Если ничего не переменится в ближайшее время, боюсь, мне придется бросить ее.
+		AI_Output(self,other,"DIA_Bengar_PERM_10_04");	//Without Malak, nothing gets done around here anymore. If something doesn't happen soon, I'll have to give up my farm.
 		if((Malak_isAlive_Kap3 == TRUE) && !Npc_IsDead(Malak))
 		{
-			AI_Output(self,other,"DIA_Bengar_PERM_10_05");	//Надеюсь, он скоро вернется.
+			AI_Output(self,other,"DIA_Bengar_PERM_10_05");	//Hopefully, he'll come back soon.
 		};
 	};
 	AI_StopProcessInfos(self);

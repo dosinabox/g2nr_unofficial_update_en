@@ -38,7 +38,7 @@ instance ItAm_Addon_Franco(C_Item)
 	on_unequip = UnEquip_ItAm_Addon_Franco;
 	wear = WEAR_EFFECT;
 	effect = "SPELLFX_ITEMGLIMMER";
-	description = "Амулет Франко";
+	description = "Franco's Amulet";
 	text[2] = NAME_Bonus_Str;
 	count[2] = STR_Franco;
 	text[3] = NAME_Bonus_Dex;
@@ -79,7 +79,7 @@ instance ItAm_Addon_Greg(C_Item)
 	on_unequip = UnEquip_ItAm_Addon_Greg;
 	wear = WEAR_EFFECT;
 	effect = "SPELLFX_ITEMGLIMMER";
-	description = "Амулет капитана";
+	description = "Captain's amulet.";
 	text[2] = NAME_Prot_Edge;
 	count[2] = 5;
 	text[3] = NAME_Prot_Point;
@@ -118,7 +118,7 @@ instance ItAm_Addon_Health(C_Item)
 	on_unequip = UnEquip_ItAm_Addon_Health;
 	wear = WEAR_EFFECT;
 	effect = "SPELLFX_ITEMGLIMMER";
-	description = "Амулет целителей";
+	description = "Amulet of the Healer";
 	text[2] = NAME_Bonus_HpMax;
 	count[2] = HP_Amulett_Solo_Bonus;
 	text[3] = PRINT_Addon_KUMU_01;
@@ -164,7 +164,7 @@ instance ItRi_Addon_Health_01(C_Item)
 	on_unequip = UnEquip_ItRi_Addon_Health_01;
 	wear = WEAR_EFFECT;
 	effect = "SPELLFX_ITEMGLIMMER";
-	description = "Кольцо целителей";
+	description = "Ring of the Healers";
 	text[2] = NAME_Bonus_HpMax;
 	count[2] = HP_Ring_Solo_Bonus;
 	text[3] = PRINT_Addon_KUMU_01;
@@ -212,7 +212,7 @@ instance ItRi_Addon_Health_02(C_Item)
 	on_unequip = UnEquip_ItRi_Addon_Health_02;
 	wear = WEAR_EFFECT;
 	effect = "SPELLFX_ITEMGLIMMER";
-	description = "Кольцо целителей";
+	description = "Ring of the Healers";
 	text[2] = NAME_Bonus_HpMax;
 	count[2] = HP_Ring_Solo_Bonus;
 	text[3] = PRINT_Addon_KUMU_01;
@@ -260,7 +260,7 @@ instance ItAm_Addon_MANA(C_Item)
 	on_unequip = UnEquip_ItAm_Addon_MANA;
 	wear = WEAR_EFFECT;
 	effect = "SPELLFX_ITEMGLIMMER";
-	description = "Амулет жрецов";
+	description = "Amulet of the Priests";
 	text[2] = NAME_Bonus_ManaMax;
 	count[2] = MA_Amulett_Solo_Bonus;
 	text[3] = PRINT_Addon_KUMU_01;
@@ -306,7 +306,7 @@ instance ItRi_Addon_MANA_01(C_Item)
 	on_unequip = UnEquip_ItRi_Addon_MANA_01;
 	wear = WEAR_EFFECT;
 	effect = "SPELLFX_ITEMGLIMMER";
-	description = "Кольцо жрецов";
+	description = "Ring of the Priests";
 	text[2] = NAME_Bonus_ManaMax;
 	count[2] = MA_Ring_Solo_Bonus;
 	text[3] = PRINT_Addon_KUMU_01;
@@ -354,7 +354,7 @@ instance ItRi_Addon_MANA_02(C_Item)
 	on_unequip = UnEquip_ItRi_Addon_MANA_02;
 	wear = WEAR_EFFECT;
 	effect = "SPELLFX_ITEMGLIMMER";
-	description = "Кольцо жрецов";
+	description = "Ring of the Priests";
 	text[2] = NAME_Bonus_ManaMax;
 	count[2] = MA_Ring_Solo_Bonus;
 	text[3] = PRINT_Addon_KUMU_01;
@@ -402,7 +402,7 @@ instance ItAm_Addon_STR(C_Item)
 	on_unequip = UnEquip_ItAm_Addon_STR;
 	wear = WEAR_EFFECT;
 	effect = "SPELLFX_ITEMGLIMMER";
-	description = "Амулет воинов";
+	description = "Amulet of the Warriors";
 	text[2] = NAME_Prot_Edge;
 	count[2] = STR_Amulett_Solo_Bonus;
 	text[3] = PRINT_Addon_KUMU_01;
@@ -450,7 +450,7 @@ instance ItRi_Addon_STR_01(C_Item)
 	on_unequip = UnEquip_ItRi_Addon_STR_01;
 	wear = WEAR_EFFECT;
 	effect = "SPELLFX_ITEMGLIMMER";
-	description = "Кольцо воинов";
+	description = "Ring of the Warriors";
 	text[2] = NAME_Prot_Edge;
 	count[2] = STR_Ring_Solo_Bonus;
 	text[3] = PRINT_Addon_KUMU_01;
@@ -500,7 +500,7 @@ instance ItRi_Addon_STR_02(C_Item)
 	on_unequip = UnEquip_ItRi_Addon_STR_02;
 	wear = WEAR_EFFECT;
 	effect = "SPELLFX_ITEMGLIMMER";
-	description = "Кольцо воинов";
+	description = "Ring of the Warriors";
 	text[2] = NAME_Prot_Edge;
 	count[2] = STR_Ring_Solo_Bonus;
 	text[3] = PRINT_Addon_KUMU_01;

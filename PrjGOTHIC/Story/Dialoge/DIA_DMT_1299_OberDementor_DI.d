@@ -16,54 +16,54 @@ func int DIA_Schwarzmagier_HELLO_Condition()
 
 func void DIA_Schwarzmagier_HELLO_Info()
 {
-	AI_Output(self,other,"DIA_Schwarzmagier_HELLO_09_00");	//Что ж, ничтожный червь, ты действительно осмелился дойти до ворот хозяина.
-	AI_Output(other,self,"DIA_Schwarzmagier_HELLO_15_01");	//Это ты здесь всем заправляешь?
-	AI_Output(self,other,"DIA_Schwarzmagier_HELLO_09_02");	//Я страж Чертогов Ирдората. Величайшего источника власти Белиара на земле. Божественная сила повелителя течет через мои руки.
-	AI_Output(self,other,"DIA_Schwarzmagier_HELLO_09_03");	//Одно мое слово, и ты погрузишься в вечное безумие.
-	AI_Output(other,self,"DIA_Schwarzmagier_HELLO_15_04");	//Понятно. Похоже, мне придется избавиться еще от одной пешки.
-	B_LogEntry(TOPIC_HallenVonIrdorath,"Я у последних врат. Черный маг, похоже, ключ к ним.");
+	AI_Output(self,other,"DIA_Schwarzmagier_HELLO_09_00");	//So, you slimy worm, you have indeed dared to come before the gate of the master.
+	AI_Output(other,self,"DIA_Schwarzmagier_HELLO_15_01");	//Are you the one pulling the strings here?
+	AI_Output(self,other,"DIA_Schwarzmagier_HELLO_09_02");	//I am the Guardian of the Halls of Irdorath. The mightiest source of Beliar's power on earth. The divine strength of the master flows through my hands.
+	AI_Output(self,other,"DIA_Schwarzmagier_HELLO_09_03");	//Only one word from me and you will fall into eternal madness.
+	AI_Output(other,self,"DIA_Schwarzmagier_HELLO_15_04");	//I see. Guess I'll have to rid myself of another middleman.
+	B_LogEntry(TOPIC_HallenVonIrdorath,"I'm at the last gate. The black mage seems to be the key.");
 	Info_ClearChoices(DIA_Schwarzmagier_HELLO);
-	Info_AddChoice(DIA_Schwarzmagier_HELLO,"Отведи меня к своему хозяину.",DIA_Schwarzmagier_HELLO_meister);
-	Info_AddChoice(DIA_Schwarzmagier_HELLO,"И сколько еще тебе подобных мне придется убить?",DIA_Schwarzmagier_HELLO_dmt);
-	Info_AddChoice(DIA_Schwarzmagier_HELLO,"А что скрывается за этой закрытой дверью, вон там?",DIA_Schwarzmagier_HELLO_hinterTor);
-	Info_AddChoice(DIA_Schwarzmagier_HELLO,"Кто твой хозяин?",DIA_Schwarzmagier_HELLO_wer);
+	Info_AddChoice(DIA_Schwarzmagier_HELLO,"Take me to your master.",DIA_Schwarzmagier_HELLO_meister);
+	Info_AddChoice(DIA_Schwarzmagier_HELLO,"Just how many more of your kind will I have to kill?",DIA_Schwarzmagier_HELLO_dmt);
+	Info_AddChoice(DIA_Schwarzmagier_HELLO,"What's hidden behind that huge portal over there?",DIA_Schwarzmagier_HELLO_hinterTor);
+	Info_AddChoice(DIA_Schwarzmagier_HELLO,"Who's your master?",DIA_Schwarzmagier_HELLO_wer);
 	if(SC_KnowsMadPsi == TRUE)
 	{
-		Info_AddChoice(DIA_Schwarzmagier_HELLO,"Ты был последователем Спящего.",DIA_Schwarzmagier_HELLO_schlaefer);
+		Info_AddChoice(DIA_Schwarzmagier_HELLO,"You used to be a follower of the Sleeper.",DIA_Schwarzmagier_HELLO_schlaefer);
 	};
 };
 
 func void DIA_Schwarzmagier_HELLO_wer()
 {
-	AI_Output(other,self,"DIA_Schwarzmagier_HELLO_wer_15_00");	//Кто твой хозяин?
-	AI_Output(self,other,"DIA_Schwarzmagier_HELLO_wer_09_01");	//Он странник между мирами. Его божественная мудрость просвещает нас.
-	AI_Output(self,other,"DIA_Schwarzmagier_HELLO_wer_09_02");	//Он Избранный Белиара. Он тот, кто освободит королевство от презренных последователей Инноса.
-	AI_Output(self,other,"DIA_Schwarzmagier_HELLO_wer_09_03");	//Он несет смерть всем, кто сомневается в его величии.
-	AI_Output(other,self,"DIA_Schwarzmagier_HELLO_wer_15_04");	//Знакомые слова.
+	AI_Output(other,self,"DIA_Schwarzmagier_HELLO_wer_15_00");	//Who's your master?
+	AI_Output(self,other,"DIA_Schwarzmagier_HELLO_wer_09_01");	//He is a wanderer between the worlds. His divine wisdom enlightens us.
+	AI_Output(self,other,"DIA_Schwarzmagier_HELLO_wer_09_02");	//He is the chosen of Beliar, who will free the kingdom from the wretched followers of Innos.
+	AI_Output(self,other,"DIA_Schwarzmagier_HELLO_wer_09_03");	//He brings death to all who doubt his splendor.
+	AI_Output(other,self,"DIA_Schwarzmagier_HELLO_wer_15_04");	//Sounds familiar.
 };
 
 func void DIA_Schwarzmagier_HELLO_hinterTor()
 {
 	AI_Output(other,self,"DIA_Schwarzmagier_HELLO_hinterTor_15_00_add");	//А что скрывается за этой закрытой дверью, вон там?
-	AI_Output(self,other,"DIA_Schwarzmagier_HELLO_hinterTor_09_01");	//(смеется) Покои моего повелителя останутся недоступными для тебя. Я не дам тебе возможности открыть эти врата.
+	AI_Output(self,other,"DIA_Schwarzmagier_HELLO_hinterTor_09_01");	//(laughs) My lord's chambers remain inaccessible to you. I shall give you no opportunity to open the gate.
 };
 
 func void DIA_Schwarzmagier_HELLO_schlaefer()
 {
-	AI_Output(other,self,"DIA_Schwarzmagier_HELLO_schlaefer_15_00");	//Ты был последователем Спящего.
-	AI_Output(self,other,"DIA_Schwarzmagier_HELLO_schlaefer_09_01");	//Это было в далеком прошлом. Повелитель открыл нам глаза. Теперь никто не остановит нас.
-	AI_Output(self,other,"DIA_Schwarzmagier_HELLO_schlaefer_09_02");	//Повелитель показал нам единственно возможный путь борьбы с вами, неверующими.
+	AI_Output(other,self,"DIA_Schwarzmagier_HELLO_schlaefer_15_00");	//You used to be a follower of the Sleeper.
+	AI_Output(self,other,"DIA_Schwarzmagier_HELLO_schlaefer_09_01");	//That is the distant past. The master has opened our eyes. No one can stop us now.
+	AI_Output(self,other,"DIA_Schwarzmagier_HELLO_schlaefer_09_02");	//The master has shown us the only possible way to deal with you unbelievers.
 	MIS_DementorsOrigins = LOG_SUCCESS;
 	B_GivePlayerXP(XP_AmbientKap6);
 };
 
 func void DIA_Schwarzmagier_HELLO_dmt()
 {
-	AI_Output(other,self,"DIA_Schwarzmagier_HELLO_dmt_15_00");	//И сколько еще тебе подобных мне придется убить?
-	AI_Output(self,other,"DIA_Schwarzmagier_HELLO_dmt_09_01");	//Нас много. Ты даже не представляешь, как многочисленны те, кто ждет прихода этой свободы.
-	AI_Output(self,other,"DIA_Schwarzmagier_HELLO_dmt_09_02");	//Их вопль прокатится по всей земле, когда мы вступим в этот мир.
-	AI_Output(self,other,"DIA_Schwarzmagier_HELLO_dmt_09_03");	//Чтобы освободить его от варваров, называющих себя Стражами Огня. Наш сбор здесь, в этом храме, будет недолгим.
-	AI_Output(other,self,"DIA_Schwarzmagier_HELLO_dmt_15_04");	//Да.
+	AI_Output(other,self,"DIA_Schwarzmagier_HELLO_dmt_15_00");	//Just how many more of your kind will I have to kill?
+	AI_Output(self,other,"DIA_Schwarzmagier_HELLO_dmt_09_01");	//We are many. You have no idea how numerous are those who await this time of freedom.
+	AI_Output(self,other,"DIA_Schwarzmagier_HELLO_dmt_09_02");	//Cries of lamentation will flood across the land when we go out into the world.
+	AI_Output(self,other,"DIA_Schwarzmagier_HELLO_dmt_09_03");	//To free the world of the barbarians who call themselves the Guardians of the Fire. Our gathering here in the temple will not last long.
+	AI_Output(other,self,"DIA_Schwarzmagier_HELLO_dmt_15_04");	//Yes.
 };
 
 func void DIA_Schwarzmagier_HELLO_meister()
@@ -73,11 +73,11 @@ func void DIA_Schwarzmagier_HELLO_meister()
 	Wld_PlayEffect("FX_EarthQuake",self,self,0,0,0,FALSE);
 //	Wld_PlayEffect("SFX_Circle",self,self,0,0,0,FALSE);
 	AI_PlayAni(self,"T_PRACTICEMAGIC5");
-	AI_Output(self,other,"DIA_Schwarzmagier_HELLO_meister_09_00");	//(угрожающе) Хватит болтовни! Я уничтожу тебя.
-	AI_Output(self,other,"DIA_Schwarzmagier_HELLO_meister_09_01");	//Твой взор потухнет, и твой дух растает во тьме.
+	AI_Output(self,other,"DIA_Schwarzmagier_HELLO_meister_09_00");	//(threatening) Enough of this drivel! I shall destroy you.
+	AI_Output(self,other,"DIA_Schwarzmagier_HELLO_meister_09_01");	//Your sight will fade and your spirit will vanish into the darkness.
 	if(Npc_HasItems(other,ItAm_Prot_BlackEye_MIS))
 	{
-		AI_Output(other,self,"DIA_Schwarzmagier_HELLO_meister_15_02");	//(себе под нос) Без этого амулета вызова душ у меня бы были большие проблемы сейчас.
+		AI_Output(other,self,"DIA_Schwarzmagier_HELLO_meister_15_02");	//(to himself) Without that soul summoning amulet, I'd have a serious problem now.
 	}
 	else
 	{

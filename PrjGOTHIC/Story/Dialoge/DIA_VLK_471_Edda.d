@@ -16,7 +16,7 @@ instance DIA_Edda_Hallo(C_Info)
 	nr = 2;
 	condition = DIA_Edda_Hallo_Condition;
 	information = DIA_Edda_Hallo_Info;
-	description = "Что ты варишь?";
+	description = "What are you cooking there?";
 };
 
 
@@ -30,10 +30,10 @@ func int DIA_Edda_Hallo_Condition()
 
 func void DIA_Edda_Hallo_Info()
 {
-	AI_Output(other,self,"DIA_Edda_Hallo_15_00");	//Что ты варишь?
-	AI_Output(self,other,"DIA_Edda_Hallo_17_01");	//Уху. Может, она не особенно вкусная, но, по крайней мере, это горячая еда.
-	AI_Output(self,other,"DIA_Edda_Hallo_17_02");	//Могу налить тебе тарелку, если хочешь.
-	AI_Output(self,other,"DIA_Edda_Kochen_17_01");	//Я готовлю для всех. Для тебя тоже, если захочешь. Все, что мне нужно - это чтобы ты принес мне рыбу.
+	AI_Output(other,self,"DIA_Edda_Hallo_15_00");	//What are you cooking there?
+	AI_Output(self,other,"DIA_Edda_Hallo_17_01");	//A fish soup. It's not all that tasty, but at least it's hot.
+	AI_Output(self,other,"DIA_Edda_Hallo_17_02");	//You can try a plateful if you like.
+	AI_Output(self,other,"DIA_Edda_Kochen_17_01");	//I cook for everybody. For you, too, if you want. All you need to do is bring me a fish.
 };
 
 
@@ -41,15 +41,15 @@ func void B_Edda_AboutStolenStatue()
 {
 	if(Wld_IsTime(8,0,22,0))
 	{
-		AI_Output(self,other,"DIA_Edda_Stadt_17_02");	//Но если ты ищешь, где остановиться на ночь, можешь поспать в моей хижине. Там есть еще одна кровать.
+		AI_Output(self,other,"DIA_Edda_Stadt_17_02");	//But if you're looking for a place to stay overnight, you're welcome to sleep in my hut. There's an extra bed that you can have.
 	}
 	else
 	{
-		AI_Output(self,other,"DIA_Edda_Stadt_17_02_add");	//Если ты ищешь, где остановиться на ночь, можешь поспать в моей хижине. Есть еще одна кровать.
+		AI_Output(self,other,"DIA_Edda_Stadt_17_02_add");	//If you're looking for a place to stay overnight, you're welcome to sleep in my hut. There's an extra bed that you can have.
 	};
-	AI_Output(other,self,"DIA_Edda_Stadt_15_03");	//А ты не боишься воров?
-	AI_Output(self,other,"DIA_Edda_Stadt_17_04");	//Единственная ценная вещь, что у меня была, уже пропала.
-	AI_Output(self,other,"DIA_Edda_Stadt_17_05");	//Кто-то украл мою статую Инноса.
+	AI_Output(other,self,"DIA_Edda_Stadt_15_03");	//Aren't you afraid of thieves?
+	AI_Output(self,other,"DIA_Edda_Stadt_17_04");	//The only valuable thing I ever owned has already been taken.
+	AI_Output(self,other,"DIA_Edda_Stadt_17_05");	//Someone stole my statue of Innos.
 	Edda_Schlafplatz = TRUE;
 };
 
@@ -86,7 +86,7 @@ instance DIA_Edda_Stadt(C_Info)
 	nr = 9;
 	condition = DIA_Edda_Stadt_Condition;
 	information = DIA_Edda_Stadt_Info;
-	description = "Что ты можешь рассказать мне о городе?";
+	description = "What can you tell me about the city?";
 };
 
 
@@ -97,8 +97,8 @@ func int DIA_Edda_Stadt_Condition()
 
 func void DIA_Edda_Stadt_Info()
 {
-	AI_Output(other,self,"DIA_Edda_Stadt_15_00");	//Что ты можешь рассказать мне о городе?
-	AI_Output(self,other,"DIA_Edda_Stadt_17_01");	//Большинство горожан опасаются воров. Поэтому лучше не входить в чужие дома.
+	AI_Output(other,self,"DIA_Edda_Stadt_15_00");	//What can you tell me about the city?
+	AI_Output(self,other,"DIA_Edda_Stadt_17_01");	//Most citizens in this town are afraid of thieves. Therefore, it is not a good idea to enter strange houses.
 	if(Edda_Schlafplatz == FALSE)
 	{
 		B_Edda_AboutStolenStatue();
@@ -115,7 +115,7 @@ instance DIA_Edda_Suppe(C_Info)
 	condition = DIA_Edda_Suppe_Condition;
 	information = DIA_Edda_Suppe_Info;
 	permanent = TRUE;
-	description = "Ты можешь сварить для меня суп?";
+	description = "Could you cook me some soup?";
 };
 
 
@@ -129,14 +129,14 @@ func int DIA_Edda_Suppe_Condition()
 
 func void DIA_Edda_Suppe_Info()
 {
-	AI_Output(other,self,"DIA_Edda_Suppe_15_00");	//Ты можешь сварить для меня суп?
+	AI_Output(other,self,"DIA_Edda_Suppe_15_00");	//Could you cook me some soup?
 	if(Wld_GetDay() == 0)
 	{
-		AI_Output(self,other,"DIA_Edda_Suppe_17_02");	//С завтрашнего дня ты можешь приходить и получать суп каждый день.
+		AI_Output(self,other,"DIA_Edda_Suppe_17_02");	//Starting tomorrow, you can come and get some soup every day.
 	}
 	else if(Wld_IsTime(22,0,8,0))
 	{
-		AI_Output(self,other,"DIA_Edda_Suppe_17_03_add");	//Заходи попозже.
+		AI_Output(self,other,"DIA_Edda_Suppe_17_03_add");	//Come back later.
 	}
 	else if(Edda_Day != Wld_GetDay())
 	{
@@ -152,7 +152,7 @@ func void DIA_Edda_Suppe_Info()
 				B_GiveInvItems(other,self,ItFo_SmellyFish,1);
 				B_RemoveEveryInvItem(self,ItFo_SmellyFish);
 			};
-			AI_Output(self,other,"DIA_Edda_Suppe_17_01");	//Нет ничего проще. Вот, держи тарелку.
+			AI_Output(self,other,"DIA_Edda_Suppe_17_01");	//Nothing could be simpler. Here, have a plate.
 			B_GiveInvItems(self,other,ItFo_EddasFishSoup,1);
 			Edda_Day = Wld_GetDay();
 			if(Edda_FirstSoupGiven == FALSE)
@@ -164,12 +164,12 @@ func void DIA_Edda_Suppe_Info()
 		}
 		else
 		{
-			AI_Output(self,other,"DIA_Edda_Suppe_17_04");	//Принеси мне рыбу, и я сварю тебе вкусный суп.
+			AI_Output(self,other,"DIA_Edda_Suppe_17_04");	//Bring me a fish, and I'll cook you a tasty soup.
 		};
 	}
 	else
 	{
-		AI_Output(self,other,"DIA_Edda_Suppe_17_03");	//Нет, не сегодня. Приходи завтра.
+		AI_Output(self,other,"DIA_Edda_Suppe_17_03");	//No, not today. Come back tomorrow.
 	};
 };
 
@@ -180,7 +180,7 @@ instance DIA_Edda_Statue(C_Info)
 	nr = 6;
 	condition = DIA_Edda_Statue_Condition;
 	information = DIA_Edda_Statue_Info;
-	description = "Посмотри, я принес статую Инноса для тебя.";
+	description = "Look, I've got a statue of Innos for you.";
 };
 
 
@@ -205,13 +205,13 @@ func int DIA_Edda_Statue_Condition()
 
 func void DIA_Edda_Statue_Info()
 {
-	AI_Output(other,self,"DIA_Edda_Statue_15_00");	//Посмотри, я принес статую Инноса для тебя.
+	AI_Output(other,self,"DIA_Edda_Statue_15_00");	//Look, I've got a statue of Innos for you.
 	if(Npc_HasItems(other,ItMi_EddasStatue))
 	{
 		B_GiveInvItems(other,self,ItMi_EddasStatue,1);
 		B_SetItemToSteal(self,20,ItMi_EddasStatue,1);
 		B_GivePlayerXP(XP_Edda_Statue * 2);
-		AI_Output(self,other,"DIA_Maria_BringPlate_17_01");	//Да! Это она! Огромное тебе спасибо!
+		AI_Output(self,other,"DIA_Maria_BringPlate_17_01");	//Yes! That is it! Thanks a million!
 	}
 	else
 	{
@@ -226,9 +226,9 @@ func void DIA_Edda_Statue_Info()
 			B_SetItemToSteal(self,20,ItMi_LostInnosStatue_Daron,1);
 		};
 		B_GivePlayerXP(XP_Edda_Statue);
-		AI_Output(self,other,"DIA_Edda_Statue_17_01");	//Ах - огромное тебе спасибо. Да не оставит тебя свет Инноса...
+		AI_Output(self,other,"DIA_Edda_Statue_17_01");	//Oh - thank you very, very much. May Innos let his light shine on you...
 	};
-	AI_Output(other,self,"DIA_Edda_Statue_15_02");	//Не стоит благодарностей.
+	AI_Output(other,self,"DIA_Edda_Statue_15_02");	//Yeah, never mind.
 	B_AssignPickpocket(self);
 };
 

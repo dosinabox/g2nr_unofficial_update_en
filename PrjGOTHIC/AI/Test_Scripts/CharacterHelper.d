@@ -1,7 +1,7 @@
 
 instance CH(Npc_Default)
 {
-	name[0] = "Помощник по персонажу";
+	name[0] = "Characterhelper";
 	guild = GIL_NONE;
 	id = 9997;
 	voice = 15;
@@ -230,7 +230,7 @@ instance CH_RESET(C_Info)
 	condition = CH_RESET_Condition;
 	information = CH_RESET_Info;
 	permanent = TRUE;
-	description = "Полный сброс";
+	description = "Full reset.";
 };
 
 
@@ -262,7 +262,7 @@ func void CH_RESET_Info()
 	AI_UnequipWeapons(hero);
 	Info_ClearChoices(CH_RESET);
 	Info_AddChoice(CH_RESET,Dialog_Back,CH_RESET_Back);
-	Info_AddChoice(CH_RESET,"Продолжить",CH_RESET_Ok);
+	Info_AddChoice(CH_RESET,"Proceed to reset",CH_RESET_Ok);
 };
 
 func void CH_RESET_Back()
@@ -432,7 +432,7 @@ instance CH_Guild_Start(C_Info)
 	nr = 1;
 	condition = CH_Guild_Start_Condition;
 	information = CH_Guild_Start_Info;
-	description = "Гильдия и ремесло";
+	description = "Guild and profession";
 	permanent = TRUE;
 };
 
@@ -483,7 +483,7 @@ instance CH_Guild(C_Info)
 	condition = CH_Guild_Condition;
 	information = CH_Guild_Info;
 	permanent = TRUE;
-	description = "Выбор гильдии";
+	description = "Choose a guild";
 };
 
 
@@ -601,7 +601,7 @@ instance CH_Apprentice(C_Info)
 	condition = CH_Apprentice_Condition;
 	information = CH_Apprentice_Info;
 	permanent = TRUE;
-	description = "Выбор ремесла";
+	description = "Choose a master";
 };
 
 
@@ -674,7 +674,7 @@ instance CH_Level_Start(C_Info)
 	nr = 2;
 	condition = CH_Level_Start_Condition;
 	information = CH_Level_Start_Info;
-	description = "Уровень и очки обучения";
+	description = "Level and Learning Points";
 	permanent = TRUE;
 };
 
@@ -725,7 +725,7 @@ instance CH_Lernpunkte(C_Info)
 	nr = 5;
 	condition = CH_Lernpunkte_Condition;
 	information = CH_Lernpunkte_Info;
-	description = "Очки обучения";
+	description = "Learning Points";
 	permanent = TRUE;
 };
 
@@ -744,12 +744,12 @@ func void CH_Lernpunkte_Info()
 	Info_AddChoice(CH_Lernpunkte,Dialog_Back,CH_Lernpunkte_BACK);
 	if(hero.lp > 0)
 	{
-		Info_AddChoice(CH_Lernpunkte,"Обнулить",CH_Lernpunkte_0);
+		Info_AddChoice(CH_Lernpunkte,"Zero",CH_Lernpunkte_0);
 	};
-	Info_AddChoice(CH_Lernpunkte,"Очки обучения + 50",CH_Lernpunkte_50);
-	Info_AddChoice(CH_Lernpunkte,"Очки обучения + 25",CH_Lernpunkte_25);
-	Info_AddChoice(CH_Lernpunkte,"Очки обучения + 10",CH_Lernpunkte_10);
-	Info_AddChoice(CH_Lernpunkte,"Очки обучения + 5",CH_Lernpunkte_5);
+	Info_AddChoice(CH_Lernpunkte,"Learning Points + 50",CH_Lernpunkte_50);
+	Info_AddChoice(CH_Lernpunkte,"Learning Points + 25",CH_Lernpunkte_25);
+	Info_AddChoice(CH_Lernpunkte,"Learning Points + 10",CH_Lernpunkte_10);
+	Info_AddChoice(CH_Lernpunkte,"Learning Points + 5",CH_Lernpunkte_5);
 };
 
 func void CH_Lernpunkte_BACK()
@@ -795,7 +795,7 @@ instance CH_Level_niedrig(C_Info)
 	nr = 2;
 	condition = CH_Level_niedrig_Condition;
 	information = CH_Level_niedrig_Info;
-	description = "Выбор уровня 0 - 25";
+	description = "Choose a level 0 - 25";
 	permanent = TRUE;
 };
 
@@ -812,11 +812,11 @@ func void CH_Level_niedrig_Info()
 {
 	Info_ClearChoices(CH_Level_niedrig);
 	Info_AddChoice(CH_Level_niedrig,Dialog_Back,CH_Level_niedrig_BACK);
-	Info_AddChoice(CH_Level_niedrig,"Уровень 21 - 25",CH_Level21);
-	Info_AddChoice(CH_Level_niedrig,"Уровень 16 - 20",CH_Level16);
-	Info_AddChoice(CH_Level_niedrig,"Уровень 11 - 15",CH_Level11);
-	Info_AddChoice(CH_Level_niedrig,"Уровень  6 - 10",CH_Level6);
-	Info_AddChoice(CH_Level_niedrig,"Уровень  0 -  5",CH_Level1);
+	Info_AddChoice(CH_Level_niedrig,"Level 21 - 25",CH_Level21);
+	Info_AddChoice(CH_Level_niedrig,"Level 16 - 20",CH_Level16);
+	Info_AddChoice(CH_Level_niedrig,"Level 11 - 15",CH_Level11);
+	Info_AddChoice(CH_Level_niedrig,"Level  6 - 10",CH_Level6);
+	Info_AddChoice(CH_Level_niedrig,"Level  0 -  5",CH_Level1);
 };
 
 
@@ -826,7 +826,7 @@ instance CH_Level_hoch(C_Info)
 	nr = 3;
 	condition = CH_Level_hoch_Condition;
 	information = CH_Level_hoch_Info;
-	description = "Выбор уровня 26 - 50";
+	description = "Choose a level 26 - 50";
 	permanent = TRUE;
 };
 
@@ -843,122 +843,122 @@ func void CH_Level_hoch_Info()
 {
 	Info_ClearChoices(CH_Level_hoch);
 	Info_AddChoice(CH_Level_hoch,Dialog_Back,CH_Level_hoch_BACK);
-	Info_AddChoice(CH_Level_hoch,"Уровень 46 - 50",CH_Level46);
-	Info_AddChoice(CH_Level_hoch,"Уровень 41 - 45",CH_Level41);
-	Info_AddChoice(CH_Level_hoch,"Уровень 36 - 40",CH_Level36);
-	Info_AddChoice(CH_Level_hoch,"Уровень 31 - 35",CH_Level31);
-	Info_AddChoice(CH_Level_hoch,"Уровень 26 - 30",CH_Level26);
+	Info_AddChoice(CH_Level_hoch,"Level 46 - 50",CH_Level46);
+	Info_AddChoice(CH_Level_hoch,"Level 41 - 45",CH_Level41);
+	Info_AddChoice(CH_Level_hoch,"Level 36 - 40",CH_Level36);
+	Info_AddChoice(CH_Level_hoch,"Level 31 - 35",CH_Level31);
+	Info_AddChoice(CH_Level_hoch,"Level 26 - 30",CH_Level26);
 };
 
 func void CH_Level46()
 {
 	Info_ClearChoices(CH_Level_hoch);
 	Info_AddChoice(CH_Level_hoch,Dialog_Back,CH_Level_hoch_BACK);
-	Info_AddChoice(CH_Level_hoch,"Уровень 50",CH_Level_50);
-	Info_AddChoice(CH_Level_hoch,"Уровень 49",CH_Level_49);
-	Info_AddChoice(CH_Level_hoch,"Уровень 48",CH_Level_48);
-	Info_AddChoice(CH_Level_hoch,"Уровень 47",CH_Level_47);
-	Info_AddChoice(CH_Level_hoch,"Уровень 46",CH_Level_46);
+	Info_AddChoice(CH_Level_hoch,"Level 50",CH_Level_50);
+	Info_AddChoice(CH_Level_hoch,"Level 49",CH_Level_49);
+	Info_AddChoice(CH_Level_hoch,"Level 48",CH_Level_48);
+	Info_AddChoice(CH_Level_hoch,"Level 47",CH_Level_47);
+	Info_AddChoice(CH_Level_hoch,"Level 46",CH_Level_46);
 };
 
 func void CH_Level41()
 {
 	Info_ClearChoices(CH_Level_hoch);
 	Info_AddChoice(CH_Level_hoch,Dialog_Back,CH_Level_hoch_BACK);
-	Info_AddChoice(CH_Level_hoch,"Уровень 45",CH_Level_45);
-	Info_AddChoice(CH_Level_hoch,"Уровень 44",CH_Level_44);
-	Info_AddChoice(CH_Level_hoch,"Уровень 43",CH_Level_43);
-	Info_AddChoice(CH_Level_hoch,"Уровень 42",CH_Level_42);
-	Info_AddChoice(CH_Level_hoch,"Уровень 41",CH_Level_41);
+	Info_AddChoice(CH_Level_hoch,"Level 45",CH_Level_45);
+	Info_AddChoice(CH_Level_hoch,"Level 44",CH_Level_44);
+	Info_AddChoice(CH_Level_hoch,"Level 43",CH_Level_43);
+	Info_AddChoice(CH_Level_hoch,"Level 42",CH_Level_42);
+	Info_AddChoice(CH_Level_hoch,"Level 41",CH_Level_41);
 };
 
 func void CH_Level36()
 {
 	Info_ClearChoices(CH_Level_hoch);
 	Info_AddChoice(CH_Level_hoch,Dialog_Back,CH_Level_hoch_BACK);
-	Info_AddChoice(CH_Level_hoch,"Уровень 40",CH_Level_40);
-	Info_AddChoice(CH_Level_hoch,"Уровень 39",CH_Level_39);
-	Info_AddChoice(CH_Level_hoch,"Уровень 38",CH_Level_38);
-	Info_AddChoice(CH_Level_hoch,"Уровень 37",CH_Level_37);
-	Info_AddChoice(CH_Level_hoch,"Уровень 36",CH_Level_36);
+	Info_AddChoice(CH_Level_hoch,"Level 40",CH_Level_40);
+	Info_AddChoice(CH_Level_hoch,"Level 39",CH_Level_39);
+	Info_AddChoice(CH_Level_hoch,"Level 38",CH_Level_38);
+	Info_AddChoice(CH_Level_hoch,"Level 37",CH_Level_37);
+	Info_AddChoice(CH_Level_hoch,"Level 36",CH_Level_36);
 };
 
 func void CH_Level31()
 {
 	Info_ClearChoices(CH_Level_hoch);
 	Info_AddChoice(CH_Level_hoch,Dialog_Back,CH_Level_hoch_BACK);
-	Info_AddChoice(CH_Level_hoch,"Уровень 35",CH_Level_35);
-	Info_AddChoice(CH_Level_hoch,"Уровень 34",CH_Level_34);
-	Info_AddChoice(CH_Level_hoch,"Уровень 33",CH_Level_33);
-	Info_AddChoice(CH_Level_hoch,"Уровень 32",CH_Level_32);
-	Info_AddChoice(CH_Level_hoch,"Уровень 31",CH_Level_31);
+	Info_AddChoice(CH_Level_hoch,"Level 35",CH_Level_35);
+	Info_AddChoice(CH_Level_hoch,"Level 34",CH_Level_34);
+	Info_AddChoice(CH_Level_hoch,"Level 33",CH_Level_33);
+	Info_AddChoice(CH_Level_hoch,"Level 32",CH_Level_32);
+	Info_AddChoice(CH_Level_hoch,"Level 31",CH_Level_31);
 };
 
 func void CH_Level26()
 {
 	Info_ClearChoices(CH_Level_hoch);
 	Info_AddChoice(CH_Level_hoch,Dialog_Back,CH_Level_hoch_BACK);
-	Info_AddChoice(CH_Level_hoch,"Уровень 30",CH_Level_30);
-	Info_AddChoice(CH_Level_hoch,"Уровень 29",CH_Level_29);
-	Info_AddChoice(CH_Level_hoch,"Уровень 28",CH_Level_28);
-	Info_AddChoice(CH_Level_hoch,"Уровень 27",CH_Level_27);
-	Info_AddChoice(CH_Level_hoch,"Уровень 26",CH_Level_26);
+	Info_AddChoice(CH_Level_hoch,"Level 30",CH_Level_30);
+	Info_AddChoice(CH_Level_hoch,"Level 29",CH_Level_29);
+	Info_AddChoice(CH_Level_hoch,"Level 28",CH_Level_28);
+	Info_AddChoice(CH_Level_hoch,"Level 27",CH_Level_27);
+	Info_AddChoice(CH_Level_hoch,"Level 26",CH_Level_26);
 };
 
 func void CH_Level21()
 {
 	Info_ClearChoices(CH_Level_niedrig);
 	Info_AddChoice(CH_Level_niedrig,Dialog_Back,CH_Level_niedrig_BACK);
-	Info_AddChoice(CH_Level_niedrig,"Уровень 25",CH_Level_25);
-	Info_AddChoice(CH_Level_niedrig,"Уровень 24",CH_Level_24);
-	Info_AddChoice(CH_Level_niedrig,"Уровень 23",CH_Level_23);
-	Info_AddChoice(CH_Level_niedrig,"Уровень 22",CH_Level_22);
-	Info_AddChoice(CH_Level_niedrig,"Уровень 21",CH_Level_21);
+	Info_AddChoice(CH_Level_niedrig,"Level 25",CH_Level_25);
+	Info_AddChoice(CH_Level_niedrig,"Level 24",CH_Level_24);
+	Info_AddChoice(CH_Level_niedrig,"Level 23",CH_Level_23);
+	Info_AddChoice(CH_Level_niedrig,"Level 22",CH_Level_22);
+	Info_AddChoice(CH_Level_niedrig,"Level 21",CH_Level_21);
 };
 
 func void CH_Level16()
 {
 	Info_ClearChoices(CH_Level_niedrig);
 	Info_AddChoice(CH_Level_niedrig,Dialog_Back,CH_Level_niedrig_BACK);
-	Info_AddChoice(CH_Level_niedrig,"Уровень 20",CH_Level_20);
-	Info_AddChoice(CH_Level_niedrig,"Уровень 19",CH_Level_19);
-	Info_AddChoice(CH_Level_niedrig,"Уровень 18",CH_Level_18);
-	Info_AddChoice(CH_Level_niedrig,"Уровень 17",CH_Level_17);
-	Info_AddChoice(CH_Level_niedrig,"Уровень 16",CH_Level_16);
+	Info_AddChoice(CH_Level_niedrig,"Level 20",CH_Level_20);
+	Info_AddChoice(CH_Level_niedrig,"Level 19",CH_Level_19);
+	Info_AddChoice(CH_Level_niedrig,"Level 18",CH_Level_18);
+	Info_AddChoice(CH_Level_niedrig,"Level 17",CH_Level_17);
+	Info_AddChoice(CH_Level_niedrig,"Level 16",CH_Level_16);
 };
 
 func void CH_Level11()
 {
 	Info_ClearChoices(CH_Level_niedrig);
 	Info_AddChoice(CH_Level_niedrig,Dialog_Back,CH_Level_niedrig_BACK);
-	Info_AddChoice(CH_Level_niedrig,"Уровень 15",CH_Level_15);
-	Info_AddChoice(CH_Level_niedrig,"Уровень 14",CH_Level_14);
-	Info_AddChoice(CH_Level_niedrig,"Уровень 13",CH_Level_13);
-	Info_AddChoice(CH_Level_niedrig,"Уровень 12",CH_Level_12);
-	Info_AddChoice(CH_Level_niedrig,"Уровень 11",CH_Level_11);
+	Info_AddChoice(CH_Level_niedrig,"Level 15",CH_Level_15);
+	Info_AddChoice(CH_Level_niedrig,"Level 14",CH_Level_14);
+	Info_AddChoice(CH_Level_niedrig,"Level 13",CH_Level_13);
+	Info_AddChoice(CH_Level_niedrig,"Level 12",CH_Level_12);
+	Info_AddChoice(CH_Level_niedrig,"Level 11",CH_Level_11);
 };
 
 func void CH_Level6()
 {
 	Info_ClearChoices(CH_Level_niedrig);
 	Info_AddChoice(CH_Level_niedrig,Dialog_Back,CH_Level_niedrig_BACK);
-	Info_AddChoice(CH_Level_niedrig,"Уровень 10",CH_Level_10);
-	Info_AddChoice(CH_Level_niedrig,"Уровень 9",CH_Level_9);
-	Info_AddChoice(CH_Level_niedrig,"Уровень 8",CH_Level_8);
-	Info_AddChoice(CH_Level_niedrig,"Уровень 7",CH_Level_7);
-	Info_AddChoice(CH_Level_niedrig,"Уровень 6",CH_Level_6);
+	Info_AddChoice(CH_Level_niedrig,"Level 10",CH_Level_10);
+	Info_AddChoice(CH_Level_niedrig,"Level 9",CH_Level_9);
+	Info_AddChoice(CH_Level_niedrig,"Level 8",CH_Level_8);
+	Info_AddChoice(CH_Level_niedrig,"Level 7",CH_Level_7);
+	Info_AddChoice(CH_Level_niedrig,"Level 6",CH_Level_6);
 };
 
 func void CH_Level1()
 {
 	Info_ClearChoices(CH_Level_niedrig);
 	Info_AddChoice(CH_Level_niedrig,Dialog_Back,CH_Level_niedrig_BACK);
-	Info_AddChoice(CH_Level_niedrig,"Уровень 5",CH_Level_5);
-	Info_AddChoice(CH_Level_niedrig,"Уровень 4",CH_Level_4);
-	Info_AddChoice(CH_Level_niedrig,"Уровень 3",CH_Level_3);
-	Info_AddChoice(CH_Level_niedrig,"Уровень 2",CH_Level_2);
-	Info_AddChoice(CH_Level_niedrig,"Уровень 1",CH_Level_1);
-	Info_AddChoice(CH_Level_niedrig,"Уровень 0",CH_Level_0);
+	Info_AddChoice(CH_Level_niedrig,"Level 5",CH_Level_5);
+	Info_AddChoice(CH_Level_niedrig,"Level 4",CH_Level_4);
+	Info_AddChoice(CH_Level_niedrig,"Level 3",CH_Level_3);
+	Info_AddChoice(CH_Level_niedrig,"Level 2",CH_Level_2);
+	Info_AddChoice(CH_Level_niedrig,"Level 1",CH_Level_1);
+	Info_AddChoice(CH_Level_niedrig,"Level 0",CH_Level_0);
 };
 
 func void CH_Level_niedrig_BACK()
@@ -1287,7 +1287,7 @@ instance DIA_CH_Attribute_Start(C_Info)
 	condition = DIA_CH_Attribute_Start_Condition;
 	information = DIA_CH_Attribute_Start_Info;
 	permanent = TRUE;
-	description = "Характеристики (сила, ловкость, мана, здоровье)";
+	description = "Strength and Dexterity";
 };
 
 
@@ -1337,7 +1337,7 @@ instance DIA_CH_Strength(C_Info)
 	condition = DIA_CH_Strength_Condition;
 	information = DIA_CH_Strength_Info;
 	permanent = TRUE;
-	description = "Повысить силу";
+	description = "Increase Strength";
 };
 
 
@@ -1396,7 +1396,7 @@ instance DIA_CH_Dex(C_Info)
 	condition = DIA_CH_Dex_Condition;
 	information = DIA_CH_Dex_Info;
 	permanent = TRUE;
-	description = "Повысить ловкость";
+	description = "Increase Dexterity";
 };
 
 
@@ -1455,7 +1455,7 @@ instance DIA_CH_Mana(C_Info)
 	condition = DIA_CH_Mana_Condition;
 	information = DIA_CH_Mana_Info;
 	permanent = TRUE;
-	description = "Повысить макс. ману";
+	description = "Increase Mana";
 };
 
 
@@ -1575,7 +1575,7 @@ instance DIA_CH_MAGIE(C_Info)
 	condition = DIA_CH_MAGIE_Condition;
 	information = DIA_CH_MAGIE_Info;
 	permanent = TRUE;
-	description = "Магия (круги, создание рун, магия паладинов)";
+	description = "Magic: Mana, Runes, Circles";
 };
 
 
@@ -2147,8 +2147,8 @@ func void DIA_CH_Misc_PaladinStart_Info()
 {
 	Info_ClearChoices(DIA_CH_Misc_PaladinStart);
 	Info_AddChoice(DIA_CH_Misc_PaladinStart,Dialog_Back,DIA_CH_Misc_PaladinStart_BACK);
-	Info_AddChoice(DIA_CH_Misc_PaladinStart,"Боевые заклинания",DIA_CH_Misc_PalKampf);
-	Info_AddChoice(DIA_CH_Misc_PaladinStart,"Заклинания света и исцеления",DIA_CH_Misc_PalHeal);
+	Info_AddChoice(DIA_CH_Misc_PaladinStart,"Battle spells",DIA_CH_Misc_PalKampf);
+	Info_AddChoice(DIA_CH_Misc_PaladinStart,"Spells of light and healing",DIA_CH_Misc_PalHeal);
 };
 
 
@@ -2242,7 +2242,7 @@ instance DIA_CH_Kampf_Start(C_Info)
 	condition = DIA_CH_Kampf_Start_Condition;
 	information = DIA_CH_Kampf_Start_Info;
 	permanent = TRUE;
-	description = "Боевые навыки (ближний и дальний бой)";
+	description = "Battle Skills (Melee and and Distance)";
 };
 
 
@@ -2528,7 +2528,7 @@ instance DIA_CH_Dieb_Start(C_Info)
 	condition = DIA_CH_Dieb_Start_Condition;
 	information = DIA_CH_Dieb_Start_Info;
 	permanent = TRUE;
-	description = "Воровские навыки";
+	description = "Thieving Skills";
 };
 
 
@@ -2597,7 +2597,7 @@ instance DIA_CH_Misc_Start(C_Info)
 	condition = DIA_CH_Misc_Start_Condition;
 	information = DIA_CH_Misc_Start_Info;
 	permanent = TRUE;
-	description = "Прочие навыки";
+	description = "Other Skills";
 };
 
 
@@ -2699,7 +2699,7 @@ instance DIA_CH_Misc_Health(C_Info)
 	condition = DIA_CH_Misc_Health_Condition;
 	information = DIA_CH_Misc_Health_Info;
 	permanent = TRUE;
-	description = "Лечебные зелья";
+	description = "Healing Potions";
 };
 
 
@@ -2766,7 +2766,7 @@ instance DIA_CH_Misc_Mana(C_Info)
 	condition = DIA_CH_Misc_Mana_Condition;
 	information = DIA_CH_Misc_Mana_Info;
 	permanent = TRUE;
-	description = "Зелья маны";
+	description = "Mana Potions";
 };
 
 
@@ -2833,7 +2833,7 @@ instance DIA_CH_Misc_Special(C_Info)
 	condition = DIA_CH_Misc_Special_Condition;
 	information = DIA_CH_Misc_Special_Info;
 	permanent = TRUE;
-	description = "Особые зелья";
+	description = "Special Potions";
 };
 
 
@@ -2970,7 +2970,7 @@ instance DIA_CH_Misc_Smithniedrig(C_Info)
 	condition = DIA_CH_Misc_Smithniedrig_Condition;
 	information = DIA_CH_Misc_Smithniedrig_Info;
 	permanent = TRUE;
-	description = "Обычное оружие";
+	description = "Regular Weapons";
 };
 
 
@@ -3016,7 +3016,7 @@ instance DIA_CH_Misc_SmithHoch(C_Info)
 	condition = DIA_CH_Misc_SmithHoch_Condition;
 	information = DIA_CH_Misc_SmithHoch_Info;
 	permanent = TRUE;
-	description = "Рудное оружие";
+	description = "Ore Weapons";
 };
 
 
@@ -3152,7 +3152,7 @@ instance DIA_CH_Misc_Animal_Start(C_Info)
 	condition = DIA_CH_Misc_Animal_Start_Condition;
 	information = DIA_CH_Misc_Animal_Start_Info;
 	permanent = TRUE;
-	description = "Трофеи животных";
+	description = "Animal Trophies";
 };
 
 
@@ -3202,7 +3202,7 @@ instance DIA_CH_Misc_Animal_allg(C_Info)
 	condition = DIA_CH_Misc_Animal_allg_Condition;
 	information = DIA_CH_Misc_Animal_allg_Info;
 	permanent = TRUE;
-	description = "Зубы, шкура, кожа, когти, сердце";
+	description = "Teeth, fur, skins, claws, hearts";
 };
 
 
@@ -3278,7 +3278,7 @@ instance DIA_CH_Misc_Animal_Speziell(C_Info)
 	condition = DIA_CH_Misc_Animal_Speziell_Condition;
 	information = DIA_CH_Misc_Animal_Speziell_Info;
 	permanent = TRUE;
-	description = "Крылья, жало, мандибулы, панцирь";
+	description = "Wings, stingers, mandibles, plates";
 };
 
 
@@ -3363,7 +3363,7 @@ instance DIA_CH_Misc_Animal_other(C_Info)
 	condition = DIA_CH_Misc_Animal_other_Condition;
 	information = DIA_CH_Misc_Animal_other_Info;
 	permanent = TRUE;
-	description = "Кровь, чешуя, рога, язык";
+	description = "Blood, scales, horns, tongues";
 };
 
 
@@ -3439,7 +3439,7 @@ instance CH_Language(C_Info)
 	condition = CH_Language_Condition;
 	information = CH_Language_Info;
 	permanent = TRUE;
-	description = "Языки зодчих";
+	description = "Ancient Language";
 };
 
 
@@ -3499,7 +3499,7 @@ instance DIA_CH_Misc_InnosEye(C_Info)
 	condition = DIA_CH_Misc_InnosEye_Condition;
 	information = DIA_CH_Misc_InnosEye_Info;
 	permanent = TRUE;
-	description = "Перезарядка Глаза Инноса";
+	description = "Reload the Eye of Innos";
 };
 
 
@@ -3525,7 +3525,7 @@ instance DIA_CH_Misc_Gold(C_Info)
 	condition = DIA_CH_Misc_Gold_Condition;
 	information = DIA_CH_Misc_Gold_Info;
 	permanent = TRUE;
-	description = "Добыча золота";
+	description = "Digging Gold";
 };
 
 
@@ -3543,19 +3543,19 @@ func void DIA_CH_Misc_Gold_Info()
 	Info_AddChoice(DIA_CH_Misc_Gold,Dialog_Back,DIA_CH_Misc_Gold_BACK);
 	if(Hero_HackChance <= 80)
 	{
-		Info_AddChoice(DIA_CH_Misc_Gold,"Навык добычи + 20",DIA_CH_Misc_Gold_20);
+		Info_AddChoice(DIA_CH_Misc_Gold,"Digging skill + 20",DIA_CH_Misc_Gold_20);
 	};
 	if(Hero_HackChance <= 90)
 	{
-		Info_AddChoice(DIA_CH_Misc_Gold,"Навык добычи + 10",DIA_CH_Misc_Gold_10);
+		Info_AddChoice(DIA_CH_Misc_Gold,"Digging skill + 10",DIA_CH_Misc_Gold_10);
 	};
 	if(Hero_HackChance <= 95)
 	{
-		Info_AddChoice(DIA_CH_Misc_Gold,"Навык добычи + 5",DIA_CH_Misc_Gold_5);
+		Info_AddChoice(DIA_CH_Misc_Gold,"Digging skill + 5",DIA_CH_Misc_Gold_5);
 	};
 	if(Hero_HackChance < 100)
 	{
-		Info_AddChoice(DIA_CH_Misc_Gold,"Навык добычи + 1",DIA_CH_Misc_Gold_1);
+		Info_AddChoice(DIA_CH_Misc_Gold,"Digging skill + 1",DIA_CH_Misc_Gold_1);
 	};
 };
 
@@ -3595,7 +3595,7 @@ instance DIA_CH_Misc_Wisp(C_Info)
 	condition = DIA_CH_Misc_Wisp_Condition;
 	information = DIA_CH_Misc_Wisp_Info;
 	permanent = TRUE;
-	description = "Способности ищущего огонька";
+	description = "Will-o-wisp skills";
 };
 
 
@@ -3748,7 +3748,7 @@ instance DIA_CH_Misc_Regenerate(C_Info)
 	condition = DIA_CH_Misc_Regenerate_Condition;
 	information = DIA_CH_Misc_Regenerate_Info;
 	permanent = TRUE;
-	description = "Регенерация";
+	description = "Regeneration";
 };
 
 
@@ -3825,7 +3825,7 @@ instance CH_Overlay(C_Info)
 	condition = CH_Overlay_Condition;
 	information = CH_Overlay_Info;
 	permanent = TRUE;
-	description = "Изменить походку";
+	description = "Walking Style";
 };
 
 
@@ -3841,16 +3841,16 @@ func void CH_Overlay_Info()
 {
 	Info_ClearChoices(CH_Overlay);
 	Info_AddChoice(CH_Overlay,Dialog_Back,CH_Overlay_BACK);
-	Info_AddChoice(CH_Overlay,"Женщина",CH_Overlay_Babe);
-	Info_AddChoice(CH_Overlay,"Маг",CH_Overlay_Mage);
-	Info_AddChoice(CH_Overlay,"Солдат",CH_Overlay_Militia);
+	Info_AddChoice(CH_Overlay,"Woman",CH_Overlay_Babe);
+	Info_AddChoice(CH_Overlay,"Mage",CH_Overlay_Mage);
+	Info_AddChoice(CH_Overlay,"Soldier",CH_Overlay_Militia);
 	Info_AddChoice(CH_Overlay,"Испуганный",CH_Overlay_Flee);
-	Info_AddChoice(CH_Overlay,"Крутой",CH_Overlay_Arrogance);
-	Info_AddChoice(CH_Overlay,"Спокойный",CH_Overlay_Relaxed);
-	Info_AddChoice(CH_Overlay,"Уставший",CH_Overlay_Tired);
+	Info_AddChoice(CH_Overlay,"Arrogant",CH_Overlay_Arrogance);
+	Info_AddChoice(CH_Overlay,"Relaxed",CH_Overlay_Relaxed);
+	Info_AddChoice(CH_Overlay,"Tired",CH_Overlay_Tired);
 	Info_AddChoice(CH_Overlay,"Пьяный",CH_Overlay_Drunken);
 	Info_AddChoice(CH_Overlay,"Спринтер",CH_Overlay_Sprint);
-	Info_AddChoice(CH_Overlay,"Стандарт",CH_Overlay_Clear);
+	Info_AddChoice(CH_Overlay,"Regular",CH_Overlay_Clear);
 };
 
 func void CH_Overlay_BACK()
@@ -3934,7 +3934,7 @@ instance CH_Skin(C_Info)
 	condition = CH_Skin_Condition;
 	information = CH_Skin_Info;
 	permanent = TRUE;
-	description = "Изменить внешность";
+	description = "Armorless Appearance";
 };
 
 
@@ -4035,7 +4035,7 @@ instance CH_StatsBook(C_Info)
 	condition = CH_StatsBook_Condition;
 	information = CH_StatsBook_Info;
 	permanent = TRUE;
-	description = "Получить книгу статистики";
+	description = "Receive Stats Book";
 };
 
 

@@ -20,7 +20,7 @@ func void DIA_Addon_Logan_EXIT_Info()
 	DIA_Common_IllBeBackLater();
 	if((MIS_HlpLogan == LOG_RUNNING) && (Logan_Inside == FALSE))
 	{
-		AI_Output(self,other,"DIA_Addon_Logan_EXIT_10_01");	//(ворчливо) Да-а, просто убегаешь. А я останусь здесь и остановлю каждого, кто подойдет слишком близко.
+		AI_Output(self,other,"DIA_Addon_Logan_EXIT_10_01");	//(growls) Yeeaah, you just run away. I'll stay here and stop everything that gets too close.
 	}
 	else
 	{
@@ -58,7 +58,7 @@ func void DIA_Addon_Logan_Mine_Info()
 {
 	B_Say(other,self,"$MINE_ADDON_DESCRIPTION");
 	B_GiveInvItems(other,self,ItMi_Addon_Stone_01,1);
-	AI_Output(self,other,"DIA_Addon_BDT_1072_Logan_Mine_10_00");	//Так значит, ты это сделал, хм... Ладно, хорошо, что ты не забыл про меня.
+	AI_Output(self,other,"DIA_Addon_BDT_1072_Logan_Mine_10_00");	//So you did it, hm? Okay, good thing you didn't leave me hanging.
 	Player_SentBuddler += 1;
 	B_GivePlayerXP(XP_Addon_MINE);
 	AI_StopProcessInfos(self);
@@ -72,7 +72,7 @@ instance DIA_Addon_Logan_How2(C_Info)
 	nr = 2;
 	condition = DIA_Addon_Logan_How2_Condition;
 	information = DIA_Addon_Logan_How2_Info;
-	description = "Как у тебя дела?";
+	description = "How's it going with you?";
 };
 
 
@@ -89,14 +89,14 @@ func int DIA_Addon_Logan_How2_Condition()
 
 func void DIA_Addon_Logan_How2_Info()
 {
-	AI_Output(other,self,"DIA_Addon_Logan_How2_15_00");	//Как у тебя дела?
-	AI_Output(self,other,"DIA_Addon_Logan_How2_10_01");	//Ну, по крайней мере я теперь внутри. Люсия варит какой-то гадкий ликер.
+	AI_Output(other,self,"DIA_Addon_Logan_How2_15_00");	//How's it going with you?
+	AI_Output(self,other,"DIA_Addon_Logan_How2_10_01");	//Well, at least I'm in now. Lucia brews some wicked liquor.
 	if(!Npc_IsDead(Esteban))
 	{
-		AI_Output(self,other,"DIA_Addon_Logan_How2_10_02");	//Но Эстебан не пускает меня в шахту. Ну никак не хочет. Он дал мне другую работу.
-		AI_Output(other,self,"DIA_Addon_Logan_How2_15_03");	//И? Что он хочет от тебя?
-		AI_Output(self,other,"DIA_Addon_Logan_How2_10_04");	//На его жизнь покушались. И он хочет, чтобы я выяснил, кто за этим стоит.
-		AI_Output(self,other,"DIA_Addon_Logan_How2_10_05");	//(тихо) Эстебан считает, что в этом замешан Снаф. Мне нужно следить за ним...
+		AI_Output(self,other,"DIA_Addon_Logan_How2_10_02");	//But Esteban won't let me into the mine. At any rate, not yet. He's given me another job.
+		AI_Output(other,self,"DIA_Addon_Logan_How2_15_03");	//And? What does he want from you?
+		AI_Output(self,other,"DIA_Addon_Logan_How2_10_04");	//There was an attempt on Esteban's life. He wants to know who's behind it.
+		AI_Output(self,other,"DIA_Addon_Logan_How2_10_05");	//(quietly) Esteban thinks that Snaf is involved. I'm supposed to keep an eye on him...
 		LoganToldAboutEsteban = TRUE;
 	};
 };
@@ -123,8 +123,8 @@ func int DIA_Addon_Logan_Attentat_Condition()
 func void DIA_Addon_Logan_Attentat_Info()
 {
 	B_Say(other,self,"$ATTENTAT_ADDON_DESCRIPTION");
-	AI_Output(self,other,"DIA_Addon_Logan_Attentat_10_00");	//Ты ищешь того, кто за этим стоит, да?
-	AI_Output(self,other,"DIA_Addon_Logan_Attentat_10_01");	//Но я ничего про это не знаю. Откуда мне знать? Тогда я еще был на болоте...
+	AI_Output(self,other,"DIA_Addon_Logan_Attentat_10_00");	//You're looking for the guy who's behind it, huh?
+	AI_Output(self,other,"DIA_Addon_Logan_Attentat_10_01");	//But I don't know anything about it. How could I? I was still in the swamp then...
 };
 
 
@@ -148,17 +148,17 @@ func int DIA_Addon_Logan_HI_Condition()
 
 func void DIA_Addon_Logan_HI_Info()
 {
-	AI_Output(self,other,"DIA_Addon_Logan_HI_10_00");	//Смотри-ка, новое лицо.
-	AI_Output(self,other,"DIA_Addon_Logan_HI_10_01");	//Ты пришел просто постоять рядом или, может быть, все-таки поможешь?
+	AI_Output(self,other,"DIA_Addon_Logan_HI_10_00");	//Look, a new face.
+	AI_Output(self,other,"DIA_Addon_Logan_HI_10_01");	//Are you just going to stand around here, or have you come to help me?
 	if(Npc_KnowsInfo(other,DIA_Addon_Franco_HI))
 	{
-		AI_Output(other,self,"DIA_Addon_Logan_HI_15_02");	//Меня послал Франко. Он говорит, что тебе может понадобиться помощь. Так что?
+		AI_Output(other,self,"DIA_Addon_Logan_HI_15_02");	//Franco sent me. He says you could use some help. So, what's up?
 	}
 	else
 	{
-		AI_Output(other,self,"DIA_Addon_Logan_HI_15_03");	//Ну, это зависит от того, в чем тебе нужна помощь.
+		AI_Output(other,self,"DIA_Addon_Logan_HI_15_03");	//It depends - what do you need help with?
 	};
-	AI_Output(self,other,"DIA_Addon_Logan_HI_10_04");	//Болотные акулы начинают подбираться ко мне слишком близко. Самое время прикончить некоторых из них.
+	AI_Output(self,other,"DIA_Addon_Logan_HI_10_04");	//The swampsharks are coming a little too close for me - high time to finish off a few of them.
 	Log_CreateTopic(TOPIC_Addon_Logan,LOG_MISSION);
 	Log_SetTopicStatus(TOPIC_Addon_Logan,LOG_RUNNING);
 	B_LogEntry(TOPIC_Addon_Logan,"Логан хочет, чтобы я отправился с ним на охоту на болотных акул.");
@@ -171,7 +171,7 @@ instance DIA_Addon_Logan_Why(C_Info)
 	nr = 2;
 	condition = DIA_Addon_Logan_Why_Condition;
 	information = DIA_Addon_Logan_Why_Info;
-	description = "Что я получу за помощь?";
+	description = "What do I get for my help?";
 };
 
 
@@ -185,13 +185,13 @@ func int DIA_Addon_Logan_Why_Condition()
 
 func void DIA_Addon_Logan_Why_Info()
 {
-	AI_Output(other,self,"DIA_Addon_Logan_Why_15_00");	//Что я получу за помощь?
-	AI_Output(self,other,"DIA_Addon_Logan_Why_10_01");	//(рычит) Франко сгноит тебя здесь, если ты этого не сделаешь.
-	AI_Output(self,other,"DIA_Addon_Logan_Why_10_02");	//Если ты хочешь попасть в лагерь, тебе придется помогать другим. На одних словах ты далеко не уедешь.
-	AI_Output(self,other,"DIA_Addon_Logan_Why_10_03");	//А кроме того, я могу показать тебе, как разделывать этих зверюг.
-	AI_Output(self,other,"DIA_Addon_Logan_Why_10_04");	//Но я не думаю, что Франко пошлет тебя в лагерь просто за то, что мы здесь немного повеселимся с болотными акулами.
-	AI_Output(self,other,"DIA_Addon_Logan_Why_10_05");	//Здесь есть люди, которые уже долгое время ждут возможности попасть внутрь.
-	AI_Output(self,other,"DIA_Addon_Logan_Why_10_06");	//И следующим, кто туда попадет, буду я... (рычит)... Лучше бы это было так...
+	AI_Output(other,self,"DIA_Addon_Logan_Why_15_00");	//What do I get for my help?
+	AI_Output(self,other,"DIA_Addon_Logan_Why_10_01");	//(growls) Franco will let you rot here if you don't do it.
+	AI_Output(self,other,"DIA_Addon_Logan_Why_10_02");	//If you want to get into the camp, you'll have to lend a hand. You won't get any farther here with just words.
+	AI_Output(self,other,"DIA_Addon_Logan_Why_10_03");	//Besides, I can show you how to gut the beasts.
+	AI_Output(self,other,"DIA_Addon_Logan_Why_10_04");	//But don't think Franco will send you straight into the camp just because we've had a little fun with the swampsharks here.
+	AI_Output(self,other,"DIA_Addon_Logan_Why_10_05");	//There are people out here who have been waiting a long time to get in.
+	AI_Output(self,other,"DIA_Addon_Logan_Why_10_06");	//And the next one who gets in is me... (growls)... it had better be...
 	Log_CreateTopic(TOPIC_Addon_BDT_Teacher,LOG_NOTE);
 	B_LogEntry(TOPIC_Addon_BDT_Teacher,"Логан может научить меня снимать кожу с рептилий и выдирать зубы и когти.");
 };
@@ -203,7 +203,7 @@ instance DIA_Addon_Logan_Lager(C_Info)
 	nr = 3;
 	condition = DIA_Addon_Logan_Lager_Condition;
 	information = DIA_Addon_Logan_Lager_Info;
-	description = "А что в лагере?";
+	description = "What's in the camp, then?";
 };
 
 
@@ -217,9 +217,9 @@ func int DIA_Addon_Logan_Lager_Condition()
 
 func void DIA_Addon_Logan_Lager_Info()
 {
-	AI_Output(other,self,"DIA_Addon_Logan_Lager_15_00");	//А что в лагере?
-	AI_Output(self,other,"DIA_Addon_Logan_Lager_10_01");	//(ворчливо) Вопрос в том, чего НЕТ в лагере. Там нет болотных акул, там нет болотных кочек... Вообще НЕТ болота.
-	AI_Output(self,other,"DIA_Addon_Logan_Lager_10_02");	//Зато там есть и выпивка, и золото. И насколько я знаю, там даже есть женщина. Понял?
+	AI_Output(other,self,"DIA_Addon_Logan_Lager_15_00");	//What's in the camp, then?
+	AI_Output(self,other,"DIA_Addon_Logan_Lager_10_01");	//(growls) The question is what ISN'T in the camp. There are no swampsharks, no swamp holes... no SWAMP at all.
+	AI_Output(self,other,"DIA_Addon_Logan_Lager_10_02");	//Instead, they have booze and gold. As far as I know, they even have a woman. Got it?
 };
 
 
@@ -229,7 +229,7 @@ instance DIA_Addon_Logan_MIS(C_Info)
 	nr = 99;
 	condition = DIA_Addon_Logan_MIS_Condition;
 	information = DIA_Addon_Logan_MIS_Info;
-	description = "Давай разберемся с болотными акулами.";
+	description = "Let's attack the swampsharks.";
 };
 
 
@@ -243,10 +243,10 @@ func int DIA_Addon_Logan_MIS_Condition()
 
 func void DIA_Addon_Logan_MIS_Info()
 {
-	AI_Output(other,self,"DIA_Addon_Logan_MIS_15_00");	//Давай разберемся с болотными акулами.
-	AI_Output(self,other,"DIA_Addon_Logan_MIS_10_01");	//(ворчливо) Ты, наконец, понял, как здесь нужно себя вести. Приятно слышать. Тсс... слышишь? Да-а, я их слышу.
-	AI_Output(other,self,"DIA_Addon_Logan_MIS_15_02");	//Понятно, и что нам теперь делать?
-	AI_Output(self,other,"DIA_Addon_Logan_MIS_10_03");	//Они приближаются. Они хотят закусить человечиной. Ну-ну, мы посмотрим, кто кого съест... Пойдем.
+	AI_Output(other,self,"DIA_Addon_Logan_MIS_15_00");	//Let's attack the swampsharks.
+	AI_Output(self,other,"DIA_Addon_Logan_MIS_10_01");	//(growls) You've figured out how to get ahead here. I'm pleased. Psst... do you hear that? Yeeaah, I hear them.
+	AI_Output(other,self,"DIA_Addon_Logan_MIS_15_02");	//I see - and what do we do now?
+	AI_Output(self,other,"DIA_Addon_Logan_MIS_10_03");	//They're coming. They've got an appetite for a bite of human flesh. Well, we'll see WHO gets eaten here... Let's go.
 	MIS_HlpLogan = LOG_RUNNING;
 	Snd_Play("SWA_WARN");
 	self.aivar[AIV_PARTYMEMBER] = TRUE;
@@ -283,15 +283,15 @@ func int DIA_Addon_Logan_tot_Condition()
 
 func void DIA_Addon_Logan_tot_Info()
 {
-	AI_Output(self,other,"DIA_Addon_Logan_tot_10_00");	//Хорошая акула - дохлая акула. Это будет предупреждением ее собратьям!
-	AI_Output(other,self,"DIA_Addon_Logan_tot_15_01");	//Отлично, мне нужно сделать еще что-нибудь? Если нет, я пойду...
+	AI_Output(self,other,"DIA_Addon_Logan_tot_10_00");	//The only good swampshark is a dead swampshark. That will be a warning to their brothers!
+	AI_Output(other,self,"DIA_Addon_Logan_tot_15_01");	//All right, is there anything else to do? Otherwise, I'll take off...
 	if(Logan_Teach_NoPerm == FALSE)
 	{
-		AI_Output(self,other,"DIA_Addon_Logan_tot_10_02");	//Иди. И если ты захочешь научиться чему-нибудь еще, ты знаешь, где меня искать.
+		AI_Output(self,other,"DIA_Addon_Logan_tot_10_02");	//Do that. If you want to learn anything else - you know where to find me.
 	}
 	else
 	{
-		AI_Output(self,other,"DIA_Addon_Logan_tot_10_02_add");	//Иди...
+		AI_Output(self,other,"DIA_Addon_Logan_tot_10_02_add");	//Do that.
 	};
 	self.aivar[AIV_PARTYMEMBER] = FALSE;
 	MIS_HlpLogan = LOG_SUCCESS;
@@ -308,7 +308,7 @@ instance DIA_Addon_Logan_Lern(C_Info)
 	nr = 100;
 	condition = DIA_Addon_Logan_Lern_Condition;
 	information = DIA_Addon_Logan_Lern_Info;
-	description = "Покажи мне, как разделывать туши животных...";
+	description = "Show me how to gut animals...";
 };
 
 
@@ -322,9 +322,9 @@ func int DIA_Addon_Logan_Lern_Condition()
 
 func void DIA_Addon_Logan_Lern_Info()
 {
-	AI_Output(other,self,"DIA_Addon_Logan_Lern_15_00");	//Покажи мне, как разделывать туши животных...
-	AI_Output(self,other,"DIA_Addon_Logan_Lern_10_01");	//Если ты хочешь научиться разделывать кровавых мух, пойди к Эдгору. Он про них знает буквально все.
-	AI_Output(self,other,"DIA_Addon_Logan_Lern_10_02");	//А если тебя интересуют болотные акулы и ящеры, я могу научить тебя снимать шкуру и вынимать зубы.
+	AI_Output(other,self,"DIA_Addon_Logan_Lern_15_00");	//Show me how to gut animals...
+	AI_Output(self,other,"DIA_Addon_Logan_Lern_10_01");	//If you want to learn something about bloodflies, go to Edgor. He knows all about them.
+	AI_Output(self,other,"DIA_Addon_Logan_Lern_10_02");	//And if you want to gut swampsharks or lizards, you have to know how to remove skins and teeth. I can show you that.
 	if(!Npc_KnowsInfo(other,DIA_Addon_Edgor_Teach))
 	{
 		Log_CreateTopic(TOPIC_Addon_BDT_Teacher,LOG_NOTE);
@@ -340,7 +340,7 @@ instance DIA_Addon_Logan_Allg(C_Info)
 	condition = DIA_Addon_Logan_Allg_Condition;
 	information = DIA_Addon_Logan_Allg_Info;
 	permanent = TRUE;
-	description = "Обучи меня.";
+	description = "I want to learn...";
 };
 
 
@@ -414,7 +414,7 @@ instance DIA_Addon_Logan_Hacker(C_Info)
 	condition = DIA_Addon_Logan_Hacker_Condition;
 	information = DIA_Addon_Logan_Hacker_Info;
 	permanent = TRUE;
-	description = "Как дела?";
+	description = "How's it going?";
 };
 
 
@@ -431,12 +431,12 @@ func int DIA_Addon_Logan_Hacker_Condition()
 
 func void DIA_Addon_Logan_Hacker_Info()
 {
-	AI_Output(other,self,"DIA_Addon_BDT_10004_Logan_Hacker_15_00");	//Как дела?
-	AI_Output(self,other,"DIA_Addon_BDT_10004_Logan_Hacker_10_01");	//Эй, спасибо тебе, я сделал это! Я в шахте!
-	AI_Output(self,other,"DIA_Addon_BDT_10004_Logan_Hacker_10_02");	//Я пока не много знаю про то, как добывать золото, но это придет.
+	AI_Output(other,self,"DIA_Addon_BDT_10004_Logan_Hacker_15_00");	//How's it going?
+	AI_Output(self,other,"DIA_Addon_BDT_10004_Logan_Hacker_10_01");	//Hey, thanks to you, I did it. I'm in the mine!
+	AI_Output(self,other,"DIA_Addon_BDT_10004_Logan_Hacker_10_02");	//I may not know much about digging for gold, but that will come.
 	if(Logan_Lohn == FALSE)
 	{
-		AI_Output(self,other,"DIA_Addon_BDT_10004_Logan_Hacker_10_03");	//Я выучил самую главную вещь. Стой на земле крепко и всегда бей твердо!
+		AI_Output(self,other,"DIA_Addon_BDT_10004_Logan_Hacker_10_03");	//I've learned the most important thing. Legs firmly on the ground and always strike solidly!
 		B_Upgrade_Hero_HackChance(10);
 		Logan_Lohn = TRUE;
 	};

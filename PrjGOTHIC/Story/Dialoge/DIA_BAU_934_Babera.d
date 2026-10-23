@@ -16,7 +16,7 @@ instance DIA_Babera_HALLO(C_Info)
 	nr = 1;
 	condition = DIA_Babera_HALLO_Condition;
 	information = DIA_Babera_HALLO_Info;
-	description = "Привет, красавица.";
+	description = "Hello, beautiful maid.";
 };
 
 
@@ -27,8 +27,8 @@ func int DIA_Babera_HALLO_Condition()
 
 func void DIA_Babera_HALLO_Info()
 {
-	AI_Output(other,self,"DIA_Babera_HALLO_15_00");	//Привет, красавица.
-	AI_Output(self,other,"DIA_Babera_HALLO_16_01");	//Хватит клеиться ко мне. Скажи лучше сразу, что тебе нужно. Я занята.
+	AI_Output(other,self,"DIA_Babera_HALLO_15_00");	//Hello, beautiful maid.
+	AI_Output(self,other,"DIA_Babera_HALLO_16_01");	//Stop trying to sweet-talk me, boy. Tell me what you want. I'm busy.
 };
 
 
@@ -38,7 +38,7 @@ instance DIA_Babera_WIESIEHTSAUS(C_Info)
 	nr = 2;
 	condition = DIA_Babera_WIESIEHTSAUS_Condition;
 	information = DIA_Babera_WIESIEHTSAUS_Info;
-	description = "Как идет работа в поле?";
+	description = "How's the field work coming?";
 };
 
 
@@ -52,30 +52,30 @@ func int DIA_Babera_WIESIEHTSAUS_Condition()
 
 func void DIA_Babera_WIESIEHTSAUS_Info()
 {
-	AI_Output(other,self,"DIA_Babera_WIESIEHTSAUS_15_00");	//Как идет работа в поле?
-	AI_Output(self,other,"DIA_Babera_WIESIEHTSAUS_16_01");	//Посмотри на эти огромные поля, которые нам нужно обработать, и ты сам все поймешь.
+	AI_Output(other,self,"DIA_Babera_WIESIEHTSAUS_15_00");	//How's the field work coming?
+	AI_Output(self,other,"DIA_Babera_WIESIEHTSAUS_16_01");	//Look at these huge fields we have to work, and you know how it's coming.
 	if(other.guild == GIL_NONE)
 	{
-		AI_Output(self,other,"DIA_Babera_WIESIEHTSAUS_16_02");	//Ты хочешь работать на поле?
+		AI_Output(self,other,"DIA_Babera_WIESIEHTSAUS_16_02");	//Are you looking for farm work?
 		Info_ClearChoices(DIA_Babera_WIESIEHTSAUS);
-		Info_AddChoice(DIA_Babera_WIESIEHTSAUS,"Вообще-то нет. Я хочу стать наемником.",DIA_Babera_WIESIEHTSAUS_Nein);
-		Info_AddChoice(DIA_Babera_WIESIEHTSAUS,"Может быть.",DIA_Babera_WIESIEHTSAUS_Vielleicht);
+		Info_AddChoice(DIA_Babera_WIESIEHTSAUS,"No. Actually, I want to become a mercenary.",DIA_Babera_WIESIEHTSAUS_Nein);
+		Info_AddChoice(DIA_Babera_WIESIEHTSAUS,"Maybe.",DIA_Babera_WIESIEHTSAUS_Vielleicht);
 	};
 };
 
 func void DIA_Babera_WIESIEHTSAUS_Vielleicht()
 {
-	AI_Output(other,self,"DIA_Babera_WIESIEHTSAUS_Vielleicht_15_00");	//Может быть.
-	AI_Output(self,other,"DIA_Babera_WIESIEHTSAUS_Vielleicht_16_01");	//Тогда тебе лучше поговорить с нашим фермером, Секобом. Может, у него найдется работа для тебя.
-	AI_Output(self,other,"DIA_Babera_WIESIEHTSAUS_Vielleicht_16_02");	//Ну, или попробуй найти работу на ферме Онара. Она находится в конце этой дороги.
-	AI_Output(self,other,"DIA_Babera_WIESIEHTSAUS_Vielleicht_16_03");	//Но только будь повежливее с наемниками. Они не любят чужаков.
+	AI_Output(other,self,"DIA_Babera_WIESIEHTSAUS_Vielleicht_15_00");	//Maybe.
+	AI_Output(self,other,"DIA_Babera_WIESIEHTSAUS_Vielleicht_16_01");	//In that case, you should go and see our farmer Sekob, the old slave-driver. Maybe he's got something for you.
+	AI_Output(self,other,"DIA_Babera_WIESIEHTSAUS_Vielleicht_16_02");	//Of course, you could also try Onar's farm at the end of the long road.
+	AI_Output(self,other,"DIA_Babera_WIESIEHTSAUS_Vielleicht_16_03");	//But beware of the mercenaries. They don't take to strangers.
 	Info_ClearChoices(DIA_Babera_WIESIEHTSAUS);
 };
 
 func void DIA_Babera_WIESIEHTSAUS_Nein()
 {
-	AI_Output(other,self,"DIA_Babera_WIESIEHTSAUS_Nein_15_00");	//Вообще-то нет. Я хочу стать наемником.
-	AI_Output(self,other,"DIA_Babera_WIESIEHTSAUS_Nein_16_01");	//Тогда ты зря сюда пришел. Все наемники на ферме Онара.
+	AI_Output(other,self,"DIA_Babera_WIESIEHTSAUS_Nein_15_00");	//No. Actually, I want to become a mercenary.
+	AI_Output(self,other,"DIA_Babera_WIESIEHTSAUS_Nein_16_01");	//Then you're wrong here. You can usually find the mercenaries on the landowner's farm.
 	Info_ClearChoices(DIA_Babera_WIESIEHTSAUS);
 };
 
@@ -86,7 +86,7 @@ instance DIA_Babera_BRONKO(C_Info)
 	nr = 3;
 	condition = DIA_Babera_BRONKO_Condition;
 	information = DIA_Babera_BRONKO_Info;
-	description = "Скажи, вон тот тип, что стоит там...";
+	description = "(ask about Bronco)";
 };
 
 
@@ -103,18 +103,18 @@ func int DIA_Babera_BRONKO_Condition()
 
 func void DIA_Babera_BRONKO_Info()
 {
-	AI_Output(other,self,"DIA_Babera_BRONKO_15_00");	//Скажи, вон тот тип, что стоит там...
-	AI_Output(self,other,"DIA_Babera_BRONKO_16_01");	//Это Бронко. Зачем он тебе?
-	AI_Output(other,self,"DIA_Babera_BRONKO_15_02");	//Это ваш фермер?
-	AI_Output(self,other,"DIA_Babera_BRONKO_16_03");	//(смеется) Это он сказал тебе? Наш фермер - Секоб. А Бронко просто болтун и бездельник. Но сильный как бык.
-	AI_Output(self,other,"DIA_Babera_BRONKO_16_04");	//Вот почему никто не протестует против того, что он не работает.
+	AI_Output(other,self,"DIA_Babera_BRONKO_15_00");	//Say, the nasty fellow over there ...
+	AI_Output(self,other,"DIA_Babera_BRONKO_16_01");	//That's Bronco. What about him?
+	AI_Output(other,self,"DIA_Babera_BRONKO_15_02");	//Is that your farmer?
+	AI_Output(self,other,"DIA_Babera_BRONKO_16_03");	//(laughs) Is that what he told you? Sekob is our farmer. Bronco is nothing but a layabout and ne'er-do-well. But strong as an ox.
+	AI_Output(self,other,"DIA_Babera_BRONKO_16_04");	//That's why nobody says anything when he doesn't work.
 	if((other.guild == GIL_SLD) || (other.guild == GIL_DJG))
 	{
-		AI_Output(self,other,"DIA_Babera_BRONKO_16_05");	//Он никого не боится. Только наемников.
+		AI_Output(self,other,"DIA_Babera_BRONKO_16_05");	//He fears no one except for you mercenaries.
 	}
 	else
 	{
-		AI_Output(self,other,"DIA_Babera_BRONKO_16_06");	//Только наемники могут заставить его работать. Он очень боится их.
+		AI_Output(self,other,"DIA_Babera_BRONKO_16_06");	//The only people who could get him to work are the mercenaries. He's afraid of them.
 	};
 	Babera_BronkoKeinBauer = TRUE;
 };
@@ -126,7 +126,7 @@ instance DIA_Babera_Rosi(C_Info)
 	nr = 3;
 	condition = DIA_Babera_Rosi_Condition;
 	information = DIA_Babera_Rosi_Info;
-	description = "А где Рози?";
+	description = "Where's Rosi?";
 };
 
 
@@ -140,8 +140,8 @@ func int DIA_Babera_Rosi_Condition()
 
 func void DIA_Babera_Rosi_Info()
 {
-	AI_Output(other,self,"DIA_Babera_Rosi_15_00");	//А где Рози?
-	AI_Output(self,other,"DIA_Babera_Rosi_16_01");	//Она больше не могла выносить такую жизнь и ушла на север, в лес.
+	AI_Output(other,self,"DIA_Babera_Rosi_15_00");	//Where's Rosi?
+	AI_Output(self,other,"DIA_Babera_Rosi_16_01");	//She couldn't stand it here any longer and went north, into the woods.
 	Log_CreateTopic(TOPIC_RosisFlucht,LOG_MISSION);
 	Log_SetTopicStatus(TOPIC_RosisFlucht,LOG_RUNNING);
 	B_LogEntries(TOPIC_RosisFlucht,"Рози сбежала с фермы Секоба. Бабера говорит, что она направилась на север, в лес.");
@@ -156,7 +156,7 @@ instance DIA_Babera_DUSTOERST(C_Info)
 	condition = DIA_Babera_DUSTOERST_Condition;
 	information = DIA_Babera_DUSTOERST_Info;
 	permanent = TRUE;
-	description = "Есть что-нибудь еще?";
+	description = "And apart from that?";
 };
 
 
@@ -170,8 +170,8 @@ func int DIA_Babera_DUSTOERST_Condition()
 
 func void DIA_Babera_DUSTOERST_Info()
 {
-	AI_Output(other,self,"DIA_Babera_DUSTOERST_15_00");	//Есть что-нибудь еще?
-	AI_Output(self,other,"DIA_Babera_DUSTOERST_16_01");	//Я занята.
+	AI_Output(other,self,"DIA_Babera_DUSTOERST_15_00");	//And apart from that?
+	AI_Output(self,other,"DIA_Babera_DUSTOERST_16_01");	//I'm busy.
 	AI_StopProcessInfos(self);
 };
 

@@ -27,7 +27,7 @@ instance DIA_Parlaf_HALLO(C_Info)
 	nr = 1;
 	condition = DIA_Parlaf_HALLO_Condition;
 	information = DIA_Parlaf_HALLO_Info;
-	description = "Привет, как дела?";
+	description = "Hey, how are you?";
 };
 
 
@@ -38,12 +38,12 @@ func int DIA_Parlaf_HALLO_Condition()
 
 func void DIA_Parlaf_HALLO_Info()
 {
-	AI_Output(other,self,"DIA_Parlaf_HALLO_15_00");	//Привет, как дела?
-	AI_Output(self,other,"DIA_Parlaf_HALLO_03_01");	//Ну, а как, по-твоему? Я провел целый день за точильным кругом, затачивая клинки.
+	AI_Output(other,self,"DIA_Parlaf_HALLO_15_00");	//Hey, how are you?
+	AI_Output(self,other,"DIA_Parlaf_HALLO_03_01");	//How do you think I'm doing? I spend the whole day at the grindstone, sharpening blades.
 	if(!Npc_IsDead(Engor))
 	{
-		AI_Output(self,other,"DIA_Parlaf_HALLO_03_02");	//А вчера Энгор опять урезал наш паек. Если он будет продолжать в том же духе, мы все помрем с голода.
-		AI_Output(self,other,"DIA_Parlaf_HALLO_03_03");	//Или нас всех перебьют орки. Не самая радужная перспектива.
+		AI_Output(self,other,"DIA_Parlaf_HALLO_03_02");	//And yesterday Engor shortened our rations again. If it goes on like this, we're all going to starve.
+		AI_Output(self,other,"DIA_Parlaf_HALLO_03_03");	//Or we'll all be killed by orcs. Not a pleasant prospect.
 	};
 };
 
@@ -54,7 +54,7 @@ instance DIA_Parlaf_ENGOR(C_Info)
 	nr = 2;
 	condition = DIA_Parlaf_ENGOR_Condition;
 	information = DIA_Parlaf_ENGOR_Info;
-	description = "Кто такой Энгор?";
+	description = "Who is Engor?";
 };
 
 
@@ -71,11 +71,11 @@ func int DIA_Parlaf_ENGOR_Condition()
 
 func void DIA_Parlaf_ENGOR_Info()
 {
-	AI_Output(other,self,"DIA_Parlaf_ENGOR_15_00");	//Кто такой Энгор?
-	AI_Output(self,other,"DIA_Parlaf_ENGOR_03_01");	//Энгор заведует провизией и выдает пайки. А они становятся все меньше с каждой неделей.
-	AI_Output(self,other,"DIA_Parlaf_ENGOR_03_02");	//Конечно, с ним можно договориться, но только за золото и весьма недешево.
-	AI_Output(other,self,"DIA_Parlaf_ENGOR_15_03");	//А ты не можешь позволить себе это?
-	AI_Output(self,other,"DIA_Parlaf_ENGOR_03_04");	//За те гроши, что нам платят, я могу купить только пару реп!
+	AI_Output(other,self,"DIA_Parlaf_ENGOR_15_00");	//Who is Engor?
+	AI_Output(self,other,"DIA_Parlaf_ENGOR_03_01");	//Engor manages the provisions and shares out the rations. And they get smaller every week.
+	AI_Output(self,other,"DIA_Parlaf_ENGOR_03_02");	//Sure, you can bargain with him, but only for cold, hard cash.
+	AI_Output(other,self,"DIA_Parlaf_ENGOR_15_03");	//And you can't afford that?
+	AI_Output(self,other,"DIA_Parlaf_ENGOR_03_04");	//The most I can get for the lousy pay we collect is a couple of turnips!
 	B_EngorTradeLog();
 };
 
@@ -86,7 +86,7 @@ instance DIA_Parlaf_Wo(C_Info)
 	nr = 3;
 	condition = DIA_Parlaf_Wo_Condition;
 	information = DIA_Parlaf_Wo_Info;
-	description = "Где мне найти этого Энгора?";
+	description = "Where can I find this Engor?";
 };
 
 
@@ -103,8 +103,8 @@ func int DIA_Parlaf_Wo_Condition()
 
 func void DIA_Parlaf_Wo_Info()
 {
-	AI_Output(other,self,"DIA_Parlaf_Wo_15_00");	//Где мне найти этого Энгора?
-	AI_Output(self,other,"DIA_Parlaf_Wo_03_01");	//В доме рыцарей. Пройди через открытый вход рядом с кузницей.
+	AI_Output(other,self,"DIA_Parlaf_Wo_15_00");	//Where can I find this Engor?
+	AI_Output(self,other,"DIA_Parlaf_Wo_03_01");	//In the knights' house. Just go through the open entryway next to the smithy.
 };
 
 
@@ -117,7 +117,7 @@ instance DIA_Parlaf_HUNGRIG(C_Info)
 	condition = DIA_Parlaf_HUNGRIG_Condition;
 	information = DIA_Parlaf_HUNGRIG_Info;
 	permanent = TRUE;
-	description = "Что новенького?";
+	description = "What's new?";
 };
 
 
@@ -131,19 +131,19 @@ func int DIA_Parlaf_HUNGRIG_Condition()
 
 func void DIA_Parlaf_HUNGRIG_Info()
 {
-	AI_Output(other,self,"DIA_Parlaf_HUNGRIG_15_00");	//Что новенького?
+	AI_Output(other,self,"DIA_Parlaf_HUNGRIG_15_00");	//What's up?
 	if(!Npc_IsDead(Engor) && (MIS_Engor_BringMeat != LOG_SUCCESS))
 	{
-		AI_Output(self,other,"DIA_Parlaf_HUNGRIG_03_01");	//Этот чертов Энгор должен увеличить пайки!
+		AI_Output(self,other,"DIA_Parlaf_HUNGRIG_03_01");	//That damned Engor should hand out more rations!
 	}
 	else if(!Npc_IsDead(Engor) && (MIS_Engor_BringMeat == LOG_SUCCESS) && (DIA_Parlaf_SATT_OneTime == FALSE))
 	{
-		AI_Output(self,other,"DIA_Parlaf_SATT_03_01");	//Энгор раздал мясные пайки. Ох, как долго я этого ждал.
+		AI_Output(self,other,"DIA_Parlaf_SATT_03_01");	//Engor handed out a new ration of meat. Man, was that badly needed.
 		DIA_Parlaf_SATT_OneTime = TRUE;
 	}
 	else
 	{
-		AI_Output(self,other,"DIA_Parlaf_SATT_03_02");	//Твое прибытие - это единственная действительно свежая новость.
+		AI_Output(self,other,"DIA_Parlaf_SATT_03_02");	//Your arrival is the only news that's really new.
 	};
 };
 

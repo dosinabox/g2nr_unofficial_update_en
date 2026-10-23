@@ -16,7 +16,7 @@ instance DIA_Milten_DI_Hello(C_Info)
 	nr = 3;
 	condition = DIA_Milten_DI_Hello_Condition;
 	information = DIA_Milten_DI_Hello_Info;
-	description = "Прямо как в старые времена.";
+	description = "Just like in the old days.";
 };
 
 
@@ -30,10 +30,10 @@ func int DIA_Milten_DI_Hello_Condition()
 
 func void DIA_Milten_DI_Hello_Info()
 {
-	AI_Output(other,self,"DIA_Milten_DI_Hello_15_00");	//Прямо как в старые времена.
-	AI_Output(self,other,"DIA_Milten_DI_Hello_03_01");	//Ты сам сказал это. Мне даже интересно, сможешь ли ты выкарабкаться на этот раз.
-	AI_Output(other,self,"DIA_Milten_DI_Hello_15_02");	//Ты о чем?
-	AI_Output(self,other,"DIA_Milten_DI_Hello_03_03");	//Удастся ли тебе спасти свою задницу, когда на тебя опять обрушится весь этот ад.
+	AI_Output(other,self,"DIA_Milten_DI_Hello_15_00");	//Just like in the old days.
+	AI_Output(self,other,"DIA_Milten_DI_Hello_03_01");	//You said it. I'm curious to see whether you'll pull it off this time.
+	AI_Output(other,self,"DIA_Milten_DI_Hello_15_02");	//What?
+	AI_Output(self,other,"DIA_Milten_DI_Hello_03_03");	//To save your butt before all hell breaks loose around you again.
 };
 
 
@@ -45,7 +45,7 @@ instance DIA_Milten_DI_TRADE(C_Info)
 	information = DIA_Milten_DI_TRADE_Info;
 	permanent = TRUE;
 	trade = TRUE;
-	description = "Есть несколько лишних зелий?";
+	description = "Got a few potions to spare?";
 };
 
 
@@ -59,11 +59,11 @@ func int DIA_Milten_DI_TRADE_Condition()
 
 func void DIA_Milten_DI_TRADE_Info()
 {
-	AI_Output(other,self,"DIA_Milten_DI_TRADE_15_00");	//Есть несколько лишних зелий?
+	AI_Output(other,self,"DIA_Milten_DI_TRADE_15_00");	//Got a few potions to spare?
 	B_GiveTradeInv(self);
 	B_RefreshInvItemToAmount(self,ItPo_Health_02,15);
 	B_RefreshInvItemToAmount(self,ItPo_Mana_02,15);
-	AI_Output(self,other,"DIA_Milten_DI_TRADE_03_01");	//Пока есть запас.
+	AI_Output(self,other,"DIA_Milten_DI_TRADE_03_01");	//While supplies last.
 	Trade_IsActive = TRUE;
 };
 
@@ -74,7 +74,7 @@ instance DIA_Milten_DI_Rat(C_Info)
 	nr = 3;
 	condition = DIA_Milten_DI_Rat_Condition;
 	information = DIA_Milten_DI_Rat_Info;
-	description = "Можешь дать мне какой-нибудь совет?";
+	description = "What advice can you give me?";
 };
 
 
@@ -88,21 +88,21 @@ func int DIA_Milten_DI_Rat_Condition()
 
 func void DIA_Milten_DI_Rat_Info()
 {
-	AI_Output(other,self,"DIA_Milten_DI_Rat_15_00");	//Можешь дать мне какой-нибудь совет?
-	AI_Output(self,other,"DIA_Milten_DI_Rat_03_01");	//Ммм. Это большая честь, что ты спрашиваешь у меня совета. Но у меня в голове все это время вертится только одно.
-	AI_Output(self,other,"DIA_Milten_DI_Rat_03_02");	//У тебя есть Глаз Инноса?
+	AI_Output(other,self,"DIA_Milten_DI_Rat_15_00");	//What advice can you give me?
+	AI_Output(self,other,"DIA_Milten_DI_Rat_03_01");	//Mmh. It is a great honor that you should ask me, of all people, for advice. Only one thing has been on my mind the whole time.
+	AI_Output(self,other,"DIA_Milten_DI_Rat_03_02");	//Did you bring the Eye of Innos?
 	Info_ClearChoices(DIA_Milten_DI_Rat);
 	if((SC_InnosEyeVergessen_DI == TRUE) && (XardasDIBagOpened == FALSE))
 	{
-		AI_Output(other,self,"DIA_Milten_DI_Rat_nein_15_00");	//Нет.
-		AI_Output(self,other,"DIA_Milten_DI_Rat_nein_03_01");	//(возмущенно) Ты такой... Что ты будешь делать, если ты встретишься с драконами здесь, на острове?
-		AI_Output(self,other,"DIA_Milten_DI_Rat_nein_03_02");	//Ты так и не поумнел? Здесь у нас есть даже алхимический стол, мы могли бы спокойно перезарядить Глаз.
-		AI_Output(self,other,"DIA_Milten_DI_Rat_nein_03_03");	//А ты о чем думаешь? Мне остается только надеяться, что твоя непредусмотрительность не будет стоить нам жизней.
+		AI_Output(other,self,"DIA_Milten_DI_Rat_nein_15_00");	//No.
+		AI_Output(self,other,"DIA_Milten_DI_Rat_nein_03_01");	//(indignant) You are so ... What will you do then if you encounter dragons here on the island?
+		AI_Output(self,other,"DIA_Milten_DI_Rat_nein_03_02");	//Haven't you gotten any wiser by now? We even have an alchemist's bench here, so we can reload the stupid thing.
+		AI_Output(self,other,"DIA_Milten_DI_Rat_nein_03_03");	//And what are you doing? I can only hope your sloppiness doesn't cost us our heads.
 	}
 	else
 	{
-		AI_Output(other,self,"DIA_Milten_DI_Rat_ja_15_00");	//Конечно.
-		AI_Output(self,other,"DIA_Milten_DI_Rat_ja_03_01");	//Извини, что я задаю такой глупый вопрос. Я немного нервничаю.
+		AI_Output(other,self,"DIA_Milten_DI_Rat_ja_15_00");	//Of course.
+		AI_Output(self,other,"DIA_Milten_DI_Rat_ja_03_01");	//Sorry, I'm asking such stupid questions. I'm a bit nervous.
 		if(SC_InnosEyeVergessen_DI == FALSE)
 		{
 			B_GivePlayerXP(XP_AmbientKap6);
@@ -117,7 +117,7 @@ instance DIA_Milten_DI_PEDROTOT(C_Info)
 	nr = 3;
 	condition = DIA_Milten_DI_PEDROTOT_Condition;
 	information = DIA_Milten_DI_PEDROTOT_Info;
-	description = "Я нашел Педро.";
+	description = "I found Pedro.";
 };
 
 
@@ -135,17 +135,17 @@ func int DIA_Milten_DI_PEDROTOT_Condition()
 
 func void DIA_Milten_DI_PEDROTOT_Info()
 {
-	AI_Output(other,self,"DIA_Milten_DI_PEDROTOT_15_00");	//Я нашел Педро.
-	AI_Output(self,other,"DIA_Milten_DI_PEDROTOT_03_01");	//(удивленно) Что? Где? Здесь, на острове? Черт, но это абсолютно невероятно.
-	AI_Output(self,other,"DIA_Milten_DI_PEDROTOT_03_02");	//Я понятия не имел, что он такой подонок.
+	AI_Output(other,self,"DIA_Milten_DI_PEDROTOT_15_00");	//I found Pedro.
+	AI_Output(self,other,"DIA_Milten_DI_PEDROTOT_03_01");	//(surprised) What? Where? Here on the island? Damn, but he is absolutely unbelievable.
+	AI_Output(self,other,"DIA_Milten_DI_PEDROTOT_03_02");	//I really had no idea he was such a tough bastard.
 	if(Npc_IsDead(Pedro_DI))
 	{
-		AI_Output(other,self,"DIA_Milten_DI_PEDROTOT_15_03");	//Он мертв.
-		AI_Output(self,other,"DIA_Milten_DI_PEDROTOT_03_04");	//Да? Хорошо. Да упокоится его прах с миром. Хотя я не могу сказать, что мне жаль его, я все же был бы не прочь задать ему парочку вопросов.
+		AI_Output(other,self,"DIA_Milten_DI_PEDROTOT_15_03");	//He's dead.
+		AI_Output(self,other,"DIA_Milten_DI_PEDROTOT_03_04");	//So? All right. Peace on his soul. Although I can't say that I'm especially sorry, I would have liked to have a word with him nevertheless.
 	}
 	else
 	{
-		AI_Output(self,other,"DIA_Milten_DI_PEDROTOT_03_05");	//У меня с ним давние счеты.
+		AI_Output(self,other,"DIA_Milten_DI_PEDROTOT_03_05");	//I've got a bone to pick with him, before too long.
 	};
 	B_GivePlayerXP(XP_AmbientKap6);
 };
@@ -218,17 +218,17 @@ func void B_BuildLearnDialog_PalRunes_Milten_DI()
 
 func void DIA_Milten_RunesComment_01()
 {
-	AI_Output(self,other,"DIA_Milten_DI_TeachMagic_RUNES_03_00");	//Ох, нет! Я не большой специалист в этом, но мы как-нибудь справимся.
+	AI_Output(self,other,"DIA_Milten_DI_TeachMagic_RUNES_03_00");	///Oh, no! That's really not my specialty, but we'll manage somehow.
 };
 
 func void DIA_Milten_RunesComment_02()
 {
-	AI_Output(self,other,"DIA_Milten_DI_TeachMagic_MANA_1_03_00");	//Да ведет тебя рука Инноса.
+	AI_Output(self,other,"DIA_Milten_DI_TeachMagic_MANA_1_03_00");	//May the hand of Innos guide you.
 };
 
 func void DIA_Milten_RunesComment_03()
 {
-	AI_Output(self,other,"DIA_Milten_DI_TeachMagic_MANA_5_03_00");	//Да осветит Иннос твой путь.
+	AI_Output(self,other,"DIA_Milten_DI_TeachMagic_MANA_5_03_00");	//May the light of Innos illuminate you.
 };
 
 var int DIA_Milten_DI_TeachMagic_OneTime;
@@ -240,7 +240,7 @@ instance DIA_Milten_DI_TeachMagic(C_Info)
 	condition = DIA_Milten_DI_TeachMagic_Condition;
 	information = DIA_Milten_DI_TeachMagic_Info;
 	permanent = TRUE;
-	description = "Я хочу повысить свои магические способности.";
+	description = "I want to improve my magic abilities.";
 };
 
 
@@ -254,19 +254,19 @@ func int DIA_Milten_DI_TeachMagic_Condition()
 
 func void DIA_Milten_DI_TeachMagic_Info()
 {
-	AI_Output(other,self,"DIA_Milten_DI_TeachMagic_15_00");	//Я хочу повысить свои магические способности.
+	AI_Output(other,self,"DIA_Milten_DI_TeachMagic_15_00");	//I want to improve my magic abilities.
 	if(OrkSturmDI == FALSE)
 	{
-		AI_Output(self,other,"DIA_Milten_DI_TeachMagic_03_01");	//Я сделаю все, что смогу.
+		AI_Output(self,other,"DIA_Milten_DI_TeachMagic_03_01");	//I'll do my best.
 	}
 	else if(DIA_Milten_DI_TeachMagic_OneTime == FALSE)
 	{
-		AI_Output(self,other,"DIA_Milten_DI_TeachMagic_03_02");	//Я помогу тебе, но только при условии, что ты позаботишься, чтобы орки оставались там, где они есть сейчас.
+		AI_Output(self,other,"DIA_Milten_DI_TeachMagic_03_02");	//I'll help you, but only on the condition that you make sure the orcs stay where they are.
 		DIA_Milten_DI_TeachMagic_OneTime = TRUE;
 	}
 	else
 	{
-		AI_Output(self,other,"DIA_Milten_DI_TeachMagic_03_03");	//Хорошо. Что ты хочешь?
+		AI_Output(self,other,"DIA_Milten_DI_TeachMagic_03_03");	//Okay. What do you need?
 	};
 	B_BuildLearnDialog_Milten_DI();
 };
@@ -303,7 +303,7 @@ func void DIA_Milten_DI_TeachMagic_RUNES()
 	}
 	else
 	{
-		AI_Output(self,other,"DIA_Milten_DI_TeachMagic_RUNES_03_01");	//Ох. Ты еще не вполне готов. Сначала ты должен изучить высшие круги, а затем я смогу помочь тебе.
+		AI_Output(self,other,"DIA_Milten_DI_TeachMagic_RUNES_03_01");	//Oh. You still aren't quite ready. First learn the higher circles, then I can help you.
 	};
 };
 
@@ -494,7 +494,7 @@ instance DIA_Milten_DI_DementorObsessionBook(C_Info)
 	nr = 99;
 	condition = DIA_Milten_DI_DementorObsessionBook_Condition;
 	information = DIA_Milten_DI_DementorObsessionBook_Info;
-	description = "Эта книга, альманах Одержимых, говорит тебе о чем-то?";
+	description = "Does this book, Almanac of the Possessed, ring a bell?";
 };
 
 
@@ -508,9 +508,9 @@ func int DIA_Milten_DI_DementorObsessionBook_Condition()
 
 func void DIA_Milten_DI_DementorObsessionBook_Info()
 {
-	AI_Output(other,self,"DIA_Milten_DI_DementorObsessionBook_15_00");	//Эта книга, альманах Одержимых, говорит тебе о чем-то?
-	AI_Output(self,other,"DIA_Milten_DI_DementorObsessionBook_03_01");	//Пирокар - эксперт по таким книгам.
-	AI_Output(self,other,"DIA_Milten_DI_DementorObsessionBook_03_02");	//Извини. Я знаю слишком мало, чтобы сказать что-либо умное об этом.
+	AI_Output(other,self,"DIA_Milten_DI_DementorObsessionBook_15_00");	//Does this book, Almanac of the Possessed, ring a bell?
+	AI_Output(self,other,"DIA_Milten_DI_DementorObsessionBook_03_01");	//Pyrokar is the expert on this type of books.
+	AI_Output(self,other,"DIA_Milten_DI_DementorObsessionBook_03_02");	//Sorry. I know too little to be able to say anything intelligent about that.
 	B_GivePlayerXP(XP_AmbientKap6);
 };
 
@@ -521,7 +521,7 @@ instance DIA_Milten_DI_DragonEgg(C_Info)
 	nr = 99;
 	condition = DIA_Milten_DI_DragonEgg_Condition;
 	information = DIA_Milten_DI_DragonEgg_Info;
-	description = "Ты имел дело с драконьими яйцами?";
+	description = "Do you have experience with dragon eggs?";
 };
 
 
@@ -535,9 +535,9 @@ func int DIA_Milten_DI_DragonEgg_Condition()
 
 func void DIA_Milten_DI_DragonEgg_Info()
 {
-	AI_Output(other,self,"DIA_Milten_DI_DragonEgg_15_00");	//Ты имел дело с драконьими яйцами?
-	AI_Output(self,other,"DIA_Milten_DI_DragonEgg_03_01");	//Нет, не совсем. Я слышал, что искусный алхимик как-то смог сварить зелье из них.
-	AI_Output(self,other,"DIA_Milten_DI_DragonEgg_03_02");	//Но, пожалуйста, не спрашивай меня о рецепте. Я понятия не имею, как оно готовится.
+	AI_Output(other,self,"DIA_Milten_DI_DragonEgg_15_00");	//Do you have experience with dragon eggs?
+	AI_Output(self,other,"DIA_Milten_DI_DragonEgg_03_01");	//No, not really. I have heard that a clever alchemist once managed to brew a powerful potion from it.
+	AI_Output(self,other,"DIA_Milten_DI_DragonEgg_03_02");	//But please don't ask me for the recipe. I have no idea.
 	B_GivePlayerXP(XP_AmbientKap6);
 };
 
@@ -551,7 +551,7 @@ instance DIA_Milten_DI_UndeadDragonDead(C_Info)
 	condition = DIA_Milten_DI_UndeadDragonDead_Condition;
 	information = DIA_Milten_DI_UndeadDragonDead_Info;
 	permanent = TRUE;
-	description = "Хорошо. Дело сделано! Храм теперь лишен своей силы.";
+	description = "All right. That's it!";
 };
 
 
@@ -565,24 +565,24 @@ func int DIA_Milten_DI_UndeadDragonDead_Condition()
 
 func void DIA_Milten_DI_UndeadDragonDead_Info()
 {
-	AI_Output(other,self,"DIA_Milten_DI_UndeadDragonDead_15_00");	//Хорошо. Дело сделано! Храм теперь лишен своей силы.
+	AI_Output(other,self,"DIA_Milten_DI_UndeadDragonDead_15_00");	//All right. That's it! The temple is now deprived of its power.
 	if(DIA_Milten_DI_UndeadDragonDead_OneTime == FALSE)
 	{
-		AI_Output(self,other,"DIA_Milten_DI_UndeadDragonDead_03_01");	//Как тебе всегда удается выходись сухим из воды?
-		AI_Output(other,self,"DIA_Milten_DI_UndeadDragonDead_15_02");	//Черт меня побери, если я знаю.
-		AI_Output(self,other,"DIA_Milten_DI_UndeadDragonDead_03_03");	//(смеется) Мы когда-нибудь сможем пожить спокойно? Мы определенно заслужили это.
+		AI_Output(self,other,"DIA_Milten_DI_UndeadDragonDead_03_01");	//How do you always pull it off, hm?
+		AI_Output(other,self,"DIA_Milten_DI_UndeadDragonDead_15_02");	//Damned if I know.
+		AI_Output(self,other,"DIA_Milten_DI_UndeadDragonDead_03_03");	//(laughs) Are we ever going to get any peace? We've certainly deserved it.
 		if(other.guild == GIL_KDF)
 		{
-			AI_Output(other,self,"DIA_Milten_DI_UndeadDragonDead_15_04");	//Что ты собираешься делать сейчас?
-			AI_Output(self,other,"DIA_Milten_DI_UndeadDragonDead_03_05");	//Я думаю об основании собственной академии, чтобы проповедовать нашу веру. Но из этого может ничего не получиться.
-			AI_Output(self,other,"DIA_Milten_DI_UndeadDragonDead_03_06");	//Я никогда не жалел о том, что стал магом Огня. А как тебе это?
-			AI_Output(other,self,"DIA_Milten_DI_UndeadDragonDead_15_07");	//Я даже не знаю.
-			AI_Output(self,other,"DIA_Milten_DI_UndeadDragonDead_03_08");	//(смеется) Сухо, как всегда. Эй, парень. Ты только что спас мир. Разве это недостаточная причина для радости?
-			AI_Output(other,self,"DIA_Milten_DI_UndeadDragonDead_15_09");	//Ммм. Может быть.
+			AI_Output(other,self,"DIA_Milten_DI_UndeadDragonDead_15_04");	//What will you do now?
+			AI_Output(self,other,"DIA_Milten_DI_UndeadDragonDead_03_05");	//I'm thinking about founding my own academy and preaching our faith. But it could turn out otherwise.
+			AI_Output(self,other,"DIA_Milten_DI_UndeadDragonDead_03_06");	//I have never regretted becoming a Magician of Fire. How do you feel about it?
+			AI_Output(other,self,"DIA_Milten_DI_UndeadDragonDead_15_07");	//I'm not so sure.
+			AI_Output(self,other,"DIA_Milten_DI_UndeadDragonDead_03_08");	//(laughs) Dry, as always. Hey, man. You just saved the world. Isn't that a reason to rejoice?
+			AI_Output(other,self,"DIA_Milten_DI_UndeadDragonDead_15_09");	//Mmh. Maybe.
 		};
-		AI_Output(self,other,"DIA_Milten_DI_UndeadDragonDead_03_10");	//Да ладно, дружище, я думаю, что главное, что тебе сейчас нужно - немного поспать.
+		AI_Output(self,other,"DIA_Milten_DI_UndeadDragonDead_03_10");	//Come on, my friend, I think the first thing you need now is forty winks.
 	};
-	AI_Output(self,other,"DIA_Milten_DI_UndeadDragonDead_03_11");	//Тебе нужно пойти к капитану и сказать ему, чтобы он поднимал якорь.
+	AI_Output(self,other,"DIA_Milten_DI_UndeadDragonDead_03_11");	//You should go straight to the captain and tell him to weigh anchor.
 	AI_StopProcessInfos(self);
 	if(DIA_Milten_DI_UndeadDragonDead_OneTime == FALSE)
 	{

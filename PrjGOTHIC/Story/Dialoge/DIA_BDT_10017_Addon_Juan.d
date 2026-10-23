@@ -16,7 +16,7 @@ instance DIA_Addon_Juan_HI(C_Info)
 	nr = 2;
 	condition = DIA_Addon_Juan_HI_Condition;
 	information = DIA_Addon_Juan_HI_Info;
-	description = "Как дела?";
+	description = "How's it going?";
 };
 
 
@@ -27,11 +27,11 @@ func int DIA_Addon_Juan_HI_Condition()
 
 func void DIA_Addon_Juan_HI_Info()
 {
-	AI_Output(other,self,"DIA_Addon_Juan_HI_15_00");	//Как дела?
-	AI_Output(self,other,"DIA_Addon_Juan_HI_13_01");	//Что тебе нужно? Если тебе нечего мне сказать, проходи мимо.
+	AI_Output(other,self,"DIA_Addon_Juan_HI_15_00");	//How's it going?
+	AI_Output(self,other,"DIA_Addon_Juan_HI_13_01");	//What do you want? Have you got anything to say to me? If not, you can just go away.
 	if(!Npc_IsDead(Freund))
 	{
-		AI_Output(self,other,"DIA_Addon_Juan_HI_13_02");	//Иначе мой приятель сделает из тебя фарш. Так что тебе нужно?
+		AI_Output(self,other,"DIA_Addon_Juan_HI_13_02");	//Otherwise my friend will make mincemeat of you. So what is it?
 		B_StartOtherRoutine(Freund,"STAND");
 	};
 };
@@ -43,7 +43,7 @@ instance DIA_Addon_Juan_Losung(C_Info)
 	nr = 2;
 	condition = DIA_Addon_Juan_Losung_Condition;
 	information = DIA_Addon_Juan_Losung_Info;
-	description = "Говорят, у тебя есть интересные вещи...";
+	description = "They say you have some interesting wares to offer...";
 };
 
 
@@ -57,12 +57,12 @@ func int DIA_Addon_Juan_Losung_Condition()
 
 func void DIA_Addon_Juan_Losung_Info()
 {
-	AI_Output(other,self,"DIA_Addon_Juan_Losung_15_00");	//Говорят, у тебя есть интересные вещи...
-	AI_Output(self,other,"DIA_Addon_Juan_Losung_13_01");	//И что? Эстебан хочет меня обуть? Я все время работаю, целыми днями не выхожу из этой жалкой дыры...
-	AI_Output(self,other,"DIA_Addon_Juan_Losung_13_02");	//... а он просто посылает кого-то, чтобы забрать мои вещи? Я же не склад!
-	AI_Output(other,self,"DIA_Addon_Juan_Losung_15_03");	//Ну и что? Это не мои проблемы.
-	AI_Output(self,other,"DIA_Addon_Juan_Losung_13_04");	//Это Я создаю тебе проблемы. Ты хочешь доставить товары - отлично, заплати за них!
-	AI_Output(self,other,"DIA_Addon_Juan_Losung_13_05");	//Возьми золото у Эстебана или у Ворона, или я не знаю где еще. Мне без разницы. Если кому-то нужны эти товары, за них придется заплатить!
+	AI_Output(other,self,"DIA_Addon_Juan_Losung_15_00");	//They say you have some interesting wares to offer...
+	AI_Output(self,other,"DIA_Addon_Juan_Losung_13_01");	//So what. Esteban wants to jerk me around, eh? I do all the work and hide away here for days in this miserable hole...
+	AI_Output(self,other,"DIA_Addon_Juan_Losung_13_02");	//...and he just sends someone to fetch the stuff? I'm not a warehouse!
+	AI_Output(other,self,"DIA_Addon_Juan_Losung_15_03");	//Yeah, and? That isn't my problem.
+	AI_Output(self,other,"DIA_Addon_Juan_Losung_13_04");	//But I'm MAKING it your problem. You want the delivery - fine, you can pay for it!
+	AI_Output(self,other,"DIA_Addon_Juan_Losung_13_05");	//Get the gold from Esteban or Raven or I don't know where. I don't care. Whoever wants these goods will pay for them!
 };
 
 
@@ -72,7 +72,7 @@ instance DIA_Addon_Juan_AufsMaul(C_Info)
 	nr = 2;
 	condition = DIA_Addon_Juan_AufsMaul_Condition;
 	information = DIA_Addon_Juan_AufsMaul_Info;
-	description = "Я пришел не от Эстебана!";
+	description = "I don't come from Esteban!";
 };
 
 
@@ -86,8 +86,8 @@ func int DIA_Addon_Juan_AufsMaul_Condition()
 
 func void DIA_Addon_Juan_AufsMaul_Info()
 {
-	AI_Output(other,self,"DIA_Addon_Juan_AufsMaul_15_00");	//Я пришел не от Эстебана!
-	AI_Output(self,other,"DIA_Addon_Juan_AufsMaul_13_01");	//Да? Ну тогда... э-э... Секундочку! Замри! У тебя на плече какая-то мошка.
+	AI_Output(other,self,"DIA_Addon_Juan_AufsMaul_15_00");	//I don't come from Esteban!
+	AI_Output(self,other,"DIA_Addon_Juan_AufsMaul_13_01");	//Oh? Well then... eh ... Just a moment! Hold still for a bit, you have a critter on your shoulder.
 	Info_ClearChoices(DIA_Addon_Juan_AufsMaul);
 	Info_AddChoice(DIA_Addon_Juan_AufsMaul,Dialog_Ende,DIA_Addon_Juan_AufsMaul_ENDAttack);
 };

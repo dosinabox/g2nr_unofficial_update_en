@@ -19,7 +19,7 @@ func void DIA_Sergio_EXIT_Info()
 {
 	if(self.aivar[AIV_PARTYMEMBER] == FALSE)
 	{
-		AI_Output(self,other,"DIA_Sergio_EXIT_04_00");	//Да осветит Иннос твой путь.
+		AI_Output(self,other,"DIA_Sergio_EXIT_04_00");	//May Innos illuminate your path.
 	};
 	AI_StopProcessInfos(self);
 };
@@ -45,7 +45,7 @@ func int DIA_Sergio_WELCOME_Condition()
 
 func void DIA_Sergio_WELCOME_Info()
 {
-	AI_Output(self,other,"DIA_Sergio_WELCOME_04_00");	//Да пребудет с тобой Иннос, чем я могу помочь тебе?
+	AI_Output(self,other,"DIA_Sergio_WELCOME_04_00");	//Innos be with you, what can I do for you?
 };
 
 
@@ -76,24 +76,24 @@ func int DIA_Sergio_Isgaroth_Condition()
 
 func void DIA_Sergio_Isgaroth_Info()
 {
-	AI_Output(self,other,"DIA_Sergio_Isgaroth_04_00");	//Ты молился за моих товарищей. Я благодарен тебе за это. Скажи мне, что я могу сделать для тебя.
+	AI_Output(self,other,"DIA_Sergio_Isgaroth_04_00");	//You have prayed for my brethren. I want to thank you for that. Tell me what I can do for you.
 	Info_ClearChoices(DIA_Sergio_Isgaroth);
-	Info_AddChoice(DIA_Sergio_Isgaroth,"Как насчет небольшого пожертвования?",DIA_Sergio_Isgaroth_Spende);
-	Info_AddChoice(DIA_Sergio_Isgaroth,"Ты не мог бы поделиться своим боевым опытом?",DIA_Sergio_Isgaroth_XP);
+	Info_AddChoice(DIA_Sergio_Isgaroth,"What about a little donation?",DIA_Sergio_Isgaroth_Spende);
+	Info_AddChoice(DIA_Sergio_Isgaroth,"Let me share your fighting experience.",DIA_Sergio_Isgaroth_XP);
 };
 
 func void DIA_Sergio_Isgaroth_Spende()
 {
-	AI_Output(other,self,"DIA_Sergio_Isgaroth_Spende_15_00");	//Как насчет небольшого пожертвования?
-	AI_Output(self,other,"DIA_Sergio_Isgaroth_Spende_04_01");	//Пусть это золото сослужит тебе добрую службу.
+	AI_Output(other,self,"DIA_Sergio_Isgaroth_Spende_15_00");	//What about a little donation?
+	AI_Output(self,other,"DIA_Sergio_Isgaroth_Spende_04_01");	//May this gold be of use to you.
 	B_GiveInvItems(self,other,ItMi_Gold,100);
 	Info_ClearChoices(DIA_Sergio_Isgaroth);
 };
 
 func void DIA_Sergio_Isgaroth_XP()
 {
-	AI_Output(other,self,"DIA_Sergio_Isgaroth_XP_15_00");	//Ты не мог бы поделиться своим боевым опытом?
-	AI_Output(self,other,"DIA_Sergio_Isgaroth_XP_04_01");	//Когда ты сражаешься, постарайся, чтобы никто не мог атаковать тебя сзади.
+	AI_Output(other,self,"DIA_Sergio_Isgaroth_XP_15_00");	//Let me share your fighting experience.
+	AI_Output(self,other,"DIA_Sergio_Isgaroth_XP_04_01");	//When you fight, always make sure that no one can attack you from behind.
 	B_RaiseTalentByPermBonus(other,NPC_TALENT_2H,2);
 	Info_ClearChoices(DIA_Sergio_Isgaroth);
 };
@@ -105,7 +105,7 @@ instance DIA_Sergio_Aufgabe(C_Info)
 	nr = 3;
 	condition = DIA_Sergio_Aufgabe_Condition;
 	information = DIA_Sergio_Aufgabe_Info;
-	description = "Мне нужен доступ в библиотеку.";
+	description = "I need access to the library.";
 };
 
 
@@ -119,11 +119,11 @@ func int DIA_Sergio_Aufgabe_Condition()
 
 func void DIA_Sergio_Aufgabe_Info()
 {
-	AI_Output(other,self,"DIA_Sergio_Aufgabe_15_00");	//Мне нужен доступ в библиотеку.
-	AI_Output(self,other,"DIA_Sergio_Aufgabe_04_01");	//Ну, я не могу обеспечить тебе доступ. Для этого ты должен сначала выполнить свои задания.
+	AI_Output(other,self,"DIA_Sergio_Aufgabe_15_00");	//I need access to the library.
+	AI_Output(self,other,"DIA_Sergio_Aufgabe_04_01");	//Well, I cannot grant you access. For that you must first fulfill your tasks.
 	if(!Npc_IsDead(Isgaroth))
 	{
-		AI_Output(self,other,"DIA_Sergio_Aufgabe_04_02");	//Но я могу помочь тебе. Иди к мастеру Исгароту и поговори с ним. Я слышал, ему нужна помощь и собирался сам помочь ему, но я поручаю эту задачу тебе.
+		AI_Output(self,other,"DIA_Sergio_Aufgabe_04_02");	//But I can help you. Go to Master Isgaroth and talk to him. I have heard that he needs help and would go to him - but I pass this task on to you.
 		MIS_IsgarothWolf = LOG_RUNNING;
 		Log_CreateTopic(TOPIC_IsgarothWolf,LOG_MISSION);
 		Log_SetTopicStatus(TOPIC_IsgarothWolf,LOG_RUNNING);
@@ -139,7 +139,7 @@ instance DIA_Sergio_WHAT(C_Info)
 	nr = 3;
 	condition = DIA_Sergio_WHAT_Condition;
 	information = DIA_Sergio_WHAT_Info;
-	description = "Что ты делаешь здесь?";
+	description = "What are you doing here?";
 };
 
 
@@ -156,11 +156,11 @@ func int DIA_Sergio_WHAT_Condition()
 
 func void DIA_Sergio_WHAT_Info()
 {
-	AI_Output(other,self,"DIA_Sergio_WHAT_15_00");	//Что ты делаешь здесь?
-	AI_Output(self,other,"DIA_Sergio_WHAT_04_01");	//Я молюсь Инносу, чтобы он укрепил мою руку и мою волю.
-	AI_Output(self,other,"DIA_Sergio_WHAT_04_02");	//Тогда я буду готов к любым опасностям и уничтожу всех его врагов с его именем на устах.
-	AI_Output(other,self,"DIA_Sergio_WHAT_15_03");	//Каких врагов?
-	AI_Output(self,other,"DIA_Sergio_WHAT_04_04");	//Всех тех, кто противится воле Инноса. Не важно, человек это или вызванное существо.
+	AI_Output(other,self,"DIA_Sergio_WHAT_15_00");	//What are you doing here?
+	AI_Output(self,other,"DIA_Sergio_WHAT_04_01");	//I am praying to Innos that he strengthen my arm and my will.
+	AI_Output(self,other,"DIA_Sergio_WHAT_04_02");	//Thus, I am armed against all dangers and shall destroy all his enemies in order to do him honor.
+	AI_Output(other,self,"DIA_Sergio_WHAT_15_03");	//What enemies?
+	AI_Output(self,other,"DIA_Sergio_WHAT_04_04");	//All those who oppose the will of Innos. Whether they be human born or summoned creature.
 };
 
 
@@ -170,7 +170,7 @@ instance DIA_Sergio_Babo(C_Info)
 	nr = 3;
 	condition = DIA_Sergio_Babo_Condition;
 	information = DIA_Sergio_Babo_Info;
-	description = "Не мог бы ты немного потренировать Бабо?";
+	description = "Can you go through a few exercises with Babo?";
 };
 
 
@@ -187,10 +187,10 @@ func int DIA_Sergio_Babo_Condition()
 
 func void DIA_Sergio_Babo_Info()
 {
-	AI_Output(other,self,"DIA_Sergio_Babo_15_00");	//Не мог бы ты немного потренировать Бабо?
-	AI_Output(self,other,"DIA_Sergio_Babo_04_01");	//А почему он не попросит сам?
-	AI_Output(other,self,"DIA_Sergio_Babo_15_02");	//Я думаю, он робеет.
-	AI_Output(self,other,"DIA_Sergio_Babo_04_03");	//Понимаю. Хорошо, если это так много значит для него, я буду тренировать его каждое утро в течение двух часов. Мы будем начинать в пять утра. Можешь передать ему это.
+	AI_Output(other,self,"DIA_Sergio_Babo_15_00");	//Can you go through a few exercises with Babo?
+	AI_Output(self,other,"DIA_Sergio_Babo_04_01");	//Why doesn't he ask me himself?
+	AI_Output(other,self,"DIA_Sergio_Babo_15_02");	//I think he's shy.
+	AI_Output(self,other,"DIA_Sergio_Babo_04_03");	//I see. Good, if it means so much to him, I shall train with him every morning for two hours. We begin at 5 o'clock. Tell him that.
 	Npc_ExchangeRoutine(self,"TRAIN");
 	B_LogEntry(TOPIC_BaboTrain,"Сержио согласился тренировать Бабо по два часа каждое утро.");
 };
@@ -202,7 +202,7 @@ instance DIA_Sergio_WHY(C_Info)
 	nr = 4;
 	condition = DIA_Sergio_WHY_Condition;
 	information = DIA_Sergio_WHY_Info;
-	description = "Почему ты не с другими паладинами?";
+	description = "Why aren't you with the other paladins?";
 };
 
 
@@ -219,9 +219,9 @@ func int DIA_Sergio_WHY_Condition()
 
 func void DIA_Sergio_WHY_Info()
 {
-	AI_Output(other,self,"DIA_Sergio_WHY_15_00");	//Почему ты не с другими паладинами?
-	AI_Output(self,other,"DIA_Sergio_WHY_04_01");	//Может показаться немного странным, что я здесь, однако не надо забывать, что мы, паладины, также служим магам, так как они проповедуют волю Инноса.
-	AI_Output(self,other,"DIA_Sergio_WHY_04_02");	//Мы, паладины - воины Инноса. Его воля - закон для нас. В настоящий момент я жду новых приказов от магов.
+	AI_Output(other,self,"DIA_Sergio_WHY_15_00");	//Why aren't you with the other paladins?
+	AI_Output(self,other,"DIA_Sergio_WHY_04_01");	//It may seem unusual that I am here, however we paladins also serve the magicians, for they preach the will of Innos.
+	AI_Output(self,other,"DIA_Sergio_WHY_04_02");	//We paladins are warriors in the name of Innos. His will is our law. At the moment, I am waiting for new orders from the magicians.
 };
 
 
@@ -232,7 +232,7 @@ instance DIA_Sergio_ORDERS(C_Info)
 	condition = DIA_Sergio_ORDERS_Condition;
 	information = DIA_Sergio_ORDERS_Info;
 	permanent = TRUE;
-	description = "Ты уже получил новые приказы?";
+	description = "And do you already have new orders?";
 };
 
 
@@ -256,8 +256,8 @@ func int DIA_Sergio_ORDERS_Condition()
 
 func void DIA_Sergio_ORDERS_Info()
 {
-	AI_Output(other,self,"DIA_Sergio_ORDERS_15_00");	//Ты уже получил новые приказы?
-	AI_Output(self,other,"DIA_Sergio_ORDERS_04_01");	//Пока нет, и у меня есть время найти силу в молитвах.
+	AI_Output(other,self,"DIA_Sergio_ORDERS_15_00");	//And do you already have new orders?
+	AI_Output(self,other,"DIA_Sergio_ORDERS_04_01");	//Until then I still have time to find strength in prayer.
 };
 
 
@@ -267,7 +267,7 @@ instance DIA_Sergio_Start(C_Info)
 	nr = 10;
 	condition = DIA_Sergio_Start_Condition;
 	information = DIA_Sergio_Start_Info;
-	description = "Ты должен сопровождать меня к Проходу.";
+	description = "You are to escort me to the pass.";
 };
 
 
@@ -281,8 +281,8 @@ func int DIA_Sergio_Start_Condition()
 
 func void DIA_Sergio_Start_Info()
 {
-	AI_Output(other,self,"DIA_Sergio_Start_15_00");	//Ты должен сопровождать меня к Проходу.
-	AI_Output(self,other,"DIA_Sergio_Start_04_01");	//Хорошо, я сделаю это. Я знаю дорогу, иди за мной.
+	AI_Output(other,self,"DIA_Sergio_Start_15_00");	//You are to escort me to the pass.
+	AI_Output(self,other,"DIA_Sergio_Start_04_01");	//Good, then I shall do that. I know the way, so follow me.
 	Sergio_GuideStatus = LOG_RUNNING;
 	self.aivar[AIV_PARTYMEMBER] = TRUE;
 	self.npcType = NPCTYPE_FRIEND;
@@ -298,7 +298,7 @@ instance DIA_Sergio_Guide(C_Info)
 	condition = DIA_Sergio_Guide_Condition;
 	information = DIA_Sergio_Guide_Info;
 	permanent = TRUE;
-	description = "Как дела?";
+	description = "What's up?";
 };
 
 
@@ -315,9 +315,9 @@ func int DIA_Sergio_Guide_Condition()
 
 func void DIA_Sergio_Guide_Info()
 {
-	AI_Output(other,self,"DIA_Sergio_Guide_15_00");	//Как дела?
-	AI_Output(self,other,"DIA_Sergio_Guide_04_01");	//Я должен сопроводить тебя к Проходу. Но самая опасная часть путешествия начинается там.
-	AI_Output(self,other,"DIA_Sergio_Guide_04_02");	//Но не будем терять времени.
+	AI_Output(other,self,"DIA_Sergio_Guide_15_00");	//How's it going?
+	AI_Output(self,other,"DIA_Sergio_Guide_04_01");	//I shall take you to the pass. But the dangerous part of the journey only begins there.
+	AI_Output(self,other,"DIA_Sergio_Guide_04_02");	//But let us waste no time. We need to be on our way.
 	AI_StopProcessInfos(self);
 };
 
@@ -345,9 +345,9 @@ func int DIA_Sergio_Ende_Condition()
 
 func void DIA_Sergio_Ende_Info()
 {
-	AI_Output(self,other,"DIA_Sergio_Ende_04_00");	//Мы пришли. Что бы ни ждало тебя в Долине Рудников, я надеюсь, что ты найдешь дорогу назад.
-	AI_Output(other,self,"DIA_Sergio_Ende_15_01");	//Не бойся - я вернусь.
-	AI_Output(self,other,"DIA_Sergio_Ende_04_02");	//Иди с Инносом. Да не оставит он тебя без защиты.
+	AI_Output(self,other,"DIA_Sergio_Ende_04_00");	//We are there. Whatever awaits you in the Valley of the Mines, I hope that you find your way back.
+	AI_Output(other,self,"DIA_Sergio_Ende_15_01");	//Don't fear - I shall return.
+	AI_Output(self,other,"DIA_Sergio_Ende_04_02");	//Go with Innos. May he always protect you.
 	AI_StopProcessInfos(self);
 	B_ResetSergio();
 };
@@ -386,11 +386,11 @@ func void DIA_Sergio_Perm_Info()
 {
 	if(other.guild == GIL_PAL)
 	{
-		AI_Output(self,other,"DIA_Sergio_Perm_04_00");	//Хвала Инносу, брат. Если ты пришел узнать что-нибудь об Освящении Меча, поговори с Мардуком.
+		AI_Output(self,other,"DIA_Sergio_Perm_04_00");	//For Innos, Brother. If you have come to learn something about the Consecration of the Sword, then ask Marduk.
 	}
 	else
 	{
-		AI_Output(self,other,"DIA_Sergio_Perm_04_01");	//Я слышал о тебе. Ты парень с фермы, который был в Долине Рудников. Мое почтение.
+		AI_Output(self,other,"DIA_Sergio_Perm_04_01");	//I have heard of you. You are the fellow from the farms who was in the Valley of Mines. My respects.
 	};
 	AI_StopProcessInfos(self);
 };

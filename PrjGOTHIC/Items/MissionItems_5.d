@@ -4,7 +4,7 @@ const int AM_AmulettOfDeathProt = 30;
 
 instance ItWr_XardasLetterToOpenBook_MIS(C_Item)
 {
-	name = "Письмо Ксардаса";
+	name = "Xardas' Letter";
 	mainflag = ITEM_KAT_DOCS;
 	flags = ITEM_MISSION;
 	value = 0;
@@ -244,7 +244,7 @@ func void UseItWr_UseLampIdiot_MIS()
 
 instance ItWr_Seamap_Irdorath(C_Item)
 {
-	name = "Морская карта острова Ирдорат";
+	name = "Sea Chart to Isle of Irdorath";
 	mainflag = ITEM_KAT_DOCS;
 	flags = ITEM_MISSION;
 	value = 50;
@@ -341,7 +341,7 @@ instance ItKe_OC_MainGate_MIS(C_Item)
 	visual = "ItKe_Key_01.3ds";
 	material = MAT_METAL;
 	description = name;
-	text[0] = "Ключ от башни главных ворот.";
+	text[0] = "Main Gate Guard's Tower Key.";
 	inv_rotz = -45;
 	inv_rotx = -25;
 	inv_roty = 0;
@@ -357,7 +357,7 @@ instance ItKe_Ship_Levelchange_MIS(C_Item)
 	visual = "ItKe_Key_03.3ds";
 	material = MAT_METAL;
 	description = name;
-	text[0] = "Ключ от капитанской каюты.";
+	text[0] = "Key to Captain's Quarters.";
 	inv_rotz = -45;
 	inv_rotx = -25;
 	inv_roty = 0;
@@ -492,7 +492,7 @@ instance ItPo_HealRandolph_MIS(C_Item)
 	scemeName = "POTIONFAST";
 	wear = WEAR_EFFECT;
 	effect = "SPELLFX_ITEMGLIMMER";
-	description = "Лекарство от похмелья";
+	description = "Healing of Addiction";
 	text[1] = NAME_Bonus_HP;
 	count[1] = HP_Essenz;
 	text[5] = NAME_Value;

@@ -16,7 +16,7 @@ instance DIA_Gaertner_Job(C_Info)
 	nr = 5;
 	condition = DIA_Gaertner_Job_Condition;
 	information = DIA_Gaertner_Job_Info;
-	description = "Что ты делаешь здесь?";
+	description = "What are you doing here?";
 };
 
 
@@ -27,13 +27,13 @@ func int DIA_Gaertner_Job_Condition()
 
 func void DIA_Gaertner_Job_Info()
 {
-	AI_Output(other,self,"DIA_Gaertner_Job_15_00");	//Что ты делаешь здесь?
-	AI_Output(self,other,"DIA_Gaertner_Job_09_01");	//А ты как думаешь? Я садовник и ухаживаю за этим садом.
-	AI_Output(other,self,"DIA_Gaertner_Job_15_02");	//Ты, похоже, вполне доволен жизнью?
-	AI_Output(self,other,"DIA_Gaertner_Job_09_03");	//Да, и хотелось бы, чтобы все так и оставалось подольше.
-	AI_Output(self,other,"DIA_Gaertner_Job_09_04");	//Когда-то меня даже хотели отправить в колонию за то, что я прикончил одного парня.
-	AI_Output(self,other,"DIA_Gaertner_Job_09_05");	//Но Лариусу, губернатору, нужен был садовник, и меня оставили здесь.
-	AI_Output(self,other,"DIA_Gaertner_Job_09_06");	//Со временем этот сад стал моим домом. И я вполне доволен этим.
+	AI_Output(other,self,"DIA_Gaertner_Job_15_00");	//What are you doing here?
+	AI_Output(self,other,"DIA_Gaertner_Job_09_01");	//What do you think, hm? I'm a gardener, I take care of the garden.
+	AI_Output(other,self,"DIA_Gaertner_Job_15_02");	//You're pretty much by yourself here, aren't you?
+	AI_Output(self,other,"DIA_Gaertner_Job_09_03");	//Yes, and it should stay that way. I'm glad that I have some peace here.
+	AI_Output(self,other,"DIA_Gaertner_Job_09_04");	//Once, they wanted to send me to the penal colony because I did some guy in.
+	AI_Output(self,other,"DIA_Gaertner_Job_09_05");	//But Larius the governor needed another gardener, and so I could stay here.
+	AI_Output(self,other,"DIA_Gaertner_Job_09_06");	//Over time, this garden has become my home. And I'm content with that.
 	Player_KnowsLariusAsGovernor = TRUE;
 };
 
@@ -44,7 +44,7 @@ instance DIA_Gaertner_Plants(C_Info)
 	nr = 5;
 	condition = DIA_Gaertner_Plants_Condition;
 	information = DIA_Gaertner_Plants_Info;
-	description = "Ты выращиваешь какие-нибудь травы?";
+	description = "Are you growing herbs as well?";
 };
 
 
@@ -58,11 +58,11 @@ func int DIA_Gaertner_Plants_Condition()
 
 func void DIA_Gaertner_Plants_Info()
 {
-	AI_Output(other,self,"DIA_Gaertner_Plants_15_00");	//Ты выращиваешь какие-нибудь травы?
-	AI_Output(self,other,"DIA_Gaertner_Plants_09_01");	//Да, немного. Я выращиваю огненную траву и огненную крапиву. Также я пытался сажать болотную траву, но она не приживается здесь.
-	AI_Output(self,other,"DIA_Gaertner_Plants_09_02");	//Я только что собрал выращенное. Так что, если хочешь что-то купить...
+	AI_Output(other,self,"DIA_Gaertner_Plants_15_00");	//Are you growing herbs as well?
+	AI_Output(self,other,"DIA_Gaertner_Plants_09_01");	//A few. I'm growing fireweed and fire nettles. I also tried swampweed, but that doesn't really thrive here.
+	AI_Output(self,other,"DIA_Gaertner_Plants_09_02");	//Well, I just harvested. So, if you want to buy something...
 	Log_CreateTopic(TOPIC_CityTrader,LOG_NOTE);
-	B_LogEntry(TOPIC_CityTrader,"Садовник губернатора может продать мне кое-какие растения.");
+	B_LogEntry(TOPIC_CityTrader,"The governor's gardener can sell me plants.");
 };
 
 
@@ -88,7 +88,7 @@ func int DIA_Gaertner_Trade_Condition()
 
 func void DIA_Gaertner_Trade_Info()
 {
-	AI_Output(other,self,"DIA_Gaertner_Trade_15_00");	//Покажи мне свои товары.
+	AI_Output(other,self,"DIA_Gaertner_Trade_15_00");	//Show me your wares.
 	B_GiveTradeInv(self);
 	Trade_IsActive = TRUE;
 };
@@ -100,7 +100,7 @@ instance DIA_Gaertner_Krautabak(C_Info)
 	nr = 6;
 	condition = DIA_Gaertner_Krautabak_Condition;
 	information = DIA_Gaertner_Krautabak_Info;
-	description = "У меня есть травяной табак. Хочешь затянуться?";
+	description = "I've got some weed tobacco here.";
 };
 
 
@@ -117,8 +117,8 @@ func int DIA_Gaertner_Krautabak_Condition()
 
 func void DIA_Gaertner_Krautabak_Info()
 {
-	AI_Output(other,self,"DIA_Gaertner_Krautabak_15_00");	//У меня есть травяной табак. Хочешь затянуться?
-	AI_Output(self,other,"DIA_Gaertner_Krautabak_09_01");	//Хм, даже не знаю... А, ладно, давай. Покурю немного.
+	AI_Output(other,self,"DIA_Gaertner_Krautabak_15_00");	//I've got some weed tobacco here. Want a smoke?
+	AI_Output(self,other,"DIA_Gaertner_Krautabak_09_01");	//I don't know it - but sure, give it here. I'll roll myself a smoke.
 	B_GiveInvItems(other,self,ItMi_SumpfTabak,1);
 	if(C_BodyStateContains(self,BS_SIT))
 	{
@@ -129,9 +129,9 @@ func void DIA_Gaertner_Krautabak_Info()
 	CreateInvItem(self,ItMi_Joint);
 	B_UseItem(self,ItMi_Joint);
 	AI_PlayAni(self,"T_MAGRUN_2_HEASHOOT");
-	AI_Output(self,other,"DIA_Gaertner_Krautabak_09_02");	//Ах-х... кхи-кха-кхо-кха-кх...
+	AI_Output(self,other,"DIA_Gaertner_Krautabak_09_02");	//Ack...ackack....
 	AI_PlayAni(self,"T_HEASHOOT_2_STAND");
-	AI_Output(self,other,"DIA_Gaertner_Krautabak_09_03");	//Ядреная штука. Что-то мне расхотелось курить это.
+	AI_Output(self,other,"DIA_Gaertner_Krautabak_09_03");	//Harsh stuff. I think I'd better not smoke any more of it.
 	B_GivePlayerXP(XP_Ambient);
 };
 
@@ -157,9 +157,9 @@ func int DIA_Gaertner_Sign_Condition()
 func void DIA_Gaertner_Sign_Info()
 {
 	AI_PlayAni(other,"T_YES");
-	AI_Output(self,other,"DIA_Gaertner_Sign_09_00");	//Теперь ты один из нас. И я могу подкинуть тебе кое-какую информацию.
-	AI_Output(self,other,"DIA_Gaertner_Sign_09_01");	//В некоторых домах здесь есть секретные панели, которые открываются скрытыми выключателями.
-	AI_Output(self,other,"DIA_Gaertner_Sign_09_02");	//Люди хранят там самые ценные свои вещи.
+	AI_Output(self,other,"DIA_Gaertner_Sign_09_00");	//So you're one of us. Then I've got some useful information for you.
+	AI_Output(self,other,"DIA_Gaertner_Sign_09_01");	//Some of the houses up here have secret panels that can only be opened by hidden switches.
+	AI_Output(self,other,"DIA_Gaertner_Sign_09_02");	//People guard their valuables behind them.
 	self.aivar[AIV_IGNORE_Theft] = TRUE;
 };
 
@@ -170,7 +170,7 @@ instance DIA_Gaertner_FreeLockpicks(C_Info)
 	nr = 8;
 	condition = DIA_Gaertner_FreeLockpicks_Condition;
 	information = DIA_Gaertner_FreeLockpicks_Info;
-	description = "У меня больше нет отмычек...";
+	description = "No more lock picks...";
 };
 
 

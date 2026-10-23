@@ -51,7 +51,7 @@ instance DIA_Biff_NW_QUIT(C_Info)
 	nr = 6;
 	condition = DIA_Biff_NW_QUIT_Condition;
 	information = DIA_Biff_NW_QUIT_Info;
-	description = "Боюсь, дальше наши пути расходятся.";
+	description = "We must part ways now, I'm afraid.";
 };
 
 

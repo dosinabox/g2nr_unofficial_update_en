@@ -35,48 +35,48 @@ func void DIA_Lester_Hello_Info()
 		AI_Standup(self);
 		B_TurnToNpc(self,other);
 	};
-	AI_Output(self,other,"DIA_Lester_Hello_13_00");	//Это ТЫ? Точно! Ох, как я рад видеть тебя!
+	AI_Output(self,other,"DIA_Lester_Hello_13_00");	//Is that YOU? - Really! Man, am I glad to see you!
 	Info_ClearChoices(DIA_Lester_Hello);
-	Info_AddChoice(DIA_Lester_Hello,"Я что, знаю тебя?",DIA_Lester_Hello_YouKnowMe);
-	Info_AddChoice(DIA_Lester_Hello,"Лестер! Как ты оказался здесь?",DIA_Lester_Hello_Lester);
+	Info_AddChoice(DIA_Lester_Hello,"Am I supposed to know you?",DIA_Lester_Hello_YouKnowMe);
+	Info_AddChoice(DIA_Lester_Hello,"Lester! How did you get here?",DIA_Lester_Hello_Lester);
 };
 
 func void DIA_Lester_Hello_Lester()
 {
 	Info_ClearChoices(DIA_Lester_Hello);
-	AI_Output(other,self,"DIA_Lester_Hello_Lester_15_00");	//Лестер! Как ты оказался здесь?
-	AI_Output(self,other,"DIA_Lester_Hello_Lester_13_01");	//Это был безумный побег. После того, как Барьер рухнул, я бродил там некоторое время в полном смятении.
-	AI_Output(self,other,"DIA_Lester_Hello_Lester_13_02");	//Потом я потратил несколько дней, пробираясь через все эти леса, пока, наконец, не оказался в этой долине.
-	AI_Output(self,other,"DIA_Lester_Hello_Lester_13_03");	//Диего, Милтен и Горн все еще в Долине Рудников. По крайней мере, я так думаю.
+	AI_Output(other,self,"DIA_Lester_Hello_Lester_15_00");	//Lester! How did you get here?
+	AI_Output(self,other,"DIA_Lester_Hello_Lester_13_01");	//That was a crazy escape. After the barrier exploded, I wandered around the area for a while in total confusion.
+	AI_Output(self,other,"DIA_Lester_Hello_Lester_13_02");	//Then I spent days fighting my way through these woods until I finally found this valley here.
+	AI_Output(self,other,"DIA_Lester_Hello_Lester_13_03");	//Diego, Milten and Gorn are still in the Valley of Mines. At least, I think so.
 };
 
 func void DIA_Lester_Hello_YouKnowMe()
 {
 	Info_ClearChoices(DIA_Lester_Hello);
-	AI_Output(other,self,"DIA_Lester_Hello_YouKnowMe_15_00");	//Я что, знаю тебя?
-	AI_Output(self,other,"DIA_Lester_Hello_YouKnowMe_13_01");	//Эй? У тебя все дома? Я рисковал своей шеей, чтобы ты мог заполучить этот чертов камень.
-	AI_Output(self,other,"DIA_Lester_Hello_YouKnowMe_13_02");	//За тобой должок... Ну, уж это-то ты должен помнить.
-	AI_Output(self,other,"DIA_Lester_Hello_YouKnowMe_13_03");	//А ты помнишь Диего, Милтена и Горна?
-	Info_AddChoice(DIA_Lester_Hello,"Диего, Милтен и КТО?",DIA_Lester_Hello_WhoFourFriends);
-	Info_AddChoice(DIA_Lester_Hello,"Конечно. Как они?",DIA_Lester_Hello_KnowFourFriends);
+	AI_Output(other,self,"DIA_Lester_Hello_YouKnowMe_15_00");	//Am I supposed to know you?
+	AI_Output(self,other,"DIA_Lester_Hello_YouKnowMe_13_01");	//Hello? Anyone home? I risked my neck so you could get that weird stone.
+	AI_Output(self,other,"DIA_Lester_Hello_YouKnowMe_13_02");	//You owe me something ... This time you should remember THAT.
+	AI_Output(self,other,"DIA_Lester_Hello_YouKnowMe_13_03");	//You still remember Diego, Milten and Gorn?
+	Info_AddChoice(DIA_Lester_Hello,"Diego, Milten and WHO?",DIA_Lester_Hello_WhoFourFriends);
+	Info_AddChoice(DIA_Lester_Hello,"Sure. What about them?",DIA_Lester_Hello_KnowFourFriends);
 };
 
 func void DIA_Lester_Hello_KnowFourFriends()
 {
 	Info_ClearChoices(DIA_Lester_Hello);
-	AI_Output(other,self,"DIA_Lester_Hello_KnowFourFriends_15_00");	//Конечно. Как они?
-	AI_Output(self,other,"DIA_Lester_Hello_KnowFourFriends_13_01");	//Насколько я знаю, они выжили при разрушении Барьера.
-	AI_Output(self,other,"DIA_Lester_Hello_KnowFourFriends_13_02");	//Но я понятия не имею, где они сейчас - эта троица, вероятно, все еще ошивается в Долине Рудников.
-	AI_Output(self,other,"DIA_Lester_Hello_KnowFourFriends_13_03");	//Если ты наткнешься на них, дай мне знать.
+	AI_Output(other,self,"DIA_Lester_Hello_KnowFourFriends_15_00");	//Sure. What about them?
+	AI_Output(self,other,"DIA_Lester_Hello_KnowFourFriends_13_01");	//As far as I know, they should have survived the destruction of the barrier.
+	AI_Output(self,other,"DIA_Lester_Hello_KnowFourFriends_13_02");	//I have no idea where they are now - those three are probably still hanging around in the Valley of Mines.
+	AI_Output(self,other,"DIA_Lester_Hello_KnowFourFriends_13_03");	//If you run into them, let me know.
 };
 
 func void DIA_Lester_Hello_WhoFourFriends()
 {
 	Info_ClearChoices(DIA_Lester_Hello);
-	AI_Output(other,self,"DIA_Lester_Hello_WhoFourFriends_15_00");	//Диего, Милтен и КТО?
-	AI_Output(self,other,"DIA_Lester_Hello_WhoFourFriends_13_01");	//Только не говори мне, что ты ничего этого не помнишь. Фокусирующие камни - тролль - огромная куча руды, принадлежащая магам Воды?
-	AI_Output(other,self,"DIA_Lester_Hello_WhoFourFriends_15_02");	//Я не знаю...
-	AI_Output(self,other,"DIA_Lester_Hello_WhoFourFriends_13_03");	//Память к тебе еще вернется. Мне тоже понадобилось некоторое время, чтобы привести свою голову в порядок.
+	AI_Output(other,self,"DIA_Lester_Hello_WhoFourFriends_15_00");	//Diego, Milten and WHO?
+	AI_Output(self,other,"DIA_Lester_Hello_WhoFourFriends_13_01");	//Don't tell me you can't remember any of that. The focus stones - the troll - the water mages' enormous pile of ore?
+	AI_Output(other,self,"DIA_Lester_Hello_WhoFourFriends_15_02");	//I'm not so sure ...
+	AI_Output(self,other,"DIA_Lester_Hello_WhoFourFriends_13_03");	//That'll come back. It took me a while to get my head straight, too.
 };
 
 
@@ -86,7 +86,7 @@ instance DIA_Lester_WhatHappened(C_Info)
 	nr = 1;
 	condition = DIA_Lester_WhatHappened_Condition;
 	information = DIA_Lester_WhatHappened_Info;
-	description = "Что произошло?";
+	description = "What happened?";
 };
 
 
@@ -100,15 +100,15 @@ func int DIA_Lester_WhatHappened_Condition()
 
 func void DIA_Lester_WhatHappened_Info()
 {
-	AI_Output(other,self,"DIA_Lester_WhatHappened_15_00");	//Что произошло?
-	AI_Output(self,other,"DIA_Lester_WhatHappened_13_01");	//После того, как Спящий был повержен, все Братство как будто сошло с ума.
-	AI_Output(self,other,"DIA_Lester_WhatHappened_13_02");	//Без своего хозяина они стали напоминать пустые оболочки.
-	AI_Output(other,self,"DIA_Lester_WhatHappened_15_03");	//А ты? Что насчет тебя?
-	AI_Output(self,other,"DIA_Lester_WhatHappened_13_04");	//Со мной тоже не все было ладно. У меня были кошмары, и даже галлюцинации. Но когда в моей голове более-менее прояснилось, я побежал оттуда.
-	AI_Output(self,other,"DIA_Lester_WhatHappened_13_05");	//Как-то мне показалось, что я видел, как огромная черная тень налетела на группу беглецов и сожгла их в пепел, накрыв гигантским облаком огня.
-	AI_Output(self,other,"DIA_Lester_WhatHappened_13_06");	//Тогда я даже подумал, что это прилетел дракон, чтобы убить меня.
-	AI_Output(other,self,"DIA_Lester_WhatHappened_15_07");	//Ты видел что-нибудь еще?
-	AI_Output(self,other,"DIA_Lester_WhatHappened_13_08");	//Нет - я вскочил и побежал!
+	AI_Output(other,self,"DIA_Lester_WhatHappened_15_00");	//What happened?
+	AI_Output(self,other,"DIA_Lester_WhatHappened_13_01");	//After the Sleeper was defeated, the entire Brotherhood lost their minds.
+	AI_Output(self,other,"DIA_Lester_WhatHappened_13_02");	//Without their master, they were all just empty husks.
+	AI_Output(other,self,"DIA_Lester_WhatHappened_15_03");	//And you? What about you?
+	AI_Output(self,other,"DIA_Lester_WhatHappened_13_04");	//It was the same for me. I had nightmares and even hallucinations. But once my head was more or less clear again, I ran for it.
+	AI_Output(self,other,"DIA_Lester_WhatHappened_13_05");	//Once I thought I saw a huge black shadow pounce on a group of fugitives and burn them all up in a giant cloud of fire.
+	AI_Output(self,other,"DIA_Lester_WhatHappened_13_06");	//At that moment, I really thought a dragon had come to kill me.
+	AI_Output(other,self,"DIA_Lester_WhatHappened_15_07");	//Did you see anything else?
+	AI_Output(self,other,"DIA_Lester_WhatHappened_13_08");	//No - I took to my heels and ran!
 };
 
 
@@ -118,7 +118,7 @@ instance DIA_Lester_MineColony(C_Info)
 	nr = 2;
 	condition = DIA_Lester_MineColony_Condition;
 	information = DIA_Lester_MineColony_Info;
-	description = "Сколько ты уже скрываешься в этой долине?";
+	description = "How long have you been hiding out in this valley?";
 };
 
 
@@ -132,13 +132,13 @@ func int DIA_Lester_MineColony_Condition()
 
 func void DIA_Lester_MineColony_Info()
 {
-	AI_Output(other,self,"DIA_Lester_ReturnToColony_15_00");	//Сколько ты уже скрываешься в этой долине?
-	AI_Output(self,other,"DIA_Lester_ReturnToColony_13_01");	//Точно не знаю. Может, неделю. Но есть еще кое-что:
-	AI_Output(self,other,"DIA_Lester_ReturnToColony_13_02");	//Когда я пришел сюда вечером, я взглянул на эту гору - там стояло всего несколько деревьев.
-	AI_Output(self,other,"DIA_Lester_ReturnToColony_13_03");	//А когда я посмотрел туда же на следующее утро, там уже стояла эта башня. Я готов поклясться, что раньше ее там не было. И с тех пор я не покидал эту долину.
-	AI_Output(other,self,"DIA_Lester_ReturnToColony_15_04");	//Ты имеешь в виду башню Ксардаса? Я знал, что он на многое способен, но создать башню вот так запросто...
-	AI_Output(self,other,"DIA_Lester_ReturnToColony_13_05");	//Ксардас, некромант? Он живет в этой башне? Мне это не нравится...
-	AI_Output(other,self,"DIA_Lester_ReturnToColony_15_06");	//Не волнуйся, это он спас меня из храма Спящего. Он на нашей стороне.
+	AI_Output(other,self,"DIA_Lester_ReturnToColony_15_00");	//How long have you been hiding out in this valley?
+	AI_Output(self,other,"DIA_Lester_ReturnToColony_13_01");	//I don't know exactly. A week, maybe. But there's one more thing:
+	AI_Output(self,other,"DIA_Lester_ReturnToColony_13_02");	//When I came here in the evening, I took a look up on the mountain - there were only a few trees there.
+	AI_Output(self,other,"DIA_Lester_ReturnToColony_13_03");	//And when I looked the next morning, that tower was there. I could have sworn it wasn't there before. Since then I haven't left the valley.
+	AI_Output(other,self,"DIA_Lester_ReturnToColony_15_04");	//You mean Xardas' tower? I knew he was powerful, but creating a tower just like that ...
+	AI_Output(self,other,"DIA_Lester_ReturnToColony_13_05");	//Xardas the necromancer? He lives in that tower? I don't know if I like that ...
+	AI_Output(other,self,"DIA_Lester_ReturnToColony_15_06");	//Don't worry, he's the one who rescued me from the Sleeper's temple. He's on our side.
 };
 
 
@@ -148,7 +148,7 @@ instance DIA_Lester_SEND_XARDAS(C_Info)
 	nr = 4;
 	condition = DIA_Lester_SEND_XARDAS_Condition;
 	information = DIA_Lester_SEND_XARDAS_Info;
-	description = "Ты должен рассказать Ксардасу об этой тени. Это может быть важно.";
+	description = "You need to tell Xardas about the shadow...";
 };
 
 
@@ -162,17 +162,17 @@ func int DIA_Lester_SEND_XARDAS_Condition()
 
 func void DIA_Lester_SEND_XARDAS_Info()
 {
-	AI_Output(other,self,"DIA_Lester_SEND_XARDAS_15_00");	//Ты должен рассказать Ксардасу об этой тени. Это может быть важно.
-	AI_Output(self,other,"DIA_Lester_SEND_XARDAS_13_01");	//Ты не думаешь, что мне показалось? Ты хочешь сказать, что это действительно был...
-	AI_Output(other,self,"DIA_Lester_SEND_XARDAS_15_02");	//... дракон. Да.
-	AI_Output(self,other,"DIA_Lester_SEND_XARDAS_13_03");	//Ты опять лезешь в самое пекло. Я прав?
-	AI_Output(other,self,"DIA_Lester_SEND_XARDAS_15_04");	//Ну, не сказал бы, что в самое... пока...
+	AI_Output(other,self,"DIA_Lester_SEND_XARDAS_15_00");	//You need to tell Xardas about the shadow, it could be important.
+	AI_Output(self,other,"DIA_Lester_SEND_XARDAS_13_01");	//You don't think it was my imagination? You mean there was really a...
+	AI_Output(other,self,"DIA_Lester_SEND_XARDAS_15_02");	//...dragon. Yes.
+	AI_Output(self,other,"DIA_Lester_SEND_XARDAS_13_03");	//You're getting into the thick of it again, am I right?
+	AI_Output(other,self,"DIA_Lester_SEND_XARDAS_15_04");	//I shouldn't say in the thick of it... not yet.
 	if(Kapitel == 1)
 	{
-		AI_Output(self,other,"DIA_Lester_SEND_XARDAS_13_05");	//(вздыхает) Хорошо, если это так важно, то я зайду к нему - но не сейчас.
-		AI_Output(self,other,"DIA_Lester_SEND_XARDAS_13_06");	//Сейчас я собираюсь отдохнуть. Я все еще измотан после этого бегства из колонии.
+		AI_Output(self,other,"DIA_Lester_SEND_XARDAS_13_05");	//(sighs) Well good, if it's so important, then I'll go see him - but not now.
+		AI_Output(self,other,"DIA_Lester_SEND_XARDAS_13_06");	//For the moment, I'm going to rest. I'm still exhausted after the escape from the penal colony.
 	};
-	AI_Output(self,other,"DIA_Lester_SEND_XARDAS_13_07");	//Мне кажется, у тебя большие планы. Увидимся позже у Ксардаса.
+	AI_Output(self,other,"DIA_Lester_SEND_XARDAS_13_07");	//I think you've got big plans. I'll see you later at Xardas'.
 	Lester_SentToXardas = TRUE;
 	AI_StopProcessInfos(self);
 	if(Kapitel == 2)
@@ -189,7 +189,7 @@ instance DIA_Addon_Lester_STADT(C_Info)
 	nr = 1;
 	condition = DIA_Addon_Lester_STADT_Condition;
 	information = DIA_Addon_Lester_STADT_Info;
-	description = "Я направляюсь в Хоринис. Что ты знаешь об этом городе?";
+	description = "I'm headed for KHORINIS! What do you know about the city?";
 };
 
 
@@ -203,11 +203,11 @@ func int DIA_Addon_Lester_STADT_Condition()
 
 func void DIA_Addon_Lester_STADT_Info()
 {
-	AI_Output(other,self,"DIA_Addon_Lester_STADT_15_00");	//Я направляюсь в Хоринис. Что ты знаешь об этом городе?
-	AI_Output(self,other,"DIA_Addon_Lester_STADT_13_01");	//Хоринис? Ну, это довольно большой морской порт.
-	AI_Output(self,other,"DIA_Addon_Lester_STADT_13_02");	//А почему ты спрашиваешь?
-	AI_Output(other,self,"DIA_Addon_Lester_STADT_15_03");	//Я должен поговорить с паладинами, которые обосновались в городе.
-	AI_Output(self,other,"DIA_Addon_Lester_STADT_13_04");	//(смеется) Неужели? Ха, да тебя не пустят даже в сам город, не то, что к паладинам.
+	AI_Output(other,self,"DIA_Addon_Lester_STADT_15_00");	//I'm on my way to Khorinis! What do you know about the town?
+	AI_Output(self,other,"DIA_Addon_Lester_STADT_13_01");	//Khorinis? Well, it's a seaport, nothing special.
+	AI_Output(self,other,"DIA_Addon_Lester_STADT_13_02");	//Why do you ask?
+	AI_Output(other,self,"DIA_Addon_Lester_STADT_15_03");	//I must go and see the paladins who are said to be in town.
+	AI_Output(self,other,"DIA_Addon_Lester_STADT_13_04");	//(laughs) Really? Hah. They won't even let you into the town, and certainly not to where the paladins are.
 };
 
 
@@ -217,7 +217,7 @@ instance DIA_Addon_Lester_Vorschlag(C_Info)
 	nr = 1;
 	condition = DIA_Addon_Lester_Vorschlag_Condition;
 	information = DIA_Addon_Lester_Vorschlag_Info;
-	description = "Может быть, ты знаешь способ, который поможет мне попасть в Хоринис?";
+	description = "Do you have any suggestions how I could get into town?";
 };
 
 
@@ -231,17 +231,17 @@ func int DIA_Addon_Lester_Vorschlag_Condition()
 
 func void DIA_Addon_Lester_Vorschlag_Info()
 {
-	AI_Output(other,self,"DIA_Addon_Lester_Vorschlag_15_00");	//Может быть, ты знаешь способ, который поможет мне попасть в Хоринис?
-	AI_Output(self,other,"DIA_Addon_Lester_Vorschlag_13_01");	//Знаю. Некоторое время назад я работал на старого алхимика по имени Константино.
-	AI_Output(self,other,"DIA_Addon_Lester_Vorschlag_13_02");	//Он - довольно влиятельное лицо в городе. Ему удалось добиться того, чтобы стражники пропускали в город каждого, кто приносит ему редкие травы.
-	AI_Output(self,other,"DIA_Addon_Lester_Vorschlag_13_03");	//Так что на самом деле все довольно просто. Тебе нужно собрать большую охапку растущих здесь повсюду растений, а затем сказать стражникам, что ты несешь их Константино.
-	AI_Output(self,other,"DIA_Addon_Lester_Vorschlag_13_04");	//Но ты не должен собирать разные травы. Стражники не слишком сообразительны и в алхимии не разбираются.
-	AI_Output(self,other,"DIA_Addon_Lester_Vorschlag_13_05");	//Чтобы они тебя пропустили, твоя охапка трав должна им понравиться.
-	AI_Output(self,other,"DIA_Addon_Lester_Vorschlag_13_06");	//Думаю, десяти одинаковых растений будет достаточно.
-	AI_Output(other,self,"DIA_Addon_Lester_Vorschlag_15_07");	//Спасибо за совет.
+	AI_Output(other,self,"DIA_Addon_Lester_Vorschlag_15_00");	//Do you have any suggestions how I could get into town?
+	AI_Output(self,other,"DIA_Addon_Lester_Vorschlag_13_01");	//I certainly do. I worked for an old alchemist named Constantino some time ago.
+	AI_Output(self,other,"DIA_Addon_Lester_Vorschlag_13_02");	//He has great influence in the city, and he's instructed the guards at the gate to let anyone through who can sell him rare herbs.
+	AI_Output(self,other,"DIA_Addon_Lester_Vorschlag_13_03");	//So it's quite easy, really. You collect a large bunch of the plants that grow here all over the place, and then you pretend you're working for Constantino, and in you go.
+	AI_Output(self,other,"DIA_Addon_Lester_Vorschlag_13_04");	//But don't collect just a mix of this and that. The guards aren't all that bright, and they know nothing about alchemy.
+	AI_Output(self,other,"DIA_Addon_Lester_Vorschlag_13_05");	//The bundle needs to look good to them if you want to get through.
+	AI_Output(self,other,"DIA_Addon_Lester_Vorschlag_13_06");	//I think that 10 specimens of the same kind of plant should do the trick.
+	AI_Output(other,self,"DIA_Addon_Lester_Vorschlag_15_07");	//Thanks for the hint.
 	Log_CreateTopic(TOPIC_Addon_PickForConstantino,LOG_MISSION);
 	Log_SetTopicStatus(TOPIC_Addon_PickForConstantino,LOG_RUNNING);
-	B_LogEntry(TOPIC_Addon_PickForConstantino,"Лестер говорит, что я могу пройти мимо городской стражи, если у меня будет 10 растений одного вида, и если я скажу им, что они предназначены для алхимика Константино.");
+	B_LogEntry(TOPIC_Addon_PickForConstantino,"Lester says that I can get past the city guards carrying 10 plants of the same kind, as long as I tell them that they are for the old alchemist Constantino.");
 	MIS_Addon_Lester_PickForConstantino = LOG_RUNNING;
 };
 
@@ -252,7 +252,7 @@ instance DIA_Addon_Lester_PASSAGEPLANTSSUCCESS(C_Info)
 	nr = 5;
 	condition = DIA_Addon_Lester_PASSAGEPLANTSSUCCESS_Condition;
 	information = DIA_Addon_Lester_PASSAGEPLANTSSUCCESS_Info;
-	description = "Все сработало замечательно.";
+	description = "The thing with the plants for Constantino worked like a charm.";
 };
 
 
@@ -266,8 +266,8 @@ func int DIA_Addon_Lester_PASSAGEPLANTSSUCCESS_Condition()
 
 func void DIA_Addon_Lester_PASSAGEPLANTSSUCCESS_Info()
 {
-	AI_Output(other,self,"DIA_Addon_Lester_PASSAGEPLANTSSUCCESS_15_00");	//Все сработало замечательно. Когда я сказал, что принес травы для Константино, стражники сразу же пропустили меня.
-	AI_Output(self,other,"DIA_Addon_Lester_PASSAGEPLANTSSUCCESS_13_01");	//Как я и говорил. Я плохого не посоветую, друг мой.
+	AI_Output(other,self,"DIA_Addon_Lester_PASSAGEPLANTSSUCCESS_15_00");	//The thing with the plants for Constantino worked like a charm. It got me past the city guards.
+	AI_Output(self,other,"DIA_Addon_Lester_PASSAGEPLANTSSUCCESS_13_01");	//Just like I said. You should listen to me once in a while, my friend.
 	B_GivePlayerXP(XP_Ambient);
 };
 
@@ -279,7 +279,7 @@ instance DIA_Lester_Perm(C_Info)
 	condition = DIA_Lester_Perm_Condition;
 	information = DIA_Lester_Perm_Info;
 	permanent = TRUE;
-	description = "Что ты знаешь об этой местности?";
+	description = "What do you know about the area?";
 };
 
 
@@ -296,9 +296,9 @@ func int DIA_Lester_Perm_Condition()
 
 func void DIA_Lester_Perm_Info()
 {
-	AI_Output(other,self,"DIA_Lester_Perm_15_00");	//Что ты знаешь об этой местности?
-	AI_Output(self,other,"DIA_Lester_Perm_13_01");	//Если ты пойдешь по этой тропинке, то попадешь на ферму. А еще чуть дальше начинается город.
-	AI_Output(self,other,"DIA_Lester_Perm_13_02");	//Но будь осторожен, по дороге тебе могут встретиться не только волки и крысы, но также гоблины и бандиты!
+	AI_Output(other,self,"DIA_Lester_Perm_15_00");	//What do you know about the area?
+	AI_Output(self,other,"DIA_Lester_Perm_13_01");	//If you keep going down that way, you'll come to a farm. The city starts a little way beyond that.
+	AI_Output(self,other,"DIA_Lester_Perm_13_02");	//But be careful, there's not just wolves and rats hanging around here, there's goblins and bandits too!
 };
 
 
@@ -309,7 +309,7 @@ instance DIA_Lester_Sleep(C_Info)
 	condition = DIA_Lester_Sleep_Condition;
 	information = DIA_Lester_Sleep_Info;
 	permanent = TRUE;
-	description = "Ты все еще чувствуешь себя измотанным?";
+	description = "Are you still exhausted?";
 };
 
 
@@ -326,9 +326,9 @@ func int DIA_Lester_Sleep_Condition()
 
 func void DIA_Lester_Sleep_Info()
 {
-	AI_Output(other,self,"DIA_Lester_Sleep_15_00");	//Ты все еще чувствуешь себя измотанным?
-	AI_Output(self,other,"DIA_Lester_Sleep_13_01");	//(зевает) Я рассказал Ксардасу все. А теперь я посплю немного. Денек...
-	AI_Output(self,other,"DIA_Lester_Sleep_13_02");	//... другой... или даже больше.
+	AI_Output(other,self,"DIA_Lester_Sleep_15_00");	//Are you still exhausted?
+	AI_Output(self,other,"DIA_Lester_Sleep_13_01");	//And how. (yawns) I told Xardas everything. Now I'm going to sleep for a while. Like, a day or ...
+	AI_Output(self,other,"DIA_Lester_Sleep_13_02");	//... two ... or longer.
 	AI_StopProcessInfos(self);
 };
 
@@ -356,11 +356,11 @@ func int DIA_Lester_BACKINTOWN_Condition()
 
 func void DIA_Lester_BACKINTOWN_Info()
 {
-	AI_Output(self,other,"DIA_Lester_BACKINTOWN_13_00");	//Эй, ты вернулся, наконец! Ты должен немедленно увидеться с Ксардасом. Возникли проблемы.
-	AI_Output(other,self,"DIA_Lester_BACKINTOWN_15_01");	//В это я готов поверить.
-	AI_Output(self,other,"DIA_Lester_BACKINTOWN_13_02");	//После того, как ты ушел, здесь начался ад кромешный.
-	AI_Output(self,other,"DIA_Lester_BACKINTOWN_13_03");	//Поговори с Ксардасом, он ждет тебя!
-	AI_Output(self,other,"DIA_Lester_BACKINTOWN_13_04");	//Он передал мне эту руну для тебя. Она поможет тебе добраться до него побыстрее. Увидимся там.
+	AI_Output(self,other,"DIA_Lester_BACKINTOWN_13_00");	//Hey, you're finally back! You have to go see Xardas right away, there's a problem.
+	AI_Output(other,self,"DIA_Lester_BACKINTOWN_15_01");	//That I certainly believe.
+	AI_Output(self,other,"DIA_Lester_BACKINTOWN_13_02");	//All hell's broken loose since you left.
+	AI_Output(self,other,"DIA_Lester_BACKINTOWN_13_03");	//Talk to Xardas, he's waiting for you!
+	AI_Output(self,other,"DIA_Lester_BACKINTOWN_13_04");	//Xardas gave me this rune for you. It'll help you get to him faster. We'll meet again there.
 	CreateInvItems(self,ItRu_TeleportXardas,1);
 	B_GiveInvItems(self,other,ItRu_TeleportXardas,1);
 	AI_StopProcessInfos(self);
@@ -378,7 +378,7 @@ instance DIA_Lester_PERM3(C_Info)
 	condition = DIA_Lester_PERM3_Condition;
 	information = DIA_Lester_PERM3_Info;
 	permanent = TRUE;
-	description = "Ты не очень-то хорошо выглядишь.";
+	description = "You don't look all that hot.";
 };
 
 
@@ -392,41 +392,41 @@ func int DIA_Lester_PERM3_Condition()
 
 func void DIA_Lester_PERM3_Info()
 {
-	AI_Output(other,self,"DIA_Lester_PERM3_15_00");	//Ты не очень-то хорошо выглядишь.
+	AI_Output(other,self,"DIA_Lester_PERM3_15_00");	//You don't look all that hot.
 	if((other.guild == GIL_KDF) && (DIA_Lester_PERM3_OneTime == FALSE))
 	{
-		AI_Output(self,other,"DIA_Lester_PERM3_13_01");	//Я и чувствую себя не очень хорошо. Я совершенно обессилен, и еще эти постоянные головные боли...
-		AI_Output(self,other,"DIA_Lester_PERM3_13_02");	//Каждый раз, когда один из этих парней в черных рясах появляется здесь, они только усиливаются.
+		AI_Output(self,other,"DIA_Lester_PERM3_13_01");	//I don't feel all that hot either, man. I'm totally wiped out, and I've got a constant headache.
+		AI_Output(self,other,"DIA_Lester_PERM3_13_02");	//Every time one of those black hoods shows up it gets worse.
 		if(SC_KnowsMadPsi == TRUE)
 		{
-			AI_Output(other,self,"DIA_Lester_PERM3_15_03");	//И я могу сказать тебе почему.
-			AI_Output(self,other,"DIA_Lester_PERM3_13_04");	//Да? Боюсь, я не хочу этого знать.
-			AI_Output(other,self,"DIA_Lester_PERM3_15_05");	//Люди в черных рясах - или Ищущие, как мы, маги, называем их - были последователями сильного архидемона. Тебе это ни о чем не говорит?
-			AI_Output(self,other,"DIA_Lester_PERM3_13_06");	//Ммм. Нет. Если только ты не хочешь сказать мне, что...
-			AI_Output(other,self,"DIA_Lester_PERM3_15_07");	//Да, именно. Ищущие были последователями Спящего. Безумцы из секты отступников из Болотного Лагеря.
-			AI_Output(other,self,"DIA_Lester_PERM3_15_08");	//Это твои люди, Лестер. Бывшее Братство Спящего. Теперь они просто бездушные приспешники Зла.
-			AI_Output(self,other,"DIA_Lester_PERM3_13_09");	//У меня были подозрения, но я надеялся, что это не так. Ты хочешь сказать, он вернулся? Спящий опять здесь?
-			AI_Output(other,self,"DIA_Lester_PERM3_15_10");	//Хороший вопрос. Я знаю наверняка, только что я должен остановить Ищущих до того, как они станут слишком сильны.
-			AI_Output(self,other,"DIA_Lester_PERM3_13_11");	//Мне это не нравится, но я думаю, ты прав. Мне очень жаль, но с моей головой творится такое...
-			B_LogEntry(TOPIC_DEMENTOREN,"Мои подозрения подтвердились. Даже у Лестера нет сомнений, что Ищущие - это последователи Спящего из старого лагеря в болотах.");
+			AI_Output(other,self,"DIA_Lester_PERM3_15_03");	//And I can tell you exactly why.
+			AI_Output(self,other,"DIA_Lester_PERM3_13_04");	//Yeah? I don't think I want to know.
+			AI_Output(other,self,"DIA_Lester_PERM3_15_05");	//These black hoods - or the Seekers, as we magicians call them - used to be the followers of a powerful archdemon. Does that ring a bell?
+			AI_Output(self,other,"DIA_Lester_PERM3_13_06");	//Mmh. No. Unless you're trying to tell me that ...
+			AI_Output(other,self,"DIA_Lester_PERM3_15_07");	//Yes, exactly. The Seekers used to be followers of the Sleeper. The renegade sect crackpots from the Swamp Camp.
+			AI_Output(other,self,"DIA_Lester_PERM3_15_08");	//They're your people, Lester. The former Brotherhood of the Sleeper. Now they are nothing but soulless minions of evil.
+			AI_Output(self,other,"DIA_Lester_PERM3_13_09");	//I had a notion, but I hoped it wasn't true. Do you mean he came back? Is the Sleeper here again?
+			AI_Output(other,self,"DIA_Lester_PERM3_15_10");	//Good question. All I know for sure is that I need to stop the Seekers before they become too powerful.
+			AI_Output(self,other,"DIA_Lester_PERM3_13_11");	//I don't like it, but I suppose you're right. I'm sorry, but all this crap is getting to my head.
+			B_LogEntry(TOPIC_DEMENTOREN,"My suspicions have been confirmed. Even Lester has no doubts that the Seekers are the Sleepers' followers from the old swamp camp.");
 			B_GivePlayerXP(XP_Lester_KnowsMadPsi);
 			DIA_Lester_PERM3_OneTime = TRUE;
 		};
 	}
 	else if(Lester_IsOnBoard == LOG_SUCCESS)
 	{
-		AI_Output(self,other,"DIA_Lester_PERM3_13_12");	//Головные боли все еще мучают меня, но я надеюсь, эта проблема скоро будет решена.
-		AI_Output(self,other,"DIA_Lester_PERM3_13_13");	//Так или иначе.
+		AI_Output(self,other,"DIA_Lester_PERM3_13_12");	//The headaches are still there, but hopefully the problem will have been dealt with soon.
+		AI_Output(self,other,"DIA_Lester_PERM3_13_13");	//One way or another.
 	}
 	else if((other.guild == GIL_DJG) && (Kapitel >= 4))
 	{
-		AI_Output(self,other,"DIA_Lester_PERM3_13_14");	//Мои головные боли стали просто невыносимыми. А теперь еще эти люди-ящеры постоянно нападают на меня. Я задаю себе вопрос - откуда они все взялись?
+		AI_Output(self,other,"DIA_Lester_PERM3_13_14");	//My headaches are getting almost unbearable. And now these lizard people are constantly attacking me, too. I've got to ask myself where they all come from.
 	}
 	else
 	{
-		AI_Output(self,other,"DIA_Lester_PERM3_13_15");	//Эти головные боли все не прекращаются. Грядет что-то ужасное.
+		AI_Output(self,other,"DIA_Lester_PERM3_13_15");	//These headaches just won't stop. There's something brewing.
 	};
-	AI_Output(self,other,"DIA_Lester_PERM3_13_16");	//(вздыхает) Я думаю, мне лучше отдохнуть.
+	AI_Output(self,other,"DIA_Lester_PERM3_13_16");	//(sighs) I think I'll have a rest first.
 };
 
 
@@ -436,7 +436,7 @@ instance DIA_Lester_XARDASWEG(C_Info)
 	nr = 2;
 	condition = DIA_Lester_XARDASWEG_Condition;
 	information = DIA_Lester_XARDASWEG_Info;
-	description = "Где Ксардас?";
+	description = "Where's Xardas?";
 };
 
 
@@ -450,18 +450,18 @@ func int DIA_Lester_XARDASWEG_Condition()
 
 func void DIA_Lester_XARDASWEG_Info()
 {
-	AI_Output(other,self,"DIA_Lester_XARDASWEG_15_00");	//Где Ксардас?
-	AI_Output(self,other,"DIA_Lester_XARDASWEG_13_01");	//Он ушел, а его башню заняли эти демонические создания.
-	AI_Output(self,other,"DIA_Lester_XARDASWEG_13_02");	//Я думаю, он просто не хочет, чтобы кто-нибудь шарил в башне в его отсутствие.
-	AI_Output(other,self,"DIA_Lester_XARDASWEG_15_03");	//Куда он отправился?
-	AI_Output(self,other,"DIA_Lester_XARDASWEG_13_04");	//Он не сказал. Он только попросил меня передать тебе это письмо.
+	AI_Output(other,self,"DIA_Lester_XARDASWEG_15_00");	//Where's Xardas?
+	AI_Output(self,other,"DIA_Lester_XARDASWEG_13_01");	//He's gone, and he left these demonic beings behind in his tower.
+	AI_Output(self,other,"DIA_Lester_XARDASWEG_13_02");	//I think he doesn't want anyone sniffing around his tower in his absence.
+	AI_Output(other,self,"DIA_Lester_XARDASWEG_15_03");	//Where did he go?
+	AI_Output(self,other,"DIA_Lester_XARDASWEG_13_04");	//He didn't say that. He only asked me to give you this letter from him.
 	CreateInvItems(self,ItWr_XardasLetterToOpenBook_MIS,1);
 	B_GiveInvItems(self,other,ItWr_XardasLetterToOpenBook_MIS,1);
-	AI_Output(self,other,"DIA_Lester_XARDASWEG_13_05");	//Я прочел его. Извини. Мне было просто любопытно.
-	AI_Output(other,self,"DIA_Lester_XARDASWEG_15_06");	//И?
-	AI_Output(self,other,"DIA_Lester_XARDASWEG_13_07");	//Не знаю, я ничего не понял. Но мне ясно одно: Ксардаса мы теперь увидим нескоро.
-	AI_Output(self,other,"DIA_Lester_XARDASWEG_13_08");	//Я думаю, здесь стало слишком жарко для него, и он направился в горы.
-	B_LogEntry(TOPIC_BuchHallenVonIrdorath,"Ксардас исчез. Лестер передал мне письмо, оставленное Ксардасом для меня.");
+	AI_Output(self,other,"DIA_Lester_XARDASWEG_13_05");	//I read it. Sorry. I was curious.
+	AI_Output(other,self,"DIA_Lester_XARDASWEG_15_06");	//And?
+	AI_Output(self,other,"DIA_Lester_XARDASWEG_13_07");	//No idea, I didn't understand a word, man. But one thing's clear to me: we won't see him again any time soon.
+	AI_Output(self,other,"DIA_Lester_XARDASWEG_13_08");	//I think things just got too hot for him and he headed for the hills.
+	B_LogEntry(TOPIC_BuchHallenVonIrdorath,"Xardas has vanished. Lester gave me a letter Xardas left for me.");
 };
 
 
@@ -472,7 +472,7 @@ instance DIA_Lester_KnowWhereEnemy(C_Info)
 	condition = DIA_Lester_KnowWhereEnemy_Condition;
 	information = DIA_Lester_KnowWhereEnemy_Info;
 	permanent = TRUE;
-	description = "Я узнал, где скрывается враг.";
+	description = "I found out where the enemy is hiding.";
 };
 
 
@@ -486,10 +486,10 @@ func int DIA_Lester_KnowWhereEnemy_Condition()
 
 func void DIA_Lester_KnowWhereEnemy_Info()
 {
-	AI_Output(other,self,"DIA_Lester_KnowWhereEnemy_15_00");	//Я узнал, где скрывается враг.
-	AI_Output(self,other,"DIA_Lester_KnowWhereEnemy_13_01");	//Не спрашивай меня, почему я так думаю, но мне кажется, я должен отправиться с тобой.
-	AI_Output(other,self,"DIA_Lester_KnowWhereEnemy_15_02");	//Что ты хочешь сказать этим?
-	AI_Output(self,other,"DIA_Lester_KnowWhereEnemy_13_03");	//Я не могу объяснить этого, но я знаю, что смогу получить ответ, только если отправлюсь с тобой.
+	AI_Output(other,self,"DIA_Lester_KnowWhereEnemy_15_00");	//I found out where the enemy is hiding.
+	AI_Output(self,other,"DIA_Lester_KnowWhereEnemy_13_01");	//Don't ask me why, but I feel like I should go with you.
+	AI_Output(other,self,"DIA_Lester_KnowWhereEnemy_15_02");	//What do you mean by that?
+	AI_Output(self,other,"DIA_Lester_KnowWhereEnemy_13_03");	//I can't explain it, but I know that I'll only learn the answer if I come along with you.
 	if(SCToldLesterHeKnowWhereEnemy == FALSE)
 	{
 		B_LogEntry(TOPIC_Crew,"Лестер может обладать ценной информацией.");
@@ -497,33 +497,33 @@ func void DIA_Lester_KnowWhereEnemy_Info()
 	};
 	if(Crewmember_Count >= Max_Crew)
 	{
-		AI_Output(other,self,"DIA_Lester_KnowWhereEnemy_15_04");	//Извини, но корабль уже полон.
-		AI_Output(self,other,"DIA_Lester_KnowWhereEnemy_13_05");	//Может, так и нужно. Может, моя судьба ничего не значит по сравнению с событиями, что ждут нас впереди.
-		AI_Output(self,other,"DIA_Lester_KnowWhereEnemy_13_06");	//Ты знаешь, что тебе нужно делать. Сражайся со Злом - а обо мне не волнуйся.
-		AI_Output(self,other,"DIA_Lester_KnowWhereEnemy_13_07");	//Моя судьба не важна.
+		AI_Output(other,self,"DIA_Lester_KnowWhereEnemy_15_04");	//I'm sorry, but the ship's already full.
+		AI_Output(self,other,"DIA_Lester_KnowWhereEnemy_13_05");	//Maybe it is, maybe my fate is meaningless compared to the events that are ahead of us.
+		AI_Output(self,other,"DIA_Lester_KnowWhereEnemy_13_06");	//You know what you have to do. Stand up against evil - don't worry about me.
+		AI_Output(self,other,"DIA_Lester_KnowWhereEnemy_13_07");	//I'm not important.
 	}
 	else
 	{
 		Info_ClearChoices(DIA_Lester_KnowWhereEnemy);
-		Info_AddChoice(DIA_Lester_KnowWhereEnemy,"Я не могу взять тебя с собой.",DIA_Lester_KnowWhereEnemy_No);
-		Info_AddChoice(DIA_Lester_KnowWhereEnemy,"Тогда пойдем со мной, и получишь ответы на свои вопросы!",DIA_Lester_KnowWhereEnemy_Yes);
+		Info_AddChoice(DIA_Lester_KnowWhereEnemy,"I can't take you along.",DIA_Lester_KnowWhereEnemy_No);
+		Info_AddChoice(DIA_Lester_KnowWhereEnemy,"Then come with me and get your answers!",DIA_Lester_KnowWhereEnemy_Yes);
 	};
 };
 
 func void DIA_Lester_KnowWhereEnemy_Yes()
 {
-	AI_Output(other,self,"DIA_Lester_KnowWhereEnemy_Yes_15_00");	//Тогда пойдем со мной, и получишь ответы на свои вопросы!
-	AI_Output(other,self,"DIA_Lester_KnowWhereEnemy_Yes_15_01");	//Встретимся в гавани. Я приду туда, когда буду готов.
-	AI_Output(self,other,"DIA_Lester_KnowWhereEnemy_Yes_13_02");	//Поторопись. Времени у нас мало.
+	AI_Output(other,self,"DIA_Lester_KnowWhereEnemy_Yes_15_00");	//Then come with me and get your answers!
+	AI_Output(other,self,"DIA_Lester_KnowWhereEnemy_Yes_15_01");	//I'll meet you at the harbor. I'll go down there once I'm ready.
+	AI_Output(self,other,"DIA_Lester_KnowWhereEnemy_Yes_13_02");	//Hurry up, our time is short.
 	B_JoinShip(self);
 };
 
 func void DIA_Lester_KnowWhereEnemy_No()
 {
-	AI_Output(other,self,"DIA_Lester_KnowWhereEnemy_No_15_00");	//Я не могу взять тебя с собой.
-	AI_Output(self,other,"DIA_Lester_KnowWhereEnemy_No_13_01");	//Понимаю. Я, вероятно, действительно мало чем смогу помочь тебе.
-	AI_Output(self,other,"DIA_Lester_KnowWhereEnemy_No_13_02");	//Не важно, кого ты возьмешь с собой - главное, чтобы ты доверял им.
-	AI_Output(self,other,"DIA_Lester_KnowWhereEnemy_No_13_03");	//И береги себя.
+	AI_Output(other,self,"DIA_Lester_KnowWhereEnemy_No_15_00");	//I can't take you along.
+	AI_Output(self,other,"DIA_Lester_KnowWhereEnemy_No_13_01");	//I understand. I probably won't be any great help to you.
+	AI_Output(self,other,"DIA_Lester_KnowWhereEnemy_No_13_02");	//No matter who you take along - make sure you can trust them.
+	AI_Output(self,other,"DIA_Lester_KnowWhereEnemy_No_13_03");	//And take care of yourself.
 	Lester_IsOnBoard = LOG_OBSOLETE;
 	Info_ClearChoices(DIA_Lester_KnowWhereEnemy);
 };
@@ -536,7 +536,7 @@ instance DIA_Lester_LeaveMyShip(C_Info)
 	condition = DIA_Lester_LeaveMyShip_Condition;
 	information = DIA_Lester_LeaveMyShip_Info;
 	permanent = TRUE;
-	description = "У меня все же нет места для тебя.";
+	description = "I've got no more room for you after all.";
 };
 
 
@@ -550,9 +550,9 @@ func int DIA_Lester_LeaveMyShip_Condition()
 
 func void DIA_Lester_LeaveMyShip_Info()
 {
-	AI_Output(other,self,"DIA_Lester_LeaveMyShip_15_00");	//У меня все же нет места для тебя.
-	AI_Output(self,other,"DIA_Lester_LeaveMyShip_13_01");	//Понимаю. Я, вероятно, сделал бы то же самое на твоем месте.
-	AI_Output(self,other,"DIA_Lester_LeaveMyShip_13_02");	//Но если я понадоблюсь тебе, я буду рад помочь. Ты знаешь, где найти меня.
+	AI_Output(other,self,"DIA_Lester_LeaveMyShip_15_00");	//I've got no more room for you after all.
+	AI_Output(self,other,"DIA_Lester_LeaveMyShip_13_01");	//I understand you. I'd probably do the same in your situation.
+	AI_Output(self,other,"DIA_Lester_LeaveMyShip_13_02");	//If you need me, I'll help you. You know where to find me.
 	Lester_IsOnBoard = LOG_OBSOLETE;
 	Crewmember_Count -= 1;
 	self.aivar[AIV_Nerver] += 1;
@@ -567,7 +567,7 @@ instance DIA_Lester_StillNeedYou(C_Info)
 	condition = DIA_Lester_StillNeedYou_Condition;
 	information = DIA_Lester_StillNeedYou_Info;
 	permanent = TRUE;
-	description = "Мне нужен друг, всегда готовый помочь.";
+	description = "I need a friend to help me.";
 };
 
 
@@ -581,16 +581,16 @@ func int DIA_Lester_StillNeedYou_Condition()
 
 func void DIA_Lester_StillNeedYou_Info()
 {
-	AI_Output(other,self,"DIA_Lester_StillNeedYou_15_00");	//Мне нужен друг, всегда готовый помочь.
+	AI_Output(other,self,"DIA_Lester_StillNeedYou_15_00");	//I need a friend to help me.
 	if((Lester_IsOnBoard == LOG_OBSOLETE) && (self.aivar[AIV_Nerver] <= 2))
 	{
-		AI_Output(self,other,"DIA_Lester_StillNeedYou_13_01");	//Я знал это! Мы будем сражаться рука об руку. Как в старые времена!
-		AI_Output(self,other,"DIA_Lester_StillNeedYou_13_02");	//Берегись, Зло! Мы свернем тебе шею!
+		AI_Output(self,other,"DIA_Lester_StillNeedYou_13_01");	//I knew it! We'll see this thing through together, just like before.
+		AI_Output(self,other,"DIA_Lester_StillNeedYou_13_02");	//Evil had better watch out. We're breathing down its neck.
 		B_JoinShip(self);
 	}
 	else
 	{
-		AI_Output(self,other,"DIA_Lester_StillNeedYou_13_03");	//Я думаю, будет лучше, если я все же останусь здесь. Удачи.
+		AI_Output(self,other,"DIA_Lester_StillNeedYou_13_03");	//I think it's better if I stay here after all. Good luck.
 		AI_StopProcessInfos(self);
 		Lester_IsOnBoard = LOG_FAILED;
 	};

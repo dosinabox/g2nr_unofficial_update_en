@@ -41,7 +41,7 @@ func int DIA_Girion_Hallo_Condition()
 
 func void DIA_Girion_Hallo_Info()
 {
-	AI_Output(self,other,"DIA_Girion_Hallo_08_00");	//Я Гирион, мастер боя двуручным оружием и паладин короля. По какому поводу ты беспокоишь меня?
+	AI_Output(self,other,"DIA_Girion_Hallo_08_00");	//I am Girion, master of two-handed combat and paladin of the king. Why are you disturbing me?
 };
 
 
@@ -54,7 +54,7 @@ instance DIA_Girion_CanTeach(C_Info)
 	condition = DIA_Girion_CanTeach_Condition;
 	information = DIA_Girion_CanTeach_Info;
 	permanent = TRUE;
-	description = "Ты можешь обучить меня?";
+	description = "Could you train me?";
 };
 
 
@@ -68,19 +68,19 @@ func int DIA_Girion_CanTeach_Condition()
 
 func void DIA_Girion_CanTeach_Info()
 {
-	AI_Output(other,self,"DIA_Girion_CanTeach_15_00");	//Ты можешь обучить меня?
+	AI_Output(other,self,"DIA_Girion_CanTeach_15_00");	//Can you train me?
 	if(other.guild == GIL_PAL)
 	{
-		AI_Output(self,other,"DIA_Girion_CanTeach_08_01");	//Это хорошо, что ты хочешь обучиться самому благородному из всех боевых стилей. Как и подобает настоящему воину Инноса.
-		AI_Output(self,other,"DIA_Girion_CanTeach_08_02");	//Я обучу тебя. Обратись ко мне, когда будешь готов.
+		AI_Output(self,other,"DIA_Girion_CanTeach_08_01");	//You do well to train in the noblest of all combat styles. As is proper for a warrior of Innos.
+		AI_Output(self,other,"DIA_Girion_CanTeach_08_02");	//I shall instruct you. Report to me when you are ready.
 		Girion_Teach2H = TRUE;
 		Log_CreateTopic(TOPIC_CityTeacher,LOG_NOTE);
-		B_LogEntry(TOPIC_CityTeacher,"Паладин Гирион может обучить меня искусству сражения двуручным оружием.");
+		B_LogEntry(TOPIC_CityTeacher,"Paladin Girion can teach me to fight with two-handed weapons.");
 	}
 	else
 	{
-		AI_Output(self,other,"DIA_Girion_CanTeach_08_03");	//Если ты хочешь обучиться чему-нибудь, тебе лучше поискать учителя не из нашего ордена.
-		AI_Output(self,other,"DIA_Girion_CanTeach_08_04");	//Я воин, а не учитель.
+		AI_Output(self,other,"DIA_Girion_CanTeach_08_03");	//If you wish to learn something, you must turn to a teacher from outside of our order.
+		AI_Output(self,other,"DIA_Girion_CanTeach_08_04");	//I am a warrior, not a teacher.
 		if((other.guild != GIL_NONE) && (other.guild != GIL_MIL))
 		{
 			Girion_Teach2H = TRUE;
@@ -108,10 +108,10 @@ func void B_BuildLearnDialog_Girion()
 		if(VisibleTalentValue(NPC_TALENT_2H) < 100)
 		{
 			PrintScreen(ConcatStrings(PRINT_NoLearnMAXReached,IntToString(TeachLimit_2H_Girion)),-1,53,FONT_Screen,2);
-			AI_Output(self,other,"DIA_DIA_Girion_Teach_08_00");	//Вообще-то говоря, твое обучение еще не завершено, но я больше ничему не могу научить тебя.
-			AI_Output(self,other,"DIA_DIA_Girion_Teach_08_01");	//Если ты хочешь отточить свое мастерство еще больше, тебе лучше поискать настоящего мастера меча.
-			AI_Output(other,self,"DIA_DIA_Girion_Teach_15_02");	//И где мне найти такого человека?
-			AI_Output(self,other,"DIA_DIA_Girion_Teach_08_03");	//Лорд Хаген - мастер-мечник. Он наверняка сможет обучить тебя.
+			AI_Output(self,other,"DIA_DIA_Girion_Teach_08_00");	//Naturally, your education is not finished, but there is nothing more that I can teach you.
+			AI_Output(self,other,"DIA_DIA_Girion_Teach_08_01");	//If you wish to improve your talent with the weapon further, you will have to seek out a true swordmaster.
+			AI_Output(other,self,"DIA_DIA_Girion_Teach_15_02");	//Where can I find such a man?
+			AI_Output(self,other,"DIA_DIA_Girion_Teach_08_03");	//Lord Hagen is a swordmaster. He will certainly instruct you.
 		}
 		else
 		{
@@ -126,37 +126,37 @@ func void B_GirionTeachComment()
 {
 	if(Girion_Labercount == 0)
 	{
-		AI_Output(self,other,"DIA_DIA_Girion_Teach_2H_1_08_00");	//Сражайся с честью. Бой - наша жизнь, а что за жизнь без чести?
+		AI_Output(self,other,"DIA_DIA_Girion_Teach_2H_1_08_00");	//Fight with honor. Combat is our life - and what is your life without honor?
 		Girion_Labercount = 1;
 	}
 	else if(Girion_Labercount == 1)
 	{
-		AI_Output(self,other,"DIA_DIA_Girion_Teach_2H_1_08_01");	//Будь осторожен и быстр в бою. Удивляй своего противника.
+		AI_Output(self,other,"DIA_DIA_Girion_Teach_2H_1_08_01");	//Be cautious and quick in combat. Surprise your opponent.
 		Girion_Labercount = 2;
 	}
 	else if(Girion_Labercount == 2)
 	{
-		AI_Output(self,other,"DIA_DIA_Girion_Teach_2H_1_08_02");	//Никогда не вступай в бой неподготовленным. Неизвестно, сколько он будет длиться.
+		AI_Output(self,other,"DIA_DIA_Girion_Teach_2H_1_08_02");	//Never go into combat unprepared. You can never know if it is your last.
 		Girion_Labercount = 3;
 	}
 	else if(Girion_Labercount == 3)
 	{
-		AI_Output(self,other,"DIA_DIA_Girion_Teach_2H_1_08_03");	//Паладин всегда готов к бою. Но никогда не начинает бой, в котором не может победить.
+		AI_Output(self,other,"DIA_DIA_Girion_Teach_2H_1_08_03");	//A paladin is always prepared for combat. But he never begins a fight he cannot win.
 		Girion_Labercount = 4;
 	}
 	else if(Girion_Labercount == 4)
 	{
-		AI_Output(self,other,"DIA_DIA_Girion_Teach_2H_5_08_00");	//Паладин сражается не только мечом, но и головой.
+		AI_Output(self,other,"DIA_DIA_Girion_Teach_2H_5_08_00");	//A paladin fights not only with the sword, but also with his mind.
 		Girion_Labercount = 5;
 	}
 	else if(Girion_Labercount == 5)
 	{
-		AI_Output(self,other,"DIA_DIA_Girion_Teach_2H_5_08_02");	//Помни, если ты сражаешься хорошо, ты контролируешь своего противника и не даешь ему шанса контролировать себя.
+		AI_Output(self,other,"DIA_DIA_Girion_Teach_2H_5_08_02");	//Remember, you fight well if you control your opponent and don't give him a chance to be in control himself.
 		Girion_Labercount = 6;
 	}
 	else if(Girion_Labercount == 6)
 	{
-		AI_Output(self,other,"DIA_DIA_Girion_Teach_2H_5_08_03");	//Отступление - это всегда потеря.
+		AI_Output(self,other,"DIA_DIA_Girion_Teach_2H_5_08_03");	//You have only lost when you have given up.
 		Girion_Labercount = 0;
 	};
 };
@@ -168,7 +168,7 @@ instance DIA_Girion_Teach(C_Info)
 	condition = DIA_Girion_Teach_Condition;
 	information = DIA_Girion_Teach_Info;
 	permanent = TRUE;
-	description = "Я готов к обучению.";
+	description = "I'm ready for training.";
 };
 
 
@@ -182,7 +182,7 @@ func int DIA_Girion_Teach_Condition()
 
 func void DIA_Girion_Teach_Info()
 {
-	AI_Output(other,self,"DIA_Girion_Teach_15_00");	//Я готов к обучению.
+	AI_Output(other,self,"DIA_Girion_Teach_15_00");	//I am ready to be trained.
 	B_BuildLearnDialog_Girion();
 };
 
@@ -232,20 +232,20 @@ func int DIA_Girion_CATCHPLAYERSTOLENSHIP_Condition()
 
 func void DIA_Girion_CATCHPLAYERSTOLENSHIP_Info()
 {
-	AI_Output(self,other,"DIA_Girion_CATCHPLAYERSTOLENSHIP_08_00");	//Эй! Ты можешь сказать мне, что ты делаешь здесь?
+	AI_Output(self,other,"DIA_Girion_CATCHPLAYERSTOLENSHIP_08_00");	//Hey! Can you tell me what you are doing here?
 	Info_ClearChoices(DIA_Girion_CATCHPLAYERSTOLENSHIP);
-	Info_AddChoice(DIA_Girion_CATCHPLAYERSTOLENSHIP,"Я не знаю, о чем ты говоришь.",DIA_Girion_CATCHPLAYERSTOLENSHIP_no);
-	Info_AddChoice(DIA_Girion_CATCHPLAYERSTOLENSHIP,"Прочь с моей дороги, или мне придется убить тебя.",DIA_Girion_CATCHPLAYERSTOLENSHIP_weg);
-	Info_AddChoice(DIA_Girion_CATCHPLAYERSTOLENSHIP,"Мне нужен этот корабль. Поэтому я забираю его.",DIA_Girion_CATCHPLAYERSTOLENSHIP_ship);
+	Info_AddChoice(DIA_Girion_CATCHPLAYERSTOLENSHIP,"I don't know what you're talking about.",DIA_Girion_CATCHPLAYERSTOLENSHIP_no);
+	Info_AddChoice(DIA_Girion_CATCHPLAYERSTOLENSHIP,"Get out of my way, or I'll have to kill you.",DIA_Girion_CATCHPLAYERSTOLENSHIP_weg);
+	Info_AddChoice(DIA_Girion_CATCHPLAYERSTOLENSHIP,"I need the ship.",DIA_Girion_CATCHPLAYERSTOLENSHIP_ship);
 };
 
 func void DIA_Girion_CATCHPLAYERSTOLENSHIP_no()
 {
-	AI_Output(other,self,"DIA_Girion_CATCHPLAYERSTOLENSHIP_no_15_00");	//Я не знаю, о чем ты говоришь.
-	AI_Output(self,other,"DIA_Girion_CATCHPLAYERSTOLENSHIP_no_08_01");	//Я говорю о том, что ты сделал с корабельной стражей. Это дело плохо пахнет.
+	AI_Output(other,self,"DIA_Girion_CATCHPLAYERSTOLENSHIP_no_15_00");	//I don't know what you're talking about.
+	AI_Output(self,other,"DIA_Girion_CATCHPLAYERSTOLENSHIP_no_08_01");	//I am talking about what you have worked out with the ship's guards up there. That stinks to high heaven.
 	if((other.guild == GIL_KDF) && !Npc_IsDead(Schiffswache_212) && !Npc_IsDead(Schiffswache_213))
 	{
-		AI_Output(self,other,"DIA_Girion_CATCHPLAYERSTOLENSHIP_no_08_02");	//Даже несмотря на то, что ты маг, я не доверяю тебе.
+		AI_Output(self,other,"DIA_Girion_CATCHPLAYERSTOLENSHIP_no_08_02");	//Even if you are a magician, I still don't trust you.
 	};
 };
 
@@ -254,18 +254,18 @@ var int Girion_WantstoKillSC;
 
 func void DIA_Girion_CATCHPLAYERSTOLENSHIP_weg()
 {
-	AI_Output(other,self,"DIA_Girion_CATCHPLAYERSTOLENSHIP_weg_15_00");	//Прочь с моей дороги, или мне придется убить тебя.
+	AI_Output(other,self,"DIA_Girion_CATCHPLAYERSTOLENSHIP_weg_15_00");	//Get out of my way, or I'll have to kill you.
 	if(!Npc_IsDead(Schiffswache_212) && !Npc_IsDead(Schiffswache_213))
 	{
-		AI_Output(self,other,"DIA_Girion_CATCHPLAYERSTOLENSHIP_weg_08_01");	//Возможно, тебе удалось обмануть охрану корабля, но со мной тебе так просто не справиться, мой маленький друг.
+		AI_Output(self,other,"DIA_Girion_CATCHPLAYERSTOLENSHIP_weg_08_01");	//You may be able to deceive the ship's guard, but you will find me a tough nut to crack, my little friend.
 		if(other.guild == GIL_PAL)
 		{
-			AI_Output(self,other,"DIA_Girion_CATCHPLAYERSTOLENSHIP_weg_08_02");	//Даже хотя ты один из нас, это не дает тебе права воровать собственность короля. Умри, проклятый предатель.
+			AI_Output(self,other,"DIA_Girion_CATCHPLAYERSTOLENSHIP_weg_08_02");	//Even if you are one of us, that does not give you the right to steal the king's property. Die, you damned traitor.
 		};
 	}
 	else
 	{
-		AI_Output(self,other,"DIA_Girion_Verrat_08_00");	//Предатель!
+		AI_Output(self,other,"DIA_Girion_Verrat_08_00");	//Traitor!
 	};
 	AI_StopProcessInfos(self);
 	B_Attack(self,other,AR_KILL,1);
@@ -274,29 +274,29 @@ func void DIA_Girion_CATCHPLAYERSTOLENSHIP_weg()
 
 func void B_GirionStayOnShip()
 {
-	AI_Output(self,other,"DIA_Girion_CATCHPLAYERSTOLENSHIP_ship_08_09");	//Когда мы покончим с этим делом, ты вернешь этот корабль обратно мне, понятно?
+	AI_Output(self,other,"DIA_Girion_CATCHPLAYERSTOLENSHIP_ship_08_09");	//When we have finished this business, you will turn the ship back over to me, understood?
 };
 
 func void DIA_Girion_CATCHPLAYERSTOLENSHIP_ship()
 {
-	AI_Output(other,self,"DIA_Girion_CATCHPLAYERSTOLENSHIP_ship_15_00");	//Мне нужен этот корабль. Поэтому я забираю его.
+	AI_Output(other,self,"DIA_Girion_CATCHPLAYERSTOLENSHIP_ship_15_00");	//I need the ship. So I will take it.
 	if((other.guild == GIL_PAL) || (other.guild == GIL_KDF))
 	{
-		AI_Output(self,other,"DIA_Girion_CATCHPLAYERSTOLENSHIP_ship_08_01");	//Ты не можешь сделать это. Это транспорт для руды...
+		AI_Output(self,other,"DIA_Girion_CATCHPLAYERSTOLENSHIP_ship_08_01");	//You cannot do that. The ore transport ...
 	}
 	else
 	{
-		AI_Output(self,other,"DIA_Girion_CATCHPLAYERSTOLENSHIP_ship_08_02");	//Как ты смеешь?! Ты, вонючее отродье...
+		AI_Output(self,other,"DIA_Girion_CATCHPLAYERSTOLENSHIP_ship_08_02");	//How dare you, you stinking son of a ...
 	};
-	AI_Output(other,self,"DIA_Girion_CATCHPLAYERSTOLENSHIP_ship_15_03");	//Руды в Долине Рудников недостаточно, чтобы удовлетворить потребности короля. Я был там. Там нечего делать. Миссия Хагена - фарс чистой воды.
-	AI_Output(other,self,"DIA_Girion_CATCHPLAYERSTOLENSHIP_ship_15_04");	//Настоящий враг пустил свои корни на острове неподалеку отсюда. Я поплыву туда и положу конец этому всему.
-	AI_Output(other,self,"DIA_Girion_CATCHPLAYERSTOLENSHIP_ship_15_05");	//Либо присоединяйся ко мне, либо мне придется разделаться с тобой. Выбирай.
-	AI_Output(self,other,"DIA_Girion_CATCHPLAYERSTOLENSHIP_ship_08_06");	//М-м-м. Похоже, у меня нет выбора.
-	AI_Output(other,self,"DIA_Girion_CATCHPLAYERSTOLENSHIP_ship_15_07");	//Правильно.
-	AI_Output(self,other,"DIA_Girion_CATCHPLAYERSTOLENSHIP_ship_08_08");	//Ладно, хорошо. Я присоединюсь к тебе, но при одном условии.
+	AI_Output(other,self,"DIA_Girion_CATCHPLAYERSTOLENSHIP_ship_15_03");	//The ore in the Valley of Mines is not enough to satisfy the king. I was there. There's nothing more to be had there. Hagen's mission is a farce.
+	AI_Output(other,self,"DIA_Girion_CATCHPLAYERSTOLENSHIP_ship_15_04");	//The real threat has its roots on an offshore island not far from here. I shall sail there and put an end to it.
+	AI_Output(other,self,"DIA_Girion_CATCHPLAYERSTOLENSHIP_ship_15_05");	//Either you join me, or I'll have to do away with you. It's your choice.
+	AI_Output(self,other,"DIA_Girion_CATCHPLAYERSTOLENSHIP_ship_08_06");	//Mmh. It sounds as though I have no choice.
+	AI_Output(other,self,"DIA_Girion_CATCHPLAYERSTOLENSHIP_ship_15_07");	//Correct.
+	AI_Output(self,other,"DIA_Girion_CATCHPLAYERSTOLENSHIP_ship_08_08");	//Well, all right. I shall join you, but only under one condition.
 	B_GirionStayOnShip();
-	AI_Output(other,self,"DIA_Girion_CATCHPLAYERSTOLENSHIP_ship_15_10");	//Я переживу это.
-	AI_Output(self,other,"DIA_Girion_CATCHPLAYERSTOLENSHIP_ship_08_11");	//Тогда делай то, что должен. А я подожду тебя здесь.
+	AI_Output(other,self,"DIA_Girion_CATCHPLAYERSTOLENSHIP_ship_15_10");	//I can live with that.
+	AI_Output(self,other,"DIA_Girion_CATCHPLAYERSTOLENSHIP_ship_08_11");	//Then do what you must do. I shall wait here for you.
 	B_JoinShip(self);
 };
 
@@ -322,7 +322,7 @@ func int DIA_Girion_Verrat_Condition()
 
 func void DIA_Girion_Verrat_Info()
 {
-	AI_Output(self,other,"DIA_Girion_Verrat_08_00");	//Предатель!
+	AI_Output(self,other,"DIA_Girion_Verrat_08_00");	//Traitor!
 	AI_StopProcessInfos(self);
 	B_Attack(self,other,AR_KILL,1);
 };

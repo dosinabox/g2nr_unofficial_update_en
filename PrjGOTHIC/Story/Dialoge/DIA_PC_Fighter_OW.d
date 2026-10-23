@@ -30,16 +30,16 @@ func int DIA_GornOW_Hello_Condition()
 
 func void DIA_GornOW_Hello_Info()
 {
-	AI_Output(other,self,"DIA_GornOW_Hello_15_00");	//Хватит бездельничать здесь - ты свободен!
-	AI_Output(self,other,"DIA_GornOW_Hello_12_01");	//Да уж. Давно пора было вытащить меня отсюда.
-	AI_Output(self,other,"DIA_GornOW_Hello_12_02");	//Но я совсем не ожидал, что это будешь ты. Впрочем, я чертовски рад видеть тебя.
-	AI_Output(other,self,"DIA_GornOW_Hello_15_03");	//(ухмыляется) Гаронд говорит, что ты ешь слишком много и он больше не может себе позволить кормить тебя.
-	AI_Output(self,other,"DIA_GornOW_Hello_12_04");	//Раз уж ты упомянул об этом, я бы не отказался от пары кружек пива. Но нужно выбираться отсюда. Эта камера мне уже порядком надоела.
+	AI_Output(other,self,"DIA_GornOW_Hello_15_00");	//Enough of this lounging about - you're free!
+	AI_Output(self,other,"DIA_GornOW_Hello_12_01");	//It's about time somebody got me out of here.
+	AI_Output(self,other,"DIA_GornOW_Hello_12_02");	//I certainly hadn't expected it to be you, though. It's damn good to see you.
+	AI_Output(other,self,"DIA_GornOW_Hello_15_03");	//(grins) Garond says you eat too much and he can no longer afford to feed you.
+	AI_Output(self,other,"DIA_GornOW_Hello_12_04");	//Now that you mention it, I could stand a couple of beers. Let's get out of here, I've seen enough of this cell.
 	if(other.guild == GIL_SLD)
 	{
-		AI_Output(self,other,"DIA_GornOW_Add_12_00");	//Подожди, у меня есть кое-что, что могло бы пригодиться тебе.
-		AI_Output(self,other,"DIA_GornOW_Add_12_01");	//Я нашел эти доспехи здесь, в камере. Наверное, их спрятал какой-то заключенный.
-		AI_Output(self,other,"DIA_GornOW_Add_12_02");	//Для меня они слишком малы, но тебе могут подойти...
+		AI_Output(self,other,"DIA_GornOW_Add_12_00");	//Wait, I've still got something here that you can really use.
+		AI_Output(self,other,"DIA_GornOW_Add_12_01");	//I found this armor here in the cell. Some prisoner must have hidden it here.
+		AI_Output(self,other,"DIA_GornOW_Add_12_02");	//It's too small for me, but it might fit...
 		if(Npc_KnowsInfo(other,DIA_MiltenOW_Preis) && Npc_KnowsInfo(other,DIA_DiegoOW_Gorn) && (GornsTreasure == TRUE) && (Npc_HasItems(other,ItMi_GornsTreasure_MIS) || (Gorns_Beutel == TRUE)))
 		{
 			B_GiveArmor(ITAR_SLD_S);
@@ -49,13 +49,13 @@ func void DIA_GornOW_Hello_Info()
 			B_GiveArmor(ITAR_SLD_M);
 			Gorn_SldMGiven = TRUE;
 		};
-		AI_Output(other,self,"DIA_GornOW_Add_15_03");	//Спасибо! Увидимся у Милтена.
+		AI_Output(other,self,"DIA_GornOW_Add_15_03");	//Thanks! I'll see you at Milten's...
 	}
 	else
 	{
-		AI_Output(other,self,"DIA_GornOW_Hello_15_05");	//Ладно, увидимся у Милтена.
+		AI_Output(other,self,"DIA_GornOW_Hello_15_05");	//Thanks! I'll see you at Milten's...
 	};
-	AI_Output(self,other,"DIA_GornOW_Hello_12_06");	//Конечно.
+	AI_Output(self,other,"DIA_GornOW_Hello_12_06");	//Sure thing.
 	AI_StopProcessInfos(self);
 	Npc_ExchangeRoutine(self,"FREE");
 	B_StartOtherRoutine(MiltenOW,"GORNFREE");
@@ -87,22 +87,22 @@ func int DIA_GornOW_MetMilten_Condition()
 
 func void DIA_GornOW_MetMilten_Info()
 {
-	AI_Output(self,other,"DIA_GornOW_MetMilten_12_00");	//Послушай - мне здесь уже порядком надоело. Я думаю, нужно выбираться из этой долины.
+	AI_Output(self,other,"DIA_GornOW_MetMilten_12_00");	//Listen - I've loafed around here long enough. It's time I saw something other than this valley.
 	if(PlayerPassedAbandonedMine == TRUE)
 	{
-		AI_Output(self,other,"DIA_GornOW_MetMilten_12_01");	//Как ты прошел через Проход?
-		AI_Output(other,self,"DIA_GornOW_MetMilten_15_02");	//Там есть путь через заброшенную шахту.
-		AI_Output(self,other,"DIA_GornOW_MetMilten_12_03");	//Хорошо. Я выжду нужный момент и уберусь отсюда.
+		AI_Output(self,other,"DIA_GornOW_MetMilten_12_01");	//How did you get over the pass?
+		AI_Output(other,self,"DIA_GornOW_MetMilten_15_02");	//There is a path through the abandoned mine.
+		AI_Output(self,other,"DIA_GornOW_MetMilten_12_03");	//Good. I'll wait for the right moment and then I'm out of here.
 	};
 	if(other.guild != GIL_SLD)
 	{
-		AI_Output(other,self,"DIA_GornOW_MetMilten_15_04");	//А куда ты пойдешь?
-		AI_Output(self,other,"DIA_GornOW_MetMilten_12_05");	//Я слышал, Ли еще жив. Я хочу опять присоединиться к нему.
+		AI_Output(other,self,"DIA_GornOW_MetMilten_15_04");	//Where will you go then?
+		AI_Output(self,other,"DIA_GornOW_MetMilten_12_05");	//I heard that Lee is still alive. I want to join up with him again.
 	}
 	else
 	{
-		AI_Output(other,self,"DIA_GornOW_MetMilten_15_06");	//Тогда иди на ферму Онара. Ли и его парни сейчас там. Ему всегда нужны парни вроде тебя.
-		AI_Output(self,other,"DIA_GornOW_MetMilten_12_07");	//Так и сделаю. Схожу, проверю, как они там.
+		AI_Output(other,self,"DIA_GornOW_MetMilten_15_06");	//Then go to Onar's Farm. Lee and his boys are there. He needs good men such as you.
+		AI_Output(self,other,"DIA_GornOW_MetMilten_12_07");	//I'll do that. I'll go check out how they're doing there.
 	};
 };
 
@@ -128,8 +128,8 @@ func int DIA_GornOW_SeeYou_Condition()
 
 func void DIA_GornOW_Seeyou_Info()
 {
-	AI_Output(other,self,"DIA_GornOW_SeeYou_15_00");	//Еще увидимся.
-	AI_Output(self,other,"DIA_GornOW_SeeYou_12_01");	//Это точно.
+	AI_Output(other,self,"DIA_GornOW_SeeYou_15_00");	//We'll meet again.
+	AI_Output(self,other,"DIA_GornOW_SeeYou_12_01");	//You can count on it.
 	AI_StopProcessInfos(self);
 };
 

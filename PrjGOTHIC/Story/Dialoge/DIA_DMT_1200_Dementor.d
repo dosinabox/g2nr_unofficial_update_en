@@ -50,9 +50,9 @@ func void DIA_BridgeDementor_Info()
 	Wld_PlayEffect("DEMENTOR_FX",hero,hero,0,0,0,FALSE);
 	Wld_PlayEffect("spellFX_Fear",self,self,0,0,0,FALSE);
 	AI_PlayAni(self,"T_PRACTICEMAGIC5");
-	AI_Output(self,other,"DIA_BridgeDementor_19_00");	//Мы знали, что ты придешь!
-	AI_Output(self,other,"DIA_BridgeDementor_19_01");	//Мой Хозяин одержит победу и склонит весь мир к своим ногам.
-	AI_Output(self,other,"DIA_BridgeDementor_19_02");	//Ты наивный идиот! Ты понятия не имеешь, на что ты замахнулся, и я накажу тебя за это здесь и сейчас!
+	AI_Output(self,other,"DIA_BridgeDementor_19_00");	//We knew that you would come!
+	AI_Output(self,other,"DIA_BridgeDementor_19_01");	//My Master shall triumph and bring the whole world under his dominion.
+	AI_Output(self,other,"DIA_BridgeDementor_19_02");	//You misguided fool! You had no idea who you were up against, and I shall punish you here and now!
 	Npc_SetRefuseTalk(self,30);
 	if(DementorsDialogeAutoEndDisabled == FALSE)
 	{

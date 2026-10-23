@@ -36,12 +36,12 @@ func int DIA_Addon_Telbor_Hi_Condition()
 
 func void DIA_Addon_Telbor_Hi_Info()
 {
-	AI_Output(self,other,"DIA_Addon_Telbor_Hi_12_00");	//Эй, я в порядке.
+	AI_Output(self,other,"DIA_Addon_Telbor_Hi_12_00");	//Hey, I'm all right.
 	if(!Npc_IsDead(Pardos) && (Sklaven_Flucht == FALSE))
 	{
 		if(Pardos_Geheilt == FALSE)
 		{
-			AI_Output(self,other,"DIA_Addon_Telbor_Hi_12_01");	//А вот Пардос совсем неважно выглядит.
+			AI_Output(self,other,"DIA_Addon_Telbor_Hi_12_01");	//But Pardos is pretty much down and out.
 			if(Pardos.attribute[ATR_HITPOINTS] > 70)
 			{
 				Pardos.attribute[ATR_HITPOINTS] = 70;
@@ -49,7 +49,7 @@ func void DIA_Addon_Telbor_Hi_Info()
 		}
 		else
 		{
-			AI_Output(self,other,"DIA_Addon_Telbor_Hi_12_02");	//Спасибо за то, что помог Пардосу.
+			AI_Output(self,other,"DIA_Addon_Telbor_Hi_12_02");	//Thanks for helping Pardos.
 			if(Telbor_Once == FALSE)
 			{
 				B_GivePlayerXP(XP_Ambient);
@@ -57,7 +57,7 @@ func void DIA_Addon_Telbor_Hi_Info()
 			};
 		};
 	};
-	AI_Output(self,other,"DIA_Addon_Telbor_Hi_12_03");	//Если тебе что-то нужно, поговори с Патриком. Он у нас старший.
+	AI_Output(self,other,"DIA_Addon_Telbor_Hi_12_03");	//If there's anything you want, talk to Patrick. He's our spokesman.
 	AI_StopProcessInfos(self);
 };
 

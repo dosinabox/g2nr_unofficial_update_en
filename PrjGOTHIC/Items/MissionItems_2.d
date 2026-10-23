@@ -1,7 +1,7 @@
 
 instance ItMi_StoneOfKnowlegde_MIS(C_Item)
 {
-	name = "Камень знаний";
+	name = "Stone of Knowledge";
 	mainflag = ITEM_KAT_NONE;
 	flags = ITEM_MULTI;
 	value = 0;
@@ -13,7 +13,7 @@ instance ItMi_StoneOfKnowlegde_MIS(C_Item)
 
 instance ItWr_PaladinLetter_MIS(C_Item)
 {
-	name = "Письмо Гаронда лорду Хагену";
+	name = "A letter to Lord Hagen";
 	mainflag = ITEM_KAT_DOCS;
 	flags = ITEM_MISSION;
 	value = 0;
@@ -47,7 +47,7 @@ func void UsePaladinLetter()
 
 instance ItWr_LetterForGorn_MIS(C_Item)
 {
-	name = "Сообщение Милтена Горну";
+	name = "Milten's Note to Gorn";
 	mainflag = ITEM_KAT_DOCS;
 	flags = ITEM_MISSION;
 	value = 0;
@@ -93,7 +93,7 @@ instance ItKe_PrisonKey_MIS(C_Item)
 	visual = "ItKe_Key_01.3ds";
 	material = MAT_METAL;
 	description = name;
-	text[0] = "Это ключ от темницы в замке.";
+	text[0] = "The key to the dungeon in the castle.";
 	inv_rotz = -45;
 	inv_rotx = -25;
 	inv_roty = 0;
@@ -109,7 +109,7 @@ instance ItKe_OC_Store(C_Item)
 	visual = "ItKe_Key_02.3ds";
 	material = MAT_METAL;
 	description = name;
-	text[0] = "Это ключ от склада в замке.";
+	text[0] = "The key to the store room in the castle.";
 	inv_rotz = -45;
 	inv_rotx = -25;
 	inv_roty = 0;
@@ -178,7 +178,7 @@ func void UseGornsTreasure()
 
 instance ItWr_Silvestro_MIS(C_Item)
 {
-	name = "Записка Сильвестро";
+	name = "Silvestro's Note";
 	mainflag = ITEM_KAT_DOCS;
 	flags = ITEM_MISSION;
 	value = 0;
@@ -223,14 +223,14 @@ func void UseItwr_Silvestro()
 
 instance ItAt_ClawLeader(C_Item)
 {
-	name = "Когти";
+	name = "Claws";
 	mainflag = ITEM_KAT_NONE;
 	flags = ITEM_MULTI | ITEM_MISSION;
 	value = 100;
 	visual = "ItAt_ClawLeader.3DS";
 	material = MAT_LEATHER;
 	description = name;
-	text[0] = "Когти вожака стаи снепперов.";
+	text[0] = "Leader of the Pack's Claws";
 	text[5] = NAME_Value;
 	count[5] = value;
 };
@@ -262,7 +262,7 @@ func void UseOlav()
 
 /*instance ItMi_GoldPlate_MIS(C_Item)
 {
-	name = "Золотая тарелка";
+	name = "Gold Plate";
 	mainflag = ITEM_KAT_NONE;
 	flags = ITEM_MULTI;
 	value = Value_GoldPlate;
@@ -282,8 +282,8 @@ instance ItKe_Pass_MIS(C_Item)
 	visual = "ItKe_Key_04.3ds";
 	material = MAT_METAL;
 	description = name;
-	text[0] = "Этот маленький ключик";
-	text[1] = "открывает ворота Прохода.";
+	text[0] = "A small key.";
+	text[1] = "Opens the gate to the pass.";
 	inv_rotz = -45;
 	inv_rotx = -25;
 	inv_roty = 0;
@@ -299,7 +299,7 @@ instance ItKe_Bromor(C_Item)
 	visual = "ItKe_Key_02.3ds";
 	material = MAT_METAL;
 	description = name;
-	text[0] = "Ключ от комнаты в борделе.";
+	text[0] = "The key to the hotel.";
 	inv_rotz = -45;
 	inv_rotx = -25;
 	inv_roty = 0;
@@ -315,9 +315,9 @@ instance ItKe_Rune_MIS(C_Item)
 	visual = "ItKe_Key_01.3ds";
 	material = MAT_METAL;
 	description = name;
-	text[0] = "Сундук, к которому подходит";
-	text[1] = "этот ключ, находится под мостом.";
-	text[2] = "В нем лежит рунный камень.";
+	text[0] = "The chest this key belongs to";
+	text[1] = "is under a bridge.";
+	text[2] = "It contains a runestone.";
 	inv_rotz = -45;
 	inv_rotx = -25;
 	inv_roty = 0;
@@ -326,7 +326,7 @@ instance ItKe_Rune_MIS(C_Item)
 
 instance ItWr_Bloody_MIS(C_Item)
 {
-	name = "Записка алхимика";
+	name = "Alchemist's Notes";
 	mainflag = ITEM_KAT_DOCS;
 	flags = ITEM_MISSION;
 	value = 0;
@@ -335,7 +335,7 @@ instance ItWr_Bloody_MIS(C_Item)
 	on_state[0] = UseBloodMIS;
 	scemeName = "MAP";
 	description = name;
-	text[0] = "Яд кровавых мух.";
+	text[0] = "Bloodflies' Venom";
 };
 
 
@@ -370,7 +370,7 @@ func void UseBloodMIS()
 
 instance ItWr_Pfandbrief_MIS(C_Item)
 {
-	name = "Закладная";
+	name = "Note of Debenture";
 	mainflag = ITEM_KAT_DOCS;
 	flags = ITEM_MISSION;
 	value = 0;
@@ -403,7 +403,7 @@ func void UsePfandbrief()
 
 instance ItWr_Map_OldWorld_Oremines_MIS(C_Item)
 {
-	name = "Карта рудников Гаронда";
+	name = "Garond's Mine Map";
 	mainflag = ITEM_KAT_DOCS;
 	flags = ITEM_MULTI;
 	value = 50;
@@ -438,7 +438,7 @@ func void Use_Map_OldWorld_Oremines()
 
 instance ItWr_Map_OldWorld_Oremines_Small_MIS(C_Item)
 {
-	name = "Карта рудников Гаронда";
+	name = "Garond's Mine Map";
 	mainflag = ITEM_KAT_DOCS;
 	flags = ITEM_MULTI;
 	value = 50;
@@ -475,7 +475,7 @@ var int Manowar_Once;
 
 instance ItWr_Manowar(C_Item)
 {
-	name = "Текст песни";
+	name = "Song lyrics";
 	mainflag = ITEM_KAT_DOCS;
 	flags = ITEM_MISSION;
 	value = 0;
@@ -517,7 +517,7 @@ func void UseManowar()
 
 instance ItWr_KDWLetter(C_Item)
 {
-	name = "Сообщение";
+	name = "Message";
 	mainflag = ITEM_KAT_DOCS;
 	flags = ITEM_MISSION;
 	value = 0;
@@ -526,7 +526,7 @@ instance ItWr_KDWLetter(C_Item)
 	on_state[0] = UseKDWLetter;
 	scemeName = "MAP";
 	description = name;
-	text[0] = "из замерзшего лагеря в Долине Рудников.";
+	text[0] = "From a frozen camp in the Valley of Mines.";
 };
 
 
@@ -551,7 +551,7 @@ func void UseKDWLetter()
 
 instance ItWr_GilbertLetter(C_Item)
 {
-	name = "Записка";
+	name = "Note";
 	mainflag = ITEM_KAT_DOCS;
 	flags = ITEM_MISSION;
 	value = 0;
@@ -560,7 +560,7 @@ instance ItWr_GilbertLetter(C_Item)
 	on_state[0] = UseGilbertLetter;
 	scemeName = "MAP";
 	description = name;
-	text[0] = "из пещеры в Долине Рудников.";
+	text[0] = "From a cave in the Valley of Mines.";
 };
 
 
@@ -598,7 +598,7 @@ instance ItRi_HP_01_Tengron(C_Item)
 	wear = WEAR_EFFECT;
 	effect = "SPELLFX_ITEMGLIMMER";
 	description = "Кольцо жизни";
-	text[0] = "Это кольцо принадлежит Тенгрону.";
+	text[0] = "Tengron's ring.";
 	text[2] = NAME_Bonus_HpMax;
 	count[2] = Ri_Hp;
 	text[5] = NAME_Value;

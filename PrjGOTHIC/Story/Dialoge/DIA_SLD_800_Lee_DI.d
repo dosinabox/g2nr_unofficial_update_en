@@ -16,7 +16,7 @@ instance DIA_Lee_DI_Hallo(C_Info)
 	nr = 2;
 	condition = DIA_Lee_DI_Hallo_Condition;
 	information = DIA_Lee_DI_Hallo_Info;
-	description = "Что ты будешь делать?";
+	description = "What job will you take over?";
 };
 
 
@@ -30,8 +30,8 @@ func int DIA_Lee_DI_Hallo_Condition()
 
 func void DIA_Lee_DI_Hallo_Info()
 {
-	AI_Output(other,self,"DIA_Lee_DI_Hallo_15_00");	//Что ты будешь делать?
-	AI_Output(self,other,"DIA_Lee_DI_Hallo_04_01");	//Кто-то должен охранять корабль. Я останусь здесь и позабочусь, чтобы он был на месте, когда ты вернешься.
+	AI_Output(other,self,"DIA_Lee_DI_Hallo_15_00");	//What job will you take over?
+	AI_Output(self,other,"DIA_Lee_DI_Hallo_04_01");	//Someone has to watch the ship. I'll stay here and make sure that it's still around when you come back.
 };
 
 
@@ -42,7 +42,7 @@ instance DIA_Lee_DI_PERM6(C_Info)
 	condition = DIA_Lee_DI_PERM6_Condition;
 	information = DIA_Lee_DI_PERM6_Info;
 	permanent = TRUE;
-	description = "Как мой корабль?";
+	description = "How's my ship?";
 };
 
 
@@ -56,14 +56,14 @@ func int DIA_Lee_DI_PERM6_Condition()
 
 func void DIA_Lee_DI_PERM6_Info()
 {
-	AI_Output(other,self,"DIA_Lee_DI_PERM6_15_00");	//Как мой корабль?
+	AI_Output(other,self,"DIA_Lee_DI_PERM6_15_00");	//How's my ship?
 	if(OrkSturmDI == FALSE)
 	{
-		AI_Output(self,other,"DIA_Lee_DI_PERM6_04_01");	//Не волнуйся. Я держу все под контролем.
+		AI_Output(self,other,"DIA_Lee_DI_PERM6_04_01");	//Don't worry. I've got everything under control.
 	}
 	else
 	{
-		AI_Output(self,other,"DIA_Lee_DI_PERM6_04_02");	//Все отлично. Эти жалкие орки могут возвращаться, когда хотят. Я опять устрою им взбучку.
+		AI_Output(self,other,"DIA_Lee_DI_PERM6_04_02");	//Everything's fine. Those miserable orcs are welcome to come back any time. Then they'll get their next hiding.
 	};
 	AI_StopProcessInfos(self);
 };
@@ -126,7 +126,7 @@ instance DIA_Lee_DI_Teach(C_Info)
 	condition = DIA_Lee_DI_Teach_Condition;
 	information = DIA_Lee_DI_Teach_Info;
 	permanent = TRUE;
-	description = "Я хочу потренироваться.";
+	description = "I need training.";
 };
 
 
@@ -140,14 +140,14 @@ func int DIA_Lee_DI_Teach_Condition()
 
 func void DIA_Lee_DI_Teach_Info()
 {
-	AI_Output(other,self,"DIA_Lee_DI_Teach_15_00");	//Я хочу потренироваться.
+	AI_Output(other,self,"DIA_Lee_DI_Teach_15_00");	//I need some training.
 	if((VisibleTalentValue(NPC_TALENT_1H) < TeachLimit_1H_Lee) && (VisibleTalentValue(NPC_TALENT_2H) < TeachLimit_2H_Lee))
 	{
 		if((VisibleTalentValue(NPC_TALENT_1H) <= 30) || (VisibleTalentValue(NPC_TALENT_2H) <= 30))
 		{
-			AI_Output(self,other,"DIA_Lee_DI_Teach_1H_1_04_00");	//Твоя защита ужасна, но мы что-нибудь сделаем с этим.
+			AI_Output(self,other,"DIA_Lee_DI_Teach_1H_1_04_00");	//Your defense is terrible, but it will have to do somehow.
 		};
-		AI_Output(self,other,"DIA_Lee_DI_Teach_04_01");	//Что именно ты хочешь улучшить?
+		AI_Output(self,other,"DIA_Lee_DI_Teach_04_01");	//What exactly do you want to train?
 	};
 	B_BuildLearnDialog_Lee_DI();
 };
@@ -202,7 +202,7 @@ instance DIA_Lee_DI_UndeadDragonDead(C_Info)
 	condition = DIA_Lee_DI_UndeadDragonDead_Condition;
 	information = DIA_Lee_DI_UndeadDragonDead_Info;
 	permanent = TRUE;
-	description = "Мы можем отчаливать. Враг мертв.";
+	description = "We can be on our way now.";
 };
 
 
@@ -216,19 +216,19 @@ func int DIA_Lee_DI_UndeadDragonDead_Condition()
 
 func void DIA_Lee_DI_UndeadDragonDead_Info()
 {
-	AI_Output(other,self,"DIA_Lee_DI_UndeadDragonDead_15_00");	//Мы можем отчаливать. Враг мертв.
-	AI_Output(self,other,"DIA_Lee_DI_UndeadDragonDead_04_01");	//Очень хорошо. Тогда скажи капитану, чтобы поднимал якорь.
+	AI_Output(other,self,"DIA_Lee_DI_UndeadDragonDead_15_00");	//We can be on our way now. The enemy's dead.
+	AI_Output(self,other,"DIA_Lee_DI_UndeadDragonDead_04_01");	//Very good. Then tell the captain to weigh anchor.
 	if((DIA_Lee_DI_UndeadDragonDead_OneTime == FALSE) && (other.guild == GIL_DJG))
 	{
-		AI_Output(self,other,"DIA_Lee_DI_UndeadDragonDead_04_02");	//Ты ведь доставишь меня на материк, да?
-		AI_Output(other,self,"DIA_Lee_DI_UndeadDragonDead_15_03");	//Да. Хоринис проживет и без тебя.
-		AI_Output(self,other,"DIA_Lee_Add_04_26");	//Значит, я, наконец, смогу нанести королю так долго откладываемый визит вежливости.
-		AI_Output(self,other,"DIA_Lee_Add_04_27");	//Я столько ждал этого...
-		AI_Output(self,other,"DIA_Lee_DI_UndeadDragonDead_04_05");	//Как ты думаешь? Разве терпение не должно быть вознаграждено?
-		AI_Output(other,self,"DIA_Lee_DI_UndeadDragonDead_15_06");	//Терпение и убийственные доводы.
-		AI_Output(self,other,"DIA_Lee_DI_UndeadDragonDead_04_07");	//(смеется) Да. Без хорошего отряда ничего не получится. Для меня было большой честью биться с тобой бок о бок.
+		AI_Output(self,other,"DIA_Lee_DI_UndeadDragonDead_04_02");	//You'll take me to the mainland, won't you?
+		AI_Output(other,self,"DIA_Lee_DI_UndeadDragonDead_15_03");	//Yes. Khorinis will survive without you.
+		AI_Output(self,other,"DIA_Lee_Add_04_26");	//Then I can finally pay my long delayed visit to the King.
+		AI_Output(self,other,"DIA_Lee_Add_04_27");	//I've waited a long time for this...
+		AI_Output(self,other,"DIA_Lee_DI_UndeadDragonDead_04_05");	//What do you think? Shouldn't patience finally be rewarded?
+		AI_Output(other,self,"DIA_Lee_DI_UndeadDragonDead_15_06");	//Patience and some striking arguments.
+		AI_Output(self,other,"DIA_Lee_DI_UndeadDragonDead_04_07");	//(laughs) Yeah. It won't work without a bit of armed force. It was an honor going into battle with you.
 	};
-	AI_Output(self,other,"DIA_Lee_DI_UndeadDragonDead_04_08");	//Может быть, когда-нибудь наши пути пересекутся вновь...
+	AI_Output(self,other,"DIA_Lee_DI_UndeadDragonDead_04_08");	//May our paths cross again some day after this adventure.
 	AI_StopProcessInfos(self);
 	if(DIA_Lee_DI_UndeadDragonDead_OneTime == FALSE)
 	{

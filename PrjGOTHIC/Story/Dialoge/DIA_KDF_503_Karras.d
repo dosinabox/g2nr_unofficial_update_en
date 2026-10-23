@@ -32,27 +32,27 @@ func void DIA_Karras_Hello_Info()
 {
 	if(other.guild == GIL_NOV)
 	{
-		AI_Output(self,other,"DIA_Karras_Hello_10_00");	//Что я могу сделать для тебя, послушник?
+		AI_Output(self,other,"DIA_Karras_Hello_10_00");	//What can I do for you, novice?
 	}
 	else if(other.guild == GIL_KDF)
 	{
-		AI_Output(self,other,"DIA_Karras_Hello_10_01");	//Что я могу сделать для тебя, брат?
+		AI_Output(self,other,"DIA_Karras_Hello_10_01");	//What can I do for you, Brother?
 	}
 	else if(other.guild == GIL_PAL)
 	{
-		AI_Output(self,other,"DIA_Karras_Hello_10_02");	//Благородные воины Инноса редко останавливаются здесь.
-		AI_Output(self,other,"DIA_Karras_Hello_10_03");	//Что я могу сделать для тебя?
+		AI_Output(self,other,"DIA_Karras_Hello_10_02");	//The honorable warriors of Innos rarely stray into these rooms.
+		AI_Output(self,other,"DIA_Karras_Hello_10_03");	//What can I do for you?
 	}
 	else
 	{
-		AI_Output(self,other,"DIA_Karras_Hello_10_04");	//(недоверчиво) Что ты делаешь здесь?
+		AI_Output(self,other,"DIA_Karras_Hello_10_04");	//(mistrustful) What are you doing here?
 	};
 };
 
 
 func void B_Karras_Good()
 {
-	AI_Output(self,other,"DIA_Karras_Success_10_01");	//Отлично, мой юный друг.
+	AI_Output(self,other,"DIA_Karras_Success_10_01");	//Well done, my young friend.
 };
 
 instance DIA_Karras_Mission(C_Info)
@@ -61,7 +61,7 @@ instance DIA_Karras_Mission(C_Info)
 	nr = 2;
 	condition = DIA_Karras_Mission_Condition;
 	information = DIA_Karras_Mission_Info;
-	description = "Я пришел почитать писания.";
+	description = "I have come to read the scriptures.";
 };
 
 
@@ -72,11 +72,11 @@ func int DIA_Karras_Mission_Condition()
 
 func void DIA_Karras_Mission_Info()
 {
-	AI_Output(other,self,"DIA_Karras_Mission_15_00");	//Я пришел почитать писания.
+	AI_Output(other,self,"DIA_Karras_Mission_15_00");	//I have come to read the scriptures.
 	if(other.guild == GIL_NOV)
 	{
-		AI_Output(self,other,"DIA_Karras_Mission_10_01");	//Понимаю. Если тебе удастся выкроить время при изучении писаний, обратись ко мне.
-		AI_Output(self,other,"DIA_Karras_Mission_10_02");	//Есть один вопрос, в котором мне не помешала бы помощь здравомыслящего послушника.
+		AI_Output(self,other,"DIA_Karras_Mission_10_01");	//I understand. If you can ever make some time between your tedious studies, come to me.
+		AI_Output(self,other,"DIA_Karras_Mission_10_02");	//There is yet another matter for which I could use a discreet novice.
 	}
 	else if((other.guild == GIL_PAL) || (other.guild == GIL_KDF) || Npc_KnowsInfo(other,DIA_Karras_InnosEyeRetrieved))
 	{
@@ -84,7 +84,7 @@ func void DIA_Karras_Mission_Info()
 	}
 	else
 	{
-		AI_Output(self,other,"DIA_Richter_Hello_MayBe_10_02");	//По крайней мере, ты мог бы обращаться ко мне более почтительно.
+		AI_Output(self,other,"DIA_Richter_Hello_MayBe_10_02");	//The least you can do is address me in a more appropriate tone.
 		AI_StopProcessInfos(self);
 	};
 };
@@ -96,7 +96,7 @@ instance DIA_Karras_Aufgabe(C_Info)
 	nr = 2;
 	condition = DIA_Karras_Aufgabe_Condition;
 	information = DIA_Karras_Aufgabe_Info;
-	description = "У тебя есть поручение для меня?";
+	description = "You have an assignment for me?";
 };
 
 
@@ -110,14 +110,14 @@ func int DIA_Karras_Aufgabe_Condition()
 
 func void DIA_Karras_Aufgabe_Info()
 {
-	AI_Output(other,self,"DIA_Karras_Aufgabe_15_00");	//У тебя есть поручение для меня?
-	AI_Output(self,other,"DIA_Karras_Aufgabe_10_01");	//Да. Это касается безумного Игнаца. Он живет в Хоринисе и экспериментирует с различными зельями и лечебными настойками. Но также он занимается магическими заклинаниями.
-	AI_Output(self,other,"DIA_Karras_Aufgabe_10_02");	//И это очень беспокоит меня. Я задаю себе вопрос - а угодна ли эта магия Инносу?
-	AI_Output(self,other,"DIA_Karras_Aufgabe_10_03");	//Чтобы проверить это, мне хотелось бы заполучить некоторые из его свитков.
-	AI_Output(self,other,"DIA_Karras_Aufgabe_10_04");	//Я хочу, чтобы ты отправился в город и купил у него три свитка для меня.
-	AI_Output(self,other,"DIA_Karras_Aufgabe_10_05");	//Но никому ни слова - понятно?
-	AI_Output(other,self,"DIA_Karras_Aufgabe_15_06");	//Конечно.
-	AI_Output(self,other,"DIA_Karras_Aufgabe_10_07");	//Вот 150 золотых монет. Это должно компенсировать твои затраты.
+	AI_Output(other,self,"DIA_Karras_Aufgabe_15_00");	//You have an assignment for me?
+	AI_Output(self,other,"DIA_Karras_Aufgabe_10_01");	//Yes. It's about this crazy Ignaz. He lives in Khorinis and experiments with various potions and healing draughts. But also magic spells.
+	AI_Output(self,other,"DIA_Karras_Aufgabe_10_02");	//And that's exactly what worries me. I ask myself if his magic is pleasing to Innos.
+	AI_Output(self,other,"DIA_Karras_Aufgabe_10_03");	//In order to test this, I need some of his spell scrolls.
+	AI_Output(self,other,"DIA_Karras_Aufgabe_10_04");	//I want you to go into the city and obtain three of his spell scrolls for me.
+	AI_Output(self,other,"DIA_Karras_Aufgabe_10_05");	//But not a word to anyone - is that clear?
+	AI_Output(other,self,"DIA_Karras_Aufgabe_15_06");	//Sure.
+	AI_Output(self,other,"DIA_Karras_Aufgabe_10_07");	//Here are 150 gold pieces. That should cover your expenses.
 	MIS_KarrasVergessen = LOG_RUNNING;
 	Log_CreateTopic(TOPIC_KarrasCharm,LOG_MISSION);
 	Log_SetTopicStatus(TOPIC_KarrasCharm,LOG_RUNNING);
@@ -139,7 +139,7 @@ instance DIA_Karras_Success(C_Info)
 	nr = 2;
 	condition = DIA_Karras_Success_Condition;
 	information = DIA_Karras_Success_Info;
-	description = "Вот свитки, которые ты хотел получить.";
+	description = "Here are the spell scrolls you wanted.";
 };
 
 
@@ -156,14 +156,14 @@ func int DIA_Karras_Success_Condition()
 
 func void DIA_Karras_Success_Info()
 {
-	AI_Output(other,self,"DIA_Karras_Success_15_00");	//Вот свитки, которые ты хотел получить.
+	AI_Output(other,self,"DIA_Karras_Success_15_00");	//Here are the spell scrolls you wanted.
 	B_GiveInvItems(other,self,ItSc_Charm,3);
 	B_Karras_Good();
 	if(other.guild == GIL_NOV)
 	{
-		AI_Output(self,other,"DIA_Karras_Success_10_02");	//Теперь ты можешь полностью посвятить себя обучению в библиотеке.
+		AI_Output(self,other,"DIA_Karras_Success_10_02");	//But now it is time that you devote yourself to your studies.
 	};
-	AI_Output(self,other,"DIA_Karras_Success_10_03");	//И возьми этот свиток в качестве награды.
+	AI_Output(self,other,"DIA_Karras_Success_10_03");	//And take this spell scroll as a reward.
 	B_GiveInvItems(self,other,ItSc_SumWolf,1);
 	MIS_KarrasVergessen = LOG_SUCCESS;
 	B_GivePlayerXP(XP_KarrasCharm);
@@ -176,7 +176,7 @@ instance DIA_Karras_JOB(C_Info)
 	nr = 2;
 	condition = DIA_Karras_JOB_Condition;
 	information = DIA_Karras_JOB_Info;
-	description = "А чем именно ты занимаешься?";
+	description = "What exactly is your job?";
 };
 
 
@@ -187,17 +187,17 @@ func int DIA_Karras_JOB_Condition()
 
 func void DIA_Karras_JOB_Info()
 {
-	AI_Output(other,self,"DIA_Karras_JOB_15_00");	//А чем именно ты занимаешься?
-	AI_Output(self,other,"DIA_Karras_JOB_10_01");	//Я отвечаю за обучение магов искусству сферического проявления.
-	AI_Output(other,self,"DIA_Karras_JOB_15_02");	//Что это означает?
-	AI_Output(self,other,"DIA_Karras_JOB_10_03");	//Ну, я обучаю их вызову существ из других измерений или сфер.
-	AI_Output(self,other,"DIA_Karras_JOB_10_04");	//Это обычно называется просто вызовом, хотя это определение недостаточно полно отражает суть искусства вызова слуг.
+	AI_Output(other,self,"DIA_Karras_JOB_15_00");	//What exactly is your job?
+	AI_Output(self,other,"DIA_Karras_JOB_10_01");	//It is my responsibility to train mages in the art of spherical manifestation.
+	AI_Output(other,self,"DIA_Karras_JOB_15_02");	//What does that mean?
+	AI_Output(self,other,"DIA_Karras_JOB_10_03");	//Well, I teach them how to summon creatures or beings from other states or spheres.
+	AI_Output(self,other,"DIA_Karras_JOB_10_04");	//This is usually called summoning, although this expression alone is insufficient for the art of calling a servant.
 	if((other.guild == GIL_NOV) || (other.guild == GIL_KDF))
 	{
-		AI_Output(self,other,"DIA_Karras_JOB_10_05");	//Кроме того, у меня есть очень интересные свитки, которых нет даже у Горакса.
+		AI_Output(self,other,"DIA_Karras_JOB_10_05");	//Furthermore, I own some interesting spell scrolls which Gorax does not have.
 		if(other.guild == GIL_NOV)
 		{
-			AI_Output(self,other,"DIA_Karras_JOB_10_06");	//Но я могу продать их только членам нашего Ордена.
+			AI_Output(self,other,"DIA_Karras_JOB_10_06");	//But I only make them available to members of the Order.
 			Log_CreateTopic(TOPIC_KlosterTrader,LOG_NOTE);
 			B_LogEntries(TOPIC_KlosterTrader,"Мастер Каррас из монастыря может продать мне свитки с заклинаниями. Но для этого я должен быть магом Огня.");
 			Log_CreateTopic(TOPIC_KlosterTeacher,LOG_NOTE);
@@ -250,7 +250,7 @@ func int DIA_Karras_Trade_Condition()
 
 func void DIA_Karras_Trade_Info()
 {
-	AI_Output(other,self,"DIA_Karras_Trade_15_00");	//Покажи мне свои товары.
+	AI_Output(other,self,"DIA_Karras_Trade_15_00");	//Show me your wares.
 	if(Npc_HasItems(other,Holy_Hammer_MIS))
 	{
 		B_Karras_Good();
@@ -268,7 +268,7 @@ instance DIA_Karras_TEACH(C_Info)
 	condition = DIA_Karras_TEACH_Condition;
 	information = DIA_Karras_TEACH_Info;
 	permanent = TRUE;
-	description = "Я хочу изучить новые заклинания.";
+	description = "Teach me (create runes).";
 };
 
 
@@ -319,7 +319,7 @@ func void DIA_Karras_TEACH_Info()
 	};
 	if(abletolearn < 1)
 	{
-		AI_Output(self,other,"DIA_Karras_TEACH_10_01");	//В настоящий момент мне нечему учить тебя.
+		AI_Output(self,other,"DIA_Karras_TEACH_10_01");	//For the moment, there is nothing you can learn from me.
 		if(Npc_GetTalentSkill(other,NPC_TALENT_MAGE) == 0)
 		{
 			PrintScreen(PRINT_MAGCIRCLES_NEEDFIRST,-1,-1,FONT_ScreenSmall,2);
@@ -386,18 +386,18 @@ func int DIA_Karras_CIRCLE4_Condition()
 
 func void DIA_Karras_CIRCLE4_Info()
 {
-	AI_Output(other,self,"DIA_Karras_CIRCLE4_15_00");	//Я хочу изучить четвертый Круг магии.
+	AI_Output(other,self,"DIA_Karras_CIRCLE4_15_00");	//I want to learn the fourth Circle of Magic.
 	if(MIS_ReadyforChapter4 == TRUE)
 	{
 		if(B_TeachMagicCircle(self,other,4))
 		{
-			AI_Output(self,other,"DIA_Karras_CIRCLE4_10_01");	//Хорошо. Для этого ты располагаешь всем необходимым. Войди же в четвертый круг, да пребудет с тобой сила этой новой магии.
-			AI_Output(self,other,"DIA_Karras_CIRCLE4_10_02");	//Ты через многое прошел, и Иннос будет продолжать освещать твой путь.
+			AI_Output(self,other,"DIA_Karras_CIRCLE4_10_01");	//Good. All the signs are fulfilled. Enter now the fourth circle, so that the power of the new magic will be within you.
+			AI_Output(self,other,"DIA_Karras_CIRCLE4_10_02");	//You have come a long way, and Innos will continue to light your path.
 		};
 	}
 	else
 	{
-		AI_Output(self,other,"DIA_Karras_CIRCLE4_10_04");	//Время еще не пришло.
+		AI_Output(self,other,"DIA_Karras_CIRCLE4_10_04");	//The time is not yet ripe.
 	};
 };
 
@@ -424,20 +424,20 @@ func int DIA_Karras_CIRCLE5_Condition()
 
 func void DIA_Karras_CIRCLE5_Info()
 {
-	AI_Output(other,self,"DIA_Karras_CIRCLE5_15_00");	//Я хочу изучить пятый Круг Магии.
+	AI_Output(other,self,"DIA_Karras_CIRCLE5_15_00");	//I want to learn the fifth Circle of Magic.
 	if(Kapitel >= 5)
 	{
 		if(B_TeachMagicCircle(self,other,5))
 		{
-			AI_Output(self,other,"DIA_Karras_CIRCLE5_10_01");	//Войди же в пятый круг магии. Тебе станет подвластна могущественная магия, несравнимая с тем, чем ты владел ранее.
-			AI_Output(self,other,"DIA_Karras_CIRCLE5_10_02");	//Используй эту силу во благо, брат - тьма еще сильна, и сильны твои враги.
-			AI_Output(self,other,"DIA_Karras_CIRCLE5_10_03");	//Я не могу сопроводить тебя по пути к шестому и наивысшему Кругу Магии. Сам Пирокар введет тебя в него, когда придет время.
+			AI_Output(self,other,"DIA_Karras_CIRCLE5_10_01");	//Then enter now into the fifth circle of magic. You will command mightier magic than ever before.
+			AI_Output(self,other,"DIA_Karras_CIRCLE5_10_02");	//Use its power wisely, Brother - for the darkness is still strong and so are your enemies.
+			AI_Output(self,other,"DIA_Karras_CIRCLE5_10_03");	//I cannot accompany you into the sixth and highest Circle of magic. Pyrokar himself will ordain you when the time comes.
 			B_LogEntry(TOPIC_KlosterTeacher,"Мастер Пирокар посвятит меня в шестой круг магии.");
 		};
 	}
 	else
 	{
-		AI_Output(self,other,"DIA_Karras_CIRCLE4_10_04");	//Время еще не пришло.
+		AI_Output(self,other,"DIA_Karras_CIRCLE4_10_04");	//The time is not yet ripe.
 	};
 };
 
@@ -464,34 +464,34 @@ func void DIA_Karras_ChasePedro_Info()
 {
 	if(other.guild == GIL_KDF)
 	{
-		AI_Output(self,other,"DIA_Karras_ChasePedro_10_00");	//Брат, тебе нельзя терять времени. Ты должен найти Педро и вернуть Глаз Инноса монастырю.
-		AI_Output(self,other,"DIA_Karras_ChasePedro_10_01");	//Если Глаз не вернуть, мы все обречены.
+		AI_Output(self,other,"DIA_Karras_ChasePedro_10_00");	//Brother, you cannot lose any time. You must hunt down Pedro and return the Eye of Innos to the monastery.
+		AI_Output(self,other,"DIA_Karras_ChasePedro_10_01");	//If the Eye is not retrieved, we shall all be lost.
 	}
 	else
 	{
-		AI_Output(self,other,"DIA_Karras_ChasePedro_10_02");	//Что ты делаешь здесь? Разве ты не должен сейчас искать коварного предателя Педро?
+		AI_Output(self,other,"DIA_Karras_ChasePedro_10_02");	//What are you doing here? Shouldn't you be on your way and looking for the underhanded traitor Pedro?
 		Info_ClearChoices(DIA_Karras_ChasePedro);
-		Info_AddChoice(DIA_Karras_ChasePedro,"Это подождет. Есть другие, более важные дела.",DIA_Karras_ChasePedro_Later);
-		Info_AddChoice(DIA_Karras_ChasePedro,"Ему все равно далеко не уйти.",DIA_Karras_ChasePedro_WontEscape);
+		Info_AddChoice(DIA_Karras_ChasePedro,"Later. There's something I have to take care of first.",DIA_Karras_ChasePedro_Later);
+		Info_AddChoice(DIA_Karras_ChasePedro,"He's not going to get very far.",DIA_Karras_ChasePedro_WontEscape);
 	};
 };
 
 func void DIA_Karras_ChasePedro_Later()
 {
-	AI_Output(other,self,"DIA_Karras_ChasePedro_Later_15_00");	//Это подождет. Есть другие, более важные дела.
-	AI_Output(self,other,"DIA_Karras_ChasePedro_Later_10_01");	//Да ты представляешь, что эта потеря означает для монастыря? Глаз Инноса - грозное оружие.
-	AI_Output(self,other,"DIA_Karras_ChasePedro_Later_10_02");	//Никто не в состоянии предугадать, что враг намеревается сделать с этим амулетом, но он что-то задумал, и мы должны предотвратить эту беду.
-	AI_Output(self,other,"DIA_Karras_ChasePedro_Later_10_03");	//Так отправляйся же немедленно на поиски и найди этого вора!
+	AI_Output(other,self,"DIA_Karras_ChasePedro_Later_15_00");	//Later. There's something I have to take care of first.
+	AI_Output(self,other,"DIA_Karras_ChasePedro_Later_10_01");	//Do you have any idea what this loss means for the monastery? The Eye of Innos is a powerful weapon.
+	AI_Output(self,other,"DIA_Karras_ChasePedro_Later_10_02");	//No one can foresee what the enemy intends to do with the amulet, but he is planning something and we must prevent it.
+	AI_Output(self,other,"DIA_Karras_ChasePedro_Later_10_03");	//So get moving immediately and track down the thief!
 	AI_StopProcessInfos(self);
 };
 
 func void DIA_Karras_ChasePedro_WontEscape()
 {
-	AI_Output(other,self,"DIA_Karras_ChasePedro_WontEscape_15_00");	//Ему все равно далеко не уйти.
-	AI_Output(self,other,"DIA_Karras_ChasePedro_WontEscape_10_01");	//Я очень надеюсь на это, ради твоего же блага. Если же ему удастся уйти из-за того, что ты болтаешься здесь, я лично позабочусь о том, чтобы ты предстал перед трибуналом.
-	AI_Output(other,self,"DIA_Karras_ChasePedro_WontEscape_15_02");	//А в чем меня можно обвинить?
-	AI_Output(self,other,"DIA_Karras_ChasePedro_WontEscape_10_03");	//В заговоре с врагом. Не нужно большого воображения, чтобы представить себе наказание за такое преступление.
-	AI_Output(self,other,"DIA_Karras_ChasePedro_WontEscape_10_04");	//А теперь не теряй времени попусту. В противном случае, боюсь, при следующей нашей встрече ты будешь гореть на костре.
+	AI_Output(other,self,"DIA_Karras_ChasePedro_WontEscape_15_00");	//He's not going to get very far.
+	AI_Output(self,other,"DIA_Karras_ChasePedro_WontEscape_10_01");	//I hope so for your sake. If he should escape because you've been lollygagging here, I will personally drag you before the tribunal.
+	AI_Output(other,self,"DIA_Karras_ChasePedro_WontEscape_15_02");	//What would you accuse me of?
+	AI_Output(self,other,"DIA_Karras_ChasePedro_WontEscape_10_03");	//Conspiracy with the enemy. It takes little imagination to picture the punishment for such an offense.
+	AI_Output(self,other,"DIA_Karras_ChasePedro_WontEscape_10_04");	//And now see to it that you lose no more time, otherwise the next time we meet, it will be at the stake.
 	AI_StopProcessInfos(self);
 };
 
@@ -520,7 +520,7 @@ func int DIA_Karras_NeedInfo_Condition()
 
 func void DIA_Karras_NeedInfo_Info()
 {
-	AI_Output(self,other,"DIA_Karras_NeedInfo_10_00");	//Ты знаешь, что тебе нужно делать. Так иди же!
+	AI_Output(self,other,"DIA_Karras_NeedInfo_10_00");	//You know everything you need to know. Now be on your way!
 	AI_StopProcessInfos(self);
 };
 
@@ -531,7 +531,7 @@ instance DIA_Karras_InnosEyeRetrieved(C_Info)
 	nr = 1;
 	condition = DIA_Karras_InnosEyeRetrieved_Condition;
 	information = DIA_Karras_InnosEyeRetrieved_Info;
-	description = "Я принес назад Глаз Инноса.";
+	description = "I have brought back the Eye of Innos.";
 };
 
 
@@ -545,19 +545,19 @@ func int DIA_Karras_InnosEyeRetrieved_Condition()
 
 func void DIA_Karras_InnosEyeRetrieved_Info()
 {
-	AI_Output(other,self,"DIA_Karras_InnosEyeRetrieved_15_00");	//Я принес назад Глаз Инноса.
-	AI_Output(self,other,"DIA_Karras_InnosEyeRetrieved_10_01");	//Я так рад, что тебе удалось вырвать Глаз из лап врага.
+	AI_Output(other,self,"DIA_Karras_InnosEyeRetrieved_15_00");	//I have brought back the Eye of Innos.
+	AI_Output(self,other,"DIA_Karras_InnosEyeRetrieved_10_01");	//I am relieved that you were able to snatch the Eye away from the enemy.
 	if(other.guild != GIL_KDF)
 	{
-		AI_Output(self,other,"DIA_Karras_Success_10_02");	//Теперь ты можешь полностью посвятить себя обучению в библиотеке.
-		AI_Output(self,other,"DIA_Karras_JOB_10_05");	//Кроме того, у меня есть очень интересные свитки, которых нет даже у Горакса.
+		AI_Output(self,other,"DIA_Karras_Success_10_02");	//But now it is time that you devote yourself to your studies.
+		AI_Output(self,other,"DIA_Karras_JOB_10_05");	//Furthermore, I own some interesting spell scrolls which Gorax does not have.
 		Log_CreateTopic(TOPIC_KlosterTrader,LOG_NOTE);
 		B_LogEntry(TOPIC_KlosterTrader,"Мастер Каррас из монастыря может продать мне свитки с заклинаниями.");
 	};
-	AI_Output(self,other,"DIA_Karras_InnosEyeRetrieved_10_02");	//Но опасность все еще нависает над нами. Враг разрабатывает новые планы и претворяет их в жизнь с необычайной агрессивностью.
-	AI_Output(other,self,"DIA_Karras_InnosEyeRetrieved_15_03");	//Я уже почувствовал это на своей шкуре.
-	AI_Output(self,other,"DIA_Karras_InnosEyeRetrieved_10_04");	//Сейчас не время для шуток. Ситуация серьезна. Очень серьезна. Теперь мы даже не знаем, кому можно доверять, а кому нет.
-	AI_Output(self,other,"DIA_Karras_InnosEyeRetrieved_10_05");	//Враг уже преуспел в искушении послушника Педро. Он может преуспеть в этом и со многими другими.
+	AI_Output(self,other,"DIA_Karras_InnosEyeRetrieved_10_02");	//But the danger has not been averted. Evil is making further plans and is proceeding with unusual aggression.
+	AI_Output(other,self,"DIA_Karras_InnosEyeRetrieved_15_03");	//I've already figured that out for myself.
+	AI_Output(self,other,"DIA_Karras_InnosEyeRetrieved_10_04");	//Do not mock me. The situation is serious, very serious, and we don't know whom we can trust.
+	AI_Output(self,other,"DIA_Karras_InnosEyeRetrieved_10_05");	//The enemy has already succeeded in leading the novice Pedro into temptation, and he may have success with many others.
 	B_GivePlayerXP(XP_AmbientKap3);
 };
 
@@ -569,7 +569,7 @@ instance DIA_Karras_KAP3_Perm(C_Info)
 	condition = DIA_Karras_KAP3_Perm_Condition;
 	information = DIA_Karras_KAP3_Perm_Info;
 	permanent = TRUE;
-	description = "Как продвигаются твои исследования?";
+	description = "How are your studies coming along?";
 };
 
 
@@ -583,32 +583,32 @@ func int DIA_Karras_KAP3_Perm_Condition()
 
 func void DIA_Karras_KAP3_Perm_Info()
 {
-	AI_Output(other,self,"DIA_Karras_KAP3_Perm_15_00");	//Как продвигаются твои исследования?
+	AI_Output(other,self,"DIA_Karras_KAP3_Perm_15_00");	//How are your studies coming along?
 	if((MIS_KarrasResearchDMT == FALSE) && (PyrokarToldKarrasToResearchDMT == TRUE) && (other.guild == GIL_KDF))
 	{
-		AI_Output(self,other,"DIA_Karras_KAP3_Perm_10_01");	//Я смог выяснить кое-что об Ищущих.
-		AI_Output(other,self,"DIA_Karras_KAP3_Perm_15_02");	//И что это такое?
-		AI_Output(self,other,"DIA_Karras_KAP3_Perm_10_03");	//Они имеют очевидное демоническое происхождение. Ну, по крайней мере, они находятся или находились под влиянием демонов.
-		AI_Output(self,other,"DIA_Karras_KAP3_Perm_10_04");	//Будь осторожен при встрече с ними.
-		AI_Output(other,self,"DIA_Karras_KAP3_Perm_15_05");	//Надо же! Какая свежая концепция!
-		AI_Output(self,other,"DIA_Karras_KAP3_Perm_10_06");	//Я приношу свои извинения, но у меня недостаточно материала, чтобы сделать более детальное утверждение.
-		AI_Output(self,other,"DIA_Karras_KAP3_Perm_10_07");	//Но ты мог бы принести мне что-нибудь, принадлежащее им, для изучения...
+		AI_Output(self,other,"DIA_Karras_KAP3_Perm_10_01");	//I have been able to find out something about the Seekers.
+		AI_Output(other,self,"DIA_Karras_KAP3_Perm_15_02");	//And what would that be?
+		AI_Output(self,other,"DIA_Karras_KAP3_Perm_10_03");	//They are quite obviously of demonic origin. Well, at least they are, or were, under the influence of demons.
+		AI_Output(self,other,"DIA_Karras_KAP3_Perm_10_04");	//Be careful if you meet them.
+		AI_Output(other,self,"DIA_Karras_KAP3_Perm_15_05");	//What a novel concept.
+		AI_Output(self,other,"DIA_Karras_KAP3_Perm_10_06");	//I'm sorry, but I don't have enough material to make a more precise statement.
+		AI_Output(self,other,"DIA_Karras_KAP3_Perm_10_07");	//But if you could manage to bring me something of theirs to examine ...
 		MIS_KarrasResearchDMT = LOG_RUNNING;
-		B_LogEntry(TOPIC_DEMENTOREN,"Чтобы продолжать свои исследования, Каррасу нужно что-нибудь, что было в прямом контакте с Ищущими.");
+		B_LogEntry(TOPIC_DEMENTOREN,"Karras gave me an amulet for protection against the black look of the Seekers.");
 		Info_ClearChoices(DIA_Karras_KAP3_Perm);
 		Info_AddChoice(DIA_Karras_KAP3_Perm,Dialog_Back,DIA_Karras_KAP3_Perm_Back);
-		Info_AddChoice(DIA_Karras_KAP3_Perm,"Я попробую что-нибудь сделать.",DIA_Karras_KAP3_Perm_WillSee);
-		Info_AddChoice(DIA_Karras_KAP3_Perm,"Может иметь к этому отношение Спящий?",DIA_Karras_KAP3_Perm_Sleeper);
-		Info_AddChoice(DIA_Karras_KAP3_Perm,"Что именно тебе нужно?",DIA_Karras_KAP3_Perm_Material);
+		Info_AddChoice(DIA_Karras_KAP3_Perm,"I shall see what I can do.",DIA_Karras_KAP3_Perm_WillSee);
+		Info_AddChoice(DIA_Karras_KAP3_Perm,"Could the Sleeper be involved in this?",DIA_Karras_KAP3_Perm_Sleeper);
+		Info_AddChoice(DIA_Karras_KAP3_Perm,"What kind of material do you need?",DIA_Karras_KAP3_Perm_Material);
 	}
 	else if(MIS_KarrasResearchDMT == LOG_RUNNING)
 	{
-		AI_Output(self,other,"DIA_Karras_KAP3_Perm_10_08");	//Я все еще работаю над интерпретацией данных об Ищущих.
-		AI_Output(self,other,"DIA_Karras_KAP3_Perm_10_09");	//Как только я что-нибудь выясню, я, конечно же, немедленно информирую тебя.
+		AI_Output(self,other,"DIA_Karras_KAP3_Perm_10_08");	//I am still working on the interpretation of the evidence about the Seekers.
+		AI_Output(self,other,"DIA_Karras_KAP3_Perm_10_09");	//As soon as I know something, I will of course inform you immediately.
 	}
 	else
 	{
-		AI_Output(self,other,"DIA_Karras_KAP3_Perm_10_10");	//У врага много обликов. Какой из них представляет наибольшую опасность для монастыря - чрезвычайно трудно определить.
+		AI_Output(self,other,"DIA_Karras_KAP3_Perm_10_10");	//The enemy has many faces. Which of them presents the greatest danger for the monastery is awfully difficult to determine.
 	};
 };
 
@@ -619,30 +619,30 @@ func void DIA_Karras_KAP3_Perm_Back()
 
 func void DIA_Karras_KAP3_Perm_Sleeper()
 {
-	AI_Output(other,self,"DIA_Karras_KAP3_Perm_Sleeper_15_00");	//Может иметь к этому отношение Спящий?
-	AI_Output(self,other,"DIA_Karras_KAP3_Perm_Sleeper_10_01");	//Я слышал о Спящем. Но, исходя из имеющейся у меня информации, я ничего не могу сказать об этом.
-	AI_Output(self,other,"DIA_Karras_KAP3_Perm_Sleeper_10_02");	//К нему могут иметь отношение бесчисленное количество демонов, и любой из них может быть причастен.
+	AI_Output(other,self,"DIA_Karras_KAP3_Perm_Sleeper_15_00");	//Could the Sleeper be involved in this?
+	AI_Output(self,other,"DIA_Karras_KAP3_Perm_Sleeper_10_01");	//I have heard the story of the Sleeper. But from a distance I cannot say anything about it.
+	AI_Output(self,other,"DIA_Karras_KAP3_Perm_Sleeper_10_02");	//There are countless demons, and any of them could be involved.
 };
 
 func void DIA_Karras_KAP3_Perm_Corpse()
 {
-	AI_Output(other,self,"DIA_Karras_KAP3_Perm_Corpse_15_00");	//Ты хочешь, чтобы я принес тебе труп, что ли?
-	AI_Output(self,other,"DIA_Karras_KAP3_Perm_Corpse_10_01");	//Нет! Ты с ума сошел?! Опасность, представляемая нахождением демонической сущности в стенах монастыря, слишком велика.
-	AI_Output(self,other,"DIA_Karras_KAP3_Perm_Corpse_10_02");	//Будет достаточно, если ты найдешь какие-нибудь предметы, типичные для этих созданий.
-	AI_Output(self,other,"DIA_Karras_KAP3_Perm_Corpse_10_03");	//Остатки демонической ауры, прилипшие к ним, должны дать достаточно информации для изучения.
+	AI_Output(other,self,"DIA_Karras_KAP3_Perm_Corpse_15_00");	//Do you want me to bring you a corpse, then?
+	AI_Output(self,other,"DIA_Karras_KAP3_Perm_Corpse_10_01");	//No, are you crazy? The dangers posed by a demonic being within the walls of the monastery are much too great.
+	AI_Output(self,other,"DIA_Karras_KAP3_Perm_Corpse_10_02");	//It will be enough if you find some objects which are typical for these beings.
+	AI_Output(self,other,"DIA_Karras_KAP3_Perm_Corpse_10_03");	//The remains of the demonic aura which clings to them should offer enough clues for an examination.
 };
 
 func void DIA_Karras_KAP3_Perm_Material()
 {
-	AI_Output(other,self,"DIA_Karras_KAP3_Perm_Material_15_00");	//Что именно тебе нужно?
-	AI_Output(self,other,"DIA_Karras_KAP3_Perm_Material_10_01");	//Откуда я знаю? Любой предмет, который принадлежит только этим созданиям.
-	Info_AddChoice(DIA_Karras_KAP3_Perm,"Ты хочешь, чтобы я принес тебе труп, что ли?",DIA_Karras_KAP3_Perm_Corpse);
+	AI_Output(other,self,"DIA_Karras_KAP3_Perm_Material_15_00");	//What kind of material do you need?
+	AI_Output(self,other,"DIA_Karras_KAP3_Perm_Material_10_01");	//What do I know - any objects which specially belong to these beings.
+	Info_AddChoice(DIA_Karras_KAP3_Perm,"Do you want me to bring you a corpse?",DIA_Karras_KAP3_Perm_Corpse);
 };
 
 func void DIA_Karras_KAP3_Perm_WillSee()
 {
-	AI_Output(other,self,"DIA_Karras_KAP3_Perm_WillSee_15_00");	//Я попробую что-нибудь сделать.
-	AI_Output(self,other,"DIA_Karras_KAP3_Perm_WillSee_10_01");	//Это было бы очень полезным. А пока я займусь своими обычными исследованиями.
+	AI_Output(other,self,"DIA_Karras_KAP3_Perm_WillSee_15_00");	//I shall see what I can do.
+	AI_Output(self,other,"DIA_Karras_KAP3_Perm_WillSee_10_01");	//It would certainly be very useful. In the meantime, I will carry out my own personal research.
 	Info_ClearChoices(DIA_Karras_KAP3_Perm);
 };
 
@@ -655,7 +655,7 @@ instance DIA_Karras_HaveBook(C_Info)
 	nr = 2;
 	condition = DIA_Karras_HaveBook_Condition;
 	information = DIA_Karras_HaveBook_Info;
-	description = "Я принес альманах Одержимых. Может быть, он чем-нибудь тебе поможет.";
+	description = "I've got an almanac of the Possessed here.";
 };
 
 
@@ -672,17 +672,17 @@ func int DIA_Karras_HaveBook_Condition()
 
 func void DIA_Karras_HaveBook_Info()
 {
-	AI_Output(other,self,"DIA_Karras_HaveBook_15_00");	//Я принес альманах Одержимых. Может быть, он чем-нибудь тебе поможет.
-	AI_Output(self,other,"DIA_Karras_HaveBook_10_01");	//Покажи.
+	AI_Output(other,self,"DIA_Karras_HaveBook_15_00");	//I've got an almanac of the Possessed here. Maybe you can find some use for it.
+	AI_Output(self,other,"DIA_Karras_HaveBook_10_01");	//Show me.
 	Npc_RemoveInvItems(other,ItWr_DementorObsessionBook_MIS,1);
 	AI_PrintScreen("Альманах отдано",-1,YPOS_ItemGiven,FONT_ScreenSmall,2);
-	AI_Output(self,other,"DIA_Karras_HaveBook_10_02");	//Да, это может подойти. Я должен изучить эту книгу.
-	AI_Output(self,other,"DIA_Karras_HaveBook_10_03");	//Но я уже уверен в одном.
-	AI_Output(self,other,"DIA_Karras_HaveBook_10_04");	//По моему мнению, Ищущие - это крайне извращенная жизненная форма, созданная Белиаром.
-	AI_Output(self,other,"DIA_Karras_HaveBook_10_05");	//Эти создания имеют частично демоническую и частично человеческую природу.
-	AI_Output(self,other,"DIA_Karras_HaveBook_10_06");	//Однако я пока не могу сказать, имеем ли мы дело с типичной спиритуальной одержимостью или с чистой физической мутацией.
-	AI_Output(self,other,"DIA_Karras_HaveBook_10_07");	//Заходи попозже. Тогда я определенно смогу сказать больше.
-	B_LogEntry(TOPIC_DEMENTOREN,"Каррас смог использовать альманах Одержимых для продолжения своих исследований. Я должен вернуться к нему позже.");
+	AI_Output(self,other,"DIA_Karras_HaveBook_10_02");	//Yes, that may do. I will examine the book.
+	AI_Output(self,other,"DIA_Karras_HaveBook_10_03");	//But I'm already sure of one thing.
+	AI_Output(self,other,"DIA_Karras_HaveBook_10_04");	//In my opinion, the Seekers are an utterly perverted life form created by Beliar.
+	AI_Output(self,other,"DIA_Karras_HaveBook_10_05");	//These beings are of partly demonic and partly human origin.
+	AI_Output(self,other,"DIA_Karras_HaveBook_10_06");	//However, I am still unable to tell at this point whether we are looking at a type of spiritual possession, or a purely physical mutation.
+	AI_Output(self,other,"DIA_Karras_HaveBook_10_07");	//Come back later. Then I will certainly know more.
+	B_LogEntry(TOPIC_DEMENTOREN,"Karras gave me an amulet for protection against the black look of the Seekers.");
 	KarrasGotResearchDMTBook_Day = Wld_GetDay();
 	MIS_KarrasResearchDMT = LOG_SUCCESS;
 	B_GivePlayerXP(XP_KarrasResearchDMT);
@@ -696,7 +696,7 @@ instance DIA_Karras_ResearchDMTEnd(C_Info)
 	condition = DIA_Karras_ResearchDMTEnd_Condition;
 	information = DIA_Karras_ResearchDMTEnd_Info;
 	permanent = TRUE;
-	description = "Выяснил что-нибудь новое об Ищущих?";
+	description = "Found out anything new about the Seekers yet?";
 };
 
 
@@ -710,30 +710,30 @@ func int DIA_Karras_ResearchDMTEnd_Condition()
 
 func void DIA_Karras_ResearchDMTEnd_Info()
 {
-	AI_Output(other,self,"DIA_Karras_ResearchDMTEnd_15_00");	//Выяснил что-нибудь новое об Ищущих?
+	AI_Output(other,self,"DIA_Karras_ResearchDMTEnd_15_00");	//Found out anything new about the Seekers yet?
 	if(C_DaysSinceEvent(KarrasGotResearchDMTBook_Day,2))
 	{
-		AI_Output(self,other,"DIA_Karras_ResearchDMTEnd_10_01");	//Да. Теперь я знаю, кем или чем эти Ищущие являются в действительности.
-		AI_Output(other,self,"DIA_Karras_ResearchDMTEnd_15_02");	//Выкладывай!
-		AI_Output(self,other,"DIA_Karras_ResearchDMTEnd_10_03");	//Когда-то они были людьми, как ты или я. Они сделали трагическую ошибку, посвятив себя нечистой магии очень сильного архидемона.
-		AI_Output(self,other,"DIA_Karras_ResearchDMTEnd_10_04");	//Под влиянием этого архидемона, а также очень сильных наркотиков, единственной целью их существования стало служение ему, и со временем от их былой сущности осталась лишь тень.
-		AI_Output(self,other,"DIA_Karras_ResearchDMTEnd_10_05");	//Сегодня же, они не более чем орудие Зла, не обладающее собственной волей, и они никогда не перестанут охотиться на последователей Инноса.
-		AI_Output(self,other,"DIA_Karras_ResearchDMTEnd_10_06");	//Мы должны проявлять осторожность. Похоже, они боятся этих священных чертогов Инноса.
-		AI_Output(self,other,"DIA_Karras_ResearchDMTEnd_10_07");	//Однако, если их сила продолжит расти, я не смогу поручиться, что мы будем здесь в безопасности.
-		AI_Output(other,self,"DIA_Karras_ResearchDMTEnd_15_08");	//Спасибо. Это все было очень поучительно.
-		AI_Output(self,other,"DIA_Karras_ResearchDMTEnd_10_09");	//Правда? Мне кажется, что это поднимает только еще больше вопросов. Например, кем они были раньше, и какой архидемон сделал их тем, что они есть сейчас?
-		AI_Output(other,self,"DIA_Karras_ResearchDMTEnd_15_10");	//У меня есть догадка. Это все похоже на Братство Спящего. Я знаю этих парней.
-		AI_Output(self,other,"DIA_Karras_ResearchDMTEnd_10_11");	//Надеюсь, ты понимаешь, с чем имеешь дело. Будь осторожен, брат.
-		AI_Output(self,other,"DIA_Karras_ResearchDMTEnd_10_12");	//Да, конечно же! Вот твой альманах. Мне он больше не нужен.
+		AI_Output(self,other,"DIA_Karras_ResearchDMTEnd_10_01");	//Yes. Now I know who or what the Seekers really are.
+		AI_Output(other,self,"DIA_Karras_ResearchDMTEnd_15_02");	//Fire away!
+		AI_Output(self,other,"DIA_Karras_ResearchDMTEnd_10_03");	//They were once human, like you or I. They made the abominable mistake of devoting themselves to the impure magic of a very powerful archdemon.
+		AI_Output(self,other,"DIA_Karras_ResearchDMTEnd_10_04");	//Under the influence of this archdemon as well as very powerful drugs, they existed only to serve him until they were reduced to mere shadows of themselves.
+		AI_Output(self,other,"DIA_Karras_ResearchDMTEnd_10_05");	//Today, they are nothing but tools of evil, without a will of their own, and they will never cease to hunt the followers of Innos.
+		AI_Output(self,other,"DIA_Karras_ResearchDMTEnd_10_06");	//We must be careful. They still seem to shun these hallowed halls of Innos.
+		AI_Output(self,other,"DIA_Karras_ResearchDMTEnd_10_07");	//However, if their power continues to grow, I don't know if we'll still be safe here.
+		AI_Output(other,self,"DIA_Karras_ResearchDMTEnd_15_08");	//Thanks. That was very enlightening.
+		AI_Output(self,other,"DIA_Karras_ResearchDMTEnd_10_09");	//Indeed? That only raises more questions for me. For example, who were they before, and which archdemon made them what they are now?
+		AI_Output(other,self,"DIA_Karras_ResearchDMTEnd_15_10");	//I've got a notion. This all sounds like the Brotherhood of the Sleeper. I know those guys.
+		AI_Output(self,other,"DIA_Karras_ResearchDMTEnd_10_11");	//I hope you know what you're getting involved in. Take care of yourself, my Brother.
+		AI_Output(self,other,"DIA_Karras_ResearchDMTEnd_10_12");	//But, of course. Here is your almanac. I don't need it any longer.
 		CreateInvItems(other,ItWr_DementorObsessionBook_MIS,1);
 		AI_PrintScreen("Альманах получено",-1,YPOS_ItemTaken,FONT_ScreenSmall,2);
 		SC_KnowsMadPsi = TRUE;
-		B_LogEntry(TOPIC_DEMENTOREN,"Исследования Карраса завершились успехом. Похоже, есть связь между Ищущими и Братством Спящего.");
+		B_LogEntry(TOPIC_DEMENTOREN,"Karras gave me an amulet for protection against the black look of the Seekers.");
 		B_GivePlayerXP(XP_SC_KnowsMadPsi);
 	}
 	else
 	{
-		AI_Output(self,other,"DIA_Karras_ResearchDMTEnd_10_13");	//Я работаю над этим. Заходи позже.
+		AI_Output(self,other,"DIA_Karras_ResearchDMTEnd_10_13");	//I'm working on it. Come back later.
 	};
 };
 
@@ -745,7 +745,7 @@ instance DIA_Karras_Prot_BlackEye(C_Info)
 	condition = DIA_Karras_Prot_BlackEye_Condition;
 	information = DIA_Karras_Prot_BlackEye_Info;
 	permanent = TRUE;
-	description = "Есть ли способ защититься от ментальных атак Ищущих?";
+	description = "Is there a way to protect oneself against the mental attacks of the Seekers?";
 };
 
 
@@ -759,20 +759,20 @@ func int DIA_Karras_Prot_BlackEye_Condition()
 
 func void DIA_Karras_Prot_BlackEye_Info()
 {
-	AI_Output(other,self,"DIA_Karras_Prot_BlackEye_15_00");	//Есть ли способ защититься от ментальных атак Ищущих?
+	AI_Output(other,self,"DIA_Karras_Prot_BlackEye_15_00");	//Is there a way to protect oneself against the mental attacks of the Seekers?
 	if(SC_KnowsMadPsi == TRUE)
 	{
-		AI_Output(self,other,"DIA_Karras_Prot_BlackEye_10_01");	//Конечно. Амулет, изготовленный из камня с благословенной земли, мог бы оказать защитное действие.
-		AI_Output(self,other,"DIA_Karras_Prot_BlackEye_10_02");	//К сожалению, у меня не осталось таких камней.
-		AI_Output(self,other,"DIA_Karras_Prot_BlackEye_10_03");	//Некоторые из алтарей, возведенных нами, сложены из таких камней.
-		AI_Output(other,self,"DIA_Karras_Prot_BlackEye_15_04");	//Хорошо. Я попробую раздобыть такой камень.
-		AI_Output(self,other,"DIA_Karras_Prot_BlackEye_10_05");	//Да, сделай это. Но даже не думай, чтобы повредить какой-нибудь алтарь, ты слышишь меня?
-		B_LogEntry(TOPIC_DEMENTOREN,"Каррас может дать мне некоторую защиту от ментальных атак Ищущих. Для этого ему нужен камень из благословенной земли. Некоторые алтари сделаны из таких камней.");
+		AI_Output(self,other,"DIA_Karras_Prot_BlackEye_10_01");	//Indeed. An amulet prepared with stone from blessed soil could have a protective effect.
+		AI_Output(self,other,"DIA_Karras_Prot_BlackEye_10_02");	//Unfortunately, I do not have enough of these stones available.
+		AI_Output(self,other,"DIA_Karras_Prot_BlackEye_10_03");	//Some of our prayer shrines which we have erected are composed of them.
+		AI_Output(other,self,"DIA_Karras_Prot_BlackEye_15_04");	//All right. I shall scare up some of that.
+		AI_Output(self,other,"DIA_Karras_Prot_BlackEye_10_05");	//Yes, do that. But don't even think of damaging the shrines, do you hear me?
+		B_LogEntry(TOPIC_DEMENTOREN,"Karras gave me an amulet for protection against the black look of the Seekers.");
 		MIS_Karras_FindBlessedStone = LOG_RUNNING;
 	}
 	else
 	{
-		AI_Output(self,other,"DIA_Karras_Prot_BlackEye_10_06");	//Понятия не имею. Я пока знаю слишком мало, чтобы дать ответ на твой вопрос. Задай мне его еще раз попозже.
+		AI_Output(self,other,"DIA_Karras_Prot_BlackEye_10_06");	//No idea. I still know too little to answer that. Ask me about it later.
 	};
 };
 
@@ -785,7 +785,7 @@ instance DIA_Karras_KarrasBlessedStone(C_Info)
 	nr = 2;
 	condition = DIA_Karras_KarrasBlessedStone_Condition;
 	information = DIA_Karras_KarrasBlessedStone_Info;
-	description = "Я принес несколько камней с благословенной земли.";
+	description = "I've got some stone here from blessed soil.";
 };
 
 
@@ -802,14 +802,14 @@ func int DIA_Karras_KarrasBlessedStone_Condition()
 
 func void DIA_Karras_KarrasBlessedStone_Info()
 {
-	AI_Output(other,self,"DIA_Karras_KarrasBlessedStone_15_00");	//Я принес несколько камней с благословенной земли.
+	AI_Output(other,self,"DIA_Karras_KarrasBlessedStone_15_00");	//I've got some stone here from blessed soil.
 	B_GiveInvItems(other,self,ItMi_KarrasBlessedStone_MIS,1);
 	Npc_RemoveInvItem(self,ItMi_KarrasBlessedStone_MIS);
-	AI_Output(self,other,"DIA_Karras_KarrasBlessedStone_10_01");	//Это хорошо. Надеюсь, все алтари по-прежнему стоят на своих местах?
-	AI_Output(self,other,"DIA_Karras_KarrasBlessedStone_10_02");	//Хорошо. Я сделаю для тебя амулет, защищающий от черного взгляда Ищущих.
-	AI_Output(self,other,"DIA_Karras_KarrasBlessedStone_10_03");	//Дай мне немного времени. Над этим нужно поработать.
+	AI_Output(self,other,"DIA_Karras_KarrasBlessedStone_10_01");	//Good. I hope all the prayer shrines are still in their places.
+	AI_Output(self,other,"DIA_Karras_KarrasBlessedStone_10_02");	//All right. I shall make you a protective amulet against the black look of the Seekers.
+	AI_Output(self,other,"DIA_Karras_KarrasBlessedStone_10_03");	//Give me some time. I shall get right to work.
 	KarrasMakesBlessedStone_Day = Wld_GetDay();
-	B_LogEntry(TOPIC_DEMENTOREN,"Каррас даст мне амулет, который будет защищать меня от ментальных атак Ищущих. Это должно сильно облегчить мне жизнь.");
+	B_LogEntry(TOPIC_DEMENTOREN,"Karras gave me an amulet for protection against the black look of the Seekers.");
 	MIS_Karras_FindBlessedStone = LOG_SUCCESS;
 	B_GivePlayerXP(XP_Karras_FoundBlessedStone);
 	AI_StopProcessInfos(self);
@@ -847,14 +847,14 @@ func void DIA_Karras_ItAm_Prot_BlackEye_MIS_Info()
 		B_GiveInvItems(self,other,ItAm_Prot_BlackEye_MIS,1);
 		AI_Output(self,other,"DIA_Karras_ItAm_Prot_BlackEye_MIS_10_02");	//Носи его, не снимая, и Ищущие не смогут затянуть тебя в свою ментальную пропасть.
 		AI_Output(other,self,"DIA_Karras_ItAm_Prot_BlackEye_MIS_15_03");	//Спасибо.
-		B_LogEntry(TOPIC_DEMENTOREN,"Каррас дал мне амулет, который будет защищать меня от черного взгляда Ищущих.");
+		B_LogEntry(TOPIC_DEMENTOREN,"Karras gave me an amulet for protection against the black look of the Seekers.");
 		DIA_Karras_ItAm_Prot_BlackEye_MIS_NoPerm = TRUE;
 		B_GivePlayerXP(XP_Ambient);
 	}
 	else
 	{
 		AI_Output(self,other,"DIA_Karras_ItAm_Prot_BlackEye_MIS_10_04");	//Спокойствие. Я все еще работаю над ним.
-		AI_Output(self,other,"DIA_Karras_CIRCLE4_10_03");	//Он еще далеко не закончен.
+		AI_Output(self,other,"DIA_Karras_CIRCLE4_10_03");	//It is still not finished.
 	};
 };
 

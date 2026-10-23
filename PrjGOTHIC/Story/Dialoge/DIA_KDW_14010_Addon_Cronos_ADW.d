@@ -30,13 +30,13 @@ func int DIA_Addon_Cronos_ADWHello_Condition()
 
 func void DIA_Addon_Cronos_ADWHello_Info()
 {
-	AI_Output(self,other,"DIA_Addon_Cronos_ADWHello_04_00");	//Рад тебя видеть. Мы уже начали бояться самого худшего.
-	AI_Output(other,self,"DIA_Addon_Cronos_ADWHello_15_01");	//Ну, все прошло не так плохо. Как идут дела?
-	AI_Output(self,other,"DIA_Addon_Cronos_ADWHello_04_02");	//Местность здесь очень опасная.
-	AI_Output(self,other,"DIA_Addon_Cronos_ADWHello_04_03");	//Некоторых животных, которых мы здесь встретили, раньше никто не видел.
-	AI_Output(self,other,"DIA_Addon_Cronos_ADWHello_04_04");	//Совсем близко находится огромное болото, которое, по-видимому, разрасталось уже несколько сотен лет.
-	AI_Output(self,other,"DIA_Addon_Cronos_ADWHello_04_05");	//Не проходит ни дня, чтобы на нас не напал какой-нибудь зверь, пришедший с этого болота.
-	AI_Output(self,other,"DIA_Addon_Cronos_ADWHello_04_06");	//Так что будь осторожнее.
+	AI_Output(self,other,"DIA_Addon_Cronos_ADWHello_04_00");	//Nice to see you. We feared the worst.
+	AI_Output(other,self,"DIA_Addon_Cronos_ADWHello_15_01");	//It wasn't all that bad. How's it going?
+	AI_Output(self,other,"DIA_Addon_Cronos_ADWHello_04_02");	//This is a very dangerous region here.
+	AI_Output(self,other,"DIA_Addon_Cronos_ADWHello_04_03");	//Some of the animals in the area have never been seen by anyone before us.
+	AI_Output(self,other,"DIA_Addon_Cronos_ADWHello_04_04");	//Close by there is a large swamp that managed to grow for several hundred years without anyone noticing.
+	AI_Output(self,other,"DIA_Addon_Cronos_ADWHello_04_05");	//Not a day goes by that we aren't attacked by the beasts from the swamp.
+	AI_Output(self,other,"DIA_Addon_Cronos_ADWHello_04_06");	//I advise you to be careful if you go for a stroll here.
 };
 
 
@@ -46,7 +46,7 @@ instance DIA_Addon_Cronos_WaechterADW(C_Info)
 	nr = 5;
 	condition = DIA_Addon_Cronos_WaechterADW_Condition;
 	information = DIA_Addon_Cronos_WaechterADW_Info;
-	description = "Есть какие-нибудь новые сведения о каменных стражах?";
+	description = "Is there anything new about the stone sentinels?";
 };
 
 
@@ -67,16 +67,16 @@ func void DIA_Addon_Cronos_WaechterADW_Info()
 {
 	if(!Npc_KnowsInfo(other,DIA_Addon_Cronos_Waechter))
 	{
-		AI_Output(other,self,"DIA_Addon_Cronos_Waechter_15_00");	//Расскажи мне о каменных стражах.
+		AI_Output(other,self,"DIA_Addon_Cronos_Waechter_15_00");	//Tell me more about these stone sentinels.
 	}
 	else
 	{
-		AI_Output(other,self,"DIA_Addon_Cronos_WaechterADW_15_00");	//Есть какие-нибудь новые сведения о каменных стражах?
+		AI_Output(other,self,"DIA_Addon_Cronos_WaechterADW_15_00");	//Is there anything new about the stone sentinels?
 	};
-	AI_Output(self,other,"DIA_Addon_Cronos_WaechterADW_04_01");	//Нам уже пришлось уничтожить несколько штук.
-	AI_Output(self,other,"DIA_Addon_Cronos_WaechterADW_04_02");	//Они стоят как статуи и не шевелятся.
-	AI_Output(self,other,"DIA_Addon_Cronos_WaechterADW_04_03");	//Но первое впечатление обманчиво. Если ты подойдешь слишком близко, они нападут на тебя!
-	AI_Output(self,other,"DIA_Addon_Cronos_WaechterADW_04_04");	//Нет никакого сомнения, что источник их силы находится где-то здесь.
+	AI_Output(self,other,"DIA_Addon_Cronos_WaechterADW_04_01");	//We have already managed to eliminate some of them.
+	AI_Output(self,other,"DIA_Addon_Cronos_WaechterADW_04_02");	//They stand there, paralyzed like pillars of salt, and don't budge.
+	AI_Output(self,other,"DIA_Addon_Cronos_WaechterADW_04_03");	//But appearances deceive. If you get too close, they'll attack you!
+	AI_Output(self,other,"DIA_Addon_Cronos_WaechterADW_04_04");	//There's no doubt that the source of their power can be found here somewhere.
 };
 
 

@@ -27,7 +27,7 @@ instance DIA_Valentino_HALLO(C_Info)
 	nr = 1;
 	condition = DIA_Valentino_HALLO_Condition;
 	information = DIA_Valentino_HALLO_Info;
-	description = "Так, и что у нас здесь?";
+	description = "Well, what have we here?";
 };
 
 
@@ -38,20 +38,20 @@ func int DIA_Valentino_HALLO_Condition()
 
 func void DIA_Valentino_HALLO_Info()
 {
-	AI_Output(other,self,"DIA_Valentino_HALLO_15_00");	//Так, и что у нас здесь?
+	AI_Output(other,self,"DIA_Valentino_HALLO_15_00");	//Well, what have we here?
 	if((other.guild == GIL_KDF) || (other.guild == GIL_PAL))
 	{
-		AI_Output(self,other,"DIA_Valentino_HALLO_03_01");	//Меня зовут Валентино. Я пытаюсь не осквернить этот день, данный мне Инносом, своей работой.
-		AI_Output(other,self,"DIA_Valentino_HALLO_15_02");	//Придержи язык.
-		AI_Output(self,other,"DIA_Valentino_HALLO_03_03");	//Ох, прошу прощения, я не хотел оскорбить нашего Владыку. Еще раз прошу простить меня.
+		AI_Output(self,other,"DIA_Valentino_HALLO_03_01");	//My name is Valentino. I'm trying not to profane this day given to me by Innos with work.
+		AI_Output(other,self,"DIA_Valentino_HALLO_15_02");	//Mind your words.
+		AI_Output(self,other,"DIA_Valentino_HALLO_03_03");	//Oh, pardon me, I meant no offense to our Lord. Please forgive me, sir.
 	}
 	else
 	{
-		AI_Output(self,other,"DIA_Valentino_HALLO_03_04");	//Ты незнаком с хорошими манерами? Это отвратительно!
-		AI_Output(self,other,"DIA_Valentino_HALLO_03_05");	//Повсюду этот грязный сброд. У тебя что, нет работы, которой ты должен заниматься?
-		AI_Output(self,other,"DIA_Valentino_HALLO_03_06");	//Но, я полагаю, никто не хватится такого бездельника как ты, да?
-		AI_Output(self,other,"DIA_Valentino_HALLO_03_07");	//Ну, если бы у тебя было столько же золота, сколько у меня, ты бы уж тоже не работал. Но тебе никогда не стать таким богатым.
-		AI_Output(other,self,"DIA_Valentino_HALLO_15_08");	//Ты такой забавный.
+		AI_Output(self,other,"DIA_Valentino_HALLO_03_04");	//Have you no manners? That's disgusting!
+		AI_Output(self,other,"DIA_Valentino_HALLO_03_05");	//Always this filthy rabble. Haven't you a job where you ought to be?
+		AI_Output(self,other,"DIA_Valentino_HALLO_03_06");	//But I suppose no one would miss a down-at-the-heels fellow like you, hey?
+		AI_Output(self,other,"DIA_Valentino_HALLO_03_07");	//Well, if you had as much gold as I do, you wouldn't have to work either. But you'll never be that rich.
+		AI_Output(other,self,"DIA_Valentino_HALLO_15_08");	//I see I'm going to have lots of fun with you.
 	};
 };
 
@@ -62,7 +62,7 @@ instance DIA_Valentino_WhoAgain(C_Info)
 	nr = 2;
 	condition = DIA_Valentino_WhoAgain_Condition;
 	information = DIA_Valentino_WhoAgain_Info;
-	description = "Я спросил тебя, кто ты такой!";
+	description = "I asked you who you are!";
 };
 
 
@@ -76,10 +76,10 @@ func int DIA_Valentino_WhoAgain_Condition()
 
 func void DIA_Valentino_WhoAgain_Info()
 {
-	AI_Output(other,self,"DIA_Valentino_Add_15_01");	//Я спросил тебя, кто ты такой!
-	AI_Output(self,other,"DIA_Valentino_HALLO_wasmachstdu_03_01");	//Я Валентино Великолепный. Бонвиван и любимчик женщин.
-	AI_Output(self,other,"DIA_Valentino_HALLO_wasmachstdu_03_02");	//Бедный заботами, богатый мудростью и золотом, женщины так и бросаются на меня.
-	AI_Output(self,other,"DIA_Valentino_HALLO_wasmachstdu_03_03");	//Если у тебя есть проблемы, держи их при себе. Мне они не нужны.
+	AI_Output(other,self,"DIA_Valentino_Add_15_01");	//I asked you who you are!
+	AI_Output(self,other,"DIA_Valentino_HALLO_wasmachstdu_03_01");	//I am Valentino the handsome. Bon vivant and ladies' man.
+	AI_Output(self,other,"DIA_Valentino_HALLO_wasmachstdu_03_02");	//Poor in cares, rich in wisdom and gold, and the women throw themselves at me.
+	AI_Output(self,other,"DIA_Valentino_HALLO_wasmachstdu_03_03");	//If you have problems, keep them. I don't need them.
 };
 
 
@@ -89,7 +89,7 @@ instance DIA_Valentino_Manieren(C_Info)
 	nr = 3;
 	condition = DIA_Valentino_Manieren_Condition;
 	information = DIA_Valentino_Manieren_Info;
-	description = "Похоже, мне придется поучить тебя хорошим манерам!";
+	description = "Looks like I'm going to have to teach you some manners!";
 };
 
 
@@ -103,9 +103,9 @@ func int DIA_Valentino_Manieren_Condition()
 
 func void DIA_Valentino_Manieren_Info()
 {
-	AI_Output(other,self,"DIA_Valentino_Add_15_02");	//(вздыхает) Похоже, мне придется поучить тебя хорошим манерам!
-	AI_Output(self,other,"DIA_Valentino_HALLO_klappe_03_01");	//Меня это не волнует! Молоти меня, сколько хочешь. А когда я встану завтра утром, я опять буду красавчиком.
-	AI_Output(self,other,"DIA_Valentino_HALLO_klappe_03_02");	//Но тебе придется жить дальше с этим преступлением до конца своих дней.
+	AI_Output(other,self,"DIA_Valentino_Add_15_02");	//Looks like I'm going to have to teach you some manners!
+	AI_Output(self,other,"DIA_Valentino_HALLO_klappe_03_01");	//Doesn't matter to me! Thrash me all you want. When I get up tomorrow, I'll be fine again.
+	AI_Output(self,other,"DIA_Valentino_HALLO_klappe_03_02");	//But you'll have to run around with that mug of yours for life.
 };
 
 
@@ -119,7 +119,7 @@ instance DIA_Valentino_WASNUETZLICHES(C_Info)
 	condition = DIA_Valentino_WASNUETZLICHES_Condition;
 	information = DIA_Valentino_WASNUETZLICHES_Info;
 	permanent = TRUE;
-	description = "Ты еще что-нибудь можешь сказать мне?";
+	description = "Do you have anything else to tell me?";
 };
 
 
@@ -133,26 +133,26 @@ func int DIA_Valentino_WASNUETZLICHES_Condition()
 
 func void DIA_Valentino_WASNUETZLICHES_Info()
 {
-	AI_Output(other,self,"DIA_Valentino_Add_15_03");	//(спокойно) Ты еще что-нибудь можешь сказать мне?
+	AI_Output(other,self,"DIA_Valentino_Add_15_03");	//(calmly) Do you have anything else to tell me?
 	if(self.aivar[AIV_DefeatedByPlayer] == TRUE)
 	{
 		B_Say(self,other,"$NOTNOW");
 	}
 	else if((Valentino_Lo_Perm == FALSE) && (other.guild != GIL_PAL) && (other.guild != GIL_KDF))
 	{
-		AI_Output(self,other,"DIA_Valentino_WASNUETZLICHES_03_01");	//Стань популярным, никогда ничего никому не обещай, бери то, что можешь, и смотри, чтобы не ввязаться в драку с ополчением.
-		AI_Output(self,other,"DIA_Valentino_WASNUETZLICHES_03_02");	//Или с ревнивым мужем, конечно. Это хуже всего, уж поверь мне.
+		AI_Output(self,other,"DIA_Valentino_WASNUETZLICHES_03_01");	//Make yourself popular, never promise anything to anyone, take what you can, and watch out that you don't get into a quarrel with the militia.
+		AI_Output(self,other,"DIA_Valentino_WASNUETZLICHES_03_02");	//Or with jealous husbands, of course - they're the worst, let me tell you.
 		Valentino_Lo_Perm = TRUE;
 	}
 	else if((Valentino_Hi_Perm == FALSE) && ((other.guild == GIL_PAL) || (other.guild == GIL_KDF)))
 	{
-		AI_Output(self,other,"DIA_Valentino_WASNUETZLICHES_03_03");	//Для человека в твоем положении нет ничего невозможного. Ты просто должен знать, когда нужно действовать.
-		AI_Output(self,other,"DIA_Valentino_WASNUETZLICHES_03_04");	//Так что не теряй времени и действуй.
+		AI_Output(self,other,"DIA_Valentino_WASNUETZLICHES_03_03");	//For a man in your position, anything is possible. You simply have to recognize when it's time to act.
+		AI_Output(self,other,"DIA_Valentino_WASNUETZLICHES_03_04");	//So don't waste any time, and act.
 		Valentino_Hi_Perm = TRUE;
 	}
 	else
 	{
-		AI_Output(self,other,"DIA_Valentino_WASNUETZLICHES_03_05");	//Я сказал тебе все, что тебе нужно знать. Остальное за тобой.
+		AI_Output(self,other,"DIA_Valentino_WASNUETZLICHES_03_05");	//I've told you everything you need to know - the rest is up to you.
 	};
 };
 

@@ -30,39 +30,39 @@ func int DIA_Bronko_HALLO_Condition()
 
 func void DIA_Bronko_HALLO_Info()
 {
-	AI_Output(self,other,"DIA_Bronko_HALLO_06_00");	//(отечески) И куда это мы направляемся, а?
-	AI_Output(other,self,"DIA_Bronko_HALLO_15_01");	//А ты что, здесь старший?
+	AI_Output(self,other,"DIA_Bronko_HALLO_06_00");	//(fatherly) So, where are we headed, then?
+	AI_Output(other,self,"DIA_Bronko_HALLO_15_01");	//Are you the foreman here?
 	if(other.guild == GIL_NONE)
 	{
-		AI_Output(self,other,"DIA_Bronko_HALLO_06_02");	//Сейчас в морду получишь, придурок.
+		AI_Output(self,other,"DIA_Bronko_HALLO_06_02");	//I'll give you one upside the head, you rascal.
 	};
-	AI_Output(self,other,"DIA_Bronko_HALLO_06_03");	//Если ты хочешь свободно ходить по моей земле, ты должен заплатить мне 5 золотых, или душу из тебя вытрясу!
+	AI_Output(self,other,"DIA_Bronko_HALLO_06_03");	//If you want to go ambling across my land, you'll pay me 5 gold coins, or you're in for a good thrashing!
 	Info_ClearChoices(DIA_Bronko_HALLO);
-	Info_AddChoice(DIA_Bronko_HALLO,"Забудь об этом. Ты ничего не получишь от меня.",DIA_Bronko_HALLO_vergisses);
-	Info_AddChoice(DIA_Bronko_HALLO,"Похоже, у меня нет выбора - вот твои деньги.",DIA_Bronko_HALLO_hiergeld);
-	Info_AddChoice(DIA_Bronko_HALLO,"Твоей земле? Ты что, местный фермер?",DIA_Bronko_HALLO_deinland);
+	Info_AddChoice(DIA_Bronko_HALLO,"Forget it. You won't get anything from me.",DIA_Bronko_HALLO_vergisses);
+	Info_AddChoice(DIA_Bronko_HALLO,"If I have no choice - here's your money.",DIA_Bronko_HALLO_hiergeld);
+	Info_AddChoice(DIA_Bronko_HALLO,"Your land? Are you the farmer here?",DIA_Bronko_HALLO_deinland);
 };
 
 func void DIA_Bronko_HALLO_deinland()
 {
-	AI_Output(other,self,"DIA_Bronko_HALLO_deinland_15_00");	//Твоей земле? Ты что, местный фермер?
-	AI_Output(self,other,"DIA_Bronko_HALLO_deinland_06_01");	//Естественно. А почему еще ты должен платить мне пошлину?
-	AI_Output(self,other,"DIA_Bronko_HALLO_deinland_06_02");	//Я не возражаю, если ты поспрашиваешь остальных обо мне. Хе-хе!
+	AI_Output(other,self,"DIA_Bronko_HALLO_deinland_15_00");	//Your land? Are you the farmer here?
+	AI_Output(self,other,"DIA_Bronko_HALLO_deinland_06_01");	//You can bet on that. Why else would I make you pay me a toll?
+	AI_Output(self,other,"DIA_Bronko_HALLO_deinland_06_02");	//I don't mind if you go ask the others about me. Heh heh!
 	AI_StopProcessInfos(self);
 };
 
 func void DIA_Bronko_HALLO_hiergeld()
 {
-	AI_Output(other,self,"DIA_Bronko_HALLO_hiergeld_15_00");	//Похоже, у меня нет выбора - вот твои деньги.
+	AI_Output(other,self,"DIA_Bronko_HALLO_hiergeld_15_00");	//If I have no choice - here's your money.
 	if(Npc_HasItems(other,ItMi_Gold) >= 5)
 	{
 		B_GiveInvItems(other,self,ItMi_Gold,5);
-		AI_Output(self,other,"DIA_Bronko_HALLO_hiergeld_06_01");	//(притворно) Спасибо. Удачного пути.
+		AI_Output(self,other,"DIA_Bronko_HALLO_hiergeld_06_01");	//(mischievously) Thank you. And have a nice day.
 		AI_StopProcessInfos(self);
 	}
 	else
 	{
-		AI_Output(self,other,"DIA_Bronko_HALLO_hiergeld_06_02");	//У тебя нет даже 5 монет. Ты хочешь надуть меня?
+		AI_Output(self,other,"DIA_Bronko_HALLO_hiergeld_06_02");	//You don't even have 5 gold coins. Trying to pull a fast one, are you?
 		AI_StopProcessInfos(self);
 		B_Attack(self,other,AR_NONE,1);
 	};
@@ -70,28 +70,28 @@ func void DIA_Bronko_HALLO_hiergeld()
 
 func void DIA_Bronko_HALLO_vergisses()
 {
-	AI_Output(other,self,"DIA_Bronko_HALLO_vergisses_15_00");	//Забудь об этом. Ты ничего не получишь от меня.
+	AI_Output(other,self,"DIA_Bronko_HALLO_vergisses_15_00");	//Forget it. You won't get anything from me.
 	if(other.guild == GIL_KDF)
 	{
-		AI_Output(self,other,"DIA_Bronko_HALLO_vergisses_06_03");	//Меня не волнует, что ты маг. Тебе придется заплатить. Понятно?
+		AI_Output(self,other,"DIA_Bronko_HALLO_vergisses_06_03");	//I don't care if you are a magician. You'll have to pay. Understood?
 	}
 	else
 	{
 		if(other.guild == GIL_MIL)
 		{
-			AI_Output(self,other,"DIA_Bronko_HALLO_vergisses_06_02");	//У вас, парней из городской стражи, плохо с финансами, ха?
+			AI_Output(self,other,"DIA_Bronko_HALLO_vergisses_06_02");	//You boys from the city guard are short of money, huh?
 		};
-		AI_Output(self,other,"DIA_Bronko_HALLO_vergisses_06_01");	//Тогда, боюсь, мне придется набить тебе морду.
+		AI_Output(self,other,"DIA_Bronko_HALLO_vergisses_06_01");	//Then, I'm afraid, I'm going to have to tan your hide.
 	};
 	Info_ClearChoices(DIA_Bronko_HALLO);
-	Info_AddChoice(DIA_Bronko_HALLO,"Похоже, у меня нет выбора - вот твои деньги.",DIA_Bronko_HALLO_hiergeld);
-	Info_AddChoice(DIA_Bronko_HALLO,"Тогда попробуй, возьми их сам.",DIA_Bronko_HALLO_attack);
+	Info_AddChoice(DIA_Bronko_HALLO,"If I have no choice - here's your money.",DIA_Bronko_HALLO_hiergeld);
+	Info_AddChoice(DIA_Bronko_HALLO,"Come on and try it, then.",DIA_Bronko_HALLO_attack);
 };
 
 func void DIA_Bronko_HALLO_attack()
 {
-	AI_Output(other,self,"DIA_Bronko_HALLO_attack_15_00");	//Тогда попробуй, возьми их сам.
-	AI_Output(self,other,"DIA_Bronko_HALLO_attack_06_01");	//Ну, раз ты так...
+	AI_Output(other,self,"DIA_Bronko_HALLO_attack_15_00");	//Come on and try it, then.
+	AI_Output(self,other,"DIA_Bronko_HALLO_attack_06_01");	//Well, in that case...
 	AI_StopProcessInfos(self);
 	B_Attack(self,other,AR_NONE,1);
 };
@@ -106,7 +106,7 @@ instance DIA_Bronko_KEINBAUER(C_Info)
 	condition = DIA_Bronko_KEINBAUER_Condition;
 	information = DIA_Bronko_KEINBAUER_Info;
 	permanent = TRUE;
-	description = "Ты?! Фермер?! Не смеши меня. Да ты вообще никто.";
+	description = "You, the farmer? Don't make me laugh. You're nobody, really.";
 };
 
 
@@ -127,62 +127,62 @@ func int DIA_Bronko_KEINBAUER_Condition()
 
 func void DIA_Bronko_KEINBAUER_Info()
 {
-	AI_Output(other,self,"DIA_Bronko_KEINBAUER_15_00");	//Ты?! Фермер?! Не смеши меня. Да ты вообще никто.
-	AI_Output(self,other,"DIA_Bronko_KEINBAUER_06_01");	//Чтоооо? Хочешь получить по морде?
+	AI_Output(other,self,"DIA_Bronko_KEINBAUER_15_00");	//You, the farmer? Don't make me laugh. You're nobody, really.
+	AI_Output(self,other,"DIA_Bronko_KEINBAUER_06_01");	//Whaaat? Want me to smash your face in?
 	Info_ClearChoices(DIA_Bronko_KEINBAUER);
 	if(Babera_BronkoKeinBauer == TRUE)
 	{
-		Info_AddChoice(DIA_Bronko_KEINBAUER,"(пригрозить Бронко наемниками)",DIA_Bronko_KEINBAUER_SLD);
+		Info_AddChoice(DIA_Bronko_KEINBAUER,"(threaten Bronco to fetch mercenaries)",DIA_Bronko_KEINBAUER_SLD);
 	};
 	if(MIS_Sekob_Bronko_eingeschuechtert == LOG_RUNNING)
 	{
-		Info_AddChoice(DIA_Bronko_KEINBAUER,"Фермер здесь - Секоб, а ты просто мелкий жулик.",DIA_Bronko_KEINBAUER_sekobderbauer);
+		Info_AddChoice(DIA_Bronko_KEINBAUER,"Sekob is the farmer here, and you're nothing but a small-time crook.",DIA_Bronko_KEINBAUER_sekobderbauer);
 	};
-	Info_AddChoice(DIA_Bronko_KEINBAUER,"Ну... Давай посмотрим, что ты можешь.",DIA_Bronko_KEINBAUER_attack);
-	Info_AddChoice(DIA_Bronko_KEINBAUER,"Забудь!",DIA_Bronko_KEINBAUER_schongut);
+	Info_AddChoice(DIA_Bronko_KEINBAUER,"Well, let's see then what you've got.",DIA_Bronko_KEINBAUER_attack);
+	Info_AddChoice(DIA_Bronko_KEINBAUER,"Never mind!",DIA_Bronko_KEINBAUER_schongut);
 };
 
 func void DIA_Bronko_KEINBAUER_attack()
 {
-	AI_Output(other,self,"DIA_Bronko_KEINBAUER_attack_15_00");	//Ну... Давай посмотрим, что ты можешь.
-	AI_Output(self,other,"DIA_Bronko_KEINBAUER_attack_06_01");	//Я надеялся, что ты скажешь это.
+	AI_Output(other,self,"DIA_Bronko_KEINBAUER_attack_15_00");	//Well, let's see then what you've got.
+	AI_Output(self,other,"DIA_Bronko_KEINBAUER_attack_06_01");	//I hoped you would say that.
 	AI_StopProcessInfos(self);
 	B_Attack(self,other,AR_NONE,1);
 };
 
 func void DIA_Bronko_KEINBAUER_sekobderbauer()
 {
-	AI_Output(other,self,"DIA_Bronko_KEINBAUER_sekobderbauer_15_00");	//Фермер здесь - Секоб, а ты просто мелкий жулик, который пытается обманом вытянуть деньги из кошельков простых людей.
-	AI_Output(self,other,"DIA_Bronko_KEINBAUER_sekobderbauer_06_01");	//Кто это сказал?
-	AI_Output(other,self,"DIA_Bronko_KEINBAUER_sekobderbauer_15_02");	//Я сказал. Секоб хочет, чтобы ты вернулся к работе, а не шлялся здесь без дела.
-	AI_Output(self,other,"DIA_Bronko_KEINBAUER_sekobderbauer_06_03");	//И что? Что ты теперь будешь делать?
+	AI_Output(other,self,"DIA_Bronko_KEINBAUER_sekobderbauer_15_00");	//Sekob is the farmer here, and you're nothing but a small-time crook who's trying to wangle money out of people's pockets.
+	AI_Output(self,other,"DIA_Bronko_KEINBAUER_sekobderbauer_06_01");	//Says who?
+	AI_Output(other,self,"DIA_Bronko_KEINBAUER_sekobderbauer_15_02");	//Says me. Sekob wants you to go back to work instead of loafing around here.
+	AI_Output(self,other,"DIA_Bronko_KEINBAUER_sekobderbauer_06_03");	//So what? What are you going to do now?
 };
 
 func void DIA_Bronko_KEINBAUER_schongut()
 {
-	AI_Output(other,self,"DIA_Bronko_KEINBAUER_schongut_15_00");	//Забудь!
-	AI_Output(self,other,"DIA_Bronko_KEINBAUER_schongut_06_01");	//Проваливай!
+	AI_Output(other,self,"DIA_Bronko_KEINBAUER_schongut_15_00");	//Never mind!
+	AI_Output(self,other,"DIA_Bronko_KEINBAUER_schongut_06_01");	//Scram!
 	AI_StopProcessInfos(self);
 };
 
 func void DIA_Bronko_KEINBAUER_SLD()
 {
-	AI_Output(other,self,"DIA_Bronko_KEINBAUER_SLD_15_00");	//Хорошо, тогда, пожалуй, мне придется сказать Онару, что здесь есть наглый фермер, который отказывается платить ренту.
-	AI_Output(self,other,"DIA_Bronko_KEINBAUER_SLD_06_01");	//Черт. Подожди минутку. Онар пошлет сюда наемников.
-	AI_Output(other,self,"DIA_Bronko_KEINBAUER_SLD_15_02");	//И что?
-	AI_Output(self,other,"DIA_Bronko_KEINBAUER_SLD_06_03");	//Хорошо, хорошо. Я дам тебе все, что ты захочешь, но только не вмешивай в это дело наемников, хорошо?
+	AI_Output(other,self,"DIA_Bronko_KEINBAUER_SLD_15_00");	//All right, then I guess I'll have to tell Onar the landowner that there's a farmer mouthing off here who refuses to pay his rent.
+	AI_Output(self,other,"DIA_Bronko_KEINBAUER_SLD_06_01");	//Ahem. Wait a minute. Onar will send all his mercenaries after me.
+	AI_Output(other,self,"DIA_Bronko_KEINBAUER_SLD_15_02");	//So what?
+	AI_Output(self,other,"DIA_Bronko_KEINBAUER_SLD_06_03");	//All right, all right. I'll give you whatever you want, but leave the mercenaries out of this, OK?
 	if(Npc_HasItems(self,ItMi_Gold))
 	{
 		B_GiveAllInvItems(self,other,ItMi_Gold);
-		AI_Output(self,other,"DIA_Bronko_KEINBAUER_SLD_06_04");	//Вот, я даже отдам тебе все мое золото.
+		AI_Output(self,other,"DIA_Bronko_KEINBAUER_SLD_06_04");	//Here, I'll even give you all my gold.
 	};
 	if(Wld_IsTime(8,0,22,0))
 	{
-		AI_Output(self,other,"DIA_Bronko_KEINBAUER_SLD_06_05");	//И я вернусь в поле и буду работать. Все, что угодно, только не надо наемников.
+		AI_Output(self,other,"DIA_Bronko_KEINBAUER_SLD_06_05");	//And I'll go back to my field. Anything but the mercenaries.
 	}
 	else
 	{
-		AI_Output(self,other,"DIA_Bronko_FLEISSIG_06_05");	//Я даже вернусь к работе, хорошо?
+		AI_Output(self,other,"DIA_Bronko_FLEISSIG_06_05");	//I'll even go back to work, okay?
 	};
 	DIA_Bronko_KEINBAUER_noPerm = TRUE;
 	MIS_Sekob_Bronko_eingeschuechtert = LOG_SUCCESS;
@@ -205,7 +205,7 @@ instance DIA_Bronko_FLEISSIG(C_Info)
 	nr = 3;
 	condition = DIA_Bronko_FLEISSIG_Condition;
 	information = DIA_Bronko_FLEISSIG_Info;
-	description = "Как дела? Желание трепаться еще не пропало?";
+	description = "(taunt Bronco)";
 };
 
 
@@ -219,9 +219,9 @@ func int DIA_Bronko_FLEISSIG_Condition()
 
 func void DIA_Bronko_FLEISSIG_Info()
 {
-	AI_Output(other,self,"DIA_Bronko_FLEISSIG_15_01");	//Как дела? Желание трепаться еще не пропало?
-	AI_Output(self,other,"DIA_Bronko_FLEISSIG_06_04");	//Не бей меня, пожалуйста.
-	AI_Output(self,other,"DIA_Bronko_FLEISSIG_06_05");	//Я даже вернусь к работе, хорошо?
+	AI_Output(other,self,"DIA_Bronko_FLEISSIG_15_01");	//So? Still got that big mouth?
+	AI_Output(self,other,"DIA_Bronko_FLEISSIG_06_04");	//Don't beat me, please.
+	AI_Output(self,other,"DIA_Bronko_FLEISSIG_06_05");	//I'll even go back to work, okay?
 	MIS_Sekob_Bronko_eingeschuechtert = LOG_SUCCESS;
 	B_CheckLog();
 	AI_StopProcessInfos(self);
@@ -243,7 +243,7 @@ instance DIA_Bronko_FLEISSIG2(C_Info)
 	condition = DIA_Bronko_FLEISSIG2_Condition;
 	information = DIA_Bronko_FLEISSIG2_Info;
 	permanent = TRUE;
-	description = "Как дела? Работаешь как пчелка, да?";
+	description = "So? Busy as a bee, are you?";
 };
 
 
@@ -257,18 +257,18 @@ func int DIA_Bronko_FLEISSIG2_Condition()
 
 func void DIA_Bronko_FLEISSIG2_Info()
 {
-	AI_Output(other,self,"DIA_Bronko_FLEISSIG_15_00");	//Как дела? Работаешь как пчелка, да?
+	AI_Output(other,self,"DIA_Bronko_FLEISSIG_15_00");	//So? Busy as a bee, are you?
 	if((other.guild == GIL_SLD) || (other.guild == GIL_DJG))
 	{
-		AI_Output(self,other,"DIA_Bronko_FLEISSIG_06_02");	//Ты наемник, да? Я мог бы догадаться.
+		AI_Output(self,other,"DIA_Bronko_FLEISSIG_06_02");	//You're a mercenary, aren't you? I might have known.
 	}
 	else if(DIA_Bronko_KEINBAUER_noPerm == TRUE)
 	{
-		AI_Output(self,other,"DIA_Bronko_FLEISSIG_06_03");	//(в страхе) Ты ведь не приведешь сюда этих наемников, да?
+		AI_Output(self,other,"DIA_Bronko_FLEISSIG_06_03");	//(fearfully) You won't go fetch those mercenaries, huh?
 	}
 	else
 	{
-		AI_Output(self,other,"DIA_Bronko_FLEISSIG_06_04");	//Не бей меня, пожалуйста.
+		AI_Output(self,other,"DIA_Bronko_FLEISSIG_06_04");	//Don't beat me, please.
 	};
 	AI_StopProcessInfos(self);
 };

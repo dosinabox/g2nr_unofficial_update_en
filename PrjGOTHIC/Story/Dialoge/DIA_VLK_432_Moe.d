@@ -37,128 +37,128 @@ func int DIA_Moe_Hallo_Condition()
 
 func void DIA_Moe_Hallo_Info()
 {
-	AI_Output(self,other,"DIA_Moe_Hallo_01_00");	//Эй, я не знаю тебя. Чего тебе здесь нужно? Ты идешь в кабак?
+	AI_Output(self,other,"DIA_Moe_Hallo_01_00");	//Hey, I don't know you. What do you want here? Are you headed for the pub?
 	Info_ClearChoices(DIA_Moe_Hallo);
-	Info_AddChoice(DIA_Moe_Hallo,"Нет, я не иду в кабак...",DIA_Moe_Hallo_Gehen);
-	Info_AddChoice(DIA_Moe_Hallo,"Ох, так это портовый трактир. А я-то принял его за дворец губернатора.",DIA_Moe_Hallo_Witz);
-	Info_AddChoice(DIA_Moe_Hallo,"Ты имеешь что-то против?",DIA_Moe_Hallo_Reizen);
+	Info_AddChoice(DIA_Moe_Hallo,"No, I'm not headed for the tavern ... (END)",DIA_Moe_Hallo_Gehen);
+	Info_AddChoice(DIA_Moe_Hallo,"Oh, so this is the watering hole ...",DIA_Moe_Hallo_Witz);
+	Info_AddChoice(DIA_Moe_Hallo,"Yes, do you mind?",DIA_Moe_Hallo_Reizen);
 };
 
 func void DIA_Moe_Hallo_Gehen()
 {
-	AI_Output(other,self,"DIA_Moe_Hallo_Gehen_15_00");	//Нет, я не иду в кабак...
-	AI_Output(self,other,"DIA_Moe_Hallo_Gehen_01_01");	//Я так и подумал. Но это не так уж важно - мы можем перейти прямо к делу.
-	AI_Output(self,other,"DIA_Moe_Hallo_Gehen_01_02");	//Так как ты здесь новичок, я хочу сделать тебе заманчивое предложение. Ты дашь мне 50 золотых монет и можешь идти дальше.
-	AI_Output(self,other,"DIA_Moe_Hallo_Gehen_01_03");	//Это плата за свободный вход в кабак.
+	AI_Output(other,self,"DIA_Moe_Hallo_Gehen_15_00");	//No, I'm not headed for the pub ...
+	AI_Output(self,other,"DIA_Moe_Hallo_Gehen_01_01");	//Yeah, that's what I would have said. But that isn't important - and that's why we can get straight down to business.
+	AI_Output(self,other,"DIA_Moe_Hallo_Gehen_01_02");	//Since you're new here, I'll make you an offer. You give me 50 gold pieces, and you can go.
+	AI_Output(self,other,"DIA_Moe_Hallo_Gehen_01_03");	//That's your entrance fee for the pub.
 	Info_ClearChoices(DIA_Moe_Hallo);
-	Info_AddChoice(DIA_Moe_Hallo,"Давай спросим, что думает по этому поводу ополчение...",DIA_Moe_Hallo_Miliz);
-	Info_AddChoice(DIA_Moe_Hallo,"Забудь об этом, ты не получишь ни цента!",DIA_Moe_Hallo_Vergisses);
-	Info_AddChoice(DIA_Moe_Hallo,"Хорошо, я заплачу.",DIA_Moe_Hallo_Zahlen);
-	Info_AddChoice(DIA_Moe_Hallo,"Но я не хочу идти в кабак!",DIA_Moe_Hallo_Kneipe);
+	Info_AddChoice(DIA_Moe_Hallo,"Let's find out what the militia thinks of that ...",DIA_Moe_Hallo_Miliz);
+	Info_AddChoice(DIA_Moe_Hallo,"Forget it, you won't get a single coin!",DIA_Moe_Hallo_Vergisses);
+	Info_AddChoice(DIA_Moe_Hallo,"All right. I'll pay.",DIA_Moe_Hallo_Zahlen);
+	Info_AddChoice(DIA_Moe_Hallo,"But I don't want to go to the tavern!",DIA_Moe_Hallo_Kneipe);
 };
 
 func void DIA_Moe_Hallo_Kneipe()
 {
-	AI_Output(other,self,"DIA_Moe_Hallo_Kneipe_15_00");	//Но я не хочу идти в кабак!
-	AI_Output(self,other,"DIA_Moe_Hallo_Kneipe_01_01");	//Понимаешь, рано или поздно все заходят в кабак. Так что лучше тебе заплатить прямо сейчас - и больше эта проблема не будет волновать тебя.
+	AI_Output(other,self,"DIA_Moe_Hallo_Kneipe_15_00");	//But I don't want to go to the pub!
+	AI_Output(self,other,"DIA_Moe_Hallo_Kneipe_01_01");	//You know, sooner or later, everyone wants to go into the pub. So you can pay right now - then you'll have it over with.
 };
 
 func void DIA_Moe_Hallo_Witz()
 {
-	AI_Output(other,self,"DIA_Moe_Hallo_Witz_15_00");	//Ох, так это портовый трактир. А я-то принял его за дворец губернатора.
-	AI_Output(self,other,"DIA_Moe_Hallo_Witz_01_01");	//Эй - держи свои шуточки при себе, кретин, или я заставлю тебя грызть булыжники из мостовой.
+	AI_Output(other,self,"DIA_Moe_Hallo_Witz_15_00");	//Oh, so this is the harbor watering hole. And there I was, taking it for the governor's palace.
+	AI_Output(self,other,"DIA_Moe_Hallo_Witz_01_01");	//Hey - cut out the bad jokes, runt, otherwise you'll be chewing the cobblestones.
 	Info_ClearChoices(DIA_Moe_Hallo);
-	Info_AddChoice(DIA_Moe_Hallo,"Понимаю, чтобы пройти дальше, мне придется сломать тебе пару ребер.",DIA_Moe_Hallo_Pruegel);
-	Info_AddChoice(DIA_Moe_Hallo,"Ты пытаешься создать мне проблемы?",DIA_Moe_Hallo_Aerger);
-	Info_AddChoice(DIA_Moe_Hallo,"Успокойся, я просто хотел выпить пива.",DIA_Moe_Hallo_Ruhig);
-	Info_AddChoice(DIA_Moe_Hallo,"Но я не хочу идти в кабак!",DIA_Moe_Hallo_Kneipe);
+	Info_AddChoice(DIA_Moe_Hallo,"I see, I'll be forced to tan your hide in order to make any progress.",DIA_Moe_Hallo_Pruegel);
+	Info_AddChoice(DIA_Moe_Hallo,"Are you trying to make trouble for me?",DIA_Moe_Hallo_Aerger);
+	Info_AddChoice(DIA_Moe_Hallo,"Calm down, all I want to do is drink a beer.",DIA_Moe_Hallo_Ruhig);
+	Info_AddChoice(DIA_Moe_Hallo,"But I don't want to go to the tavern!",DIA_Moe_Hallo_Kneipe);
 };
 
 func void DIA_Moe_Hallo_Reizen()
 {
-	AI_Output(other,self,"DIA_Moe_Hallo_Reizen_15_00");	//Ты имеешь что-то против?
-	AI_Output(self,other,"DIA_Moe_Hallo_Reizen_01_01");	//Тебе нечего здесь делать, малыш.
+	AI_Output(other,self,"DIA_Moe_Hallo_Reizen_15_00");	//Yes, do you mind?
+	AI_Output(self,other,"DIA_Moe_Hallo_Reizen_01_01");	//You've got no business here, runt.
 	Info_ClearChoices(DIA_Moe_Hallo);
-	Info_AddChoice(DIA_Moe_Hallo,"Понимаю, чтобы пройти дальше, мне придется сломать тебе пару ребер.",DIA_Moe_Hallo_Pruegel);
-	Info_AddChoice(DIA_Moe_Hallo,"Ты пытаешься создать мне проблемы?",DIA_Moe_Hallo_Aerger);
-	Info_AddChoice(DIA_Moe_Hallo,"Успокойся, я просто хотел выпить пива.",DIA_Moe_Hallo_Ruhig);
+	Info_AddChoice(DIA_Moe_Hallo,"I see, I'll be forced to tan your hide in order to make any progress.",DIA_Moe_Hallo_Pruegel);
+	Info_AddChoice(DIA_Moe_Hallo,"Are you trying to make trouble for me?",DIA_Moe_Hallo_Aerger);
+	Info_AddChoice(DIA_Moe_Hallo,"Calm down, all I want to do is drink a beer.",DIA_Moe_Hallo_Ruhig);
 };
 
 func void DIA_Moe_Hallo_Miliz()
 {
-	AI_Output(other,self,"DIA_Moe_Hallo_Miliz_15_00");	//Давай спросим, что думает по этому поводу ополчение...
-	AI_Output(self,other,"DIA_Moe_Hallo_Miliz_01_01");	//(смеется) Ополчения здесь нет. А ты знаешь, почему их здесь не бывает?
-	AI_Output(self,other,"DIA_Moe_Hallo_Miliz_01_02");	//Ты находишься в портовом квартале, малыш. Никто из ополчения не осмелится вступать здесь в драку со мной.
-	AI_Output(self,other,"DIA_Moe_Hallo_Miliz_01_03");	//Они только иногда заглядывают в 'Красный Фонарь'. Понимаешь, здесь есть только ты и я. (мерзкая ухмылка)
+	AI_Output(other,self,"DIA_Moe_Hallo_Miliz_15_00");	//Let's find out what the militia thinks of that ...
+	AI_Output(self,other,"DIA_Moe_Hallo_Miliz_01_01");	//(laughs) The militia isn't here. And do you know why they aren't here?
+	AI_Output(self,other,"DIA_Moe_Hallo_Miliz_01_02");	//This here is the harbor district, runt. None of the militia will pick a fight with me down here.
+	AI_Output(self,other,"DIA_Moe_Hallo_Miliz_01_03");	//At the most, they go to the 'Red Lantern'. You see, it's just you and me. (filthy grin)
 };
 
 func void DIA_Moe_Hallo_Pruegel()
 {
-	AI_Output(other,self,"DIA_Moe_Hallo_Pruegel_15_00");	//Понимаю, чтобы пройти дальше, мне придется сломать тебе пару ребер.
-	AI_Output(self,other,"DIA_Moe_Hallo_Pruegel_01_01");	//Можешь попробовать, малыш. Покажи мне, на что ты способен!
+	AI_Output(other,self,"DIA_Moe_Hallo_Pruegel_15_00");	//I see, I'll be forced to tan your hide in order to make any progress.
+	AI_Output(self,other,"DIA_Moe_Hallo_Pruegel_01_01");	//You're welcome to try, runt. Show me what you got!
 	AI_StopProcessInfos(self);
 	B_Attack(self,other,AR_NONE,1);
 };
 
 func void DIA_Moe_Hallo_Aerger()
 {
-	AI_Output(other,self,"DIA_Moe_Hallo_Aerger_15_00");	//Ты пытаешься создать мне проблемы?
-	AI_Output(self,other,"DIA_Moe_Hallo_Aerger_01_01");	//Конечно, я мастер создавать проблемы. Так что защищайся, кретин!
+	AI_Output(other,self,"DIA_Moe_Hallo_Aerger_15_00");	//Are you trying to make trouble for me?
+	AI_Output(self,other,"DIA_Moe_Hallo_Aerger_01_01");	//Sure, I'm a master at making trouble. So defend yourself, runt.
 	AI_StopProcessInfos(self);
 	B_Attack(self,other,AR_NONE,1);
 };
 
 func void DIA_Moe_Hallo_Ruhig()
 {
-	AI_Output(other,self,"DIA_Moe_Hallo_Ruhig_15_00");	//Успокойся, я просто хотел выпить пива.
-	AI_Output(self,other,"DIA_Moe_Hallo_Ruhig_01_01");	//Хорошо, но это будет стоить тебе 50 монет. Это плата за вход. (ухмыляется)
+	AI_Output(other,self,"DIA_Moe_Hallo_Ruhig_15_00");	//Calm down, all I want to do is drink a beer.
+	AI_Output(self,other,"DIA_Moe_Hallo_Ruhig_01_01");	//Okay, but it'll cost you 50 gold pieces to get in. (grins)
 	Info_ClearChoices(DIA_Moe_Hallo);
-	Info_AddChoice(DIA_Moe_Hallo,"Забудь об этом, ты не получишь ни цента!",DIA_Moe_Hallo_Vergisses);
-	Info_AddChoice(DIA_Moe_Hallo,"Хорошо, я заплачу.",DIA_Moe_Hallo_Zahlen);
+	Info_AddChoice(DIA_Moe_Hallo,"Forget it, you won't get a single coin!",DIA_Moe_Hallo_Vergisses);
+	Info_AddChoice(DIA_Moe_Hallo,"All right. I'll pay.",DIA_Moe_Hallo_Zahlen);
 };
 
 func void DIA_Moe_Hallo_Zahlen()
 {
-	AI_Output(other,self,"DIA_Moe_Hallo_Zahlen_15_00");	//Хорошо, я заплачу.
+	AI_Output(other,self,"DIA_Moe_Hallo_Zahlen_15_00");	//All right, I'll pay.
 	if(B_GiveInvItems(other,self,ItMi_Gold,50))
 	{
-		AI_Output(self,other,"DIA_Moe_Hallo_Zahlen_01_01");	//Отлично. Раз сегодня ты такой щедрый, теперь ты можешь отдать мне все содержимое твоего кошелька.
+		AI_Output(self,other,"DIA_Moe_Hallo_Zahlen_01_01");	//Great. And since this went so well, now you can give me the rest of what you've got on you.
 		Info_ClearChoices(DIA_Moe_Hallo);
-		Info_AddChoice(DIA_Moe_Hallo,"Забудь об этом, ты не получишь ни цента!",DIA_Moe_Hallo_Vergisses);
-		Info_AddChoice(DIA_Moe_Hallo,"Хорошо, это все, что у меня есть.",DIA_Moe_Hallo_Alles);
+		Info_AddChoice(DIA_Moe_Hallo,"Forget it, you won't get a single coin!",DIA_Moe_Hallo_Vergisses);
+		Info_AddChoice(DIA_Moe_Hallo,"OK, this is all I have.",DIA_Moe_Hallo_Alles);
 	}
 	else if(Npc_HasItems(other,ItMi_Gold) > 9)
 	{
-		AI_Output(other,self,"DIA_Moe_Hallo_Zahlen_15_02");	//... но у меня нет с собой столько золота.
-		AI_Output(self,other,"DIA_Moe_Hallo_Zahlen_01_03");	//Это не важно. Просто отдай мне все, что у тебя есть.
+		AI_Output(other,self,"DIA_Moe_Hallo_Zahlen_15_02");	//... but I don't have that much gold with me.
+		AI_Output(self,other,"DIA_Moe_Hallo_Zahlen_01_03");	//That doesn't matter. Just give me everything you've got on you.
 		Info_ClearChoices(DIA_Moe_Hallo);
-		Info_AddChoice(DIA_Moe_Hallo,"Забудь об этом, ты не получишь ни цента!",DIA_Moe_Hallo_Vergisses);
-		Info_AddChoice(DIA_Moe_Hallo,"Хорошо, это все, что у меня есть.",DIA_Moe_Hallo_Alles);
+		Info_AddChoice(DIA_Moe_Hallo,"Forget it, you won't get a single coin!",DIA_Moe_Hallo_Vergisses);
+		Info_AddChoice(DIA_Moe_Hallo,"OK, this is all I have.",DIA_Moe_Hallo_Alles);
 	}
 	else
 	{
-		AI_Output(other,self,"DIA_Moe_Hallo_Zahlen_15_04");	//... но у меня нет даже и 10 монет.
-		AI_Output(self,other,"DIA_Moe_Hallo_Zahlen_01_05");	//Черт, неужели сегодня мне не повезло?!
-		AI_Output(self,other,"DIA_Moe_Hallo_Zahlen_01_06");	//Хорошо, (вздох) ты можешь идти.
+		AI_Output(other,self,"DIA_Moe_Hallo_Zahlen_15_04");	//... but I don't even have 10 gold pieces.
+		AI_Output(self,other,"DIA_Moe_Hallo_Zahlen_01_05");	//Man, did I pick a live one.
+		AI_Output(self,other,"DIA_Moe_Hallo_Zahlen_01_06");	//All right - sigh - you can go.
 		AI_StopProcessInfos(self);
 	};
 };
 
 func void DIA_Moe_Hallo_Vergisses()
 {
-	AI_Output(other,self,"DIA_Moe_Hallo_Vergisses_15_00");	//Забудь об этом, ты не получишь ни цента!
-	AI_Output(self,other,"DIA_Moe_Hallo_Vergisses_01_01");	//Тогда я возьму все, что у тебя есть, а ты будешь лежать распростертым на земле передо мной.
+	AI_Output(other,self,"DIA_Moe_Hallo_Vergisses_15_00");	//Forget it, you won't get a single coin!
+	AI_Output(self,other,"DIA_Moe_Hallo_Vergisses_01_01");	//Then I'll take everything you have - as soon as you're lying on the ground in front of me.
 	AI_StopProcessInfos(self);
 	B_Attack(self,other,AR_NONE,1);
 };
 
 func void DIA_Moe_Hallo_Alles()
 {
-	AI_Output(other,self,"DIA_Moe_Hallo_Alles_15_00");	//Хорошо, это все, что у меня есть.
+	AI_Output(other,self,"DIA_Moe_Hallo_Alles_15_00");	//OK, this is all I have.
 	if(Npc_HasItems(other,ItMi_Gold))
 	{
 		B_GiveAllInvItems(other,self,ItMi_Gold);
-		AI_Output(self,other,"DIA_Moe_Hallo_Alles_01_01");	//Отлично, этого достаточно. Я сегодня великодушен. (ухмыляется)
+		AI_Output(self,other,"DIA_Moe_Hallo_Alles_01_01");	//All right, that's enough, then. Ever generous - that's me. (grins)
 	}
 	else
 	{
@@ -176,7 +176,7 @@ instance DIA_Moe_Harbor(C_Info)
 	condition = DIA_Moe_Harbor_Condition;
 	information = DIA_Moe_Harbor_Info;
 	permanent = TRUE;
-	description = "Ты знаешь о порте почти все, да?";
+	description = "You know your way about the harbor, don't you?";
 };
 
 
@@ -187,13 +187,13 @@ func int DIA_Moe_Harbor_Condition()
 
 func void DIA_Moe_Harbor_Info()
 {
-	AI_Output(other,self,"DIA_Moe_Harbor_15_00");	//Ты знаешь о порте почти все, да?
-	AI_Output(self,other,"DIA_Moe_Harbor_01_01");	//Конечно. А что?
+	AI_Output(other,self,"DIA_Moe_Harbor_15_00");	//You know your way about the harbor, don't you?
+	AI_Output(self,other,"DIA_Moe_Harbor_01_01");	//Sure thing. Why?
 	Info_ClearChoices(DIA_Moe_Harbor);
 	Info_AddChoice(DIA_Moe_Harbor,Dialog_Back,DIA_Moe_Harbor_Back);
-	Info_AddChoice(DIA_Moe_Harbor,"Как тут с кораблями?",DIA_Moe_Harbor_Ship);
-	Info_AddChoice(DIA_Moe_Harbor,"Почему я не вижу здесь никого из ополчения?",DIA_Moe_Harbor_Militia);
-	Info_AddChoice(DIA_Moe_Harbor,"Какие слухи бродят последнее время?",DIA_Moe_Harbor_Rumors);
+	Info_AddChoice(DIA_Moe_Harbor,"How's the shipping traffic?",DIA_Moe_Harbor_Ship);
+	Info_AddChoice(DIA_Moe_Harbor,"Why don't I see any militia?",DIA_Moe_Harbor_Militia);
+	Info_AddChoice(DIA_Moe_Harbor,"What kind of rumors are floating about?",DIA_Moe_Harbor_Rumors);
 };
 
 func void DIA_Moe_Harbor_Back()
@@ -203,71 +203,71 @@ func void DIA_Moe_Harbor_Back()
 
 func void DIA_Moe_Harbor_Ship()
 {
-	AI_Output(other,self,"DIA_Moe_Harbor_Ship_15_00");	//Как тут с кораблями?
-	AI_Output(self,other,"DIA_Moe_Harbor_Ship_01_01");	//Единственный корабль, который пришел за последнее время - это корабль паладинов.
-	AI_Output(self,other,"DIA_Moe_Harbor_Ship_01_02");	//Он стоит вон там, за скалами к юго-западу.
+	AI_Output(other,self,"DIA_Moe_Harbor_Ship_15_00");	//How's the shipping traffic?
+	AI_Output(self,other,"DIA_Moe_Harbor_Ship_01_01");	//The only ship that's come here recently is the paladins' ship.
+	AI_Output(self,other,"DIA_Moe_Harbor_Ship_01_02");	//It's over there behind the rocky ridge to the southwest.
 };
 
 func void DIA_Moe_Harbor_Militia()
 {
-	AI_Output(other,self,"DIA_Moe_Harbor_Militia_15_00");	//Почему я не вижу здесь никого из ополчения?
-	AI_Output(self,other,"DIA_Moe_Harbor_Militia_01_01");	//Они не осмеливаются соваться сюда. У нас здесь свои порядки.
+	AI_Output(other,self,"DIA_Moe_Harbor_Militia_15_00");	//Why don't I see any militia?
+	AI_Output(self,other,"DIA_Moe_Harbor_Militia_01_01");	//They don't dare come in here. We take care of things ourselves.
 };
 
 func void DIA_Moe_Harbor_Rumors()
 {
-	AI_Output(other,self,"DIA_Moe_Harbor_Rumors_15_00");	//Какие слухи бродят последнее время?
+	AI_Output(other,self,"DIA_Moe_Harbor_Rumors_15_00");	//What kind of rumors are floating about?
 	if(Kapitel == 1)
 	{
-		AI_Output(self,other,"DIA_Moe_Harbor_Rumors_01_01");	//Мы здесь не любим людей, которые задают слишком много вопросов. Особенно, если они чужаки.
+		AI_Output(self,other,"DIA_Moe_Harbor_Rumors_01_01");	//Around here, we don't like people who ask too many questions. Especially not if they're strangers.
 	}
 	else if(Kapitel == 2)
 	{
 		if(other.guild == GIL_MIL)
 		{
-			AI_Output(self,other,"DIA_Moe_Harbor_Rumors_01_02");	//Ничего, да и что может случиться? Все тихо.
+			AI_Output(self,other,"DIA_Moe_Harbor_Rumors_01_02");	//Nothing - what could there be? Everything's quiet here.
 		}
 		else if((other.guild == GIL_KDF) || (other.guild == GIL_PAL))
 		{
-			AI_Output(self,other,"DIA_Moe_Harbor_Rumors_01_03");	//(наиграно) Все плохо. Времена настали тяжелые, но мы все еще пытаемся не сбиться с праведного пути.
-			AI_Output(other,self,"DIA_Moe_Harbor_Rumors_15_04");	//Хватит издеваться надо мной.
-			AI_Output(self,other,"DIA_Moe_Harbor_Rumors_01_05");	//Как ты мог подумать такое обо мне? Я глубоко оскорблен.
+			AI_Output(self,other,"DIA_Moe_Harbor_Rumors_01_03");	//(contrived) It's bad. Times are hard and we're all trying to stay on the straight and narrow.
+			AI_Output(other,self,"DIA_Moe_Harbor_Rumors_15_04");	//Stop mocking me.
+			AI_Output(self,other,"DIA_Moe_Harbor_Rumors_01_05");	//How could you think something like that of me? I am deeply wounded.
 		}
 		else
 		{
-			AI_Output(self,other,"DIA_Moe_Harbor_Rumors_01_06");	//Становится жарко. Лорд Андрэ пытается сунуть свой нос туда, где ему делать нечего.
-			AI_Output(self,other,"DIA_Moe_Harbor_Rumors_01_07");	//Эти шишки никогда не понимали, как здесь ведутся дела.
+			AI_Output(self,other,"DIA_Moe_Harbor_Rumors_01_06");	//Things are really hot. Lord Andre has been trying for a while to stick his nose into things that don't concern him.
+			AI_Output(self,other,"DIA_Moe_Harbor_Rumors_01_07");	//The swells will never understand the way things work down here.
 		};
 	}
 	else if(Kapitel == 3)
 	{
 		if(MIS_RescueBennet == LOG_SUCCESS)
 		{
-			AI_Output(self,other,"DIA_Moe_Harbor_Rumors_01_13");	//С тех пор, как выяснилось, что наемники не имели отношения к этому паладину, ополчение не осмеливается даже заглядывать сюда.
-			AI_Output(self,other,"DIA_Moe_Harbor_Rumors_01_14");	//Я думаю, они боятся уйти отсюда с расквашенным носом. А по мне, так даже лучше.
+			AI_Output(self,other,"DIA_Moe_Harbor_Rumors_01_13");	//Since it got out that the mercenaries didn't do in the paladin, the militia doesn't dare come in here at all.
+			AI_Output(self,other,"DIA_Moe_Harbor_Rumors_01_14");	//I think they're afraid of a few bloody noses. It's okay with me.
 		}
 		else
 		{
 			if((other.guild == GIL_MIL) || (other.guild == GIL_PAL) || (other.guild == GIL_KDF))
 			{
-				AI_Output(self,other,"DIA_Moe_Harbor_Rumors_01_08");	//К этому делу мы не имеем никакого отношения.
-				AI_Output(other,self,"DIA_Moe_Harbor_Rumors_15_09");	//К какому делу?
-				AI_Output(self,other,"DIA_Moe_Harbor_Rumors_01_10");	//К этому убийству паладина там, наверху. Я бы на твоем месте подумал о наемниках вместо того, чтобы попусту проводить время здесь.
+				AI_Output(self,other,"DIA_Moe_Harbor_Rumors_01_08");	//We don't have anything to do with that business.
+				AI_Output(other,self,"DIA_Moe_Harbor_Rumors_15_09");	//What business?
+				AI_Output(self,other,"DIA_Moe_Harbor_Rumors_01_10");	//With that paladin they murdered up there. You really ought to worry about the mercenaries, instead of wasting your time down here.
 			}
 			else
 			{
-				AI_Output(self,other,"DIA_Moe_Harbor_Rumors_01_11");	//Я знаю, что ты не имеешь к этому никакого отношения, но убийство паладина сильно напугало этих вельмож.
-				AI_Output(self,other,"DIA_Moe_Harbor_Rumors_01_12");	//Хочешь дружеский совет? Тебе лучше убираться из города. По крайней мере, на некоторое время.
+				AI_Output(self,other,"DIA_Moe_Harbor_Rumors_01_11");	//I know you didn't have anything to do with it, but the murder of the paladin has really frightened the fine gentlemen.
+				AI_Output(self,other,"DIA_Moe_Harbor_Rumors_01_12");	//If you want some advice among friends, get out of town. At least for a while.
 			};
 		};
 	}
 	else if(Kapitel == 4)
 	{
-		AI_Output(self,other,"DIA_Moe_Harbor_Rumors_01_15");	//Здесь абсолютно ничего не происходит.
+		AI_Output(self,other,"DIA_Moe_Harbor_Rumors_01_15");	//There's absolutely nothing going on here.
 	}
 	else
 	{
-		AI_Output(self,other,"DIA_Moe_Harbor_Rumors_01_16");	//Наконец-то эти разжиревшие паладины покидают гавань. Давно пора.
+		AI_Output(self,other,"DIA_Moe_Harbor_Rumors_01_16");	//Finally those puffed-up paladins are leaving the harbor. It's about time.
 	};
 };
 
@@ -302,7 +302,7 @@ func void DIA_Moe_LEHMARGELDEINTREIBEN_Info()
 {
 	if(!Npc_IsDead(Lehmar))
 	{
-		AI_Output(self,other,"DIA_Moe_LEHMARGELDEINTREIBEN_01_00");	//Эй, ты! Лемар передает тебе привет.
+		AI_Output(self,other,"DIA_Moe_LEHMARGELDEINTREIBEN_01_00");	//Hey, you! Lehmar says hello.
 		AI_StopProcessInfos(self);
 		B_Attack(self,other,AR_NONE,1);
 	}

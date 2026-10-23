@@ -45,11 +45,11 @@ func void DIA_NAME_BANDIT_SCHAFBLEIBTHIER_Info()
 	}
 	else
 	{
-		AI_Output(self,other,"DIA_NAME_BANDIT_SCHAFBLEIBTHIER_09_00");	//Эй ты, кретин! Ты пришел сюда случайно не за овцой, а?
+		AI_Output(self,other,"DIA_NAME_BANDIT_SCHAFBLEIBTHIER_09_00");	//Hey, you bum. You haven't come about that sheep, have you?
 		if(MIS_Akil_SchafDiebe == FALSE)
 		{
-			AI_Output(other,self,"DIA_NAME_BANDIT_SCHAFBLEIBTHIER_15_01");	//Овцой? Какой овцой?
-			AI_Output(self,other,"DIA_NAME_BANDIT_SCHAFBLEIBTHIER_09_02");	//Это хорошо. А теперь проваливай. Здесь тебе нечего делать.
+			AI_Output(other,self,"DIA_NAME_BANDIT_SCHAFBLEIBTHIER_15_01");	//Sheep? What sheep?
+			AI_Output(self,other,"DIA_NAME_BANDIT_SCHAFBLEIBTHIER_09_02");	//There's a good lad. And now beat it. There's nothing here for you.
 		};
 	};
 	if(MIS_Akil_SchafDiebe == FALSE)
@@ -80,7 +80,7 @@ func int DIA_NAME_BANDIT_SchafKlau_Condition()
 
 func void DIA_NAME_BANDIT_SchafKlau_Info()
 {
-	AI_Output(self,other,"DIA_NAME_BANDIT_SchafKlau_09_00");	//Эй! Я с тобой говорю.
+	AI_Output(self,other,"DIA_NAME_BANDIT_SchafKlau_09_00");	//Hey! I'm talking to you.
 	Info_AddChoice(DIA_NAME_BANDIT_SchafKlau,Dialog_Ende,DIA_NAME_BANDIT_SchafKlau_weiter);
 };
 
@@ -112,7 +112,7 @@ instance DIA_NAME_BANDIT_RUECKDASSCHAFRAUS(C_Info)
 	condition = DIA_NAME_BANDIT_RUECKDASSCHAFRAUS_Condition;
 	information = DIA_NAME_BANDIT_RUECKDASSCHAFRAUS_Info;
 	permanent = TRUE;
-	description = "Вы украли овцу у фермера Акила.";
+	description = "You stole the sheep from Akil the farmer.";
 };
 
 
@@ -126,25 +126,25 @@ func int DIA_NAME_BANDIT_RUECKDASSCHAFRAUS_Condition()
 
 func void DIA_NAME_BANDIT_RUECKDASSCHAFRAUS_Info()
 {
-	AI_Output(other,self,"DIA_NAME_BANDIT_RUECKDASSCHAFRAUS_15_00");	//Вы украли овцу у фермера Акила.
-	AI_Output(self,other,"DIA_NAME_BANDIT_RUECKDASSCHAFRAUS_09_01");	//И что? Что ты будешь делать?
+	AI_Output(other,self,"DIA_NAME_BANDIT_RUECKDASSCHAFRAUS_15_00");	//You stole the sheep from Akil the farmer.
+	AI_Output(self,other,"DIA_NAME_BANDIT_RUECKDASSCHAFRAUS_09_01");	//So what? What are you gonna do about it?
 	Info_ClearChoices(DIA_NAME_BANDIT_RUECKDASSCHAFRAUS);
-	Info_AddChoice(DIA_NAME_BANDIT_RUECKDASSCHAFRAUS,"Ничего. И зачем мне эта тупая овца?",DIA_NAME_BANDIT_RUECKDASSCHAFRAUS_nichts);
-	Info_AddChoice(DIA_NAME_BANDIT_RUECKDASSCHAFRAUS,"Отдай мне эту овцу, или в глаз получишь.",DIA_NAME_BANDIT_RUECKDASSCHAFRAUS_schaf);
+	Info_AddChoice(DIA_NAME_BANDIT_RUECKDASSCHAFRAUS,"Nothing. What's that stupid sheep to me?",DIA_NAME_BANDIT_RUECKDASSCHAFRAUS_nichts);
+	Info_AddChoice(DIA_NAME_BANDIT_RUECKDASSCHAFRAUS,"Give me that sheep, or I'll punch you in the eye.",DIA_NAME_BANDIT_RUECKDASSCHAFRAUS_schaf);
 };
 
 func void DIA_NAME_BANDIT_RUECKDASSCHAFRAUS_schaf()
 {
-	AI_Output(other,self,"DIA_NAME_BANDIT_RUECKDASSCHAFRAUS_schaf_15_00");	//Отдай мне эту овцу, или в глаз получишь.
-	AI_Output(self,other,"DIA_NAME_BANDIT_RUECKDASSCHAFRAUS_schaf_09_01");	//Тогда берегись, приятель. Сейчас тебе придется несладко.
+	AI_Output(other,self,"DIA_NAME_BANDIT_RUECKDASSCHAFRAUS_schaf_15_00");	//Give me that sheep, or I'll punch you in the eye.
+	AI_Output(self,other,"DIA_NAME_BANDIT_RUECKDASSCHAFRAUS_schaf_09_01");	//Then look out, boyo. All hell's about to break loose.
 	Info_ClearChoices(DIA_NAME_BANDIT_RUECKDASSCHAFRAUS);
 	Info_AddChoice(DIA_NAME_BANDIT_RUECKDASSCHAFRAUS,Dialog_Ende,DIA_NAME_BANDIT_SchafKlau_weiter);
 };
 
 func void DIA_NAME_BANDIT_RUECKDASSCHAFRAUS_nichts()
 {
-	AI_Output(other,self,"DIA_NAME_BANDIT_RUECKDASSCHAFRAUS_nichts_15_00");	//Ничего. И зачем мне эта тупая овца?
-	AI_Output(self,other,"DIA_NAME_BANDIT_RUECKDASSCHAFRAUS_nichts_09_01");	//Тогда не играй у меня на нервах. Проваливай!
+	AI_Output(other,self,"DIA_NAME_BANDIT_RUECKDASSCHAFRAUS_nichts_15_00");	//Nothing. What's that stupid sheep to me?
+	AI_Output(self,other,"DIA_NAME_BANDIT_RUECKDASSCHAFRAUS_nichts_09_01");	//Then don't get on my nerves. Beat it!
 	other.aivar[AIV_LastDistToWP] = Npc_GetDistToWP(other,"NW_FOREST_CAVE1_IN_01");
 	AI_StopProcessInfos(self);
 };

@@ -35,10 +35,10 @@ func void DIA_Addon_Martin_MeetingIsRunning_Info()
 {
 	if(DIA_Addon_Martin_MeetingIsRunning_OneTime == FALSE)
 	{
-		AI_Output(self,other,"DIA_Addon_Cord_MeetingIsRunning_07_00");	//Итак, ты новенький? Добро пожаловать в Братство, брат по Кольцу.
+		AI_Output(self,other,"DIA_Addon_Cord_MeetingIsRunning_07_00");	//So you're the new fellow, mh? Welcome among us, brother of the Ring.
 		DIA_Addon_Martin_MeetingIsRunning_OneTime = TRUE;
 	};
-	AI_Output(self,other,"DIA_Addon_Cord_MeetingIsRunning_07_01");	//Сначала ты должен сходить к Ватрасу. Возможно, потом у меня найдется для тебя время.
+	AI_Output(self,other,"DIA_Addon_Cord_MeetingIsRunning_07_01");	//Go to Vatras first, perhaps then I will have time for you.
 	AI_StopProcessInfos(self);
 };
 
@@ -66,7 +66,7 @@ func int DIA_Addon_Martin_Hallo_Condition()
 
 func void DIA_Addon_Martin_Hallo_Info()
 {
-	AI_Output(self,other,"DIA_Addon_Martin_Hallo_07_00");	//Эй, ты! Нечего тебе здесь делать. Здесь могут находиться только паладины и люди из ополчения.
+	AI_Output(self,other,"DIA_Addon_Martin_Hallo_07_00");	//Hey, you. You have no business up here. Only paladins and those of us in the militia have access here.
 };
 
 
@@ -76,7 +76,7 @@ instance DIA_Addon_Martin_WasMachstDu(C_Info)
 	nr = 5;
 	condition = DIA_Addon_Martin_WasMachstDu_Condition;
 	information = DIA_Addon_Martin_WasMachstDu_Info;
-	description = "А что это за место?";
+	description = "What's up here then?";
 };
 
 
@@ -90,12 +90,12 @@ func int DIA_Addon_Martin_WasMachstDu_Condition()
 
 func void DIA_Addon_Martin_WasMachstDu_Info()
 {
-	AI_Output(other,self,"DIA_Addon_Martin_WasMachstDu_15_00");	//А что это за место?
-	AI_Output(self,other,"DIA_Addon_Martin_WasMachstDu_07_01");	//Здесь хранятся запасы королевской гвардии паладинов.
+	AI_Output(other,self,"DIA_Addon_Martin_WasMachstDu_15_00");	//What's up here then?
+	AI_Output(self,other,"DIA_Addon_Martin_WasMachstDu_07_01");	//This is the provisions store of the royal guard of the paladins.
 	if((VisibleGuild(other) == GIL_NONE) && (SC_IsRanger == FALSE))
 	{
-		AI_Output(self,other,"DIA_Addon_Martin_WasMachstDu_07_02");	//Я - интендант, и я отвечаю за то, чтобы не пропало ничего из находящегося здесь. А тебе здесь не место.
-		AI_Output(self,other,"DIA_Addon_Martin_WasMachstDu_07_03");	//Так что не трогай здесь ничего, иначе останешься без рук.
+		AI_Output(self,other,"DIA_Addon_Martin_WasMachstDu_07_02");	//I am the provisions master here, and I am responsible for seeing to it that none of the paladins' stuff goes astray, and you are not wanted here.
+		AI_Output(self,other,"DIA_Addon_Martin_WasMachstDu_07_03");	//So keep your hands to yourself or I'll chop them off.
 	};
 };
 
@@ -106,7 +106,7 @@ instance DIA_Addon_Martin_PreTrade(C_Info)
 	nr = 5;
 	condition = DIA_Addon_Martin_PreTrade_Condition;
 	information = DIA_Addon_Martin_PreTrade_Info;
-	description = "Ты можешь мне продать что-нибудь из вещей паладинов?";
+	description = "Can you sell me any of the paladins' stuff?";
 };
 
 
@@ -120,11 +120,11 @@ func int DIA_Addon_Martin_PreTrade_Condition()
 
 func void DIA_Addon_Martin_PreTrade_Info()
 {
-	AI_Output(other,self,"DIA_Addon_Martin_PreTrade_15_00");	//Ты можешь мне продать что-нибудь из вещей паладинов?
-	AI_Output(self,other,"DIA_Addon_Martin_PreTrade_07_01");	//Хм-м... Скажем так, если ты компенсируешь мне те неприятности, которые у меня возникнут, когда пропажи обнаружатся, то мы можем договориться.
-	AI_Output(other,self,"DIA_Addon_Martin_PreTrade_15_02");	//И часто случаются пропажи вещей?
-	AI_Output(self,other,"DIA_Addon_Martin_PreTrade_07_03");	//Нет, пока интендант говорит, что все в порядке.
-	AI_Output(other,self,"DIA_Addon_Martin_PreTrade_15_04");	//Понимаю.
+	AI_Output(other,self,"DIA_Addon_Martin_PreTrade_15_00");	//Can you sell me any of the paladins' stuff?
+	AI_Output(self,other,"DIA_Addon_Martin_PreTrade_07_01");	//You want to buy? Mh. Let's say that if you could compensate me for the trouble that will arise from the paladins' things wandering off, then we might be able to do business.
+	AI_Output(other,self,"DIA_Addon_Martin_PreTrade_15_02");	//Does that happen often, things going astray?
+	AI_Output(self,other,"DIA_Addon_Martin_PreTrade_07_03");	//As long as the provisions master says that everything is right, no.
+	AI_Output(other,self,"DIA_Addon_Martin_PreTrade_15_04");	//I see.
 	Log_CreateTopic(TOPIC_CityTrader,LOG_NOTE);
 	B_LogEntry(TOPIC_CityTrader,LogText_Addon_MartinTrade);
 };
@@ -136,7 +136,7 @@ instance DIA_Addon_Martin_Farim(C_Info)
 	nr = 5;
 	condition = DIA_Addon_Martin_Farim_Condition;
 	information = DIA_Addon_Martin_Farim_Info;
-	description = "У рыбака Фарима проблемы с ополчением. У него постоянно отбирают весь улов.";
+	description = "Farim the fisherman has problems with the militia.";
 };
 
 
@@ -150,15 +150,15 @@ func int DIA_Addon_Martin_Farim_Condition()
 
 func void DIA_Addon_Martin_Farim_Info()
 {
-	AI_Output(other,self,"DIA_Addon_Martin_Farim_15_00");	//У рыбака Фарима проблемы с ополчением. У него постоянно отбирают весь улов.
-	AI_Output(self,other,"DIA_Addon_Martin_Farim_07_01");	//И почему меня это должно интересовать?
-	AI_Output(other,self,"DIA_Addon_Martin_Farim_15_02");	//Ну, у тебя есть определенное влияние среди паладинов.
-	AI_Output(other,self,"DIA_Addon_Martin_Farim_15_03");	//Фариму нужна твоя защита. Он готов отдавать тебе за нее часть улова.
-	AI_Output(self,other,"DIA_Addon_Martin_Farim_07_04");	//Я понимаю, о чем ты говоришь.
-	AI_Output(self,other,"DIA_Addon_Martin_Farim_07_05");	//Рыба! Как будто у меня без этого не хватало забот!
-	AI_Output(self,other,"DIA_Addon_Martin_Farim_07_06");	//Скажи своему приятелю, чтобы он пришел ко мне и рассказал, что именно у него стряслось с ополчением.
-	AI_Output(self,other,"DIA_Addon_Martin_Farim_07_07");	//Я разберусь с этим делом.
-	B_LogEntry(TOPIC_Addon_FarimsFish,"Интендант Мартин позаботится об этом.");
+	AI_Output(other,self,"DIA_Addon_Martin_Farim_15_00");	//Farim the fisherman has problems with the militia. The boys are constantly stealing from him.
+	AI_Output(self,other,"DIA_Addon_Martin_Farim_07_01");	//And what do I have to do with it?
+	AI_Output(other,self,"DIA_Addon_Martin_Farim_15_02");	//You have a certain amount of influence up here with the paladins.
+	AI_Output(other,self,"DIA_Addon_Martin_Farim_15_03");	//Farim needs your protection. He's willing to give you a part of his catch for it.
+	AI_Output(self,other,"DIA_Addon_Martin_Farim_07_04");	//I see what you mean.
+	AI_Output(self,other,"DIA_Addon_Martin_Farim_07_05");	//(disparagingly) Fish! As if I didn't have enough crap to deal with.
+	AI_Output(self,other,"DIA_Addon_Martin_Farim_07_06");	//Tell your pal he should come to me and tell me exactly what is up with the militia.
+	AI_Output(self,other,"DIA_Addon_Martin_Farim_07_07");	//I'll take care of it.
+	B_LogEntry(TOPIC_Addon_FarimsFish,"Martin the provisions master will take care of the matter.");
 	Martin_KnowsFarim = TRUE;
 	B_GivePlayerXP(XP_Addon_FarimSchutz);
 };
@@ -172,7 +172,7 @@ instance DIA_Addon_Martin_Trade(C_Info)
 	information = DIA_Addon_Martin_Trade_Info;
 	permanent = TRUE;
 	trade = TRUE;
-	description = "Что ты можешь предложить?";
+	description = "What do you have to offer?";
 };
 
 
@@ -186,8 +186,8 @@ func int DIA_Addon_Martin_Trade_Condition()
 
 func void DIA_Addon_Martin_Trade_Info()
 {
-	AI_Output(other,self,"DIA_Addon_Martin_Trade_15_00");	//Что ты можешь предложить?
-	AI_Output(self,other,"DIA_Addon_Martin_Trade_07_01");	//Что ж, смотри внимательно.
+	AI_Output(other,self,"DIA_Addon_Martin_Trade_15_00");	//What do you have to offer?
+	AI_Output(self,other,"DIA_Addon_Martin_Trade_07_01");	//Then pay attention.
 	B_GiveTradeInv(self);
 	Trade_IsActive = TRUE;
 };
@@ -199,7 +199,7 @@ instance DIA_Addon_Martin_Rangerhelp(C_Info)
 	nr = 2;
 	condition = DIA_Addon_Martin_Rangerhelp_Condition;
 	information = DIA_Addon_Martin_Rangerhelp_Info;
-	description = "Меня послал Ларес. Он сказал, что ты можешь мне помочь.";
+	description = "Lares sent me";
 };
 
 
@@ -213,21 +213,21 @@ func int DIA_Addon_Martin_Rangerhelp_Condition()
 
 func void DIA_Addon_Martin_Rangerhelp_Info()
 {
-	AI_Output(other,self,"DIA_Addon_Martin_Rangerhelp_15_00");	//Меня послал Ларес. Он сказал, что ты можешь мне помочь.
-	AI_Output(self,other,"DIA_Addon_Martin_Rangerhelp_07_01");	//Да? И что же тебе от меня нужно?
-	AI_Output(other,self,"DIA_Addon_Martin_Rangerhelp_15_02");	//Я хочу присоединиться к ополчению.
-	AI_Output(self,other,"DIA_Addon_Martin_Rangerhelp_07_03");	//(смеется) Итак, ты хочешь вступить в наши ряды? Мы, знаешь ли, не берем просто так людей с улицы.
-	AI_Output(self,other,"DIA_Addon_Martin_Rangerhelp_07_04");	//Тебе, возможно, придется...
-	AI_Output(other,self,"DIA_Addon_Martin_Rangerhelp_15_05");	//Оставь свои нравоучения при себе. Просто скажи, что нужно сделать для того, чтобы вступить в ополчение.
-	AI_Output(self,other,"DIA_Addon_Martin_Rangerhelp_07_06");	//(удивленно) Ну хорошо. Тогда слушай меня внимательно.
-	AI_Output(self,other,"DIA_Addon_Martin_Rangerhelp_07_07");	//Надо сказать, что работа интенданта - та еще каторга. Разобраться со всеми этими ящиками и мешками совсем не просто.
-	AI_Output(self,other,"DIA_Addon_Martin_Rangerhelp_07_08");	//А каждый раз, когда я после работы расслабляюсь в таверне Кардифа, кто-то копается в ящиках с запасами, и наутро я обнаруживаю, что что-то пропало.
-	AI_Output(self,other,"DIA_Addon_Martin_Rangerhelp_07_09");	//(сердито) Довольно странно, что эти паладины ничего не замечают.
-	AI_Output(self,other,"DIA_Addon_Martin_Rangerhelp_07_10");	//Я так просто рехнусь. Не могу же я всю ночь торчать здесь, как последний идиот.
-	AI_Output(self,other,"DIA_Addon_Martin_Rangerhelp_07_11");	//Ты, с другой стороны...
-	AI_Output(other,self,"DIA_Addon_Martin_Rangerhelp_15_12");	//Я понял. Ты хочешь, чтобы я посторожил ящики, пока ты пьешь в таверне.
-	AI_Output(self,other,"DIA_Addon_Martin_Rangerhelp_07_13");	//Соглашайся или уходи.
-	B_LogEntry(TOPIC_Addon_RangerHelpMIL,"Я должен следить за ящиками интенданта Мартина. Если я поймаю человека, который ворует вещи из ящиков, Мартин поможет мне вступить в ополчение.");
+	AI_Output(other,self,"DIA_Addon_Martin_Rangerhelp_15_00");	//Lares sent me. He said you could help me.
+	AI_Output(self,other,"DIA_Addon_Martin_Rangerhelp_07_01");	//So? He did? Then fire away. What do you want from me?
+	AI_Output(other,self,"DIA_Addon_Martin_Rangerhelp_15_02");	//I want to join the militia.
+	AI_Output(self,other,"DIA_Addon_Martin_Rangerhelp_07_03");	//(laughs) You'd like that, wouldn't you? We don't just take on ragbags like you for no good reason.
+	AI_Output(self,other,"DIA_Addon_Martin_Rangerhelp_07_04");	//You'd probably have to...
+	AI_Output(other,self,"DIA_Addon_Martin_Rangerhelp_15_05");	//Spare me the drivel. Tell me what I have to do to join you.
+	AI_Output(self,other,"DIA_Addon_Martin_Rangerhelp_07_06");	//(surprised) Okay. Then pay attention.
+	AI_Output(self,other,"DIA_Addon_Martin_Rangerhelp_07_07");	//The job of the provisions master is hell, let me tell you. Managing all the crates and sacks in this place is bad enough.
+	AI_Output(self,other,"DIA_Addon_Martin_Rangerhelp_07_08");	//But every time I spend an evening in Kardif's tavern, someone busies himself with the crates here and when I come back the next morning, something is missing.
+	AI_Output(self,other,"DIA_Addon_Martin_Rangerhelp_07_09");	//(angry) Strangely enough, the paladins never see anything.
+	AI_Output(self,other,"DIA_Addon_Martin_Rangerhelp_07_10");	//(annoyed) I'm going crazy. I can't spend the entire night standing around here like an idiot.
+	AI_Output(self,other,"DIA_Addon_Martin_Rangerhelp_07_11");	//You, on the other hand...
+	AI_Output(other,self,"DIA_Addon_Martin_Rangerhelp_15_12");	//I get it. I'm supposed to keep watch here while you hang around in the tavern.
+	AI_Output(self,other,"DIA_Addon_Martin_Rangerhelp_07_13");	//Take it or leave it.
+	B_LogEntry(TOPIC_Addon_RangerHelpMIL,"Martin gave me a letter of recommendation for Andre, the commanding paladin. Andre will let me into the militia with it. I can find Andre in the barracks.");
 };
 
 
@@ -237,7 +237,7 @@ instance DIA_Addon_Martin_Auftrag(C_Info)
 	nr = 2;
 	condition = DIA_Addon_Martin_Auftrag_Condition;
 	information = DIA_Addon_Martin_Auftrag_Info;
-	description = "Хорошо, я присмотрю за твоими ящиками.";
+	description = "I'll watch over your provisions crates tonight.";
 };
 
 
@@ -251,15 +251,15 @@ func int DIA_Addon_Martin_Auftrag_Condition()
 
 func void DIA_Addon_Martin_Auftrag_Info()
 {
-	AI_Output(other,self,"DIA_Addon_Martin_Auftrag_15_00");	//Хорошо, я присмотрю за твоими ящиками.
-	AI_Output(self,other,"DIA_Addon_Martin_Auftrag_07_01");	//Отлично.
+	AI_Output(other,self,"DIA_Addon_Martin_Auftrag_15_00");	//I'll watch over your provisions crates tonight.
+	AI_Output(self,other,"DIA_Addon_Martin_Auftrag_07_01");	//(satisfied) Sweet.
 	if(Wld_IsTime(23,0,4,0))
 	{
-		AI_Output(self,other,"DIA_Addon_Martin_Auftrag_07_02");	//Тогда я пошел в таверну. И горе тебе, если у тебя что-нибудь пропадет.
+		AI_Output(self,other,"DIA_Addon_Martin_Auftrag_07_02");	//Then I'll take off for Kardif's pub. And woe betide you if anything is missing when I get back.
 	}
 	else
 	{
-		AI_Output(self,other,"DIA_Addon_Martin_Auftrag_07_03");	//Возвращайся вечером и заступай на стражу. Я в это время буду в таверне.
+		AI_Output(self,other,"DIA_Addon_Martin_Auftrag_07_03");	//Good, then come back tonight and keep an eye on the stuff here. In the meantime, I'll be in Kardif's tavern.
 	};
 	B_StartOtherRoutine(Rangar,"PREPALCAMPKLAU");
 	Info_ClearChoices(DIA_Addon_Martin_Auftrag);
@@ -283,7 +283,7 @@ instance DIA_Addon_Martin_FromVatras(C_Info)
 	nr = 5;
 	condition = DIA_Addon_Martin_FromVatras_Condition;
 	information = DIA_Addon_Martin_FromVatras_Info;
-	description = "Ты ищешь человека, который продает оружие бандитам?";
+	description = "You're looking for the man who is selling weapons to the bandits?";
 };
 
 
@@ -297,12 +297,12 @@ func int DIA_Addon_Martin_FromVatras_Condition()
 
 func void DIA_Addon_Martin_FromVatras_Info()
 {
-	AI_Output(other,self,"DIA_Addon_Martin_FromVatras_15_00");	//Ты ищешь человека, который продает оружие бандитам?
-	AI_Output(self,other,"DIA_Addon_Martin_FromVatras_07_01");	//Кто тебе это сказал?
-	AI_Output(other,self,"DIA_Addon_Martin_FromVatras_15_02");	//Ватрас.
-	AI_Output(self,other,"DIA_Addon_Martin_FromVatras_07_03");	//Ясно. Ну и что ты знаешь об этом деле?
-	AI_Output(other,self,"DIA_Addon_Martin_FromVatras_15_04");	//Немного, но я постараюсь выяснить больше.
-	AI_Output(self,other,"DIA_Addon_Martin_FromVatras_07_05");	//Итак?
+	AI_Output(other,self,"DIA_Addon_Martin_FromVatras_15_00");	//You're looking for the man who is selling weapons to the bandits?
+	AI_Output(self,other,"DIA_Addon_Martin_FromVatras_07_01");	//Says who?
+	AI_Output(other,self,"DIA_Addon_Martin_FromVatras_15_02");	//Says Vatras.
+	AI_Output(self,other,"DIA_Addon_Martin_FromVatras_07_03");	//Oh. What do you know about it?
+	AI_Output(other,self,"DIA_Addon_Martin_FromVatras_15_04");	//Not much, but I could find out more.
+	AI_Output(self,other,"DIA_Addon_Martin_FromVatras_07_05");	//(catching on) Ah, is that so...
 };
 
 
@@ -312,7 +312,7 @@ instance DIA_Addon_Martin_TellAll(C_Info)
 	nr = 5;
 	condition = DIA_Addon_Martin_TellAll_Condition;
 	information = DIA_Addon_Martin_TellAll_Info;
-	description = "Расскажи мне, что тебе известно о торговце оружием.";
+	description = "Tell me, what do you know about the weapons dealer?";
 };
 
 
@@ -326,12 +326,12 @@ func int DIA_Addon_Martin_TellAll_Condition()
 
 func void DIA_Addon_Martin_TellAll_Info()
 {
-	AI_Output(other,self,"DIA_Addon_Martin_TellAll_15_00");	//Расскажи мне, что тебе известно о торговце оружием.
-	AI_Output(self,other,"DIA_Addon_Martin_TellAll_07_01");	//Мы знаем, что за этим стоит один из влиятельных торговцев, живущих в верхнем квартале.
-	AI_Output(self,other,"DIA_Addon_Martin_TellAll_07_02");	//Часть проданного оружия даже была взята из запасов ополчения.
-	AI_Output(self,other,"DIA_Addon_Martin_TellAll_07_03");	//Но мы все еще не знаем, кто именно занимается продажами.
-	AI_Output(self,other,"DIA_Addon_Martin_TellAll_07_04");	//Если тебе хватит смелости разобраться с группой, состоящей по меньшей мере из пяти бандитов, то возможно, ты найдешь какие-либо улики...
-	B_LogEntry(TOPIC_Addon_Bandittrader,"Мартин утверждает, что поставщик оружия - один из влиятельных горожан, живущих в верхнем квартале.");
+	AI_Output(other,self,"DIA_Addon_Martin_TellAll_15_00");	//Tell me, what do you know about the weapons dealer?
+	AI_Output(self,other,"DIA_Addon_Martin_TellAll_07_01");	//Listen. We know that an influential citizen in the upper quarter must be behind it.
+	AI_Output(self,other,"DIA_Addon_Martin_TellAll_07_02");	//And some of the weapons are even supposed to have come from the militia's supplies.
+	AI_Output(self,other,"DIA_Addon_Martin_TellAll_07_03");	//But we still don't know exactly who is behind it.
+	AI_Output(self,other,"DIA_Addon_Martin_TellAll_07_04");	//If you have enough guts to take on a group of at least five bandits, maybe you can find out...
+	B_LogEntry(TOPIC_Addon_Bandittrader,"Martin will see to it that Fernando serves his punishment. I should tell Vatras about it.");
 };
 
 
@@ -341,7 +341,7 @@ instance DIA_Addon_Martin_AboutBandits(C_Info)
 	nr = 5;
 	condition = DIA_Addon_Martin_AboutBandits_Condition;
 	information = DIA_Addon_Martin_AboutBandits_Info;
-	description = "Какова ситуация с бандитами?";
+	description = "What ABOUT the bandits?";
 };
 
 
@@ -355,12 +355,12 @@ func int DIA_Addon_Martin_AboutBandits_Condition()
 
 func void DIA_Addon_Martin_AboutBandits_Info()
 {
-	AI_Output(other,self,"DIA_Addon_Martin_AboutBandits_15_00");	//Какова ситуация с бандитами?
-	AI_Output(self,other,"DIA_Addon_Martin_AboutBandits_07_01");	//Мы знаем, что они устраивают засады на дорогах, соединяющих город с фермами.
-	AI_Output(self,other,"DIA_Addon_Martin_AboutBandits_07_02");	//Еще нам известно, что несколько дней назад они получили крупную партию оружия.
-	AI_Output(self,other,"DIA_Addon_Martin_AboutBandits_07_03");	//Думаю, что сейчас самое время для поиска улик, указывающих на личность сотрудничающего с ними торговца.
+	AI_Output(other,self,"DIA_Addon_Martin_AboutBandits_15_00");	//What ABOUT the bandits?
+	AI_Output(self,other,"DIA_Addon_Martin_AboutBandits_07_01");	//We know that the bandits are currently blockading the roads that connect the farmers to the city.
+	AI_Output(self,other,"DIA_Addon_Martin_AboutBandits_07_02");	//Besides that, I know that there must have been a weapons delivery in the last few days.
+	AI_Output(self,other,"DIA_Addon_Martin_AboutBandits_07_03");	//Maybe some clues to uncover the weapons dealer can be found with the bandits.
 	MIS_Martin_FindTheBanditTrader = LOG_RUNNING;
-	B_LogEntry(TOPIC_Addon_Bandittrader,"Бандиты устраивают засады на дорогах между городом и фермами. Возможно, там я найду улики, указывающие на поставщика оружия.");
+	B_LogEntry(TOPIC_Addon_Bandittrader,"Martin will see to it that Fernando serves his punishment. I should tell Vatras about it.");
 };
 
 
@@ -373,7 +373,7 @@ instance DIA_Addon_Martin_Fernando(C_Info)
 	condition = DIA_Addon_Martin_Fernando_Condition;
 	information = DIA_Addon_Martin_Fernando_Info;
 	permanent = TRUE;
-	description = "Насчет торговца оружием...";
+	description = "About the weapons dealer...";
 };
 
 
@@ -389,29 +389,29 @@ func void DIA_Addon_Martin_Fernando_Info()
 {
 	var int FernandoHintsCount;
 	FernandoHintsCount = 0;
-	AI_Output(other,self,"DIA_Addon_Martin_Fernando_15_00");	//Насчет торговца оружием...
+	AI_Output(other,self,"DIA_Addon_Martin_Fernando_15_00");	//Eh, about the weapons dealer...
 	if(C_SCHasAnyFernandoEvidence() || (Fernando_HatsZugegeben == TRUE))
 	{
-		AI_Output(self,other,"DIA_Addon_Martin_Fernando_07_01");	//Что тебе удалось узнать?
+		AI_Output(self,other,"DIA_Addon_Martin_Fernando_07_01");	//Show me what you have.
 		if(C_SCHasAnyFernandoEvidence())
 		{
 			if(Npc_HasItems(other,ItMw_Addon_BanditTrader) && (FernandoHints_ItMw == FALSE))
 			{
-				AI_Output(other,self,"DIA_Addon_Martin_Fernando_15_02");	//Такие шпаги я нашел у бандитов. На эфесе выгравирована буква 'Ф'.
+				AI_Output(other,self,"DIA_Addon_Martin_Fernando_15_02");	//I found this rapier with the bandits. The letter 'F' is carved on the pommel.
 				Npc_RemoveInvItems(other,ItMw_Addon_BanditTrader,1);
 				FernandoHintsCount += 1;
 				FernandoHints_ItMw = TRUE;
 			};
 			if(Npc_HasItems(other,ItRi_Addon_BanditTrader))
 			{
-				AI_Output(other,self,"DIA_Addon_Martin_Fernando_15_03");	//У бандитов я нашел это кольцо. Оно указывает на морского торговца.
+				AI_Output(other,self,"DIA_Addon_Martin_Fernando_15_03");	//The bandits had this ring. It points to an overseas trader.
 				Npc_RemoveInvItem(other,ItRi_Addon_BanditTrader);
 				FernandoHintsCount += 1;
 				FernandoHints_ItRi = TRUE;
 			};
 			if(Npc_HasItems(other,ItWr_Addon_BanditTrader) && (BanditTrader_Lieferung_Gelesen == TRUE))
 			{
-				AI_Output(other,self,"DIA_Addon_Martin_Fernando_15_04");	//Этот список оружия и прочих доставленных бандитам вещей подписан неким Фернандо.
+				AI_Output(other,self,"DIA_Addon_Martin_Fernando_15_04");	//This list of deliveries of weapons and other things to the bandits here is signed by a certain Fernando.
 				Npc_RemoveInvItem(other,ItWr_Addon_BanditTrader);
 				B_ReadFakeItem(self,other,FakeScroll,1);
 				FernandoHintsCount += 1;
@@ -423,13 +423,13 @@ func void DIA_Addon_Martin_Fernando_Info()
 			};
 			if(Fernando_HatsZugegeben == TRUE)
 			{
-				AI_Output(other,self,"DIA_Addon_Martin_Fernando_15_05");	//И кроме того, Фернандо, старый торговец из верхнего квартала, сознался в том, что ведет дела с бандитами.
+				AI_Output(other,self,"DIA_Addon_Martin_Fernando_15_05");	//Besides that, Fernando, the old trader from the upper quarter, has admitted having done business with the bandits.
 				FernandoHints_Confession = TRUE;
 			};
 		}
 		else
 		{
-			AI_Output(other,self,"DIA_Addon_Martin_Fernando_15_06");	//Фернандо сказал, что снабжает бандитов оружием.
+			AI_Output(other,self,"DIA_Addon_Martin_Fernando_15_06");	//Fernando has admitted providing the bandits with weapons.
 			FernandoHints_Confession = TRUE;
 		};
 		if(((FernandoHints_ItMw == TRUE) && (FernandoHints_ItRi == TRUE) && (FernandoHints_Confession == TRUE)) || (FernandoHints_ItWr == TRUE))
@@ -438,34 +438,34 @@ func void DIA_Addon_Martin_Fernando_Info()
 			{
 				AI_Teleport(Fernando,"NW_CITY_HABOUR_KASERN_RENGARU");
 			};
-			AI_Output(self,other,"DIA_Addon_Martin_Fernando_07_07");	//Думаю, этого достаточно. Итак, Фернандо... Что ж, он получит по заслугам.
-			AI_Output(self,other,"DIA_Addon_Martin_Fernando_07_08");	//А он всегда так спокойно себя вел, когда речь заходила об этом.
-			AI_Output(self,other,"DIA_Addon_Martin_Fernando_07_09");	//Ну, теперь-то ему предстоит долгое время гнить за решеткой.
-			AI_Output(self,other,"DIA_Addon_Martin_Fernando_07_10");	//Должен сказать, что ты сделал большое дело.
-			AI_Output(self,other,"DIA_Addon_Martin_Fernando_07_11");	//Ватрас будет доволен, когда узнает эту новость.
+			AI_Output(self,other,"DIA_Addon_Martin_Fernando_07_07");	//I think that's enough. Fernando, then. Well, he'll get what's coming to him.
+			AI_Output(self,other,"DIA_Addon_Martin_Fernando_07_08");	//And he always acts like butter wouldn't melt in his mouth.
+			AI_Output(self,other,"DIA_Addon_Martin_Fernando_07_09");	//I'll see to it that he's put away until he rots.
+			AI_Output(self,other,"DIA_Addon_Martin_Fernando_07_10");	//Sound work, I must say.
+			AI_Output(self,other,"DIA_Addon_Martin_Fernando_07_11");	//Vatras will be glad of this good news.
 			B_NpcSetJailed(Fernando);
 			B_StartOtherRoutine(Fernando,"PRISON");
 			Fernando_ImKnast = TRUE;
 			MIS_Martin_FindTheBanditTrader = LOG_SUCCESS;
-			B_LogEntry(TOPIC_Addon_Bandittrader,"Мартин позаботится о том, чтобы Фернандо был наказан. Я должен сообщить об этом Ватрасу.");
+			B_LogEntry(TOPIC_Addon_Bandittrader,"Martin will see to it that Fernando serves his punishment. I should tell Vatras about it.");
 			B_GivePlayerXP(XP_Addon_FernandoMartin);
 		}
 		else
 		{
-			AI_Output(self,other,"DIA_Addon_Martin_Fernando_07_12");	//И? Что еще?
-			AI_Output(other,self,"DIA_Addon_Martin_Fernando_15_13");	//Это все.
+			AI_Output(self,other,"DIA_Addon_Martin_Fernando_07_12");	//And? What else?
+			AI_Output(other,self,"DIA_Addon_Martin_Fernando_15_13");	//That's all.
 			if(Fernando_HatsZugegeben == TRUE)
 			{
-				AI_Output(self,other,"DIA_Addon_Martin_Fernando_07_14");	//Хорошо, конечно, что он признался, но без веских улик мы не сможем посадить его за решетку.
-				AI_Output(self,other,"DIA_Addon_Martin_Fernando_07_15");	//Я не хочу выставлять себя на посмешище перед лордом Хагеном. Тебе придется найти еще какие-то доказательства.
+				AI_Output(self,other,"DIA_Addon_Martin_Fernando_07_14");	//It's nice that he admits it, but unfortunately without solid evidence, I can't do any more.
+				AI_Output(self,other,"DIA_Addon_Martin_Fernando_07_15");	//I don't want to look ridiculous in front of Lord Hagen. You'll have to get me more.
 			}
 			else
 			{
-				AI_Output(self,other,"DIA_Addon_Martin_Fernando_07_16");	//Этого недостаточно. Твои улики могут указывать практически на любого торговца из верхнего квартала.
-				AI_Output(self,other,"DIA_Addon_Martin_Fernando_07_17");	//Думаю, тебе придется продолжить выслеживать бандитов и проследить путь последней полученной ими партии оружия.
+				AI_Output(self,other,"DIA_Addon_Martin_Fernando_07_16");	//That isn't enough. That could be almost anyone in the upper quarter.
+				AI_Output(self,other,"DIA_Addon_Martin_Fernando_07_17");	//It looks as though you'll have to follow the trail of the bandits and the weapons delivery farther until we find out who is behind it.
 				if((Martin_IrrlichtHint == FALSE) && (SC_GotWisp == FALSE))
 				{
-					AI_Output(self,other,"DIA_Addon_Martin_Fernando_07_18");	//Может быть, тебе стоит еще раз поговорить с Ватрасом...
+					AI_Output(self,other,"DIA_Addon_Martin_Fernando_07_18");	//Maybe you should talk to Vatras agian...
 					Martin_IrrlichtHint = TRUE;
 				};
 			};
@@ -473,9 +473,9 @@ func void DIA_Addon_Martin_Fernando_Info()
 	}
 	else
 	{
-		AI_Output(other,self,"DIA_Addon_Martin_Fernando_15_19");	//Еще раз, что я должен сделать?
-		AI_Output(self,other,"DIA_Addon_Martin_Fernando_07_20");	//Ты должен выяснить, кто стоит за поставками бандитам оружия, и принести мне доказательства его вины.
-		AI_Output(self,other,"DIA_Addon_Martin_Fernando_07_21");	//Но это должны быть действительно убедительные доказательства. Иначе я не смогу арестовать торговца.
+		AI_Output(other,self,"DIA_Addon_Martin_Fernando_15_19");	//What was that again?
+		AI_Output(self,other,"DIA_Addon_Martin_Fernando_07_20");	//Listen. You are supposed to find out who is behind the weapons deliveries to the bandits and bring me proof.
+		AI_Output(self,other,"DIA_Addon_Martin_Fernando_07_21");	//But it has to be really incriminating evidence. Otherwise I can't arrest the guy.
 	};
 };
 
@@ -487,7 +487,7 @@ instance DIA_Addon_Martin_Perm(C_Info)
 	condition = DIA_Addon_Martin_Perm_Condition;
 	information = DIA_Addon_Martin_Perm_Info;
 	permanent = TRUE;
-	description = "Все ящики на месте?";
+	description = "All the crates still there?";
 };
 
 
@@ -501,27 +501,27 @@ func int DIA_Addon_Martin_Perm_Condition()
 
 func void DIA_Addon_Martin_Perm_Info()
 {
-	AI_Output(other,self,"DIA_Addon_Martin_Perm_15_00");	//Все ящики на месте?
+	AI_Output(other,self,"DIA_Addon_Martin_Perm_15_00");	//All the crates still there?
 	if(C_DaysSinceEvent(MIS_Addon_Martin_GetRangar_Day,2) && (MIS_Addon_Martin_GetRangar == LOG_RUNNING) && !Npc_IsDead(Rangar) && (SC_GotRangar == FALSE))
 	{
-		AI_Output(self,other,"DIA_Addon_Martin_Perm_07_01");	//(сердито) Проклятый лентяй, ты должен был охранять эти ящики! Еще несколько вещей пропало!
+		AI_Output(self,other,"DIA_Addon_Martin_Perm_07_01");	//(angry) You bastard, you were supposed to guard my crates. Now something else is missing.
 		if(Wld_IsTime(0,0,3,0))
 		{
-			AI_Output(self,other,"DIA_Addon_Martin_Perm_07_02");	//Отправляйся в гавань и поймай того ублюдка, который это сделал! Ты меня понял?
+			AI_Output(self,other,"DIA_Addon_Martin_Perm_07_02");	//(loudly) Go straight to the provisions store at the harbor and grab me the scumbag who stole from me, got it?
 		}
 		else
 		{
-			AI_Output(self,other,"DIA_Addon_Martin_Perm_07_03");	//И этой ночью, когда я уйду, будь повнимательнее!
+			AI_Output(self,other,"DIA_Addon_Martin_Perm_07_03");	//And pay better attention tonight when I'm gone, understand?
 		};
 	}
 	else if((MIS_Addon_Martin_GetRangar != FALSE) || (other.guild != GIL_NONE) || (SC_IsRanger == TRUE))
 	{
-		AI_Output(self,other,"DIA_Addon_Martin_Perm_07_04");	//Давай, давай, смейся. Попробовал бы ты постоять целый день на пирсе, пытаясь разобраться во всем этом хаосе.
-		AI_Output(self,other,"DIA_Addon_Martin_Perm_07_05");	//Паладины привезли с собой столько всякого хлама, что это даже не смешно.
+		AI_Output(self,other,"DIA_Addon_Martin_Perm_07_04");	//Go ahead and laugh at me. YOU stand on the pier all day and try to watch over all the chaos.
+		AI_Output(self,other,"DIA_Addon_Martin_Perm_07_05");	//The paladins dragged so much rubbish along that it isn't funny.
 	}
 	else
 	{
-		AI_Output(self,other,"DIA_Addon_Martin_Perm_07_06");	//Ничего не трогай, иначе я позову стражу. Тебе все понятно?
+		AI_Output(self,other,"DIA_Addon_Martin_Perm_07_06");	//Don't touch anything or I'll call the watch, got it?
 	};
 };
 
@@ -532,7 +532,7 @@ instance DIA_Addon_Martin_GotRangar(C_Info)
 	nr = 2;
 	condition = DIA_Addon_Martin_GotRangar_Condition;
 	information = DIA_Addon_Martin_GotRangar_Info;
-	description = "Я узнал, кто ворует вещи.";
+	description = "I caught the thief.";
 };
 
 
@@ -546,14 +546,14 @@ func int DIA_Addon_Martin_GotRangar_Condition()
 
 func void DIA_Addon_Martin_GotRangar_Info()
 {
-	AI_Output(other,self,"DIA_Addon_Martin_GotRangar_15_00");	//Я узнал, кто ворует вещи.
-	AI_Output(other,self,"DIA_Addon_Martin_GotRangar_15_01");	//В твоих ящиках копался Рагнар.
-	AI_Output(self,other,"DIA_Addon_Martin_GotRangar_07_02");	//Ну наконец-то. Теперь я, по крайней мере, буду знать, за кем мне присматривать. Вот сволочь! Ну, если я его поймаю...
-	AI_Output(self,other,"DIA_Addon_Martin_GotRangar_07_03");	//А я-то всегда удивлялся, почему паладины ничего не замечают.
-	AI_Output(other,self,"DIA_Addon_Martin_GotRangar_15_04");	//И? Почему?
-	AI_Output(self,other,"DIA_Addon_Martin_GotRangar_07_05");	//Это же очевидно! Эти идиоты не могут отличить одного солдата ополчения от другого. Для них мы все на одно лицо.
-	AI_Output(self,other,"DIA_Addon_Martin_GotRangar_07_06");	//Хорошая работа, приятель.
-	AI_Output(self,other,"DIA_Addon_Martin_GotRangar_07_07");	//Если тебе что-нибудь понадобится, только скажи.
+	AI_Output(other,self,"DIA_Addon_Martin_GotRangar_15_00");	//I caught the thief.
+	AI_Output(other,self,"DIA_Addon_Martin_GotRangar_15_01");	//It's Rangar who is poking through your stocks.
+	AI_Output(self,other,"DIA_Addon_Martin_GotRangar_07_02");	//Well, finally. At least now I know who I have to keep an eye on. The bastard. There'll be one heck of a dust-up if I catch him at it.
+	AI_Output(self,other,"DIA_Addon_Martin_GotRangar_07_03");	//I've always wondered why none of the paladins saw anything.
+	AI_Output(other,self,"DIA_Addon_Martin_GotRangar_15_04");	//And? Why?
+	AI_Output(self,other,"DIA_Addon_Martin_GotRangar_07_05");	//It's obvious. The idiots can't tell those of us in the militia apart from one another. To them, we all look alike.
+	AI_Output(self,other,"DIA_Addon_Martin_GotRangar_07_06");	//That was good work, mate.
+	AI_Output(self,other,"DIA_Addon_Martin_GotRangar_07_07");	//If I can do anything for you, just say the word.
 	MIS_Addon_Martin_GetRangar = LOG_SUCCESS;
 	B_GivePlayerXP(XP_Addon_Martin_GotRangar_Report);
 };
@@ -565,7 +565,7 @@ instance DIA_Addon_Martin_GetMiliz(C_Info)
 	nr = 2;
 	condition = DIA_Addon_Martin_GetMiliz_Condition;
 	information = DIA_Addon_Martin_GetMiliz_Info;
-	description = "Ты знаешь, что мне от тебя нужно.";
+	description = "You know what I want from you.";
 };
 
 
@@ -579,27 +579,27 @@ func int DIA_Addon_Martin_GetMiliz_Condition()
 
 func void DIA_Addon_Martin_GetMiliz_Info()
 {
-	AI_Output(other,self,"DIA_Addon_Martin_GetMiliz_15_00");	//Ты знаешь, что мне от тебя нужно.
+	AI_Output(other,self,"DIA_Addon_Martin_GetMiliz_15_00");	//You know what I want from you.
 	if(other.guild == GIL_NONE)
 	{
-		AI_Output(self,other,"DIA_Addon_Martin_GetMiliz_07_01");	//А, да. Ты хочешь вступить в ополчение, верно?
+		AI_Output(self,other,"DIA_Addon_Martin_GetMiliz_07_01");	//Oh, yeah. You want to join the militia, right?
 	};
-	AI_Output(self,other,"DIA_Addon_Martin_GetMiliz_07_02");	//Что ж, ты уже доказал мне, на что способен.
+	AI_Output(self,other,"DIA_Addon_Martin_GetMiliz_07_02");	//You've already proven your abilities to me.
 	if(other.guild == GIL_NONE)
 	{
-		AI_Output(self,other,"DIA_Addon_Martin_GetMiliz_07_03");	//Скажем так, я бы скорее хотел бы видеть тебя на нашей стороне, чем на чьей-либо еще.
+		AI_Output(self,other,"DIA_Addon_Martin_GetMiliz_07_03");	//Well. Let me put it this way. I'd rather know you were on our side than on someone else's.
 	};
-	AI_Output(self,other,"DIA_Addon_Martin_GetMiliz_07_04");	//Поэтому я помогу тебе. Возьми мое рекомендательное письмо и покажи его Андрэ, нашему командиру.
+	AI_Output(self,other,"DIA_Addon_Martin_GetMiliz_07_04");	//That's why I'll help you. Take this letter of recommendation from me and show it to Andre, our commanding paladin.
 	CreateInvItems(self,ItWr_Martin_MilizEmpfehlung_Addon,1);
 	B_GiveInvItems(self,other,ItWr_Martin_MilizEmpfehlung_Addon,1);
 	if(other.guild == GIL_NONE)
 	{
-		AI_Output(self,other,"DIA_Addon_Martin_GetMiliz_07_05");	//Ты найдешь его в казармах. Уверен, он сможет найти тебе применение.
-		B_LogEntry(TOPIC_Addon_RangerHelpMIL,"Мартин дал мне рекомендательное письмо для лорда Андрэ. Прочитав его, Андрэ примет меня в ополчение. Найти Андрэ можно в казармах.");
+		AI_Output(self,other,"DIA_Addon_Martin_GetMiliz_07_05");	//You'll find him in the barracks. I'm sure he can use you.
+		B_LogEntry(TOPIC_Addon_RangerHelpMIL,"Martin gave me a letter of recommendation for Andre, the commanding paladin. Andre will let me into the militia with it. I can find Andre in the barracks.");
 	}
 	else
 	{
-		B_LogEntry(TOPIC_Addon_RangerHelpMIL,"Мартин дал мне рекомендательное письмо для лорда Андрэ.");
+		B_LogEntry(TOPIC_Addon_RangerHelpMIL,"Martin gave me a letter of recommendation for Andre, the commanding paladin. Andre will let me into the militia with it. I can find Andre in the barracks.");
 	};
 };
 

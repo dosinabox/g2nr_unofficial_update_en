@@ -23,7 +23,7 @@ func void DIA_Addon_Edgor_EXIT_Info()
 	{
 		if(Edgor_Exiteinmal == FALSE)
 		{
-			AI_Output(self,other,"DIA_Addon_Edgor_EXIT_06_00");	//Был рад познакомиться...
+			AI_Output(self,other,"DIA_Addon_Edgor_EXIT_06_00");	//It was nice knowing you...
 			Edgor_Exiteinmal = TRUE;
 		};
 	};
@@ -37,7 +37,7 @@ instance DIA_Addon_Edgor_Hi(C_Info)
 	nr = 2;
 	condition = DIA_Addon_Edgor_Hi_Condition;
 	information = DIA_Addon_Edgor_Hi_Info;
-	description = "Как дела?";
+	description = "How's it going?";
 };
 
 
@@ -49,11 +49,11 @@ func int DIA_Addon_Edgor_Hi_Condition()
 func void DIA_Addon_Edgor_Hi_Info()
 {
 	DIA_Common_HowsItGoing();
-	AI_Output(self,other,"DIA_Addon_Edgor_Hi_06_01");	//Ты хочешь узнать, как у меня дела? Я тебе расскажу, как у меня дела.
-	AI_Output(self,other,"DIA_Addon_Edgor_Hi_06_02");	//Сначала какие-то пираты привезли меня сюда в шторм. Я облевал всю их посудину.
-	AI_Output(self,other,"DIA_Addon_Edgor_Hi_06_03");	//Затем Ворон запер шахту, потому что какие-то идиоты слишком сильно хотят золота.
-	AI_Output(self,other,"DIA_Addon_Edgor_Hi_06_04");	//А затем Франко стал командиром охотников и убивает всякого, кто против него.
-	AI_Output(self,other,"DIA_Addon_Edgor_Hi_06_05");	//Я бы сказал, что дела идут отвратительно.
+	AI_Output(self,other,"DIA_Addon_Edgor_Hi_06_01");	//You want to know how it's going? I'll tell you how it's going.
+	AI_Output(self,other,"DIA_Addon_Edgor_Hi_06_02");	//First some pirates brought me here on a stormy night. Man, I barfed all over that nutshell.
+	AI_Output(self,other,"DIA_Addon_Edgor_Hi_06_03");	//Then Raven locked up the mine because some idiots are too greedy for gold.
+	AI_Output(self,other,"DIA_Addon_Edgor_Hi_06_04");	//And then Franco became the leader of the hunters, killing anybody who's against him.
+	AI_Output(self,other,"DIA_Addon_Edgor_Hi_06_05");	//I'd say it's going pretty badly.
 	if(SC_KnowsRavensGoldmine == FALSE)
 	{
 		B_LogEntries(TOPIC_Addon_RavenKDW,LogText_Addon_RavensGoldmine);
@@ -70,7 +70,7 @@ instance DIA_Addon_Edgor_Franco(C_Info)
 	nr = 2;
 	condition = DIA_Addon_Edgor_Franco_Condition;
 	information = DIA_Addon_Edgor_Franco_Info;
-	description = "Как Франко сделался старшим?";
+	description = "How did Franco get to be leader?";
 };
 
 
@@ -84,9 +84,9 @@ func int DIA_Addon_Edgor_Franco_Condition()
 
 func void DIA_Addon_Edgor_Franco_Info()
 {
-	AI_Output(other,self,"DIA_Addon_Edgor_Franco_15_00");	//Как Франко сделался старшим?
-	AI_Output(self,other,"DIA_Addon_Edgor_Franco_06_01");	//Очень просто. Убил Флетчера, который был командиром до него.
-	AI_Output(self,other,"DIA_Addon_Edgor_Franco_06_02");	//Флетчер был свой парень. А Франко просто загонял нас.
+	AI_Output(other,self,"DIA_Addon_Edgor_Franco_15_00");	//How did Franco get to be leader?
+	AI_Output(self,other,"DIA_Addon_Edgor_Franco_06_01");	//Quite simply. He killed Fletcher. He was the leader of the hunters before.
+	AI_Output(self,other,"DIA_Addon_Edgor_Franco_06_02");	//Fletcher was okay. Franco's just jerking us all around.
 };
 
 
@@ -96,7 +96,7 @@ instance DIA_Addon_Edgor_MIS2(C_Info)
 	nr = 4;
 	condition = DIA_Addon_Edgor_MIS2_Condition;
 	information = DIA_Addon_Edgor_MIS2_Info;
-	description = "Франко послал меня по поводу этой каменной таблички. Ты ее нашел?";
+	description = "Franco sent me about this stone tablet...";
 };
 
 
@@ -110,10 +110,10 @@ func int DIA_Addon_Edgor_MIS2_Condition()
 
 func void DIA_Addon_Edgor_MIS2_Info()
 {
-	AI_Output(other,self,"DIA_Addon_Edgor_MIS2_15_00");	//Франко послал меня по поводу этой каменной таблички. Ты ее нашел?
-	AI_Output(self,other,"DIA_Addon_Edgor_MIS2_06_01");	//Приятель, я даже не пытался ее искать. Все, что я знаю - это то, что она должна быть где-то в этом старом здании на болоте.
-	AI_Output(self,other,"DIA_Addon_Edgor_MIS2_06_02");	//А мой внутренний голос говорит мне: 'Эдгор, сторонись старых зданий, стоящих на болоте'.
-	AI_Output(self,other,"DIA_Addon_Edgor_MIS2_06_03");	//Я не собираюсь рисковать своей шкурой ради этого раздолбая Франко!
+	AI_Output(other,self,"DIA_Addon_Edgor_MIS2_15_00");	//Franco sent me here about that stone tablet. Have you found it?
+	AI_Output(self,other,"DIA_Addon_Edgor_MIS2_06_01");	//Man, I haven't even looked for it. All I know is it's supposed to be in this old building deep in the swamp.
+	AI_Output(self,other,"DIA_Addon_Edgor_MIS2_06_02");	//And my inner voice tells me, 'Edgor, stay far away from old buildings deep in the swamp.'
+	AI_Output(self,other,"DIA_Addon_Edgor_MIS2_06_03");	//I certainly won't risk my ass for that bum Franco!
 	B_LogEntry(TOPIC_Addon_Stoneplate,"Эдгор не собирается искать каменную табличку. Он говорит, что она находится в каком-то старом строении на болотах.");
 };
 
@@ -124,7 +124,7 @@ instance DIA_Addon_Edgor_Weg(C_Info)
 	nr = 4;
 	condition = DIA_Addon_Edgor_Weg_Condition;
 	information = DIA_Addon_Edgor_Weg_Info;
-	description = "А где находится это старое здание?";
+	description = "Where exactly is this old building?";
 };
 
 
@@ -141,11 +141,11 @@ func int DIA_Addon_Edgor_Weg_Condition()
 
 func void DIA_Addon_Edgor_Weg_Info()
 {
-	AI_Output(other,self,"DIA_Addon_Edgor_Weg_15_00");	//А где находится это старое здание?
-	AI_Output(self,other,"DIA_Addon_Edgor_Weg_06_01");	//Обойди слева тот большой камень. Через некоторое время увидишь другой большой камень.
-	AI_Output(self,other,"DIA_Addon_Edgor_Weg_06_02");	//Его надо обойти слева... или справа, я уже не помню - это было слишком давно.
-	AI_Output(self,other,"DIA_Addon_Edgor_Weg_06_03");	//Но развалины должны быть на небольшом возвышении. И они совсем заросли растениями.
-	AI_Output(self,other,"DIA_Addon_Edgor_Weg_06_04");	//Может быть, тебе повезет и ты не найдешь их...
+	AI_Output(other,self,"DIA_Addon_Edgor_Weg_15_00");	//Where exactly is this old building?
+	AI_Output(self,other,"DIA_Addon_Edgor_Weg_06_01");	//Just go left past the big rock here. After a while you'll come to another big rock.
+	AI_Output(self,other,"DIA_Addon_Edgor_Weg_06_02");	//You have to go left or right past that one - I don't know any more, it was too long ago.
+	AI_Output(self,other,"DIA_Addon_Edgor_Weg_06_03");	//But the ruins are supposed to be on some sort of rise. All but hidden among plants.
+	AI_Output(self,other,"DIA_Addon_Edgor_Weg_06_04");	//Maybe you'll get lucky and you won't find it...
 };
 
 
@@ -155,7 +155,7 @@ instance DIA_Addon_Edgor_Found(C_Info)
 	nr = 4;
 	condition = DIA_Addon_Edgor_Found_Condition;
 	information = DIA_Addon_Edgor_Found_Info;
-	description = "Я нашел каменную табличку!";
+	description = "I found the stone tablet!";
 };
 
 
@@ -176,9 +176,9 @@ func int DIA_Addon_Edgor_Found_Condition()
 
 func void DIA_Addon_Edgor_Found_Info()
 {
-	AI_Output(other,self,"DIA_Addon_Edgor_Found_15_00");	//(радостно) Я нашел каменную табличку!
-	AI_Output(self,other,"DIA_Addon_Edgor_Found_06_01");	//(скучно) Правда? Ты смелый парень.
-	AI_Output(self,other,"DIA_Addon_Edgor_Found_06_02");	//(скучно) Тогда ты наверняка заработал себе пропуск в лагерь. (зевает)
+	AI_Output(other,self,"DIA_Addon_Edgor_Found_15_00");	//I found the stone tablet!
+	AI_Output(self,other,"DIA_Addon_Edgor_Found_06_01");	//(bored) Really? You must be a brave guy.
+	AI_Output(self,other,"DIA_Addon_Edgor_Found_06_02");	//(bored) Then you've certainly earned your way into the camp. (yawns)
 };
 
 
@@ -188,7 +188,7 @@ instance DIA_Addon_Edgor_Teach(C_Info)
 	nr = 9;
 	condition = DIA_Addon_Edgor_Teach_Condition;
 	information = DIA_Addon_Edgor_Teach_Info;
-	description = "Можешь научить меня кое-чему?";
+	description = "Can you teach me something?";
 };
 
 
@@ -202,12 +202,12 @@ func int DIA_Addon_Edgor_Teach_Condition()
 
 func void DIA_Addon_Edgor_Teach_Info()
 {
-	AI_Output(other,self,"DIA_Addon_Edgor_Teach_15_00");	//Можешь научить меня кое-чему?
-	AI_Output(self,other,"DIA_Addon_Edgor_Teach_06_01");	//Я многое знаю про кровавых мух. Я ненавижу этих гадких тварей даже больше, чем я ненавижу Франко!
-	AI_Output(self,other,"DIA_Addon_Edgor_Teach_06_02");	//Но я знаю, как отрывать от них жала и крылья, от этих мертвых тушек. (с оттенком безумия) Да! Отрывать от них...
-	AI_Output(self,other,"DIA_Addon_Edgor_Teach_06_03");	//Кроме того, я знаю, как выделять секрет из оторванных жал.
-	AI_Output(self,other,"DIA_Addon_Edgor_Teach_06_04");	//Если хочешь, я могу научить тебя всей этой фигне.
-	AI_Output(self,other,"DIA_Addon_Edgor_Teach_06_05");	//Конечно, я ничего не буду делать бесплатно...
+	AI_Output(other,self,"DIA_Addon_Edgor_Teach_15_00");	//Can you teach me something?
+	AI_Output(self,other,"DIA_Addon_Edgor_Teach_06_01");	//I know a lot about bloodflies. I hate those miserable beasts even more than I hate Franco!
+	AI_Output(self,other,"DIA_Addon_Edgor_Teach_06_02");	//But I know how to tear the stingers and wings from their dead bodies. (crazily) Yeah, tear them out...
+	AI_Output(self,other,"DIA_Addon_Edgor_Teach_06_03");	//Besides that, I know how to remove the secretion from the stinger.
+	AI_Output(self,other,"DIA_Addon_Edgor_Teach_06_04");	//If you want, I can teach you all that junk.
+	AI_Output(self,other,"DIA_Addon_Edgor_Teach_06_05");	//Of course, nothing is for free out here...
 	if(!Npc_KnowsInfo(other,DIA_Addon_Logan_Lern))
 	{
 		Log_CreateTopic(TOPIC_Addon_BDT_Teacher,LOG_NOTE);
@@ -223,7 +223,7 @@ func void B_Edgor_NotEnoughLP()
 
 func void B_Edgor_NotEnoughGold()
 {
-	AI_Output(self,other,"DIA_Addon_Edgor_NotEnoughGold_06_00");	//Мне нужно золото. Меня интересуют только монеты, не самородки.
+	AI_Output(self,other,"DIA_Addon_Edgor_NotEnoughGold_06_00");	//Get me the gold. I only want coins, not nuggets.
 };
 
 var int DIA_Edgor_Teach_permanent;
@@ -235,7 +235,7 @@ instance DIA_Addon_Edgor_TrainStart(C_Info)
 	condition = DIA_Addon_Edgor_TrainStart_Condition;
 	information = DIA_Addon_Edgor_TrainStart_Info;
 	permanent = TRUE;
-	description = "По поводу кровавых мух...";
+	description = "About the bloodflies...";
 };
 
 
@@ -249,10 +249,10 @@ func int DIA_Addon_Edgor_TrainStart_Condition()
 
 func void DIA_Addon_Edgor_TrainStart_Info()
 {
-	AI_Output(other,self,"DIA_Addon_Edgor_TrainStart_SEKRET_15_00");	//По поводу кровавых мух...
+	AI_Output(other,self,"DIA_Addon_Edgor_TrainStart_SEKRET_15_00");	//About the bloodflies...
 	if((PLAYER_TALENT_TAKEANIMALTROPHY[TROPHY_BFSting] == FALSE) || (PLAYER_TALENT_TAKEANIMALTROPHY[TROPHY_BFWing] == FALSE) || (Knows_Bloodfly == FALSE))
 	{
-		AI_Output(self,other,"DIA_Addon_Edgor_TrainStart_SEKRET_06_01");	//Что бы ты хотел узнать?
+		AI_Output(self,other,"DIA_Addon_Edgor_TrainStart_SEKRET_06_01");	//What do you want to know?
 		Info_ClearChoices(DIA_Addon_Edgor_TrainStart);
 		Info_AddChoice(DIA_Addon_Edgor_TrainStart,Dialog_Back,DIA_Addon_Edgor_TrainStart_BACK);
 		if(PLAYER_TALENT_TAKEANIMALTROPHY[TROPHY_BFSting] == FALSE)
@@ -282,7 +282,7 @@ func void DIA_Addon_Edgor_TrainStart_BACK()
 
 func void DIA_Addon_Edgor_TrainStart_Sting()
 {
-	AI_Output(other,self,"DIA_Addon_Edgor_TrainStart_Sting_15_00");	//Как оторвать жало от мухи?
+	AI_Output(other,self,"DIA_Addon_Edgor_TrainStart_Sting_15_00");	//How do I get the stingers from the bloodflies?
 	if(other.lp < B_GetLearnCostTalent(other,NPC_TALENT_TAKEANIMALTROPHY,TROPHY_BFSting))
 	{
 		B_Edgor_NotEnoughLP();
@@ -290,8 +290,8 @@ func void DIA_Addon_Edgor_TrainStart_Sting()
 	else if(B_GiveInvItems(other,self,ItMi_Gold,100))
 	{
 		B_TeachPlayerTalentTakeAnimalTrophy(self,other,TROPHY_BFSting);
-		AI_Output(self,other,"DIA_Addon_Edgor_TrainStart_Sting_06_01");	//Переверни дохлую тварь на брюхо и разрежь ее крест-накрест. Схвати внутренности и разрежь ткани вдоль всей спины.
-		AI_Output(self,other,"DIA_Addon_Edgor_TrainStart_Sting_06_02");	//После этого ты сможешь выдернуть жало резким движением.
+		AI_Output(self,other,"DIA_Addon_Edgor_TrainStart_Sting_06_01");	//Turn the dead beasts onto their belly and cut them open crosswise. Grasp the innards and cut through all the tissue at the back.
+		AI_Output(self,other,"DIA_Addon_Edgor_TrainStart_Sting_06_02");	//Then you can remove the stinger with a jerk.
 	}
 	else
 	{
@@ -301,7 +301,7 @@ func void DIA_Addon_Edgor_TrainStart_Sting()
 
 func void DIA_Addon_Edgor_TrainStart_Wing()
 {
-	AI_Output(other,self,"DIA_Addon_Edgor_TrainStart_Wing_15_00");	//А как отделить крылья?
+	AI_Output(other,self,"DIA_Addon_Edgor_TrainStart_Wing_15_00");	//How do I get the wings?
 	if(other.lp < B_GetLearnCostTalent(other,NPC_TALENT_TAKEANIMALTROPHY,TROPHY_BFWing))
 	{
 		B_Edgor_NotEnoughLP();
@@ -309,7 +309,7 @@ func void DIA_Addon_Edgor_TrainStart_Wing()
 	else if(B_GiveInvItems(other,self,ItMi_Gold,100))
 	{
 		B_TeachPlayerTalentTakeAnimalTrophy(self,other,TROPHY_BFWing);
-		AI_Output(self,other,"DIA_Addon_Edgor_TrainStart_Wing_06_01");	//Схвати их одной рукой. Другой просто отрежь их по внешней стороне кожи.
+		AI_Output(self,other,"DIA_Addon_Edgor_TrainStart_Wing_06_01");	//Grab the wings with one hand. With the other you just cut them out along with the upper layer of skin.
 	}
 	else
 	{
@@ -319,15 +319,15 @@ func void DIA_Addon_Edgor_TrainStart_Wing()
 
 func void DIA_Addon_Edgor_TrainStart_GIFT()
 {
-	AI_Output(other,self,"DIA_Addon_Edgor_TrainStart_GIFT_15_00");	//Как добыть секрет из жала кровавой мухи?
+	AI_Output(other,self,"DIA_Addon_Edgor_TrainStart_GIFT_15_00");	//How do I remove the secretion from the bloodflies.
 	if(other.lp < 1)
 	{
 		B_Edgor_NotEnoughLP();
 	}
 	else if(B_GiveInvItems(other,self,ItMi_Gold,100))
 	{
-		AI_Output(self,other,"DIA_Addon_Edgor_TrainStart_GIFT_06_01");	//Разрежь верхний слой жала вдоль - тогда лечебный секрет и вытечет.
-		AI_Output(self,other,"DIA_Addon_Edgor_TrainStart_GIFT_06_02");	//Это совершенно безопасный способ высосать его из жала - или использовать его для лечебного зелья.
+		AI_Output(self,other,"DIA_Addon_Edgor_TrainStart_GIFT_06_01");	//Cut open the upper layer of the stinger lengthwise - then the healing secretion will flow right out.
+		AI_Output(self,other,"DIA_Addon_Edgor_TrainStart_GIFT_06_02");	//That way it's completely safe to suck out a stinger - or use it for some potions.
 		other.lp -= 1;
 		Knows_Bloodfly = TRUE;
 		PrintScreen(PRINT_ADDON_KNOWSBF,-1,-1,FONT_Screen,2);

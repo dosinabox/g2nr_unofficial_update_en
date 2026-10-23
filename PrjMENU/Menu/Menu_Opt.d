@@ -15,8 +15,8 @@ instance MENU_OPTIONS(C_MENU_DEF)
 instance MENUITEM_OPT_GAME(C_MENU_ITEM_DEF)
 {
 	backpic = MENU_ITEM_BACK_PIC;
-	text[0] = "Игровые опции";
-	text[1] = "Настройки игрового процесса";
+	text[0] = "Game Settings";
+	text[1] = "Configure the gameplay";
 	posx = 0;
 	posy = MENU_MAIN_START_Y - MENU_MAIN_STEP_Y;
 	dimx = MENU_MAIN_DX;
@@ -29,8 +29,8 @@ instance MENUITEM_OPT_GAME(C_MENU_ITEM_DEF)
 instance MENUITEM_OPT_GRAPHICS(C_MENU_ITEM_DEF)
 {
 	backpic = MENU_ITEM_BACK_PIC;
-	text[0] = "Опции визуализации";
-	text[1] = "Эффекты, тени, отражения";
+	text[0] = "Visual Settings";
+	text[1] = "Range of sight, details and effects.";
 	posx = 0;
 	posy = MENU_MAIN_START_Y;
 	dimx = MENU_MAIN_DX;
@@ -43,8 +43,8 @@ instance MENUITEM_OPT_GRAPHICS(C_MENU_ITEM_DEF)
 instance MENUITEM_OPT_VIDEO(C_MENU_ITEM_DEF)
 {
 	backpic = MENU_ITEM_BACK_PIC;
-	text[0] = "Опции графики";
-	text[1] = "Разрешение, дальность видимости, детализация";
+	text[0] = "Video Settings";
+	text[1] = "Graphic adapter, resolution, brightness and contrast";
 	posx = 0;
 	posy = MENU_MAIN_START_Y + MENU_MAIN_STEP_Y;
 	dimx = MENU_MAIN_DX;
@@ -57,8 +57,8 @@ instance MENUITEM_OPT_VIDEO(C_MENU_ITEM_DEF)
 instance MENUITEM_OPT_AUDIO(C_MENU_ITEM_DEF)
 {
 	backpic = MENU_ITEM_BACK_PIC;
-	text[0] = "Опции звука";
-	text[1] = "Качество и громкость звука и музыки";
+	text[0] = "Audio Settings";
+	text[1] = "Music, speech and sound effects";
 	posx = 0;
 	posy = MENU_MAIN_START_Y + (MENU_MAIN_STEP_Y * 2);
 	dimx = MENU_MAIN_DX;
@@ -71,8 +71,8 @@ instance MENUITEM_OPT_AUDIO(C_MENU_ITEM_DEF)
 instance MENUITEM_OPT_CONTROLS(C_MENU_ITEM_DEF)
 {
 	backpic = MENU_ITEM_BACK_PIC;
-	text[0] = "Управление";
-	text[1] = "Назначение клавиш управления";
+	text[0] = "Controls";
+	text[1] = "Configure keyboard and mouse";
 	posx = 0;
 	posy = MENU_MAIN_START_Y + (MENU_MAIN_STEP_Y * 3);
 	dimx = MENU_MAIN_DX;
@@ -85,8 +85,8 @@ instance MENUITEM_OPT_CONTROLS(C_MENU_ITEM_DEF)
 instance MENUITEM_OPT_UNION(C_MENU_ITEM_DEF)
 {
 	backpic = MENU_ITEM_BACK_PIC;
-	text[0] = "Опции обновления";
-	text[1] = "Настройки неофициального обновления";
+	text[0] = "Extended configuration";
+	text[1] = "Some further settings";
 	posx = 0;
 	posy = MENU_MAIN_START_Y + (MENU_MAIN_STEP_Y * 4);
 	dimx = MENU_MAIN_DX;

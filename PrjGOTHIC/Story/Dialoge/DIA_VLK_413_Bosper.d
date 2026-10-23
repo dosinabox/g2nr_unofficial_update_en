@@ -81,11 +81,11 @@ func int DIA_Bosper_HALLO_Condition()
 
 func void DIA_Bosper_HALLO_Info()
 {
-	AI_Output(self,other,"DIA_Bosper_HALLO_11_00");	//Добро пожаловать в мою лавку, чужеземец!
-	AI_Output(self,other,"DIA_Bosper_HALLO_11_01");	//Я Боспер. Я делаю луки и торгую шкурами.
-	AI_Output(self,other,"DIA_Bosper_HALLO_11_02");	//Что привело тебя в Хоринис?
+	AI_Output(self,other,"DIA_Bosper_HALLO_11_00");	//Welcome to my shop, stranger!
+	AI_Output(self,other,"DIA_Bosper_HALLO_11_01");	//I am Bosper. I craft bows and trade in furs.
+	AI_Output(self,other,"DIA_Bosper_HALLO_11_02");	//What brings you to Khorinis?
 	Log_CreateTopic(TOPIC_CityTrader,LOG_NOTE);
-	B_LogEntry(TOPIC_CityTrader,"Боспер делает луки и торгует шкурами. Его лавка находится у южных ворот, в нижней части города.");
+	B_LogEntry(TOPIC_CityTrader,"Bosper makes bows and trades in hides. His shop's at the eastern gate, in the lower part of town.");
 };
 
 
@@ -95,7 +95,7 @@ instance DIA_Bosper_IntoOV(C_Info)
 	nr = 1;
 	condition = DIA_Bosper_IntoOV_Condition;
 	information = DIA_Bosper_IntoOV_Info;
-	description = "Мне нужно попасть в верхний квартал...";
+	description = "I need to get into the upper quarter ...";
 };
 
 
@@ -109,20 +109,20 @@ func int DIA_Bosper_IntoOV_Condition()
 
 func void DIA_Bosper_IntoOV_Info()
 {
-	AI_Output(other,self,"DIA_Bosper_IntoOV_15_00");	//Мне нужно попасть в верхний квартал...
-	AI_Output(self,other,"DIA_Bosper_IntoOV_11_01");	//Где живут паладины? Забудь об этом.
-	AI_Output(self,other,"DIA_Bosper_IntoOV_11_02");	//Тебе нужно быть уважаемым гражданином или, хотя бы, иметь приличную работу.
-	AI_Output(self,other,"DIA_Bosper_IntoOV_11_03");	//А чужаку вроде тебя ни за что туда не попасть.
+	AI_Output(other,self,"DIA_Bosper_IntoOV_15_00");	//I need to get into the upper quarter ...
+	AI_Output(self,other,"DIA_Bosper_IntoOV_11_01");	//Where the paladins are? Forget it.
+	AI_Output(self,other,"DIA_Bosper_IntoOV_11_02");	//You need to be a respected citizen here, or at least hold a decent job.
+	AI_Output(self,other,"DIA_Bosper_IntoOV_11_03");	//As a stranger, you stand no chance of getting in.
 	if(!Npc_IsDead(Torwache_305))
 	{
 		if(Torwache_305.aivar[AIV_TalkedToPlayer] == TRUE)
 		{
-			AI_Output(other,self,"DIA_Bosper_IntoOV_15_04");	//Я это заметил...
+			AI_Output(other,self,"DIA_Bosper_IntoOV_15_04");	//So I noticed ...
 		};
 	};
 	Log_CreateTopic(TOPIC_OV,LOG_MISSION);
 	Log_SetTopicStatus(TOPIC_OV,LOG_RUNNING);
-	B_LogEntry(TOPIC_OV,"Чтобы попасть в верхний квартал, я либо должен стать уважаемым гражданином, либо получить работу.");
+	B_LogEntry(TOPIC_OV,"To gain access to the upper quarter, I must either become a respectable citizen or get a job.");
 };
 
 
@@ -132,7 +132,7 @@ instance DIA_Bosper_SeekWork(C_Info)
 	nr = 2;
 	condition = DIA_Bosper_SeekWork_Condition;
 	information = DIA_Bosper_SeekWork_Info;
-	description = "Я ищу работу!";
+	description = "I'm looking for work.";
 };
 
 
@@ -143,26 +143,26 @@ func int DIA_Bosper_SeekWork_Condition()
 
 func void DIA_Bosper_SeekWork_Info()
 {
-	AI_Output(other,self,"DIA_Bosper_SeekWork_15_00");	//Я ищу работу!
-	AI_Output(self,other,"DIA_Bosper_SeekWork_11_01");	//Ммм... Мне не помешал бы новый ученик.
-	AI_Output(self,other,"DIA_Bosper_SeekWork_11_02");	//Последний, что у меня был, бросил свою работу пару дней назад.
-	AI_Output(self,other,"DIA_Bosper_SeekWork_11_03");	//Ты что-нибудь знаешь об охоте, а?
+	AI_Output(other,self,"DIA_Bosper_SeekWork_15_00");	//I'm looking for work!
+	AI_Output(self,other,"DIA_Bosper_SeekWork_11_01");	//Mmh - I could use a new apprentice.
+	AI_Output(self,other,"DIA_Bosper_SeekWork_11_02");	//The last one just gave up his job two days ago.
+	AI_Output(self,other,"DIA_Bosper_SeekWork_11_03");	//Do you know anything about hunting, then?
 	if(PLAYER_TALENT_TAKEANIMALTROPHY[TROPHY_Fur] == FALSE)
 	{
-		AI_Output(other,self,"DIA_Bosper_SeekWork_15_04");	//Нуууу...
-		AI_Output(self,other,"DIA_Bosper_SeekWork_11_05");	//Я мог бы научить тебя снимать шкуры с животных.
-		AI_Output(self,other,"DIA_Bosper_SeekWork_11_06");	//Я буду хорошо платить тебе за каждую шкуру, что ты принесешь мне.
+		AI_Output(other,self,"DIA_Bosper_SeekWork_15_04");	//Weeell ...
+		AI_Output(self,other,"DIA_Bosper_SeekWork_11_05");	//I could teach you how to skin animals.
+		AI_Output(self,other,"DIA_Bosper_SeekWork_11_06");	//I'll pay you well for every skin you bring me.
 	}
 	else
 	{
-		AI_Output(other,self,"DIA_Bosper_SeekWork_15_07");	//Я могу дать тебе несколько шкур, если ты это имел в виду.
-		AI_Output(self,other,"DIA_Bosper_SeekWork_11_08");	//Превосходно! Приноси мне все шкуры, что тебе удастся добыть - я куплю их у тебя по очень хорошей цене.
+		AI_Output(other,self,"DIA_Bosper_SeekWork_15_07");	//I can get you some skins if that's what you mean.
+		AI_Output(self,other,"DIA_Bosper_SeekWork_11_08");	//Excellent! Bring me as many animal skins as you can - I will buy them from you for a good price.
 	};
 	if(Player_IsApprentice == APP_NONE)
 	{
 		Log_CreateTopic(TOPIC_Lehrling,LOG_MISSION);
 		Log_SetTopicStatus(TOPIC_Lehrling,LOG_RUNNING);
-		B_LogEntry(TOPIC_Lehrling,"Боспер ищет нового ученика. Я могу начать работать у него.");
+		B_LogEntry(TOPIC_Lehrling,"Bosper will accept me as his apprentice if the other masters approve.");
 	};
 };
 
@@ -177,7 +177,7 @@ instance DIA_Bosper_LEHRLING(C_Info)
 	condition = DIA_Bosper_LEHRLING_Condition;
 	information = DIA_Bosper_LEHRLING_Info;
 	permanent = TRUE;
-	description = "Я хочу стать твоим учеником!";
+	description = "I want to start as your apprentice!";
 };
 
 
@@ -193,10 +193,10 @@ func void DIA_Bosper_LEHRLING_Info()
 {
 	var int stimmen;
 	stimmen = 0;
-	AI_Output(other,self,"DIA_Bosper_LEHRLING_15_00");	//Я хочу стать твоим учеником!
+	AI_Output(other,self,"DIA_Bosper_LEHRLING_15_00");	//I want to start as your apprentice!
 	if(MIS_Bosper_WolfFurs == LOG_SUCCESS)
 	{
-		AI_Output(self,other,"DIA_Bosper_LEHRLING_11_01");	//(ухмыляется) Отлично! Похоже, ты уже знаешь основы.
+		AI_Output(self,other,"DIA_Bosper_LEHRLING_11_01");	//(grins) Great! You seem to know the basics already.
 		stimmen += 1;
 		if(Npc_IsDead(Harad))
 		{
@@ -205,17 +205,17 @@ func void DIA_Bosper_LEHRLING_Info()
 		{
 			if((MIS_Harad_Orc == LOG_SUCCESS) || (MIS_HakonBandits == LOG_SUCCESS))
 			{
-				AI_Output(self,other,"DIA_Bosper_LEHRLING_11_02");	//Гарад считает, что ты хороший человек.
+				AI_Output(self,other,"DIA_Bosper_LEHRLING_11_02");	//Harad thinks you're a good man.
 				stimmen += 1;
 			}
 			else
 			{
-				AI_Output(self,other,"DIA_Bosper_LEHRLING_11_03");	//Но Гарад пока не уверен в твоих способностях.
+				AI_Output(self,other,"DIA_Bosper_LEHRLING_11_03");	//But Harad isn't convinced of your abilities.
 			};
 		}
 		else
 		{
-			AI_Output(self,other,"DIA_Bosper_LEHRLING_11_04");	//Но Гарад говорит, что никогда не видел тебя.
+			AI_Output(self,other,"DIA_Bosper_LEHRLING_11_04");	//But Harad says he's never seen you.
 		};
 		if(Npc_IsDead(Thorben))
 		{
@@ -224,17 +224,17 @@ func void DIA_Bosper_LEHRLING_Info()
 		{
 			if(MIS_Thorben_GetBlessings == LOG_SUCCESS)
 			{
-				AI_Output(self,other,"DIA_Bosper_LEHRLING_11_05");	//Торбен дает тебе свое благословение. Я не так набожен, как он, но все же это хорошо.
+				AI_Output(self,other,"DIA_Bosper_LEHRLING_11_05");	//Thorben gave you his blessing. I'm not all that pious, but I'm fine with it.
 				stimmen += 1;
 			}
 			else
 			{
-				AI_Output(self,other,"DIA_Bosper_LEHRLING_11_06");	//Торбен даст тебе свое одобрение только с благословения богов.
+				AI_Output(self,other,"DIA_Bosper_LEHRLING_11_06");	//Thorben will only give you his approval with the blessing of the gods.
 			};
 		}
 		else
 		{
-			AI_Output(self,other,"DIA_Bosper_LEHRLING_11_07");	//Торбен понятия не имеет, кто ты такой.
+			AI_Output(self,other,"DIA_Bosper_LEHRLING_11_07");	//Thorben has no idea who you are.
 		};
 		if(Npc_IsDead(Constantino))
 		{
@@ -243,18 +243,18 @@ func void DIA_Bosper_LEHRLING_Info()
 		{
 			if(B_GetGreatestPetzCrime(self) == CRIME_NONE)
 			{
-				AI_Output(self,other,"DIA_Bosper_LEHRLING_11_08");	//Константино говорит, что ты можешь стать учеником кого захочешь.
+				AI_Output(self,other,"DIA_Bosper_LEHRLING_11_08");	//Constantino says you can sign up wherever you want for all he cares.
 				stimmen += 1;
 			}
 			else
 			{
-				AI_Output(self,other,"DIA_Bosper_LEHRLING_11_09");	//Константино говорит, что ты обвиняешься в преступлении в городе - надеюсь, это какая-нибудь ерунда?
-				AI_Output(self,other,"DIA_Bosper_LEHRLING_11_10");	//Позаботься, чтобы этот вопрос был улажен.
+				AI_Output(self,other,"DIA_Bosper_LEHRLING_11_09");	//Constantino says you're being accused of a crime here in town - I hope that this is something trivial?
+				AI_Output(self,other,"DIA_Bosper_LEHRLING_11_10");	//See to it that the matter gets cleared up.
 			};
 		}
 		else
 		{
-			AI_Output(self,other,"DIA_Bosper_LEHRLING_11_11");	//Константино никогда даже не слышал о тебе.
+			AI_Output(self,other,"DIA_Bosper_LEHRLING_11_11");	//Constantino has never even heard of you.
 		};
 		if(Npc_IsDead(Matteo))
 		{
@@ -263,53 +263,53 @@ func void DIA_Bosper_LEHRLING_Info()
 		{
 			if(MIS_Matteo_Gold == LOG_SUCCESS)
 			{
-				AI_Output(self,other,"DIA_Bosper_LEHRLING_11_12");	//Маттео говорит, что ты стоишь столько же, сколько золото равное твоему весу.
+				AI_Output(self,other,"DIA_Bosper_LEHRLING_11_12");	//And Matteo says you're worth your weight in gold.
 				stimmen += 1;
 			}
 			else if(MIS_Matteo_Gold == LOG_RUNNING)
 			{
-				AI_Output(self,other,"DIA_Bosper_LEHRLING_11_13");	//Маттео упомянул о каких-то долгах - я не знаю, что он имеет в виду, но тебе лучше поговорить с ним.
+				AI_Output(self,other,"DIA_Bosper_LEHRLING_11_13");	//And Matteo mentioned some debts - whatever he meant by that, you had better talk to him.
 			}
 			else if(MIS_Matteo_Gold == LOG_FAILED)
 			{
-				AI_Output(self,other,"DIA_Bosper_LEHRLING_11_15");	//Маттео говорит, что никогда не видел тебя.
+				AI_Output(self,other,"DIA_Bosper_LEHRLING_11_15");	//Matteo says he has never seen you before in his life.
 			}
 			else
 			{
-				AI_Output(self,other,"DIA_Bosper_LEHRLING_11_14");	//Маттео говорит, что еще не говорил с тобой об этом.
+				AI_Output(self,other,"DIA_Bosper_LEHRLING_11_14");	//Matteo says he has not yet talked to you about this.
 			};
 		}
 		else
 		{
-			AI_Output(self,other,"DIA_Bosper_LEHRLING_11_15");	//Маттео говорит, что никогда не видел тебя.
+			AI_Output(self,other,"DIA_Bosper_LEHRLING_11_15");	//Matteo says he has never seen you before in his life.
 		};
 		if(stimmen >= 4)
 		{
 			if(stimmen == 5)
 			{
-				AI_Output(self,other,"DIA_Bosper_LEHRLING_11_16");	//Это означает, что ты получил одобрение всех мастеров!
+				AI_Output(self,other,"DIA_Bosper_LEHRLING_11_16");	//This means you have the approval of all masters!
 			}
 			else
 			{
-				AI_Output(self,other,"DIA_Bosper_LEHRLING_11_17");	//Ты получил одобрение четырех мастеров. Этого достаточно, чтобы быть принятым в ученики.
+				AI_Output(self,other,"DIA_Bosper_LEHRLING_11_17");	//You now have the approval of four masters. That will suffice for you to be accepted as an apprentice.
 			};
-			AI_Output(self,other,"DIA_Bosper_LEHRLING_11_18");	//Ты можешь начать работать на меня, когда только захочешь.
+			AI_Output(self,other,"DIA_Bosper_LEHRLING_11_18");	//You can work for me at any time if you want.
 			Info_ClearChoices(DIA_Bosper_LEHRLING);
-			Info_AddChoice(DIA_Bosper_LEHRLING,"Хорошо - я подумаю над этим.",DIA_Bosper_LEHRLING_Later);
-			Info_AddChoice(DIA_Bosper_LEHRLING,"Я готов стать твоим учеником!",DIA_Bosper_LEHRLING_OK);
+			Info_AddChoice(DIA_Bosper_LEHRLING,"Good - I'll think about it.",DIA_Bosper_LEHRLING_Later);
+			Info_AddChoice(DIA_Bosper_LEHRLING,"I'm in!",DIA_Bosper_LEHRLING_OK);
 		}
 		else
 		{
-			AI_Output(self,other,"DIA_Bosper_LEHRLING_11_19");	//Тебе нужно получить одобрение хотя бы четырех мастеров. Без этого ты не сможешь стать учеником в нижней части города.
-			AI_Output(self,other,"DIA_Bosper_LEHRLING_11_20");	//Это означает, что ты должен поговорить со всеми, кто еще сомневается в тебе.
+			AI_Output(self,other,"DIA_Bosper_LEHRLING_11_19");	//You need the approval of at least four masters in order to be able to start an apprenticeship in the lower part of town.
+			AI_Output(self,other,"DIA_Bosper_LEHRLING_11_20");	//This means that you should talk to all those who do not quite approve of you yet.
 		};
 	}
 	else
 	{
-		AI_Output(self,other,"DIA_Bosper_LEHRLING_11_21");	//Прежде чем взять тебя к себе, я должен сначала понять, годен ли ты вообще хоть на что-то.
+		AI_Output(self,other,"DIA_Bosper_LEHRLING_11_21");	//Before I take you on I need to know, of course, whether you're any good at all.
 		if(MIS_Bosper_Bogen == LOG_SUCCESS)
 		{
-			AI_Output(self,other,"DIA_Bosper_LEHRLING_11_22");	//Ты вернул назад мой лук, но это ничего не говорит о твоем таланте охотника.
+			AI_Output(self,other,"DIA_Bosper_LEHRLING_11_22");	//You brought me back my bow, but that doesn't say much about your talent as a hunter.
 		};
 		Bosper_HintToJob = TRUE;
 	};
@@ -317,8 +317,8 @@ func void DIA_Bosper_LEHRLING_Info()
 
 func void DIA_Bosper_LEHRLING_OK()
 {
-	AI_Output(other,self,"DIA_Bosper_LEHRLING_OK_15_00");	//Я готов стать твоим учеником!
-	AI_Output(self,other,"DIA_Bosper_LEHRLING_OK_11_01");	//Ты не пожалеешь об этом! Думаю, мы сработаемся.
+	AI_Output(other,self,"DIA_Bosper_LEHRLING_OK_15_00");	//I'm in!
+	AI_Output(self,other,"DIA_Bosper_LEHRLING_OK_11_01");	//You aren't going to regret this! I think we'll be able to work together well.
 	Player_IsApprentice = APP_Bosper;
 	B_StartOtherRoutine(Lothar,"START");
 	Bosper_StartGuild = other.guild;
@@ -340,8 +340,8 @@ func void DIA_Bosper_LEHRLING_OK()
 
 func void DIA_Bosper_LEHRLING_Later()
 {
-	AI_Output(other,self,"DIA_Bosper_LEHRLING_Later_15_00");	//Хорошо - я подумаю над этим.
-	AI_Output(self,other,"DIA_Bosper_LEHRLING_Later_11_01");	//Смотри, не прими ошибочного решения! Ты лучше всего подходишь именно для моей работы.
+	AI_Output(other,self,"DIA_Bosper_LEHRLING_Later_15_00");	//Good - I'll think about it.
+	AI_Output(self,other,"DIA_Bosper_LEHRLING_Later_11_01");	//Don't make the wrong decision! You'd be perfect for me.
 	Info_ClearChoices(DIA_Bosper_LEHRLING);
 };
 
@@ -352,7 +352,7 @@ instance DIA_Bosper_OtherMasters(C_Info)
 	nr = 3;
 	condition = DIA_Bosper_OtherMasters_Condition;
 	information = DIA_Bosper_OtherMasters_Info;
-	description = "А что, если я захочу поступить в ученики к другому мастеру?";
+	description = "What if I want to sign on with one of the other masters?";
 };
 
 
@@ -366,13 +366,13 @@ func int DIA_Bosper_OtherMasters_Condition()
 
 func void DIA_Bosper_OtherMasters_Info()
 {
-	AI_Output(other,self,"DIA_Bosper_OtherMasters_15_00");	//А что, если я захочу поступить в ученики к другому мастеру?
-	AI_Output(self,other,"DIA_Bosper_OtherMasters_11_01");	//(раздраженно) Бред!
-	AI_Output(self,other,"DIA_Bosper_OtherMasters_11_02");	//Гарад и Маттео уже имеют учеников.
-	AI_Output(self,other,"DIA_Bosper_OtherMasters_11_03");	//Алхимик Константино - одинокий волк. У него не было ученика уже многие годы.
-	AI_Output(self,other,"DIA_Bosper_OtherMasters_11_04");	//А что касается Торбена - все знают, что он обанкротился. Он, вероятно, даже не сможет платить тебе.
-	AI_Output(self,other,"DIA_Bosper_OtherMasters_11_05");	//А мне вот, например, очень нужен ученик. И плачу я хорошо.
-	AI_Output(self,other,"DIA_Bosper_OtherMasters_11_06");	//Но не важно, чьим учеником ты хочешь стать - тебе понадобится одобрение всех мастеров из нижней части города...
+	AI_Output(other,self,"DIA_Bosper_OtherMasters_15_00");	//What if I want to sign on with one of the other masters?
+	AI_Output(self,other,"DIA_Bosper_OtherMasters_11_01");	//(grumpy) Balderdash!
+	AI_Output(self,other,"DIA_Bosper_OtherMasters_11_02");	//Harad and Matteo already have apprentices.
+	AI_Output(self,other,"DIA_Bosper_OtherMasters_11_03");	//Constantino the alchemist is a loner - and he hasn't taken an apprentice in years.
+	AI_Output(self,other,"DIA_Bosper_OtherMasters_11_04");	//And as for Thorben - everyone knows he's dead broke - he probably couldn't even pay you.
+	AI_Output(self,other,"DIA_Bosper_OtherMasters_11_05");	//I, on the other hand, am in urgent need of an apprentice - and I pay well, too.
+	AI_Output(self,other,"DIA_Bosper_OtherMasters_11_06");	//But no matter where you want to sign on - you need the approval of all other masters from the lower part of town ...
 };
 
 
@@ -382,7 +382,7 @@ instance DIA_Bosper_Bartok(C_Info)
 	nr = 4;
 	condition = DIA_Bosper_Bartok_Condition;
 	information = DIA_Bosper_Bartok_Info;
-	description = "А почему твой ученик бросил работу?";
+	description = "Why did your apprentice give up his job?";
 };
 
 
@@ -396,11 +396,11 @@ func int DIA_Bosper_Bartok_Condition()
 
 func void DIA_Bosper_Bartok_Info()
 {
-	AI_Output(other,self,"DIA_Bosper_Bartok_15_00");	//А почему твой ученик бросил работу?
-	AI_Output(self,other,"DIA_Bosper_Bartok_11_01");	//Как он сказал, последнее время охотиться стало слишком опасно.
-	AI_Output(self,other,"DIA_Bosper_Bartok_11_02");	//Если тебе это действительно интересно, ты можешь спросить его об этом сам.
-	AI_Output(self,other,"DIA_Bosper_Bartok_11_03");	//Его зовут Барток. Он, вероятно, ошивается где-то у таверны Корагона.
-	AI_Output(self,other,"DIA_Bosper_Bartok_11_04");	//Пройди через подземный проход у кузницы и окажешься прямо перед ним.
+	AI_Output(other,self,"DIA_Bosper_Bartok_15_00");	//Why did your apprentice give up his job?
+	AI_Output(self,other,"DIA_Bosper_Bartok_11_01");	//All he said was that it had become too dangerous out there.
+	AI_Output(self,other,"DIA_Bosper_Bartok_11_02");	//If you're really interested, then you can ask him yourself.
+	AI_Output(self,other,"DIA_Bosper_Bartok_11_03");	//His name is Bartok. He's probably hanging out near Coragon's pub.
+	AI_Output(self,other,"DIA_Bosper_Bartok_11_04");	//Go through the underpass from the smithy, then you're headed straight for it.
 };
 
 
@@ -413,7 +413,7 @@ instance DIA_Bosper_ZUSTIMMUNG(C_Info)
 	condition = DIA_Bosper_ZUSTIMMUNG_Condition;
 	information = DIA_Bosper_ZUSTIMMUNG_Info;
 	permanent = TRUE;
-	description = "Я получу твое одобрение на работу с другим мастером?";
+	description = "Will I get your approval to sign up with a different master?";
 };
 
 
@@ -427,35 +427,35 @@ func int DIA_Bosper_ZUSTIMMUNG_Condition()
 
 func void DIA_Bosper_ZUSTIMMUNG_Info()
 {
-	AI_Output(other,self,"DIA_Bosper_ZUSTIMMUNG_15_00");	//Я получу твое одобрение на работу с другим мастером?
+	AI_Output(other,self,"DIA_Bosper_ZUSTIMMUNG_15_00");	//Will I get your approval to sign up with a different master?
 	if((MIS_Bosper_Bogen == LOG_SUCCESS) || (MIS_Bosper_WolfFurs == LOG_SUCCESS))
 	{
-		AI_Output(self,other,"DIA_Bosper_ZUSTIMMUNG_11_01");	//(разочарованно) Я надеялся, что ты выберешь меня.
-		AI_Output(self,other,"DIA_Bosper_ZUSTIMMUNG_11_02");	//Но если ты решил так...
-		AI_Output(other,self,"DIA_Bosper_ZUSTIMMUNG_15_03");	//Это означает, что ты проголосуешь за меня?
-		AI_Output(self,other,"DIA_Bosper_ZUSTIMMUNG_11_04");	//Если никто больше из мастеров не будет возражать - то да.
+		AI_Output(self,other,"DIA_Bosper_ZUSTIMMUNG_11_01");	//(disappointed) I had hoped you would choose me.
+		AI_Output(self,other,"DIA_Bosper_ZUSTIMMUNG_11_02");	//But if that's the way you want it ...
+		AI_Output(other,self,"DIA_Bosper_ZUSTIMMUNG_15_03");	//Does that mean you'll vote for me?
+		AI_Output(self,other,"DIA_Bosper_ZUSTIMMUNG_11_04");	//If none of the other masters objects - yes.
 		if(MIS_Bosper_Bogen == LOG_SUCCESS)
 		{
-			AI_Output(self,other,"DIA_Bosper_ZUSTIMMUNG_11_05");	//Ты ведь все же вернул назад мой лук.
+			AI_Output(self,other,"DIA_Bosper_ZUSTIMMUNG_11_05");	//You brought back my bow, after all.
 		};
 		if(MIS_Bosper_WolfFurs == LOG_SUCCESS)
 		{
-			AI_Output(self,other,"DIA_Bosper_ZUSTIMMUNG_11_06");	//Но из тебя бы получился такой хороший охотник!
+			AI_Output(self,other,"DIA_Bosper_ZUSTIMMUNG_11_06");	//But you would certainly have made a good hunter.
 		};
 		if(Bosper_Zustimmung_Once == FALSE)
 		{
-			B_LogEntry(TOPIC_Lehrling,"Боспер даст мне свое одобрение, если я захочу стать учеником другого мастера.");
+			B_LogEntry(TOPIC_Lehrling,"Bosper will accept me as his apprentice if the other masters approve.");
 			B_GivePlayerXP(XP_Zustimmung);
 			Bosper_Zustimmung_Once = TRUE;
 		};
 	}
 	else
 	{
-		AI_Output(self,other,"DIA_Bosper_ZUSTIMMUNG_11_07");	//(вздыхает) Хорошо! Ты получишь мое одобрение - но при одном условии.
-		AI_Output(self,other,"DIA_Bosper_ZUSTIMMUNG_11_08");	//Поработай на меня, хотя бы недолго.
-		AI_Output(self,other,"DIA_Bosper_ZUSTIMMUNG_11_09");	//Таким образом, ты сможешь понять, нравится тебе мое ремесло или нет.
-		AI_Output(self,other,"DIA_Bosper_ZUSTIMMUNG_11_10");	//И кто знает - может это тебе так понравится, что ты останешься со мной.
-		AI_Output(self,other,"DIA_Bosper_ZUSTIMMUNG_11_11");	//Если ты достаточно хорош, чтобы стать МОИМ учеником, то ты также подойдешь и другим мастерам.
+		AI_Output(self,other,"DIA_Bosper_ZUSTIMMUNG_11_07");	//(sighs) All right! You shall have my approval - but on one condition.
+		AI_Output(self,other,"DIA_Bosper_ZUSTIMMUNG_11_08");	//Work for me, at least for a short time.
+		AI_Output(self,other,"DIA_Bosper_ZUSTIMMUNG_11_09");	//That way you can find out for yourself whether you like my craft or not.
+		AI_Output(self,other,"DIA_Bosper_ZUSTIMMUNG_11_10");	//And who knows - maybe you'll end up liking it, and you'll stay with me.
+		AI_Output(self,other,"DIA_Bosper_ZUSTIMMUNG_11_11");	//If you're good enough to sign on with ME, you're also good enough for all others here.
 		Bosper_HintToJob = TRUE;
 	};
 };
@@ -467,7 +467,7 @@ instance DIA_Bosper_Job(C_Info)
 	nr = 2;
 	condition = DIA_Bosper_Job_Condition;
 	information = DIA_Bosper_Job_Info;
-	description = "Что ты хочешь, чтобы я сделал для тебя?";
+	description = "What do you want me to do for you?";
 };
 
 
@@ -481,26 +481,26 @@ func int DIA_Bosper_Job_Condition()
 
 func void DIA_Bosper_Job_Info()
 {
-	AI_Output(other,self,"DIA_Bosper_Job_15_00");	//Что ты хочешь, чтобы я сделал для тебя?
+	AI_Output(other,self,"DIA_Bosper_Job_15_00");	//What do you want me to do for you?
 	Log_CreateTopic(TOPIC_BosperWolf,LOG_MISSION);
 	Log_SetTopicStatus(TOPIC_BosperWolf,LOG_RUNNING);
 	if(PLAYER_TALENT_TAKEANIMALTROPHY[TROPHY_Fur] == FALSE)
 	{
-		AI_Output(self,other,"DIA_Bosper_Job_11_01");	//Я научу тебя снимать шкуры с животных, и ты принесешь мне - скажем, полдюжины волчьих шкур.
+		AI_Output(self,other,"DIA_Bosper_Job_11_01");	//I will teach you how to skin an animal, and you will bring me - let's say - half a dozen wolf skins.
 		Log_CreateTopic(TOPIC_CityTeacher,LOG_NOTE);
 		B_LogEntries(TOPIC_CityTeacher,"Боспер может обучить меня снимать шкуры с животных.");
 		B_LogNextEntry(TOPIC_BosperWolf,"Я должен принести Босперу шесть волчьих шкур. Тогда я смогу либо работать на него, либо получу его одобрение на работу с другими мастерами. Но сначала я должен попросить его обучить меня снимать шкуры с животных.");
 	}
 	else
 	{
-		AI_Output(self,other,"DIA_Bosper_Job_11_02");	//Принеси мне полдюжины волчьих шкур.
-		B_LogEntry(TOPIC_BosperWolf,"Я должен принести Босперу шесть волчьих шкур. Тогда я смогу либо работать на него, либо получу его одобрение на работу с другими мастерами.");
+		AI_Output(self,other,"DIA_Bosper_Job_11_02");	//Bring me half a dozen wolf skins.
+		B_LogEntry(TOPIC_BosperWolf,"Bosper has taught me to skin animals.");
 	};
-	AI_Output(self,other,"DIA_Bosper_Job_11_03");	//Тогда я пойму, что ты освоил это ремесло.
-	AI_Output(self,other,"DIA_Bosper_Job_11_04");	//Если только у тебя не уйдет на это целая вечность, и если шкуры будут в приемлемом состоянии. И тогда я возьму тебя к себе, если ты захочешь.
+	AI_Output(self,other,"DIA_Bosper_Job_11_03");	//Then I'll know that you have learned your trade.
+	AI_Output(self,other,"DIA_Bosper_Job_11_04");	//If it doesn't take you forever and if the skins are in acceptable condition, I will take you on if you like.
 	if(Npc_KnowsInfo(other,DIA_Bosper_OtherMasters))
 	{
-		AI_Output(self,other,"DIA_Bosper_Job_11_05");	//Или (вздыхает) ты сможешь стать учеником другого мастера - если ты этого действительно хочешь.
+		AI_Output(self,other,"DIA_Bosper_Job_11_05");	//Or (sighs) you can start with one of the other masters - if that's what you really want.
 	};
 	MIS_Bosper_WolfFurs = LOG_RUNNING;
 };
@@ -513,7 +513,7 @@ instance DIA_Bosper_BringFur(C_Info)
 	condition = DIA_Bosper_BringFur_Condition;
 	information = DIA_Bosper_BringFur_Info;
 	permanent = TRUE;
-	description = "Насчет волчьих шкур...";
+	description = "About the wolf skins ...";
 };
 
 
@@ -527,29 +527,29 @@ func int DIA_Bosper_BringFur_Condition()
 
 func void DIA_Bosper_BringFur_Info()
 {
-	AI_Output(other,self,"DIA_Bosper_BringFur_15_00");	//Насчет волчьих шкур...
+	AI_Output(other,self,"DIA_Bosper_BringFur_15_00");	//About the wolf skins ...
 	if(Player_IsApprentice > APP_NONE)
 	{
-		AI_Output(self,other,"DIA_Bosper_BringFur_11_01");	//Ты уже стал учеником другого мастера. Я буду покупать у тебя шкуры по обычной цене.
+		AI_Output(self,other,"DIA_Bosper_BringFur_11_01");	//You're already apprenticed to a different master now. I will buy the skins from you for the regular price.
 		MIS_Bosper_WolfFurs = LOG_OBSOLETE;
 		B_CheckLog();
 	}
 	else if(B_GiveInvItems(other,self,ItAt_WolfFur,6))
 	{
-		AI_Output(other,self,"DIA_Bosper_BringFur_15_02");	//Я принес их - вот.
-		AI_Output(self,other,"DIA_Bosper_BringFur_11_03");	//Отлично! Я знал, что ты подходишь для этой работы.
-		AI_Output(self,other,"DIA_Bosper_BringFur_11_04");	//Вот деньги, как я и обещал тебе.
+		AI_Output(other,self,"DIA_Bosper_BringFur_15_02");	//I've got them - here.
+		AI_Output(self,other,"DIA_Bosper_BringFur_11_03");	//Great! I knew you would be suitable for this job.
+		AI_Output(self,other,"DIA_Bosper_BringFur_11_04");	//Here's the pay I promised you.
 		B_GiveInvItems(self,other,ItMi_Gold,Value_WolfFur * 6);
 		BosperFurCounter += 6;
 		ApprenticeGoldCounter += Value_WolfFur * 6;
-		AI_Output(self,other,"DIA_Bosper_BringFur_11_05");	//И? Что скажешь? Разве это не лучше, чем корпеть над мечами день напролет или наполнять бутылочки в пыльной каморке?
-		B_LogEntry(TOPIC_Lehrling,"Боспер примет меня в ученики, если другие мастера не будут против.");
+		AI_Output(self,other,"DIA_Bosper_BringFur_11_05");	//And? What do you think? Isn't this better work than banging away at swords all day, or filling little bottles in a dusty chamber?
+		B_LogEntry(TOPIC_Lehrling,"Bosper will accept me as his apprentice if the other masters approve.");
 		MIS_Bosper_WolfFurs = LOG_SUCCESS;
 		B_CheckLog();
 	}
 	else
 	{
-		AI_Output(self,other,"DIA_Bosper_BringFur_11_06");	//Мы договорились на полдюжины - но у тебя еще есть время. Иди и добудь эти шкуры.
+		AI_Output(self,other,"DIA_Bosper_BringFur_11_06");	//We had agreed on half a dozen - but you've still got time. Go and get those skins.
 	};
 };
 
@@ -576,14 +576,14 @@ func int DIA_Bosper_TeachFUR_Condition()
 
 func void DIA_Bosper_TeachFUR_Info()
 {
-	AI_Output(other,self,"DIA_Bosper_TeachFUR_15_00");	//Научи меня снимать шкуры с животных!
+	AI_Output(other,self,"DIA_Bosper_TeachFUR_15_00");	//Teach me how to skin animals!
 	if(B_TeachPlayerTalentTakeAnimalTrophy(self,other,TROPHY_Fur))
 	{
-		AI_Output(self,other,"DIA_Bosper_TeachFUR_11_01");	//Хорошо. Слушай. Это довольно просто.
-		AI_Output(self,other,"DIA_Bosper_TeachFUR_11_02");	//Берешь острый нож и разрезаешь брюхо животного. Затем делаешь несколько небольших надрезов на внутренней стороне ног, и снимаешь шкуру.
+		AI_Output(self,other,"DIA_Bosper_TeachFUR_11_01");	//Right. Listen. It's quite easy, really.
+		AI_Output(self,other,"DIA_Bosper_TeachFUR_11_02");	//You take a sharp blade and cut open the animal's belly. Then make a few small incisions on the inside of the legs, and you can peel off the skin.
 		if(MIS_Bosper_WolfFurs == LOG_RUNNING)
 		{
-			AI_Output(self,other,"DIA_Bosper_TeachFUR_11_03");	//Принеси мне волчьи шкуры, а там посмотрим...
+			AI_Output(self,other,"DIA_Bosper_TeachFUR_11_03");	//Bring me the wolf skins and we shall see ...
 			Log_AddEntry(TOPIC_BosperWolf,"Боспер научил меня снимать шкуры с животных.");
 		};
 	};
@@ -612,7 +612,7 @@ func int DIA_Bosper_Trade_Condition()
 
 func void DIA_Bosper_Trade_Info()
 {
-	AI_Output(other,self,"DIA_Bosper_Trade_15_00");	//Покажи мне свои товары.
+	AI_Output(other,self,"DIA_Bosper_Trade_15_00");	//Show me your wares.
 	B_GiveTradeInv(self);
 	Trade_IsActive = TRUE;
 	B_RefreshTraderAmmo(self,50);
@@ -645,8 +645,8 @@ func int DIA_Bosper_NoTrade_Condition()
 func void DIA_Bosper_NoTrade_Info()
 {
 	DIA_Common_ShowMeYourGoods();
-	AI_Output(self,other,"DIA_Bosper_Trade_11_01");	//Ты здесь не для того, чтобы разглядывать мои товары, ты должен принести мне шкуры!
-	AI_Output(self,other,"DIA_Bosper_Trade_11_02");	//Так что берись за дело!
+	AI_Output(self,other,"DIA_Bosper_Trade_11_01");	//You're not here to browse through my wares, you're supposed to get me those skins!
+	AI_Output(self,other,"DIA_Bosper_Trade_11_02");	//So get going!
 };
 
 
@@ -656,7 +656,7 @@ instance DIA_Bosper_BogenRunning(C_Info)
 	nr = 5;
 	condition = DIA_Bosper_BogenRunning_Condition;
 	information = DIA_Bosper_BogenRunning_Info;
-	description = "Я слышал, что у тебя что-то украли.";
+	description = "I've heard that someone stole from you.";
 };
 
 
@@ -670,21 +670,21 @@ func int DIA_Bosper_BogenRunning_Condition()
 
 func void DIA_Bosper_BogenRunning_Info()
 {
-	AI_Output(other,self,"DIA_Bosper_BogenRunning_15_00");	//Я слышал, что у тебя что-то украли.
-	AI_Output(self,other,"DIA_Bosper_BogenRunning_11_01");	//Кто сказал тебе это? Вероятно Барток, да? Ему что, больше нечего было сказать тебе? Ох, ладно.
-	AI_Output(self,other,"DIA_Bosper_BogenRunning_11_02");	//Но если я доберусь до этого ублюдка, никакие молитвы ему не помогут!
-	AI_Output(self,other,"DIA_Bosper_BogenRunning_11_03");	//Я отлучился из своей лавки всего на минуту. А когда вернулся, я увидел только, как он выходил - с моим луком на плече.
-	AI_Output(self,other,"DIA_Bosper_BogenRunning_11_04");	//Я тут же позвал стражу, но этот подонок побежал к гавани. И они потеряли его там!
-	AI_Output(self,other,"DIA_Bosper_BogenRunning_11_05");	//Я спустил на них всех собак за это, и стражники обыскали весь портовый квартал. Но ничего не нашли.
+	AI_Output(other,self,"DIA_Bosper_BogenRunning_15_00");	//I've heard that someone stole from you.
+	AI_Output(self,other,"DIA_Bosper_BogenRunning_11_01");	//Who told you that? Probably Bartok, huh? Didn't he have anything better to tell you? Oh well.
+	AI_Output(self,other,"DIA_Bosper_BogenRunning_11_02");	//Let me tell you, if I get hold of this bastard he can say his prayers!
+	AI_Output(self,other,"DIA_Bosper_BogenRunning_11_03");	//I left the shop only for a moment. When I came back, I could only just see him leave - with my bow on his shoulder.
+	AI_Output(self,other,"DIA_Bosper_BogenRunning_11_04");	//I called the guards right away, but the lowlife ran towards the harbor. And they lost him there.
+	AI_Output(self,other,"DIA_Bosper_BogenRunning_11_05");	//I lit a bonfire under their asses then, and they searched the entire harbor district. But they didn't find a thing.
 	if(other.guild != GIL_MIL)
 	{
-		AI_Output(self,other,"DIA_Bosper_BogenRunning_11_06");	//Бестолочи!
+		AI_Output(self,other,"DIA_Bosper_BogenRunning_11_06");	//Those bumbling lackeys!
 	};
-	AI_Output(self,other,"DIA_Bosper_BogenRunning_11_07");	//Готов поклясться, что мой лук все еще находится где-то в городе. Я поговорил со стражей у обоих городских ворот, но они не видели, чтобы кто-нибудь выходил из города с луком.
-	AI_Output(self,other,"DIA_Bosper_BogenRunning_11_08");	//Когда я доберусь до этого ублюдка...
+	AI_Output(self,other,"DIA_Bosper_BogenRunning_11_07");	//I bet my bow is still in town somewhere. I informed the guards on both city gates, and they haven't seen anyone leave with my bow.
+	AI_Output(self,other,"DIA_Bosper_BogenRunning_11_08");	//When I get my hands on that bastard...
 	Log_CreateTopic(TOPIC_BosperBogen,LOG_MISSION);
 	Log_SetTopicStatus(TOPIC_BosperBogen,LOG_RUNNING);
-	B_LogEntry(TOPIC_BosperBogen,"У Боспера был украден лук. Вор побежал к гавани, и скрылся там. Ополчение обыскало портовый квартал, но они ничего не нашли, хотя лук все еще должен быть в городе.");
+	B_LogEntry(TOPIC_BosperBogen,"Bosper had a bow stolen from him. The thief ran off to the harbor, but then he got away. The militia searched the harbor district, but they couldn't find anything, even though the bow must still be in town.");
 };
 
 
@@ -694,7 +694,7 @@ instance DIA_Bosper_BogenSuccess(C_Info)
 	nr = 6;
 	condition = DIA_Bosper_BogenSuccess_Condition;
 	information = DIA_Bosper_BogenSuccess_Info;
-	description = "Я думаю, это твой лук...";
+	description = "I think this bow belongs to you ...";
 };
 
 
@@ -708,13 +708,13 @@ func int DIA_Bosper_BogenSuccess_Condition()
 
 func void DIA_Bosper_BogenSuccess_Info()
 {
-	AI_Output(other,self,"DIA_Bosper_BogenSuccess_15_00");	//Я думаю, это твой лук...
+	AI_Output(other,self,"DIA_Bosper_BogenSuccess_15_00");	//I think this bow belongs to you ...
 	B_GiveWeapon(other,self,ItRw_Bow_L_03_MIS,1);
-	AI_Output(self,other,"DIA_Bosper_BogenSuccess_11_01");	//Мой лук! Где ты нашел его?
-	AI_Output(other,self,"DIA_Bosper_BogenSuccess_15_02");	//В темной дыре, полной крыс.
-	AI_Output(self,other,"DIA_Bosper_BogenSuccess_11_03");	//Надеюсь, у тебя не возникло проблем из-за этого...
-	AI_Output(other,self,"DIA_Bosper_BogenSuccess_15_04");	//Нет - мне приходилось делать такое и раньше.
-	AI_Output(self,other,"DIA_Bosper_BogenSuccess_11_05");	//Хм, но все же спасибо. Я твой должник!
+	AI_Output(self,other,"DIA_Bosper_BogenSuccess_11_01");	//My bow! Where did you find it?
+	AI_Output(other,self,"DIA_Bosper_BogenSuccess_15_02");	//In a dark hole full of rats.
+	AI_Output(self,other,"DIA_Bosper_BogenSuccess_11_03");	//I hope you didn't get into trouble ...
+	AI_Output(other,self,"DIA_Bosper_BogenSuccess_15_04");	//No - I've done this kind of thing before.
+	AI_Output(self,other,"DIA_Bosper_BogenSuccess_11_05");	//Hm - thank you anyway. I owe you for this!
 	MIS_Bosper_Bogen = LOG_SUCCESS;
 	B_GivePlayerXP(XP_Bosper_Bogen);
 	Npc_RemoveInvItems(self,ItRw_Bow_L_03_MIS,1);
@@ -730,7 +730,7 @@ instance DIA_Bosper_PERM(C_Info)
 	condition = DIA_Bosper_PERM_Condition;
 	information = DIA_Bosper_PERM_Info;
 	permanent = TRUE;
-	description = "Как обстановка в городе?";
+	description = "How are things in town?";
 };
 
 
@@ -744,18 +744,18 @@ func int DIA_Bosper_PERM_Condition()
 
 func void DIA_Bosper_PERM_Info()
 {
-	AI_Output(other,self,"DIA_Bosper_PERM_15_00");	//Как обстановка в городе?
+	AI_Output(other,self,"DIA_Bosper_PERM_15_00");	//How are things in town?
 	if(Bosper_Island == FALSE)
 	{
-		AI_Output(self,other,"DIA_Bosper_PERM_11_01");	//Если орки действительно решатся напасть на нас, здесь станет совсем паршиво.
-		AI_Output(self,other,"DIA_Bosper_PERM_11_02");	//В гавани стоит только один корабль - и его охраняют паладины. Я не думаю, что они используют его для спасения горожан.
-		AI_Output(other,self,"DIA_Bosper_PERM_15_03");	//А нет другого способа выбраться отсюда?
-		AI_Output(self,other,"DIA_Bosper_PERM_11_04");	//Нет, никому из нас не покинуть этот остров без корабля.
+		AI_Output(self,other,"DIA_Bosper_PERM_11_01");	//If the orcs really show up to besiege us, it's going to get unpleasant around here.
+		AI_Output(self,other,"DIA_Bosper_PERM_11_02");	//There's only one ship - and the paladins are guarding it. And I don't think they'll use it to rescue the citizens.
+		AI_Output(other,self,"DIA_Bosper_PERM_15_03");	//Is there no other way of getting out of here?
+		AI_Output(self,other,"DIA_Bosper_PERM_11_04");	//No, none of us can leave this island without a ship.
 		Bosper_Island = TRUE;
 	}
 	else
 	{
-		AI_Output(self,other,"DIA_Bosper_PERM_11_05");	//Пока нет никаких новостей. Если хочешь, зайди позже.
+		AI_Output(self,other,"DIA_Bosper_PERM_11_05");	//There's nothing new so far. Drop in again later.
 	};
 };
 
@@ -787,32 +787,32 @@ func void DIA_Bosper_AlsLehrling_Info()
 {
 	if((other.guild == GIL_MIL) && (Bosper_StartGuild != GIL_MIL) && (Bosper_MILKommentar == FALSE))
 	{
-		AI_Output(self,other,"DIA_Bosper_AlsLehrling_11_00");	//Ты что, вступил в ополчение, да?
-		AI_Output(self,other,"DIA_Bosper_AlsLehrling_11_01");	//Мне, в общем-то, все равно. Лишь бы ты, помимо орков и бандитов, охотился также и на волков. (ухмыляется)
+		AI_Output(self,other,"DIA_Bosper_AlsLehrling_11_00");	//You up and joined the militia, eh?
+		AI_Output(self,other,"DIA_Bosper_AlsLehrling_11_01");	//Not that I care. Just as long as, besides orcs and bandits, you hunt a few wolves as well. (grins)
 		Bosper_MILKommentar = TRUE;
 	}
 	else if((other.guild == GIL_PAL) && (Bosper_StartGuild != GIL_PAL) && (Bosper_PALKommentar == FALSE))
 	{
-		AI_Output(self,other,"DIA_Bosper_AlsLehrling_11_02");	//Похоже, твоя карьера переживает стремительный взлет. Паладин короля!
-		AI_Output(self,other,"DIA_Bosper_AlsLehrling_11_03");	//Но куда бы ни занесло тебя, прошу, не забывай своего старого учителя...
+		AI_Output(self,other,"DIA_Bosper_AlsLehrling_11_02");	//Looks like your career took off like a rocket. Paladin of the King!
+		AI_Output(self,other,"DIA_Bosper_AlsLehrling_11_03");	//Wherever you go from here, don't forget your old master ...
 		Bosper_PALKommentar = TRUE;
 	}
 	else if(((other.guild == GIL_NOV) || (other.guild == GIL_KDF)) && (Bosper_StartGuild != GIL_NOV) && (Bosper_StartGuild != GIL_KDF) && (Bosper_INNOSKommentar == FALSE))
 	{
-		AI_Output(self,other,"DIA_Bosper_AlsLehrling_11_04");	//Ты постригся в монастырь, да? Надеюсь, они будут отпускать тебя хоть иногда, и ты сможешь приносить мне шкуры...
+		AI_Output(self,other,"DIA_Bosper_AlsLehrling_11_04");	//You went and entered the monastery, huh? I hope they let you out often enough so you can keep me supplied with skins ...
 		Bosper_INNOSKommentar = TRUE;
 	}
 	else if(C_DaysSinceEvent(Bosper_Lehrling_Day,4) && (other.guild != GIL_PAL) && (other.guild != GIL_KDF))
 	{
-		AI_Output(self,other,"DIA_Bosper_AlsLehrling_11_05");	//Где ты болтаешься так долго?
+		AI_Output(self,other,"DIA_Bosper_AlsLehrling_11_05");	//Where have you been gadding about for so long?
 		if(Npc_KnowsInfo(other,DIA_Bosper_Aufgaben))
 		{
-			AI_Output(self,other,"DIA_Bosper_AlsLehrling_11_06");	//Мне нужны еще шкуры. Ты принес их?
+			AI_Output(self,other,"DIA_Bosper_AlsLehrling_11_06");	//I need more skins, did you bring any?
 		};
 	}
 	else
 	{
-		AI_Output(self,other,"DIA_Bosper_AlsLehrling_11_07");	//Пришел, наконец...
+		AI_Output(self,other,"DIA_Bosper_AlsLehrling_11_07");	//There you are again ...
 	};
 	Bosper_Lehrling_Day = Wld_GetDay();
 };
@@ -824,7 +824,7 @@ instance DIA_Bosper_Aufgaben(C_Info)
 	nr = 1;
 	condition = DIA_Bosper_Aufgaben_Condition;
 	information = DIA_Bosper_Aufgaben_Info;
-	description = "Что должен делать ученик?";
+	description = "What are my tasks as an apprentice?";
 };
 
 
@@ -838,14 +838,14 @@ func int DIA_Bosper_Aufgaben_Condition()
 
 func void DIA_Bosper_Aufgaben_Info()
 {
-	AI_Output(other,self,"DIA_Bosper_Aufgaben_15_00");	//Что должен делать ученик?
-	AI_Output(self,other,"DIA_Bosper_Aufgaben_11_01");	//Это просто. Приноси мне все шкуры, что сможешь добыть.
-	AI_Output(self,other,"DIA_Bosper_Aufgaben_11_02");	//Я дам тебе за них более высокую цену, чем любой другой из местных торговцев.
-	AI_Output(self,other,"DIA_Bosper_Aufgaben_11_03");	//Ну, а в остальное время, тебе не обязательно появляться в моей лавке. Я и один тут неплохо справляюсь.
+	AI_Output(other,self,"DIA_Bosper_Aufgaben_15_00");	//What are my tasks as an apprentice?
+	AI_Output(self,other,"DIA_Bosper_Aufgaben_11_01");	//That's easy. Bring me as many pelts as you can get.
+	AI_Output(self,other,"DIA_Bosper_Aufgaben_11_02");	//I'll pay you a better price for them than any of the other traders would give you.
+	AI_Output(self,other,"DIA_Bosper_Aufgaben_11_03");	//Apart from that, you needn't show up here in the shop. I can get along just fine by myself.
 	if(other.guild == GIL_NONE)
 	{
-		AI_Output(other,self,"DIA_Bosper_Aufgaben_15_04");	//А где я буду спать?
-		AI_Output(self,other,"DIA_Bosper_Aufgaben_11_05");	//У меня здесь нет места для тебя. Но ты всегда найдешь свободную койку в отеле на рыночной площади.
+		AI_Output(other,self,"DIA_Bosper_Aufgaben_15_04");	//And where am I supposed to sleep?
+		AI_Output(self,other,"DIA_Bosper_Aufgaben_11_05");	//I don't have any room for you here. They're bound to have a bed for you in the hotel at the marketplace.
 	};
 	B_LogEntry(TOPIC_Bonus,"Боспер готов платить очень хорошую цену за шкуры животных.");
 };
@@ -860,7 +860,7 @@ instance DIA_Bosper_SellFur(C_Info)
 	condition = DIA_Bosper_SellFur_Condition;
 	information = DIA_Bosper_SellFur_Info;
 	permanent = TRUE;
-	description = "Я принес несколько шкур для тебя...";
+	description = "I've got a few skins for you ...";
 };
 
 
@@ -874,7 +874,7 @@ func int DIA_Bosper_SellFur_Condition()
 
 func void DIA_Bosper_SellFur_Info()
 {
-	AI_Output(other,self,"DIA_Bosper_SellFur_15_00");	//Я принес несколько шкур для тебя...
+	AI_Output(other,self,"DIA_Bosper_SellFur_15_00");	//I've got a few skins for you...
 	if(C_SCHasAnyFurForBosper())
 	{
 		if(Npc_HasItems(other,ItAt_Addon_KeilerFur))
@@ -884,13 +884,13 @@ func void DIA_Bosper_SellFur_Info()
 		};
 		if(Npc_HasItems(other,ItAt_SheepFur))
 		{
-			AI_Output(self,other,"DIA_Bosper_SellFur_11_01");	//Овечьи шкуры? Ты ведь не убивал овец фермеров на пастбищах, нет?
-			AI_Output(other,self,"DIA_Bosper_SellFur_15_02");	//Я даже и не думал заниматься этим...
+			AI_Output(self,other,"DIA_Bosper_SellFur_11_01");	//A sheep skin? You didn't go slaughter some farmer's sheep in the pasture, did you?
+			AI_Output(other,self,"DIA_Bosper_SellFur_15_02");	//I wouldn't dream of doing that...
 			B_SellFurToBosper(ItAt_SheepFur);
 		};
 		if(Npc_HasItems(other,ItAt_WolfFur))
 		{
-			AI_Output(self,other,"DIA_Bosper_SellFur_11_03");	//Волчьи шкуры - это хорошо...
+			AI_Output(self,other,"DIA_Bosper_SellFur_11_03");	//Wolf skin, that's good...
 			B_SellFurToBosper(ItAt_WolfFur);
 		};
 		if(Npc_HasItems(other,ItAt_IceWolfFur))
@@ -900,27 +900,27 @@ func void DIA_Bosper_SellFur_Info()
 		};
 		if(Npc_HasItems(other,ItAt_WargFur))
 		{
-			AI_Output(self,other,"DIA_Bosper_SellFur_11_04");	//Шкура варга? Это опасные звери...
+			AI_Output(self,other,"DIA_Bosper_SellFur_11_04");	//A warg skin? Those beasts are tough...
 			B_SellFurToBosper(ItAt_WargFur);
 		};
 		if(Npc_HasItems(other,ItAt_ShadowFur))
 		{
-			AI_Output(self,other,"DIA_Bosper_SellFur_11_05");	//Ах, и даже шкура мракориса - она дорогого стоит.
+			AI_Output(self,other,"DIA_Bosper_SellFur_11_05");	//Ah, even a shadowbeast skin - those are worth a lot.
 			B_SellFurToBosper(ItAt_ShadowFur);
 		};
 		if(Npc_HasItems(other,ItAt_TrollFur) || Npc_HasItems(other,ItAt_TrollBlackFur))
 		{
 			if(Bosper_TrollFurSold == FALSE)
 			{
-				AI_Output(self,other,"DIA_Bosper_SellFur_11_06");	//А это что за шкура, черт побери?
-				AI_Output(other,self,"DIA_Bosper_SellFur_15_07");	//Я снял ее с тролля.
-				AI_Output(self,other,"DIA_Bosper_SellFur_11_08");	//Это... она стоит целое состояние.
+				AI_Output(self,other,"DIA_Bosper_SellFur_11_06");	//What the hell is THIS skin?
+				AI_Output(other,self,"DIA_Bosper_SellFur_15_07");	//I ripped a troll off for that one.
+				AI_Output(self,other,"DIA_Bosper_SellFur_11_08");	//That... that is worth a small fortune.
 				Bosper_TrollFurSold = TRUE;
 			}
 			else
 			{
-				AI_Output(self,other,"DIA_Bosper_SellFur_11_09");	//Еще одна шкура огромного тролля... ты что, охотишься на них?
-				AI_Output(other,self,"DIA_Bosper_SellFur_15_10");	//Когда я натыкаюсь на одного из них, я не упускаю такой возможности...
+				AI_Output(self,other,"DIA_Bosper_SellFur_11_09");	//Another huge troll hide... are you hunting those things down?
+				AI_Output(other,self,"DIA_Bosper_SellFur_15_10");	//Whenever I stumble upon one, I seize the opportunity ...
 			};
 			if(Npc_HasItems(other,ItAt_TrollFur))
 			{
@@ -928,15 +928,15 @@ func void DIA_Bosper_SellFur_Info()
 			};
 			if(Npc_HasItems(other,ItAt_TrollBlackFur))
 			{
-				AI_Output(self,other,"DIA_Bosper_SellFur_11_11");	//И шкура черного тролля, надо же!
+				AI_Output(self,other,"DIA_Bosper_SellFur_11_11");	//And the hide of a black troll, at that!
 				B_SellFurToBosper(ItAt_TrollBlackFur);
 			};
 		};
-		AI_Output(self,other,"DIA_Bosper_SellFur_11_12");	//Отличная работа. Заходи ко мне еще, когда у тебя будут шкуры...
+		AI_Output(self,other,"DIA_Bosper_SellFur_11_12");	//Good work. Come see me again when you have more ...
 	}
 	else
 	{
-		AI_Output(self,other,"DIA_Bosper_SellFur_11_13");	//Но, знаешь - меня интересуют только шкуры волков, мракорисов и им подобные...
+		AI_Output(self,other,"DIA_Bosper_SellFur_11_13");	//But you know - I'm only interested in the skins of wolves, shadowbeasts and the like ...
 	};
 };
 
@@ -947,7 +947,7 @@ instance DIA_Bosper_Minenanteil(C_Info)
 	nr = 3;
 	condition = DIA_Bosper_Minenanteil_Condition;
 	information = DIA_Bosper_Minenanteil_Info;
-	description = "Я вижу, ты продаешь акции шахт.";
+	description = "I see that you have mining shares for sale.";
 };
 
 
@@ -961,15 +961,15 @@ func int DIA_Bosper_Minenanteil_Condition()
 
 func void DIA_Bosper_Minenanteil_Info()
 {
-	AI_Output(other,self,"DIA_Bosper_Minenanteil_15_00");	//Я вижу, ты продаешь акции шахт.
+	AI_Output(other,self,"DIA_Bosper_Minenanteil_15_00");	//I see that you have mining shares for sale.
 	if(Npc_HasItems(self,ItWr_MinenAnteil_MIS) && (Player_IsApprentice == APP_Bosper))
 	{
-		AI_Output(self,other,"DIA_Bosper_Minenanteil_11_01");	//Хм-м, я ничего не знаю об этом. Ты можешь забрать их, если хочешь.
+		AI_Output(self,other,"DIA_Bosper_Minenanteil_11_01");	//Ahem. I know nothing about that. You can have them if you want.
 		B_GiveAllInvItems(self,other,ItWr_MinenAnteil_MIS);
 	}
 	else
 	{
-		AI_Output(self,other,"DIA_Bosper_Minenanteil_11_01_add");	//Хм-м, я ничего не знаю об этом.
+		AI_Output(self,other,"DIA_Bosper_Minenanteil_11_01_add");	//Ahem. I know nothing about that.
 	};
 	B_GivePlayerXP(XP_Ambient);
 };

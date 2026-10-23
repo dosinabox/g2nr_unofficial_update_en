@@ -16,7 +16,7 @@ instance DIA_Garwig_Wurst(C_Info)
 	nr = 3;
 	condition = DIA_Garwig_Wurst_Condition;
 	information = DIA_Garwig_Wurst_Info;
-	description = "Хочешь колбасы?";
+	description = "Would you like a sausage?";
 };
 
 
@@ -30,10 +30,10 @@ func int DIA_Garwig_Wurst_Condition()
 
 func void DIA_Garwig_Wurst_Info()
 {
-	AI_Output(other,self,"DIA_Garwig_Wurst_15_00");	//Хочешь колбасы?
+	AI_Output(other,self,"DIA_Garwig_Wurst_15_00");	//Would you like a sausage?
 	AI_WaitTillEnd(self,other);
 	B_FeedNOV(self);
-	AI_Output(self,other,"DIA_Garwig_Wurst_06_01");	//Ах, как вкусно. Огромное спасибо тебе, брат.
+	AI_Output(self,other,"DIA_Garwig_Wurst_06_01");	//Ah - delicious, that. Thank you so much, brother.
 };
 
 
@@ -57,9 +57,9 @@ func int DIA_Garwig_Hello_Condition()
 
 func void DIA_Garwig_Hello_Info()
 {
-	AI_Output(self,other,"DIA_Garwig_Hello_06_00");	//Да пребудет с тобой Иннос, я никогда не видел тебя раньше. Ты новенький здесь?
-	AI_Output(other,self,"DIA_Garwig_Hello_15_01");	//Да, я только что стал послушником.
-	AI_Output(self,other,"DIA_Garwig_Hello_06_02");	//Тогда я желаю тебе освоиться здесь побыстрее. Дай мне знать, если тебе понадобится помощь.
+	AI_Output(self,other,"DIA_Garwig_Hello_06_00");	//Innos be with you - I've never seen you before, are you new around here?
+	AI_Output(other,self,"DIA_Garwig_Hello_15_01");	//Yes, I only just joined.
+	AI_Output(self,other,"DIA_Garwig_Hello_06_02");	//In that case, I hope you'll get settled here fast. Let me know if I can help you with anything.
 };
 
 
@@ -69,7 +69,7 @@ instance DIA_Garwig_Room(C_Info)
 	nr = 5;
 	condition = DIA_Garwig_Room_Condition;
 	information = DIA_Garwig_Room_Info;
-	description = "Что это за комната?";
+	description = "What room is this?";
 };
 
 
@@ -80,10 +80,10 @@ func int DIA_Garwig_Room_Condition()
 
 func void DIA_Garwig_Room_Info()
 {
-	AI_Output(other,self,"DIA_Garwig_Room_15_00");	//Что это за комната?
-	AI_Output(self,other,"DIA_Garwig_Room_06_01");	//Здесь хранятся священные реликвии монастыря.
-	AI_Output(other,self,"DIA_Garwig_Room_15_02");	//Какие реликвии?
-	AI_Output(self,other,"DIA_Garwig_Room_06_03");	//Здесь покоится Молот Инноса, а также Щит Огня. Это самые важные реликвии Церкви Инноса здесь, вдали от столицы королевства.
+	AI_Output(other,self,"DIA_Garwig_Room_15_00");	//What room is this?
+	AI_Output(self,other,"DIA_Garwig_Room_06_01");	//This is where they keep the holy relics of the monastery.
+	AI_Output(other,self,"DIA_Garwig_Room_15_02");	//What relics?
+	AI_Output(self,other,"DIA_Garwig_Room_06_03");	//Here rests the Hammer of Innos, along with the Shield of Fire. These are the most important relics of the Church of Innos outside of the capital of the realm.
 };
 
 
@@ -94,7 +94,7 @@ instance DIA_Garwig_Hammer(C_Info)
 	condition = DIA_Garwig_Hammer_Condition;
 	information = DIA_Garwig_Hammer_Info;
 	permanent = TRUE;
-	description = "Расскажи мне об этом молоте.";
+	description = "Tell me about the hammer.";
 };
 
 
@@ -111,10 +111,10 @@ func int DIA_Garwig_Hammer_Condition()
 
 func void DIA_Garwig_Hammer_Info()
 {
-	AI_Output(other,self,"DIA_Garwig_Hammer_15_00");	//Расскажи мне об этом молоте.
-	AI_Output(self,other,"DIA_Garwig_Hammer_06_01");	//Это священный Молот Инноса. Этим молотом святой Робар поразил каменного Часового.
-	AI_Output(self,other,"DIA_Garwig_Hammer_06_02");	//В священных писаниях говорится, что каменный Часовой был неуязвим. Он возвышался над полем боя, как башня, и оружие его врагов разбивалось о его каменную кожу.
-	AI_Output(self,other,"DIA_Garwig_Hammer_06_03");	//С именем Инноса на устах, Робар бросился на этого монстра и поразил его одним могучим ударом своего молота.
+	AI_Output(other,self,"DIA_Garwig_Hammer_15_00");	//Tell me about the hammer.
+	AI_Output(self,other,"DIA_Garwig_Hammer_06_01");	//This is the sacred Hammer of Innos. With this hammer, Saint Rhobar slew the Stone Sentinel.
+	AI_Output(self,other,"DIA_Garwig_Hammer_06_02");	//The Holy Scriptures say that the Stone Sentinel was invulnerable. He stood in battle like a tower, and the weapons of his enemies were smashed on his skin of stone.
+	AI_Output(self,other,"DIA_Garwig_Hammer_06_03");	//With the name of Innos on his lips, Rhobar hurled himself at the monster and crushed it with one mighty blow of his hammer.
 };
 
 
@@ -124,7 +124,7 @@ instance DIA_Garwig_Shield(C_Info)
 	nr = 98;
 	condition = DIA_Garwig_Shield_Condition;
 	information = DIA_Garwig_Shield_Info;
-	description = "Расскажи мне об этом щите.";
+	description = "Tell me about the shield.";
 };
 
 
@@ -138,9 +138,9 @@ func int DIA_Garwig_Shield_Condition()
 
 func void DIA_Garwig_Shield_Info()
 {
-	AI_Output(other,self,"DIA_Garwig_Shield_15_00");	//Расскажи мне об этом щите.
-	AI_Output(self,other,"DIA_Garwig_Shield_06_01");	//Щит Огня принадлежал Доминику в битве на Южных островах.
-	AI_Output(self,other,"DIA_Garwig_Shield_06_02");	//Но сила этого щита не должна больше использоваться - поэтому мы прибили его на стене.
+	AI_Output(other,self,"DIA_Garwig_Shield_15_00");	//Tell me about the shield.
+	AI_Output(self,other,"DIA_Garwig_Shield_06_01");	//The Shield of Fire was borne by Dominique in the battle on the Southern Isles.
+	AI_Output(self,other,"DIA_Garwig_Shield_06_02");	//But the power of this shield is never to be wielded again - therefore, we have nailed it to the wall.
 };
 
 
@@ -150,7 +150,7 @@ instance DIA_Garwig_Auge(C_Info)
 	nr = 4;
 	condition = DIA_Garwig_Auge_Condition;
 	information = DIA_Garwig_Auge_Info;
-	description = "А Глаз Инноса тоже хранится здесь?";
+	description = "Is the Eye of Innos kept here, too?";
 };
 
 
@@ -164,8 +164,8 @@ func int DIA_Garwig_Auge_Condition()
 
 func void DIA_Garwig_Auge_Info()
 {
-	AI_Output(other,self,"DIA_Garwig_Auge_15_00");	//А Глаз Инноса тоже хранится здесь?
-	AI_Output(self,other,"DIA_Garwig_Auge_06_01");	//Конечно, нет. Что за странная мысль. Никто не знает, где хранится этот божественный артефакт.
+	AI_Output(other,self,"DIA_Garwig_Auge_15_00");	//Is the Eye of Innos kept here, too?
+	AI_Output(self,other,"DIA_Garwig_Auge_06_01");	//Of course not. What a strange idea. Nobody knows where that divine artifact is to be found.
 };
 
 
@@ -176,7 +176,7 @@ instance DIA_Garwig_SLEEP(C_Info)
 	condition = DIA_Garwig_SLEEP_Condition;
 	information = DIA_Garwig_SLEEP_Info;
 	permanent = TRUE;
-	description = "Что ты делаешь здесь?";
+	description = "What are you doing here?";
 };
 
 
@@ -190,13 +190,13 @@ func int DIA_Garwig_SLEEP_Condition()
 
 func void DIA_Garwig_SLEEP_Info()
 {
-	AI_Output(other,self,"DIA_Garwig_SLEEP_15_00");	//Что ты делаешь здесь?
-	AI_Output(self,other,"DIA_Garwig_SLEEP_06_01");	//Я страж священных артефактов.
+	AI_Output(other,self,"DIA_Garwig_SLEEP_15_00");	//What are you doing here?
+	AI_Output(self,other,"DIA_Garwig_SLEEP_06_01");	//I am the guardian of the sacred artifacts.
 	Info_ClearChoices(DIA_Garwig_SLEEP);
 	Info_AddChoice(DIA_Garwig_SLEEP,Dialog_Back,DIA_Garwig_SLEEP_BACK);
-	Info_AddChoice(DIA_Garwig_SLEEP,"Что, если я сменю тебя ненадолго?",DIA_Garwig_SLEEP_EXCHANGE);
-	Info_AddChoice(DIA_Garwig_SLEEP,"Почему эти артефакты охраняются?",DIA_Garwig_SLEEP_THIEF);
-	Info_AddChoice(DIA_Garwig_SLEEP,"Ты когда-нибудь спишь?",DIA_Garwig_SLEEP_NEVER);
+	Info_AddChoice(DIA_Garwig_SLEEP,"Shall I take over from you for a while?",DIA_Garwig_SLEEP_EXCHANGE);
+	Info_AddChoice(DIA_Garwig_SLEEP,"Why are the artifacts being guarded?",DIA_Garwig_SLEEP_THIEF);
+	Info_AddChoice(DIA_Garwig_SLEEP,"Don't you ever sleep?",DIA_Garwig_SLEEP_NEVER);
 };
 
 func void DIA_Garwig_SLEEP_BACK()
@@ -206,32 +206,32 @@ func void DIA_Garwig_SLEEP_BACK()
 
 func void DIA_Garwig_SLEEP_EXCHANGE()
 {
-	AI_Output(other,self,"DIA_Garwig_SLEEP_EXCHANGE_15_00");	//Что, если я сменю тебя ненадолго?
-	AI_Output(self,other,"DIA_Garwig_SLEEP_EXCHANGE_06_01");	//Это испытание? Маги послали тебя испытать меня, правильно? Оох, я знал это!
-	AI_Output(self,other,"DIA_Garwig_SLEEP_EXCHANGE_06_02");	//Но я пройду это испытание. Скажи своим магам, что я был непоколебим как скала и что я буду сопротивляться всем искушениям. Что я хороший страж.
+	AI_Output(other,self,"DIA_Garwig_SLEEP_EXCHANGE_15_00");	//Shall I take over from you for a while?
+	AI_Output(self,other,"DIA_Garwig_SLEEP_EXCHANGE_06_01");	//Is this a test? The mages have sent you to test me, right? Ooh - I knew it!
+	AI_Output(self,other,"DIA_Garwig_SLEEP_EXCHANGE_06_02");	//But I shall pass this test. Tell your mages that I stand firm as a rock, and that I shall resist all temptations, for I am a worthy guardian.
 };
 
 func void DIA_Garwig_SLEEP_THIEF()
 {
-	AI_Output(other,self,"DIA_Garwig_SLEEP_THIEF_15_00");	//Почему эти артефакты охраняются? Есть причины полагать, что они могут быть украдены?
-	AI_Output(self,other,"DIA_Garwig_SLEEP_THIEF_06_01");	//Что за бредовая мысль. С чего ты это взял?
-	AI_Output(self,other,"DIA_Garwig_SLEEP_THIEF_06_02");	//Только те, кто служит Инносу, могут входить в монастырь. И ни у кого из истинных верующих такая мысль даже появиться не может.
+	AI_Output(other,self,"DIA_Garwig_SLEEP_THIEF_15_00");	//Why are the artifacts being guarded? Is there any reason to worry they might be stolen?
+	AI_Output(self,other,"DIA_Garwig_SLEEP_THIEF_06_01");	//What an extraordinary concept. Whatever makes you think that?
+	AI_Output(self,other,"DIA_Garwig_SLEEP_THIEF_06_02");	//Only those who serve Innos are authorized to set foot in the monastery. And no true believer would ever harbor such thoughts.
 };
 
 func void DIA_Garwig_SLEEP_NEVER()
 {
-	AI_Output(other,self,"DIA_Garwig_SLEEP_NEVER_15_00");	//Ты когда-нибудь спишь?
-	AI_Output(self,other,"DIA_Garwig_SLEEP_NEVER_06_01");	//Что за необычное замечание. Конечно же, я никогда не сплю. Сам Иннос дарует мне силы обходиться без сна.
-	AI_Output(self,other,"DIA_Garwig_SLEEP_NEVER_06_02");	//Как же иначе мог бы я выполнять священные обязанности стража?
+	AI_Output(other,self,"DIA_Garwig_SLEEP_NEVER_15_00");	//Don't you ever sleep?
+	AI_Output(self,other,"DIA_Garwig_SLEEP_NEVER_06_01");	//What an unusual notion. Of course I don't ever sleep. Innos himself grants me the power which allows me to forego sleep altogether.
+	AI_Output(self,other,"DIA_Garwig_SLEEP_NEVER_06_02");	//For how else could I fulfill the sacred duties of guardianship?
 	Info_ClearChoices(DIA_Garwig_SLEEP);
-	Info_AddChoice(DIA_Garwig_SLEEP,"Ты действительно НИКОГДА не спишь?",DIA_Garwig_SLEEP_AGAIN);
+	Info_AddChoice(DIA_Garwig_SLEEP,"Do you really NEVER sleep?",DIA_Garwig_SLEEP_AGAIN);
 };
 
 func void DIA_Garwig_SLEEP_AGAIN()
 {
-	AI_Output(other,self,"DIA_Garwig_SLEEP_AGAIN_15_00");	//Ты действительно НИКОГДА не спишь?
-	AI_Output(self,other,"DIA_Garwig_SLEEP_AGAIN_06_01");	//Нет. Если страж заснет, он провалит свое испытание.
-	AI_Output(self,other,"DIA_Garwig_SLEEP_AGAIN_06_02");	//Но я не провалюсь, ведь Иннос дает мне силы и выносливость, и я никогда не устаю.
+	AI_Output(other,self,"DIA_Garwig_SLEEP_AGAIN_15_00");	//Do you really NEVER sleep?
+	AI_Output(self,other,"DIA_Garwig_SLEEP_AGAIN_06_01");	//No. If a guardian falls asleep, he has failed.
+	AI_Output(self,other,"DIA_Garwig_SLEEP_AGAIN_06_02");	//But I shall not fail, for Innos gives me strength and endurance, and I shall never tire.
 };
 
 
@@ -269,10 +269,10 @@ func void DIA_Garwig_THIEF_Info()
 	};
 	if(Hammer_Taken == TRUE)
 	{
-		AI_Output(self,other,"DIA_Garwig_THIEF_06_00");	//(разочаровано) Вор! Ты опозорил не только себя и меня, но и весь монастырь!
+		AI_Output(self,other,"DIA_Garwig_THIEF_06_00");	//(upset) Thief! You have disgraced not only yourself and me, but this entire monastery!
 		if(Npc_HasItems(other,Holy_Hammer_MIS))
 		{
-			AI_Output(self,other,"DIA_Garwig_THIEF_06_01");	//Ты поплатишься за это святотатство. И, заклинаю Инносом - ВЕРНИ МНЕ ЭТОТ МОЛОТ!
+			AI_Output(self,other,"DIA_Garwig_THIEF_06_01");	//You shall atone for this sacrilege. And, above all - GIVE ME BACK THAT HAMMER!!
 		}
 		else
 		{
@@ -281,8 +281,8 @@ func void DIA_Garwig_THIEF_Info()
 	}
 	else
 	{
-		AI_Output(self,other,"DIA_Garwig_THIEF_06_02");	//(в отчаянии) Молот исчез! Как это могло произойти?
-		AI_Output(self,other,"DIA_Garwig_THIEF_06_03");	//Я провалил испытание. Иннос накажет меня!
+		AI_Output(self,other,"DIA_Garwig_THIEF_06_02");	//(desperate) The hammer has disappeared - how could that happen?
+		AI_Output(self,other,"DIA_Garwig_THIEF_06_03");	//I have failed. Innos will punish me!
 	};
 	GarwigThiefOneTime = TRUE;
 };
@@ -295,7 +295,7 @@ instance DIA_Garwig_Abgeben(C_Info)
 	condition = DIA_Garwig_Abgeben_Condition;
 	information = DIA_Garwig_Abgeben_Info;
 	permanent = TRUE;
-	description = "Я принес молот назад.";
+	description = "I'm bringing back the hammer.";
 };
 
 
@@ -309,17 +309,17 @@ func int DIA_Garwig_Abgeben_Condition()
 
 func void DIA_Garwig_Abgeben_Info()
 {
-	AI_Output(other,self,"DIA_Garwig_Abgeben_15_00");	//Я принес молот назад.
+	AI_Output(other,self,"DIA_Garwig_Abgeben_15_00");	//I'm bringing back the hammer.
 	B_GiveWeapon(other,self,Holy_Hammer_MIS,1);
 	if(Hammer_Taken == TRUE)
 	{
-		AI_Output(self,other,"DIA_Garwig_Abgeben_06_01");	//Ах ты, подлый вор!
+		AI_Output(self,other,"DIA_Garwig_Abgeben_06_01");	//You are a villainous thief!
 	}
 	else
 	{
-		AI_Output(self,other,"DIA_Garwig_Abgeben_06_02");	//Так это ты взял его...
+		AI_Output(self,other,"DIA_Garwig_Abgeben_06_02");	//So it's you who took it...
 	};
-	AI_Output(self,other,"DIA_Garwig_Abgeben_06_03");	//Но я не вправе судить тебя. Пусть Иннос осудит тебя, и ты понесешь заслуженную кару!
+	AI_Output(self,other,"DIA_Garwig_Abgeben_06_03");	//But it is not my place to judge you. Innos shall administer his justice upon you, and you shall receive his punishment!
 	Hammer_Taken = FALSE;
 	GarwigThiefOneTime = FALSE;
 };

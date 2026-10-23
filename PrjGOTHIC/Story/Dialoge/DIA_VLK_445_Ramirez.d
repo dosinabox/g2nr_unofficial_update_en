@@ -31,7 +31,7 @@ func int DIA_Ramirez_Zeichen_Condition()
 func void DIA_Ramirez_Zeichen_Info()
 {
 	AI_PlayAni(other,"T_YES");
-	AI_Output(self,other,"DIA_Ramirez_Zeichen_14_00");	//Так, так, кого я вижу. (зевает) Я потрясен.
+	AI_Output(self,other,"DIA_Ramirez_Zeichen_14_00");	//Well, well, you know the sign. (yawns) I'm impressed.
 };
 
 
@@ -58,8 +58,8 @@ func int DIA_Ramirez_Hallo_Condition()
 
 func void DIA_Ramirez_Hallo_Info()
 {
-	AI_Output(self,other,"DIA_Ramirez_Hallo_14_00");	//Ты что, заблудился? По-моему, это не самое подходящее место для тебя.
-	AI_Output(self,other,"DIA_Ramirez_Hallo_14_01");	//Если здесь с тобой что-нибудь случится, тебе никто не придет на помощь. Так что будь осторожен. (широкая ухмылка)
+	AI_Output(self,other,"DIA_Ramirez_Hallo_14_00");	//Have you lost your way? I don't think this is the right place for you.
+	AI_Output(self,other,"DIA_Ramirez_Hallo_14_01");	//If anything happens to you here, no one's going to help you. So be careful. (broad grin)
 	AI_StopProcessInfos(self);
 };
 
@@ -87,9 +87,9 @@ func int DIA_Ramirez_Hallo_Joined_Condition()
 
 func void DIA_Ramirez_Hallo_Joined_Info()
 {
-	AI_Output(self,other,"DIA_Ramirez_Hallo_14_02");	//Итак, ты с нами. Что ж, тогда я желаю тебе успеха - но будь осторожен.
-	AI_Output(self,other,"DIA_Ramirez_Hallo_14_03");	//Ох, и еще одно - меня не интересует, кто ты там наверху, и кем ты работаешь.
-	AI_Output(self,other,"DIA_Ramirez_Hallo_14_04");	//Но здесь, внизу, ты один из нас. Вор. Не больше и не меньше.
+	AI_Output(self,other,"DIA_Ramirez_Hallo_14_02");	//So you're in. Well, I wish you success then - and be careful, whatever you do.
+	AI_Output(self,other,"DIA_Ramirez_Hallo_14_03");	//Oh, and one more thing - I don't care who you are up there, and with whom you work.
+	AI_Output(self,other,"DIA_Ramirez_Hallo_14_04");	//Here below, you're only one of us. A thief. No more and no less.
 };
 
 
@@ -163,16 +163,16 @@ func int DIA_Ramirez_Beute_Condition()
 
 func void DIA_Ramirez_Beute_Info()
 {
-	AI_Output(self,other,"DIA_Ramirez_Beute_14_00");	//Послушай, ты что, пытаешься так пошутить? Ты набиваешь карманы нашим золотом... ты что, пытаешься красть у нас?
+	AI_Output(self,other,"DIA_Ramirez_Beute_14_00");	//Listen, you can't be serious, can you? You're bagging our gold ... you're trying to steal from us?
 	if(Join_Thiefs == TRUE)
 	{
-		AI_Output(other,self,"DIA_Ramirez_Beute_15_01");	//Не стоит расстраиваться так из-за пары монет.
-		AI_Output(other,self,"DIA_Ramirez_Beute_15_02");	//Я хочу сказать, эта мелочь, что есть здесь - это ВСЕ, что вам удалось награбить? Это все, что гильдия воров Хориниса может предложить?
-		AI_Output(self,other,"DIA_Ramirez_Beute_14_03");	//Кто сказал, что наши сокровища хранятся здесь?
-		AI_Output(other,self,"DIA_Ramirez_Beute_15_04");	//Да, я тоже не могу в это поверить. А где вы прячете ваши сокровища?
-		AI_Output(self,other,"DIA_Ramirez_Beute_14_05");	//В очень надежном месте.
-		AI_Output(other,self,"DIA_Ramirez_Beute_15_06");	//Понимаю.
-		AI_Output(self,other,"DIA_Ramirez_Beute_14_07");	//Хорошо, ты можешь оставить себе это золото. Но я буду присматривать за тобой. Так что не пытайся повторить этот трюк.
+		AI_Output(other,self,"DIA_Ramirez_Beute_15_01");	//Don't get all worked up over a couple of coins.
+		AI_Output(other,self,"DIA_Ramirez_Beute_15_02");	//I mean, this bit of stuff here - is that ALL of your booty? That's all the thieves' guild of Khorinis has to offer?
+		AI_Output(self,other,"DIA_Ramirez_Beute_14_03");	//Who says our booty is stored down here?
+		AI_Output(other,self,"DIA_Ramirez_Beute_15_04");	//I couldn't quite believe that, either. So where did you hide your treasures?
+		AI_Output(self,other,"DIA_Ramirez_Beute_14_05");	//In a very safe place.
+		AI_Output(other,self,"DIA_Ramirez_Beute_15_06");	//I see.
+		AI_Output(self,other,"DIA_Ramirez_Beute_14_07");	//All right, you can keep the gold. But I'll keep an eye on you. So don't overdo it.
 	}
 	else
 	{
@@ -191,7 +191,7 @@ instance DIA_Ramirez_Bezahlen(C_Info)
 	condition = DIA_Ramirez_Bezahlen_Condition;
 	information = DIA_Ramirez_Bezahlen_Info;
 	permanent = TRUE;
-	description = "Ты можешь научить меня чему-нибудь?";
+	description = "Can you teach me something?";
 };
 
 
@@ -213,24 +213,24 @@ func void DIA_Ramirez_Bezahlen_Info()
 	{
 		Ramirez_Cost = 300;
 	};
-	AI_Output(other,self,"DIA_Ramirez_Bezahlen_15_00");	//Ты можешь научить меня чему-нибудь?
+	AI_Output(other,self,"DIA_Ramirez_Bezahlen_15_00");	//Can you teach me something?
 	if(Npc_GetTalentSkill(other,NPC_TALENT_PICKLOCK))
 	{
-		AI_Output(self,other,"DIA_Ramirez_Bezahlen_14_01");	//Мне нечему тебя учить. Ты уже знаешь об отмычках все.
+		AI_Output(self,other,"DIA_Ramirez_Bezahlen_14_01");	//I can't teach you anything. You already know everything about picking locks.
 		if(VisibleAttributeValue(ATR_DEXTERITY) < T_MAX)
 		{
-			AI_Output(self,other,"DIA_Ramirez_Add_14_00");	//Теперь тебе остается только повышать свою ловкость...
+			AI_Output(self,other,"DIA_Ramirez_Add_14_00");	//Now you only need to improve your dexterity ...
 		};
 		DIA_Ramirez_Bezahlen_permanent = TRUE;
 		Info_ClearChoices(DIA_Ramirez_Bezahlen);
 	}
 	else
 	{
-		AI_Output(self,other,"DIA_Ramirez_Bezahlen_14_02");	//Я могу показать тебе, как пользоваться отмычками. Это будет стоить тебе...
+		AI_Output(self,other,"DIA_Ramirez_Bezahlen_14_02");	//I can show you how to pick a lock. That'll cost you a mere ...
 		B_Say_Gold(self,other,Ramirez_Cost);
 		Info_ClearChoices(DIA_Ramirez_Bezahlen);
-		Info_AddChoice(DIA_Ramirez_Bezahlen,"Может быть, позже...",DIA_Ramirez_Bezahlen_Spaeter);
-		Info_AddChoice(DIA_Ramirez_Bezahlen,"Хорошо, я готов заплатить...",DIA_Ramirez_Bezahlen_Okay);
+		Info_AddChoice(DIA_Ramirez_Bezahlen,"Maybe later ...(BACK)",DIA_Ramirez_Bezahlen_Spaeter);
+		Info_AddChoice(DIA_Ramirez_Bezahlen,"OK, I'll pay ...",DIA_Ramirez_Bezahlen_Okay);
 	};
 };
 
@@ -242,17 +242,17 @@ func void DIA_Ramirez_Bezahlen_Spaeter()
 
 func void DIA_Ramirez_Bezahlen_Okay()
 {
-	AI_Output(other,self,"DIA_Ramirez_Bezahlen_Okay_15_00");	//Хорошо, я готов заплатить...
+	AI_Output(other,self,"DIA_Ramirez_Bezahlen_Okay_15_00");	//OK, I'll pay ...
 	if(B_GiveInvItems(other,self,ItMi_Gold,Ramirez_Cost))
 	{
-		AI_Output(other,self,"DIA_Ramirez_Bezahlen_Okay_15_01");	//...вот золото.
-		AI_Output(self,other,"DIA_Ramirez_Bezahlen_Okay_14_02");	//Отлично. Я к твоим услугам.
+		AI_Output(other,self,"DIA_Ramirez_Bezahlen_Okay_15_01");	//...here's the gold.
+		AI_Output(self,other,"DIA_Ramirez_Bezahlen_Okay_14_02");	//Great. I'm at your service.
 		Ramirez_TeachPlayer = TRUE;
 		DIA_Ramirez_Bezahlen_permanent = TRUE;
 	}
 	else
 	{
-		AI_Output(self,other,"DIA_Ramirez_Bezahlen_Okay_14_03");	//Возвращайся, когда раздобудешь золото.
+		AI_Output(self,other,"DIA_Ramirez_Bezahlen_Okay_14_03");	//Get the gold, then, and come back.
 	};
 	Info_ClearChoices(DIA_Ramirez_Bezahlen);
 };
@@ -280,19 +280,19 @@ func int DIA_Ramirez_Teach_Condition()
 
 func void DIA_Ramirez_Teach_Info()
 {
-	AI_Output(other,self,"DIA_Ramirez_Teach_15_00");	//Научи меня пользоваться отмычками.
+	AI_Output(other,self,"DIA_Ramirez_Teach_15_00");	//Show me how to pick a lock!
 	if(Ramirez_Zweimal == FALSE)
 	{
-		AI_Output(self,other,"DIA_Ramirez_Teach_14_06");	//Вскрытие замков - это высшее искусство.
-		AI_Output(self,other,"DIA_Ramirez_Teach_14_01");	//Для этого нужны чувствительные пальчики и интуиция. И пара хороших отмычек.
-		AI_Output(self,other,"DIA_Ramirez_Teach_14_02");	//Некоторые сундуки, впрочем, закрыты на особые замки, которые можно открыть только правильным ключом.
+		AI_Output(self,other,"DIA_Ramirez_Teach_14_06");	//Lock picking is the high art of thieves.
+		AI_Output(self,other,"DIA_Ramirez_Teach_14_01");	//You need a lot of feeling and intuition. And a couple of good lock picks.
+		AI_Output(self,other,"DIA_Ramirez_Teach_14_02");	//Some chests, however, are fitted with special locks which can only be opened with the corresponding key.
 		Ramirez_Zweimal = TRUE;
 	};
 	if(B_TeachThiefTalent(self,other,NPC_TALENT_PICKLOCK))
 	{
-		AI_Output(self,other,"DIA_Ramirez_Teach_14_03");	//Итак, встань перед замком, и поворачивай отмычку влево и вправо.
-		AI_Output(self,other,"DIA_Ramirez_Teach_14_04");	//Если ты будешь поворачивать ее слишком быстро или слишком сильно, она сломается.
-		AI_Output(self,other,"DIA_Ramirez_Teach_14_05");	//Но чем более опытным ты будешь становиться, тем проще тебе будет управляться с этим воровским инструментом.
+		AI_Output(self,other,"DIA_Ramirez_Teach_14_03");	//So, kneeling in front of the lock, turn your lock pick to the left and right.
+		AI_Output(self,other,"DIA_Ramirez_Teach_14_04");	//If you twist it too fast or too hard, it will break.
+		AI_Output(self,other,"DIA_Ramirez_Teach_14_05");	//But the more adept you become, the easier you'll find it to handle the tool.
 	};
 };
 
@@ -304,7 +304,7 @@ instance DIA_Ramirez_Viertel(C_Info)
 	condition = DIA_Ramirez_Viertel_Condition;
 	information = DIA_Ramirez_Viertel_Info;
 	permanent = TRUE;
-	description = "Где ты порекомендуешь мне попробовать свои силы?";
+	description = "Where is it worth the trouble to break in?";
 };
 
 
@@ -318,13 +318,13 @@ func int DIA_Ramirez_Viertel_Condition()
 
 func void DIA_Ramirez_Viertel_Info()
 {
-	AI_Output(other,self,"DIA_Ramirez_Viertel_15_00");	//Где ты порекомендуешь мне попробовать свои силы?
-	AI_Output(self,other,"DIA_Ramirez_Viertel_14_01");	//В верхней части города, конечно же.
+	AI_Output(other,self,"DIA_Ramirez_Viertel_15_00");	//Where is it worth the trouble to break in?
+	AI_Output(self,other,"DIA_Ramirez_Viertel_14_01");	//In the upper quarter of town, of course.
 	if(Npc_KnowsInfo(other,DIA_Ramirez_Zeichen))
 	{
-		AI_Output(self,other,"DIA_Ramirez_Viertel_14_02");	//Но если ты хочешь пробраться в какой-то дом, лучше дождаться ночи, ночью все спят - за исключением городской стражи.
-		AI_Output(self,other,"DIA_Ramirez_Viertel_14_03");	//Они патрулируют город всю ночь. Я знаю одного из них - Вамбо. Его интересует только золото.
-		AI_Output(self,other,"DIA_Ramirez_Viertel_14_04");	//Его услуги стоят недешево, но если ты ему заплатишь, тебе больше ни о чем не нужно будет волноваться.
+		AI_Output(self,other,"DIA_Ramirez_Viertel_14_02");	//But if you want to break in somewhere up there, wait until night - everyone's asleep then - except for the city guards.
+		AI_Output(self,other,"DIA_Ramirez_Viertel_14_03");	//They patrol at night. I know one of them - Wambo. He's the only one interested in gold.
+		AI_Output(self,other,"DIA_Ramirez_Viertel_14_04");	//He's expensive, but once you've paid him you don't have to worry any more.
 		RamirezToldAboutWambo = TRUE;
 	}
 	else
@@ -340,7 +340,7 @@ instance DIA_Ramirez_Sextant(C_Info)
 	nr = 2;
 	condition = DIA_Ramirez_Sextant_Condition;
 	information = DIA_Ramirez_Sextant_Info;
-	description = "У тебя есть работа для меня?";
+	description = "Have you got a job for me?";
 };
 
 
@@ -354,10 +354,10 @@ func int DIA_Ramirez_Sextant_Condition()
 
 func void DIA_Ramirez_Sextant_Info()
 {
-	AI_Output(other,self,"DIA_Ramirez_Sextant_15_00");	//У тебя есть работа для меня?
-	AI_Output(self,other,"DIA_Ramirez_Sextant_14_01");	//Хмм... есть вещица, которую я хотел бы заполучить. Но я нигде не могу найти ее.
-	AI_Output(other,self,"DIA_Ramirez_Sextant_15_02");	//Что ты хотел бы получить?
-	AI_Output(self,other,"DIA_Ramirez_Sextant_14_03");	//Секстант. Принеси мне секстант - я заплачу за него хорошую цену.
+	AI_Output(other,self,"DIA_Ramirez_Sextant_15_00");	//Have you got a job for me?
+	AI_Output(self,other,"DIA_Ramirez_Sextant_14_01");	//Hmm ... there is a thing that I'd like to have. But I haven't found one so far.
+	AI_Output(other,self,"DIA_Ramirez_Sextant_15_02");	//What can I get you?
+	AI_Output(self,other,"DIA_Ramirez_Sextant_14_03");	//A sextant. Bring me a sextant - I'll pay you a good price for it.
 	Log_CreateTopic(TOPIC_RamirezSextant,LOG_MISSION);
 	Log_SetTopicStatus(TOPIC_RamirezSextant,LOG_RUNNING);
 	B_LogEntry(TOPIC_RamirezSextant,"Рамирез хочет, чтобы я принес ему секстант.");
@@ -371,7 +371,7 @@ instance DIA_Ramirez_Success(C_Info)
 	nr = 2;
 	condition = DIA_Ramirez_Success_Condition;
 	information = DIA_Ramirez_Success_Info;
-	description = "Я принес тебе секстант.";
+	description = "I've got a sextant for you.";
 };
 
 
@@ -388,10 +388,10 @@ func int DIA_Ramirez_Success_Condition()
 
 func void DIA_Ramirez_Success_Info()
 {
-	AI_Output(other,self,"DIA_Ramirez_Success_15_00");	//Я принес тебе секстант.
+	AI_Output(other,self,"DIA_Ramirez_Success_15_00");	//I've got a sextant for you.
 	B_GiveInvItems(other,self,ItMi_Sextant,1);
-	AI_Output(self,other,"DIA_Ramirez_Success_14_01");	//Невероятно. Тебе удалось найти его!
-	AI_Output(self,other,"DIA_Ramirez_Success_14_02");	//Вот, держи, ты заслужил эти деньги.
+	AI_Output(self,other,"DIA_Ramirez_Success_14_01");	//Incredible. You actually managed to find one.
+	AI_Output(self,other,"DIA_Ramirez_Success_14_02");	//Here, you have really earned your pay.
 	B_GiveInvItems(self,other,ItMi_Gold,Value_Sextant / 2);
 	MIS_RamirezSextant = LOG_SUCCESS;
 	B_GivePlayerXP(XP_RamirezSextant);

@@ -17,7 +17,7 @@ instance DIA_Addon_BenchPirate_Hello(C_Info)
 	condition = DIA_Addon_BenchPirate_Hello_Condition;
 	information = DIA_Addon_BenchPirate_Hello_Info;
 	permanent = TRUE;
-	description = "Как дела?";
+	description = "How are things?";
 };
 
 
@@ -50,7 +50,7 @@ func void DIA_Addon_BenchPirate_Hello_Info()
 		}
 		else
 		{
-			AI_Output(self,other,"DIA_Addon_BenchPirate_GoHome_07_02");	//Мне все это не нравится.
+			AI_Output(self,other,"DIA_Addon_BenchPirate_GoHome_07_02");	//I don't like this at all.
 		};
 	}
 	else if(random == 0)
@@ -74,7 +74,7 @@ instance DIA_Addon_BenchPirate_Anheuern(C_Info)
 	nr = 11;
 	condition = DIA_Addon_BenchPirate_Anheuern_Condition;
 	information = DIA_Addon_BenchPirate_Anheuern_Info;
-	description = "Ты должен мне помочь.";
+	description = "You're supposed to help me.";
 };
 
 
@@ -88,9 +88,9 @@ func int DIA_Addon_BenchPirate_Anheuern_Condition()
 
 func void DIA_Addon_BenchPirate_Anheuern_Info()
 {
-	AI_Output(other,self,"DIA_Addon_BenchPirate_Anheuern_15_00");	//Ты должен мне помочь.
-	AI_Output(self,other,"DIA_Addon_BenchPirate_Anheuern_07_01");	//Приказ Грега?
-	AI_Output(other,self,"DIA_Addon_BenchPirate_Anheuern_15_08");	//Точно.
+	AI_Output(other,self,"DIA_Addon_BenchPirate_Anheuern_15_00");	//You're supposed to help me.
+	AI_Output(self,other,"DIA_Addon_BenchPirate_Anheuern_07_01");	//Orders from Greg?
+	AI_Output(other,self,"DIA_Addon_BenchPirate_Anheuern_15_08");	//You've got it.
 };
 
 
@@ -101,7 +101,7 @@ instance DIA_Addon_BenchPirate_ComeOn(C_Info)
 	condition = DIA_Addon_BenchPirate_ComeOn_Condition;
 	information = DIA_Addon_BenchPirate_ComeOn_Info;
 	permanent = TRUE;
-	description = "Нас ждет каньон.";
+	description = "The canyon awaits.";
 };
 
 
@@ -115,15 +115,15 @@ func int DIA_Addon_BenchPirate_ComeOn_Condition()
 
 func void DIA_Addon_BenchPirate_ComeOn_Info()
 {
-	AI_Output(other,self,"DIA_Addon_BenchPirate_ComeOn_15_01");	//Нас ждет каньон.
+	AI_Output(other,self,"DIA_Addon_BenchPirate_ComeOn_15_01");	//The canyon awaits.
 	if(C_GregsPiratesTooFar())
 	{
-		AI_Output(self,other,"DIA_Addon_BenchPirate_ComeOn_07_02");	//Именно туда я и возвращаюсь...
+		AI_Output(self,other,"DIA_Addon_BenchPirate_ComeOn_07_02");	//That's exactly where I'm headed back to...
 		AI_StopProcessInfos(self);
 	}
 	else
 	{
-		AI_Output(self,other,"DIA_Addon_BenchPirate_ComeOn_07_01");	//Есть, капитан!
+		AI_Output(self,other,"DIA_Addon_BenchPirate_ComeOn_07_01");	//Aye aye, Cap'n!
 		if(C_BodyStateContains(self,BS_SIT))
 		{
 			AI_Standup(self);
@@ -144,7 +144,7 @@ instance DIA_Addon_BenchPirate_GoHome(C_Info)
 	condition = DIA_Addon_BenchPirate_GoHome_Condition;
 	information = DIA_Addon_BenchPirate_GoHome_Info;
 	permanent = TRUE;
-	description = "Ты мне больше не нужен.";
+	description = "I no longer need you.";
 };
 
 
@@ -158,8 +158,8 @@ func int DIA_Addon_BenchPirate_GoHome_Condition()
 
 func void DIA_Addon_BenchPirate_GoHome_Info()
 {
-	AI_Output(other,self,"DIA_Addon_BenchPirate_GoHome_15_00");	//Ты мне больше не нужен.
-	AI_Output(self,other,"DIA_Addon_BenchPirate_GoHome_07_01");	//Возвращаюсь в лагерь, капитан!
+	AI_Output(other,self,"DIA_Addon_BenchPirate_GoHome_15_00");	//I no longer need you.
+	AI_Output(self,other,"DIA_Addon_BenchPirate_GoHome_07_01");	//I'm back in camp, Cap'n!
 	self.aivar[AIV_PARTYMEMBER] = FALSE;
 	Npc_ExchangeRoutine(self,"START");
 };
@@ -189,15 +189,15 @@ func int DIA_Addon_BenchPirate_TooFar_Condition()
 
 func void DIA_Addon_BenchPirate_TooFar_Info()
 {
-	AI_Output(self,other,"DIA_Addon_BenchPirate_TooFar_07_01");	//Мы слишком далеко от лагеря.
-	AI_Output(self,other,"DIA_Addon_BenchPirate_GoHome_07_02");	//Мне все это не нравится.
+	AI_Output(self,other,"DIA_Addon_BenchPirate_TooFar_07_01");	//We're too far away from the camp.
+	AI_Output(self,other,"DIA_Addon_BenchPirate_GoHome_07_02");	//I don't like this at all.
 	if(C_HowManyPiratesInParty() >= 2)
 	{
-		AI_Output(self,other,"DIA_Addon_Matt_TooFar_07_03");	//Мы с ребятами возвращаемся в лагерь!
+		AI_Output(self,other,"DIA_Addon_Matt_TooFar_07_03");	//I'm headed back to the camp!
 	}
 	else
 	{
-		AI_Output(self,other,"DIA_Addon_Matt_TooFar_07_02");	//Я возвращаюсь в лагерь!
+		AI_Output(self,other,"DIA_Addon_Matt_TooFar_07_02");	//The boys and I are headed back for camp!
 	};
 	B_Addon_PiratesGoHome();
 	AI_StopProcessInfos(self);

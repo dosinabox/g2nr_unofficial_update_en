@@ -1,11 +1,11 @@
 
-const string WORLDNAME_NEWWORLD = "Хоринис";
-const string WORLDNAME_ADDONWORLD = "Яркендар";
-const string WORLDNAME_OLDWORLD = "Долина Рудников";
-const string WORLDNAME_DRAGONISLAND = "Ирдорат";
-const string WORLDNAME_FREEMINE = "Свободная шахта";
-const string WORLDNAME_ORCGRAVEYARD = "Кладбище орков";
-const string WORLDNAME_ABANDONEDMINE = "Заброшенная шахта";
+const string WORLDNAME_NEWWORLD = "Khorinis";
+const string WORLDNAME_ADDONWORLD = "Jharkendar";
+const string WORLDNAME_OLDWORLD = "Valley of Mines";
+const string WORLDNAME_DRAGONISLAND = "Isle of Irdorath";
+const string WORLDNAME_FREEMINE = "Free mine";
+const string WORLDNAME_ORCGRAVEYARD = "Orc graveyard";
+const string WORLDNAME_ABANDONEDMINE = "Abandoned mine";
 
 instance MENU_SAVEGAME_LOAD(C_MENU_DEF)
 {
@@ -93,7 +93,7 @@ const int SAVEGAME_DX2 = 1000;
 
 instance MENUITEM_LOAD_HEADLINE(C_MENU_ITEM_DEF)
 {
-	text[0] = "ЗАГРУЗИТЬ ИГРУ";
+	text[0] = "Load Game";
 	type = MENU_ITEM_TEXT;
 	posx = SAVEGAME_X1;
 	posy = 500;
@@ -103,7 +103,7 @@ instance MENUITEM_LOAD_HEADLINE(C_MENU_ITEM_DEF)
 
 instance MENUITEM_SAVE_HEADLINE(C_MENU_ITEM_DEF)
 {
-	text[0] = "СОХРАНИТЬ ИГРУ";
+	text[0] = "Save Game";
 	type = MENU_ITEM_TEXT;
 	posx = SAVEGAME_X1;
 	posy = 500;
@@ -124,7 +124,7 @@ instance MENUITEM_LOADSAVE_THUMBPIC(C_MENU_ITEM_DEF)
 instance MENUITEM_LOADSAVE_LEVELNAME(C_MENU_ITEM_DEF)
 {
 	type = MENU_ITEM_TEXT;
-	text[0] = "Мир:";
+	text[0] = "World:";
 	posx = SAVEGAME_X2;
 	posy = 3960 - 95;
 	fontname = MENU_FONT_SMALL;
@@ -146,7 +146,7 @@ instance MENUITEM_LOADSAVE_LEVELNAME_VALUE(C_MENU_ITEM_DEF)
 instance MENUITEM_LOADSAVE_DATETIME(C_MENU_ITEM_DEF)
 {
 	type = MENU_ITEM_TEXT;
-	text[0] = "Сохранено:";
+	text[0] = "Saved:";
 	posx = SAVEGAME_X2;
 	posy = 2925;
 	fontname = MENU_FONT_SMALL;
@@ -168,7 +168,7 @@ instance MENUITEM_LOADSAVE_DATETIME_VALUE(C_MENU_ITEM_DEF)
 instance MENUITEM_LOADSAVE_GAMETIME(C_MENU_ITEM_DEF)
 {
 	type = MENU_ITEM_TEXT;
-	text[0] = "Время игры:";
+	text[0] = "Time:";
 	posx = SAVEGAME_X2;
 	posy = 6200 - 400;
 	fontname = MENU_FONT_SMALL;
@@ -242,7 +242,7 @@ instance MENUITEM_SAVE_SLOT1(C_MENU_ITEM_DEF)
 	backpic = MENU_INPUT_BACK_PIC;
 	type = MENU_ITEM_INPUT;
 	text[0] = MENU_TEXT_UNKNOWN;
-	text[1] = "Слот 1 - нажмите ENTER и введите имя";
+	text[1] = "Slot 1 - to use this slot, press RETURN and type name";
 	posx = SAVEGAME_X1;
 	posy = SAVEGAME_Y + (0 * SAVEGAME_DY);
 	dimx = SAVEGAME_DX1;
@@ -259,7 +259,7 @@ instance MENUITEM_SAVE_SLOT2(C_MENU_ITEM_DEF)
 	backpic = MENU_INPUT_BACK_PIC;
 	type = MENU_ITEM_INPUT;
 	text[0] = MENU_TEXT_UNKNOWN;
-	text[1] = "Слот 2 - нажмите ENTER и введите имя";
+	text[1] = "Slot 2 - to use this slot, press RETURN and type name";
 	posx = SAVEGAME_X1;
 	posy = SAVEGAME_Y + (1 * SAVEGAME_DY);
 	dimx = SAVEGAME_DX1;
@@ -276,7 +276,7 @@ instance MENUITEM_SAVE_SLOT3(C_MENU_ITEM_DEF)
 	backpic = MENU_INPUT_BACK_PIC;
 	type = MENU_ITEM_INPUT;
 	text[0] = MENU_TEXT_UNKNOWN;
-	text[1] = "Слот 3 - нажмите ENTER и введите имя";
+	text[1] = "Slot 3 - to use this slot, press RETURN and type name";
 	posx = SAVEGAME_X1;
 	posy = SAVEGAME_Y + (2 * SAVEGAME_DY);
 	dimx = SAVEGAME_DX1;
@@ -293,7 +293,7 @@ instance MENUITEM_SAVE_SLOT4(C_MENU_ITEM_DEF)
 	backpic = MENU_INPUT_BACK_PIC;
 	type = MENU_ITEM_INPUT;
 	text[0] = MENU_TEXT_UNKNOWN;
-	text[1] = "Слот 4 - нажмите ENTER и введите имя";
+	text[1] = "Slot 4 - to use this slot, press RETURN and type name";
 	posx = SAVEGAME_X1;
 	posy = SAVEGAME_Y + (3 * SAVEGAME_DY);
 	dimx = SAVEGAME_DX1;
@@ -310,7 +310,7 @@ instance MENUITEM_SAVE_SLOT5(C_MENU_ITEM_DEF)
 	backpic = MENU_INPUT_BACK_PIC;
 	type = MENU_ITEM_INPUT;
 	text[0] = MENU_TEXT_UNKNOWN;
-	text[1] = "Слот 5 - нажмите ENTER и введите имя";
+	text[1] = "Slot 5 - to use this slot, press RETURN and type name";
 	posx = SAVEGAME_X1;
 	posy = SAVEGAME_Y + (4 * SAVEGAME_DY);
 	dimx = SAVEGAME_DX1;
@@ -327,7 +327,7 @@ instance MENUITEM_SAVE_SLOT6(C_MENU_ITEM_DEF)
 	backpic = MENU_INPUT_BACK_PIC;
 	type = MENU_ITEM_INPUT;
 	text[0] = MENU_TEXT_UNKNOWN;
-	text[1] = "Слот 6 - нажмите ENTER и введите имя";
+	text[1] = "Slot 6 - to use this slot, press RETURN and type name";
 	posx = SAVEGAME_X1;
 	posy = SAVEGAME_Y + (5 * SAVEGAME_DY);
 	dimx = SAVEGAME_DX1;
@@ -344,7 +344,7 @@ instance MENUITEM_SAVE_SLOT7(C_MENU_ITEM_DEF)
 	backpic = MENU_INPUT_BACK_PIC;
 	type = MENU_ITEM_INPUT;
 	text[0] = MENU_TEXT_UNKNOWN;
-	text[1] = "Слот 7 - нажмите ENTER и введите имя";
+	text[1] = "Slot 7 - to use this slot, press RETURN and type name";
 	posx = SAVEGAME_X1;
 	posy = SAVEGAME_Y + (6 * SAVEGAME_DY);
 	dimx = SAVEGAME_DX1;
@@ -361,7 +361,7 @@ instance MENUITEM_SAVE_SLOT8(C_MENU_ITEM_DEF)
 	backpic = MENU_INPUT_BACK_PIC;
 	type = MENU_ITEM_INPUT;
 	text[0] = MENU_TEXT_UNKNOWN;
-	text[1] = "Слот 8 - нажмите ENTER и введите имя";
+	text[1] = "Slot 8 - to use this slot, press RETURN and type name";
 	posx = SAVEGAME_X1;
 	posy = SAVEGAME_Y + (7 * SAVEGAME_DY);
 	dimx = SAVEGAME_DX1;
@@ -377,7 +377,7 @@ instance MENUITEM_SAVE_SLOT9(C_MENU_ITEM_DEF)
 {
 	type = MENU_ITEM_INPUT;
 	text[0] = MENU_TEXT_UNKNOWN;
-	text[1] = "Слот 9 - нажмите ENTER и введите имя";
+	text[1] = "Slot 9 - to use this slot, press RETURN and type name";
 	posx = SAVEGAME_X1;
 	posy = SAVEGAME_Y + (8 * SAVEGAME_DY);
 	dimx = SAVEGAME_DX1;
@@ -394,7 +394,7 @@ instance MENUITEM_SAVE_SLOT10(C_MENU_ITEM_DEF)
 	backpic = MENU_INPUT_BACK_PIC;
 	type = MENU_ITEM_INPUT;
 	text[0] = MENU_TEXT_UNKNOWN;
-	text[1] = "Слот 10 - нажмите ENTER и введите имя";
+	text[1] = "Slot 10 - to use this slot, press RETURN and type name";
 	posx = SAVEGAME_X1;
 	posy = SAVEGAME_Y + (9 * SAVEGAME_DY);
 	dimx = SAVEGAME_DX1;
@@ -411,7 +411,7 @@ instance MENUITEM_SAVE_SLOT11(C_MENU_ITEM_DEF)
 	backpic = MENU_INPUT_BACK_PIC;
 	type = MENU_ITEM_INPUT;
 	text[0] = MENU_TEXT_UNKNOWN;
-	text[1] = "Слот 11 - нажмите ENTER и введите имя";
+	text[1] = "Slot 11 - to use this slot, press RETURN and type name";
 	posx = SAVEGAME_X1;
 	posy = SAVEGAME_Y + (10 * SAVEGAME_DY);
 	dimx = SAVEGAME_DX1;
@@ -428,7 +428,7 @@ instance MENUITEM_SAVE_SLOT12(C_MENU_ITEM_DEF)
 	backpic = MENU_INPUT_BACK_PIC;
 	type = MENU_ITEM_INPUT;
 	text[0] = MENU_TEXT_UNKNOWN;
-	text[1] = "Слот 12 - нажмите ENTER и введите имя";
+	text[1] = "Slot 12 - to use this slot, press RETURN and type name";
 	posx = SAVEGAME_X1;
 	posy = SAVEGAME_Y + (11 * SAVEGAME_DY);
 	dimx = SAVEGAME_DX1;
@@ -445,7 +445,7 @@ instance MENUITEM_SAVE_SLOT13(C_MENU_ITEM_DEF)
 	backpic = MENU_INPUT_BACK_PIC;
 	type = MENU_ITEM_INPUT;
 	text[0] = MENU_TEXT_UNKNOWN;
-	text[1] = "Слот 13 - нажмите ENTER и введите имя";
+	text[1] = "Slot 13 - to use this slot, press RETURN and type name";
 	posx = SAVEGAME_X1;
 	posy = SAVEGAME_Y + (12 * SAVEGAME_DY);
 	dimx = SAVEGAME_DX1;
@@ -462,7 +462,7 @@ instance MENUITEM_SAVE_SLOT14(C_MENU_ITEM_DEF)
 	backpic = MENU_INPUT_BACK_PIC;
 	type = MENU_ITEM_INPUT;
 	text[0] = MENU_TEXT_UNKNOWN;
-	text[1] = "Слот 14 - нажмите ENTER и введите имя";
+	text[1] = "Slot 14 - to use this slot, press RETURN and type name";
 	posx = SAVEGAME_X1;
 	posy = SAVEGAME_Y + (13 * SAVEGAME_DY);
 	dimx = SAVEGAME_DX1;
@@ -479,7 +479,7 @@ instance MENUITEM_SAVE_SLOT15(C_MENU_ITEM_DEF)
 	backpic = MENU_INPUT_BACK_PIC;
 	type = MENU_ITEM_INPUT;
 	text[0] = MENU_TEXT_UNKNOWN;
-	text[1] = "Слот 15 - нажмите ENTER и введите имя";
+	text[1] = "Slot 15 - to use this slot, press RETURN and type name";
 	posx = SAVEGAME_X1;
 	posy = SAVEGAME_Y + (14 * SAVEGAME_DY);
 	dimx = SAVEGAME_DX1;
@@ -496,7 +496,7 @@ instance MENUITEM_SAVE_SLOT16(C_MENU_ITEM_DEF)
 	backpic = MENU_INPUT_BACK_PIC;
 	type = MENU_ITEM_INPUT;
 	text[0] = MENU_TEXT_UNKNOWN;
-	text[1] = "Слот 16 - нажмите ENTER и введите имя";
+	text[1] = "Slot 16 - to use this slot, press RETURN and type name";
 	posx = SAVEGAME_X1;
 	posy = SAVEGAME_Y + (15 * SAVEGAME_DY);
 	dimx = SAVEGAME_DX1;
@@ -513,7 +513,7 @@ instance MENUITEM_SAVE_SLOT17(C_MENU_ITEM_DEF)
 	backpic = MENU_INPUT_BACK_PIC;
 	type = MENU_ITEM_INPUT;
 	text[0] = MENU_TEXT_UNKNOWN;
-	text[1] = "Слот 17 - нажмите ENTER и введите имя";
+	text[1] = "Slot 17 - to use this slot, press RETURN and type name";
 	posx = SAVEGAME_X1;
 	posy = SAVEGAME_Y + (16 * SAVEGAME_DY);
 	dimx = SAVEGAME_DX1;
@@ -530,7 +530,7 @@ instance MENUITEM_SAVE_SLOT18(C_MENU_ITEM_DEF)
 	backpic = MENU_INPUT_BACK_PIC;
 	type = MENU_ITEM_INPUT;
 	text[0] = MENU_TEXT_UNKNOWN;
-	text[1] = "Слот 18 - нажмите ENTER и введите имя";
+	text[1] = "Slot 18 - to use this slot, press RETURN and type name";
 	posx = SAVEGAME_X1;
 	posy = SAVEGAME_Y + (17 * SAVEGAME_DY);
 	dimx = SAVEGAME_DX1;
@@ -547,7 +547,7 @@ instance MENUITEM_SAVE_SLOT19(C_MENU_ITEM_DEF)
 	backpic = MENU_INPUT_BACK_PIC;
 	type = MENU_ITEM_INPUT;
 	text[0] = MENU_TEXT_UNKNOWN;
-	text[1] = "Слот 19 - нажмите ENTER и введите имя";
+	text[1] = "Slot 19 - to use this slot, press RETURN and type name";
 	posx = SAVEGAME_X1;
 	posy = SAVEGAME_Y + (18 * SAVEGAME_DY);
 	dimx = SAVEGAME_DX1;
@@ -564,7 +564,7 @@ instance MENUITEM_SAVE_SLOT20(C_MENU_ITEM_DEF)
 	backpic = MENU_INPUT_BACK_PIC;
 	type = MENU_ITEM_INPUT;
 	text[0] = MENU_TEXT_UNKNOWN;
-	text[1] = "Слот 20 - нажмите ENTER и введите имя";
+	text[1] = "Slot 20 - to use this slot, press RETURN and type name";
 	posx = SAVEGAME_X1;
 	posy = SAVEGAME_Y + (19 * SAVEGAME_DY);
 	dimx = SAVEGAME_DX1;
@@ -579,7 +579,7 @@ instance MENUITEM_SAVE_SLOT20(C_MENU_ITEM_DEF)
 instance MENUITEM_LOAD_SLOT1(C_MENU_ITEM_DEF)
 {
 	text[0] = MENU_TEXT_UNKNOWN;
-	text[1] = "Слот 1 - нажмите ENTER, чтобы загрузить это сохранение";
+	text[1] = "Slot 1 - RETURN to load the game.";
 	posx = SAVEGAME_X1;
 	posy = SAVEGAME_Y + (0 * SAVEGAME_DY);
 	dimx = SAVEGAME_DX1;
@@ -592,7 +592,7 @@ instance MENUITEM_LOAD_SLOT1(C_MENU_ITEM_DEF)
 instance MENUITEM_LOAD_SLOT2(C_MENU_ITEM_DEF)
 {
 	text[0] = MENU_TEXT_UNKNOWN;
-	text[1] = "Слот 2 - нажмите ENTER, чтобы загрузить это сохранение";
+	text[1] = "Slot 2 - RETURN to load the game.";
 	posx = SAVEGAME_X1;
 	posy = SAVEGAME_Y + (1 * SAVEGAME_DY);
 	dimx = SAVEGAME_DX1;
@@ -605,7 +605,7 @@ instance MENUITEM_LOAD_SLOT2(C_MENU_ITEM_DEF)
 instance MENUITEM_LOAD_SLOT3(C_MENU_ITEM_DEF)
 {
 	text[0] = MENU_TEXT_UNKNOWN;
-	text[1] = "Слот 3 - нажмите ENTER, чтобы загрузить это сохранение";
+	text[1] = "Slot 3 - RETURN to load the game.";
 	posx = SAVEGAME_X1;
 	posy = SAVEGAME_Y + (2 * SAVEGAME_DY);
 	dimx = SAVEGAME_DX1;
@@ -618,7 +618,7 @@ instance MENUITEM_LOAD_SLOT3(C_MENU_ITEM_DEF)
 instance MENUITEM_LOAD_SLOT4(C_MENU_ITEM_DEF)
 {
 	text[0] = MENU_TEXT_UNKNOWN;
-	text[1] = "Слот 4 - нажмите ENTER, чтобы загрузить это сохранение";
+	text[1] = "Slot 4 - RETURN to load the game.";
 	posx = SAVEGAME_X1;
 	posy = SAVEGAME_Y + (3 * SAVEGAME_DY);
 	dimx = SAVEGAME_DX1;
@@ -631,7 +631,7 @@ instance MENUITEM_LOAD_SLOT4(C_MENU_ITEM_DEF)
 instance MENUITEM_LOAD_SLOT5(C_MENU_ITEM_DEF)
 {
 	text[0] = MENU_TEXT_UNKNOWN;
-	text[1] = "Слот 5 - нажмите ENTER, чтобы загрузить это сохранение";
+	text[1] = "Slot 5 - RETURN to load the game.";
 	posx = SAVEGAME_X1;
 	posy = SAVEGAME_Y + (4 * SAVEGAME_DY);
 	dimx = SAVEGAME_DX1;
@@ -644,7 +644,7 @@ instance MENUITEM_LOAD_SLOT5(C_MENU_ITEM_DEF)
 instance MENUITEM_LOAD_SLOT6(C_MENU_ITEM_DEF)
 {
 	text[0] = MENU_TEXT_UNKNOWN;
-	text[1] = "Слот 6 - нажмите ENTER, чтобы загрузить это сохранение";
+	text[1] = "Slot 6 - RETURN to load the game.";
 	posx = SAVEGAME_X1;
 	posy = SAVEGAME_Y + (5 * SAVEGAME_DY);
 	dimx = SAVEGAME_DX1;
@@ -657,7 +657,7 @@ instance MENUITEM_LOAD_SLOT6(C_MENU_ITEM_DEF)
 instance MENUITEM_LOAD_SLOT7(C_MENU_ITEM_DEF)
 {
 	text[0] = MENU_TEXT_UNKNOWN;
-	text[1] = "Слот 7 - нажмите ENTER, чтобы загрузить это сохранение";
+	text[1] = "Slot 7 - RETURN to load the game.";
 	posx = SAVEGAME_X1;
 	posy = SAVEGAME_Y + (6 * SAVEGAME_DY);
 	dimx = SAVEGAME_DX1;
@@ -670,7 +670,7 @@ instance MENUITEM_LOAD_SLOT7(C_MENU_ITEM_DEF)
 instance MENUITEM_LOAD_SLOT8(C_MENU_ITEM_DEF)
 {
 	text[0] = MENU_TEXT_UNKNOWN;
-	text[1] = "Слот 8 - нажмите ENTER, чтобы загрузить это сохранение";
+	text[1] = "Slot 8 - RETURN to load the game.";
 	posx = SAVEGAME_X1;
 	posy = SAVEGAME_Y + (7 * SAVEGAME_DY);
 	dimx = SAVEGAME_DX1;
@@ -683,7 +683,7 @@ instance MENUITEM_LOAD_SLOT8(C_MENU_ITEM_DEF)
 instance MENUITEM_LOAD_SLOT9(C_MENU_ITEM_DEF)
 {
 	text[0] = MENU_TEXT_UNKNOWN;
-	text[1] = "Слот 9 - нажмите ENTER, чтобы загрузить это сохранение";
+	text[1] = "Slot 9 - RETURN to load the game.";
 	posx = SAVEGAME_X1;
 	posy = SAVEGAME_Y + (8 * SAVEGAME_DY);
 	dimx = SAVEGAME_DX1;
@@ -696,7 +696,7 @@ instance MENUITEM_LOAD_SLOT9(C_MENU_ITEM_DEF)
 instance MENUITEM_LOAD_SLOT10(C_MENU_ITEM_DEF)
 {
 	text[0] = MENU_TEXT_UNKNOWN;
-	text[1] = "Слот 10 - нажмите ENTER, чтобы загрузить это сохранение";
+	text[1] = "Slot 10 - RETURN to load the game.";
 	posx = SAVEGAME_X1;
 	posy = SAVEGAME_Y + (9 * SAVEGAME_DY);
 	dimx = SAVEGAME_DX1;
@@ -709,7 +709,7 @@ instance MENUITEM_LOAD_SLOT10(C_MENU_ITEM_DEF)
 instance MENUITEM_LOAD_SLOT11(C_MENU_ITEM_DEF)
 {
 	text[0] = MENU_TEXT_UNKNOWN;
-	text[1] = "Слот 11 - нажмите ENTER, чтобы загрузить это сохранение";
+	text[1] = "Slot 11 - RETURN to load the game.";
 	posx = SAVEGAME_X1;
 	posy = SAVEGAME_Y + (10 * SAVEGAME_DY);
 	dimx = SAVEGAME_DX1;
@@ -722,7 +722,7 @@ instance MENUITEM_LOAD_SLOT11(C_MENU_ITEM_DEF)
 instance MENUITEM_LOAD_SLOT12(C_MENU_ITEM_DEF)
 {
 	text[0] = MENU_TEXT_UNKNOWN;
-	text[1] = "Слот 12 - нажмите ENTER, чтобы загрузить это сохранение";
+	text[1] = "Slot 12 - RETURN to load the game.";
 	posx = SAVEGAME_X1;
 	posy = SAVEGAME_Y + (11 * SAVEGAME_DY);
 	dimx = SAVEGAME_DX1;
@@ -735,7 +735,7 @@ instance MENUITEM_LOAD_SLOT12(C_MENU_ITEM_DEF)
 instance MENUITEM_LOAD_SLOT13(C_MENU_ITEM_DEF)
 {
 	text[0] = MENU_TEXT_UNKNOWN;
-	text[1] = "Слот 13 - нажмите ENTER, чтобы загрузить это сохранение";
+	text[1] = "Slot 13 - RETURN to load the game.";
 	posx = SAVEGAME_X1;
 	posy = SAVEGAME_Y + (12 * SAVEGAME_DY);
 	dimx = SAVEGAME_DX1;
@@ -748,7 +748,7 @@ instance MENUITEM_LOAD_SLOT13(C_MENU_ITEM_DEF)
 instance MENUITEM_LOAD_SLOT14(C_MENU_ITEM_DEF)
 {
 	text[0] = MENU_TEXT_UNKNOWN;
-	text[1] = "Слот 14 - нажмите ENTER, чтобы загрузить это сохранение";
+	text[1] = "Slot 14 - RETURN to load the game.";
 	posx = SAVEGAME_X1;
 	posy = SAVEGAME_Y + (13 * SAVEGAME_DY);
 	dimx = SAVEGAME_DX1;
@@ -761,7 +761,7 @@ instance MENUITEM_LOAD_SLOT14(C_MENU_ITEM_DEF)
 instance MENUITEM_LOAD_SLOT15(C_MENU_ITEM_DEF)
 {
 	text[0] = MENU_TEXT_UNKNOWN;
-	text[1] = "Слот 15 - нажмите ENTER, чтобы загрузить это сохранение";
+	text[1] = "Slot 15 - RETURN to load the game.";
 	posx = SAVEGAME_X1;
 	posy = SAVEGAME_Y + (14 * SAVEGAME_DY);
 	dimx = SAVEGAME_DX1;
@@ -774,7 +774,7 @@ instance MENUITEM_LOAD_SLOT15(C_MENU_ITEM_DEF)
 instance MENUITEM_LOAD_SLOT16(C_MENU_ITEM_DEF)
 {
 	text[0] = MENU_TEXT_UNKNOWN;
-	text[1] = "Слот 16 - нажмите ENTER, чтобы загрузить это сохранение";
+	text[1] = "Slot 16 - RETURN to load the game.";
 	posx = SAVEGAME_X1;
 	posy = SAVEGAME_Y + (15 * SAVEGAME_DY);
 	dimx = SAVEGAME_DX1;
@@ -787,7 +787,7 @@ instance MENUITEM_LOAD_SLOT16(C_MENU_ITEM_DEF)
 instance MENUITEM_LOAD_SLOT17(C_MENU_ITEM_DEF)
 {
 	text[0] = MENU_TEXT_UNKNOWN;
-	text[1] = "Слот 17 - нажмите ENTER, чтобы загрузить это сохранение";
+	text[1] = "Slot 17 - RETURN to load the game.";
 	posx = SAVEGAME_X1;
 	posy = SAVEGAME_Y + (16 * SAVEGAME_DY);
 	dimx = SAVEGAME_DX1;
@@ -800,7 +800,7 @@ instance MENUITEM_LOAD_SLOT17(C_MENU_ITEM_DEF)
 instance MENUITEM_LOAD_SLOT18(C_MENU_ITEM_DEF)
 {
 	text[0] = MENU_TEXT_UNKNOWN;
-	text[1] = "Слот 18 - нажмите ENTER, чтобы загрузить это сохранение";
+	text[1] = "Slot 18 - RETURN to load the game.";
 	posx = SAVEGAME_X1;
 	posy = SAVEGAME_Y + (17 * SAVEGAME_DY);
 	dimx = SAVEGAME_DX1;
@@ -813,7 +813,7 @@ instance MENUITEM_LOAD_SLOT18(C_MENU_ITEM_DEF)
 instance MENUITEM_LOAD_SLOT19(C_MENU_ITEM_DEF)
 {
 	text[0] = MENU_TEXT_UNKNOWN;
-	text[1] = "Слот 19 - нажмите ENTER, чтобы загрузить это сохранение";
+	text[1] = "Slot 19 - RETURN to load the game.";
 	posx = SAVEGAME_X1;
 	posy = SAVEGAME_Y + (18 * SAVEGAME_DY);
 	dimx = SAVEGAME_DX1;
@@ -826,7 +826,7 @@ instance MENUITEM_LOAD_SLOT19(C_MENU_ITEM_DEF)
 instance MENUITEM_LOAD_SLOT20(C_MENU_ITEM_DEF)
 {
 	text[0] = MENU_TEXT_UNKNOWN;
-	text[1] = "Слот 20 - нажмите ENTER, чтобы загрузить это сохранение";
+	text[1] = "Slot 20 - RETURN to load the game.";
 	posx = SAVEGAME_X1;
 	posy = SAVEGAME_Y + (19 * SAVEGAME_DY);
 	dimx = SAVEGAME_DX1;
@@ -838,8 +838,8 @@ instance MENUITEM_LOAD_SLOT20(C_MENU_ITEM_DEF)
 
 instance MENUITEM_LOAD_SLOT0(C_MENU_ITEM_DEF)
 {
-	text[0] = "    - Быстрое сохранение -    ";
-	text[1] = "Нажмите ENTER, чтобы загрузить это сохранение";
+	text[0] = "    - Quick Save -    ";
+	text[1] = "press RETURN to load the selected savegame";
 	posx = SAVEGAME_X1;
 	posy = SAVEGAME_Y + (20 * SAVEGAME_DY);
 	dimx = SAVEGAME_DX1;

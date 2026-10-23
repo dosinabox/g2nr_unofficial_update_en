@@ -30,11 +30,11 @@ func int DIA_Engor_HALLO_Condition()
 
 func void DIA_Engor_HALLO_Info()
 {
-	AI_Output(self,other,"DIA_Engor_HALLO_13_00");	//Ах, ты тот парень, которому удалось пройти через Проход?
-	AI_Output(other,self,"DIA_Engor_HALLO_15_01");	//Да.
-	AI_Output(self,other,"DIA_Engor_HALLO_13_02");	//Отлично. Я Энгор - я обеспечиваю эту экспедицию.
-	AI_Output(self,other,"DIA_Engor_HALLO_13_03");	//Только не думай, что можешь получить от меня что-нибудь бесплатно!
-	AI_Output(self,other,"DIA_Engor_HALLO_13_04");	//Но если в твоих карманах позванивает золото, мы всегда договоримся.
+	AI_Output(self,other,"DIA_Engor_HALLO_13_00");	//Ah, so you're the guy who made it across the pass.
+	AI_Output(other,self,"DIA_Engor_HALLO_15_01");	//Yes.
+	AI_Output(self,other,"DIA_Engor_HALLO_13_02");	//Great. I'm Engor - I manage this expedition.
+	AI_Output(self,other,"DIA_Engor_HALLO_13_03");	//Just don't get the idea that I give anything away for free!
+	AI_Output(self,other,"DIA_Engor_HALLO_13_04");	//But if there's gold in your pockets, I'm always willing to cut a little deal.
 	B_EngorTradeLog();
 };
 
@@ -61,7 +61,7 @@ func int DIA_Engor_HANDELN_Condition()
 
 func void DIA_Engor_HANDELN_Info()
 {
-	AI_Output(other,self,"DIA_Engor_HANDELN_15_00");	//Покажи мне свои товары.
+	AI_Output(other,self,"DIA_Engor_HANDELN_15_00");	//Show me your wares.
 	B_GiveTradeInv(self);
 	B_RefreshTraderAmmo(self,50);
 	Trade_IsActive = TRUE;
@@ -74,7 +74,7 @@ instance DIA_Engor_ABOUTPARLAF(C_Info)
 	nr = 2;
 	condition = DIA_Engor_ABOUTPARLAF_Condition;
 	information = DIA_Engor_ABOUTPARLAF_Info;
-	description = "Ты распределяешь пайки, как я слышал?";
+	description = "You're the one who deals out the rations, or so I've heard.";
 };
 
 
@@ -88,9 +88,9 @@ func int DIA_Engor_ABOUTPARLAF_Condition()
 
 func void DIA_Engor_ABOUTPARLAF_Info()
 {
-	AI_Output(other,self,"DIA_Engor_ABOUTPARLAF_15_00");	//Ты распределяешь пайки, как я слышал?
-	AI_Output(self,other,"DIA_Engor_ABOUTPARLAF_13_01");	//Это так. А что? Мне теперь и тебя кормить придется?
-	AI_Output(self,other,"DIA_Engor_ABOUTPARLAF_13_02");	//Если тебе что-то нужно, тебе придется платить за это - как и всем остальным.
+	AI_Output(other,self,"DIA_Engor_ABOUTPARLAF_15_00");	//You're the one who deals out the rations, or so I've heard.
+	AI_Output(self,other,"DIA_Engor_ABOUTPARLAF_13_01");	//That's right. Why? Should I feed you now, too?
+	AI_Output(self,other,"DIA_Engor_ABOUTPARLAF_13_02");	//If there's anything you want, you'll pay for it - just like everyone else.
 };
 
 
@@ -100,7 +100,7 @@ instance DIA_Engor_Ruestung(C_Info)
 	nr = 2;
 	condition = DIA_Engor_Ruestung_Condition;
 	information = DIA_Engor_Ruestung_Info;
-	description = "У тебя есть что-нибудь интересное для меня?";
+	description = "Have you got anything interesting for me?";
 };
 
 
@@ -114,15 +114,15 @@ func int DIA_Engor_Ruestung_Condition()
 
 func void DIA_Engor_Ruestung_Info()
 {
-	AI_Output(other,self,"DIA_Engor_Ruestung_15_00");	//У тебя есть что-нибудь интересное для меня?
+	AI_Output(other,self,"DIA_Engor_Ruestung_15_00");	//Have you got anything interesting for me?
 	if(DIA_MIL_ARMOR_M_perm == FALSE)
 	{
-		AI_Output(self,other,"DIA_Engor_Ruestung_13_01");	//Я могу продать тебе хорошие доспехи - тяжелые доспехи ополчения. Если, конечно, тебе это интересно.
-		AI_Output(self,other,"DIA_Engor_Ruestung_13_02");	//Они недешевы, конечно же. Но если у тебя есть золото, ты получишь их.
+		AI_Output(self,other,"DIA_Engor_Ruestung_13_01");	//I can get you better armor - heavy militia armor, if you're interested.
+		AI_Output(self,other,"DIA_Engor_Ruestung_13_02");	//It's not cheap, of course. So go get the gold, and I'll give you the armor.
 	}
 	else
 	{
-		AI_Output(self,other,"DIA_Engor_RSkaufen_13_02");	//Сначала принеси золото.
+		AI_Output(self,other,"DIA_Engor_RSkaufen_13_02");	//Go get the gold first.
 	};
 };
 
@@ -148,16 +148,16 @@ func int DIA_Engor_RSkaufen_Condition()
 
 func void DIA_Engor_RSkaufen_Info()
 {
-	AI_Output(other,self,"DIA_Engor_RSkaufen_15_00");	//Дай мне доспехи.
+	AI_Output(other,self,"DIA_Engor_RSkaufen_15_00");	//Give me the armor.
 	if(B_GiveInvItems(other,self,ItMi_Gold,VALUE_ITAR_MIL_M))
 	{
-		AI_Output(self,other,"DIA_Engor_RSkaufen_13_01");	//Вот, держи, они надежно защитят тебя - это чертовски хорошие доспехи.
+		AI_Output(self,other,"DIA_Engor_RSkaufen_13_01");	//Here you are, it'll protect you well - it's a damn good piece of work.
 		B_GiveArmor(ITAR_MIL_M);
 		DIA_MIL_ARMOR_M_perm = TRUE;
 	}
 	else
 	{
-		AI_Output(self,other,"DIA_Engor_RSkaufen_13_02");	//Сначала принеси золото.
+		AI_Output(self,other,"DIA_Engor_RSkaufen_13_02");	//Go get the gold first.
 	};
 };
 
@@ -168,7 +168,7 @@ instance DIA_Engor_HELP(C_Info)
 	nr = 3;
 	condition = DIA_Engor_HELP_Condition;
 	information = DIA_Engor_HELP_Info;
-	description = "Может, я смогу помочь тебе в твоей работе?";
+	description = "Maybe I can help you with your work.";
 };
 
 
@@ -182,31 +182,31 @@ func int DIA_Engor_HELP_Condition()
 
 func void DIA_Engor_HELP_Info()
 {
-	AI_Output(other,self,"DIA_Engor_HELP_15_00");	//Может, я смогу помочь тебе в твоей работе?
-	AI_Output(self,other,"DIA_Engor_HELP_13_01");	//Хмм... Конечно, почему нет? Мне не помешала бы помощь.
+	AI_Output(other,self,"DIA_Engor_HELP_15_00");	//Maybe I can help you with your work.
+	AI_Output(self,other,"DIA_Engor_HELP_13_01");	//Hmm ... Sure, why not? I could use some help.
 	DIA_Common_SoWhatNeedsToBeDone();
-	AI_Output(self,other,"DIA_Engor_HELP_13_03");	//Наши запасы продовольствия на исходе. Хуже всего, что у нас почти не осталось мяса.
-	AI_Output(self,other,"DIA_Engor_HELP_13_04");	//Так что если сможешь раздобыть мясо, сырое или приготовленное, окорока или колбасу, я был бы очень благодарен. Ну как? Ты поможешь нам?
+	AI_Output(self,other,"DIA_Engor_HELP_13_03");	//Our food supplies are low. Above all, we're almost out of meat.
+	AI_Output(self,other,"DIA_Engor_HELP_13_04");	//So if you could get us some meat, raw or cooked, ham or sausages, that would be much appreciated. How about it, will you help us?
 	Info_ClearChoices(DIA_Engor_HELP);
-	Info_AddChoice(DIA_Engor_HELP,"У меня нет времени на это.",DIA_Engor_HELP_NO);
-	Info_AddChoice(DIA_Engor_HELP,"Не волнуйся, я принесу тебе мясо.",DIA_Engor_HELP_YES);
+	Info_AddChoice(DIA_Engor_HELP,"I've got no time for that.",DIA_Engor_HELP_NO);
+	Info_AddChoice(DIA_Engor_HELP,"Don't worry, I'll get you some meat.",DIA_Engor_HELP_YES);
 };
 
 func void DIA_Engor_HELP_NO()
 {
-	AI_Output(other,self,"DIA_Engor_HELP_NO_15_00");	//У меня нет времени на это.
-	AI_Output(self,other,"DIA_Engor_HELP_NO_13_01");	//Тогда зачем ты тратишь мое время попусту?
+	AI_Output(other,self,"DIA_Engor_HELP_NO_15_00");	//I don't have time for that.
+	AI_Output(self,other,"DIA_Engor_HELP_NO_13_01");	//So what are you wasting mine for?
 	MIS_Engor_BringMeat = LOG_OBSOLETE;
 	AI_StopProcessInfos(self);
 };
 
 func void DIA_Engor_HELP_YES()
 {
-	AI_Output(other,self,"DIA_Engor_HELP_YES_15_00");	//Не волнуйся, я принесу тебе мясо.
-	AI_Output(self,other,"DIA_Engor_HELP_YES_13_01");	//Две дюжины кусков хватило бы, чтобы накормить все эти голодные рты. Возвращайся, когда у тебя будет это мясо. А мне нужно работать.
+	AI_Output(other,self,"DIA_Engor_HELP_YES_15_00");	//Don't worry, I'll get you some meat.
+	AI_Output(self,other,"DIA_Engor_HELP_YES_13_01");	//About two dozen chunks of meat would help me feed quite a few hungry mouths. Come back when you have the meat. I need to get back to my work now.
 	Log_CreateTopic(TOPIC_BringMeat,LOG_MISSION);
 	Log_SetTopicStatus(TOPIC_BringMeat,LOG_RUNNING);
-	B_LogEntry(TOPIC_BringMeat,"Энгору нужно две дюжины кусков мяса, чтобы накормить людей в замке.");
+	B_LogEntry(TOPIC_BringMeat,"Engor needs two dozen chunks of meat to supply the men with.");
 	Log_AddEntry(TOPIC_BringMeat,"Неважно, что это будет - колбаса, окорок, сырое или жареное мясо. Что угодно, лишь бы это можно было жевать.");
 	MIS_Engor_BringMeat = LOG_RUNNING;
 	AI_StopProcessInfos(self);
@@ -220,7 +220,7 @@ instance DIA_Engor_BRINGMEAT(C_Info)
 	condition = DIA_Engor_BRINGMEAT_Condition;
 	information = DIA_Engor_BRINGMEAT_Info;
 	permanent = TRUE;
-	description = "Вот, я принес тебе кое-что. (дать мясо)";
+	description = "Here, I bought you something (give meat).";
 };
 
 
@@ -277,7 +277,7 @@ func void DIA_Engor_BRINGMEAT_Info()
 	var int SausageCounter;
 	var int SchafswurstCounter;
 	info_ypos = 35;
-	AI_Output(other,self,"DIA_Engor_BRINGMEAT_15_00");	//Вот, я принес тебе кое-что.
+	AI_Output(other,self,"DIA_Engor_BRINGMEAT_15_00");	//Here, I bought you something.
 	if(Npc_HasItems(other,ItFoMuttonRaw) && (Engor_Meat_Counter < Engor_Meat_Amount))
 	{
 		Npc_GetInvItem(other,ItFoMuttonRaw);
@@ -387,15 +387,15 @@ func void DIA_Engor_BRINGMEAT_Info()
 	};
 	if(Engor_Meat_Counter < Engor_Meat_Amount)
 	{
-		AI_Output(self,other,"DIA_Engor_BRINGMEAT_13_01");	//Для начала и это неплохо, но мне нужно больше.
+		AI_Output(self,other,"DIA_Engor_BRINGMEAT_13_01");	//That's not bad for starters, but I need more.
 		GesamtFleisch = IntToString(Engor_Meat_Counter);
 		GesamtFleisch = ConcatStrings("Всего отдано мяса: ",GesamtFleisch);
 		AI_PrintScreen(GesamtFleisch,-1,info_ypos,FONT_ScreenSmall,3);
 	}
 	else
 	{
-		AI_Output(self,other,"DIA_Engor_BRINGMEAT_13_02");	//Отлично, ты принес достаточно мяса. Этого хватит на некоторое время.
-		AI_Output(self,other,"DIA_Engor_BRINGMEAT_13_03");	//Но даже не надейся, что я теперь буду давать тебе что-нибудь бесплатно!
+		AI_Output(self,other,"DIA_Engor_BRINGMEAT_13_02");	//Great, you brought enough meat. That'll do for a while.
+		AI_Output(self,other,"DIA_Engor_BRINGMEAT_13_03");	//But don't get the idea that I'll give you anything for free now!
 		MIS_Engor_BringMeat = LOG_SUCCESS;
 		B_GivePlayerXP(XP_BringMeat);
 		Log_AddEntry(TOPIC_BringMeat,"Энгор получил свое мясо. Он разделит его между защитниками замка.");
@@ -409,7 +409,7 @@ instance DIA_Engor_Business(C_Info)
 	nr = 1;
 	condition = DIA_Engor_Business_Condition;
 	information = DIA_Engor_Business_Info;
-	description = "Как бизнес?";
+	description = "How's business?";
 };
 
 
@@ -423,15 +423,15 @@ func int DIA_Engor_Business_Condition()
 
 func void DIA_Engor_Business_Info()
 {
-	AI_Output(other,self,"DIA_Engor_Business_15_00");	//Как бизнес?
+	AI_Output(other,self,"DIA_Engor_Business_15_00");	//How's business?
 	if((other.guild == GIL_MIL) || (other.guild == GIL_PAL) || (other.guild == GIL_KDF))
 	{
-		AI_Output(self,other,"DIA_Engor_Business_13_01");	//Неважно. Я надеюсь, что хотя бы у этих охотников на драконов есть какое-нибудь золото.
+		AI_Output(self,other,"DIA_Engor_Business_13_01");	//So-so. I hope that the dragon hunters are as full of gold as they are of hot air.
 	}
 	else
 	{
-		AI_Output(self,other,"DIA_Engor_Business_13_02");	//Паршиво! Паладины ничего не покупают.
+		AI_Output(self,other,"DIA_Engor_Business_13_02");	//Lousy! The paladins just aren't buying a thing.
 	};
-	AI_Output(self,other,"DIA_Engor_Business_13_03");	//А как насчет тебя? Ты хочешь что-нибудь купить?
+	AI_Output(self,other,"DIA_Engor_Business_13_03");	//How about you, is there anything else you need?
 };
 

@@ -27,8 +27,8 @@ instance MENU_OPT_VIDEO(C_MENU_DEF)
 instance MENUITEM_VID_DEVICE(C_MENU_ITEM_DEF)
 {
 	backpic = MENU_ITEM_BACK_PIC;
-	text[0] = "Видеокарта";
-	text[1] = "Не поддерживаются видеокарты некоторых ноутбуков!";
+	text[0] = "Graphic card";
+	text[1] = "You need to restart to make changes take effect.";
 	posx = 1000;
 	posy = MENU_START_Y;
 	dimx = 3000;
@@ -57,8 +57,8 @@ instance MENUITEM_VID_DEVICE_CHOICE(C_MENU_ITEM_DEF)
 instance MENUITEM_VID_RESOLUTION(C_MENU_ITEM_DEF)
 {
 	backpic = MENU_ITEM_BACK_PIC;
-	text[0] = "Разрешение";
-	text[1] = "Выберите разрешение и нажмите Enter";
+	text[0] = "Resolution";
+	text[1] = "Select desired resolution and PRESS RETURN.";
 	posx = 1000;
 	posy = MENU_START_Y + MENU_STEP_Y ;
 	dimx = 2700;
@@ -87,8 +87,8 @@ instance MENUITEM_VID_RESOLUTION_CHOICE(C_MENU_ITEM_DEF)
 instance MENUITEM_GRA_TEXQUAL(C_MENU_ITEM_DEF)
 {
 	backpic = MENU_ITEM_BACK_PIC;
-	text[0] = "Качество текстур";
-	text[1] = "Уровень детализации текстур";
+	text[0] = "Texture detail";
+	text[1] = "Select texture level of detail";
 	posx = 1000;
 	posy = MENU_START_Y + (MENU_STEP_Y * 2);
 	dimx = 4000;
@@ -116,8 +116,8 @@ instance MENUITEM_GRA_TEXQUAL_SLIDER(C_MENU_ITEM_DEF)
 instance MENUITEM_GRA_MODEL_DETAIL(C_MENU_ITEM_DEF)
 {
 	backpic = MENU_ITEM_BACK_PIC;
-	text[0] = "Качество моделей";
-	text[1] = "Уровень детализации моделей";
+	text[0] = "Model detail";
+	text[1] = "Select model level of detail";
 	posx = 1000;
 	posy = MENU_START_Y + (MENU_STEP_Y * 3);
 	dimx = 4000;
@@ -145,8 +145,8 @@ instance MENUITEM_GRA_MODEL_DETAIL_SLIDER(C_MENU_ITEM_DEF)
 instance MENUITEM_GRA_SIGHT(C_MENU_ITEM_DEF)
 {
 	backpic = MENU_ITEM_BACK_PIC;
-	text[0] = "Дистанция обзора";
-	text[1] = "Дистанция общей прорисовки";
+	text[0] = "Draw distance";
+	text[1] = "Overall draw distance";
 	posx = 1000;
 	posy = MENU_START_Y + (MENU_STEP_Y * 4);
 	dimx = 4000;
@@ -174,8 +174,8 @@ instance MENUITEM_GRA_SIGHT_CHOICE(C_MENU_ITEM_DEF)
 instance MENUITEM_VOB_SIGHT(C_MENU_ITEM_DEF)
 {
 	backpic = MENU_ITEM_BACK_PIC;
-	text[0] = "Дистанция объектов";
-	text[1] = "Дистанция прорисовки объектов";
+	text[0] = "Object distance";
+	text[1] = "Object draw distance";
 	posx = 1000;
 	posy = MENU_START_Y + (MENU_STEP_Y * 5);
 	dimx = 4200;
@@ -203,8 +203,8 @@ instance MENUITEM_VOB_SIGHT_CHOICE(C_MENU_ITEM_DEF)
 instance MENUITEM_VID_BRIGHTNESS(C_MENU_ITEM_DEF)
 {
 	backpic = MENU_ITEM_BACK_PIC;
-	text[0] = "Яркость";
-	text[1] = "Параметр изменяется только в полноэкранном режиме";
+	text[0] = "Brightness";
+	text[1] = "Works only in fullscreen mode";
 	posx = 1000;
 	posy = MENU_START_Y + (MENU_STEP_Y * 6);
 	dimx = 2700;
@@ -231,8 +231,8 @@ instance MENUITEM_VID_BRIGHTNESS_SLIDER(C_MENU_ITEM_DEF)
 instance MENUITEM_VID_CONTRAST(C_MENU_ITEM_DEF)
 {
 	backpic = MENU_ITEM_BACK_PIC;
-	text[0] = "Контраст";
-	text[1] = "Параметр изменяется только в полноэкранном режиме";
+	text[0] = "Contrast";
+	text[1] = "Works only in fullscreen mode";
 	posx = 1000;
 	posy = MENU_START_Y + (MENU_STEP_Y * 7);
 	dimx = 2700;
@@ -259,8 +259,8 @@ instance MENUITEM_VID_CONTRAST_SLIDER(C_MENU_ITEM_DEF)
 instance MENUITEM_VID_GAMMA(C_MENU_ITEM_DEF)
 {
 	backpic = MENU_ITEM_BACK_PIC;
-	text[0] = "Гамма";
-	text[1] = "Параметр изменяется только в полноэкранном режиме";
+	text[0] = "Gamma";
+	text[1] = "Works only in fullscreen mode";
 	posx = 1000;
 	posy = MENU_START_Y + (MENU_STEP_Y * 8);
 	dimx = 2700;

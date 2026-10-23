@@ -41,23 +41,23 @@ func int DIA_Marcos_Hallo_Condition()
 
 func void DIA_Marcos_Hallo_Info()
 {
-	AI_Output(self,other,"DIA_Marcos_Hallo_04_00");	//СТОЙ - во имя Инноса! Я Маркос, паладин короля. Говори, что тебе нужно, и говори правду!
+	AI_Output(self,other,"DIA_Marcos_Hallo_04_00");	//HALT - in the name of Innos! I am Marcos, paladin of the king. Say what you want, and speak the truth!
 	if(other.guild == GIL_KDF)
 	{
-		AI_Output(other,self,"DIA_Marcos_Hallo_15_01");	//Избранный Инноса всегда говорит правду.
-		AI_Output(self,other,"DIA_Marcos_Hallo_04_02");	//Прошу простить меня, о, преподобный маг. Я не понял сразу, с кем я говорю.
-		AI_Output(other,self,"DIA_Marcos_Hallo_15_03");	//Да ничего, все нормально.
-		AI_Output(self,other,"DIA_Marcos_Hallo_04_04");	//Если мне будет позволено спросить - что привело тебя сюда?
+		AI_Output(other,self,"DIA_Marcos_Hallo_15_01");	//A Chosen of Innos always speaks the truth.
+		AI_Output(self,other,"DIA_Marcos_Hallo_04_02");	//Forgive me, reverend magician. I did not realize with whom I was speaking.
+		AI_Output(other,self,"DIA_Marcos_Hallo_15_03");	//Yes, all right, never mind.
+		AI_Output(self,other,"DIA_Marcos_Hallo_04_04");	//If I am permitted to ask - what brings you to this area?
 	}
 	else if(other.guild == GIL_MIL)
 	{
-		AI_Output(other,self,"DIA_Marcos_Hallo_15_05");	//Расслабься, я состою на службе у лорда Хагена.
-		AI_Output(self,other,"DIA_Marcos_Hallo_04_06");	//Ты один из его людей. Какие задачи привели тебя сюда?
+		AI_Output(other,self,"DIA_Marcos_Hallo_15_05");	//Relax - I am in the service of Lord Hagen.
+		AI_Output(self,other,"DIA_Marcos_Hallo_04_06");	//You're one of the troops. What orders bring you here?
 	}
 	else if(other.guild == GIL_SLD)
 	{
-		AI_Output(other,self,"DIA_Marcos_Hallo_15_07");	//Расслабься, мы работаем на одного хозяина - лорда Хагена.
-		AI_Output(self,other,"DIA_Marcos_Hallo_04_08");	//С каких это пор лорд Хаген стал нанимать наемников? Говори, что тебе нужно здесь?
+		AI_Output(other,self,"DIA_Marcos_Hallo_15_07");	//Relax, we're working for the same boss - Lord Hagen.
+		AI_Output(self,other,"DIA_Marcos_Hallo_04_08");	//Since when does Lord Hagen hire mercenaries? Speak - what do you want here?
 	};
 };
 
@@ -68,7 +68,7 @@ instance DIA_Marcos_Hagen(C_Info)
 	nr = 2;
 	condition = DIA_Marcos_Hagen_Condition;
 	information = DIA_Marcos_Hagen_Info;
-	description = "Я должен доставить лорду Хагену доказательства существования драконов.";
+	description = "I need to bring Lord Hagen proof that the dragons exist.";
 };
 
 
@@ -82,11 +82,11 @@ func int DIA_Marcos_Hagen_Condition()
 
 func void DIA_Marcos_Hagen_Info()
 {
-	AI_Output(other,self,"DIA_Marcos_Hagen_15_00");	//Я должен доставить лорду Хагену доказательства существования драконов.
-	AI_Output(self,other,"DIA_Marcos_Hagen_04_01");	//Тогда ты не должен терять времени и рисковать своей жизнью понапрасну.
-	AI_Output(self,other,"DIA_Marcos_Hagen_04_02");	//Ты думаешь, ты сможешь найти здесь драконью чешуйку и отнести ему?
-	AI_Output(self,other,"DIA_Marcos_Hagen_04_03");	//Попробуй добраться до замка и поговорить с командующим Гарондом.
-	AI_Output(self,other,"DIA_Marcos_Hagen_04_04");	//Он должен узнать, что ты выполняешь задание лорда Хагена! Он найдет способ помочь тебе.
+	AI_Output(other,self,"DIA_Marcos_Hagen_15_00");	//I need to bring Lord Hagen proof that the dragons exist.
+	AI_Output(self,other,"DIA_Marcos_Hagen_04_01");	//Then you shouldn't lose any time and don't risk your life unnecessarily.
+	AI_Output(self,other,"DIA_Marcos_Hagen_04_02");	//Do you think you're going to find a dragon scale here you can take to him?
+	AI_Output(self,other,"DIA_Marcos_Hagen_04_03");	//Try to reach the castle and speak to Commander Garond.
+	AI_Output(self,other,"DIA_Marcos_Hagen_04_04");	//He must learn that you are on a mission from Lord Hagen! And he will take care of your assignment, too.
 };
 
 
@@ -96,7 +96,7 @@ instance DIA_Marcos_Garond(C_Info)
 	nr = 2;
 	condition = DIA_Marcos_Garond_Condition;
 	information = DIA_Marcos_Garond_Info;
-	description = "Я пришел от Гаронда - он хочет знать, какое количество руды готово к транспортировке.";
+	description = "I come from Garond ...";
 };
 
 
@@ -110,13 +110,13 @@ func int DIA_Marcos_Garond_Condition()
 
 func void DIA_Marcos_Garond_Info()
 {
-	AI_Output(other,self,"DIA_Marcos_Garond_15_00");	//Я пришел от Гаронда - он хочет знать, какое количество руды готово к транспортировке.
-	AI_Output(self,other,"DIA_Marcos_Garond_04_01");	//Скажи Гаронду, что мне пришлось оставить шахту, так как нападения орков стали слишком частыми.
-	AI_Output(self,other,"DIA_Marcos_Garond_04_02");	//Я попытался добраться до замка с оставшимися людьми, но в конце концов я единственный остался в живых.
-	AI_Output(self,other,"DIA_Marcos_Garond_04_03");	//Я спрятал руду в безопасном месте. Там ЧЕТЫРЕ ящика. Иди к Гаронду и доложи ему об этом.
-	AI_Output(self,other,"DIA_Marcos_Garond_04_04");	//Скажи ему, что я буду охранять руду, пока жив. Но я не знаю, сколько времени пройдет, прежде чем орки найдут меня здесь.
-	AI_Output(self,other,"DIA_Marcos_Garond_04_05");	//Скажи ему, чтобы прислал подкрепление.
-	AI_Output(other,self,"DIA_Marcos_Garond_15_06");	//Я дам ему знать.
+	AI_Output(other,self,"DIA_Marcos_Garond_15_00");	//I come from Garond - he needs to know how much ore is ready for transport.
+	AI_Output(self,other,"DIA_Marcos_Garond_04_01");	//Tell Garond that I had to leave the mining site because the orc attacks became too intense.
+	AI_Output(self,other,"DIA_Marcos_Garond_04_02");	//I tried to reach the castle with a few people, but I am the only survivor.
+	AI_Output(self,other,"DIA_Marcos_Garond_04_03");	//I have stored the ore safely. There are FOUR chests. Go to Garond and report that to him.
+	AI_Output(self,other,"DIA_Marcos_Garond_04_04");	//Tell him that I will guard the ore with my life. But I don't know how long it will be before the orcs find me here.
+	AI_Output(self,other,"DIA_Marcos_Garond_04_05");	//Tell him to send me some support.
+	AI_Output(other,self,"DIA_Marcos_Garond_15_06");	//I'll let him know.
 	B_LogEntries(TOPIC_ScoutMine,"Паладин Маркос охраняет ЧЕТЫРЕ ящика в небольшой долине.");
 	Log_CreateTopic(TOPIC_MarcosJungs,LOG_MISSION);
 	Log_SetTopicStatus(TOPIC_MarcosJungs,LOG_RUNNING);
@@ -134,7 +134,7 @@ instance DIA_Marcos_Perm(C_Info)
 	condition = DIA_Marcos_Perm_Condition;
 	information = DIA_Marcos_Perm_Info;
 	permanent = TRUE;
-	description = "Как обстановка?";
+	description = "How are things?";
 };
 
 
@@ -148,19 +148,19 @@ func int DIA_Marcos_Perm_Condition()
 
 func void DIA_Marcos_Perm_Info()
 {
-	AI_Output(other,self,"DIA_Marcos_Perm_15_00");	//Как обстановка?
+	AI_Output(other,self,"DIA_Marcos_Perm_15_00");	//How's the situation?
 	if(self.attribute[ATR_HITPOINTS] < (self.attribute[ATR_HITPOINTS_MAX] / 2))
 	{
-		AI_Output(self,other,"DIA_Marcos_Perm_04_01");	//Мне очень нужны лечебные зелья!
+		AI_Output(self,other,"DIA_Marcos_Perm_04_01");	//I need a strong draught of healing potion!
 		B_UseItem(self,ItPo_Health_03);
 	}
 	else if(MIS_Marcos_Jungs == LOG_RUNNING)
 	{
-		AI_Output(self,other,"DIA_Marcos_Perm_04_02");	//Я выдержу, и я надеюсь, что Гаронд скоро пришлет подкрепление.
+		AI_Output(self,other,"DIA_Marcos_Perm_04_02");	//I shall hold out - and I hope that Garond will send me support soon.
 	}
 	else if(MIS_Marcos_Jungs == LOG_SUCCESS)
 	{
-		AI_Output(self,other,"DIA_Marcos_Perm_04_03");	//Спасибо тебе за помощь. Иннос даст нам силы и поможет нам продержаться.
+		AI_Output(self,other,"DIA_Marcos_Perm_04_03");	//Thank you for your help. Innos will give us the strength to stand firm.
 		if(Marcos_einmalig == FALSE)
 		{
 			B_GivePlayerXP(XP_Marcos_Jungs);
@@ -169,7 +169,7 @@ func void DIA_Marcos_Perm_Info()
 	}
 	else
 	{
-		AI_Output(self,other,"DIA_Marcos_Perm_04_04");	//Я держусь, потому что со мной Иннос!
+		AI_Output(self,other,"DIA_Marcos_Perm_04_04");	//I shall stand firm because Innos is with me!
 	};
 	AI_StopProcessInfos(self);
 };

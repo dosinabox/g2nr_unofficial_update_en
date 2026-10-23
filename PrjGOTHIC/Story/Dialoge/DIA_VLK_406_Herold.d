@@ -22,7 +22,7 @@ func void DIA_Herold_Info_Info()
 {
 	if(Wld_IsTime(5,0,23,55))
 	{
-		AI_Output(self,other,"DIA_Herold_Info_04_00");	//Отстань от меня, я на работе.
+		AI_Output(self,other,"DIA_Herold_Info_04_00");	//Don't bother me, I'm on duty.
 	}
 	else
 	{

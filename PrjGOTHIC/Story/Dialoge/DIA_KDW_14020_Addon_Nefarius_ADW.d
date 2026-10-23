@@ -41,12 +41,12 @@ func int DIA_Addon_Nefarius_ADWHello_Condition()
 
 func void DIA_Addon_Nefarius_ADWHello_Info()
 {
-	AI_Output(self,other,"DIA_Addon_Nefarius_ADWHello_05_00");	//Я очень рад, что ты появился здесь целым и невредимым.
-	AI_Output(other,self,"DIA_Addon_Nefarius_ADWHello_15_01");	//Как получилось, что вы появились здесь раньше меня?
-	AI_Output(self,other,"DIA_Addon_Nefarius_ADWHello_05_02");	//Мы путешествовали через загадочные измерения. Кто знает, какой путь достался тебе...
-	AI_Output(other,self,"DIA_Addon_Nefarius_ADWHello_15_03");	//Использовать портал безопасно?
-	AI_Output(self,other,"DIA_Addon_Nefarius_ADWHello_05_04");	//Мы сразу же попали сюда. Очевидно, портал работает исправно.
-	AI_Output(self,other,"DIA_Addon_Nefarius_ADWHello_05_05");	//Конечно! Если что-нибудь пойдет не так, я обязательно тебе сообщу.
+	AI_Output(self,other,"DIA_Addon_Nefarius_ADWHello_05_00");	//I'm tremendously relieved to see that you have arrived here unscathed.
+	AI_Output(other,self,"DIA_Addon_Nefarius_ADWHello_15_01");	//How is it that you arrived here before me?
+	AI_Output(self,other,"DIA_Addon_Nefarius_ADWHello_05_02");	//We traveled through a curious dimension. Who knows what detours you took.
+	AI_Output(other,self,"DIA_Addon_Nefarius_ADWHello_15_03");	//And now? Can I use the portal again?
+	AI_Output(self,other,"DIA_Addon_Nefarius_ADWHello_05_04");	//We came here directly. It obviously works quite well.
+	AI_Output(self,other,"DIA_Addon_Nefarius_ADWHello_05_05");	//Of course, I'll let you know if I have the suspicion that it could be otherwise.
 };
 
 
@@ -56,7 +56,7 @@ instance DIA_Addon_Nefarius_Neues(C_Info)
 	nr = 5;
 	condition = DIA_Addon_Nefarius_Neues_Condition;
 	information = DIA_Addon_Nefarius_Neues_Info;
-	description = "Чем вы здесь занимаетесь?";
+	description = "What have you done here up to now?";
 };
 
 
@@ -68,54 +68,54 @@ func int DIA_Addon_Nefarius_Neues_Condition()
 func void DIA_Addon_Nefarius_Neues_Info()
 {
 	DIA_Common_WhatAreYouGuysDoingHere();
-	AI_Output(self,other,"DIA_Addon_Nefarius_Neues_05_01");	//Я изучаю историю зодчих и пытаюсь выяснить, почему они закрыли портал.
-	AI_Output(self,other,"DIA_Addon_Nefarius_Neues_05_02");	//Похоже, что они хотели скрыть затонувший город от всего остального мира.
-	AI_Output(self,other,"DIA_Addon_Nefarius_Neues_05_03");	//В прошлом здесь случилось что-то ужасное. Ими овладела какая-то злая сила.
-	AI_Output(self,other,"DIA_Addon_Nefarius_Neues_05_04");	//Если верить записям, разразилась яростная гражданская война, вскоре за которой последовало разрушение города.
-	AI_Output(self,other,"DIA_Addon_Nefarius_Neues_05_05");	//На объятые пламенем улицы обрушилась вода потопа, принесшего гибель зодчим.
-	AI_Output(self,other,"DIA_Addon_Nefarius_Neues_05_06");	//Те немногие, кто пережил этот ад, решили скрыть эту часть острова, чтобы воспрепятствовать распространению хаоса.
+	AI_Output(self,other,"DIA_Addon_Nefarius_Neues_05_01");	//I am studying the history of the builders and am trying to understand why they closed the portal.
+	AI_Output(self,other,"DIA_Addon_Nefarius_Neues_05_02");	//It looks very much as though they wanted to hide the sunken city from the rest of the world.
+	AI_Output(self,other,"DIA_Addon_Nefarius_Neues_05_03");	//Terrible things happened here many years ago. They were seized by something awful.
+	AI_Output(self,other,"DIA_Addon_Nefarius_Neues_05_04");	//There was a dreadful civil war shortly before the downfall of the city, if their records can be believed.
+	AI_Output(self,other,"DIA_Addon_Nefarius_Neues_05_05");	//The streets were in flames, and a flood which devoured everything ultimately sealed the fate of the builders.
+	AI_Output(self,other,"DIA_Addon_Nefarius_Neues_05_06");	//The few who survived the inferno closed this part of the island in the hope of locking up the chaos.
 	Info_ClearChoices(DIA_Addon_Nefarius_Neues);
-	Info_AddChoice(DIA_Addon_Nefarius_Neues,"Как ты думаешь, что мы найдем здесь?",DIA_Addon_Nefarius_Neues_find);
-	Info_AddChoice(DIA_Addon_Nefarius_Neues,"А мы, глупцы, вновь открыли портал...",DIA_Addon_Nefarius_Neues_auf);
-	Info_AddChoice(DIA_Addon_Nefarius_Neues,"Но в чем провинились зодчие?",DIA_Addon_Nefarius_Neues_was);
-	Info_AddChoice(DIA_Addon_Nefarius_Neues,"Ты сказал, что здесь был потоп?",DIA_Addon_Nefarius_Neues_flut);
+	Info_AddChoice(DIA_Addon_Nefarius_Neues,"What do you think we will find here?",DIA_Addon_Nefarius_Neues_find);
+	Info_AddChoice(DIA_Addon_Nefarius_Neues,"And we fools have reopened the portal.",DIA_Addon_Nefarius_Neues_auf);
+	Info_AddChoice(DIA_Addon_Nefarius_Neues,"What made the builders so agitated?",DIA_Addon_Nefarius_Neues_was);
+	Info_AddChoice(DIA_Addon_Nefarius_Neues,"Did you say that there was a flood?",DIA_Addon_Nefarius_Neues_flut);
 };
 
 func void DIA_Addon_Nefarius_Neues_find()
 {
-	AI_Output(other,self,"DIA_Addon_Nefarius_Neues_find_15_00");	//Как ты думаешь, что мы найдем здесь?
-	AI_Output(self,other,"DIA_Addon_Nefarius_Neues_find_05_01");	//Пока у меня есть только смутные догадки. Ты должен поговорить с Сатурасом.
-	AI_Output(self,other,"DIA_Addon_Nefarius_Neues_find_05_02");	//У него есть какие-то определенные мысли на этот счет.
+	AI_Output(other,self,"DIA_Addon_Nefarius_Neues_find_15_00");	//What do you think we will find here?
+	AI_Output(self,other,"DIA_Addon_Nefarius_Neues_find_05_01");	//I can only speculate about that. You should talk to Saturas.
+	AI_Output(self,other,"DIA_Addon_Nefarius_Neues_find_05_02");	//He has a certain idea.
 	Log_CreateTopic(TOPIC_Addon_Flut,LOG_MISSION);
 	Log_SetTopicStatus(TOPIC_Addon_Flut,LOG_RUNNING);
-	B_LogEntry(TOPIC_Addon_Flut,"Нефариус сказал, что я должен поговорить с Сатурасом о затонувшем городе.");
+	B_LogEntry(TOPIC_Addon_Flut,"Nefarius says I should talk to Saturas about the drowned city.");
 	NefariusADW_Talk2Saturas = TRUE;
 };
 
 func void DIA_Addon_Nefarius_Neues_flut()
 {
-	AI_Output(other,self,"DIA_Addon_Nefarius_Neues_flut_15_00");	//Ты сказал, что здесь был потоп?
-	AI_Output(self,other,"DIA_Addon_Nefarius_Neues_flut_05_01");	//Сам Аданос явился зодчим, чтобы остановить безумие.
-	AI_Output(self,other,"DIA_Addon_Nefarius_Neues_flut_05_02");	//Он сравнял город с землей.
+	AI_Output(other,self,"DIA_Addon_Nefarius_Neues_flut_15_00");	//Did you say that there was a flood?
+	AI_Output(self,other,"DIA_Addon_Nefarius_Neues_flut_05_01");	//Adanos himself appeared to them to end the madness.
+	AI_Output(self,other,"DIA_Addon_Nefarius_Neues_flut_05_02");	//He razed the city to the ground.
 };
 
 func void DIA_Addon_Nefarius_Neues_was()
 {
-	AI_Output(other,self,"DIA_Addon_Nefarius_Neues_was_15_00");	//Но в чем провинились зодчие?
-	AI_Output(self,other,"DIA_Addon_Nefarius_Neues_was_05_01");	//Один из них посвятил себя Злу. Это был великий полководец по имени Куарходрон.
-	AI_Output(self,other,"DIA_Addon_Nefarius_Neues_was_05_02");	//Именно он открыл Злу путь в город.
-	AI_Output(self,other,"DIA_Addon_Nefarius_Neues_was_05_03");	//Его последователи сходили с ума и начинали сражаться с обычными людьми.
-	AI_Output(self,other,"DIA_Addon_Nefarius_Neues_was_05_04");	//Последовавшие бедствия стали причиной гибели цивилизации.
+	AI_Output(other,self,"DIA_Addon_Nefarius_Neues_was_15_00");	//What made the builders so agitated?
+	AI_Output(self,other,"DIA_Addon_Nefarius_Neues_was_05_01");	//One of their own devoted himself to Evil. He was a great commander named Quahodron.
+	AI_Output(self,other,"DIA_Addon_Nefarius_Neues_was_05_02");	//Returning from a successful battle outside the protecting walls of the city, he brought the Evil with him.
+	AI_Output(self,other,"DIA_Addon_Nefarius_Neues_was_05_03");	//All of his followers fell to the madness a short time later and began to battle with the common folk.
+	AI_Output(self,other,"DIA_Addon_Nefarius_Neues_was_05_04");	//The civil war that followed reduced everything to rubble.
 };
 
 func void DIA_Addon_Nefarius_Neues_auf()
 {
-	AI_Output(other,self,"DIA_Addon_Nefarius_Neues_auf_15_00");	//А мы, глупцы, вновь открыли портал...
-	AI_Output(self,other,"DIA_Addon_Nefarius_Neues_auf_05_01");	//Поверь, я этому тоже совсем не рад.
-	AI_Output(self,other,"DIA_Addon_Nefarius_Neues_auf_05_02");	//Но был ли у нас выбор?
+	AI_Output(other,self,"DIA_Addon_Nefarius_Neues_auf_15_00");	//And we fools have reopened the portal.
+	AI_Output(self,other,"DIA_Addon_Nefarius_Neues_auf_05_01");	//I'm not happy about that either, believe you me.
+	AI_Output(self,other,"DIA_Addon_Nefarius_Neues_auf_05_02");	//But what choice did we have?
 	if(RavenIsDead == FALSE)
 	{
-		AI_Output(self,other,"DIA_Addon_Nefarius_Neues_auf_05_03");	//Если мы не остановим то, что сейчас здесь происходит, весь Хоринис постигнет судьба этого древнего города.
+		AI_Output(self,other,"DIA_Addon_Nefarius_Neues_auf_05_03");	//If we cannot stop what is happening here, then Khorinis will suffer exactly the same fate that once befell the builders of this ancient city.
 	};
 };
 
@@ -127,7 +127,7 @@ instance DIA_Addon_Nefarius_PermADW(C_Info)
 	condition = DIA_Addon_Nefarius_PermADW_Condition;
 	information = DIA_Addon_Nefarius_PermADW_Info;
 	permanent = TRUE;
-	description = "Путешествовать через портал безопасно?";
+	description = "The trip through the portal is safe?";
 };
 
 
@@ -138,8 +138,8 @@ func int DIA_Addon_Nefarius_PermADW_Condition()
 
 func void DIA_Addon_Nefarius_PermADW_Info()
 {
-	AI_Output(other,self,"DIA_Addon_Nefarius_PermADW_15_00");	//Путешествовать через портал безопасно?
-	AI_Output(self,other,"DIA_Addon_Nefarius_PermADW_05_01");	//Пока все указывает на это.
+	AI_Output(other,self,"DIA_Addon_Nefarius_PermADW_15_00");	//The trip through the portal is safe?
+	AI_Output(self,other,"DIA_Addon_Nefarius_PermADW_05_01");	//I haven't had any reservations so far.
 };
 
 
@@ -150,7 +150,7 @@ instance DIA_Addon_Nefarius_PreTeach(C_Info)
 	condition = DIA_Addon_Nefarius_PreTeach_Condition;
 	information = DIA_Addon_Nefarius_PreTeach_Info;
 	permanent = TRUE;
-	description = "Ты можешь поделиться со мной своим знанием магии?";
+	description = "Could you impart your knowledge of magic to me?";
 };
 
 
@@ -164,11 +164,11 @@ func int DIA_Addon_Nefarius_PreTeach_Condition()
 
 func void DIA_Addon_Nefarius_PreTeach_Info()
 {
-	AI_Output(other,self,"DIA_Addon_Nefarius_PreTeach_15_00");	//Ты можешь поделиться со мной своим знанием магии?
+	AI_Output(other,self,"DIA_Addon_Nefarius_PreTeach_15_00");	//Could you impart your knowledge of magic to me?
 	if(Npc_GetTalentSkill(other,NPC_TALENT_MAGE) >= 1)
 	{
-		AI_Output(self,other,"DIA_Addon_Nefarius_PreTeach_05_01");	//Я могу научить тебя делать магические руны, а Кронос продаст тебе их формулы.
-		AI_Output(self,other,"DIA_Addon_Nefarius_PreTeach_05_02");	//У него всегда с собой его книги рун.
+		AI_Output(self,other,"DIA_Addon_Nefarius_PreTeach_05_01");	//I can instruct you in the creation of runes, and Cronos can sell you the formulas for them.
+		AI_Output(self,other,"DIA_Addon_Nefarius_PreTeach_05_02");	//He always has his rune books with him.
 		Nefarius_Addon_TeachRunes = TRUE;
 		Log_CreateTopic(TOPIC_Addon_KDWTeacher,LOG_NOTE);
 		B_LogEntry(TOPIC_Addon_KDWTeacher,LogText_Addon_NefariusTeach);
@@ -188,7 +188,7 @@ instance DIA_Addon_Nefarius_ADW_Runen(C_Info)
 	condition = DIA_Addon_Nefarius_ADW_Runen_Condition;
 	information = DIA_Addon_Nefarius_ADW_Runen_Info;
 	permanent = TRUE;
-	description = "Я хочу изучить новые заклинания.";
+	description = "Instruct me (create runes)";
 };
 
 

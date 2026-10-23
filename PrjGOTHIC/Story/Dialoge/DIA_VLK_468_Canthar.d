@@ -17,8 +17,8 @@ func int DIA_Canthar_EXIT_Condition()
 
 func void DIA_Canthar_EXIT_Info()
 {
-	AI_Output(other,self,"DIA_Canthar_EXIT_15_00");	//Мне нужно идти.
-	AI_Output(self,other,"DIA_Canthar_EXIT_09_01");	//Как знаешь.
+	AI_Output(other,self,"DIA_Canthar_EXIT_15_00");	//I've got to go!
+	AI_Output(self,other,"DIA_Canthar_EXIT_09_01");	//Suit yourself.
 	B_EquipTrader(self);
 	AI_StopProcessInfos(self);
 };
@@ -28,16 +28,16 @@ func void B_GetCantharReward()
 {
 	if(Canthar_Gefallen == FALSE)
 	{
-		AI_Output(other,self,"DIA_Canthar_Success_15_02");	//Ты собирался дать мне оружие.
-		AI_Output(self,other,"DIA_Canthar_Success_09_03");	//Правильно. Вот, это оружие - произведение оружейного искусства.
+		AI_Output(other,self,"DIA_Canthar_Success_15_02");	//You were going to give me a weapon.
+		AI_Output(self,other,"DIA_Canthar_Success_09_03");	//Correct. Here, this weapon is a masterpiece of the blacksmith's art.
 		B_GiveInvItems(self,other,ItMw_Schiffsaxt,1);
 	};
 };
 
 func void B_Canthar_Fail()
 {
-	AI_Output(self,other,"DIA_Canthar_CANTHARANGEPISST_09_00");	//Я предупреждал тебя, но ты не слушал. Мы обсудим этот вопрос позже.
-	AI_Output(self,other,"DIA_Canthar_CANTHARANGEPISST_09_01");	//А теперь проваливай, я хочу отдохнуть.
+	AI_Output(self,other,"DIA_Canthar_CANTHARANGEPISST_09_00");	//I warned you, but you wouldn't listen. We will discuss this later.
+	AI_Output(self,other,"DIA_Canthar_CANTHARANGEPISST_09_01");	//Now get lost, I want to rest.
 	AI_StopProcessInfos_Pickpocket();
 };
 
@@ -81,11 +81,11 @@ func void DIA_Canthar_PersonalCRIMES_Info()
 {
 	if(self.aivar[AIV_LastFightAgainstPlayer] == FIGHT_LOST)
 	{
-		AI_Output(self,other,"DIA_Canthar_PersonalCRIMES_09_00");	//Это было очень глупо с твоей стороны - атаковать меня.
+		AI_Output(self,other,"DIA_Canthar_PersonalCRIMES_09_00");	//It was very foolish of you to attack me.
 	}
 	else
 	{
-		AI_Output(self,other,"DIA_Canthar_PersonalCRIMES_09_01");	//(насмешливо) Ты думал, что так просто сможешь справиться со мной?
+		AI_Output(self,other,"DIA_Canthar_PersonalCRIMES_09_01");	//(mocking) Did you think you could defeat me that easily?
 	};
 	if((MIS_Canthars_KomproBrief == LOG_RUNNING) && !Npc_IsDead(Sarah) && (Kapitel < 3))
 	{
@@ -96,31 +96,31 @@ func void DIA_Canthar_PersonalCRIMES_Info()
 	}
 	else
 	{
-		AI_Output(self,other,"DIA_Canthar_PersonalCRIMES_09_02");	//Либо ты сейчас извинишься, либо я позабочусь, чтобы ты горько пожалел о том, что сделал!
+		AI_Output(self,other,"DIA_Canthar_PersonalCRIMES_09_02");	//Either you make amends for this, or I shall see to it that you bitterly regret your deed!
 		DIA_Common_WhatDoYouMean();
 		B_Say_Gold(self,other,100);
 		Info_ClearChoices(DIA_Canthar_PersonalCRIMES);
-		Info_AddChoice(DIA_Canthar_PersonalCRIMES,"У меня нет столько!",DIA_Canthar_PersonalCRIMES_NotEnough);
+		Info_AddChoice(DIA_Canthar_PersonalCRIMES,"I don't have that much!",DIA_Canthar_PersonalCRIMES_NotEnough);
 		if(Npc_HasItems(other,ItMi_Gold) >= 100)
 		{
-			Info_AddChoice(DIA_Canthar_PersonalCRIMES,"Вот твое золото - давай забудем об этом!",DIA_Canthar_PersonalCRIMES_Pay);
+			Info_AddChoice(DIA_Canthar_PersonalCRIMES,"Here's your gold - let's forget the matter!",DIA_Canthar_PersonalCRIMES_Pay);
 		};
 	};
 };
 
 func void DIA_Canthar_PersonalCRIMES_Pay()
 {
-	AI_Output(other,self,"DIA_Canthar_PersonalCRIMES_Pay_15_00");	//Вот твое золото - давай забудем об этом!
+	AI_Output(other,self,"DIA_Canthar_PersonalCRIMES_Pay_15_00");	//Here's your gold - let's forget the matter!
 	B_GiveInvItems(other,self,ItMi_Gold,100);
-	AI_Output(self,other,"DIA_Canthar_PersonalCRIMES_Pay_09_01");	//Очень разумно с твоей стороны!
+	AI_Output(self,other,"DIA_Canthar_PersonalCRIMES_Pay_09_01");	//Very reasonable of you!
 	self.aivar[AIV_LastFightComment] = TRUE;
 	AI_StopProcessInfos(self);
 };
 
 func void DIA_Canthar_PersonalCRIMES_NotEnough()
 {
-	AI_Output(other,self,"DIA_Canthar_PersonalCRIMES_NotEnough_15_00");	//У меня нет столько!
-	AI_Output(self,other,"DIA_Canthar_PersonalCRIMES_NotEnough_09_01");	//Тогда зачем ты попусту тратишь мое время?
+	AI_Output(other,self,"DIA_Canthar_PersonalCRIMES_NotEnough_15_00");	//I don't have that much!
+	AI_Output(self,other,"DIA_Canthar_PersonalCRIMES_NotEnough_09_01");	//Then why are you stealing my time?
 	AI_StopProcessInfos(self);
 };
 
@@ -147,42 +147,42 @@ func void DIA_Canthar_Hallo_Info()
 {
 	if(!Npc_HasEquippedArmor(other))
 	{
-		AI_Output(self,other,"DIA_Canthar_Hallo_09_00");	//Посмотрите, кто у нас здесь!
+		AI_Output(self,other,"DIA_Canthar_Hallo_09_00");	//v
 		if(PlayerEnteredCity == FALSE)
 		{
-			AI_Output(self,other,"DIA_Canthar_Hallo_09_01");	//Ты ведь идешь в город - я не прав?
-			AI_Output(other,self,"DIA_Canthar_Hallo_15_02");	//Может быть.
+			AI_Output(self,other,"DIA_Canthar_Hallo_09_01");	//You are on your way to the city - am I not right?
+			AI_Output(other,self,"DIA_Canthar_Hallo_15_02");	//Maybe.
 		};
-		AI_Output(self,other,"DIA_Canthar_Hallo_09_03");	//Хм! (фыркает) ты похож на беглеца! Все беглецы направляются в город.
-		AI_Output(self,other,"DIA_Canthar_Hallo_09_04");	//Возможно, ты даже беглый каторжник из колонии.
-		AI_Output(self,other,"DIA_Canthar_Hallo_09_05");	//(торопливо) Меня не волнует, откуда ты пришел. Но мне кажется, у меня есть интересное предложение для тебя...
+		AI_Output(self,other,"DIA_Canthar_Hallo_09_03");	//Hm! (snorts) You look like a fugitive! All fugitives are headed for the city.
+		AI_Output(self,other,"DIA_Canthar_Hallo_09_04");	//You could even be a former convict from the mining colony.
+		AI_Output(self,other,"DIA_Canthar_Hallo_09_05");	//(hastily) I don't care where you come from. But I believe I have an interesting offer for you...
 		Canthar_GotMe = TRUE;
 	}
 	else if(VisibleGuild(other) == GIL_BAU)
 	{
-		AI_Output(self,other,"DIA_Canthar_HelloArmor_09_06");	//Как идет работа, крестьянин?
+		AI_Output(self,other,"DIA_Canthar_HelloArmor_09_06");	//How goes the work, peasant?
 		Info_ClearChoices(DIA_Canthar_Hallo);
-		Info_AddChoice(DIA_Canthar_Hallo,"Я похож на фермера?",DIA_Canthar_Hallo_NoBauer);
-		Info_AddChoice(DIA_Canthar_Hallo,"Мне не на что жаловаться.",DIA_Canthar_Hallo_Bauer);
+		Info_AddChoice(DIA_Canthar_Hallo,"Do I look like a farmer?",DIA_Canthar_Hallo_NoBauer);
+		Info_AddChoice(DIA_Canthar_Hallo,"I can't complain.",DIA_Canthar_Hallo_Bauer);
 	}
 	else
 	{
-		AI_Output(self,other,"DIA_Canthar_Hallo_09_07");	//Что я могу сделать для тебя?
+		AI_Output(self,other,"DIA_Canthar_Hallo_09_07");	//What can I do for you?
 	};
 };
 
 func void DIA_Canthar_Hallo_Bauer()
 {
-	AI_Output(other,self,"DIA_Canthar_Hallo_Bauer_15_00");	//Мне не на что жаловаться.
-	AI_Output(self,other,"DIA_Canthar_Hallo_Bauer_09_01");	//Могу я что-нибудь сделать для тебя?
+	AI_Output(other,self,"DIA_Canthar_Hallo_Bauer_15_00");	//I can't complain.
+	AI_Output(self,other,"DIA_Canthar_Hallo_Bauer_09_01");	//Can I do something for you?
 	Info_ClearChoices(DIA_Canthar_Hallo);
 };
 
 func void DIA_Canthar_Hallo_NoBauer()
 {
-	AI_Output(other,self,"DIA_Canthar_Hallo_NoBauer_15_00");	//Я похож на фермера?
-	AI_Output(self,other,"DIA_Canthar_Hallo_NoBauer_09_01");	//Ты выглядишь как фермер. Но говоришь совсем не так, как они!
-	AI_Output(self,other,"DIA_Canthar_Hallo_NoBauer_09_02");	//(в раздумьях) Если я ни в чем не ошибаюсь, у меня есть интересное предложение для тебя...
+	AI_Output(other,self,"DIA_Canthar_Hallo_NoBauer_15_00");	//Do I look like a farmer?
+	AI_Output(self,other,"DIA_Canthar_Hallo_NoBauer_09_01");	//Just like a farmer. But you don't talk like one!
+	AI_Output(self,other,"DIA_Canthar_Hallo_NoBauer_09_02");	//(pondering) If I am not entirely mistaken, I have an interesting offer for you...
 	Canthar_GotMe = TRUE;
 	Info_ClearChoices(DIA_Canthar_Hallo);
 };
@@ -194,7 +194,7 @@ instance DIA_Canthar_WhatOffer(C_Info)
 	nr = 1;
 	condition = DIA_Canthar_WhatOffer_Condition;
 	information = DIA_Canthar_WhatOffer_Info;
-	description = "Что ты можешь предложить мне?";
+	description = "What can you offer me?";
 };
 
 
@@ -208,81 +208,81 @@ func int DIA_Canthar_WhatOffer_Condition()
 
 func void DIA_Canthar_WhatOffer_Info()
 {
-	AI_Output(other,self,"DIA_Canthar_WhatOffer_15_00");	//Что ты можешь предложить мне?
-	AI_Output(self,other,"DIA_Canthar_WhatOffer_09_07");	//Я бродячий торговец. Я торгую всем.
+	AI_Output(other,self,"DIA_Canthar_WhatOffer_15_00");	//What do you have to offer?
+	AI_Output(self,other,"DIA_Canthar_WhatOffer_09_07");	//I am a traveling merchant. I sell a bit of everything.
 	Log_CreateTopic(TOPIC_CityTrader,LOG_NOTE);
-	B_LogEntry(TOPIC_CityTrader,"Кантар торгует различным оружием.");
+	B_LogEntry(TOPIC_CityTrader,"Canthar trades in all kinds of weapons.");
 	if((Canthar_GotMe == TRUE) && (PlayerEnteredCity == FALSE))
 	{
 		if(!Npc_HasEquippedArmor(other))
 		{
-			AI_Output(self,other,"DIA_Canthar_WhatOffer_09_01");	//Судя по тому, как ты выглядишь, стража никогда не пустит тебя в город.
+			AI_Output(self,other,"DIA_Canthar_WhatOffer_09_01");	//The way you look, the guards will never let you into the city.
 		}
 		else
 		{
-			AI_Output(self,other,"DIA_Canthar_WhatOffer_09_02");	//(иронично) Если ты будешь говорить так же 'убедительно' со стражей у ворот, как говоришь со мной, они никогда не пустят тебя в город.
+			AI_Output(self,other,"DIA_Canthar_WhatOffer_09_02");	//(ironic) If you are as 'convincing' with the guards at the gate as you are with me, they will never let you into the city.
 		};
-		AI_Output(self,other,"DIA_Canthar_WhatOffer_09_03");	//Я могу помочь тебе попасть в город.
-		AI_Output(self,other,"DIA_Canthar_WhatOffer_09_04");	//У меня есть вот этот клочок бумаги. С королевской печатью и подписью губернатора. Пропуск.
+		AI_Output(self,other,"DIA_Canthar_WhatOffer_09_03");	//I can help you get into the city.
+		AI_Output(self,other,"DIA_Canthar_WhatOffer_09_04");	//I have here a small piece of paper. With the royal seal and the governor's signature. A pass.
 		if(!Npc_HasEquippedArmor(other))
 		{
-			AI_Output(self,other,"DIA_Canthar_WhatOffer_09_05");	//С этим пропуском в кармане ты сможешь спокойно войти в город, и страже придется пропустить тебя.
+			AI_Output(self,other,"DIA_Canthar_WhatOffer_09_05");	//With this scrap of paper in your pocket, you can run about as raggedly as you please, and the guards will leave you alone.
 		};
-		AI_Output(self,other,"DIA_Canthar_WhatOffer_09_06");	//Тебе это интересно?
+		AI_Output(self,other,"DIA_Canthar_WhatOffer_09_06");	//Interested?
 		Info_ClearChoices(DIA_Canthar_WhatOffer);
-		Info_AddChoice(DIA_Canthar_WhatOffer,"Нет! Оставь эту бумагу себе!",DIA_Canthar_WhatOffer_No);
-		Info_AddChoice(DIA_Canthar_WhatOffer,"Что ты хочешь за этот пропуск?",DIA_Canthar_WhatOffer_Price);
-		Info_AddChoice(DIA_Canthar_WhatOffer,"А как ТЫ попадешь в город?",DIA_Canthar_WhatOffer_HowYouIn);
-		Info_AddChoice(DIA_Canthar_WhatOffer,"Это похоже на подвох...",DIA_Canthar_WhatOffer_Strings);
+		Info_AddChoice(DIA_Canthar_WhatOffer,"No! Keep your paper!",DIA_Canthar_WhatOffer_No);
+		Info_AddChoice(DIA_Canthar_WhatOffer,"What do you want for your pass?",DIA_Canthar_WhatOffer_Price);
+		Info_AddChoice(DIA_Canthar_WhatOffer,"How will YOU get into town?",DIA_Canthar_WhatOffer_HowYouIn);
+		Info_AddChoice(DIA_Canthar_WhatOffer,"There must be a catch to this ...",DIA_Canthar_WhatOffer_Strings);
 	};
 };
 
 func void DIA_Canthar_WhatOffer_Strings()
 {
-	AI_Output(other,self,"DIA_Canthar_WhatOffer_Strings_15_00");	//Это похоже на подвох...
-	AI_Output(self,other,"DIA_Canthar_WhatOffer_Strings_09_01");	//Нет! Никакого подвоха. Ты просто окажешь мне услугу.
+	AI_Output(other,self,"DIA_Canthar_WhatOffer_Strings_15_00");	//There must be a catch to this ...
+	AI_Output(self,other,"DIA_Canthar_WhatOffer_Strings_09_01");	//(exaggerated) No. No catch. You will merely owe me a favor.
 };
 
 func void DIA_Canthar_WhatOffer_HowYouIn()
 {
-	AI_Output(other,self,"DIA_Canthar_WhatOffer_HowYouIn_15_00");	//А как ТЫ попадешь в город?
-	AI_Output(self,other,"DIA_Canthar_WhatOffer_HowYouIn_09_01");	//Стража знает меня. Я просто скажу им, что потерял мой пропуск.
+	AI_Output(other,self,"DIA_Canthar_WhatOffer_HowYouIn_15_00");	//How will YOU get into town?
+	AI_Output(self,other,"DIA_Canthar_WhatOffer_HowYouIn_09_01");	//The guards know me. I will simply tell them that I have lost my pass.
 };
 
 func void DIA_Canthar_WhatOffer_Price()
 {
-	AI_Output(other,self,"DIA_Canthar_WhatOffer_Price_15_00");	//Что ты хочешь за этот пропуск?
-	AI_Output(self,other,"DIA_Canthar_WhatOffer_Price_09_01");	//(удовлетворенно) Я знал, что не ошибся в тебе!
-	AI_Output(self,other,"DIA_Canthar_WhatOffer_Price_09_02");	//Послушай. Ты получишь от меня пропуск. Прямо сейчас!
-	AI_Output(other,self,"DIA_Canthar_WhatOffer_Price_15_03");	//Просто так?
-	AI_Output(self,other,"DIA_Canthar_WhatOffer_Price_09_04");	//Да. НО: если я встречу тебя в городе, ты будешь должен оказать мне услугу.
-	AI_Output(self,other,"DIA_Canthar_WhatOffer_Price_09_05");	//Ну что, договорились?
-	Info_AddChoice(DIA_Canthar_WhatOffer,"Конечно. Давай сюда эту бумагу.",DIA_Canthar_WhatOffer_Ok);
+	AI_Output(other,self,"DIA_Canthar_WhatOffer_Price_15_00");	//What do you want for your pass?
+	AI_Output(self,other,"DIA_Canthar_WhatOffer_Price_09_01");	//(pleased) I KNEW you were the right man!
+	AI_Output(self,other,"DIA_Canthar_WhatOffer_Price_09_02");	//Listen. You will get the pass from me - now.
+	AI_Output(other,self,"DIA_Canthar_WhatOffer_Price_15_03");	//Just like that?
+	AI_Output(self,other,"DIA_Canthar_WhatOffer_Price_09_04");	//Just so. BUT: If I meet you in the city, you owe me a favor.
+	AI_Output(self,other,"DIA_Canthar_WhatOffer_Price_09_05");	//Do we have a deal?
+	Info_AddChoice(DIA_Canthar_WhatOffer,"Sure. Give me that paper.",DIA_Canthar_WhatOffer_Ok);
 };
 
 func void DIA_Canthar_WhatOffer_Ok()
 {
-	AI_Output(other,self,"DIA_Canthar_WhatOffer_Ok_15_00");	//Конечно. Давай сюда эту бумагу.
-	AI_Output(self,other,"DIA_Canthar_WhatOffer_Ok_09_01");	//Держи. Но обращайся с ней аккуратно, она очень ценная.
+	AI_Output(other,self,"DIA_Canthar_WhatOffer_Ok_15_00");	//Sure. Give me that paper.
+	AI_Output(self,other,"DIA_Canthar_WhatOffer_Ok_09_01");	//Here. Be careful with that, it is very valuable.
 	CreateInvItems(self,ItWr_Passierschein,1);
 	B_GiveInvItems(self,other,ItWr_Passierschein,1);
 	if(CityPassGranted == FALSE)
 	{
 		Log_CreateTopic(TOPIC_City,LOG_MISSION);
 		Log_SetTopicStatus(TOPIC_City,LOG_RUNNING);
-		B_LogEntry(TOPIC_City,"Я получил пропуск у торговца Кантара, который позволит мне попасть в город. Взамен я должен оказать ему услугу в следующий раз, когда увижу его в городе.");
+		B_LogEntry(TOPIC_City,"I got a pass from the merchant Canthar that will enable me to get into the city. In return, I owe him a favor next time I see him there.");
 	};
-	AI_Output(self,other,"DIA_Canthar_WhatOffer_Ok_09_02");	//И еще одно: даже и не думай нарушить свое слово!
-	AI_Output(self,other,"DIA_Canthar_WhatOffer_Ok_09_03");	//Я торговец и имею очень большое влияние в городе - просто так это тебе с рук не сойдет, уж поверь мне!
+	AI_Output(self,other,"DIA_Canthar_WhatOffer_Ok_09_02");	//One more thing: Don't even think about breaking your word!
+	AI_Output(self,other,"DIA_Canthar_WhatOffer_Ok_09_03");	//As a merchant, I have a great deal of influence in the city - it wouldn't go well for you, believe me!
 	Canthar_Gefallen = TRUE;
 	Info_ClearChoices(DIA_Canthar_WhatOffer);
 };
 
 func void DIA_Canthar_WhatOffer_No()
 {
-	AI_Output(other,self,"DIA_Canthar_WhatOffer_No_15_00");	//Нет! Оставь эту бумагу себе!
-	AI_Output(self,other,"DIA_Canthar_WhatOffer_No_09_01");	//Хм. Похоже, я недооценил тебя, а?
-	AI_Output(self,other,"DIA_Canthar_WhatOffer_No_09_02");	//Ладно. Тебе нужно что-нибудь еще? Может, тебе показать мои товары?
+	AI_Output(other,self,"DIA_Canthar_WhatOffer_No_15_00");	//No! Keep your paper!
+	AI_Output(self,other,"DIA_Canthar_WhatOffer_No_09_01");	//Hm. I seem to have misjudged you, huh?
+	AI_Output(self,other,"DIA_Canthar_WhatOffer_No_09_02");	//Well. Do you want something else? Can I interest you in my wares?
 	Info_ClearChoices(DIA_Canthar_WhatOffer);
 };
 
@@ -312,8 +312,8 @@ func int DIA_Canthar_TRADE_Condition()
 
 func void DIA_Canthar_TRADE_Info()
 {
-	AI_Output(other,self,"DIA_Canthar_TRADE_15_00");	//Покажи мне свои товары.
-	AI_Output(self,other,"DIA_Canthar_TRADE_09_01");	//Выбирай.
+	AI_Output(other,self,"DIA_Canthar_TRADE_15_00");	//Show me your wares!
+	AI_Output(self,other,"DIA_Canthar_TRADE_09_01");	//Take your pick.
 	if(MIS_Serpentes_MinenAnteil_KDF == LOG_RUNNING)
 	{
 		CantharMinenAnteil = TRUE;
@@ -348,42 +348,42 @@ func void DIA_Canthar_PAYPRICEINCITY_Info()
 {
 	if(Canthar_Gefallen == TRUE)
 	{
-		AI_Output(self,other,"DIA_Canthar_PAYPRICEINCITY_09_00");	//За тобой должок. И пришло время вернуть его.
+		AI_Output(self,other,"DIA_Canthar_PAYPRICEINCITY_09_00");	//You still owe me a favor. It is time to pay your debt.
 	}
 	else
 	{
-		AI_Output(self,other,"DIA_Canthar_PAYPRICEINCITY_09_01");	//Эй, ты, у меня есть предложение для тебя.
+		AI_Output(self,other,"DIA_Canthar_PAYPRICEINCITY_09_01");	//Hey you, I have a proposition for you.
 	};
-	AI_Output(other,self,"DIA_Canthar_PAYPRICEINCITY_15_02");	//Что ты хочешь?
-	AI_Output(self,other,"DIA_Canthar_PAYPRICEINCITY_09_03");	//Я хочу вернуть мой старый прилавок на рыночной площади. Сара увела его у меня.
-	AI_Output(self,other,"DIA_Canthar_PAYPRICEINCITY_09_04");	//И я хочу, чтобы она вернула мне этот прилавок назад.
-	AI_Output(other,self,"DIA_Canthar_PAYPRICEINCITY_15_05");	//А моя роль в этом какая?
-	AI_Output(self,other,"DIA_Canthar_PAYPRICEINCITY_09_06");	//Я дам тебе письмо, которое ты должен подложить в ее карман.
-	AI_Output(self,other,"DIA_Canthar_PAYPRICEINCITY_09_07");	//Затем ты пойдешь к Андрэ и скажешь ему, что Сара продает оружие Онару.
-	AI_Output(self,other,"DIA_Canthar_PAYPRICEINCITY_09_08");	//Ее посадят в тюрьму, ты получишь награду, а я - свой прилавок.
-	AI_Output(self,other,"DIA_Canthar_PAYPRICEINCITY_09_09");	//У тебя есть два дня на выполнение этого.
+	AI_Output(other,self,"DIA_Canthar_PAYPRICEINCITY_15_02");	//What do you want?
+	AI_Output(self,other,"DIA_Canthar_PAYPRICEINCITY_09_03");	//I want my old stall in the marketplace back. Sarah snatched it away from me.
+	AI_Output(self,other,"DIA_Canthar_PAYPRICEINCITY_09_04");	//But she has had that spot long enough. I want her to give up the stall.
+	AI_Output(other,self,"DIA_Canthar_PAYPRICEINCITY_15_05");	//And what's my part in this?
+	AI_Output(self,other,"DIA_Canthar_PAYPRICEINCITY_09_06");	//I will give you a letter to stick in her pocket.
+	AI_Output(self,other,"DIA_Canthar_PAYPRICEINCITY_09_07");	//Then you go to Andre and tell him that Sarah is selling weapons to Onar.
+	AI_Output(self,other,"DIA_Canthar_PAYPRICEINCITY_09_08");	//She lands in prison, you pocket the bounty, and I get the stall.
+	AI_Output(self,other,"DIA_Canthar_PAYPRICEINCITY_09_09");	//You have two days to accomplish this.
 	if(Canthar_Gefallen == FALSE)
 	{
-		AI_Output(other,self,"DIA_Canthar_PAYPRICEINCITY_15_10");	//А что мне с этого будет?
-		AI_Output(self,other,"DIA_Canthar_PAYPRICEINCITY_09_11");	//Когда я верну себе прилавок, ты получишь оружие от меня - очень хорошее оружие.
+		AI_Output(other,self,"DIA_Canthar_PAYPRICEINCITY_15_10");	//What's in it for me?
+		AI_Output(self,other,"DIA_Canthar_PAYPRICEINCITY_09_11");	//When I have the stall, you will get a weapon from me - and a damned good one.
 	};
 	Info_ClearChoices(DIA_Canthar_PAYPRICEINCITY);
-	Info_AddChoice(DIA_Canthar_PAYPRICEINCITY,"Нет, я не буду участвовать в этом.",DIA_Canthar_PAYPRICEINCITY_Nein);
-	Info_AddChoice(DIA_Canthar_PAYPRICEINCITY,"Хорошо, похоже, у меня нет выбора.",DIA_Canthar_PAYPRICEINCITY_Ok);
-	Info_AddChoice(DIA_Canthar_PAYPRICEINCITY,"А что будет, если я откажусь?",DIA_Canthar_PAYPRICEINCITY_If);
+	Info_AddChoice(DIA_Canthar_PAYPRICEINCITY,"No, I want no part of this.",DIA_Canthar_PAYPRICEINCITY_Nein);
+	Info_AddChoice(DIA_Canthar_PAYPRICEINCITY,"All right, I'll do it.",DIA_Canthar_PAYPRICEINCITY_Ok);
+	Info_AddChoice(DIA_Canthar_PAYPRICEINCITY,"What will happen if I refuse to do that?",DIA_Canthar_PAYPRICEINCITY_If);
 };
 
 func void DIA_Canthar_PAYPRICEINCITY_If()
 {
-	AI_Output(other,self,"DIA_Canthar_PAYPRICEINCITY_if_15_00");	//А что будет, если я откажусь?
-	AI_Output(self,other,"DIA_Canthar_PAYPRICEINCITY_if_09_01");	//Это будет очень глупо с твоей стороны. Понимаешь, я знаю, что ты беглый каторжник.
-	AI_Output(self,other,"DIA_Canthar_PAYPRICEINCITY_if_09_02");	//Если об этом прознают остальные, это нанесет значительный урон твоей репутации в городе...
+	AI_Output(other,self,"DIA_Canthar_PAYPRICEINCITY_if_15_00");	//What will happen if I refuse to do that?
+	AI_Output(self,other,"DIA_Canthar_PAYPRICEINCITY_if_09_01");	//That would be truly stupid of you, because you see, I know that you are an escaped convict.
+	AI_Output(self,other,"DIA_Canthar_PAYPRICEINCITY_if_09_02");	//If that gets around, it could do considerable harm to your situation in the city...
 };
 
 func void DIA_Canthar_PAYPRICEINCITY_Nein()
 {
-	AI_Output(other,self,"DIA_Canthar_PAYPRICEINCITY_Nein_15_00");	//Нет, я не буду участвовать в этом.
-	AI_Output(self,other,"DIA_Canthar_PAYPRICEINCITY_Nein_09_01");	//Это было неверное решение, мой мальчик. Но мы еще поговорим.
+	AI_Output(other,self,"DIA_Canthar_PAYPRICEINCITY_Nein_15_00");	//No, I want no part of this.
+	AI_Output(self,other,"DIA_Canthar_PAYPRICEINCITY_Nein_09_01");	//That was the wrong decision, boy. We shall speak again.
 	MIS_Canthars_KomproBrief = LOG_OBSOLETE;
 	B_CheckLog();
 	Info_ClearChoices(DIA_Canthar_PAYPRICEINCITY);
@@ -391,24 +391,24 @@ func void DIA_Canthar_PAYPRICEINCITY_Nein()
 
 func void DIA_Canthar_PAYPRICEINCITY_Ok()
 {
-	AI_Output(other,self,"DIA_Canthar_PAYPRICEINCITY_Ok_15_00");	//Хорошо, похоже, у меня нет выбора.
-	AI_Output(self,other,"DIA_Canthar_PAYPRICEINCITY_Ok_09_01");	//Ты сообразительный парень. Вот, держи письмо.
+	AI_Output(other,self,"DIA_Canthar_PAYPRICEINCITY_Ok_15_00");	//All right, looks like I've got no choice.
+	AI_Output(self,other,"DIA_Canthar_PAYPRICEINCITY_Ok_09_01");	//You're a clever lad. Here is the letter.
 	CreateInvItems(self,ItWr_Canthars_KomproBrief_MIS,1);
 	B_GiveInvItems(self,other,ItWr_Canthars_KomproBrief_MIS,1);
-	AI_Output(other,self,"DIA_Canthar_PAYPRICEINCITY_Ok_15_02");	//А как я подложу ей это письмо?
-	AI_Output(self,other,"DIA_Canthar_PAYPRICEINCITY_Ok_09_03");	//Пусть она покажет тебе свои товары - а пока она будет делать это, ты подложишь ей письмо.
-	AI_Output(self,other,"DIA_Canthar_PAYPRICEINCITY_Ok_09_04");	//И помни, я очень влиятельный человек, так что не пытайся провести меня.
+	AI_Output(other,self,"DIA_Canthar_PAYPRICEINCITY_Ok_15_02");	//How am I supposed to foist the letter on her?
+	AI_Output(self,other,"DIA_Canthar_PAYPRICEINCITY_Ok_09_03");	//Let her show you her wares - and while she does, you hide the letter on her.
+	AI_Output(self,other,"DIA_Canthar_PAYPRICEINCITY_Ok_09_04");	//And bear in mind, I am an influential man in the city, so don't try to play me for a fool.
 	MIS_Canthars_KomproBrief = LOG_RUNNING;
 	MIS_Canthars_KomproBrief_Day = Wld_GetDay();
 	Log_CreateTopic(TOPIC_Canthar,LOG_MISSION);
 	Log_SetTopicStatus(TOPIC_Canthar,LOG_RUNNING);
 	if(Canthar_Gefallen == TRUE)
 	{
-		B_LogEntry(TOPIC_Canthar,"Кантар хочет, чтобы я оказал ему услугу, как обещал.");
+		B_LogEntry(TOPIC_Canthar,"Canthar has promised to give me a weapon in return for doing him a favor.");
 	}
 	else
 	{
-		B_LogEntry(TOPIC_Canthar,"Кантар пообещал дать мне оружие взамен на оказанную ему услугу.");
+		B_LogEntry(TOPIC_Canthar,"Canthar has promised to give me a weapon in return for doing him a favor.");
 	};
 	Log_AddEntry(TOPIC_Canthar,"Я должен подложить письмо торговке Саре, которое даст повод подозревать ее в том, что она продает оружие Онару. Затем я должен пойти к лорду Андрэ и настучать на нее.");
 	Info_ClearChoices(DIA_Canthar_PAYPRICEINCITY);
@@ -424,7 +424,7 @@ instance DIA_Canthar_SARAHERLEDIGT(C_Info)
 	condition = DIA_Canthar_SARAHERLEDIGT_Condition;
 	information = DIA_Canthar_SARAHERLEDIGT_Info;
 	permanent = TRUE;
-	description = "Так что нужно сделать?";
+	description = "So, what needs to be done?";
 };
 
 
@@ -444,15 +444,15 @@ func void DIA_Canthar_SARAHERLEDIGT_Info()
 	DIA_Common_SoWhatNeedsToBeDone();
 	if(DIA_Canthar_SarahTip_Once == TRUE)
 	{
-		AI_Output(self,other,"DIA_Canthar_SARAHERLEDIGT_09_03");	//Ты попусту тратишь свое драгоценное время. За дело!
+		AI_Output(self,other,"DIA_Canthar_SARAHERLEDIGT_09_03");	//You are taking your own sweet time about this. Get going!
 	}
 	else
 	{
-		AI_Output(self,other,"DIA_Canthar_SARAHERLEDIGT_09_01");	//Сначала подложи письмо Саре, а затем сходи к Андрэ и обвини ее.
-		AI_Output(self,other,"DIA_Canthar_SARAHERLEDIGT_09_02");	//Сделай же это. И не пытайся обмануть меня, ты пожалеешь об этом.
+		AI_Output(self,other,"DIA_Canthar_SARAHERLEDIGT_09_01");	//First foist the letter onto Sarah, then go to Andre and accuse her.
+		AI_Output(self,other,"DIA_Canthar_SARAHERLEDIGT_09_02");	//Do that - and don't try to cheat me, you would regret it.
 		if(MIS_Canthars_KomproBrief_Day == Wld_GetDay())
 		{
-			AI_Output(self,other,"DIA_Canthar_PAYPRICEINCITY_09_09");	//У тебя есть два дня на выполнение этого.
+			AI_Output(self,other,"DIA_Canthar_PAYPRICEINCITY_09_09");	//You have two days to accomplish this.
 		};
 		DIA_Canthar_SarahTip_Once = TRUE;
 	};
@@ -467,7 +467,7 @@ instance DIA_Canthar_SarahIsDead(C_Info)
 	nr = 5;
 	condition = DIA_Canthar_SarahIsDead_Condition;
 	information = DIA_Canthar_SarahIsDead_Info;
-	description = "Сара мертва.";
+	description = "Sarah is dead.";
 };
 
 
@@ -484,8 +484,8 @@ func int DIA_Canthar_SarahIsDead_Condition()
 
 func void DIA_Canthar_SarahIsDead_Info()
 {
-	AI_Output(other,self,"DIA_Canthar_SARAHERLEDIGT_15_04");	//Сара мертва.
-	AI_Output(self,other,"DIA_Canthar_SARAHERLEDIGT_09_05");	//Правда? Превосходно. Значит, ты выполнил свою часть нашей маленькой сделки.
+	AI_Output(other,self,"DIA_Canthar_SARAHERLEDIGT_15_04");	//Sarah is dead.
+	AI_Output(self,other,"DIA_Canthar_SARAHERLEDIGT_09_05");	//Really? Wonderful. Then you have completed your half of our little bargain.
 	B_GetCantharReward();
 	MIS_Canthars_KomproBrief = LOG_SUCCESS;
 	B_GivePlayerXP(XP_Canthars_KomproBrief);
@@ -545,8 +545,8 @@ func int DIA_Canthar_Success_Condition()
 
 func void DIA_Canthar_Success_Info()
 {
-	AI_Output(self,other,"DIA_Canthar_Success_09_00");	//Отлично. Сара отправилась туда, где ей самое место.
-	AI_Output(self,other,"DIA_Canthar_Success_09_01");	//Я забрал ее товары, так что, если тебе нужно оружие, заходи ко мне.
+	AI_Output(self,other,"DIA_Canthar_Success_09_00");	//Well done. Sarah is where she belongs.
+	AI_Output(self,other,"DIA_Canthar_Success_09_01");	//I have taken over her goods, so if you need a weapon, come to me.
 	B_GetCantharReward();
 	B_GivePlayerXP(XP_Canthars_KomproBrief);
 };
@@ -572,23 +572,23 @@ func int DIA_Canthar_Again_Condition()
 
 func void DIA_Canthar_Again_Info()
 {
-	AI_Output(self,other,"DIA_Canthar_Again_09_00");	//Ох, опять ты.
+	AI_Output(self,other,"DIA_Canthar_Again_09_00");	//Oh, here you are again.
 	if(MIS_Canthars_KomproBrief == LOG_FAILED)
 	{
-		AI_Output(other,self,"DIA_Canthar_Again_15_01");	//Почему ты не в тюрьме?
-		AI_Output(self,other,"DIA_Canthar_Again_09_02");	//Меня отпустили. Как я уже говорил тебе - я очень влиятельный человек в этом городе.
+		AI_Output(other,self,"DIA_Canthar_Again_15_01");	//Why aren't you in jail?
+		AI_Output(self,other,"DIA_Canthar_Again_09_02");	//I have been released. As I already told you - I am an influential man in the city.
 	}
 	else if(MIS_Canthars_KomproBrief == LOG_RUNNING)
 	{
-		AI_Output(self,other,"DIA_Canthar_Again_09_03");	//Кстати, я разделался с Сарой сам. Ты можешь забыть об этом деле с письмом.
+		AI_Output(self,other,"DIA_Canthar_Again_09_03");	//In the meantime, I have dealt with Sarah myself. You can forget the business with the letter.
 	}
 	else if(MIS_Canthars_KomproBrief == LOG_OBSOLETE)
 	{
-		AI_Output(self,other,"DIA_Canthar_Again_09_04");	//Разве я не предупреждал тебя? Было бы лучше, если бы ты делал то, что я говорю.
+		AI_Output(self,other,"DIA_Canthar_Again_09_04");	//Did I not warn you? It would have been better if you had done what I told you.
 	};
-	AI_Output(self,other,"DIA_Canthar_Again_09_05");	//Теперь все торговцы узнали, что ты беглый каторжник.
-	AI_Output(self,other,"DIA_Canthar_Again_09_06");	//Какая жалость - теперь ты не сможешь купить на рыночной площади даже куска хлеба.
-	AI_Output(self,other,"DIA_Canthar_Again_09_07");	//Я могу, конечно же, уладить эту проблему для тебя, это будет стоить, скажем...
+	AI_Output(self,other,"DIA_Canthar_Again_09_05");	//Now word is out among the merchants that you are a convict.
+	AI_Output(self,other,"DIA_Canthar_Again_09_06");	//A regrettable affair - now you won't be able to get even a piece of bread here in the marketplace.
+	AI_Output(self,other,"DIA_Canthar_Again_09_07");	//I could, of course, sort things out for you for, shall we say...
 	B_Say_Gold(self,other,Canthar_Gold);
 	AI_StopProcessInfos(self);
 };
@@ -615,21 +615,21 @@ func int DIA_Canthar_Pay_Condition()
 
 func void DIA_Canthar_Pay_Info()
 {
-	AI_Output(self,other,"DIA_Canthar_Pay_09_00");	//Ты готов заплатить?
+	AI_Output(self,other,"DIA_Canthar_Pay_09_00");	//Have you come to pay?
 	Info_ClearChoices(DIA_Canthar_Pay);
 	if(Npc_HasItems(other,ItMi_Gold) >= Canthar_Gold)
 	{
-		Info_AddChoice(DIA_Canthar_Pay,"Хорошо, я заплачу, ты не оставляешь мне выбора.",DIA_Canthar_Pay_Ja);
+		Info_AddChoice(DIA_Canthar_Pay,"All right, I'll pay up ...",DIA_Canthar_Pay_Ja);
 	};
-	Info_AddChoice(DIA_Canthar_Pay,"У меня нет с собой столько денег...",DIA_Canthar_Pay_Nein);
-	Info_AddChoice(DIA_Canthar_Pay,"Сколько там нужно?",DIA_Canthar_Pay_Wieviel);
+	Info_AddChoice(DIA_Canthar_Pay,"I haven't got enough money on me ...",DIA_Canthar_Pay_Nein);
+	Info_AddChoice(DIA_Canthar_Pay,"How much was that again?",DIA_Canthar_Pay_Wieviel);
 };
 
 func void DIA_Canthar_Pay_Ja()
 {
-	AI_Output(other,self,"DIA_Canthar_Pay_Ja_15_00");	//Хорошо, я заплачу, ты не оставляешь мне выбора.
+	AI_Output(other,self,"DIA_Canthar_Pay_Ja_15_00");	//All right, I'll pay up, you leave me no choice.
 	B_GiveInvItems(other,self,ItMi_Gold,Canthar_Gold);
-	AI_Output(self,other,"DIA_Canthar_Pay_Ja_09_01");	//(ухмыляется) Хорошо. А теперь я позабочусь, чтобы твоя репутация среди торговцев выросла опять.
+	AI_Output(self,other,"DIA_Canthar_Pay_Ja_09_01");	//(grins) Good. Then I shall see to it that your reputation with the merchants rises once again.
 	Canthar_Sperre = FALSE;
 	Canthar_Pay = TRUE;
 	Info_ClearChoices(DIA_Canthar_Pay);
@@ -637,15 +637,15 @@ func void DIA_Canthar_Pay_Ja()
 
 func void DIA_Canthar_Pay_Nein()
 {
-	AI_Output(other,self,"DIA_Canthar_Pay_Nein_15_00");	//У меня нет с собой столько денег...
-	AI_Output(self,other,"DIA_Canthar_Pay_Nein_09_01");	//Тогда добудь их.
+	AI_Output(other,self,"DIA_Canthar_Pay_Nein_15_00");	//I haven't got enough money on me ...
+	AI_Output(self,other,"DIA_Canthar_Pay_Nein_09_01");	//Then get it.
 	Info_ClearChoices(DIA_Canthar_Pay);
 	AI_StopProcessInfos(self);
 };
 
 func void DIA_Canthar_Pay_Wieviel()
 {
-	AI_Output(other,self,"DIA_Canthar_Pay_Wieviel_15_00");	//Сколько там нужно?
+	AI_Output(other,self,"DIA_Canthar_Pay_Wieviel_15_00");	//How much was that again?
 	B_Say_Gold(self,other,Canthar_Gold);
 };
 
@@ -684,7 +684,7 @@ instance DIA_Canthar_MinenAnteil(C_Info)
 	nr = 3;
 	condition = DIA_Canthar_MinenAnteil_Condition;
 	information = DIA_Canthar_MinenAnteil_Info;
-	description = "Ты продаешь поддельные акции!";
+	description = "You're selling illegal mining shares!";
 };
 
 
@@ -698,8 +698,8 @@ func int DIA_Canthar_MinenAnteil_Condition()
 
 func void DIA_Canthar_MinenAnteil_Info()
 {
-	AI_Output(other,self,"DIA_Canthar_Minenanteil_15_00");	//Ты продаешь поддельные акции!
-	AI_Output(self,other,"DIA_Canthar_Minenanteil_09_01");	//Да, и что? Если не я, так другой.
+	AI_Output(other,self,"DIA_Canthar_Minenanteil_15_00");	//You're selling illegal mining shares!
+	AI_Output(self,other,"DIA_Canthar_Minenanteil_09_01");	//Yes, and? So what! If I don't do it, someone else will.
 	B_GivePlayerXP(XP_Ambient);
 };
 

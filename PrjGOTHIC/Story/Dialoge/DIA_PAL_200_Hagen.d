@@ -12,22 +12,22 @@ instance DIA_Hagen_EXIT(C_Info)
 
 func void B_Hagen_CityLaws()
 {
-	AI_Output(self,other,"DIA_Hagen_PMSchulden_04_01");	//Ты не очень-то серьезно относишься к законам города, да?
+	AI_Output(self,other,"DIA_Hagen_PMSchulden_04_01");	//You don't take the city laws very seriously, do you?
 };
 
 func void DIA_Hagen_PayForCrimesNow()
 {
-	AI_Output(other,self,"DIA_Hagen_PETZMASTER_PayNow_15_00");	//Я хочу заплатить штраф!
+	AI_Output(other,self,"DIA_Hagen_PETZMASTER_PayNow_15_00");	//I want to pay the penalty!
 	B_GiveInvItems(other,self,ItMi_Gold,Hagen_Schulden);
-	AI_Output(self,other,"DIA_Hagen_PETZMASTER_PayNow_04_01");	//Хорошо! Я позабочусь, чтобы все в городе узнали об этом. Это в некоторой степени восстановит твою репутацию.
+	AI_Output(self,other,"DIA_Hagen_PETZMASTER_PayNow_04_01");	//Good! I shall see to it that every one in the city learns of it - this will restore your reputation to some degree.
 	B_GrantPersonalAbsolution(self);
 };
 
 func void DIA_Hagen_PayForCrimesLater()
 {
-	AI_Output(other,self,"DIA_Hagen_PETZMASTER_PayLater_15_00");	//У меня нет столько золота!
-	AI_Output(self,other,"DIA_Hagen_PETZMASTER_PayLater_04_01");	//Тогда позаботься о том, чтобы раздобыть это золото как можно быстрее.
-	AI_Output(self,other,"DIA_Hagen_PETZMASTER_PayLater_04_02");	//И я предупреждаю тебя: если ты при этом усугубишь свою вину, на пощаду не рассчитывай.
+	AI_Output(other,self,"DIA_Hagen_PETZMASTER_PayLater_15_00");	//I don't have enough gold!
+	AI_Output(self,other,"DIA_Hagen_PETZMASTER_PayLater_04_01");	//Then see to it that you acquire the gold as quickly as possible
+	AI_Output(self,other,"DIA_Hagen_PETZMASTER_PayLater_04_02");	//And I'm warning you: if you add to your guilt, things will get worse for you.
 	Hagen_LastPetzCounter = B_GetTotalPetzCounter(self);
 	Hagen_LastPetzCrime = B_GetGreatestPetzCrime(self);
 	AI_StopProcessInfos(self);
@@ -37,7 +37,7 @@ func void DIA_Hagen_BuildCrimesDialog()
 {
 	Info_ClearChoices(DIA_Hagen_PMSchulden);
 	Info_AddChoice(DIA_Hagen_PMSchulden,"У меня нет столько золота!",DIA_Hagen_PMSchulden_PayForCrimesLater);
-	Info_AddChoice(DIA_Hagen_PMSchulden,"Сколько там на этот раз?",DIA_Hagen_PMSchulden_HowMuchAgain);
+	Info_AddChoice(DIA_Hagen_PMSchulden,"How much was that again?",DIA_Hagen_PMSchulden_HowMuchAgain);
 	if(Npc_HasItems(other,ItMi_Gold) >= Hagen_Schulden)
 	{
 		Info_AddChoice(DIA_Hagen_PMSchulden,"Я хочу заплатить штраф!",DIA_Hagen_PMSchulden_PayForCrimesNow);
@@ -58,7 +58,7 @@ func void DIA_Hagen_PMSchulden_PayForCrimesLater()
 
 func void DIA_Hagen_PMSchulden_HowMuchAgain()
 {
-	AI_Output(other,self,"DIA_Hagen_PMSchulden_HowMuchAgain_15_00");	//Сколько там на этот раз?
+	AI_Output(other,self,"DIA_Hagen_PMSchulden_HowMuchAgain_15_00");	//How much was that again?
 	B_Say_Gold(self,other,Hagen_Schulden);
 	DIA_Hagen_BuildCrimesDialog();
 };
@@ -90,7 +90,7 @@ func void DIA_Hagen_PMSchulden_Info()
 	var int diff;
 	if(B_GetGreatestPetzCrime(self) != CRIME_NONE)
 	{
-		AI_Output(self,other,"DIA_Hagen_PMSchulden_04_00");	//Хорошо, что ты пришел. Ты можешь заплатить штраф прямо сейчас.
+		AI_Output(self,other,"DIA_Hagen_PMSchulden_04_00");	//It's good that you've come. You can pay your penalty right away.
 	};
 	if(B_GetTotalPetzCounter(self) > Hagen_LastPetzCounter)
 	{
@@ -104,49 +104,49 @@ func void DIA_Hagen_PMSchulden_Info()
 			Hagen_Schulden = 1000;
 		};
 		B_Hagen_CityLaws();
-		AI_Output(self,other,"DIA_Hagen_PMSchulden_04_02");	//Список твоих преступлений все растет и растет.
+		AI_Output(self,other,"DIA_Hagen_PMSchulden_04_02");	//The list of your offenses has grown longer.
 		if(Hagen_Schulden < 1000)
 		{
-			AI_Output(self,other,"DIA_Hagen_PMSchulden_04_03");	//И не говори мне, что ты не знал этого!
+			AI_Output(self,other,"DIA_Hagen_PMSchulden_04_03");	//And don't tell me you didn't know that!
 		}
 		else
 		{
-			AI_Output(self,other,"DIA_Hagen_PMSchulden_04_04");	//Ты заплатишь максимальный штраф.
+			AI_Output(self,other,"DIA_Hagen_PMSchulden_04_04");	//You will pay the maximum penalty.
 			B_Say_Gold(self,other,Hagen_Schulden);
 		};
 	}
 	else if(B_GetGreatestPetzCrime(self) < Hagen_LastPetzCrime)
 	{
-		AI_Output(self,other,"DIA_Hagen_PMSchulden_04_05");	//Похоже, ситуация изменилась.
+		AI_Output(self,other,"DIA_Hagen_PMSchulden_04_05");	//Well, it appears that the situation has changed.
 		if(Hagen_LastPetzCrime == CRIME_MURDER)
 		{
-			AI_Output(self,other,"DIA_Hagen_PMSchulden_04_06");	//Больше нет свидетелей убийства, совершенного тобой!
+			AI_Output(self,other,"DIA_Hagen_PMSchulden_04_06");	//There are no more witnesses for your murder!
 		};
 		if((Hagen_LastPetzCrime == CRIME_THEFT) || ((Hagen_LastPetzCrime > CRIME_THEFT) && (B_GetGreatestPetzCrime(self) < CRIME_THEFT)))
 		{
-			AI_Output(self,other,"DIA_Hagen_PMSchulden_04_07");	//Никто теперь не может подтвердить, что ты воровал!
+			AI_Output(self,other,"DIA_Hagen_PMSchulden_04_07");	//No one will testify now that you have stolen!
 		};
 		if((Hagen_LastPetzCrime == CRIME_ATTACK) || ((Hagen_LastPetzCrime > CRIME_ATTACK) && (B_GetGreatestPetzCrime(self) < CRIME_ATTACK)))
 		{
-			AI_Output(self,other,"DIA_Hagen_PMSchulden_04_08");	//Больше нет свидетелей твоей драки.
+			AI_Output(self,other,"DIA_Hagen_PMSchulden_04_08");	//There are no more witnesses for your brawling.
 		};
 		if(B_GetGreatestPetzCrime(self) == CRIME_NONE)
 		{
-			AI_Output(self,other,"DIA_Hagen_PMSchulden_04_09");	//Все обвинения против тебя больше не находят подтверждений.
+			AI_Output(self,other,"DIA_Hagen_PMSchulden_04_09");	//All of the accusations against you are no longer valid.
 		};
-		AI_Output(self,other,"DIA_Hagen_PMSchulden_04_10");	//Я не знаю, что случилось в городе, и не хочу знать.
-		AI_Output(self,other,"DIA_Hagen_PMSchulden_04_11");	//Просто позаботься, чтобы у тебя не было проблем здесь.
+		AI_Output(self,other,"DIA_Hagen_PMSchulden_04_10");	//I don't know what happened there in the city - and I don't want to know.
+		AI_Output(self,other,"DIA_Hagen_PMSchulden_04_11");	//Simply make sure that you don't get into trouble here.
 		if(B_GetGreatestPetzCrime(self) == CRIME_NONE)
 		{
-			AI_Output(self,other,"DIA_Hagen_PMSchulden_04_12");	//Как бы то ни было, я решил простить твои прегрешения.
-			AI_Output(self,other,"DIA_Hagen_PMSchulden_04_13");	//Смотри, чтобы этого больше не повторялось.
+			AI_Output(self,other,"DIA_Hagen_PMSchulden_04_12");	//In any case, I have decided to excuse your debts.
+			AI_Output(self,other,"DIA_Hagen_PMSchulden_04_13");	//See to it that you don't get into any more difficulties.
 			B_GrantPersonalAbsolution(self);
 		}
 		else
 		{
-			AI_Output(self,other,"DIA_Hagen_PMSchulden_04_14");	//Ты, тем не менее, заплатишь штраф в полном объеме.
+			AI_Output(self,other,"DIA_Hagen_PMSchulden_04_14");	//You will, nevertheless, pay your fines in full.
 			B_Say_Gold(self,other,Hagen_Schulden);
-			AI_Output(self,other,"DIA_Hagen_PMSchulden_04_15");	//Итак, ты будешь платить?
+			AI_Output(self,other,"DIA_Hagen_PMSchulden_04_15");	//So, do you want to pay?
 		};
 	};
 	if(B_GetGreatestPetzCrime(self) != CRIME_NONE)
@@ -192,49 +192,49 @@ func void DIA_Hagen_PETZMASTER_Info()
 	Hagen_Schulden = 0;
 	if(self.aivar[AIV_TalkedToPlayer] == FALSE)
 	{
-		AI_Output(self,other,"DIA_Hagen_PETZMASTER_04_00");	//Твоя слава опережает тебя. Ты нарушил законы города.
+		AI_Output(self,other,"DIA_Hagen_PETZMASTER_04_00");	//Your reputation precedes you. You have violated the laws of the city.
 	};
 	if(B_GetGreatestPetzCrime(self) == CRIME_MURDER)
 	{
-		AI_Output(self,other,"DIA_Hagen_PETZMASTER_04_01");	//Ты влип в дерьмо по уши.
-		AI_Output(self,other,"DIA_Hagen_PETZMASTER_04_02");	//Убийство - серьезное преступление!
+		AI_Output(self,other,"DIA_Hagen_PETZMASTER_04_01");	//You have gotten yourself into a fine mess.
+		AI_Output(self,other,"DIA_Hagen_PETZMASTER_04_02");	//Murder is a serious crime!
 		Hagen_Schulden = B_GetTotalPetzCounter(self) * 50 + 500;
 		if((PETZCOUNTER_City_Theft + PETZCOUNTER_City_Attack + PETZCOUNTER_City_Sheepkiller) > 0)
 		{
-			AI_Output(self,other,"DIA_Hagen_PETZMASTER_04_03");	//Не говоря уже о других обвинениях.
+			AI_Output(self,other,"DIA_Hagen_PETZMASTER_04_03");	//Not to mention your other offenses.
 		};
-		AI_Output(self,other,"DIA_Hagen_PETZMASTER_04_04");	//Страже приказано казнить убийц на месте.
-		AI_Output(self,other,"DIA_Hagen_PETZMASTER_04_05");	//Убийства неприемлемы в этом городе. Но ты можешь подтвердить свое раскаяние, заплатив штраф.
+		AI_Output(self,other,"DIA_Hagen_PETZMASTER_04_04");	//The guards have orders to execute every murderer on the spot.
+		AI_Output(self,other,"DIA_Hagen_PETZMASTER_04_05");	//Murder is not acceptable in this city. But you can show your remorse by paying your penalty
 	}
 	else if(B_GetGreatestPetzCrime(self) == CRIME_THEFT)
 	{
-		AI_Output(self,other,"DIA_Hagen_PETZMASTER_04_06");	//Ты обвиняешься в воровстве!
+		AI_Output(self,other,"DIA_Hagen_PETZMASTER_04_06");	//You are accused of theft!
 		if((PETZCOUNTER_City_Attack + PETZCOUNTER_City_Sheepkiller) > 0)
 		{
-			AI_Output(self,other,"DIA_Hagen_PETZMASTER_04_07");	//Не говоря уже о других преступлениях, о которых я слышал.
+			AI_Output(self,other,"DIA_Hagen_PETZMASTER_04_07");	//Not to mention the other things I have heard.
 		};
-		AI_Output(self,other,"DIA_Hagen_PETZMASTER_04_08");	//Это нарушение законов города. Ты должен заплатить штраф.
+		AI_Output(self,other,"DIA_Hagen_PETZMASTER_04_08");	//That is a violation of the laws of the city. You will pay a penalty for that.
 		Hagen_Schulden = B_GetTotalPetzCounter(self) * 50;
 	}
 	else if(B_GetGreatestPetzCrime(self) == CRIME_ATTACK)
 	{
-		AI_Output(self,other,"DIA_Hagen_PETZMASTER_04_09");	//Ты ввязался в драку. Таким образом ты нарушил закон.
+		AI_Output(self,other,"DIA_Hagen_PETZMASTER_04_09");	//You have been involved in a brawl. In doing so, you have violated the law.
 		if(PETZCOUNTER_City_Sheepkiller > 0)
 		{
-			AI_Output(self,other,"DIA_Hagen_PETZMASTER_04_10");	//А что там еще с овцой?
+			AI_Output(self,other,"DIA_Hagen_PETZMASTER_04_10");	//And what was that thing with the sheep?
 		};
-		AI_Output(self,other,"DIA_Hagen_PETZMASTER_04_11");	//Нарушение законов города - это нарушение законов Инноса.
-		AI_Output(self,other,"DIA_Hagen_PETZMASTER_04_12");	//Следовательно, ты должен заплатить за это.
+		AI_Output(self,other,"DIA_Hagen_PETZMASTER_04_11");	//A violation of the laws of the city - is a violation of the laws of Innos.
+		AI_Output(self,other,"DIA_Hagen_PETZMASTER_04_12");	//Therefore, you will pay for it.
 		Hagen_Schulden = B_GetTotalPetzCounter(self) * 50;
 	}
 	else if(B_GetGreatestPetzCrime(self) == CRIME_SHEEPKILLER)
 	{
-		AI_Output(self,other,"DIA_Hagen_PETZMASTER_04_13");	//Ты убил нашу овцу - я сначала даже не поверил в это.
-		AI_Output(self,other,"DIA_Hagen_PETZMASTER_04_14");	//Зачем ты делаешь все это?!
-		AI_Output(self,other,"DIA_Hagen_PETZMASTER_04_15");	//Ты должен заплатить компенсацию!
+		AI_Output(self,other,"DIA_Hagen_PETZMASTER_04_13");	//You have been after our sheep - I didn't want to believe it at first.
+		AI_Output(self,other,"DIA_Hagen_PETZMASTER_04_14");	//Why must I busy myself with such trifles?
+		AI_Output(self,other,"DIA_Hagen_PETZMASTER_04_15");	//You will have to pay compensation!
 		Hagen_Schulden = 100;
 	};
-	AI_Output(other,self,"DIA_Hagen_PETZMASTER_15_16");	//Сколько?
+	AI_Output(other,self,"DIA_Hagen_PETZMASTER_15_16");	//How much?
 	if(Hagen_Schulden > 1000)
 	{
 		Hagen_Schulden = 1000;
@@ -275,25 +275,25 @@ func void DIA_Lord_Hagen_Hallo_Info()
 	};
 	if(((Npc_KnowsInfo(other,DIA_Lothar_MESSAGE) || Npc_KnowsInfo(other,DIA_Lothar_Hagen)) && (Lothar_Day < Wld_GetDay())) || Npc_KnowsInfo(other,DIA_Lothar_EyeInnos) || (Andre_EyeInnos == TRUE))
 	{
-		AI_Output(self,other,"DIA_Lord_Hagen_Hallo_04_00");	//Я уже слышал о тебе.
+		AI_Output(self,other,"DIA_Lord_Hagen_Hallo_04_00");	//I have already heard of you.
 		if(Npc_KnowsInfo(other,DIA_Lothar_MESSAGE) || Npc_KnowsInfo(other,DIA_Lothar_Hagen))
 		{
 			if(Lothar_Day < Wld_GetDay())
 			{
-				AI_Output(self,other,"DIA_Lord_Hagen_Add_04_03");	//Лотар докладывал, что ты хочешь поговорить со мной.
+				AI_Output(self,other,"DIA_Lord_Hagen_Add_04_03");	//Lothar has reported that you wish to speak with me.
 			};
 		};
 		if(Npc_KnowsInfo(other,DIA_Lothar_EyeInnos) || (Andre_EyeInnos == TRUE))
 		{
-			AI_Output(self,other,"DIA_Lord_Hagen_Hallo_04_01");	//Ты чужеземец, который требует Глаз Инноса.
+			AI_Output(self,other,"DIA_Lord_Hagen_Hallo_04_01");	//You are the stranger who has demanded the Eye of Innos.
 		};
 	};
 	if((other.guild != GIL_NONE) && (other.guild != GIL_NOV))
 	{
-		AI_Output(self,other,"DIA_Lord_Hagen_Hallo_04_02");	//Я лорд Хаген.
-		AI_Output(self,other,"DIA_Lord_Hagen_Hallo_04_03");	//Паладин короля, воин нашего владыки Инноса и главнокомандующий Хориниса.
+		AI_Output(self,other,"DIA_Lord_Hagen_Hallo_04_02");	//I am Lord Hagen.
+		AI_Output(self,other,"DIA_Lord_Hagen_Hallo_04_03");	//Paladin of the king, warrior of our Lord Innos and commander-in-chief of Khorinis.
 	};
-	AI_Output(self,other,"DIA_Lord_Hagen_Hallo_04_04");	//Я очень занятой человек. Поэтому не трать мое время попусту. А теперь скажи, зачем ты здесь.
+	AI_Output(self,other,"DIA_Lord_Hagen_Hallo_04_04");	//I have much to do. So do not waste my time - tell me, rather, why you are here.
 };
 
 
@@ -303,7 +303,7 @@ instance DIA_Lord_Hagen_Frieden(C_Info)
 	nr = 2;
 	condition = DIA_Lord_Hagen_Frieden_Condition;
 	information = DIA_Lord_Hagen_Frieden_Info;
-	description = "Я принес предложение мира от наемников!";
+	description = "I bring an offer of peace from the mercenaries!";
 };
 
 
@@ -320,20 +320,20 @@ func int DIA_Lord_Hagen_Frieden_Condition()
 
 func void DIA_Lord_Hagen_Frieden_Info()
 {
-	AI_Output(other,self,"DIA_Lord_Hagen_Frieden_15_00");	//Я принес предложение мира от наемников!
-	AI_Output(self,other,"DIA_Lord_Hagen_Frieden_04_01");	//(раздражительно) Хм... покажи!
+	AI_Output(other,self,"DIA_Lord_Hagen_Frieden_15_00");	//I bring an offer of peace from the mercenaries!
+	AI_Output(self,other,"DIA_Lord_Hagen_Frieden_04_01");	//(grumpily) Hm - show me!
 	B_GiveInvItems(other,self,ItWr_Passage_MIS,1);
 	B_ReadFakeItem(self,other,FakeScroll,1);
-	AI_Output(self,other,"DIA_Lord_Hagen_Frieden_04_02");	//Я знаю генерала Ли. Мне также известно об обстоятельствах, при которых он был приговорен к исправительным работам в колонии.
-	AI_Output(self,other,"DIA_Lord_Hagen_Frieden_04_03");	//Я считаю его благородным человеком. Я готов даровать ему помилование - но только ему!
-	AI_Output(self,other,"DIA_Lord_Hagen_Frieden_04_04");	//Это не касается его людей. Впрочем, большинство из них - отъявленные головорезы и заслуживают наказания!
-	AI_Output(self,other,"DIA_Lord_Hagen_Frieden_04_05");	//Я ни за что не помилую их. Можешь так и передать Ли.
+	AI_Output(self,other,"DIA_Lord_Hagen_Frieden_04_02");	//I know General Lee. I also know the circumstances under which he was condemned to forced labor in the colony.
+	AI_Output(self,other,"DIA_Lord_Hagen_Frieden_04_03");	//I consider him to be an honorable man. I am prepared to grant him absolution - only him!
+	AI_Output(self,other,"DIA_Lord_Hagen_Frieden_04_04");	//That does not apply to his men, however. Most of them are dishonorable cut-throats and have earned their punishment!
+	AI_Output(self,other,"DIA_Lord_Hagen_Frieden_04_05");	//I shall certainly not offer them absolution. Report that to him.
 	Hagen_FriedenAbgelehnt = TRUE;
 	if(!Npc_KnowsInfo(other,DIA_Lord_Hagen_Armee))
 	{
-		AI_Output(self,other,"DIA_Lord_Hagen_Frieden_04_06");	//Это все?
+		AI_Output(self,other,"DIA_Lord_Hagen_Frieden_04_06");	//Was that all?
 	};
-	B_LogEntry(TOPIC_Frieden,"Лорд Хаген готов даровать прощение Ли, но не другим наемникам.");
+	B_LogEntry(TOPIC_Frieden,"Lord Hagen is willing to grant absolution to Lee, but not to any of the other mercenaries.");
 };
 
 
@@ -343,7 +343,7 @@ instance DIA_Lord_Hagen_Armee(C_Info)
 	nr = 2;
 	condition = DIA_Lord_Hagen_Armee_Condition;
 	information = DIA_Lord_Hagen_Armee_Info;
-	description = "Силы Зла собираются очень близко отсюда. В Долине Рудников.";
+	description = "The hosts of evil are gathering very close to here. In the Valley of Mines.";
 };
 
 
@@ -357,20 +357,20 @@ func int DIA_Lord_Hagen_Armee_Condition()
 
 func void DIA_Lord_Hagen_Armee_Info()
 {
-	AI_Output(other,self,"DIA_Lord_Hagen_Armee_15_00");	//Силы Зла собираются очень близко отсюда. В Долине Рудников.
-	AI_Output(self,other,"DIA_Lord_Hagen_Armee_04_01");	//В Долине Рудников? Мы отправили туда экспедицию. До нас также доходили сведения, что Проход оккупирован орками.
-	AI_Output(self,other,"DIA_Lord_Hagen_Armee_04_02");	//Но до сего момента до меня не доходило никаких сведений об армии Зла.
+	AI_Output(other,self,"DIA_Lord_Hagen_Armee_15_00");	//The hosts of evil are gathering very close to here. In the Valley of Mines.
+	AI_Output(self,other,"DIA_Lord_Hagen_Armee_04_01");	//In the Valley of Mines? We have dispatched an expedition there. We are also aware of reports that say the pass there is occupied by orcs.
+	AI_Output(self,other,"DIA_Lord_Hagen_Armee_04_02");	//But thus far, nothing has come to me of an army of Evil.
 	if(Npc_KnowsInfo(other,DIA_Lord_Hagen_Frieden))
 	{
-		AI_Output(self,other,"DIA_Lord_Hagen_Armee_04_03");	//Это что, такая уловка, чтобы я поверил, что мне необходимо заключить союз с наемниками?
-		AI_Output(other,self,"DIA_Lord_Hagen_Armee_15_04");	//Нет.
+		AI_Output(self,other,"DIA_Lord_Hagen_Armee_04_03");	//Is this merely a trick to make me believe that it is necessary to form an alliance with the mercenaries?
+		AI_Output(other,self,"DIA_Lord_Hagen_Armee_15_04");	//No.
 	};
-	AI_Output(self,other,"DIA_Lord_Hagen_Armee_04_05");	//(скептически) Что это еще за армия?
-	AI_Output(other,self,"DIA_Lord_Hagen_Armee_15_06");	//Армия драконов, которые собрали вокруг себя орды прислужников.
-	AI_Output(self,other,"DIA_Lord_Hagen_Armee_04_07");	//Драконов? Согласно старинным писаниям, драконов не видели уже много веков.
-	AI_Output(self,other,"DIA_Lord_Hagen_Armee_04_08");	//Скажи мне - почему я должен верить тому, что ты говоришь?
-	AI_Output(other,self,"DIA_Lord_Hagen_Armee_15_09");	//Вопрос не в том, должен ли ты мне верить. Вопрос в том, можешь ли ты себе позволить НЕ поверить мне в случае, если я говорю правду.
-	AI_Output(self,other,"DIA_Lord_Hagen_Armee_04_10");	//Пока я не получу доказательств, я не могу позволить себе послать еще людей туда.
+	AI_Output(self,other,"DIA_Lord_Hagen_Armee_04_05");	//(skeptical) What army is that supposed to be?
+	AI_Output(other,self,"DIA_Lord_Hagen_Armee_15_06");	//An army of dragons who have gathered hosts of their minions around them.
+	AI_Output(self,other,"DIA_Lord_Hagen_Armee_04_07");	//Dragons? According to the old scriptures it is many centuries since dragons were last sighted.
+	AI_Output(self,other,"DIA_Lord_Hagen_Armee_04_08");	//Tell me - why should I believe a word you say?
+	AI_Output(other,self,"DIA_Lord_Hagen_Armee_15_09");	//But the question isn't whether you can believe me. The question is whether you can afford NOT to believe me when I tell the truth.
+	AI_Output(self,other,"DIA_Lord_Hagen_Armee_04_10");	//As long as I have no proof, I cannot afford to send even more men there.
 };
 
 
@@ -381,7 +381,7 @@ instance DIA_Lord_Hagen_Proof(C_Info)
 	condition = DIA_Lord_Hagen_Proof_Condition;
 	information = DIA_Lord_Hagen_Proof_Info;
 	permanent = TRUE;
-	description = "То есть ты хочешь, чтобы я принес тебе доказательство?";
+	description = "So you want me to bring you proof?";
 };
 
 
@@ -395,16 +395,16 @@ func int DIA_Lord_Hagen_Proof_Condition()
 
 func void DIA_Lord_Hagen_Proof_Info()
 {
-	AI_Output(other,self,"DIA_Lord_Hagen_Proof_15_00");	//То есть ты хочешь, чтобы я принес тебе доказательство?
+	AI_Output(other,self,"DIA_Lord_Hagen_Proof_15_00");	//o you want me to bring you proof?
 	if(((other.guild != GIL_NONE) && (other.guild != GIL_NOV)) || (GuildlessMode == TRUE))
 	{
-		AI_Output(self,other,"DIA_Lord_Hagen_Proof_04_01");	//Именно. Пройди через Проход в Долину Рудников. Когда ты будешь там, найди нашу экспедицию, а когда ты найдешь их, поговори с командующим Гарондом.
-		AI_Output(self,other,"DIA_Lord_Hagen_Proof_04_02");	//Вряд ли кто-то лучше его знает ситуацию там.
-		AI_Output(self,other,"DIA_Lord_Hagen_Proof_04_03");	//Если он подтвердит твои слова, я буду готов помочь тебе.
-		AI_Output(other,self,"DIA_Lord_Hagen_Proof_15_04");	//Значит ли это, что ты отдашь мне Глаз Инноса?
-		AI_Output(self,other,"DIA_Lord_Hagen_Proof_04_05");	//Глаз Инноса... хорошо. Принеси мне доказательство, и я распоряжусь, чтобы тебе было позволено надеть этот амулет.
-		AI_Output(other,self,"DIA_Lord_Hagen_Proof_15_06");	//То есть я могу считать, что ты дал слово?
-		AI_Output(self,other,"DIA_Lord_Hagen_Proof_04_07");	//Можешь, так как я действительно дал его.
+		AI_Output(self,other,"DIA_Lord_Hagen_Proof_04_01");	//Precisely. Cross the pass and go to the Valley of Mines. Once there, seek out the expedition - and when you have found them, speak to Commander Garond.
+		AI_Output(self,other,"DIA_Lord_Hagen_Proof_04_02");	//If anyone knows the situation there, he will.
+		AI_Output(self,other,"DIA_Lord_Hagen_Proof_04_03");	//If he confirms your words, then I am prepared to help you.
+		AI_Output(other,self,"DIA_Lord_Hagen_Proof_15_04");	//Does that mean you'll hand over the Eye of Innos to me?
+		AI_Output(self,other,"DIA_Lord_Hagen_Proof_04_05");	//The Eye of Innos ... good. Bring me proof, then I shall see to it that you are permitted to wear the amulet.
+		AI_Output(other,self,"DIA_Lord_Hagen_Proof_15_06");	//Then can I say I've got your word in this matter?
+		AI_Output(self,other,"DIA_Lord_Hagen_Proof_04_07");	//You can - for you have it.
 		Hagen_BringProof = TRUE;
 	}
 	else
@@ -428,7 +428,7 @@ instance DIA_Lord_Hagen_Auge(C_Info)
 	nr = 2;
 	condition = DIA_Lord_Hagen_Auge_Condition;
 	information = DIA_Lord_Hagen_Auge_Info;
-	description = "Что ты знаешь о Глазе Инноса?";
+	description = "What do you know about the Eye of Innos?";
 };
 
 
@@ -439,13 +439,13 @@ func int DIA_Lord_Hagen_Auge_Condition()
 
 func void DIA_Lord_Hagen_Auge_Info()
 {
-	AI_Output(other,self,"DIA_Lord_Hagen_Auge_15_00");	//Что ты знаешь о Глазе Инноса?
-	AI_Output(self,other,"DIA_Lord_Hagen_Auge_04_01");	//Это божественный артефакт. (задумчиво) В древних пророчествах он упоминается в связи с драконами.
-	AI_Output(self,other,"DIA_Lord_Hagen_Auge_04_02");	//Однако писания также говорят, что его может носить только Избранный Инноса.
+	AI_Output(other,self,"DIA_Lord_Hagen_Auge_15_00");	//What do you know about the Eye of Innos?
+	AI_Output(self,other,"DIA_Lord_Hagen_Auge_04_01");	//It is a divine artifact. (pensive) In the old prophecies it is mentioned in connection with dragons.
+	AI_Output(self,other,"DIA_Lord_Hagen_Auge_04_02");	//However, the scriptures also say that only a Chosen of Innos can wear it.
 	if(other.guild == GIL_KDF)
 	{
-		AI_Output(other,self,"DIA_Lord_Hagen_Auge_15_03");	//Я и есть Избранный Инноса!
-		AI_Output(self,other,"DIA_Lord_Hagen_Auge_04_04");	//Тогда, возможно, ты действительно достоин получить этот амулет.
+		AI_Output(other,self,"DIA_Lord_Hagen_Auge_15_03");	//I AM a Chosen of Innos!
+		AI_Output(self,other,"DIA_Lord_Hagen_Auge_04_04");	//Then perhaps it will be possible for you to wear the amulet.
 	};
 };
 
@@ -456,7 +456,7 @@ instance DIA_Lord_Hagen_Pass(C_Info)
 	nr = 2;
 	condition = DIA_Lord_Hagen_Pass_Condition;
 	information = DIA_Lord_Hagen_Pass_Info;
-	description = "Как я пройду через Проход?";
+	description = "How am I supposed to get across the pass?";
 };
 
 
@@ -470,11 +470,11 @@ func int DIA_Lord_Hagen_Pass_Condition()
 
 func void DIA_Lord_Hagen_Pass_Info()
 {
-	AI_Output(other,self,"DIA_Lord_Hagen_Pass_15_00");	//Как я пройду через Проход?
-	AI_Output(self,other,"DIA_Lord_Hagen_Pass_04_01");	//Я дам тебе ключ от ворот Прохода. Однако тебе самому придется решать, как пробраться через толпы орков.
+	AI_Output(other,self,"DIA_Lord_Hagen_Pass_15_00");	//How am I supposed to get across the pass?
+	AI_Output(self,other,"DIA_Lord_Hagen_Pass_04_01");	//I shall give you the key to the gate to the pass. However, you will have to find your own way through the ranks of the orcs.
 	CreateInvItems(self,ItKe_Pass_MIS,1);
 	B_GiveInvItems(self,other,ItKe_Pass_MIS,1);
-	AI_Output(self,other,"DIA_Lord_Hagen_Pass_04_02");	//Да защитит тебя Иннос.
+	AI_Output(self,other,"DIA_Lord_Hagen_Pass_04_02");	//May Innos protect you.
 	MIS_OLDWORLD = LOG_RUNNING;
 	Log_CreateTopic(TOPIC_MISOLDWORLD,LOG_MISSION);
 	Log_SetTopicStatus(TOPIC_MISOLDWORLD,LOG_RUNNING);
@@ -494,7 +494,7 @@ instance DIA_Addon_Lord_Hagen_Ornament(C_Info)
 	nr = 10;
 	condition = DIA_Addon_Lord_Hagen_Ornament_Condition;
 	information = DIA_Addon_Lord_Hagen_Ornament_Info;
-	description = "Я ищу металлический орнамент.";
+	description = "I'm looking for a metal ornament.";
 };
 
 
@@ -508,9 +508,9 @@ func int DIA_Addon_Lord_Hagen_Ornament_Condition()
 
 func void DIA_Addon_Lord_Hagen_Ornament_Info()
 {
-	AI_Output(other,self,"DIA_Addon_Lord_Hagen_GiveOrnament_15_00");	//Я ищу металлический орнамент. Он должен был быть в круге камней у фермы Лобарта.
-	AI_Output(self,other,"DIA_Addon_Lord_Hagen_GiveOrnament_04_01");	//Ты имеешь в виду вот эту вещь? Мы думали, что это магическая руна, но оказалось, что она совершенно бесполезна.
-	AI_Output(self,other,"DIA_Addon_Lord_Hagen_GiveOrnament_04_02");	//Можешь ее забрать. Мне она не нужна.
+	AI_Output(other,self,"DIA_Addon_Lord_Hagen_GiveOrnament_15_00");	//I am looking for a metal ornament. It should have been by the stone circle near Lobart's farm.
+	AI_Output(self,other,"DIA_Addon_Lord_Hagen_GiveOrnament_04_01");	//If you mean this thing here ... we suspected that it might be a magical rune, but it turned out to be completely worthless.
+	AI_Output(self,other,"DIA_Addon_Lord_Hagen_GiveOrnament_04_02");	//You can have it if you like. I have no use for it.
 	CreateInvItems(self,ItMi_Ornament_Addon,1);
 	B_GiveInvItems(self,other,ItMi_Ornament_Addon,1);
 	Lord_Hagen_GotOrnament = TRUE;
@@ -524,7 +524,7 @@ instance DIA_Lord_Hagen_Khorinis(C_Info)
 	nr = 2;
 	condition = DIA_Lord_Hagen_Khorinis_Condition;
 	information = DIA_Lord_Hagen_Khorinis_Info;
-	description = "Зачем вы пришли в Хоринис?";
+	description = "Why have you come to Khorinis?";
 };
 
 
@@ -538,9 +538,9 @@ func int DIA_Lord_Hagen_Khorinis_Condition()
 
 func void DIA_Lord_Hagen_Khorinis_Info()
 {
-	AI_Output(other,self,"DIA_Lord_Hagen_Khorinis_15_00");	//Зачем вы пришли в Хоринис?
-	AI_Output(self,other,"DIA_Lord_Hagen_Khorinis_04_01");	//Мы выполняем важное задание королевства. Приказы нам исходят непосредственно от короля Робара.
-	AI_Output(self,other,"DIA_Lord_Hagen_Khorinis_04_02");	//Я говорил тебе, что мы отправили экспедицию в Долину Рудников. Это главная причина нашего присутствия здесь.
+	AI_Output(other,self,"DIA_Lord_Hagen_Khorinis_15_00");	//Why have you come to Khorinis?
+	AI_Output(self,other,"DIA_Lord_Hagen_Khorinis_04_01");	//We are on an important mission for the kingdom. Our orders come directly from King Rhobar.
+	AI_Output(self,other,"DIA_Lord_Hagen_Khorinis_04_02");	//I told you that we have sent an expedition to the Valley of Mines. That is the reason for our presence.
 };
 
 
@@ -553,7 +553,7 @@ instance DIA_Lord_Hagen_Minental(C_Info)
 	condition = DIA_Lord_Hagen_Minental_Condition;
 	information = DIA_Lord_Hagen_Minental_Info;
 	permanent = TRUE;
-	description = "А что ваши люди делают в Долине Рудников?";
+	description = "What are your men doing in the Valley of Mines?";
 };
 
 
@@ -567,10 +567,10 @@ func int DIA_Lord_Hagen_Minental_Condition()
 
 func void DIA_Lord_Hagen_Minental_Info()
 {
-	AI_Output(other,self,"DIA_Lord_Hagen_Minental_15_00");	//А что ваши люди делают в Долине Рудников?
+	AI_Output(other,self,"DIA_Lord_Hagen_Minental_15_00");	//What are your men doing in the Valley of Mines?
 	if((Hagen_BringProof == FALSE) && (other.guild != GIL_KDF))
 	{
-		AI_Output(self,other,"DIA_Lord_Hagen_Minental_04_01");	//Я не вижу причин рассказывать тебе об этом!
+		AI_Output(self,other,"DIA_Lord_Hagen_Minental_04_01");	//I see no reason to reveal that to you!
 	}
 	else
 	{
@@ -578,22 +578,22 @@ func void DIA_Lord_Hagen_Minental_Info()
 		{
 			if(Npc_KnowsInfo(other,DIA_Garond_NeedProof))
 			{
-				AI_Output(self,other,"DIA_Lord_Hagen_Minental_04_02");	//Ты был там. Ты должен знать.
+				AI_Output(self,other,"DIA_Lord_Hagen_Minental_04_02");	//You were there. You should know.
 			}
 			else if(Hagen_BringProof == TRUE)
 			{
-				AI_Output(self,other,"DIA_Lord_Hagen_Minental_04_03");	//Хорошо, так как ты все равно идешь туда, я все же расскажу тебе.
+				AI_Output(self,other,"DIA_Lord_Hagen_Minental_04_03");	//All right, since you are going there anyway, I might as well tell you.
 			};
 		};
-		AI_Output(self,other,"DIA_Lord_Hagen_Minental_04_04");	//Причиной всему - магическая руда. Она может решить исход этой войны.
-		AI_Output(self,other,"DIA_Lord_Hagen_Minental_04_05");	//Без достаточного количества оружия из магической руды у королевской армии нет ни единого шанса против элитных воинов орков.
+		AI_Output(self,other,"DIA_Lord_Hagen_Minental_04_04");	//This is all about the magic ore. It can decide the outcome of the war.
+		AI_Output(self,other,"DIA_Lord_Hagen_Minental_04_05");	//Without enough weapons made of magic ore, the king's army does not stand the slightest chance against the elite warriors of the orcs.
 		if((other.guild != GIL_SLD) && (other.guild != GIL_DJG))
 		{
-			AI_Output(self,other,"DIA_Lord_Hagen_Minental_04_06");	//А шахты с магической рудой, находящиеся на острове - последние, к которым у нас еще есть доступ.
+			AI_Output(self,other,"DIA_Lord_Hagen_Minental_04_06");	//And the ore mines here on the island are the last to which we still have access.
 		};
-		AI_Output(self,other,"DIA_Lord_Hagen_Minental_04_07");	//Как только наш корабль будет загружен рудой, мы отправимся назад, на материк.
-		AI_Output(other,self,"DIA_Lord_Hagen_Minental_15_08");	//Значит, война против орков идет плохо, да?
-		AI_Output(self,other,"DIA_Lord_Hagen_Minental_04_09");	//Я и так сказал тебе слишком много.
+		AI_Output(self,other,"DIA_Lord_Hagen_Minental_04_07");	//As soon as our ship is fully laden with ore, we shall sail back to the mainland.
+		AI_Output(other,self,"DIA_Lord_Hagen_Minental_15_08");	//The war against the orcs is going badly, then?
+		AI_Output(self,other,"DIA_Lord_Hagen_Minental_04_09");	//I have already told you too much.
 		KnowsPaladins_Ore = TRUE;
 		DIA_Lord_Hagen_Minental_noPerm = TRUE;
 	};
@@ -607,7 +607,7 @@ instance DIA_Hagen_CanTeach(C_Info)
 	condition = DIA_Hagen_CanTeach_Condition;
 	information = DIA_Hagen_CanTeach_Info;
 	permanent = TRUE;
-	description = "Я ищу мастера-мечника.";
+	description = "I'm looking for a swordmaster.";
 };
 
 
@@ -621,16 +621,16 @@ func int DIA_Hagen_CanTeach_Condition()
 
 func void DIA_Hagen_CanTeach_Info()
 {
-	AI_Output(other,self,"DIA_Hagen_CanTeach_15_00");	//Я ищу мастера-мечника.
+	AI_Output(other,self,"DIA_Hagen_CanTeach_15_00");	//I'm looking for a swordmaster.
 	if(!TeacherCanTrainTalent(NPC_TALENT_2H,TeachCondition_2H_Hagen))
 	{
 		B_Say(self,other,"$NOLEARNNOPOINTS");
 	}
 	else
 	{
-		AI_Output(self,other,"DIA_Hagen_CanTeach_04_01");	//Да? Считай, что ты нашел его.
+		AI_Output(self,other,"DIA_Hagen_CanTeach_04_01");	//So? You have found one.
 		Log_CreateTopic(TOPIC_CityTeacher,LOG_NOTE);
-		B_LogEntry(TOPIC_CityTeacher,"Лорд Хаген может обучить меня сражаться двуручным оружием.");
+		B_LogEntry(TOPIC_CityTeacher,"Lord Hagen can teach me to fight with two-handed weapons.");
 		LordHagen_Teach2H = TRUE;
 	};
 };
@@ -655,7 +655,7 @@ func void B_BuildLearnDialog_Hagen()
 		};
 		PrintScreen(PRINT_NoLearnOverMAX,-1,53,FONT_Screen,2);
 		B_Wulfgar_NoMoreTeach();
-		AI_Output(self,other,"DIA_Hagen_Teach_04_01");	//Да ведет твою руку в будущих свершениях мудрость мастера-мечника.
+		AI_Output(self,other,"DIA_Hagen_Teach_04_01");	//May your future deeds be guided by the wisdom of a swordmaster.
 		AI_StopProcessInfos(self);
 	};
 };
@@ -667,7 +667,7 @@ instance DIA_Hagen_Teach(C_Info)
 	condition = DIA_Hagen_Teach_Condition;
 	information = DIA_Hagen_Teach_Info;
 	permanent = TRUE;
-	description = "Приступим к обучению!";
+	description = "Let us begin (learn two-handed combat).";
 };
 
 
@@ -681,7 +681,7 @@ func int DIA_Hagen_Teach_Condition()
 
 func void DIA_Hagen_Teach_Info()
 {
-	AI_Output(other,self,"DIA_Hagen_Teach_15_00");	//Приступим к обучению!
+	AI_Output(other,self,"DIA_Hagen_Teach_15_00");	//Let us begin.
 	B_BuildLearnDialog_Hagen();
 };
 
@@ -713,7 +713,7 @@ instance DIA_Lord_Hagen_Knight(C_Info)
 	condition = DIA_Lord_Hagen_Knight_Condition;
 	information = DIA_Lord_Hagen_Knight_Info;
 	permanent = TRUE;
-	description = "Я хочу поступить на службу в орден.";
+	description = "I want to take up service with the order.";
 };
 
 
@@ -727,42 +727,42 @@ func int DIA_Lord_Hagen_Knight_Condition()
 
 func void DIA_Lord_Hagen_Knight_Info()
 {
-	AI_Output(other,self,"DIA_Lord_Hagen_Knight_15_00");	//Я хочу поступить на службу в орден.
+	AI_Output(other,self,"DIA_Lord_Hagen_Knight_15_00");	//I want to take up service with the order.
 	if((MIS_RescueBennet == LOG_SUCCESS) && (MIS_OLDWORLD == LOG_SUCCESS))
 	{
-		AI_Output(self,other,"DIA_Lord_Hagen_Knight_04_01");	//Хорошо, ты доказал, что у тебя есть мужество, опыт и знания, чтобы служить Инносу.
-		AI_Output(self,other,"DIA_Lord_Hagen_Knight_04_02");	//Твои дела свидетельствуют о том, что у тебя чистое сердце.
-		AI_Output(self,other,"DIA_Lord_Hagen_Knight_04_03");	//Если таково твое желание, наш орден с радостью примет тебя.
+		AI_Output(self,other,"DIA_Lord_Hagen_Knight_04_01");	//Good, you have proven that you have the courage, the skill and the knowledge to serve Innos.
+		AI_Output(self,other,"DIA_Lord_Hagen_Knight_04_02");	//Your deeds bear witness to a pure heart.
+		AI_Output(self,other,"DIA_Lord_Hagen_Knight_04_03");	//If it is your wish, then I shall bid you welcome to our order.
 		Info_ClearChoices(DIA_Lord_Hagen_Knight);
-		Info_AddChoice(DIA_Lord_Hagen_Knight,"Я еще не совсем уверен.",DIA_Lord_Hagen_Knight_No);
-		Info_AddChoice(DIA_Lord_Hagen_Knight,"Я готов!",DIA_Lord_Hagen_Knight_Yes);
+		Info_AddChoice(DIA_Lord_Hagen_Knight,"I'm not quite sure yet.",DIA_Lord_Hagen_Knight_No);
+		Info_AddChoice(DIA_Lord_Hagen_Knight,"I'm ready!",DIA_Lord_Hagen_Knight_Yes);
 	}
 	else
 	{
-		AI_Output(self,other,"DIA_Lord_Hagen_Knight_04_04");	//Стать воином Инноса означает полностью посвятить себя служению Инносу.
-		AI_Output(self,other,"DIA_Lord_Hagen_Knight_04_05");	//Только самые благородные и мужественные воины могут быть приняты в орден.
-		AI_Output(self,other,"DIA_Lord_Hagen_Knight_04_06");	//Если ты твердо решил стать паладином, ты должен доказать, что достоин этого.
+		AI_Output(self,other,"DIA_Lord_Hagen_Knight_04_04");	//To be a warrior of Innos means to devote yourself entirely to the cause of Innos.
+		AI_Output(self,other,"DIA_Lord_Hagen_Knight_04_05");	//Only the noblest and bravest warriors are accepted into our order.
+		AI_Output(self,other,"DIA_Lord_Hagen_Knight_04_06");	//If you are truly determined to become a paladin, you must prove that you are worthy.
 	};
 	Hagen_GaveInfoKnight = TRUE;
 };
 
 func void DIA_Lord_Hagen_Knight_No()
 {
-	AI_Output(other,self,"DIA_Lord_Hagen_Knight_No_15_00");	//Я еще не совсем уверен.
-	AI_Output(self,other,"DIA_Lord_Hagen_Knight_No_04_01");	//Тогда иди и освободи свое сердце от сомнений. Возвращайся, когда будешь готов.
+	AI_Output(other,self,"DIA_Lord_Hagen_Knight_No_15_00");	//I'm not quite sure yet.
+	AI_Output(self,other,"DIA_Lord_Hagen_Knight_No_04_01");	//Then go and free your heart of doubt. Return when you are prepared.
 	Info_ClearChoices(DIA_Lord_Hagen_Knight);
 };
 
 func void DIA_Lord_Hagen_Knight_Yes()
 {
-	AI_Output(other,self,"DIA_Lord_Hagen_Knight_Yes_15_00");	//Я готов!
-	AI_Output(self,other,"DIA_Lord_Hagen_Knight_Yes_04_01");	//(торжественно) Тогда так тому и быть!
-	AI_Output(self,other,"DIA_Lord_Hagen_Knight_Yes_04_02");	//(торжественно) Много людей вступило на этот путь и отдало свои жизни во имя Инноса.
-	AI_Output(self,other,"DIA_Lord_Hagen_Knight_Yes_04_03");	//(торжественно) Ты клянешься, что твои дела не опозорят их честь и будут прославлять Инноса?
-	AI_Output(other,self,"DIA_Lord_Hagen_Knight_Yes_15_04");	//Клянусь!
-	AI_Output(self,other,"DIA_Lord_Hagen_Knight_Yes_04_05");	//Тогда отныне ты принадлежишь к нашему братству.
-	AI_Output(self,other,"DIA_Lord_Hagen_Knight_Yes_04_06");	//Я произвожу тебя в воины Инноса.
-	AI_Output(self,other,"DIA_Lord_Hagen_Knight_Yes_04_07");	//Я даю тебе оружие и доспехи рыцаря. Носи их с гордостью, рыцарь!
+	AI_Output(other,self,"DIA_Lord_Hagen_Knight_Yes_15_00");	//I am ready!
+	AI_Output(self,other,"DIA_Lord_Hagen_Knight_Yes_04_01");	//(serious) Then so shall it be!
+	AI_Output(self,other,"DIA_Lord_Hagen_Knight_Yes_04_02");	//(serious) Many men have taken this path and given their lives in the name of Innos.
+	AI_Output(self,other,"DIA_Lord_Hagen_Knight_Yes_04_03");	//(serious) Do you swear that your deeds will honor their deaths and proclaim the fame of Innos?
+	AI_Output(other,self,"DIA_Lord_Hagen_Knight_Yes_15_04");	//I swear!
+	AI_Output(self,other,"DIA_Lord_Hagen_Knight_Yes_04_05");	//Then, from now on, you are a member of our fellowship.
+	AI_Output(self,other,"DIA_Lord_Hagen_Knight_Yes_04_06");	//I hereby appoint you a warrior of Innos.
+	AI_Output(self,other,"DIA_Lord_Hagen_Knight_Yes_04_07");	//I give to you the weapons and armor of a knight. Bear them with pride, knight!
 	B_SetGuild(hero,GIL_PAL);
 	if(Helmets_Enabled == TRUE)
 	{
@@ -784,12 +784,12 @@ func void DIA_Lord_Hagen_Knight_Yes()
 		B_GiveInvItems(self,other,ItMw_1H_PAL_Sword,1);
 	};
 	Snd_Play("LEVELUP");
-	AI_Output(self,other,"DIA_Lord_Hagen_Knight_Yes_04_08");	//С этого времени благодаря твоему рангу ты будешь иметь доступ в монастырь.
+	AI_Output(self,other,"DIA_Lord_Hagen_Knight_Yes_04_08");	//Henceforth, by virtue of your rank, you shall have access to the monastery.
 	if(!Npc_IsDead(Albrecht))
 	{
-		AI_Output(self,other,"DIA_Lord_Hagen_Knight_Yes_04_09");	//Альбрехт научит тебя магии, иди и поговори с ним.
+		AI_Output(self,other,"DIA_Lord_Hagen_Knight_Yes_04_09");	//Albrecht will teach you our magic, just go and talk to him.
 	};
-	AI_Output(self,other,"DIA_Lord_Hagen_Add_04_02");	//И, конечно же, наши казармы в верхней части города всегда открыты для тебя.
+	AI_Output(self,other,"DIA_Lord_Hagen_Add_04_02");	//And, of course, our quarters in the upper end of the city are now open to you.
 	Info_ClearChoices(DIA_Lord_Hagen_Knight);
 };
 
@@ -800,7 +800,7 @@ instance DIA_Lord_Hagen_WhatProof(C_Info)
 	nr = 991;
 	condition = DIA_Lord_Hagen_WhatProof_Condition;
 	information = DIA_Lord_Hagen_WhatProof_Info;
-	description = "Как я могу доказать, что достоин?";
+	description = "How can I prove myself worthy?";
 };
 
 
@@ -814,15 +814,15 @@ func int DIA_Lord_Hagen_WhatProof_Condition()
 
 func void DIA_Lord_Hagen_WhatProof_Info()
 {
-	AI_Output(other,self,"DIA_Lord_Hagen_WhatProof_15_00");	//Как я могу доказать, что достоин?
-	AI_Output(self,other,"DIA_Lord_Hagen_WhatProof_04_01");	//Твои дела покажут, достоин ты или нет.
-	AI_Output(self,other,"DIA_Lord_Hagen_WhatProof_04_02");	//Мы сражаемся за свободу и справедливость во имя Инноса.
-	AI_Output(self,other,"DIA_Lord_Hagen_WhatProof_04_03");	//Мы сражаемся против Белиара и его приспешников, которые жаждут уничтожить орден Инноса.
-	AI_Output(other,self,"DIA_Lord_Hagen_WhatProof_15_04");	//Я понимаю.
-	AI_Output(self,other,"DIA_Lord_Hagen_WhatProof_04_05");	//Ты ничего не понимаешь! Наша честь - наша жизнь, а наша жизнь - Иннос.
-	AI_Output(self,other,"DIA_Lord_Hagen_WhatProof_04_06");	//Паладин идет в бой с именем Инноса на устах, и многие из нас положили свою жизнь на алтарь вечной борьбы Добра со Злом.
-	AI_Output(self,other,"DIA_Lord_Hagen_WhatProof_04_07");	//Все мы как один посвятили себя этой борьбе. Если мы потерпим поражение, мы оскверним память наших павших товарищей.
-	AI_Output(self,other,"DIA_Lord_Hagen_WhatProof_04_08");	//Только тот, кто сердцем понимает это, достоин быть паладином.
+	AI_Output(other,self,"DIA_Lord_Hagen_WhatProof_15_00");	//How can I prove myself worthy?
+	AI_Output(self,other,"DIA_Lord_Hagen_WhatProof_04_01");	//Your deeds will show whether you are worthy.
+	AI_Output(self,other,"DIA_Lord_Hagen_WhatProof_04_02");	//We fight for freedom and justice in the name of Innos.
+	AI_Output(self,other,"DIA_Lord_Hagen_WhatProof_04_03");	//We fight against Beliar and his henchmen, who want to destroy the just order of Innos.
+	AI_Output(other,self,"DIA_Lord_Hagen_WhatProof_15_04");	//I understand.
+	AI_Output(self,other,"DIA_Lord_Hagen_WhatProof_04_05");	//You understand nothing at all! Our honor is our life and our life is Innos.
+	AI_Output(self,other,"DIA_Lord_Hagen_WhatProof_04_06");	//A paladin goes to battle praising Innos, and many of us have lost their lives on the altar of the eternal strife between Good and Evil.
+	AI_Output(self,other,"DIA_Lord_Hagen_WhatProof_04_07");	//Every single one of us has committed himself to this tradition. If we fail, we tarnish the deeds of our fallen comrades.
+	AI_Output(self,other,"DIA_Lord_Hagen_WhatProof_04_08");	//Only he who truly understands this is worthy of being a paladin.
 };
 
 
@@ -835,7 +835,7 @@ instance DIA_Lord_Hagen_KAP3U4_PERM(C_Info)
 	condition = DIA_Lord_Hagen_KAP3U4_PERM_Condition;
 	information = DIA_Lord_Hagen_KAP3U4_PERM_Info;
 	permanent = TRUE;
-	description = "Как ситуация?";
+	description = "How are things?";
 };
 
 
@@ -849,20 +849,20 @@ func int DIA_Lord_Hagen_KAP3U4_PERM_Condition()
 
 func void DIA_Lord_Hagen_KAP3U4_PERM_Info()
 {
-	AI_Output(other,self,"DIA_Lord_Hagen_KAP3U4_PERM_15_00");	//Как ситуация?
+	AI_Output(other,self,"DIA_Lord_Hagen_KAP3U4_PERM_15_00");	//How's the situation?
 	if(MIS_OLDWORLD == LOG_SUCCESS)
 	{
-		AI_Output(self,other,"DIA_Lord_Hagen_Add_04_04");	//Я должен найти способ спасти эту экспедицию.
-		AI_Output(self,other,"DIA_Lord_Hagen_Add_04_05");	//Мы должны сделать что-то с драконами.
+		AI_Output(self,other,"DIA_Lord_Hagen_Add_04_04");	//I must find a way to rescue this expedition.
+		AI_Output(self,other,"DIA_Lord_Hagen_Add_04_05");	//We must do something against the dragons.
 		if(Hagen_KnowsEyeKaputt == FALSE)
 		{
-			AI_Output(self,other,"DIA_Lord_Hagen_Add_04_06");	//(себе под нос) Возможно, Глаз Инноса может спасти нас всех...
+			AI_Output(self,other,"DIA_Lord_Hagen_Add_04_06");	//(to himself) Perhaps the Eye of Innos can save us all now ...
 		};
 	}
 	else
 	{
-		AI_Output(self,other,"DIA_Lord_Hagen_KAP3U4_PERM_04_01");	//Я с ума сойду здесь. Я солдат, а не бюрократ.
-		AI_Output(self,other,"DIA_Lord_Hagen_KAP3U4_PERM_04_02");	//Из-за всей этой бумажной работы, что я должен делать, я уже почти забыл ощущение клинка в руке.
+		AI_Output(self,other,"DIA_Lord_Hagen_KAP3U4_PERM_04_01");	//I shall go mad here. I am a soldier, not a bureaucrat.
+		AI_Output(self,other,"DIA_Lord_Hagen_KAP3U4_PERM_04_02");	//With all this paperwork that I must do, I barely remember what my sword feels like in my hand.
 	};
 };
 
@@ -873,7 +873,7 @@ instance DIA_Lord_Hagen_EyeBroken(C_Info)
 	nr = 1;
 	condition = DIA_Lord_Hagen_EyeBroken_Condition;
 	information = DIA_Lord_Hagen_EyeBroken_Info;
-	description = "Глаз у меня, но он поврежден.";
+	description = "I have the Eye - it is broken.";
 };
 
 
@@ -898,22 +898,22 @@ func void DIA_Lord_Hagen_EyeBroken_Info()
 {
 	if(Npc_HasItems(other,ItMi_InnosEye_Broken_MIS))
 	{
-		AI_Output(other,self,"DIA_Lord_Hagen_Add_15_07");	//Глаз у меня, но он поврежден.
+		AI_Output(other,self,"DIA_Lord_Hagen_Add_15_07");	//I have the Eye - it is broken.
 	}
 	else
 	{
 		DIA_Common_InnosEyeBroken();
 	};
-	AI_Output(self,other,"DIA_Lord_Hagen_Add_04_08");	//ЧТО? О, Иннос! Что ты наделал? Нам нужен этот Глаз!
-	AI_Output(self,other,"DIA_Lord_Hagen_Add_04_09");	//Поговори с Пирокаром! Должен быть способ восстановить его.
+	AI_Output(self,other,"DIA_Lord_Hagen_Add_04_08");	//WHAT? By Innos! What have you done? We need the Eye!
+	AI_Output(self,other,"DIA_Lord_Hagen_Add_04_09");	//Speak to Pyrokar! There must be a way to put it back together.
 	Hagen_KnowsEyeKaputt = TRUE;
 };
 
 
 func void B_Hagen_GiveTeleportRune()
 {
-	AI_Output(self,other,"DIA_Lord_Hagen_Add_04_00");	//И еще одно, прежде чем ты уйдешь...
-	AI_Output(self,other,"DIA_Lord_Hagen_Add_04_01");	//Возьми эту руну в знак моей благодарности. Она вернет тебя в город, когда ты этого захочешь.
+	AI_Output(self,other,"DIA_Lord_Hagen_Add_04_00");	//One more thing, before you go...
+	AI_Output(self,other,"DIA_Lord_Hagen_Add_04_01");	//Take this rune as a token of my gratitude. It will take you safely back to the city whenever you want.
 	B_GiveInvItems(self,other,ItRu_TeleportSeaport,1);
 };
 
@@ -923,7 +923,7 @@ instance DIA_Lord_Hagen_BACKINTOWN(C_Info)
 	nr = 2;
 	condition = DIA_Lord_Hagen_BACKINTOWN_Condition;
 	information = DIA_Lord_Hagen_BACKINTOWN_Info;
-	description = "Я принес тебе новости от Гаронда. Вот, он начертал эти строки для тебя.";
+	description = "I bring you news from Garond.";
 };
 
 
@@ -940,24 +940,24 @@ func int DIA_Lord_Hagen_BACKINTOWN_Condition()
 
 func void DIA_Lord_Hagen_BACKINTOWN_Info()
 {
-	AI_Output(other,self,"DIA_Lord_Hagen_BACKINTOWN_15_00");	//Я принес тебе новости от Гаронда. Вот, он начертал эти строки для тебя.
+	AI_Output(other,self,"DIA_Lord_Hagen_BACKINTOWN_15_00");	//I bring you news from Garond. Here, he gave me these lines for you.
 	AI_WaitTillEnd(self,other);
 	B_GiveInvItems(other,self,ItWr_PaladinLetter_MIS,1);
 	B_ReadFakeItem(self,other,FakeScroll,1);
-	AI_Output(self,other,"DIA_Lord_Hagen_BACKINTOWN_04_01");	//Наша ситуация хуже, чем я опасался. Но доложи мне о ситуации в Долине Рудников!
-	AI_Output(other,self,"DIA_Lord_Hagen_BACKINTOWN_15_02");	//Паладины заперты в замке Долины Рудников, окруженном орками.
-	AI_Output(other,self,"DIA_Lord_Hagen_BACKINTOWN_15_03");	//Они потеряли много людей в старательских операциях и добыли очень мало руды.
-	AI_Output(other,self,"DIA_Lord_Hagen_BACKINTOWN_15_04");	//И, должен добавить, без помощи извне им всем скоро придет конец. Вот такие дела.
-	AI_Output(self,other,"DIA_Lord_Hagen_BACKINTOWN_04_05");	//Я должен найти способ спасти эту экспедицию. Ты многое сделал для нас. Иннос благодарит тебя...
-	AI_Output(other,self,"DIA_Lord_Hagen_BACKINTOWN_15_06");	//Мне не интересна его благодарность. Мне нужен его Глаз.
+	AI_Output(self,other,"DIA_Lord_Hagen_BACKINTOWN_04_01");	//Our situation is worse than I had feared. But report to me on the situation in the Valley of Mines.
+	AI_Output(other,self,"DIA_Lord_Hagen_BACKINTOWN_15_02");	//The paladins are holed up in the castle in the Valley of mines, surrounded by orcs.
+	AI_Output(other,self,"DIA_Lord_Hagen_BACKINTOWN_15_03");	//There were many casualties in the prospecting operations, and there's barely any ore left.
+	AI_Output(other,self,"DIA_Lord_Hagen_BACKINTOWN_15_04");	//Well, I should say that, without any help, the lads are lost. That's how it looks.
+	AI_Output(self,other,"DIA_Lord_Hagen_BACKINTOWN_04_05");	//I shall find a way to rescue this expedition. You have done much for us. Innos will thank you ...
+	AI_Output(other,self,"DIA_Lord_Hagen_BACKINTOWN_15_06");	//I'm not all that interested in his gratitude. I want his eye.
 	if((other.guild != GIL_PAL) && (other.guild != GIL_KDF))
 	{
-		AI_Output(self,other,"DIA_Lord_Hagen_BACKINTOWN_04_07");	//Да, конечно. Я держу свое слово. Возьми это письмо. Оно откроет перед тобой монастырские врата.
+		AI_Output(self,other,"DIA_Lord_Hagen_BACKINTOWN_04_07");	//Yes, of course. I stand by my word. Take this letter. It will open the monastery gates to you.
 	};
-	AI_Output(self,other,"DIA_Lord_Hagen_BACKINTOWN_04_08");	//Поговори с Пирокаром, высшим магом Огня, и покажи ему это письмо с полномочиями. Он предоставит тебе доступ к Глазу Инноса.
+	AI_Output(self,other,"DIA_Lord_Hagen_BACKINTOWN_04_08");	//Speak with Pyrokar, the highest Fire Magician, and show him this authorization. He will grant you access to the Eye of Innos.
 	CreateInvItems(self,ItWr_PermissionToWearInnosEye_MIS,1);
 	B_GiveInvItems(self,other,ItWr_PermissionToWearInnosEye_MIS,1);
-	B_LogEntry(TOPIC_INNOSEYE,"Лорд Хаген дал мне письмо. Оно заставит мастера Пирокара в монастыре отдать мне Глаз Инноса.");
+	B_LogEntry(TOPIC_INNOSEYE,"Lord Hagen's given me a message. This will cause Master Pyrokar to hand me the Eye of Innos at the monastery.");
 	if(MIS_RescueBennet != LOG_SUCCESS)
 	{
 		B_Hagen_GiveTeleportRune();
@@ -1017,7 +1017,7 @@ instance DIA_Lord_Hagen_RescueBennet(C_Info)
 	condition = DIA_Lord_Hagen_RescueBennet_Condition;
 	information = DIA_Lord_Hagen_RescueBennet_Info;
 	permanent = TRUE;
-	description = "Мне нужно поговорить с тобой о Беннете.";
+	description = "I need to talk to you about Bennet.";
 };
 
 
@@ -1034,27 +1034,27 @@ func int DIA_Lord_Hagen_RescueBennet_Condition()
 
 func void DIA_Lord_Hagen_RescueBennet_Info()
 {
-	AI_Output(other,self,"DIA_Lord_Hagen_RescueBennet_15_00");	//Мне нужно поговорить с тобой о Беннете.
+	AI_Output(other,self,"DIA_Lord_Hagen_RescueBennet_15_00");	//I need to talk to you about Bennet.
 	if(Hagen_einmalBennet == FALSE)
 	{
-		AI_Output(self,other,"DIA_Lord_Hagen_RescueBennet_04_01");	//Но этот наемник убил одного из моих людей!
+		AI_Output(self,other,"DIA_Lord_Hagen_RescueBennet_04_01");	//But that's the mercenary who murdered one of my men.
 		Hagen_einmalBennet = TRUE;
 	};
 	Info_ClearChoices(DIA_Lord_Hagen_RescueBennet);
 	Info_AddChoice(DIA_Lord_Hagen_RescueBennet,Dialog_Back,DIA_Lord_Hagen_RescueBennet_Back);
-	Info_AddChoice(DIA_Lord_Hagen_RescueBennet,"Почему ты так уверен, что убийца именно Беннет?",DIA_Lord_Hagen_RescueBennet_WhySure);
-	Info_AddChoice(DIA_Lord_Hagen_RescueBennet,"Я верю, что Беннет невиновен.",DIA_Lord_Hagen_RescueBennet_Innoscent);
+	Info_AddChoice(DIA_Lord_Hagen_RescueBennet,"How come you're so sure that Bennet is the killer?",DIA_Lord_Hagen_RescueBennet_WhySure);
+	Info_AddChoice(DIA_Lord_Hagen_RescueBennet,"I believe that Bennet is innocent.",DIA_Lord_Hagen_RescueBennet_Innoscent);
 	if((MIS_RitualInnosEyeRepair == LOG_RUNNING) && (Hagen_KnowsEyeKaputt == TRUE))
 	{
-		Info_AddChoice(DIA_Lord_Hagen_RescueBennet,"Беннет мог бы помочь нам починить Глаз Инноса.",DIA_Lord_Hagen_RescueBennet_Hilfe);
+		Info_AddChoice(DIA_Lord_Hagen_RescueBennet,"Bennet could help us to repair the Eye of Innos.",DIA_Lord_Hagen_RescueBennet_Hilfe);
 	};
 };
 
 func void DIA_Lord_Hagen_RescueBennet_Hilfe()
 {
-	AI_Output(other,self,"DIA_Lord_Hagen_Add_15_16");	//Беннет мог бы помочь нам починить Глаз Инноса.
-	AI_Output(self,other,"DIA_Lord_Hagen_Add_04_17");	//Даже если бы он мог вызвать самого Инноса на землю...
-	AI_Output(self,other,"DIA_Lord_Hagen_Add_04_18");	//Он убил паладина. За это он будет казнен!
+	AI_Output(other,self,"DIA_Lord_Hagen_Add_15_16");	//Bennet could help us to repair the Eye of Innos.
+	AI_Output(self,other,"DIA_Lord_Hagen_Add_04_17");	//Even if he could summon down the power of Innos himself to earth ...
+	AI_Output(self,other,"DIA_Lord_Hagen_Add_04_18");	//He has murdered a paladin. He will be executed for that!
 };
 
 func void DIA_Lord_Hagen_RescueBennet_Back()
@@ -1064,13 +1064,13 @@ func void DIA_Lord_Hagen_RescueBennet_Back()
 
 func void DIA_Lord_Hagen_RescueBennet_WhySure()
 {
-	AI_Output(other,self,"DIA_Lord_Hagen_RescueBennet_WhySure_15_00");	//Почему ты так уверен, что убийца именно Беннет?
-	AI_Output(self,other,"DIA_Lord_Hagen_RescueBennet_WhySure_04_01");	//У нас есть свидетель.
-	AI_Output(self,other,"DIA_Lord_Hagen_RescueBennet_WhySure_04_02");	//Как видишь, нет никаких сомнений в виновности этого наемника.
-	AI_Output(other,self,"DIA_Lord_Hagen_RescueBennet_Witness_15_00");	//Кто этот свидетель?
-	AI_Output(self,other,"DIA_Lord_Hagen_RescueBennet_Witness_04_01");	//Корнелиус, секретарь губернатора, видел, как произошло убийство.
-	AI_Output(self,other,"DIA_Lord_Hagen_RescueBennet_Witness_04_02");	//Его описание подходит к Беннету, в этом нет никаких сомнений. По моему мнению, это достаточное доказательство.
-	AI_Output(self,other,"DIA_Lord_Hagen_RescueBennet_Witness_04_03");	//Этот наемник будет повешен за измену.
+	AI_Output(other,self,"DIA_Lord_Hagen_RescueBennet_WhySure_15_00");	//How come you're so sure that Bennet is the killer?
+	AI_Output(self,other,"DIA_Lord_Hagen_RescueBennet_WhySure_04_01");	//We have a witness.
+	AI_Output(self,other,"DIA_Lord_Hagen_RescueBennet_WhySure_04_02");	//As you see, there is no doubt about the mercenary's guilt.
+	AI_Output(other,self,"DIA_Lord_Hagen_RescueBennet_Witness_15_00");	//Who is that witness?
+	AI_Output(self,other,"DIA_Lord_Hagen_RescueBennet_Witness_04_01");	//Cornelius, the governor's secretary, saw the murder.
+	AI_Output(self,other,"DIA_Lord_Hagen_RescueBennet_Witness_04_02");	//His description fits Bennet, no doubt about that. As far as I am concerned, that settles the matter.
+	AI_Output(self,other,"DIA_Lord_Hagen_RescueBennet_Witness_04_03");	//The mercenary will hang for treason.
 	if(RescueBennet_KnowsCornelius == FALSE)
 	{
 		if(!Npc_IsDead(Cornelius))
@@ -1078,18 +1078,18 @@ func void DIA_Lord_Hagen_RescueBennet_WhySure()
 			Cornelius.guild = GIL_NONE;
 			Cornelius.aivar[AIV_CommentedPlayerCrime] = FALSE;
 		};
-		B_LogEntry(TOPIC_RescueBennet,"Корнелиус, секретарь губернатора, является свидетелем. Он утверждает, что был свидетелем убийства.");
+		B_LogEntry(TOPIC_RescueBennet,"Cornelius, the governor's secretary, is the witness. He claims to have witnessed the murder.");
 		RescueBennet_KnowsCornelius = TRUE;
 	};
 };
 
 func void DIA_Lord_Hagen_RescueBennet_Innoscent()
 {
-	AI_Output(other,self,"DIA_Lord_Hagen_RescueBennet_Innoscent_15_00");	//Я верю, что Беннет невиновен.
-	AI_Output(self,other,"DIA_Lord_Hagen_RescueBennet_Innoscent_04_01");	//Доказательства налицо. Он виновен.
-	AI_Output(other,self,"DIA_Lord_Hagen_RescueBennet_Innoscent_15_02");	//А что если доказательства неверны?
-	AI_Output(self,other,"DIA_Lord_Hagen_RescueBennet_Innoscent_04_03");	//Выбирай слова. Ты выдвигаешь серьезное обвинение.
-	AI_Output(self,other,"DIA_Lord_Hagen_RescueBennet_Innoscent_04_04");	//Если ты не можешь представить доказательство того, что свидетель солгал, тебе лучше попридержать язык.
+	AI_Output(other,self,"DIA_Lord_Hagen_RescueBennet_Innoscent_15_00");	//I believe that Bennet is innocent.
+	AI_Output(self,other,"DIA_Lord_Hagen_RescueBennet_Innoscent_04_01");	//The evidence is clear. He is guilty.
+	AI_Output(other,self,"DIA_Lord_Hagen_RescueBennet_Innoscent_15_02");	//So what if the proof is wrong?
+	AI_Output(self,other,"DIA_Lord_Hagen_RescueBennet_Innoscent_04_03");	//Be careful what you say. You raise some serious accusations.
+	AI_Output(self,other,"DIA_Lord_Hagen_RescueBennet_Innoscent_04_04");	//If you cannot present me with evidence that the witness lied, then you had best hold your tongue.
 };
 
 
@@ -1100,7 +1100,7 @@ instance DIA_Lord_Hagen_Cornelius(C_Info)
 	condition = DIA_Lord_Hagen_Cornelius_Condition;
 	information = DIA_Lord_Hagen_Cornelius_Info;
 	permanent = TRUE;
-	description = "Корнелиус солгал.";
+	description = "Cornelius lied.";
 };
 
 
@@ -1121,28 +1121,28 @@ func void DIA_Lord_Hagen_Cornelius_Info()
 	{
 		AI_Teleport(Cornelius,"NW_CITY_HABOUR_KASERN_BORKA");
 	};
-	AI_Output(other,self,"DIA_Lord_Hagen_Cornelius_15_00");	//Корнелиус солгал.
-	AI_Output(self,other,"DIA_Lord_Hagen_Cornelius_04_01");	//Откуда тебе это известно?
-	AI_Output(other,self,"DIA_Lord_Hagen_Cornelius_15_02");	//Вот, у меня его дневник. Все в нем.
+	AI_Output(other,self,"DIA_Lord_Hagen_Cornelius_15_00");	//Cornelius lied.
+	AI_Output(self,other,"DIA_Lord_Hagen_Cornelius_04_01");	//How do you know that?
+	AI_Output(other,self,"DIA_Lord_Hagen_Cornelius_15_02");	//Here, I've got his diary. Everything's in there.
 	B_GiveInvItems(other,self,ItWr_CorneliusTagebuch_MIS,1);
 	B_ReadFakeItem(self,other,OpenBook1,3);
-	AI_Output(self,other,"DIA_Lord_Hagen_Cornelius_04_03");	//(в ярости) Ах, гнусная мразь!
-	AI_Output(self,other,"DIA_Lord_Hagen_Cornelius_04_04");	//Перед лицом новых доказательств мне не остается ничего другого.
-	AI_Output(self,other,"DIA_Lord_Hagen_Cornelius_04_05");	//Властью, данной мне королем и церковью, я провозглашаю...
-	AI_Output(self,other,"DIA_Lord_Hagen_Cornelius_04_06");	//... что с заключенного Беннета снимаются все обвинения и он подлежит освобождению.
+	AI_Output(self,other,"DIA_Lord_Hagen_Cornelius_04_03");	//(furious) That slimy little criminal!
+	AI_Output(self,other,"DIA_Lord_Hagen_Cornelius_04_04");	//In view of the new evidence, there is nothing else I can do.
+	AI_Output(self,other,"DIA_Lord_Hagen_Cornelius_04_05");	//By virtue of the office granted me by king and church, I declare...
+	AI_Output(self,other,"DIA_Lord_Hagen_Cornelius_04_06");	//...that the prisoner Bennet is exonerated of all charges and is thereby a free man.
 	B_NpcSetReleased(Bennet);
 	B_StartOtherRoutine(Bennet,"START");
 	B_StartOtherRoutine(Hodges,"START");
-	AI_Output(self,other,"DIA_Lord_Hagen_Cornelius_04_07");	//Корнелиус должен быть немедленно посажен под арест за лжесвидетельство.
+	AI_Output(self,other,"DIA_Lord_Hagen_Cornelius_04_07");	//Cornelius is to be taken into immediate custody for perjury.
 	if(Npc_IsDead(Cornelius))
 	{
-		AI_Output(other,self,"DIA_Lord_Hagen_Cornelius_15_08");	//Можешь не беспокоиться. Корнелиус мертв.
-		AI_Output(self,other,"DIA_Lord_Hagen_Cornelius_04_09");	//Значит, он уже понес заслуженное наказание. Отлично.
+		AI_Output(other,self,"DIA_Lord_Hagen_Cornelius_15_08");	//Save yourself the trouble. Cornelius is dead.
+		AI_Output(self,other,"DIA_Lord_Hagen_Cornelius_04_09");	//Then he has already received his just punishment. Well done.
 	}
 	else if(CorneliusFlee == TRUE)
 	{
-		AI_Output(other,self,"DIA_Lord_Hagen_Cornelius_15_10");	//Он сбежал.
-		AI_Output(self,other,"DIA_Lord_Hagen_Cornelius_04_11");	//Рано или поздно, он объявится. И тогда мы арестуем его.
+		AI_Output(other,self,"DIA_Lord_Hagen_Cornelius_15_10");	//He's made himself scarce.
+		AI_Output(self,other,"DIA_Lord_Hagen_Cornelius_04_11");	//Sooner or later, he will turn up. Then we shall arrest him.
 	}
 	else
 	{
@@ -1155,7 +1155,7 @@ func void DIA_Lord_Hagen_Cornelius_Info()
 	B_GivePlayerXP(XP_RescueBennet);
 	if(other.guild == GIL_MIL)
 	{
-		AI_Output(self,other,"DIA_Lord_Hagen_Cornelius_04_12");	//Твои дела спасли нас от бесчестья.
+		AI_Output(self,other,"DIA_Lord_Hagen_Cornelius_04_12");	//Your deeds would redound to the honor of one of our own.
 	};
 	if(MIS_OLDWORLD != LOG_SUCCESS)
 	{
@@ -1170,7 +1170,7 @@ instance DIA_Lord_Hagen_AugeAmStart(C_Info)
 	nr = 4;
 	condition = DIA_Lord_Hagen_AugeAmStart_Condition;
 	information = DIA_Lord_Hagen_AugeAmStart_Info;
-	description = "Я надел Глаз!";
+	description = "I carry the Eye!";
 };
 
 
@@ -1184,18 +1184,18 @@ func int DIA_Lord_Hagen_AugeAmStart_Condition()
 
 func void DIA_Lord_Hagen_AugeAmStart_Info()
 {
-	AI_Output(other,self,"DIA_Lord_Hagen_Add_15_10");	//Я надел Глаз!
-	AI_Output(self,other,"DIA_Lord_Hagen_Add_04_11");	//(благоговейно) Ты носишь Глаз!
+	AI_Output(other,self,"DIA_Lord_Hagen_Add_15_10");	//I carry the Eye!
+	AI_Output(self,other,"DIA_Lord_Hagen_Add_04_11");	//(reverently) You bear the Eye!
 	if(Hagen_KnowsEyeKaputt == TRUE)
 	{
-		AI_Output(self,other,"DIA_Lord_Hagen_Add_04_12");	//И ты восстановил его!
+		AI_Output(self,other,"DIA_Lord_Hagen_Add_04_12");	//And you have put it back together!
 	};
-	AI_Output(self,other,"DIA_Lord_Hagen_Add_04_13");	//Значит, ты Избранный Инноса!
+	AI_Output(self,other,"DIA_Lord_Hagen_Add_04_13");	//Then you are a Chosen of Innos!
 	if(MIS_AllDragonsDead == FALSE)
 	{
-		AI_Output(other,self,"DIA_Lord_Hagen_Add_15_14");	//Я должен отправляться в путь и убить всех драконов в Долине Рудников!
+		AI_Output(other,self,"DIA_Lord_Hagen_Add_15_14");	//I shall set out and kill all the dragons in the Valley of Mines!
 	};
-	AI_Output(self,other,"DIA_Lord_Hagen_Add_04_15");	//Иди с Инносом и уничтожь Зло с его помощью!
+	AI_Output(self,other,"DIA_Lord_Hagen_Add_04_15");	//Go with Innos and destroy Evil with his power!
 };
 
 
@@ -1206,7 +1206,7 @@ instance DIA_Lord_Hagen_ANTIPALADINE(C_Info)
 	condition = DIA_Lord_Hagen_ANTIPALADINE_Condition;
 	information = DIA_Lord_Hagen_ANTIPALADINE_Info;
 	permanent = TRUE;
-	description = "Элитные воины орков нападают на наши земли.";
+	description = "The orcs' elite warriors are attacking the land.";
 };
 
 
@@ -1227,40 +1227,40 @@ func int DIA_Lord_Hagen_ANTIPALADINE_Condition()
 
 func void DIA_Lord_Hagen_ANTIPALADINE_Info()
 {
-	AI_Output(other,self,"DIA_Lord_Hagen_ANTIPALADINE_15_00");	//Элитные воины орков нападают на наши земли.
+	AI_Output(other,self,"DIA_Lord_Hagen_ANTIPALADINE_15_00");	//The orcs' elite warriors are attacking the land.
 	if((AntiPaladinTalkCount > 0) && (MIS_KillOrkOberst == FALSE))
 	{
-		AI_Output(self,other,"DIA_Lord_Hagen_ANTIPALADINE_04_01");	//Откуда у тебя такая информация?
-		AI_Output(other,self,"DIA_Lord_Hagen_ANTIPALADINE_15_02");	//Я говорил с одним из них. Твое имя также упоминалось.
+		AI_Output(self,other,"DIA_Lord_Hagen_ANTIPALADINE_04_01");	//What makes you say that?
+		AI_Output(other,self,"DIA_Lord_Hagen_ANTIPALADINE_15_02");	//I talked to one of them. Your name was mentioned.
 	};
-	AI_Output(self,other,"DIA_Lord_Hagen_ANTIPALADINE_04_03");	//Чушь. Мои люди не докладывали о массированном вторжении орков.
-	AI_Output(self,other,"DIA_Lord_Hagen_ANTIPALADINE_04_04");	//Возможно, какие-то их разведчики заблудились в близлежащих лесах.
+	AI_Output(self,other,"DIA_Lord_Hagen_ANTIPALADINE_04_03");	//Nonsense. My people have not reported a massive invasion of orcs so far.
+	AI_Output(self,other,"DIA_Lord_Hagen_ANTIPALADINE_04_04");	//Perhaps some of their scouts got lost in the nearby woods.
 	if((other.guild == GIL_PAL) && (Hagen_KnowsOrcElite == FALSE))
 	{
 		Log_CreateTopic(TOPIC_OrcElite,LOG_MISSION);
 		Log_SetTopicStatus(TOPIC_OrcElite,LOG_RUNNING);
-		B_LogEntry(TOPIC_OrcElite,"Я рассказал лорду Хагену о приближающихся ордах предводителей орков.");
+		B_LogEntry(TOPIC_OrcElite,"Hagen is unwilling to believe me. He demands evidence that the elite warriors are attacking the civilized lands. Well, it would have surprised me if he hadn't.");
 	};
 	if(Npc_HasItems(other,ItRi_OrcEliteRing))
 	{
-		AI_Output(other,self,"DIA_Lord_Hagen_ANTIPALADINE_15_05");	//Это не разведчики. Я взял это кольцо с трупа одного из них.
-		AI_Output(self,other,"DIA_Lord_Hagen_ANTIPALADINE_04_06");	//Покажи.
+		AI_Output(other,self,"DIA_Lord_Hagen_ANTIPALADINE_15_05");	//Those were no scouts. I took this ring from one of them.
+		AI_Output(self,other,"DIA_Lord_Hagen_ANTIPALADINE_04_06");	//Show me.
 		B_GiveInvItems(other,self,ItRi_OrcEliteRing,1);
-		AI_Output(self,other,"DIA_Lord_Hagen_ANTIPALADINE_04_07");	//Ох... Это действительно неприятно.
-		AI_Output(self,other,"DIA_Lord_Hagen_ANTIPALADINE_04_08");	//Это знак их силы. Значит, орки выбрались из-за своих частоколов и сражаются в открытом поле.
-		AI_Output(other,self,"DIA_Lord_Hagen_ANTIPALADINE_15_09");	//Я не видел, чтобы их было много. В основном, это их предводители и всего несколько бойцов.
-		AI_Output(self,other,"DIA_Lord_Hagen_ANTIPALADINE_04_10");	//Да? Значит, они замышляют что-то еще. Это не похоже на орков, чтобы их лидеры в одиночку покидали свои защитные частоколы.
-		AI_Output(self,other,"DIA_Lord_Hagen_ANTIPALADINE_04_11");	//Но, впрочем, это может стать хорошей возможностью нанести им чувствительный удар.
+		AI_Output(self,other,"DIA_Lord_Hagen_ANTIPALADINE_04_07");	//Mmh. That is certainly disturbing.
+		AI_Output(self,other,"DIA_Lord_Hagen_ANTIPALADINE_04_08");	//That is a sign of their strength. So the orcs have left their palisades and are fighting on the open field.
+		AI_Output(other,self,"DIA_Lord_Hagen_ANTIPALADINE_15_09");	//I haven't seen a whole lot so far. Mainly their warlords, and only a few fighters.
+		AI_Output(self,other,"DIA_Lord_Hagen_ANTIPALADINE_04_10");	//So? Then they must be plotting something else. That is rather unlike orcs that their leaders should leave their protective palisades by themselves.
+		AI_Output(self,other,"DIA_Lord_Hagen_ANTIPALADINE_04_11");	//It would be a good opportunity, however, to deliver them a telling blow.
 		if(other.guild == GIL_PAL)
 		{
-			AI_Output(self,other,"DIA_Lord_Hagen_ANTIPALADINE_04_12");	//Если они потеряют своих лидеров, их боевой дух резко снизится.
-			AI_Output(self,other,"DIA_Lord_Hagen_ANTIPALADINE_04_13");	//У тебя новое задание, рыцарь. Иди и убей всех лидеров орков, каких найдешь в прилежащих землях.
-			AI_Output(self,other,"DIA_Lord_Hagen_ANTIPALADINE_04_14");	//Принеси мне их кольца. Это будет серьезный удар по оркам.
+			AI_Output(self,other,"DIA_Lord_Hagen_ANTIPALADINE_04_12");	//If they lose their leaders, their morale will sink as well.
+			AI_Output(self,other,"DIA_Lord_Hagen_ANTIPALADINE_04_13");	//You have a new assignment, knight. Go and kill the orc leaders you can find here in the area.
+			AI_Output(self,other,"DIA_Lord_Hagen_ANTIPALADINE_04_14");	//Bring me their rings. That will be a tough blow to the orcs.
 			Log_AddEntry(TOPIC_OrcElite,"Я смог принести Хагену кольцо предводителя орков в качестве доказательства. Он хочет, чтобы я принес ему все кольца предводителей, которые я найду.");
 			if(!Npc_IsDead(Ingmar) && (MIS_KillOrkOberst == FALSE))
 			{
-				AI_Output(self,other,"DIA_Lord_Hagen_ANTIPALADINE_04_15");	//Поговори с Ингмаром. Он может дать тебе несколько тактических советов по сражению с лидерами орков.
-				AI_Output(self,other,"DIA_Lord_Hagen_ANTIPALADINE_04_16");	//Элитные воины орков - его специализация. Ему часто приходилось иметь с ними дело.
+				AI_Output(self,other,"DIA_Lord_Hagen_ANTIPALADINE_04_15");	//Ask Ingmar about this. He can give you a few tactical hints for fighting the orc leaders.
+				AI_Output(self,other,"DIA_Lord_Hagen_ANTIPALADINE_04_16");	//The orcs' elite warriors are his specialty. He has often had to deal with them.
 				Log_AddEntry(TOPIC_OrcElite,"Ингмар очень много знает об элитных воинах орков.");
 			};
 		}
@@ -1275,9 +1275,9 @@ func void DIA_Lord_Hagen_ANTIPALADINE_Info()
 	{
 		if(MIS_KillOrkOberst == LOG_SUCCESS)
 		{
-			AI_Output(self,other,"DIA_Lord_Hagen_ANTIPALADINE_04_17");	//Одного твоего слова, что ты убил полководца орков, недостаточно для меня.
+			AI_Output(self,other,"DIA_Lord_Hagen_ANTIPALADINE_04_17");	//Your word alone that you have killed the chief warlord of the orcs is not enough for me.
 		};
-		AI_Output(self,other,"DIA_Lord_Hagen_ANTIPALADINE_04_18");	//Мне нужны вещественные доказательства, чтобы я мог принять меры.
+		AI_Output(self,other,"DIA_Lord_Hagen_ANTIPALADINE_04_18");	//I need more tangible evidence if I am to respond to this.
 		if(Hagen_KnowsOrcElite == FALSE)
 		{
 			Log_AddEntry(TOPIC_OrcElite,"Хаген отказывается верить мне. Он требует доказательств того, что элитные воины орков нападают на цивилизованные земли. Ну, меня бы удивило, если бы он повел себя по-другому.");
@@ -1289,7 +1289,7 @@ func void DIA_Lord_Hagen_ANTIPALADINE_Info()
 
 func void DIA_Hagen_MoreOrcRings()
 {
-	AI_Output(other,self,"DIA_Lord_Hagen_RINGEBRINGEN_15_03");	//Я могу дать тебе еще несколько колец орков.
+	AI_Output(other,self,"DIA_Lord_Hagen_RINGEBRINGEN_15_03");	//I can give you some more orc rings.
 };
 
 instance DIA_Lord_Hagen_RINGEBRINGEN(C_Info)
@@ -1299,7 +1299,7 @@ instance DIA_Lord_Hagen_RINGEBRINGEN(C_Info)
 	condition = DIA_Lord_Hagen_RINGEBRINGEN_Condition;
 	information = DIA_Lord_Hagen_RINGEBRINGEN_Info;
 	permanent = TRUE;
-	description = "Я могу еще кое-что сообщить о предводителях орков.";
+	description = "There's something else I have to report about the orcish warlords.";
 };
 
 
@@ -1318,11 +1318,11 @@ func void DIA_Lord_Hagen_RINGEBRINGEN_Info()
 {
 	var int amount;
 	amount = Npc_HasItems(other,ItRi_OrcEliteRing);
-	AI_Output(other,self,"DIA_Lord_Hagen_RINGEBRINGEN_15_00");	//Я могу еще кое-что сообщить о предводителях орков.
-	AI_Output(self,other,"DIA_Lord_Hagen_RINGEBRINGEN_04_01");	//Рассказывай.
+	AI_Output(other,self,"DIA_Lord_Hagen_RINGEBRINGEN_15_00");	//There's something else I have to report about the orcish warlords.
+	AI_Output(self,other,"DIA_Lord_Hagen_RINGEBRINGEN_04_01");	//Then tell me.
 	if(amount == 1)
 	{
-		AI_Output(other,self,"DIA_Lord_Hagen_RINGEBRINGEN_15_02");	//Я могу дать тебе еще одно кольцо орков.
+		AI_Output(other,self,"DIA_Lord_Hagen_RINGEBRINGEN_15_02");	//I can give you another orc ring.
 	}
 	else
 	{
@@ -1330,22 +1330,22 @@ func void DIA_Lord_Hagen_RINGEBRINGEN_Info()
 	};
 	B_GiveInvItems(other,self,ItRi_OrcEliteRing,amount);
 	OrkRingCounter += amount;
-	AI_Output(self,other,"DIA_Lord_Hagen_RINGEBRINGEN_04_04");	//Я горжусь тобой. Так держать!
+	AI_Output(self,other,"DIA_Lord_Hagen_RINGEBRINGEN_04_04");	//I am proud of you. Carry on!
 	if(OrkRingCounter <= 10)
 	{
-		AI_Output(self,other,"DIA_Lord_Hagen_RINGEBRINGEN_04_05");	//Возможно, еще не все предводители орков уничтожены.
+		AI_Output(self,other,"DIA_Lord_Hagen_RINGEBRINGEN_04_05");	//There may still be a few of them out there.
 	}
 	else if(OrkRingCounter <= 20)
 	{
-		AI_Output(self,other,"DIA_Lord_Hagen_RINGEBRINGEN_04_06");	//Но скоро мы поставим их на колени.
+		AI_Output(self,other,"DIA_Lord_Hagen_RINGEBRINGEN_04_06");	//Soon we shall have forced them to their knees.
 	}
 	else
 	{
-		AI_Output(self,other,"DIA_Lord_Hagen_RINGEBRINGEN_04_07");	//Я удивлюсь, если ты еще их повстречаешь.
-		AI_Output(self,other,"DIA_Lord_Hagen_RINGEBRINGEN_04_08");	//Ты можешь приносить мне их кольца, но я думаю, орки уже получили хороший урок.
+		AI_Output(self,other,"DIA_Lord_Hagen_RINGEBRINGEN_04_07");	//I would be amazed if you still found very many of them.
+		AI_Output(self,other,"DIA_Lord_Hagen_RINGEBRINGEN_04_08");	//You are welcome to keep bringing me their rings, but I think the orcs have gotten the message now.
 		TOPIC_END_OrcElite = TRUE;
 	};
-	AI_Output(self,other,"DIA_Lord_Hagen_RINGEBRINGEN_04_09");	//Вот. Возьми это золото, купи себе на него хорошее снаряжение.
+	AI_Output(self,other,"DIA_Lord_Hagen_RINGEBRINGEN_04_09");	//Here. Let me give you some gold towards your equipment.
 	B_GiveInvItems(self,other,ItMi_Gold,HagensRingOffer * amount);
 	B_GivePlayerXP(XP_PAL_OrcRing * amount);
 };
@@ -1357,7 +1357,7 @@ instance DIA_Lord_Hagen_AllDragonsDead(C_Info)
 	nr = 4;
 	condition = DIA_Lord_Hagen_AllDragonsDead_Condition;
 	information = DIA_Lord_Hagen_AllDragonsDead_Info;
-	description = "Драконы мертвы.";
+	description = "The dragons are dead.";
 };
 
 
@@ -1371,16 +1371,16 @@ func int DIA_Lord_Hagen_AllDragonsDead_Condition()
 
 func void DIA_Lord_Hagen_AllDragonsDead_Info()
 {
-	AI_Output(other,self,"DIA_Lord_Hagen_AllDragonsDead_15_00");	//Драконы мертвы.
-	AI_Output(self,other,"DIA_Lord_Hagen_Add_04_19");	//Я знал, что Иннос даст тебе силы, чтобы победить драконов!
-	AI_Output(self,other,"DIA_Lord_Hagen_AllDragonsDead_04_02");	//Как там с рудой?
-	AI_Output(other,self,"DIA_Lord_Hagen_AllDragonsDead_15_03");	//Орки все еще осаждают замок в Долине Рудников. Гаронд не сможет покинуть замок, пока осада не снята.
-	AI_Output(self,other,"DIA_Lord_Hagen_Add_04_20");	//(в ярости) Черт!
-	AI_Output(self,other,"DIA_Lord_Hagen_Add_04_21");	//Если Гаронд не способен справиться с ситуацией, я должен взять управление в свои руки.
-	AI_Output(self,other,"DIA_Lord_Hagen_Add_04_22");	//Кучка орков не остановит меня! Только не меня!
-	AI_Output(self,other,"DIA_Lord_Hagen_Add_04_23");	//Я уже отдал приказ своим людям. Мы готовимся выступать.
-	AI_Output(self,other,"DIA_Lord_Hagen_Add_04_24");	//Мы ВСЕ отправимся туда. Я оставлю только минимальную охрану на корабле.
-	AI_Output(self,other,"DIA_Lord_Hagen_Add_04_25");	//Этого должно быть достаточно, чтобы, наконец, разделаться с этими орками!
+	AI_Output(other,self,"DIA_Lord_Hagen_AllDragonsDead_15_00");	//The dragons are dead.
+	AI_Output(self,other,"DIA_Lord_Hagen_Add_04_19");	//I knew that Innos would give you the strength to defeat the dragons!
+	AI_Output(self,other,"DIA_Lord_Hagen_AllDragonsDead_04_02");	//Where is the ore?
+	AI_Output(other,self,"DIA_Lord_Hagen_AllDragonsDead_15_03");	//The orcs are still besieging the castle in the Valley of Mines. Garond stands no chance of leaving the castle before the siege is ended.
+	AI_Output(self,other,"DIA_Lord_Hagen_Add_04_20");	//(furious) Damnit!
+	AI_Output(self,other,"DIA_Lord_Hagen_Add_04_21");	//If Garond isn't capable of handling the situation, then I shall have to see to it myself.
+	AI_Output(self,other,"DIA_Lord_Hagen_Add_04_22");	//A few orcs won't stop me! Not me!
+	AI_Output(self,other,"DIA_Lord_Hagen_Add_04_23");	//I have already informed my men. We are preparing for departure.
+	AI_Output(self,other,"DIA_Lord_Hagen_Add_04_24");	//We shall ALL go. I shall leave only a minimal guard on the ship.
+	AI_Output(self,other,"DIA_Lord_Hagen_Add_04_25");	//That should be enough then to finally put an end to the orcs!
 	MIS_SCvisitShip = LOG_RUNNING;
 	AI_StopProcessInfos(self);
 	Npc_ExchangeRoutine(self,"SHIPFREE");
@@ -1393,7 +1393,7 @@ instance DIA_Lord_Hagen_NeedShip(C_Info)
 	nr = 4;
 	condition = DIA_Lord_Hagen_NeedShip_Condition;
 	information = DIA_Lord_Hagen_NeedShip_Info;
-	description = "Мне нужен корабль.";
+	description = "I need a ship.";
 };
 
 
@@ -1407,23 +1407,23 @@ func int DIA_Lord_Hagen_NeedShip_Condition()
 
 func void DIA_Lord_Hagen_NeedShip_Info()
 {
-	AI_Output(other,self,"DIA_Lord_Hagen_NeedShip_15_00");	//Мне нужен корабль.
+	AI_Output(other,self,"DIA_Lord_Hagen_NeedShip_15_00");	//I need a ship.
 	if(other.guild == GIL_PAL)
 	{
-		AI_Output(self,other,"DIA_Lord_Hagen_NeedShip_04_01");	//Он многим нужен, солдат.
+		AI_Output(self,other,"DIA_Lord_Hagen_NeedShip_04_01");	//So do a lot of people, soldier.
 	}
 	else if(other.guild == GIL_KDF)
 	{
-		AI_Output(self,other,"DIA_Lord_Hagen_NeedShip_04_02");	//(смеется) Я слышу это чуть ли не каждый день, дорогой. Но...
+		AI_Output(self,other,"DIA_Lord_Hagen_NeedShip_04_02");	//(laughs) I hear that almost every day, reverend. But ...
 	};
-	AI_Output(self,other,"DIA_Lord_Hagen_NeedShip_04_03");	//У тебя даже нет капитана, не говоря уже о команде.
+	AI_Output(self,other,"DIA_Lord_Hagen_NeedShip_04_03");	//You do not even have a captain, to say nothing of a crew.
 	if((SCGotCaptain == TRUE) && (Crewmember_Count >= Min_Crew))
 	{
 		DIA_Common_YouAreWrong();
 	};
-	AI_Output(other,self,"DIA_Lord_Hagen_NeedShip_15_04");	//Как насчет корабля, стоящего в гавани?
-	AI_Output(self,other,"DIA_Lord_Hagen_NeedShip_04_05");	//Он принадлежит мне, и точка. Мы должны перевозить руду на этом корабле.
-	AI_Output(self,other,"DIA_Lord_Hagen_NeedShip_04_06");	//Когда мы покончим с этим, ты можешь обратиться ко мне опять.
+	AI_Output(other,self,"DIA_Lord_Hagen_NeedShip_15_04");	//What about the ship in the harbor?
+	AI_Output(self,other,"DIA_Lord_Hagen_NeedShip_04_05");	//It belongs to me, and that's that. We shall transport the ore with this ship.
+	AI_Output(self,other,"DIA_Lord_Hagen_NeedShip_04_06");	//Once that is done, then you can ask me again.
 };
 
 
@@ -1443,7 +1443,7 @@ instance DIA_Lord_Hagen_GateOpen(C_Info)
 	nr = 5;
 	condition = DIA_Lord_Hagen_GateOpen_Condition;
 	information = DIA_Lord_Hagen_GateOpen_Info;
-	description = "Орки ворвались в замок в Долине Рудников!";
+	description = "The orcs have stormed the castle in the Valley of Mines!";
 };
 
 
@@ -1457,10 +1457,10 @@ func int DIA_Lord_Hagen_GateOpen_Condition()
 
 func void DIA_Lord_Hagen_GateOpen_Info()
 {
-	AI_Output(other,self,"DIA_Lord_Hagen_Add_15_29");	//Орки ворвались в замок в Долине Рудников!
-	AI_Output(self,other,"DIA_Lord_Hagen_Add_04_30");	//О, Иннос! Что именно там произошло?
-	AI_Output(other,self,"DIA_Lord_Hagen_Add_15_31");	//Почему-то ворота оказались открытыми...
-	AI_Output(self,other,"DIA_Lord_Hagen_Add_04_32");	//Почему-то?! Но как это возможно... В замке наверняка есть предатель!
+	AI_Output(other,self,"DIA_Lord_Hagen_Add_15_29");	//The orcs have stormed the castle in the Valley of Mines!
+	AI_Output(self,other,"DIA_Lord_Hagen_Add_04_30");	//By Innos! What exactly happened there?
+	AI_Output(other,self,"DIA_Lord_Hagen_Add_15_31");	//Somehow the gate must have opened ...
+	AI_Output(self,other,"DIA_Lord_Hagen_Add_04_32");	//Somehow?! How is that possible... There must have been a traitor in the castle!
 	B_StartOtherRoutine(Schiffswache_212,"SHIPFREE");
 	B_StartOtherRoutine(Schiffswache_213,"SHIPFREE");
 	B_ShipIsFree();
@@ -1474,7 +1474,7 @@ instance DIA_Lord_Hagen_Perm5(C_Info)
 	condition = DIA_Lord_Hagen_Perm5_Condition;
 	information = DIA_Lord_Hagen_Perm5_Info;
 	permanent = TRUE;
-	description = "Чего ты ждешь?";
+	description = "What are you waiting for?";
 };
 
 
@@ -1488,15 +1488,15 @@ func int DIA_Lord_Hagen_Perm5_Condition()
 
 func void DIA_Lord_Hagen_Perm5_Info()
 {
-	AI_Output(other,self,"DIA_Lord_Hagen_Add_15_33");	//Чего ты ждешь?
+	AI_Output(other,self,"DIA_Lord_Hagen_Add_15_33");	//What are you waiting for?
 	if(!Npc_KnowsInfo(other,DIA_Lord_Hagen_GateOpen))
 	{
-		AI_Output(self,other,"DIA_Lord_Hagen_Add_04_26");	//Мы все еще ждем груз со снаряжением и провизией. Как только он будет у нас, мы сразу же тронемся в путь!
+		AI_Output(self,other,"DIA_Lord_Hagen_Add_04_26");	//We are still waiting for our equipment and provisions. Then we set off!
 	}
 	else
 	{
-		AI_Output(self,other,"DIA_Lord_Hagen_Add_04_27");	//Теперь, когда замок взят штурмом, нам нужно больше провизии.
-		AI_Output(self,other,"DIA_Lord_Hagen_Add_04_28");	//Но это не задержит нас надолго.
+		AI_Output(self,other,"DIA_Lord_Hagen_Add_04_27");	//Now that the castle has been stormed, we need even more provisions.
+		AI_Output(self,other,"DIA_Lord_Hagen_Add_04_28");	//But that will not delay our departure for long.
 	};
 };
 

@@ -70,7 +70,7 @@ const int CTRL_Y_STEP = 260;
 
 instance MENU_ITEM_KEY_UP(C_MENU_ITEM_DEF)
 {
-	text[0] = "Вперед";
+	text[0] = "Forward";
 	text[1] = MENU_TEXT_KEYS_HINT;
 	posx = CTRL_SP1_1;
 	posy = MENU_START_Y;
@@ -82,7 +82,7 @@ instance MENU_ITEM_KEY_UP(C_MENU_ITEM_DEF)
 
 instance MENU_ITEM_KEY_DOWN(C_MENU_ITEM_DEF)
 {
-	text[0] = "Назад";
+	text[0] = "Backward";
 	text[1] = MENU_TEXT_KEYS_HINT;
 	posx = CTRL_SP1_1;
 	posy = MENU_START_Y + CTRL_Y_STEP;
@@ -94,7 +94,7 @@ instance MENU_ITEM_KEY_DOWN(C_MENU_ITEM_DEF)
 
 instance MENU_ITEM_KEY_LEFT(C_MENU_ITEM_DEF)
 {
-	text[0] = "Поворот влево";
+	text[0] = "Turn left";
 	text[1] = MENU_TEXT_KEYS_HINT;
 	posx = CTRL_SP1_1;
 	posy = MENU_START_Y + (CTRL_Y_STEP * 2);
@@ -106,7 +106,7 @@ instance MENU_ITEM_KEY_LEFT(C_MENU_ITEM_DEF)
 
 instance MENU_ITEM_KEY_RIGHT(C_MENU_ITEM_DEF)
 {
-	text[0] = "Поворот вправо";
+	text[0] = "Turn right";
 	text[1] = MENU_TEXT_KEYS_HINT;
 	posx = CTRL_SP1_1;
 	posy = MENU_START_Y + (CTRL_Y_STEP * 3);
@@ -118,7 +118,7 @@ instance MENU_ITEM_KEY_RIGHT(C_MENU_ITEM_DEF)
 
 instance MENU_ITEM_KEY_STRAFE_LEFT(C_MENU_ITEM_DEF)
 {
-	text[0] = "Шаг влево";
+	text[0] = "Strafe left";
 	text[1] = MENU_TEXT_KEYS_HINT;
 	posx = CTRL_SP1_1;
 	posy = MENU_START_Y + (CTRL_Y_STEP * 4);
@@ -130,7 +130,7 @@ instance MENU_ITEM_KEY_STRAFE_LEFT(C_MENU_ITEM_DEF)
 
 instance MENU_ITEM_KEY_STRAFE_RIGHT(C_MENU_ITEM_DEF)
 {
-	text[0] = "Шаг вправо";
+	text[0] = "Strafe right";
 	text[1] = MENU_TEXT_KEYS_HINT;
 	posx = CTRL_SP1_1;
 	posy = MENU_START_Y + (CTRL_Y_STEP * 5);
@@ -142,7 +142,7 @@ instance MENU_ITEM_KEY_STRAFE_RIGHT(C_MENU_ITEM_DEF)
 
 instance MENU_ITEM_KEY_JUMPCLIMBSTRAFE(C_MENU_ITEM_DEF)
 {
-	text[0] = "Прыжок";
+	text[0] = "Jump";
 	text[1] = MENU_TEXT_KEYS_HINT;
 	posx = CTRL_SP1_1;
 	posy = MENU_START_Y + (CTRL_Y_STEP * 6);
@@ -154,7 +154,7 @@ instance MENU_ITEM_KEY_JUMPCLIMBSTRAFE(C_MENU_ITEM_DEF)
 
 instance MENU_ITEM_KEY_RUNMODETOGGLE(C_MENU_ITEM_DEF)
 {
-	text[0] = "Ходьба";
+	text[0] = "Walk toggle";
 	text[1] = MENU_TEXT_KEYS_HINT;
 	posx = CTRL_SP1_1;
 	posy = MENU_START_Y + (CTRL_Y_STEP * 7);
@@ -166,7 +166,7 @@ instance MENU_ITEM_KEY_RUNMODETOGGLE(C_MENU_ITEM_DEF)
 
 instance MENU_ITEM_KEY_SNEAK(C_MENU_ITEM_DEF)
 {
-	text[0] = "Подкрадывание";
+	text[0] = "Sneak toggle";
 	text[1] = MENU_TEXT_KEYS_HINT;
 	posx = CTRL_SP1_1;
 	posy = MENU_START_Y + (CTRL_Y_STEP * 8);
@@ -178,7 +178,7 @@ instance MENU_ITEM_KEY_SNEAK(C_MENU_ITEM_DEF)
 
 instance MENU_ITEM_KEY_ACTION(C_MENU_ITEM_DEF)
 {
-	text[0] = "Действие";
+	text[0] = "Action";
 	text[1] = MENU_TEXT_KEYS_HINT;
 	posx = CTRL_SP1_1;
 	posy = MENU_START_Y + (CTRL_Y_STEP * 9);
@@ -190,7 +190,7 @@ instance MENU_ITEM_KEY_ACTION(C_MENU_ITEM_DEF)
 
 instance MENU_ITEM_KEY_WEAPON(C_MENU_ITEM_DEF)
 {
-	text[0] = "Достать оружие";
+	text[0] = "Draw weapon";
 	text[1] = MENU_TEXT_KEYS_HINT;
 	posx = CTRL_SP1_1;
 	posy = MENU_START_Y + (CTRL_Y_STEP * 10);
@@ -202,7 +202,7 @@ instance MENU_ITEM_KEY_WEAPON(C_MENU_ITEM_DEF)
 
 instance MENU_ITEM_KEY_MAP(C_MENU_ITEM_DEF)
 {
-	text[0] = "Карта";
+	text[0] = "Map";
 	text[1] = MENU_TEXT_KEYS_HINT;
 	posx = CTRL_SP1_1;
 	posy = MENU_START_Y + (CTRL_Y_STEP * 11);
@@ -214,7 +214,7 @@ instance MENU_ITEM_KEY_MAP(C_MENU_ITEM_DEF)
 
 instance MENU_ITEM_KEY_LOOK(C_MENU_ITEM_DEF)
 {
-	text[0] = "Обернуться";
+	text[0] = "Look around";
 	text[1] = MENU_TEXT_KEYS_HINT;
 	posx = CTRL_SP1_1;
 	posy = MENU_START_Y + (CTRL_Y_STEP * 12);
@@ -226,7 +226,7 @@ instance MENU_ITEM_KEY_LOOK(C_MENU_ITEM_DEF)
 
 instance MENU_ITEM_KEY_LOOK_FP(C_MENU_ITEM_DEF)
 {
-	text[0] = "От первого лица";
+	text[0] = "First person";
 	text[1] = MENU_TEXT_KEYS_HINT;
 	posx = CTRL_SP1_1;
 	posy = MENU_START_Y + (CTRL_Y_STEP * 13);
@@ -238,7 +238,7 @@ instance MENU_ITEM_KEY_LOOK_FP(C_MENU_ITEM_DEF)
 
 instance MENU_ITEM_KEY_INVENTORY(C_MENU_ITEM_DEF)
 {
-	text[0] = "Инвентарь";
+	text[0] = "Inventory";
 	text[1] = MENU_TEXT_KEYS_HINT;
 	posx = CTRL_SP1_1;
 	posy = MENU_START_Y + (CTRL_Y_STEP * 14);
@@ -250,7 +250,7 @@ instance MENU_ITEM_KEY_INVENTORY(C_MENU_ITEM_DEF)
 
 instance MENU_ITEM_KEY_SCREEN_STATUS(C_MENU_ITEM_DEF)
 {
-	text[0] = "Характеристики";
+	text[0] = "Player stats";
 	text[1] = MENU_TEXT_KEYS_HINT;
 	posx = CTRL_SP1_1;
 	posy = MENU_START_Y + (CTRL_Y_STEP * 15);
@@ -262,7 +262,7 @@ instance MENU_ITEM_KEY_SCREEN_STATUS(C_MENU_ITEM_DEF)
 
 instance MENU_ITEM_KEY_SCREEN_LOG(C_MENU_ITEM_DEF)
 {
-	text[0] = "Дневник";
+	text[0] = "Diary";
 	text[1] = MENU_TEXT_KEYS_HINT;
 	posx = CTRL_SP1_1;
 	posy = MENU_START_Y + (CTRL_Y_STEP * 16);
@@ -274,7 +274,7 @@ instance MENU_ITEM_KEY_SCREEN_LOG(C_MENU_ITEM_DEF)
 
 instance MENU_ITEM_KEY_TORCH(C_MENU_ITEM_DEF)
 {
-	text[0] = "Факел";
+	text[0] = "Torch";
 	text[1] = MENU_TEXT_KEYS_HINT;
 	posx = CTRL_SP1_1;
 	posy = MENU_START_Y + (CTRL_Y_STEP * 17);
@@ -289,7 +289,7 @@ instance MENU_ITEM_KEY_TORCH(C_MENU_ITEM_DEF)
 
 instance MENU_ITEM_KEY_WEAPON_LEFT(C_MENU_ITEM_DEF)
 {
-	text[0] = "Атака влево";
+	text[0] = "Swing left";
 	text[1] = MENU_TEXT_KEYS_HINT;
 	posx = CTRL_SP1_1;
 	posy = MENU_START_Y + (CTRL_Y_STEP * 18);
@@ -304,7 +304,7 @@ instance MENU_ITEM_KEY_WEAPON_LEFT(C_MENU_ITEM_DEF)
 
 instance MENU_ITEM_KEY_WEAPON_RIGHT(C_MENU_ITEM_DEF)
 {
-	text[0] = "Атака вправо";
+	text[0] = "Swing right";
 	text[1] = MENU_TEXT_KEYS_HINT;
 	posx = CTRL_SP1_1;
 	posy = MENU_START_Y + (CTRL_Y_STEP * 19);
@@ -319,7 +319,7 @@ instance MENU_ITEM_KEY_WEAPON_RIGHT(C_MENU_ITEM_DEF)
 
 instance MENU_ITEM_KEY_WEAPON_PARADE(C_MENU_ITEM_DEF)
 {
-	text[0] = "Парирование";
+	text[0] = "Parry";
 	text[1] = MENU_TEXT_KEYS_HINT;
 	posx = CTRL_SP1_1;
 	posy = MENU_START_Y + (CTRL_Y_STEP * 20);
@@ -334,7 +334,7 @@ instance MENU_ITEM_KEY_WEAPON_PARADE(C_MENU_ITEM_DEF)
 
 instance MENU_ITEM_KEY_LOCKFOCUS(C_MENU_ITEM_DEF)
 {
-	text[0] = "Захват цели";
+	text[0] = "Lock target";
 	text[1] = MENU_TEXT_KEYS_HINT;
 	posx = CTRL_SP1_1;
 	posy = MENU_START_Y + (CTRL_Y_STEP * 21);
@@ -349,7 +349,7 @@ instance MENU_ITEM_KEY_LOCKFOCUS(C_MENU_ITEM_DEF)
 
 instance MENU_ITEM_KEY_QUICKMANA(C_MENU_ITEM_DEF)
 {
-	text[0] = "Зелье маны";
+	text[0] = "Mana potion";
 	text[1] = MENU_TEXT_KEYS_HINT;
 	posx = CTRL_SP1_1;
 	posy = MENU_START_Y + (CTRL_Y_STEP * 22);
@@ -364,7 +364,7 @@ instance MENU_ITEM_KEY_QUICKMANA(C_MENU_ITEM_DEF)
 
 instance MENU_ITEM_KEY_QUICKHEALTH(C_MENU_ITEM_DEF)
 {
-	text[0] = "Лечебное зелье";
+	text[0] = "Health potion";
 	text[1] = MENU_TEXT_KEYS_HINT;
 	posx = CTRL_SP1_1;
 	posy = MENU_START_Y + (CTRL_Y_STEP * 23);
@@ -760,8 +760,8 @@ instance MENU_ITEM_INP_QUICKHEALTH(C_MENU_ITEM_DEF)
 
 instance MENU_ITEM_CHG_KEYS_SET_DEFAULT(C_MENU_ITEM_DEF)
 {
-	text[0] = "Настройки по умолчанию";
-	text[1] = "Восстановление конфигурации по умолчанию";
+	text[0] = "Default settings";
+	text[1] = "Set controls to default configuration";
 	posx = CTRL_SP1_1;
 	posy = MENU_START_Y + (CTRL_Y_STEP * 24);
 	dimy = CTRL_DIMY;
@@ -773,8 +773,8 @@ instance MENU_ITEM_CHG_KEYS_SET_DEFAULT(C_MENU_ITEM_DEF)
 
 instance MENU_ITEM_CHG_KEYS_SET_ALTERNATIVE(C_MENU_ITEM_DEF)
 {
-	text[0] = "Альтернативные настройки";
-	text[1] = "Использование альтернативной конфигурации";
+	text[0] = "Alternative settings";
+	text[1] = "Set controls to an alternative configuration";
 	posx = CTRL_SP1_1;
 	posy = MENU_START_Y + (CTRL_Y_STEP * 25);
 	dimy = CTRL_DIMY;

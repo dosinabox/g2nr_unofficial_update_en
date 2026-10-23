@@ -30,37 +30,37 @@ func int DIA_MiltenNW_KAP3_Hello_FirstMeet_Condition()
 
 func void DIA_MiltenNW_KAP3_Hello_FirstMeet_Info()
 {
-	AI_Output(self,other,"DIA_MiltenOW_Hello_03_00");	//Посмотрите, кто вернулся! Наш герой из-за Барьера!
+	AI_Output(self,other,"DIA_MiltenOW_Hello_03_00");	//Look who has returned! Our hero from the barrier!
 	if(other.guild == GIL_PAL)
 	{
-		AI_Output(self,other,"DIA_MiltenNW_KAP3_Hello_03_00");	//(не веря) Я не могу поверить в это. Ты действительно стал паладином?
-		AI_Output(other,self,"DIA_MiltenNW_KAP3_Hello_15_01");	//Похоже на то.
-		AI_Output(self,other,"DIA_MiltenNW_KAP3_Hello_03_02");	//(в эйфории) Если такие, как ты, становятся паладинами, то прихвостням Белиара нужно держать ухо востро.
-		AI_Output(self,other,"DIA_MiltenNW_KAP3_Hello_03_03");	//Какая-то горстка орков для тебя не проблема.
+		AI_Output(self,other,"DIA_MiltenNW_KAP3_Hello_03_00");	//(disbelieving) I can hardly believe it. Are you really a paladin now?
+		AI_Output(other,self,"DIA_MiltenNW_KAP3_Hello_15_01");	//Obviously.
+		AI_Output(self,other,"DIA_MiltenNW_KAP3_Hello_03_02");	//(euphoric) If someone like you is with the paladins, then Beliar's thugs had better watch out.
+		AI_Output(self,other,"DIA_MiltenNW_KAP3_Hello_03_03");	//If you did in the Sleeper, that handful of orcs shouldn't be a problem.
 	}
 	else if(other.guild == GIL_DJG)
 	{
-		AI_Output(self,other,"DIA_MiltenNW_KAP3_Hello_03_10");	//Я вижу, что слухи оказались правдой.
-		AI_Output(other,self,"DIA_MiltenNW_KAP3_Hello_15_11");	//Какие слухи?
-		AI_Output(self,other,"DIA_MiltenNW_KAP3_Hello_03_12");	//Что ты присоединился к охотникам за драконами.
-		AI_Output(self,other,"DIA_MiltenNW_KAP3_Hello_03_13");	//Ну, ты никогда не был человеком церкви. Тем не менее, ты сражаешься за наше общее дело, и только это имеет значение.
-		AI_Output(other,self,"DIA_MiltenNW_KAP3_Hello_15_14");	//Это все?
-		AI_Output(self,other,"DIA_MiltenNW_KAP3_Hello_03_15");	//Я рад, конечно, и судя по тому, как ты выглядишь, все орки должны бояться тебя.
+		AI_Output(self,other,"DIA_MiltenNW_KAP3_Hello_03_10");	//I can see that the rumors are true.
+		AI_Output(other,self,"DIA_MiltenNW_KAP3_Hello_15_11");	//What rumors?
+		AI_Output(self,other,"DIA_MiltenNW_KAP3_Hello_03_12");	//That you joined up with those dragon hunters.
+		AI_Output(self,other,"DIA_MiltenNW_KAP3_Hello_03_13");	//Well, you never were a man of the church. Nevertheless, you're fighting for our cause, and that's what counts.
+		AI_Output(other,self,"DIA_MiltenNW_KAP3_Hello_15_14");	//Is that all?
+		AI_Output(self,other,"DIA_MiltenNW_KAP3_Hello_03_15");	//I'm glad, of course, and the way you look, every orc is bound to be afraid of you.
 	}
 	else
 	{
-		AI_Output(self,other,"DIA_MiltenOW_Hello_NO_03_01");	//Ты через многое прошел, да?
+		AI_Output(self,other,"DIA_MiltenOW_Hello_NO_03_01");	//You've been through a lot, huh?
 	};
 	Info_ClearChoices(DIA_MiltenNW_KAP3_Hello_FirstMeet);
 	if((other.guild == GIL_PAL) || (other.guild == GIL_DJG))
 	{
-		Info_AddChoice(DIA_MiltenNW_KAP3_Hello_FirstMeet,"Проблема не только в орках.",DIA_MiltenNW_KAP3_Hello_FirstMeet_YES);
+		Info_AddChoice(DIA_MiltenNW_KAP3_Hello_FirstMeet,"It'll be all right.",DIA_MiltenNW_KAP3_Hello_FirstMeet_YES);
 	}
 	else
 	{
-		Info_AddChoice(DIA_MiltenNW_KAP3_Hello_FirstMeet,"Все будет в порядке.",DIA_MiltenNW_KAP3_Hello_FirstMeet_YES);
+		Info_AddChoice(DIA_MiltenNW_KAP3_Hello_FirstMeet,"It'll be all right.",DIA_MiltenNW_KAP3_Hello_FirstMeet_YES);
 	};
-	Info_AddChoice(DIA_MiltenNW_KAP3_Hello_FirstMeet,"Я должен знать тебя?",DIA_MiltenNW_KAP3_Hello_FirstMeet_NO);
+	Info_AddChoice(DIA_MiltenNW_KAP3_Hello_FirstMeet,"Should I know you?",DIA_MiltenNW_KAP3_Hello_FirstMeet_NO);
 };
 
 
@@ -68,7 +68,7 @@ func void DIA_MiltenNW_KAP3_Hello_FirstMeet_YES()
 {
 	if((other.guild == GIL_PAL) || (other.guild == GIL_DJG))
 	{
-		AI_Output(other,self,"DIA_MiltenNW_KAP3_Hello_15_04");	//Проблема не только в орках.
+		AI_Output(other,self,"DIA_MiltenNW_KAP3_Hello_15_04");	//This is not only about the orcs.
 	}
 	else
 	{
@@ -76,20 +76,20 @@ func void DIA_MiltenNW_KAP3_Hello_FirstMeet_YES()
 	};
 	if(other.guild == GIL_PAL)
 	{
-		AI_Output(self,other,"DIA_MiltenNW_KAP3_Hello_03_05");	//Я знаю, но все равно хорошо, что ты на нашей стороне.
+		AI_Output(self,other,"DIA_MiltenNW_KAP3_Hello_03_05");	//I know, but it's still good to have you on our side.
 		DIA_Common_Yeah();
-		AI_Output(self,other,"DIA_MiltenNW_KAP3_Hello_03_07");	//Что ты делаешь здесь, в монастыре? Дай я угадаю. Ты хочешь быть посвященным в искусство магии.
-		AI_Output(other,self,"DIA_MiltenNW_KAP3_Hello_15_08");	//Возможно.
-		AI_Output(self,other,"DIA_MiltenNW_KAP3_Hello_03_09");	//Я знал это - лучше всего тебе поговорить с Мардуком, он отвечает за вас, паладинов. Ты найдешь его перед часовней.
+		AI_Output(self,other,"DIA_MiltenNW_KAP3_Hello_03_07");	//What are you doing here in the monastery? Let me guess. You want to be instructed in the art of magic.
+		AI_Output(other,self,"DIA_MiltenNW_KAP3_Hello_15_08");	//Perhaps.
+		AI_Output(self,other,"DIA_MiltenNW_KAP3_Hello_03_09");	//I knew it - best talk to Marduk, he's responsible for you paladins. You'll find him in front of the chapel.
 	}
 	else if(other.guild == GIL_DJG)
 	{
-		AI_Output(self,other,"DIA_MiltenNW_KAP3_Hello_03_17");	//Я знаю, но, тем не менее, они доставляют проблемы. А ты важная птица.
+		AI_Output(self,other,"DIA_MiltenNW_KAP3_Hello_03_17");	//I know, but nonetheless they're a problem. You are important.
 	}
 	else
 	{
-		AI_Output(self,other,"DIA_MiltenNW_KAP3_Hello_03_18");	//Ты победил Спящего. Нам всем может понадобиться твоя помощь однажды.
-		AI_Output(other,self,"DIA_MiltenNW_KAP3_Hello_15_19");	//Ох, ладно.
+		AI_Output(self,other,"DIA_MiltenNW_KAP3_Hello_03_18");	//You defeated the Sleeper. We may all need your help some day.
+		AI_Output(other,self,"DIA_MiltenNW_KAP3_Hello_15_19");	//Oh well.
 		Knows_Milten = TRUE;
 	};
 	Info_ClearChoices(DIA_MiltenNW_KAP3_Hello_FirstMeet);
@@ -98,9 +98,9 @@ func void DIA_MiltenNW_KAP3_Hello_FirstMeet_YES()
 
 func void DIA_MiltenNW_KAP3_Hello_FirstMeet_NO()
 {
-	AI_Output(other,self,"DIA_MiltenOW_Hello_NO_15_00");	//Я должен знать тебя?
-	AI_Output(self,other,"DIA_MiltenOW_Hello_Forget_03_01");	//Ты многое забыл, да? Что ж, оставим прошлое в покое и посвятим себя делам нынешних дней.
-	AI_Output(self,other,"DIA_MiltenOW_Hello_Forget_03_02");	//Хотя у меня и нет приятных новостей.
+	AI_Output(other,self,"DIA_MiltenOW_Hello_NO_15_00");	//Am I supposed to know them?
+	AI_Output(self,other,"DIA_MiltenOW_Hello_Forget_03_01");	//You have forgotten a great deal, haven't you? Well, let's leave the past in peace and devote ourselves to the here and now.
+	AI_Output(self,other,"DIA_MiltenOW_Hello_Forget_03_02");	//Even if there isn't anything pleasant to report.
 	Info_ClearChoices(DIA_MiltenNW_KAP3_Hello_FirstMeet);
 };
 
@@ -127,29 +127,29 @@ func void DIA_MiltenNW_KAP3_Hello_Info()
 {
 	if(other.guild == GIL_PAL)
 	{
-		AI_Output(self,other,"DIA_MiltenNW_KAP3_Hello_03_00");	//(не веря) Я не могу поверить в это. Ты действительно стал паладином?
-		AI_Output(other,self,"DIA_MiltenNW_KAP3_Hello_15_01");	//Похоже на то.
-		AI_Output(self,other,"DIA_MiltenNW_KAP3_Hello_03_02");	//(в эйфории) Если такие, как ты, становятся паладинами, то прихвостням Белиара нужно держать ухо востро.
-		AI_Output(self,other,"DIA_MiltenNW_KAP3_Hello_03_03");	//Какая-то горстка орков для тебя не проблема.
-		AI_Output(other,self,"DIA_MiltenNW_KAP3_Hello_15_04");	//Проблема не только в орках.
-		AI_Output(self,other,"DIA_MiltenNW_KAP3_Hello_03_05");	//Я знаю, но все равно хорошо, что ты на нашей стороне.
+		AI_Output(self,other,"DIA_MiltenNW_KAP3_Hello_03_00");	//(disbelieving) I can hardly believe it. Are you really a paladin now?
+		AI_Output(other,self,"DIA_MiltenNW_KAP3_Hello_15_01");	//Obviously.
+		AI_Output(self,other,"DIA_MiltenNW_KAP3_Hello_03_02");	//(euphoric) If someone like you is with the paladins, then Beliar's thugs had better watch out.
+		AI_Output(self,other,"DIA_MiltenNW_KAP3_Hello_03_03");	//If you did in the Sleeper, that handful of orcs shouldn't be a problem.
+		AI_Output(other,self,"DIA_MiltenNW_KAP3_Hello_15_04");	//This is not only about the orcs.
+		AI_Output(self,other,"DIA_MiltenNW_KAP3_Hello_03_05");	//I know, but it's still good to have you on our side.
 		DIA_Common_Yeah();
-		AI_Output(self,other,"DIA_MiltenNW_KAP3_Hello_03_07");	//Что ты делаешь здесь, в монастыре? Дай я угадаю. Ты хочешь быть посвященным в искусство магии.
-		AI_Output(other,self,"DIA_MiltenNW_KAP3_Hello_15_08");	//Возможно.
-		AI_Output(self,other,"DIA_MiltenNW_KAP3_Hello_03_09");	//Я знал это - лучше всего тебе поговорить с Мардуком, он отвечает за вас, паладинов. Ты найдешь его перед часовней.
+		AI_Output(self,other,"DIA_MiltenNW_KAP3_Hello_03_07");	//What are you doing here in the monastery? Let me guess. You want to be instructed in the art of magic.
+		AI_Output(other,self,"DIA_MiltenNW_KAP3_Hello_15_08");	//Perhaps.
+		AI_Output(self,other,"DIA_MiltenNW_KAP3_Hello_03_09");	//I knew it - best talk to Marduk, he's responsible for you paladins. You'll find him in front of the chapel.
 	}
 	else if(other.guild == GIL_DJG)
 	{
-		AI_Output(self,other,"DIA_MiltenNW_KAP3_Hello_03_10");	//Я вижу, что слухи оказались правдой.
-		AI_Output(other,self,"DIA_MiltenNW_KAP3_Hello_15_11");	//Какие слухи?
-		AI_Output(self,other,"DIA_MiltenNW_KAP3_Hello_03_12");	//Что ты присоединился к охотникам за драконами.
-		AI_Output(self,other,"DIA_MiltenNW_KAP3_Hello_03_13");	//Ну, ты никогда не был человеком церкви. Тем не менее, ты сражаешься за наше общее дело, и только это имеет значение.
-		AI_Output(other,self,"DIA_MiltenNW_KAP3_Hello_15_14");	//Это все?
-		AI_Output(self,other,"DIA_MiltenNW_KAP3_Hello_03_15");	//Я рад, конечно, и судя по тому, как ты выглядишь, все орки должны бояться тебя.
-		AI_Output(other,self,"DIA_MiltenNW_KAP3_Hello_15_16");	//Дело не только в орках.
-		AI_Output(self,other,"DIA_MiltenNW_KAP3_Hello_03_17");	//Я знаю, но, тем не менее, они доставляют проблемы. А ты важная птица.
-		AI_Output(self,other,"DIA_MiltenNW_KAP3_Hello_03_18");	//Ты победил Спящего. Нам всем может понадобиться твоя помощь однажды.
-		AI_Output(other,self,"DIA_MiltenNW_KAP3_Hello_15_19");	//Ох, ладно.
+		AI_Output(self,other,"DIA_MiltenNW_KAP3_Hello_03_10");	//I can see that the rumors are true.
+		AI_Output(other,self,"DIA_MiltenNW_KAP3_Hello_15_11");	//What rumors?
+		AI_Output(self,other,"DIA_MiltenNW_KAP3_Hello_03_12");	//That you joined up with those dragon hunters.
+		AI_Output(self,other,"DIA_MiltenNW_KAP3_Hello_03_13");	//Well, you never were a man of the church. Nevertheless, you're fighting for our cause, and that's what counts.
+		AI_Output(other,self,"DIA_MiltenNW_KAP3_Hello_15_14");	//Is that all?
+		AI_Output(self,other,"DIA_MiltenNW_KAP3_Hello_03_15");	//I'm glad, of course, and the way you look, every orc is bound to be afraid of you.
+		AI_Output(other,self,"DIA_MiltenNW_KAP3_Hello_15_16");	//This is not only about the orcs.
+		AI_Output(self,other,"DIA_MiltenNW_KAP3_Hello_03_17");	//I know, but nonetheless they're a problem. You are important.
+		AI_Output(self,other,"DIA_MiltenNW_KAP3_Hello_03_18");	//You defeated the Sleeper. We may all need your help some day.
+		AI_Output(other,self,"DIA_MiltenNW_KAP3_Hello_15_19");	//Oh well.
 	};
 };
 
@@ -160,7 +160,7 @@ instance DIA_MiltenNW_Monastery(C_Info)
 	nr = 35;
 	condition = DIA_MiltenNW_Monastery_Condition;
 	information = DIA_MiltenNW_Monastery_Info;
-	description = "Как ты смог добраться до монастыря так быстро?";
+	description = "How did you get to the monastery so fast?";
 };
 
 
@@ -174,31 +174,31 @@ func int DIA_MiltenNW_Monastery_Condition()
 
 func void DIA_MiltenNW_Monastery_Info()
 {
-	AI_Output(other,self,"DIA_MiltenNW_Monastery_15_00");	//Как ты смог добраться до монастыря так быстро?
-	AI_Output(self,other,"DIA_MiltenNW_Monastery_03_01");	//Откуда такой вопрос? Я проскользнул через Проход и направился прямо в монастырь.
-	AI_Output(self,other,"DIA_MiltenNW_Monastery_03_02");	//Должен признать, что это было непросто - уйти от всех монстров, что поселились по эту сторону от долины, но проблем оказалось все же меньше, чем я ожидал.
+	AI_Output(other,self,"DIA_MiltenNW_Monastery_15_00");	//How did you get to the monastery so fast?
+	AI_Output(self,other,"DIA_MiltenNW_Monastery_03_01");	//What kind of a question is that? I crept through the pass and made my way straight to the monastery.
+	AI_Output(self,other,"DIA_MiltenNW_Monastery_03_02");	//Admittedly, it was never easy avoiding all the monsters making themselves at home on this side of the valley, but ultimately I encountered fewer problems than I'd expected.
 };
 
 
 func void B_MiltenTalkAboutLester()
 {
-	AI_Output(self,other,"DIA_MiltenOW_Hello_Friends_03_02");	//Лестер исчез, впрочем - и я понятия не имею, где он сейчас ошивается.
+	AI_Output(self,other,"DIA_MiltenOW_Hello_Friends_03_02");	//Lester has vanished, though - I have no idea where he's hanging around.
 	if(PlayerTalkedToLesterNW == TRUE)
 	{
 		if(Npc_KnowsInfo(other,DIA_Lester_SEND_XARDAS) || Npc_KnowsInfo(other,DIA_Lester_BACKINTOWN))
 		{
-			AI_Output(other,self,"DIA_MiltenOW_Hello_Friends_15_03");	//Я встретил Лестера - он теперь с Ксардасом.
+			AI_Output(other,self,"DIA_MiltenOW_Hello_Friends_15_03");	//I've met Lester - he's with Xardas now.
 		}
 		else
 		{
-			AI_Output(other,self,"DIA_MiltenOW_Hello_Friends_15_03_add");	//Я встретил Лестера. Он в порядке.
+			AI_Output(other,self,"DIA_MiltenOW_Hello_Friends_15_03_add");	//I've met Lester - he's fine.
 		};
-		AI_Output(self,other,"DIA_MiltenOW_Hello_Friends_03_04");	//Ну, хоть какие-то хорошие новости.
+		AI_Output(self,other,"DIA_MiltenOW_Hello_Friends_03_04");	//One bit of good news, at least.
 		Milten_KnowsWhereIsLester = TRUE;
 	}
 	else if(Kapitel >= 3)
 	{
-		AI_Output(other,self,"Extro_Tempel_15_04");	//Хм, где же он?
+		AI_Output(other,self,"Extro_Tempel_15_04");	//Where is he?
 	};
 };
 
@@ -208,7 +208,7 @@ instance DIA_MiltenNW_FourFriends(C_Info)
 	nr = 35;
 	condition = DIA_MiltenNW_FourFriends_Condition;
 	information = DIA_MiltenNW_FourFriends_Info;
-	description = "Ты знаешь, где остальные?";
+	description = "Do you know where the others are?";
 };
 
 
@@ -226,26 +226,26 @@ func int DIA_MiltenNW_FourFriends_Condition()
 
 func void DIA_MiltenNW_FourFriends_Info()
 {
-	AI_Output(other,self,"DIA_MiltenNW_FourFriends_15_00");	//Ты знаешь, где остальные?
-	AI_Output(self,other,"DIA_MiltenNW_FourFriends_03_01");	//Горн, похоже, ничуть не изменился после заключения в тюрьме Гаронда.
+	AI_Output(other,self,"DIA_MiltenNW_FourFriends_15_00");	//Do you know where the others are?
+	AI_Output(self,other,"DIA_MiltenNW_FourFriends_03_01");	//Gorn seems to have coped with his stay in Garond's dungeon very well.
 	if(MIS_RescueGorn != LOG_SUCCESS)
 	{
-		AI_Output(other,self,"DIA_MiltenNW_FourFriends_15_02");	//Как ему удалось выбраться?
+		AI_Output(other,self,"DIA_MiltenNW_FourFriends_15_02");	//How did he get out?
 		if(Npc_KnowsInfo(other,DIA_DiegoOW_Gorn))
 		{
-			AI_Output(self,other,"DIA_MiltenNW_FourFriends_03_03");	//Мне пришлось солгать Гаронду, так что он снял все обвинения.
-			AI_Output(self,other,"DIA_MiltenNW_FourFriends_03_04");	//Но это только между нами, понятно?
-			AI_Output(self,other,"DIA_MiltenNW_FourFriends_03_07");	//Горн не виноват.
+			AI_Output(self,other,"DIA_MiltenNW_FourFriends_03_03");	//I had to lie to Garond, so that he would drop all the charges.
+			AI_Output(self,other,"DIA_MiltenNW_FourFriends_03_04");	//But let's keep that between ourselves, understood?
+			AI_Output(self,other,"DIA_MiltenNW_FourFriends_03_07");	//Gorn didn't make it.
 		}
 		else
 		{
-			AI_Output(self,other,"DIA_MiltenNW_FourFriends_03_10");	//Диего выкупил Горна - похоже, что Барьер изменил и его.
+			AI_Output(self,other,"DIA_MiltenNW_FourFriends_03_10");	//Diego bought it - looks like that Barrier got him after all.
 		};
 	};
-	AI_Output(self,other,"DIA_MiltenNW_FourFriends_03_05");	//В любом случае, он хотел отправиться к Ли и посмотреть, что происходит на ферме.
-	AI_Output(self,other,"DIA_MiltenNW_FourFriends_03_06");	//После голодания в темнице, он, вероятно, сейчас пытается восполнить потерю в весе и испытывает на прочность кладовку наемников.
-	AI_Output(self,other,"DIA_MiltenNW_FourFriends_03_08");	//Диего бормотал что-то о расплате. Но я понятия не имею, что он хотел сказать этим.
-	AI_Output(self,other,"DIA_MiltenNW_FourFriends_03_09");	//Но я подозреваю, что он сейчас в городе. Ты знаешь его - он всегда там, где можно поживиться.
+	AI_Output(self,other,"DIA_MiltenNW_FourFriends_03_05");	//In any case, he wanted to go to Lee and see what was happening on the farm.
+	AI_Output(self,other,"DIA_MiltenNW_FourFriends_03_06");	//After the grub they serve in the dungeon, he's probably stuffing his face right now and putting the mercenaries' provisions to a real test.
+	AI_Output(self,other,"DIA_MiltenNW_FourFriends_03_08");	//Diego mumbled something about a reckoning. No idea what he meant by that.
+	AI_Output(self,other,"DIA_MiltenNW_FourFriends_03_09");	//But I suspect that he's in the city. You know him - always there where there's something to be had.
 	if(Milten_KnowsWhereIsLester == FALSE)
 	{
 		B_MiltenTalkAboutLester();
@@ -274,7 +274,7 @@ instance DIA_MiltenNW_KAP3_Entry(C_Info)
 	condition = DIA_MiltenNW_KAP3_Entry_Condition;
 	information = DIA_MiltenNW_KAP3_Entry_Info;
 	permanent = TRUE;
-	description = "Мне нужно попасть в монастырь. Это срочно!";
+	description = "I need to get into the monastery. It's urgent!";
 };
 
 
@@ -288,22 +288,22 @@ func int DIA_MiltenNW_KAP3_Entry_Condition()
 
 func void DIA_MiltenNW_KAP3_Entry_Info()
 {
-	AI_Output(other,self,"DIA_MiltenNW_KAP3_Entry_15_00");	//Мне нужно попасть в монастырь. Это срочно!
+	AI_Output(other,self,"DIA_MiltenNW_KAP3_Entry_15_00");	//I need to get into the monastery. It's urgent!
 	if(other.guild == GIL_PAL)
 	{
-		AI_Output(self,other,"DIA_MiltenNW_KAP3_Entry_03_01");	//Да, конечно. Вот ключ.
+		AI_Output(self,other,"DIA_MiltenNW_KAP3_Entry_03_01");	//Yes, sure. Here's the key.
 		B_MiltenNW_GiveMonasteryKey();
 	}
 	else
 	{
-		AI_Output(self,other,"DIA_MiltenNW_KAP3_Entry_03_02");	//Я не могу пустить тебя в монастырь. У меня будут проблемы с Высшим Советом.
-		AI_Output(self,other,"DIA_MiltenNW_KAP3_Entry_03_03");	//Без разрешения верховных магов я никого не могу пустить в монастырь.
+		AI_Output(self,other,"DIA_MiltenNW_KAP3_Entry_03_02");	//I can't let you into the monastery. I'll get in trouble with the High Council.
+		AI_Output(self,other,"DIA_MiltenNW_KAP3_Entry_03_03");	//Without the permission of my superiors, I can't let anyone into the monastery.
 		Info_ClearChoices(DIA_MiltenNW_KAP3_Entry);
 		Info_AddChoice(DIA_MiltenNW_KAP3_Entry,Dialog_Back,DIA_MiltenNW_KAP3_Entry_BACK);
-		Info_AddChoice(DIA_MiltenNW_KAP3_Entry,"Но это важно!",DIA_MiltenNW_KAP3_Entry_Important);
+		Info_AddChoice(DIA_MiltenNW_KAP3_Entry,"It's important!",DIA_MiltenNW_KAP3_Entry_Important);
 		if(Npc_HasItems(other,ItWr_PermissionToWearInnosEye_MIS))
 		{
-			Info_AddChoice(DIA_MiltenNW_KAP3_Entry,"У меня есть письмо от лорда Хагена.",DIA_MiltenNW_KAP3_Entry_Permit);
+			Info_AddChoice(DIA_MiltenNW_KAP3_Entry,"I've got a letter from Lord Hagen.",DIA_MiltenNW_KAP3_Entry_Permit);
 		};
 	};
 };
@@ -315,20 +315,20 @@ func void DIA_MiltenNW_KAP3_Entry_BACK()
 
 func void DIA_MiltenNW_KAP3_Entry_Important()
 {
-	AI_Output(other,self,"DIA_MiltenNW_KAP3_Entry_Important_15_00");	//Но это важно!
-	AI_Output(self,other,"DIA_MiltenNW_KAP3_Entry_Important_03_01");	//Это не поможет. Пирокар оторвет мне голову за это.
+	AI_Output(other,self,"DIA_MiltenNW_KAP3_Entry_Important_15_00");	//It's important!
+	AI_Output(self,other,"DIA_MiltenNW_KAP3_Entry_Important_03_01");	//It won't work. Pyrokar would rip my head off.
 	Info_ClearChoices(DIA_MiltenNW_KAP3_Entry);
 };
 
 func void DIA_MiltenNW_KAP3_Entry_Permit()
 {
-	AI_Output(other,self,"DIA_MiltenNW_KAP3_Entry_Permit_15_00");	//У меня есть письмо от лорда Хагена.
-	AI_Output(self,other,"DIA_MiltenNW_KAP3_Entry_Permit_03_01");	//Покажи.
+	AI_Output(other,self,"DIA_MiltenNW_KAP3_Entry_Permit_15_00");	//I've got a letter from Lord Hagen.
+	AI_Output(self,other,"DIA_MiltenNW_KAP3_Entry_Permit_03_01");	//Show me.
 	B_GiveInvItems(other,self,ItWr_PermissionToWearInnosEye_MIS,1);
 	B_ReadFakeItem(self,other,FakeScroll,1);
-	AI_Output(self,other,"DIA_MiltenOW_Hello_NO_03_01");	//Ты через многое прошел, да?
+	AI_Output(self,other,"DIA_MiltenOW_Hello_NO_03_01");	//You've been through a lot, huh?
 	B_GiveInvItems(self,other,ItWr_PermissionToWearInnosEye_MIS,1);
-	AI_Output(self,other,"DIA_MiltenNW_KAP3_Entry_Permit_03_02");	//(колеблясь) Хорошо. Вот ключ от монастыря. Ты найдешь Пирокара в церкви.
+	AI_Output(self,other,"DIA_MiltenNW_KAP3_Entry_Permit_03_02");	//(hesitantly) All right. Here's the key to the monastery. Pyrokar is in the church.
 	B_MiltenNW_GiveMonasteryKey();
 	Info_ClearChoices(DIA_MiltenNW_KAP3_Entry);
 };
@@ -340,7 +340,7 @@ instance DIA_MiltenNW_KAP3_NovizenChase(C_Info)
 	nr = 31;
 	condition = DIA_MiltenNW_KAP3_NovizenChase_Condition;
 	information = DIA_MiltenNW_KAP3_NovizenChase_Info;
-	description = "Ты знаешь, где Педро?";
+	description = "Do you know where Pedro is?";
 };
 
 
@@ -354,10 +354,10 @@ func int DIA_MiltenNW_KAP3_NovizenChase_Condition()
 
 func void DIA_MiltenNW_KAP3_NovizenChase_Info()
 {
-	AI_Output(other,self,"DIA_MiltenNW_KAP3_NovizenChase_15_00");	//Ты знаешь, где Педро?
-	AI_Output(self,other,"DIA_MiltenNW_KAP3_NovizenChase_03_01");	//Ты думаешь, я стоял бы здесь, если бы знал, где скрывается этот предатель?
-	AI_Output(self,other,"DIA_MiltenNW_KAP3_NovizenChase_03_02");	//Он должен заплатить за то, что сделал. Я надеюсь, нам удастся вернуть Глаз.
-	AI_Output(self,other,"DIA_MiltenNW_KAP3_NovizenChase_03_03");	//Ты должен помочь нам. Найди его и принеси назад Глаз Инноса.
+	AI_Output(other,self,"DIA_MiltenNW_KAP3_NovizenChase_15_00");	//Do you know where Pedro is?
+	AI_Output(self,other,"DIA_MiltenNW_KAP3_NovizenChase_03_01");	//Do you think I'd be standing around here if I knew where the renegade was hiding?
+	AI_Output(self,other,"DIA_MiltenNW_KAP3_NovizenChase_03_02");	//He must pay for his deeds. I hope we manage to get the Eye back.
+	AI_Output(self,other,"DIA_MiltenNW_KAP3_NovizenChase_03_03");	//You have to help us. Find him and bring back the Eye of Innos.
 };
 
 
@@ -367,7 +367,7 @@ instance DIA_MiltenNW_KAP3_Perm(C_Info)
 	nr = 39;
 	condition = DIA_MiltenNW_KAP3_Perm_Condition;
 	information = DIA_MiltenNW_KAP3_Perm_Info;
-	description = "Ты знаешь что-нибудь о людях в черных рясах?";
+	description = "Do you know anything about the hooded figures?";
 };
 
 
@@ -381,9 +381,9 @@ func int DIA_MiltenNW_KAP3_Perm_Condition()
 
 func void DIA_MiltenNW_KAP3_Perm_Info()
 {
-	AI_Output(other,self,"DIA_MiltenNW_KAP3_Perm_15_00");	//Ты знаешь что-нибудь о людях в черных рясах?
-	AI_Output(self,other,"DIA_MiltenNW_KAP3_Perm_03_01");	//Нет, но у меня плохое предчувствие насчет их.
-	AI_Output(self,other,"DIA_MiltenNW_KAP3_Perm_03_02");	//Будь осторожен, если наткнешься на них.
+	AI_Output(other,self,"DIA_MiltenNW_KAP3_Perm_15_00");	//Do you know anything about the hooded figures?
+	AI_Output(self,other,"DIA_MiltenNW_KAP3_Perm_03_01");	//No, but I have a bad feeling about those guys.
+	AI_Output(self,other,"DIA_MiltenNW_KAP3_Perm_03_02");	//Be careful if you run into them.
 };
 
 
@@ -394,7 +394,7 @@ instance DIA_MiltenNW_KAP4_PERM(C_Info)
 	condition = DIA_MiltenNW_KAP4_PERM_Condition;
 	information = DIA_MiltenNW_KAP4_PERM_Info;
 	permanent = TRUE;
-	description = "Есть новости?";
+	description = "Any news?";
 };
 
 
@@ -408,30 +408,30 @@ func int DIA_MiltenNW_KAP4_PERM_Condition()
 
 func void DIA_MiltenNW_KAP4_PERM_Info()
 {
-	AI_Output(other,self,"DIA_MiltenNW_KAP4_PERM_15_00");	//Есть новости?
+	AI_Output(other,self,"DIA_MiltenNW_KAP4_PERM_15_00");	//Any news?
 	if(Kapitel == 4)
 	{
-		AI_Output(self,other,"DIA_MiltenNW_KAP4_PERM_03_01");	//Это я должен тебя спрашивать. Мы все здесь очень обеспокоены.
-		AI_Output(self,other,"DIA_MiltenNW_KAP4_PERM_03_02");	//Высший Совет пытается предугадать следующий ход врага.
-		AI_Output(other,self,"DIA_MiltenNW_KAP4_PERM_15_03");	//Что-нибудь еще?
+		AI_Output(self,other,"DIA_MiltenNW_KAP4_PERM_03_01");	//I should be asking you that. We're still very worried here.
+		AI_Output(self,other,"DIA_MiltenNW_KAP4_PERM_03_02");	//The High Council is trying to find out the enemy's next move.
+		AI_Output(other,self,"DIA_MiltenNW_KAP4_PERM_15_03");	//Anything else?
 		if(other.guild == GIL_PAL)
 		{
-			AI_Output(self,other,"DIA_MiltenNW_KAP4_PERM_03_04");	//Последнее время все больше сообщений о нападении орков, даже за пределами Долины Рудников.
-			AI_Output(self,other,"DIA_MiltenNW_KAP4_PERM_03_05");	//Мне это все не нравится - я не думаю, что у нас осталось много времени.
+			AI_Output(self,other,"DIA_MiltenNW_KAP4_PERM_03_04");	//Lately, you hear more about orc attacks, even outside the Valley of Mines.
+			AI_Output(self,other,"DIA_MiltenNW_KAP4_PERM_03_05");	//I don't like all this - I don't think we have much time left.
 		}
 		else if(other.guild == GIL_DJG)
 		{
-			AI_Output(self,other,"DIA_MiltenNW_KAP4_PERM_03_06");	//Фермер сообщил о появлении чешуйчатых существ у его фермы.
-			AI_Output(self,other,"DIA_MiltenNW_KAP4_PERM_03_07");	//Я не знаю, что все это значит, но я думаю, что враг что-то задумал.
+			AI_Output(self,other,"DIA_MiltenNW_KAP4_PERM_03_06");	//A farmer reported scaly creatures near his farm.
+			AI_Output(self,other,"DIA_MiltenNW_KAP4_PERM_03_07");	//I don't know what to make of that, but I think the enemy is planning something.
 		}
 		else
 		{
-			AI_Output(self,other,"DIA_MiltenNW_KAP4_PERM_03_08");	//Мы получаем все больше сообщений об одержимых людях. Враг стал силен, значительно сильнее, чем я ожидал.
+			AI_Output(self,other,"DIA_MiltenNW_KAP4_PERM_03_08");	//We're getting more and more reports of people possessed. The enemy has become strong, much stronger than I expected.
 		};
 	}
 	else
 	{
-		AI_Output(self,other,"DIA_MiltenNW_KAP4_PERM_03_09");	//Нет, ситуация все еще очень серьезная. Все, что нам остается - это верить в Инноса.
+		AI_Output(self,other,"DIA_MiltenNW_KAP4_PERM_03_09");	//No, the situation is still serious. All we can do now is trust in Innos.
 	};
 };
 
@@ -442,7 +442,7 @@ instance DIA_MiltenNW_AllDragonsDead(C_Info)
 	nr = 900;
 	condition = DIA_MiltenNW_AllDragonsDead_Condition;
 	information = DIA_MiltenNW_AllDragonsDead_Info;
-	description = "Я убил всех драконов.";
+	description = "I killed all the dragons.";
 };
 
 
@@ -456,14 +456,14 @@ func int DIA_MiltenNW_AllDragonsDead_Condition()
 
 func void DIA_MiltenNW_AllDragonsDead_Info()
 {
-	AI_Output(other,self,"DIA_MiltenNW_AllDragonsDead_15_00");	//Я убил всех драконов.
-	AI_Output(self,other,"DIA_MiltenNW_AllDragonsDead_03_01");	//Правда? Значит, есть еще проблеск надежды на горизонте. Теперь все, что нам остается - это отрубить голову Злу.
-	AI_Output(self,other,"DIA_MiltenNW_AllDragonsDead_03_02");	//Если ты действительно сделал это, мы обязательно победим в этой войне.
-	AI_Output(other,self,"DIA_MiltenNW_AllDragonsDead_15_03");	//Я?
-	AI_Output(self,other,"DIA_MiltenNW_AllDragonsDead_03_04");	//Конечно же, ты. Кто же еще?
+	AI_Output(other,self,"DIA_MiltenNW_AllDragonsDead_15_00");	//I killed all the dragons.
+	AI_Output(self,other,"DIA_MiltenNW_AllDragonsDead_03_01");	//Really? So there's more than a glimmer of hope on the horizon. Now all we have to do is to cut off the head of Evil.
+	AI_Output(self,other,"DIA_MiltenNW_AllDragonsDead_03_02");	//If you have indeed done that, then we shall win the war.
+	AI_Output(other,self,"DIA_MiltenNW_AllDragonsDead_15_03");	//Who, me?
+	AI_Output(self,other,"DIA_MiltenNW_AllDragonsDead_03_04");	//You, of course. Who else?
 	if(MiltenNW_IsOnBoard == LOG_SUCCESS)
 	{
-		AI_Output(self,other,"DIA_MiltenNW_AllDragonsDead_03_05");	//Мы должны выступать как можно скорее, иначе может стать слишком поздно.
+		AI_Output(self,other,"DIA_MiltenNW_AllDragonsDead_03_05");	//We should set out soon, otherwise it could be too late.
 	};
 };
 
@@ -488,7 +488,7 @@ func int DIA_MiltenNW_SCWasInLib_Condition()
 
 func void DIA_MiltenNW_SCWasInLib_Info()
 {
-	AI_Output(self,other,"DIA_MiltenNW_SCWasInLib_03_00");	//Эй, я слышал, ты провел много времени в монастырском подвале. Что ты нашел там?
+	AI_Output(self,other,"DIA_MiltenNW_SCWasInLib_03_00");	//Hey, I heard you spent a long time in the monastery cellars. What did you find out?
 };
 
 
@@ -499,7 +499,7 @@ instance DIA_MiltenNW_KnowWhereEnemy(C_Info)
 	condition = DIA_MiltenNW_KnowWhereEnemy_Condition;
 	information = DIA_MiltenNW_KnowWhereEnemy_Info;
 	permanent = TRUE;
-	description = "Я знаю, где скрывается враг. На небольшом острове, недалеко отсюда.";
+	description = "I know now where the enemy is hiding.";
 };
 
 
@@ -513,11 +513,11 @@ func int DIA_MiltenNW_KnowWhereEnemy_Condition()
 
 func void DIA_MiltenNW_KnowWhereEnemy_Info()
 {
-	AI_Output(other,self,"DIA_MiltenNW_KnowWhereEnemy_15_00");	//Я знаю, где скрывается враг. На небольшом острове, недалеко отсюда.
-	AI_Output(self,other,"DIA_MiltenNW_KnowWhereEnemy_03_01");	//Это наш шанс. Мы должны отправляться туда немедленно и уничтожить Зло раз и навсегда.
+	AI_Output(other,self,"DIA_MiltenNW_KnowWhereEnemy_15_00");	//I know now where the enemy is hiding. It's a small island, not far from here.
+	AI_Output(self,other,"DIA_MiltenNW_KnowWhereEnemy_03_01");	//This is our big chance. We have to set out at once and destroy evil forever.
 	if(!Npc_IsDead(DiegoNW))
 	{
-		AI_Output(self,other,"DIA_MiltenNW_KnowWhereEnemy_03_02");	//Ты говорил с Диего? Я думаю, он согласится присоединиться к тебе.
+		AI_Output(self,other,"DIA_MiltenNW_KnowWhereEnemy_03_02");	//Have you talked to Diego about it? I think he would want to accompany you.
 		if(SCToldDiegoHeKnowWhereEnemy == FALSE)
 		{
 			B_LogEntry(TOPIC_Crew,"Диего может оказаться полезным. Он никогда подолгу не задерживается на одном месте.");
@@ -526,7 +526,7 @@ func void DIA_MiltenNW_KnowWhereEnemy_Info()
 	};
 	if(!Npc_IsDead(GornNW_nach_DJG))
 	{
-		AI_Output(self,other,"DIA_MiltenNW_KnowWhereEnemy_03_03");	//А что насчет Горна? Поговори с ним. Я слышал, он вернулся из Долины Рудников.
+		AI_Output(self,other,"DIA_MiltenNW_KnowWhereEnemy_03_03");	//What about Gorn? Talk to him. I heard that he has returned from the Valley of Mines.
 		if(SCToldGornHeKnowWhereEnemy == FALSE)
 		{
 			B_LogEntry(TOPIC_Crew,"Горн, определенно, может оказаться полезным. Никогда не помешает иметь на своей стороне такого закаленного бойца. Возможно, он сможет тренировать меня.");
@@ -537,7 +537,7 @@ func void DIA_MiltenNW_KnowWhereEnemy_Info()
 	{
 		if(Milten_KnowsWhereIsLester == TRUE)
 		{
-			AI_Output(self,other,"DIA_MiltenNW_KnowWhereEnemy_03_04");	//И не забудь Лестера. Если ты не вытащишь его из долины, он сгниет там.
+			AI_Output(self,other,"DIA_MiltenNW_KnowWhereEnemy_03_04");	//And don't forget Lester. If you don't drag him out of his valley, he'll rot there.
 		}
 		else
 		{
@@ -557,7 +557,7 @@ func void DIA_MiltenNW_KnowWhereEnemy_Info()
 			SCToldLesterHeKnowWhereEnemy = TRUE;
 		};
 	};
-	AI_Output(self,other,"DIA_MiltenNW_KnowWhereEnemy_03_05");	//Я также вижу свою роль во всем этом. Я могу повысить твою ману и помочь в создании рун. Когда мы приступим?
+	AI_Output(self,other,"DIA_MiltenNW_KnowWhereEnemy_03_05");	//I also know my role in all this. I can increase your mana and be helpful in constructing runes once we face the enemy. When do we start?
 	if(SCToldMiltenHeKnowWhereEnemy == FALSE)
 	{
 		B_LogEntry(TOPIC_Crew,"Если Милтен отправится в путь со мной, он может научить меня создавать руны и повысить мою ману.");
@@ -565,30 +565,30 @@ func void DIA_MiltenNW_KnowWhereEnemy_Info()
 	};
 	if(Crewmember_Count >= Max_Crew)
 	{
-		AI_Output(other,self,"DIA_MiltenNW_KnowWhereEnemy_15_06");	//Не так быстро, у меня уже достаточно людей.
-		AI_Output(self,other,"DIA_MiltenNW_KnowWhereEnemy_03_07");	//Ты знаешь, я всегда готов пойти с тобой. Если передумаешь, только скажи.
-		AI_Output(self,other,"DIA_MiltenNW_KnowWhereEnemy_03_08");	//Удачи, да не оставит тебя Иннос без своей защиты.
+		AI_Output(other,self,"DIA_MiltenNW_KnowWhereEnemy_15_06");	//Not so fast, I've already got enough people.
+		AI_Output(self,other,"DIA_MiltenNW_KnowWhereEnemy_03_07");	//You know I would go with you. If you change your mind, I'll be here waiting for you.
+		AI_Output(self,other,"DIA_MiltenNW_KnowWhereEnemy_03_08");	//Good luck, and may Innos hold his protecting hand over you.
 	}
 	else
 	{
 		Info_ClearChoices(DIA_MiltenNW_KnowWhereEnemy);
-		Info_AddChoice(DIA_MiltenNW_KnowWhereEnemy,"Сейчас я не могу найти тебе место.",DIA_MiltenNW_KnowWhereEnemy_No);
-		Info_AddChoice(DIA_MiltenNW_KnowWhereEnemy,"Добро пожаловать на борт!",DIA_MiltenNW_KnowWhereEnemy_Yes);
+		Info_AddChoice(DIA_MiltenNW_KnowWhereEnemy,"I cannot use you at the moment.",DIA_MiltenNW_KnowWhereEnemy_No);
+		Info_AddChoice(DIA_MiltenNW_KnowWhereEnemy,"Welcome aboard!",DIA_MiltenNW_KnowWhereEnemy_Yes);
 	};
 };
 
 func void DIA_MiltenNW_KnowWhereEnemy_Yes()
 {
-	AI_Output(other,self,"DIA_MiltenNW_KnowWhereEnemy_Yes_15_00");	//Добро пожаловать на борт!
-	AI_Output(other,self,"DIA_MiltenNW_KnowWhereEnemy_Yes_15_01");	//Встретимся в гавани. Жди меня там.
-	AI_Output(self,other,"DIA_MiltenNW_KnowWhereEnemy_Yes_03_02");	//Хорошо. Я буду там, когда ты будешь готов.
+	AI_Output(other,self,"DIA_MiltenNW_KnowWhereEnemy_Yes_15_00");	//Welcome aboard!
+	AI_Output(other,self,"DIA_MiltenNW_KnowWhereEnemy_Yes_15_01");	//We should meet at the harbor. Wait for me there.
+	AI_Output(self,other,"DIA_MiltenNW_KnowWhereEnemy_Yes_03_02");	//Good. I'll be there when you're ready.
 	B_JoinShip(self);
 };
 
 func void DIA_MiltenNW_KnowWhereEnemy_No()
 {
-	AI_Output(other,self,"DIA_MiltenNW_KnowWhereEnemy_No_15_00");	//Сейчас я не могу найти тебе место.
-	AI_Output(self,other,"DIA_MiltenNW_KnowWhereEnemy_No_03_01");	//Ты знаешь, что я готов идти с тобой до конца. Если передумаешь, только скажи.
+	AI_Output(other,self,"DIA_MiltenNW_KnowWhereEnemy_No_15_00");	//I cannot use you at the moment.
+	AI_Output(self,other,"DIA_MiltenNW_KnowWhereEnemy_No_03_01");	//You know that I would have stuck with you to the end. If you change your mind, I'll be here waiting for you.
 	MiltenNW_IsOnBoard = LOG_OBSOLETE;
 	Info_ClearChoices(DIA_MiltenNW_KnowWhereEnemy);
 };
@@ -600,7 +600,7 @@ instance DIA_MiltenNW_WhereCaptain(C_Info)
 	nr = 3;
 	condition = DIA_MiltenNW_WhereCaptain_Condition;
 	information = DIA_MiltenNW_WhereCaptain_Info;
-	description = "Где мне найти капитана?";
+	description = "Where shall I look for a captain?";
 };
 
 
@@ -614,10 +614,10 @@ func int DIA_MiltenNW_WhereCaptain_Condition()
 
 func void DIA_MiltenNW_WhereCaptain_Info()
 {
-	AI_Output(other,self,"DIA_MiltenNW_WhereCaptain_15_00");	//Где мне найти капитана?
-	AI_Output(self,other,"DIA_MiltenNW_WhereCaptain_03_01");	//Спроси Йоргена. Он ведь моряк. Он, должно быть, все еще в монастыре.
-	AI_Output(self,other,"DIA_MiltenNW_WhereCaptain_03_02");	//Но если он не сможет помочь, попробуй поспрашивать на фермах или в городе, может быть, найдется человек, способный управлять твоим кораблем.
-	AI_Output(self,other,"DIA_MiltenNW_WhereCaptain_03_03");	//Лучше всего поговорить с Ли или поспрашивать в гавани Хориниса. Больше ничего сейчас мне в голову не приходит.
+	AI_Output(other,self,"DIA_MiltenNW_WhereCaptain_15_00");	//Where shall I look for a captain?
+	AI_Output(self,other,"DIA_MiltenNW_WhereCaptain_03_01");	//Ask Jorgen. He's a sailor, after all. He should still be in the monastery.
+	AI_Output(self,other,"DIA_MiltenNW_WhereCaptain_03_02");	//But if he can't help you, you'll have to look for someone on the farms or in the city who can navigate your ship.
+	AI_Output(self,other,"DIA_MiltenNW_WhereCaptain_03_03");	//The best thing to do is talk to Lee or go to the harbor of Khorinis. I can't think of anything better at the moment.
 	B_LogEntry(TOPIC_Captain,"Возможно, стоит взять с собой Йоргена в качестве капитана. Он все еще должен быть в монастыре. Хотя, кроме него есть и другие кандидаты на фермах и в городе. Возможно, мне стоит поговорить с Ли или поспрашивать в гавани.");
 };
 
@@ -629,7 +629,7 @@ instance DIA_MiltenNW_LeaveMyShip(C_Info)
 	condition = DIA_MiltenNW_LeaveMyShip_Condition;
 	information = DIA_MiltenNW_LeaveMyShip_Info;
 	permanent = TRUE;
-	description = "Я не могу взять тебя с собой.";
+	description = "I can't take you along after all.";
 };
 
 
@@ -643,8 +643,8 @@ func int DIA_MiltenNW_LeaveMyShip_Condition()
 
 func void DIA_MiltenNW_LeaveMyShip_Info()
 {
-	AI_Output(other,self,"DIA_MiltenNW_LeaveMyShip_15_00");	//Я не могу взять тебя с собой.
-	AI_Output(self,other,"DIA_MiltenNW_LeaveMyShip_03_01");	//Ты лучше знаешь, кто тебе нужен. Если передумаешь, я буду ждать тебя в монастыре.
+	AI_Output(other,self,"DIA_MiltenNW_LeaveMyShip_15_00");	//I can't take you along after all.
+	AI_Output(self,other,"DIA_MiltenNW_LeaveMyShip_03_01");	//You know best who can be of use to you. If you change your mind, I'll wait for you in the monastery.
 	MiltenNW_IsOnBoard = LOG_OBSOLETE;
 	Crewmember_Count -= 1;
 	Npc_ExchangeRoutine(self,"SHIPOFF");
@@ -658,7 +658,7 @@ instance DIA_MiltenNW_StillNeedYou(C_Info)
 	condition = DIA_MiltenNW_StillNeedYou_Condition;
 	information = DIA_MiltenNW_StillNeedYou_Info;
 	permanent = TRUE;
-	description = "Ты нужен мне.";
+	description = "I need you.";
 };
 
 
@@ -673,8 +673,8 @@ func int DIA_MiltenNW_StillNeedYou_Condition()
 func void DIA_MiltenNW_StillNeedYou_Info()
 {
 	DIA_Common_INeedYou();
-	AI_Output(self,other,"DIA_MiltenNW_StillNeedYou_03_01");	//Твое решение делает мне честь. Вперед, мы не можем терять время!
-	AI_Output(self,other,"DIA_MiltenNW_StillNeedYou_03_02");	//Я отправляюсь в порт. Встретимся там.
+	AI_Output(self,other,"DIA_MiltenNW_StillNeedYou_03_01");	//Your decision honors me. Let's go, we haven't any time to lose.
+	AI_Output(self,other,"DIA_MiltenNW_StillNeedYou_03_02");	//I'll go to the harbor. We'll meet there.
 	B_JoinShip(self);
 };
 
@@ -686,7 +686,7 @@ instance DIA_MiltenNW_Teach(C_Info)
 	condition = DIA_MiltenNW_Teach_Condition;
 	information = DIA_MiltenNW_Teach_Info;
 	permanent = TRUE;
-	description = "Я хочу изучить кое-какие заклинания.";
+	description = "I want to learn some new spells.";
 };
 
 
@@ -700,10 +700,10 @@ func int DIA_MiltenNW_Teach_Condition()
 
 func void DIA_MiltenNW_Teach_Info()
 {
-	AI_Output(other,self,"DIA_MiltenNW_Teach_15_00");	//Я хочу изучить кое-какие заклинания.
+	AI_Output(other,self,"DIA_MiltenNW_Teach_15_00");	//I want to learn some new spells.
 	if(Npc_GetTalentSkill(other,NPC_TALENT_MAGE) == 0)
 	{
-		AI_Output(self,other,"DIA_MiltenNW_Teach_03_01");	//Ты все еще не достиг второго Круга магии. Я ничему не могу научить тебя.
+		AI_Output(self,other,"DIA_MiltenNW_Teach_03_01");	//You still haven't reached the second Circle of Magic. I can't teach you anything.
 	}
 	else
 	{
@@ -749,12 +749,12 @@ func void B_BuildLearnDialog_Milten_NW()
 {
 	if(RealAttributeValue(ATR_MANA_MAX) >= T_MED)
 	{
-		AI_Output(self,other,"DIA_MiltenNW_Mana_03_00");	//Твоя магическая энергия велика. Слишком велика, чтобы я мог увеличить ее.
+		AI_Output(self,other,"DIA_MiltenNW_Mana_03_00");	//Your magic power is great. Too great for me to be able to help you increase it.
 		Milten_NW_TeachMANA_NoPerm = TRUE;
 	}
 	else
 	{
-		AI_Output(self,other,"DIA_MiltenNW_KAP3_NovizenChase_03_04");	//Я посмотрю, что можно сделать.
+		AI_Output(self,other,"DIA_MiltenNW_KAP3_NovizenChase_03_04");	//I'll see what I can do.
 		Info_ClearChoices(DIA_MiltenNW_Mana);
 		Info_AddChoice(DIA_MiltenNW_Mana,Dialog_Back,DIA_MiltenNW_Mana_BACK);
 		Info_AddChoice(DIA_MiltenNW_Mana,B_BuildLearnAttributeString(ATR_MANA_MAX,1),DIA_MiltenNW_Mana_1);
@@ -769,7 +769,7 @@ instance DIA_MiltenNW_Mana(C_Info)
 	condition = DIA_MiltenNW_Mana_Condition;
 	information = DIA_MiltenNW_Mana_Info;
 	permanent = TRUE;
-	description = "Я хочу повысить свои магические способности.";
+	description = "I want to increase my magic powers.";
 };
 
 
@@ -793,7 +793,7 @@ func int DIA_MiltenNW_Mana_Condition()
 
 func void DIA_MiltenNW_Mana_Info()
 {
-	AI_Output(other,self,"DIA_MiltenNW_Mana_15_00");	//Я хочу повысить свои магические способности.
+	AI_Output(other,self,"DIA_MiltenNW_Mana_15_00");	//I want to increase my magic powers.
 	B_BuildLearnDialog_Milten_NW();
 };
 

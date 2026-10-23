@@ -17,7 +17,7 @@ instance DIA_Rengaru_Hauab(C_Info)
 	condition = DIA_Rengaru_Hauab_Condition;
 	information = DIA_Rengaru_Hauab_Info;
 	permanent = TRUE;
-	description = "Что ты делаешь здесь?";
+	description = "What are you doing here?";
 };
 
 
@@ -32,7 +32,7 @@ func int DIA_Rengaru_Hauab_Condition()
 func void DIA_Rengaru_Hauab_Info()
 {
 	DIA_Common_WhatAreYouDoingHere();
-	AI_Output(self,other,"DIA_Rengaru_Hauab_07_01");	//Я не понимаю, какое тебе до этого дело. Проваливай!
+	AI_Output(self,other,"DIA_Rengaru_Hauab_07_01");	//I wouldn't know how that is any of your business. Get lost!
 	AI_StopProcessInfos(self);
 };
 
@@ -43,7 +43,7 @@ instance DIA_Rengaru_HALLODIEB(C_Info)
 	nr = 2;
 	condition = DIA_Rengaru_HALLODIEB_Condition;
 	information = DIA_Rengaru_HALLODIEB_Info;
-	description = "Джора говорит, что ты украл у него деньги...";
+	description = "Jora says you've got his money ...";
 };
 
 
@@ -57,8 +57,8 @@ func int DIA_Rengaru_HALLODIEB_Condition()
 
 func void DIA_Rengaru_HALLODIEB_Info()
 {
-	AI_Output(other,self,"DIA_Rengaru_HALLODIEB_15_00");	//Джора говорит, что ты украл у него деньги...
-	AI_Output(self,other,"DIA_Rengaru_HALLODIEB_07_01");	//Черт! Я сваливаю отсюда!
+	AI_Output(other,self,"DIA_Rengaru_HALLODIEB_15_00");	//Jora says you've got his money...
+	AI_Output(self,other,"DIA_Rengaru_HALLODIEB_07_01");	//Damnit! I'm outta here!
 	self.aivar[AIV_ToughGuy] = TRUE;
 	AI_StopProcessInfos(self);
 	Npc_ExchangeRoutine(self,"RUNAWAY");
@@ -69,13 +69,13 @@ var int RengaruGold;
 
 func void B_TakeAllRengaruGold()
 {
-	AI_Output(self,other,"DIA_Rengaru_GOTYOU_Anteil_alles_07_02");	//Ты просто грабишь меня. Ладно, возьми это золото. А теперь оставь меня в покое.
+	AI_Output(self,other,"DIA_Rengaru_GOTYOU_Anteil_alles_07_02");	//So you're plundering me. Well, take the gold, then. And now leave me alone.
 	B_GiveInvItems(self,other,ItMi_Gold,RengaruGold);
 };
 
 func void B_TakeRengaruGold(var int amount)
 {
-	AI_Output(self,other,"DIA_Rengaru_GOTYOU_YouThief_07_01");	//Вот золото, парень! Но теперь отпусти меня. Я больше никогда не буду заниматься этим!
+	AI_Output(self,other,"DIA_Rengaru_GOTYOU_YouThief_07_01");	//Here's the dough, man! But now let me go, I'll never do it again.
 	B_GiveInvItems(self,other,ItMi_Gold,amount);
 };
 
@@ -85,7 +85,7 @@ instance DIA_Rengaru_GOTYOU(C_Info)
 	nr = 3;
 	condition = DIA_Rengaru_GOTYOU_Condition;
 	information = DIA_Rengaru_GOTYOU_Info;
-	description = "Поймал!";
+	description = "Gotcha!";
 };
 
 
@@ -102,21 +102,21 @@ func int DIA_Rengaru_GOTYOU_Condition()
 
 func void DIA_Rengaru_GOTYOU_Info()
 {
-	AI_Output(other,self,"DIA_Rengaru_GOTYOU_15_00");	//Поймал!
-	AI_Output(self,other,"DIA_Rengaru_GOTYOU_07_01");	//Что тебе нужно от меня?
-	AI_Output(other,self,"DIA_Rengaru_GOTYOU_15_02");	//Ты украл кошелек у Джоры средь бела дня, и он даже видел, как ты сделал это.
-	AI_Output(other,self,"DIA_Rengaru_GOTYOU_15_03");	//Поэтому я пришел сказать тебе, что ты грязный вор и что...
+	AI_Output(other,self,"DIA_Rengaru_GOTYOU_15_00");	//Gotcha!
+	AI_Output(self,other,"DIA_Rengaru_GOTYOU_07_01");	//What do you want from me?
+	AI_Output(other,self,"DIA_Rengaru_GOTYOU_15_02");	//You stole from Jora in broad daylight, and he even saw you do it.
+	AI_Output(other,self,"DIA_Rengaru_GOTYOU_15_03");	//So I've come to tell you that you're a lousy thief, and that...
 	B_GivePlayerXP(XP_RengaruGotThief);
 	RengaruGold = Npc_HasItems(self,ItMi_Gold);
 	Info_ClearChoices(DIA_Rengaru_GOTYOU);
-	Info_AddChoice(DIA_Rengaru_GOTYOU,"... я заслуживаю долю от награбленного.",DIA_Rengaru_GOTYOU_Anteil);
-	Info_AddChoice(DIA_Rengaru_GOTYOU,"... тебе лучше вернуть золото Джоры. И немедленно.",DIA_Rengaru_GOTYOU_YouThief);
-	Info_AddChoice(DIA_Rengaru_GOTYOU,"... и теперь ты расскажешь мне, кто ты такой.",DIA_Rengaru_GOTYOU_WhoAreYou);
+	Info_AddChoice(DIA_Rengaru_GOTYOU,"...I deserve a share of the loot.",DIA_Rengaru_GOTYOU_Anteil);
+	Info_AddChoice(DIA_Rengaru_GOTYOU,"...you had better hand over Jora's gold now.",DIA_Rengaru_GOTYOU_YouThief);
+	Info_AddChoice(DIA_Rengaru_GOTYOU,"...and now you tell me who you are.",DIA_Rengaru_GOTYOU_WhoAreYou);
 };
 
 func void DIA_Rengaru_GOTYOU_YouThief()
 {
-	AI_Output(other,self,"DIA_Rengaru_GOTYOU_YouThief_15_00");	//... тебе лучше вернуть золото Джоры. И немедленно.
+	AI_Output(other,self,"DIA_Rengaru_GOTYOU_YouThief_15_00");	//...you had better hand over Jora's gold now.
 	if(RengaruGold >= 50)
 	{
 		B_TakeRengaruGold(50);
@@ -127,10 +127,10 @@ func void DIA_Rengaru_GOTYOU_YouThief()
 	}
 	else
 	{
-		AI_Output(self,other,"DIA_Rengaru_GOTYOU_YouThief_07_02");	//У меня уже нет этого золота.
+		AI_Output(self,other,"DIA_Rengaru_GOTYOU_YouThief_07_02");	//I haven't got the gold any more.
 		if(self.aivar[AIV_LastFightAgainstPlayer] == FIGHT_LOST)
 		{
-			AI_Output(self,other,"DIA_Rengaru_GOTYOU_YouThief_07_03");	//Но зачем я говорю тебе это? Ведь это ты меня обокрал!
+			AI_Output(self,other,"DIA_Rengaru_GOTYOU_YouThief_07_03");	//But why am I telling you that? You've robbed me already!
 		};
 	};
 	Info_ClearChoices(DIA_Rengaru_GOTYOU);
@@ -138,13 +138,13 @@ func void DIA_Rengaru_GOTYOU_YouThief()
 
 func void DIA_Rengaru_GOTYOU_Anteil()
 {
-	AI_Output(other,self,"DIA_Rengaru_GOTYOU_Anteil_15_00");	//... я заслуживаю долю от награбленного.
+	AI_Output(other,self,"DIA_Rengaru_GOTYOU_Anteil_15_00");	//...I deserve a share of the loot.
 	if(RengaruGold >= 25)
 	{
-		AI_Output(self,other,"DIA_Rengaru_GOTYOU_Anteil_GehtKlar_07_01");	//Вот твоя половина! А теперь отпусти меня!
+		AI_Output(self,other,"DIA_Rengaru_GOTYOU_Anteil_GehtKlar_07_01");	//Here's your half! And now let me go!
 		Info_ClearChoices(DIA_Rengaru_GOTYOU);
-		Info_AddChoice(DIA_Rengaru_GOTYOU,"Нет, ты отдашь мне все!",DIA_Rengaru_GOTYOU_Anteil_alles);
-		Info_AddChoice(DIA_Rengaru_GOTYOU,"Хорошо, давай мне половину тогда.",DIA_Rengaru_GOTYOU_Anteil_GehtKlar);
+		Info_AddChoice(DIA_Rengaru_GOTYOU,"No - you give me everything!",DIA_Rengaru_GOTYOU_Anteil_alles);
+		Info_AddChoice(DIA_Rengaru_GOTYOU,"All right, give me half, then.",DIA_Rengaru_GOTYOU_Anteil_GehtKlar);
 	}
 	else if(RengaruGold > 0)
 	{
@@ -153,10 +153,10 @@ func void DIA_Rengaru_GOTYOU_Anteil()
 	}
 	else
 	{
-		AI_Output(self,other,"DIA_Rengaru_GOTYOU_Anteil_GehtKlar_07_02");	//Я был бы не прочь отдать тебе половину, но у меня больше ничего нет.
+		AI_Output(self,other,"DIA_Rengaru_GOTYOU_Anteil_GehtKlar_07_02");	//I wouldn't mind giving you half of the gold, but I haven't got it any more.
 		if(self.aivar[AIV_LastFightAgainstPlayer] == FIGHT_LOST)
 		{
-			AI_Output(self,other,"DIA_Rengaru_GOTYOU_Anteil_07_01");	//Ты уже забрал все, что у меня было, после того, как вырубил меня! Пусти!
+			AI_Output(self,other,"DIA_Rengaru_GOTYOU_Anteil_07_01");	//You already took everything I had after you knocked me to the ground! So let me go!
 		};
 		Info_ClearChoices(DIA_Rengaru_GOTYOU);
 	};
@@ -164,28 +164,28 @@ func void DIA_Rengaru_GOTYOU_Anteil()
 
 func void DIA_Rengaru_GOTYOU_Anteil_alles()
 {
-	AI_Output(other,self,"DIA_Rengaru_GOTYOU_Anteil_alles_15_00");	//Нет, ты отдашь мне все!
+	AI_Output(other,self,"DIA_Rengaru_GOTYOU_Anteil_alles_15_00");	//No - you give me everything!
 	B_TakeAllRengaruGold();
 	Info_ClearChoices(DIA_Rengaru_GOTYOU);
 };
 
 func void DIA_Rengaru_GOTYOU_Anteil_GehtKlar()
 {
-	AI_Output(other,self,"DIA_Rengaru_GOTYOU_Anteil_GehtKlar_15_00");	//Хорошо, давай мне половину тогда.
+	AI_Output(other,self,"DIA_Rengaru_GOTYOU_Anteil_GehtKlar_15_00");	//All right, give me half, then.
 	B_TakeRengaruGold(25);
 	Info_ClearChoices(DIA_Rengaru_GOTYOU);
 };
 
 func void DIA_Rengaru_GOTYOU_WhoAreYou()
 {
-	AI_Output(other,self,"DIA_Rengaru_GOTYOU_WhoAreYou_15_00");	//... и теперь ты расскажешь мне, кто ты такой.
-	AI_Output(self,other,"DIA_Rengaru_GOTYOU_WhoAreYou_07_01");	//Я просто бедный человек, пытающийся свести концы с концами.
-	AI_Output(self,other,"DIA_Rengaru_GOTYOU_WhoAreYou_07_02");	//А что еще мне делать? Я не могу найти работу в городе...
+	AI_Output(other,self,"DIA_Rengaru_GOTYOU_WhoAreYou_15_00");	//...and now you tell me who you are.
+	AI_Output(self,other,"DIA_Rengaru_GOTYOU_WhoAreYou_07_01");	//I'm nothing but a poor wretch, trying to make ends meet one way or another.
+	AI_Output(self,other,"DIA_Rengaru_GOTYOU_WhoAreYou_07_02");	//What else can I do? I can't find a job in town ...
 	if(RengaruGold == 0)
 	{
-		AI_Output(self,other,"DIA_Rengaru_GOTYOU_Anteil_alles_07_03");	//Я бы отдал тебе золото, но у меня больше ничего нет.
+		AI_Output(self,other,"DIA_Rengaru_GOTYOU_Anteil_alles_07_03");	//But why am I telling you that? You've robbed me already!
 	};
-	AI_Output(other,self,"DIA_Rengaru_GOTYOU_WhoAreYou_15_03");	//... хорошо, я понимаю. Хватит хныкать.
+	AI_Output(other,self,"DIA_Rengaru_GOTYOU_WhoAreYou_15_03");	//...all right, I see. Spare me your whining.
 };
 
 
@@ -195,7 +195,7 @@ instance DIA_Rengaru_INKNAST(C_Info)
 	nr = 4;
 	condition = DIA_Rengaru_INKNAST_Condition;
 	information = DIA_Rengaru_INKNAST_Info;
-	description = "Я должен сдать тебя ополчению.";
+	description = "I should turn you in to the militia.";
 };
 
 
@@ -209,17 +209,17 @@ func int DIA_Rengaru_INKNAST_Condition()
 
 func void DIA_Rengaru_INKNAST_Info()
 {
-	AI_Output(other,self,"DIA_Rengaru_INKNAST_15_00");	//Я должен сдать тебя ополчению.
-	AI_Output(self,other,"DIA_Rengaru_INKNAST_07_01");	//Что еще тебе нужно? У меня ничего не осталось! Отпусти меня, а?!
-	Info_AddChoice(DIA_Rengaru_INKNAST,"Почему я должен отпустить тебя?",DIA_Rengaru_INKNAST_keinKnast);
-	Info_AddChoice(DIA_Rengaru_INKNAST,"Я позабочусь, чтобы тебя посадили за решетку.",DIA_Rengaru_INKNAST_Knast);
-	Info_AddChoice(DIA_Rengaru_INKNAST,"Проваливай! И чтоб больше я тебя здесь не видел!",DIA_Rengaru_INKNAST_HauAb);
+	AI_Output(other,self,"DIA_Rengaru_INKNAST_15_00");	//I should turn you in to the militia.
+	AI_Output(self,other,"DIA_Rengaru_INKNAST_07_01");	//What else do you want? I've got nothing left! Let me go, man!
+	Info_AddChoice(DIA_Rengaru_INKNAST,"Why would I want to do that?",DIA_Rengaru_INKNAST_keinKnast);
+	Info_AddChoice(DIA_Rengaru_INKNAST,"I'll see to it that you are put behind bars.",DIA_Rengaru_INKNAST_Knast);
+	Info_AddChoice(DIA_Rengaru_INKNAST,"Get lost! And don't show your face around here again!",DIA_Rengaru_INKNAST_HauAb);
 };
 
 func void DIA_Rengaru_INKNAST_HauAb()
 {
-	AI_Output(other,self,"DIA_Rengaru_INKNAST_HauAb_15_00");	//Проваливай! И чтоб больше я тебя здесь не видел!
-	AI_Output(self,other,"DIA_Rengaru_INKNAST_HauAb_07_01");	//Ты не пожалеешь об этом! Спасибо, парень!
+	AI_Output(other,self,"DIA_Rengaru_INKNAST_HauAb_15_00");	//Get lost! And don't show your face around here again!
+	AI_Output(self,other,"DIA_Rengaru_INKNAST_HauAb_07_01");	//You won't regret this! Thanks, man!
 	Diebesgilde_Okay += 1;
 	self.aivar[AIV_ToughGuy] = FALSE;
 	AI_StopProcessInfos(self);
@@ -228,9 +228,9 @@ func void DIA_Rengaru_INKNAST_HauAb()
 
 func void DIA_Rengaru_INKNAST_Knast()
 {
-	AI_Output(other,self,"DIA_Rengaru_INKNAST_Knast_15_00");	//Я позабочусь, чтобы тебя посадили за решетку.
-	AI_Output(self,other,"DIA_Rengaru_INKNAST_Knast_07_01");	//(устало) Я уже устал от всего этого. Если тебе кажется, что ты должен это сделать, поступай как знаешь.
-	AI_Output(self,other,"DIA_Rengaru_INKNAST_Knast_07_02");	//(предупреждающе) Но берегись: мои друзья это дело так не оставят...
+	AI_Output(other,self,"DIA_Rengaru_INKNAST_Knast_15_00");	//I'll see to it that you are put behind bars.
+	AI_Output(self,other,"DIA_Rengaru_INKNAST_Knast_07_01");	//(tired) I don't want any more trouble. If you think that's what you should do, then be my guest.
+	AI_Output(self,other,"DIA_Rengaru_INKNAST_Knast_07_02");	//(warning) Be careful, though - my friends are not going to like what you're pulling here ...
 	Rengaru_InKnast = TRUE;
 	AI_StopProcessInfos(self);
 	Npc_ExchangeRoutine(self,"HIDE");
@@ -238,9 +238,9 @@ func void DIA_Rengaru_INKNAST_Knast()
 
 func void DIA_Rengaru_INKNAST_keinKnast()
 {
-	AI_Output(other,self,"DIA_Rengaru_INKNAST_keinKnast_15_00");	//Почему я должен отпустить тебя?
-	AI_Output(self,other,"DIA_Rengaru_INKNAST_keinKnast_07_01");	//В городе никогда не помешают связи с нужными людьми - и хорошие отношения с ними.
-	AI_Output(self,other,"DIA_Rengaru_INKNAST_keinKnast_07_02");	//Я мог бы замолвить словечко за тебя. Я не могу и не хочу говорить больше. Решать тебе.
+	AI_Output(other,self,"DIA_Rengaru_INKNAST_keinKnast_15_00");	//Why would I want to do that?
+	AI_Output(self,other,"DIA_Rengaru_INKNAST_keinKnast_07_01");	//In the city, it's always good to know the right people - and to stay on their good side.
+	AI_Output(self,other,"DIA_Rengaru_INKNAST_keinKnast_07_02");	//I could put in a good word for you. I can't and won't say more. The rest is up to you.
 };
 
 
@@ -250,7 +250,7 @@ instance DIA_Rengaru_SPARE(C_Info)
 	nr = 5;
 	condition = DIA_Rengaru_SPARE_Condition;
 	information = DIA_Rengaru_SPARE_Info;
-	description = "Проваливай! И чтоб больше я тебя здесь не видел!";
+	description = "Get lost! And don't show your face around here again!";
 };
 
 
@@ -275,7 +275,7 @@ instance DIA_Rengaru_LastInfoKap1(C_Info)
 	condition = DIA_Rengaru_LastInfoKap1_Condition;
 	information = DIA_Rengaru_LastInfoKap1_Info;
 	permanent = TRUE;
-	description = "Как дела? У тебя все в порядке?";
+	description = "So? Doing all right?";
 };
 
 
@@ -289,14 +289,14 @@ func int DIA_Rengaru_LastInfoKap1_Condition()
 
 func void DIA_Rengaru_LastInfoKap1_Info()
 {
-	AI_Output(other,self,"DIA_Rengaru_LastInfoKap1_15_00");	//Как дела? У тебя все в порядке?
+	AI_Output(other,self,"DIA_Rengaru_LastInfoKap1_15_00");	//So? Doing all right?
 	if(Rengaru_InKnast == TRUE)
 	{
-		AI_Output(self,other,"DIA_Rengaru_LastInfoKap1_07_01");	//Давай, давай, дразнись. Когда-нибудь, ты поплатишься за это. Клянусь!
+		AI_Output(self,other,"DIA_Rengaru_LastInfoKap1_07_01");	//Go ahead, mock me. Eventually, you'll get what's due to you, I swear!
 	}
 	else
 	{
-		AI_Output(self,other,"DIA_Rengaru_LastInfoKap1_07_02");	//Что еще тебе нужно? Я больше ничего не украл, честно!
+		AI_Output(self,other,"DIA_Rengaru_LastInfoKap1_07_02");	//What else do you want? I didn't steal anything else, honest, man!
 	};
 };
 
@@ -322,10 +322,10 @@ func int DIA_Rengaru_Zeichen_Condition()
 func void DIA_Rengaru_Zeichen_Info()
 {
 	AI_PlayAni(other,"T_YES");
-	AI_Output(self,other,"DIA_Rengaru_Zeichen_07_00");	//Эй, ты один из нас.
-	AI_Output(self,other,"DIA_Rengaru_Zeichen_07_01");	//Я скажу тебе кое-что. Если ты намереваешься залезть в чей-нибудь карман в городе, будь особенно осторожен с торговцами!
-	AI_Output(self,other,"DIA_Rengaru_Zeichen_07_02");	//Они очень бдительны и глаз не спускают со своих вещей. Но я могу дать тебе совет.
-	AI_Output(self,other,"DIA_Rengaru_Zeichen_07_03");	//Попробуй взять нужный тебе предмет одной рукой, размахивая при этом другой. Это отвлечет их.
+	AI_Output(self,other,"DIA_Rengaru_Zeichen_07_00");	//Hey, you're one of us.
+	AI_Output(self,other,"DIA_Rengaru_Zeichen_07_01");	//Let me tell you something. If you intend to empty some pockets in town, be especially careful with the merchants!
+	AI_Output(self,other,"DIA_Rengaru_Zeichen_07_02");	//They are pretty sharp at watching their stuff. But I can give you a tip.
+	AI_Output(self,other,"DIA_Rengaru_Zeichen_07_03");	//Try to grab the desired object with one hand, and wave about with the other. That distracts them.
 	B_RaiseAttributeByPermBonus(other,ATR_DEXTERITY,1);
 	Snd_Play("LEVELUP");
 	self.aivar[AIV_IGNORE_Theft] = TRUE;

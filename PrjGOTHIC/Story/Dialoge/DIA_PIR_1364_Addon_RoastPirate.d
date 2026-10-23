@@ -36,26 +36,26 @@ func void DIA_Addon_RoastPirate_GimmeGrog_Info()
 {
 	if(Npc_WasInState(self,ZS_Roast_Scavenger))
 	{
-		AI_Output(self,other,"DIA_Addon_PIR_6_GimmeGrog_06_00");	//Жар костра вызывает у меня жажду.
+		AI_Output(self,other,"DIA_Addon_PIR_6_GimmeGrog_06_00");	//Ugh, this heat by the fire makes a body thirsty.
 	};
-	AI_Output(self,other,"DIA_Addon_PIR_6_GimmeGrog_06_01");	//У тебя не найдется для меня грога?
+	AI_Output(self,other,"DIA_Addon_PIR_6_GimmeGrog_06_01");	//Say, have you got some grog for me?
 	Info_ClearChoices(DIA_Addon_RoastPirate_GimmeGrog);
-	Info_AddChoice(DIA_Addon_RoastPirate_GimmeGrog,"Нет.",DIA_Addon_RoastPirate_GimmeGrog_DontHaveAny);
+	Info_AddChoice(DIA_Addon_RoastPirate_GimmeGrog,"No, I haven't got any.",DIA_Addon_RoastPirate_GimmeGrog_DontHaveAny);
 	if(Npc_HasItems(other,ItFo_Addon_Grog))
 	{
-		Info_AddChoice(DIA_Addon_RoastPirate_GimmeGrog,"Вот, глотни.",DIA_Addon_RoastPirate_GimmeGrog_HereIsGrog);
+		Info_AddChoice(DIA_Addon_RoastPirate_GimmeGrog,"Here, take a sip.",DIA_Addon_RoastPirate_GimmeGrog_HereIsGrog);
 	};
 };
 
 func void DIA_Addon_RoastPirate_GimmeGrog_DontHaveAny()
 {
-	AI_Output(other,self,"DIA_Addon_PIR_6_GimmeGrog_DontHaveAny_15_00");	//Нет.
-	AI_Output(self,other,"DIA_Addon_PIR_6_GimmeGrog_DontHaveAny_06_00");	//Проклятье! Умираю от жажды...
+	AI_Output(other,self,"DIA_Addon_PIR_6_GimmeGrog_DontHaveAny_15_00");	//No, I haven't got any.
+	AI_Output(self,other,"DIA_Addon_PIR_6_GimmeGrog_DontHaveAny_06_00");	//Rats, I guess I'll die of thirst then.
 	if(MIS_Addon_GrogForRoastPirate == FALSE)
 	{
 		Log_CreateTopic(TOPIC_Addon_RoastGrog,LOG_MISSION);
 		Log_SetTopicStatus(TOPIC_Addon_RoastGrog,LOG_RUNNING);
-		B_LogEntry(TOPIC_Addon_RoastGrog,"Пирату у костра нужен грог.");
+		B_LogEntry(TOPIC_Addon_RoastGrog,"The grog seems to have saved him from dying of thirst.");
 		MIS_Addon_GrogForRoastPirate = LOG_RUNNING;
 	};
 	Info_ClearChoices(DIA_Addon_RoastPirate_GimmeGrog);
@@ -64,13 +64,13 @@ func void DIA_Addon_RoastPirate_GimmeGrog_DontHaveAny()
 
 func void DIA_Addon_RoastPirate_GimmeGrog_HereIsGrog()
 {
-	AI_Output(other,self,"DIA_Addon_PIR_6_GimmeGrog_HereIsGrog_15_00");	//Вот, глотни.
+	AI_Output(other,self,"DIA_Addon_PIR_6_GimmeGrog_HereIsGrog_15_00");	//Here, take a sip.
 	B_GiveInvItems(other,self,ItFo_Addon_Grog,1);
-	AI_Output(self,other,"DIA_Addon_PIR_6_GimmeGrog_HereIsGrog_06_01");	//Спасибо, приятель!
+	AI_Output(self,other,"DIA_Addon_PIR_6_GimmeGrog_HereIsGrog_06_01");	//Thanks, man!
 	B_UseItem(self,ItFo_Addon_Grog);
 	if(MIS_Addon_GrogForRoastPirate == LOG_RUNNING)
 	{
-		B_LogEntry(TOPIC_Addon_RoastGrog,"Грог не дал пирату умереть от жажды.");
+		B_LogEntry(TOPIC_Addon_RoastGrog,"The grog seems to have saved him from dying of thirst.");
 	};
 	MIS_Addon_GrogForRoastPirate = LOG_SUCCESS;
 	B_GivePlayerXP(XP_Ambient);
@@ -88,7 +88,7 @@ instance DIA_Addon_RoastPirate_SeichtesWasser(C_Info)
 	nr = 2;
 	condition = DIA_Addon_RoastPirate_SeichtesWasser_Condition;
 	information = DIA_Addon_RoastPirate_SeichtesWasser_Info;
-	description = "Как дела?";
+	description = "What's up?";
 };
 
 
@@ -99,13 +99,13 @@ func int DIA_Addon_RoastPirate_SeichtesWasser_Condition()
 
 func void DIA_Addon_RoastPirate_SeichtesWasser_Info()
 {
-	AI_Output(other,self,"DIA_Addon_PIR_6_SeichtesWasser_15_00");	//Как дела?
-	AI_Output(self,other,"DIA_Addon_PIR_6_SeichtesWasser_06_01");	//Я должен обслуживать всю эту прожорливую толпу.
-	AI_Output(self,other,"DIA_Addon_PIR_6_SeichtesWasser_06_02");	//И поэтому мне приходится целый день стоять здесь, умирая от жары.
-	AI_Output(self,other,"DIA_Addon_PIR_6_SeichtesWasser_06_03");	//Я бы лучше побродил по берегу в поисках добычи.
-	AI_Output(self,other,"DIA_Addon_PIR_6_SeichtesWasser_06_04");	//На той неделе у берега разбился о рифы торговый корабль.
-	AI_Output(self,other,"DIA_Addon_PIR_6_SeichtesWasser_06_05");	//И теперь добро с него выносит на пляж.
-	AI_Output(self,other,"DIA_Addon_PIR_6_SeichtesWasser_06_06");	//Очень надеюсь, что кто-нибудь меня скоро сменит.
+	AI_Output(other,self,"DIA_Addon_PIR_6_SeichtesWasser_15_00");	//What's up?
+	AI_Output(self,other,"DIA_Addon_PIR_6_SeichtesWasser_06_01");	//I have to take care of this gluttonous crew here.
+	AI_Output(self,other,"DIA_Addon_PIR_6_SeichtesWasser_06_02");	//That's why I'm standing here day and night, slaving over a hot frying pan.
+	AI_Output(self,other,"DIA_Addon_PIR_6_SeichtesWasser_06_03");	//I'd much rather be combing the beach and the shallows for washed-up flotsam.
+	AI_Output(self,other,"DIA_Addon_PIR_6_SeichtesWasser_06_04");	//Last week, a fat merchant vessel hit a reef right off the coast.
+	AI_Output(self,other,"DIA_Addon_PIR_6_SeichtesWasser_06_05");	//And all that good stuff is washing up on the beach now.
+	AI_Output(self,other,"DIA_Addon_PIR_6_SeichtesWasser_06_06");	//I really hope somebody's going to take over my duties soon.
 };
 
 
@@ -115,7 +115,7 @@ instance DIA_Addon_RoastPirate_Francis(C_Info)
 	nr = 3;
 	condition = DIA_Addon_RoastPirate_Francis_Condition;
 	information = DIA_Addon_RoastPirate_Francis_Info;
-	description = "Что ты мне можешь сказать о Фрэнсисе?";
+	description = "What can you tell me about Francis?";
 };
 
 
@@ -129,16 +129,16 @@ func int DIA_Addon_RoastPirate_Francis_Condition()
 
 func void DIA_Addon_RoastPirate_Francis_Info()
 {
-	AI_Output(other,self,"DIA_Addon_PIR_6_FRANCIS_15_00");	//Что ты мне можешь сказать о Фрэнсисе?
+	AI_Output(other,self,"DIA_Addon_PIR_6_FRANCIS_15_00");	//What can you tell me about Francis?
 	if(GregIsBack == FALSE)
 	{
-		AI_Output(self,other,"DIA_Addon_PIR_6_Francis_06_01");	//О Фрэнсисе? Он ведет себя так, будто он - наш капитан. Но ничего, вот вернется Грег...
-		AI_Output(self,other,"DIA_Addon_PIR_6_Francis_06_02");	//Фрэнсис сразу же забьется в свой темный угол.
+		AI_Output(self,other,"DIA_Addon_PIR_6_Francis_06_01");	//Francis? He's acting up like he's our captain. But just wait until Greg comes back.
+		AI_Output(self,other,"DIA_Addon_PIR_6_Francis_06_02");	//Then he'll crawl back under his rock and shrivel like a worm.
 	};
-	AI_Output(self,other,"DIA_Addon_PIR_6_Francis_06_04");	//Этот червяк обманывает всех и каждого. Уверен, он даже сам у себя крадет.
+	AI_Output(self,other,"DIA_Addon_PIR_6_Francis_06_04");	//He's pulling a fast one on everybody, if you ask me. I bet he's lining his own pockets.
 	if(!Npc_KnowsInfo(other,DIA_Addon_Greg_GiveFrancisBook))
 	{
-		AI_Output(self,other,"DIA_Addon_PIR_6_Francis_06_05");	//Но я тебе этого не говорил. И до тех пор, пока у тебя не будет доказательств, не стоит его обвинять.
+		AI_Output(self,other,"DIA_Addon_PIR_6_Francis_06_05");	//I didn't tell you this. And as long as there is no proof, you had better not repeat this to anybody.
 	};
 };
 
@@ -150,7 +150,7 @@ instance DIA_Addon_RoastPirate_PERM(C_Info)
 	condition = DIA_Addon_RoastPirate_PERM_Condition;
 	information = DIA_Addon_RoastPirate_PERM_Info;
 	permanent = TRUE;
-	description = "Что-нибудь еще?";
+	description = "Anything else?";
 };
 
 
@@ -166,40 +166,40 @@ func void DIA_Addon_RoastPirate_PERM_Info()
 {
 	var int random;
 	random = Hlp_Random(3);
-	AI_Output(other,self,"DIA_Addon_Matt_Job_15_00");	//Что-нибудь еще?
+	AI_Output(other,self,"DIA_Addon_Matt_Job_15_00");	//Anything else?
 	if(GregIsBack == TRUE)
 	{
 		if(!Npc_IsDead(Greg))
 		{
 			if((random == 0) && !Npc_IsDead(Francis) && !Npc_KnowsInfo(other,DIA_Addon_Greg_GiveFrancisBook))
 			{
-				AI_Output(self,other,"DIA_Addon_PIR_6_Chef_06_02");	//На месте Грега я бы отправил Фрэнсиса на болото.
+				AI_Output(self,other,"DIA_Addon_PIR_6_Chef_06_02");	//If I were Greg, I'd send Francis to the swamp.
 			}
 			else if(random == 1)
 			{
-				AI_Output(self,other,"DIA_Addon_PIR_6_Chef_06_03");	//После возвращения Грега бандиты дважды подумают, прежде чем нападать на нас.
+				AI_Output(self,other,"DIA_Addon_PIR_6_Chef_06_03");	//Now that Greg is back, the bandits are bound to think twice before they attack us.
 			}
 			else
 			{
-				AI_Output(self,other,"DIA_Addon_PIR_6_Chef_06_01");	//После возвращения Грега у нас стало больше работы, но нам хотя бы платят за нее нормально.
+				AI_Output(self,other,"DIA_Addon_PIR_6_Chef_06_01");	//There's more work now that Greg is back, but at least we get paid for it properly.
 			};
 		}
 		else
 		{
-			AI_Output(self,other,"DIA_Addon_PIR_6_SeichtesWasser_06_03");	//Я бы лучше побродил по берегу в поисках добычи.
+			AI_Output(self,other,"DIA_Addon_PIR_6_SeichtesWasser_06_03");	//I'd much rather be combing the beach and the shallows for washed-up flotsam.
 		};
 	}
 	else if((random == 0) && !Npc_IsDead(Francis))
 	{
-		AI_Output(self,other,"DIA_Addon_PIR_6_Chef_06_06");	//Фрэнсис - полный неудачник. С тех пор как он начал командовать, все катится под гору.
+		AI_Output(self,other,"DIA_Addon_PIR_6_Chef_06_06");	//Francis is a total loser. Everything's been going to shambles here since he's been the camp leader.
 	}
 	else if(random == 1)
 	{
-		AI_Output(self,other,"DIA_Addon_PIR_6_Chef_06_05");	//Пусть эти бандиты нападают. Они даже не поймут, что с ними произошло.
+		AI_Output(self,other,"DIA_Addon_PIR_6_Chef_06_05");	//Let those bandits go ahead and attack. They'll never know what hit them.
 	}
 	else
 	{
-		AI_Output(self,other,"DIA_Addon_PIR_6_Chef_06_04");	//Надеюсь, что Грег скоро вернется. Я соскучился по открытому морю.
+		AI_Output(self,other,"DIA_Addon_PIR_6_Chef_06_04");	//Just as long as Greg comes back soon. I want to go back out, to the open sea.
 	};
 };
 
@@ -210,7 +210,7 @@ instance DIA_Addon_RoastPirate_Anheuern(C_Info)
 	nr = 11;
 	condition = DIA_Addon_RoastPirate_Anheuern_Condition;
 	information = DIA_Addon_RoastPirate_Anheuern_Info;
-	description = "Ты должен мне помочь.";
+	description = "You're supposed to help me.";
 };
 
 
@@ -224,8 +224,8 @@ func int DIA_Addon_RoastPirate_Anheuern_Condition()
 
 func void DIA_Addon_RoastPirate_Anheuern_Info()
 {
-	AI_Output(other,self,"DIA_Addon_Matt_FollowMe_15_01");	//Ты должен мне помочь.
-	AI_Output(other,self,"DIA_Addon_Matt_FollowMe_15_03");	//Приказ Грега.
+	AI_Output(other,self,"DIA_Addon_Matt_FollowMe_15_01");	//You're supposed to help me.
+	AI_Output(other,self,"DIA_Addon_Matt_FollowMe_15_03");	//Orders from Greg.
 	B_Say(self,other,"$ABS_GOOD");
 };
 
@@ -237,7 +237,7 @@ instance DIA_Addon_RoastPirate_ComeOn(C_Info)
 	condition = DIA_Addon_RoastPirate_ComeOn_Condition;
 	information = DIA_Addon_RoastPirate_ComeOn_Info;
 	permanent = TRUE;
-	description = "Пойдем со мной.";
+	description = "Come with me.";
 };
 
 
@@ -251,7 +251,7 @@ func int DIA_Addon_RoastPirate_ComeOn_Condition()
 
 func void DIA_Addon_RoastPirate_ComeOn_Info()
 {
-	AI_Output(other,self,"DIA_Addon_RoastPirate_ComeOn_15_00");	//Пойдем со мной.
+	AI_Output(other,self,"DIA_Addon_RoastPirate_ComeOn_15_00");	//Come with me.
 	if(C_GregsPiratesTooFar())
 	{
 		B_Say(self,other,"$RUNAWAY");
@@ -275,7 +275,7 @@ instance DIA_Addon_RoastPirate_GoHome(C_Info)
 	condition = DIA_Addon_RoastPirate_GoHome_Condition;
 	information = DIA_Addon_RoastPirate_GoHome_Info;
 	permanent = TRUE;
-	description = "Ты мне больше не нужен.";
+	description = "I no longer need you.";
 };
 
 
@@ -289,7 +289,7 @@ func int DIA_Addon_RoastPirate_GoHome_Condition()
 
 func void DIA_Addon_RoastPirate_GoHome_Info()
 {
-	AI_Output(other,self,"DIA_Addon_RoastPirate_GoHome_15_00");	//Ты мне больше не нужен.
+	AI_Output(other,self,"DIA_Addon_RoastPirate_GoHome_15_00");	//I no longer need you.
 	B_Say(self,other,"$ABS_GOOD");
 	self.aivar[AIV_PARTYMEMBER] = FALSE;
 	Npc_ExchangeRoutine(self,"START");

@@ -31,8 +31,8 @@ instance MENU_OPT_AUDIO(C_MENU_DEF)
 instance MENUITEM_AUDIO_SFXVOL(C_MENU_ITEM_DEF)
 {
 	backpic = MENU_ITEM_BACK_PIC;
-	text[0] = "Громкость игры";
-	text[1] = "Громкость эффектов и голоса";
+	text[0] = "Sfx volume";
+	text[1] = "Sound effects and speech volume";
 	posx = 1000;
 	posy = MENU_START_Y;
 	dimx = 4000;
@@ -59,8 +59,8 @@ instance MENUITEM_AUDIO_SFXVOL_SLIDER(C_MENU_ITEM_DEF)
 instance MENUITEM_AUDIO_MUSICVOL(C_MENU_ITEM_DEF)
 {
 	backpic = MENU_ITEM_BACK_PIC;
-	text[0] = "Громкость музыки";
-	text[1] = "Громкость фоновой музыки";
+	text[0] = "Music volume";
+	text[1] = "Background music volume";
 	posx = 1000;
 	posy = MENU_START_Y + MENU_STEP_Y;
 	dimx = 4000;
@@ -87,7 +87,7 @@ instance MENUITEM_AUDIO_MUSICVOL_SLIDER(C_MENU_ITEM_DEF)
 instance MENUITEM_AUDIO_SOUND(C_MENU_ITEM_DEF)
 {
 	backpic = MENU_ITEM_BACK_PIC;
-	text[0] = "Общий звук";
+	text[0] = "Sound";
 	text[1] = NEEDS_RESTART;
 	posx = 1000;
 	posy = MENU_START_Y + (MENU_STEP_Y * 2);
@@ -116,8 +116,8 @@ instance MENUITEM_AUDIO_SOUND_CHOICE(C_MENU_ITEM_DEF)
 instance MENUITEM_AUDIO_MUSIC(C_MENU_ITEM_DEF)
 {
 	backpic = MENU_ITEM_BACK_PIC;
-	text[0] = "Музыка";
-	text[1] = "Фоновая музыка вкл/откл";
+	text[0] = "Music";
+	text[1] = "Toggle background music on/off.";
 	posx = 1000;
 	posy = MENU_START_Y + (MENU_STEP_Y * 3);
 	dimx = 3000;
@@ -145,8 +145,8 @@ instance MENUITEM_AUDIO_MUSIC_CHOICE(C_MENU_ITEM_DEF)
 instance MENUITEM_AUDIO_SUB_TITLES(C_MENU_ITEM_DEF)
 {
 	backpic = MENU_ITEM_BACK_PIC;
-	text[0] = "Субтитры";
-	text[1] = "Субтитры диалогов вкл/откл";
+	text[0] = "Subtitles";
+	text[1] = "Toggle text display durning dialogs on/off";
 	posx = 1000;
 	posy = MENU_START_Y + (MENU_STEP_Y * 4);
 	dimx = 4000;
@@ -174,8 +174,8 @@ instance MENUITEM_AUDIO_SUB_TITLES_CHOICE(C_MENU_ITEM_DEF)
 instance MENUITEM_AUDIO_SUB_TITLES2(C_MENU_ITEM_DEF)
 {
 	backpic = MENU_ITEM_BACK_PIC;
-	text[0] = "Субтитры фона";
-	text[1] = "Субтитры реплик вне диалогов вкл/откл";
+	text[0] = "Surround subtitles";
+	text[1] = "Subtitles for surrounding dialogs on/off";
 	posx = 1000;
 	posy = MENU_START_Y + (MENU_STEP_Y * 5);
 	dimx = 4000;
@@ -203,7 +203,7 @@ instance MENUITEM_AUDIO_SUB_TITLES2_CHOICE(C_MENU_ITEM_DEF)
 instance MENUITEM_AUDIO_PROVIDER(C_MENU_ITEM_DEF)
 {
 	backpic = MENU_ITEM_BACK_PIC;
-	text[0] = "Драйвер";
+	text[0] = "Sound provider";
 	text[1] = NEEDS_RESTART;
 	posx = 1000;
 	posy = MENU_START_Y + (MENU_STEP_Y * 6);
@@ -233,8 +233,8 @@ instance MENUITEM_AUDIO_PROVIDER_CHOICE(C_MENU_ITEM_DEF)
 instance MENUITEM_AUDIO_SPEEKER(C_MENU_ITEM_DEF)
 {
 	backpic = MENU_ITEM_BACK_PIC;
-	text[0] = "Конфигурация";
-	text[1] = "Оборудование для воспроизведения";
+	text[0] = "Speakers";
+	text[1] = "Playback devices";
 	posx = 1000;
 	posy = MENU_START_Y + (MENU_STEP_Y * 7);
 	dimx = 3000;
@@ -247,7 +247,7 @@ instance MENUITEM_AUDIO_SPEEKER_CHOICE(C_MENU_ITEM_DEF)
 {
 	backpic = MENU_CHOICE_BACK_PIC;
 	type = MENU_ITEM_CHOICEBOX;
-	text[0] = "2 динамика|наушники|surround|4 динамика|динамики 5.1|динамики 7.1";
+	text[0] = "2 speakers|headphones|surround|4 speakers|5.1 speakers|7.1 speakers";
 	fontname = MENU_FONT_SMALL;
 	posx = 4300;
 	posy = MENU_START_Y + (MENU_STEP_Y * 7) + MENU_CHOICE_YPLUS;
@@ -262,7 +262,7 @@ instance MENUITEM_AUDIO_SPEEKER_CHOICE(C_MENU_ITEM_DEF)
 instance MENUITEM_AUDIO_SAMPLERATE(C_MENU_ITEM_DEF)
 {
 	backpic = MENU_ITEM_BACK_PIC;
-	text[0] = "Качество звука";
+	text[0] = "Sample rate";
 	text[1] = NEEDS_RESTART;
 	posx = 1000;
 	posy = MENU_START_Y + (MENU_STEP_Y * 8);
@@ -276,7 +276,7 @@ instance MENUITEM_AUDIO_SAMPLERATE_CHOICE(C_MENU_ITEM_DEF)
 {
 	backpic = MENU_CHOICE_BACK_PIC;
 	type = MENU_ITEM_CHOICEBOX;
-	text[0] = "22 кгц|44 кгц";
+	text[0] = "22 khz|44 khz";
 	fontname = MENU_FONT_SMALL;
 	posx = MENU_BUTTONS;
 	posy = MENU_START_Y + (MENU_STEP_Y * 8) + MENU_CHOICE_YPLUS;
@@ -291,8 +291,8 @@ instance MENUITEM_AUDIO_SAMPLERATE_CHOICE(C_MENU_ITEM_DEF)
 instance MENUITEM_AUDIO_REVERB(C_MENU_ITEM_DEF)
 {
 	backpic = MENU_ITEM_BACK_PIC;
-	text[0] = "Реверберация";
-	text[1] = "Реверберация в пещерах и помещениях";
+	text[0] = "Env. reverb";
+	text[1] = "Environmental reverb effects in caves, etc.";
 	posx = 1000;
 	posy = MENU_START_Y + (MENU_STEP_Y * 9);
 	dimx = 4000;
@@ -320,8 +320,8 @@ instance MENUITEM_AUDIO_REVERB_CHOICE(C_MENU_ITEM_DEF)
 instance MENUITEM_AUDIO_REVERB_SPEECH(C_MENU_ITEM_DEF)
 {
 	backpic = MENU_ITEM_BACK_PIC;
-	text[0] = "Реверберация речи";
-	text[1] = "Влияние реверберации на диалоги";
+	text[0] = "Speech reverb";
+	text[1] = "Reverb effect on speech.";
 	posx = 1000;
 	posy = MENU_START_Y + (MENU_STEP_Y * 10);
 	dimx = 4000;
@@ -334,7 +334,7 @@ instance MENUITEM_AUDIO_REVERB_SPEECH_CHOICE(C_MENU_ITEM_DEF)
 {
 	backpic = MENU_CHOICE_BACK_PIC;
 	type = MENU_ITEM_CHOICEBOX;
-	text[0] = "откл|средне|полная";
+	text[0] = "none|medium|full";
 	fontname = MENU_FONT_SMALL;
 	posx = MENU_BUTTONS;
 	posy = MENU_START_Y + (MENU_STEP_Y * 10) + MENU_CHOICE_YPLUS;

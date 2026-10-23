@@ -27,7 +27,7 @@ instance DIA_1052_Wegelagerer_Hello(C_Info)
 	nr = 1;
 	condition = DIA_1052_Wegelagerer_Hello_Condition;
 	information = DIA_1052_Wegelagerer_Hello_Info;
-	description = "Кто ты?";
+	description = "Who are you?";
 };
 
 
@@ -41,10 +41,10 @@ func int DIA_1052_Wegelagerer_Hello_Condition()
 
 func void DIA_1052_Wegelagerer_Hello_Info()
 {
-	AI_Output(other,self,"DIA_1052_Wegelagerer_Hello_15_00");	//Кто ты?
-	AI_Output(self,other,"DIA_1052_Wegelagerer_Hello_06_01");	//Что это? Допрос?
-	AI_Output(self,other,"DIA_1052_Wegelagerer_Hello_06_02");	//Мне нечего сказать тебе, но ты, возможно, захочешь поговорить с моим приятелем.
-	AI_Output(self,other,"DIA_1052_Wegelagerer_Hello_06_03");	//Но будь осторожен, он не любит чужаков.
+	AI_Output(other,self,"DIA_1052_Wegelagerer_Hello_15_00");	//Who are you?
+	AI_Output(self,other,"DIA_1052_Wegelagerer_Hello_06_01");	//What is this? An interrogation?
+	AI_Output(self,other,"DIA_1052_Wegelagerer_Hello_06_02");	//I have nothing to tell you, but you might want to talk to my buddy here.
+	AI_Output(self,other,"DIA_1052_Wegelagerer_Hello_06_03");	//But be careful, he doesn't take to strangers.
 	AI_StopProcessInfos(self);
 };
 
@@ -73,7 +73,7 @@ func int DIA_1052_Wegelagerer_ANGRIFF_Condition()
 
 func void DIA_1052_Wegelagerer_ANGRIFF_Info()
 {
-	AI_Output(self,other,"DIA_Wegelagerer_ANGRIFF2_06_00");	//Ладно, приятель. Сейчас ты получишь.
+	AI_Output(self,other,"DIA_Wegelagerer_ANGRIFF2_06_00");	//All right, buddy. You're in for it now.
 	AI_StopProcessInfos(self);
 	Npc_SetRefuseTalk(self,40);
 	self.aivar[AIV_EnemyOverride] = FALSE;

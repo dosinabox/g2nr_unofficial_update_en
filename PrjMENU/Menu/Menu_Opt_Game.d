@@ -33,8 +33,8 @@ instance MENU_OPT_GAME(C_MENU_DEF)
 instance MENUITEM_GAME_WINANI(C_MENU_ITEM_DEF)
 {
 	backpic = MENU_ITEM_BACK_PIC;
-	text[0] = "Анимация окон";
-	text[1] = "Анимированные окна диалогов и субтитров";
+	text[0] = "Animated windows";
+	text[1] = "Animated dialog windows";
 	posx = 1000;
 	posy = MENU_START_Y;
 	dimx = 4000;
@@ -62,8 +62,8 @@ instance MENUITEM_GAME_WINANI_CHOICE(C_MENU_ITEM_DEF)
 instance MENUITEM_GAME_FIGHTFOCUS(C_MENU_ITEM_DEF)
 {
 	backpic = MENU_ITEM_BACK_PIC;
-	text[0] = "Выделение врага";
-	text[1] = "Настройка выделения текущей цели";
+	text[0] = "Combat focus";
+	text[1] = "Configure highlighting of the current combat target";
 	posx = 1000;
 	posy = MENU_START_Y + MENU_STEP_Y;
 	dimx = 4000;
@@ -76,7 +76,7 @@ instance MENUITEM_GAME_FIGHTFOCUS_CHOICE(C_MENU_ITEM_DEF)
 {
 	backpic = MENU_CHOICE_BACK_PIC;
 	type = MENU_ITEM_CHOICEBOX;
-	text[0] = "откл|рамка|подсветка|оба";
+	text[0] = "none|box|lighten|both";
 	fontname = MENU_FONT_SMALL;
 	posx = MENU_BUTTONS;
 	posy = MENU_START_Y + MENU_STEP_Y + MENU_CHOICE_YPLUS;
@@ -91,8 +91,8 @@ instance MENUITEM_GAME_FIGHTFOCUS_CHOICE(C_MENU_ITEM_DEF)
 instance MENUITEM_GAME_INTERACTFOCUS(C_MENU_ITEM_DEF)
 {
 	backpic = MENU_ITEM_BACK_PIC;
-	text[0] = "Выделение объекта";
-	text[1] = "Настройка выделения текущего объекта";
+	text[0] = "Object focus";
+	text[1] = "Toggle highlighting of the focussed object";
 	posx = 1000;
 	posy = MENU_START_Y + (MENU_STEP_Y * 2);
 	dimx = 4000;
@@ -120,8 +120,8 @@ instance MENUITEM_GAME_INTERACTFOCUS_CHOICE(C_MENU_ITEM_DEF)
 instance MENUITEM_GAME_LOOKAROUND_INVERSE(C_MENU_ITEM_DEF)
 {
 	backpic = MENU_ITEM_BACK_PIC;
-	text[0] = "Инверсия камеры";
-	text[1] = "Инверсия камеры вкл/откл";
+	text[0] = "Invert camera";
+	text[1] = "Toggle inverted camera movement on/off";
 	posx = 1000;
 	posy = MENU_START_Y + (MENU_STEP_Y * 3);
 	dimx = 4000;
@@ -149,8 +149,8 @@ instance MENUITEM_GAME_LOOKAROUND_INVERSE_CHOICE(C_MENU_ITEM_DEF)
 instance MENUITEM_M(C_MENU_ITEM_DEF)
 {
 	backpic = MENU_ITEM_BACK_PIC;
-	text[0] = "Плавная мышь";
-	text[1] = "Сглаживание резких движений";
+	text[0] = "Mouse smoothing";
+	text[1] = "Set mouse smoothing level";
 	posx = 1000;
 	posy = MENU_START_Y + (MENU_STEP_Y * 4);
 	dimx = 4000;
@@ -163,7 +163,7 @@ instance MENUITEM_M_CHOICE(C_MENU_ITEM_DEF)
 {
 	backpic = MENU_CHOICE_BACK_PIC;
 	type = MENU_ITEM_CHOICEBOX;
-	text[0] = "откл|1x|2x|3x|4x|5x|6x|7x|8x|9x|10x|11x|12x|13x|14x";
+	text[0] = "off|1x|2x|3x|4x|5x|6x|7x|8x|9x|10x|11x|12x|13x|14x";
 	fontname = MENU_FONT_SMALL;
 	posx = MENU_BUTTONS;
 	posy = MENU_START_Y + (MENU_STEP_Y * 4) + MENU_CHOICE_YPLUS;
@@ -178,8 +178,8 @@ instance MENUITEM_M_CHOICE(C_MENU_ITEM_DEF)
 instance MENUITEM_MSENSITIVITY(C_MENU_ITEM_DEF)
 {
 	backpic = MENU_ITEM_BACK_PIC;
-	text[0] = "Чувствительность";
-	text[1] = "Уровень чувствительности мыши";
+	text[0] = "Mouse sensitivity";
+	text[1] = "Adjust mouse sensitivity";
 	posx = 1000;
 	posy = MENU_START_Y + (MENU_STEP_Y * 5);
 	dimx = 4000;
@@ -207,8 +207,8 @@ instance MENUITEM_MSENSITIVITY_SLIDER(C_MENU_ITEM_DEF)
 instance MENUITEM_MROT(C_MENU_ITEM_DEF)
 {
 	backpic = MENU_ITEM_BACK_PIC;
-	text[0] = "Скорость поворота";
-	text[1] = "Скорость вращения модели игрока, требуется перезапуск";
+	text[0] = "Turning speed";
+	text[1] = "Player model rotation speed, restart required";
 	posx = 1000;
 	posy = MENU_START_Y + (MENU_STEP_Y * 6);
 	dimx = 4000;
@@ -221,7 +221,7 @@ instance MENUITEM_MROT_CHOICE(C_MENU_ITEM_DEF)
 {
 	backpic = MENU_CHOICE_BACK_PIC;
 	type = MENU_ITEM_CHOICEBOX;
-	text[0] = "откл|медленно|стандарт|быстро|очень быстро";
+	text[0] = "off|slow|standard|fast|very fast";
 	fontname = MENU_FONT_SMALL;
 	posx = MENU_BUTTONS;
 	posy = MENU_START_Y + (MENU_STEP_Y * 6) + MENU_CHOICE_YPLUS;
@@ -236,8 +236,8 @@ instance MENUITEM_MROT_CHOICE(C_MENU_ITEM_DEF)
 instance MENUITEM_GAME_OLDCONTROLS(C_MENU_ITEM_DEF)
 {
 	backpic = MENU_ITEM_BACK_PIC;
-	text[0] = "Управление Gothic I";
-	text[1] = "Использовать управление в бою от Gothic I";
+	text[0] = "Gothic I controls";
+	text[1] = "Use Gothic I combat controls";
 	posx = 1000;
 	posy = MENU_START_Y + (MENU_STEP_Y * 7);
 	dimx = 4000;
@@ -265,8 +265,8 @@ instance MENUITEM_GAME_OLDCONTROLS_CHOICE(C_MENU_ITEM_DEF)
 instance MENUITEM_GAME_LOGOS(C_MENU_ITEM_DEF)
 {
 	backpic = MENU_ITEM_BACK_PIC;
-	text[0] = "Заставки";
-	text[1] = "Логотипы разработчиков при запуске игры";
+	text[0] = "Logos";
+	text[1] = "Developer logos when launching the game";
 	posx = 1000;
 	posy = MENU_START_Y + (MENU_STEP_Y * 8);
 	dimx = 4000;
@@ -294,8 +294,8 @@ instance MENUITEM_GAME_LOGOS_CHOICE(C_MENU_ITEM_DEF)
 instance MENUITEM_GAME_LOCKS(C_MENU_ITEM_DEF)
 {
 	backpic = MENU_ITEM_BACK_PIC;
-	text[0] = "Случайные замки";
-	text[1] = "Разные комбинации при каждой загрузке сохранения";
+	text[0] = "Randomized locks";
+	text[1] = "Locks require different combinations after loading a save";
 	posx = 1000;
 	posy = MENU_START_Y + (MENU_STEP_Y * 9);
 	dimx = 4000;
@@ -308,7 +308,7 @@ instance MENUITEM_GAME_LOCKS_CHOICE(C_MENU_ITEM_DEF)
 {
 	backpic = MENU_CHOICE_BACK_PIC;
 	type = MENU_ITEM_CHOICEBOX;
-	text[0] = "откл|очень легко|легко|средне|сложно|очень сложно";
+	text[0] = "off|very easy|easy|medium|hard|very hard";
 	fontname = MENU_FONT_SMALL;
 	posx = MENU_BUTTONS;
 	posy = MENU_START_Y + (MENU_STEP_Y * 9) + MENU_CHOICE_YPLUS;
@@ -323,8 +323,8 @@ instance MENUITEM_GAME_LOCKS_CHOICE(C_MENU_ITEM_DEF)
 instance MENUITEM_GAME_BLOOD(C_MENU_ITEM_DEF)
 {
 	backpic = MENU_ITEM_BACK_PIC;
-	text[0] = "Жестокость";
-	text[1] = "Количество крови";
+	text[0] = "Gore";
+	text[1] = "Amount of blood";
 	posx = 1000;
 	posy = MENU_START_Y + (MENU_STEP_Y * 10);
 	dimx = 4000;
@@ -337,7 +337,7 @@ instance MENUITEM_GAME_BLOOD_CHOICE(C_MENU_ITEM_DEF)
 {
 	backpic = MENU_CHOICE_BACK_PIC;
 	type = MENU_ITEM_CHOICEBOX;
-	text[0] = "откл|мало|стандарт|много";
+	text[0] = "off|little|standard|more";
 	fontname = MENU_FONT_SMALL;
 	posx = MENU_BUTTONS;
 	posy = MENU_START_Y + (MENU_STEP_Y * 10) + MENU_CHOICE_YPLUS;
@@ -352,7 +352,7 @@ instance MENUITEM_GAME_BLOOD_CHOICE(C_MENU_ITEM_DEF)
 instance MENUITEM_GAME_INV(C_MENU_ITEM_DEF)
 {
 	backpic = MENU_ITEM_BACK_PIC;
-	text[0] = "Ширина инвентаря";
+	text[0] = "Inventrory width";
 	text[1] = NEEDS_RESTART;
 	posx = 1000;
 	posy = MENU_START_Y + (MENU_STEP_Y * 11);
@@ -366,7 +366,7 @@ instance MENUITEM_GAME_INV_CHOICE(C_MENU_ITEM_DEF)
 {
 	backpic = MENU_CHOICE_BACK_PIC;
 	type = MENU_ITEM_CHOICEBOX;
-	text[0] = "максимум|1 столбец|2 столбца|3 столбца|4 столбца|5 столбцов|6 столбцов|7 столбцов|8 столбцов|9 столбцов|10 столбцов";
+	text[0] = "none|1 column|2 columns|3 columns|4 columns|5 columns|6 columns|7 columns|8 columns|9 columns|10 columns";
 	fontname = MENU_FONT_SMALL;
 	posx = MENU_BUTTONS;
 	posy = MENU_START_Y + (MENU_STEP_Y * 11) + MENU_CHOICE_YPLUS;

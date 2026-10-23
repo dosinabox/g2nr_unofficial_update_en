@@ -27,31 +27,31 @@ func int DIA_Addon_Greg_ImNew_Condition()
 
 func void DIA_Addon_Greg_ImNew_Info()
 {
-	AI_Output(self,other,"DIA_Addon_Greg_Hello_01_00");	//(угрожающе) Эй, ты! Что ты делаешь в моей хижине?
-	AI_Output(other,self,"DIA_Addon_Greg_Hello_15_01");	//Я...
-	AI_Output(self,other,"DIA_Addon_Greg_Hello_01_02");	//(в ярости) Стоит уехать на несколько дней, и вот уже каждый проходимец норовит похозяйничать в моем жилище!
-	AI_Output(self,other,"DIA_Addon_Greg_ImNew_01_03");	//Какого черта, что здесь происходит?!
-	AI_Output(self,other,"DIA_Addon_Greg_ImNew_01_04");	//Частокол еще не закончен! Каньон просто кишит зверьем, а все только и делают, что слоняются вокруг!
+	AI_Output(self,other,"DIA_Addon_Greg_Hello_01_00");	//(threatening) Hey, you. What are you doing in my hut?
+	AI_Output(other,self,"DIA_Addon_Greg_Hello_15_01");	//I...
+	AI_Output(self,other,"DIA_Addon_Greg_Hello_01_02");	//(furious) I've just been gone for a couple of days, and everyone thinks they can do what they damn well please.
+	AI_Output(self,other,"DIA_Addon_Greg_ImNew_01_03");	//What the hell is going on here?
+	AI_Output(self,other,"DIA_Addon_Greg_ImNew_01_04");	//The palisade still isn't finished? The canyon is overrun with beasts, and everybody is just hanging around, enjoying themselves.
 	if(!Npc_IsDead(Francis))
 	{
 		if(Npc_GetDistToWP(Francis,"ADW_PIRATECAMP_HUT4_01") <= 1000)
 		{
 			AI_TurnToNPC(self,Francis);
-			AI_Output(self,other,"DIA_Addon_Greg_ImNew_01_05");	//(кричит) И это все, что ты сделал, Фрэнсис?
+			AI_Output(self,other,"DIA_Addon_Greg_ImNew_01_05");	//(loudly) So this is all you've accomplished, Francis?
 			if(C_BodyStateContains(Francis,BS_SIT))
 			{
-				AI_Output(self,other,"DIA_Addon_Greg_ImNew_01_06");	//(кричит) Немедленно слезь с моей скамейки!
+				AI_Output(self,other,"DIA_Addon_Greg_ImNew_01_06");	//(loudly) Get off of my bench at once!
 			};
 		};
 	};
 	Npc_ExchangeRoutine(self,"HOME");
 	AI_TurnToNPC(self,other);
-	AI_Output(self,other,"DIA_Addon_Greg_ImNew_01_07");	//А ТЫ? Что ТЫ сделал?
+	AI_Output(self,other,"DIA_Addon_Greg_ImNew_01_07");	//And YOU? What have YOU done?
 	Info_ClearChoices(DIA_Addon_Greg_ImNew);
-	Info_AddChoice(DIA_Addon_Greg_ImNew,"Пока не так много.",DIA_Addon_Greg_ImNew_nich);
+	Info_AddChoice(DIA_Addon_Greg_ImNew,"Not much so far.",DIA_Addon_Greg_ImNew_nich);
 	if((C_NorthBeachMonstersDead() && (MIS_Addon_MorganLurker != FALSE)) || C_TowerBanditsDead())
 	{
-		Info_AddChoice(DIA_Addon_Greg_ImNew,"Я работал.",DIA_Addon_Greg_ImNew_turm);
+		Info_AddChoice(DIA_Addon_Greg_ImNew,"I've been working.",DIA_Addon_Greg_ImNew_turm);
 	};
 };
 
@@ -63,18 +63,18 @@ func void B_UseRakeBilanz()
 	}
 	else if((MIS_Addon_Greg_RakeCave == LOG_RUNNING) || (MIS_Addon_Greg_RakeCave == LOG_FAILED))
 	{
-		AI_Output(self,other,"DIA_Addon_Greg_UseRakeBilanz_01_00");	//И не думай, что я забыл, что ты мой должник.
+		AI_Output(self,other,"DIA_Addon_Greg_UseRakeBilanz_01_00");	//And don't think I've forgotten that you still owe me a thing or two.
 		if(Greg_SuchWeiter == TRUE)
 		{
-			AI_Output(self,other,"DIA_Addon_Greg_UseRakeBilanz_01_01");	//В различных местах Хориниса я зарыл несколько сотен золотых монет.
-			AI_Output(self,other,"DIA_Addon_Greg_UseRakeBilanz_01_02");	//Ты их прикарманил, не так ли?
-			AI_Output(self,other,"DIA_Addon_Greg_UseRakeBilanz_01_03");	//Я заставлю тебя отработать все до последнего медяка.
+			AI_Output(self,other,"DIA_Addon_Greg_UseRakeBilanz_01_01");	//That is, things worth several hundred gold coins that I buried all over Khorinis.
+			AI_Output(self,other,"DIA_Addon_Greg_UseRakeBilanz_01_02");	//You just pocketed them all, didn't you?
+			AI_Output(self,other,"DIA_Addon_Greg_UseRakeBilanz_01_03");	//I'll have you work off every last bit of it.
 		};
 		Greg_NoHelpInNW += 1;
 	}
 	else
 	{
-		AI_Output(self,other,"DIA_Addon_Greg_UseRakeBilanz_01_04");	//Я покажу тебе, что значит вкалывать по-черному.
+		AI_Output(self,other,"DIA_Addon_Greg_UseRakeBilanz_01_04");	//I'll teach you the true meaning of work.
 	};
 	if(!Npc_IsDead(Francis))
 	{
@@ -92,24 +92,24 @@ func void B_UseRakeBilanz()
 
 func void DIA_Addon_Greg_ImNew_nich()
 {
-	AI_Output(other,self,"DIA_Addon_Greg_ImNew_nich_15_00");	//Пока не так много.
-	AI_Output(self,other,"DIA_Addon_Greg_ImNew_nich_01_01");	//Неважно. Я что-нибудь подберу тебе, дружище.
+	AI_Output(other,self,"DIA_Addon_Greg_ImNew_nich_15_00");	//Not much so far.
+	AI_Output(self,other,"DIA_Addon_Greg_ImNew_nich_01_01");	//Never mind. I'll find you something suitable, my friend.
 	B_UseRakeBilanz();
 };
 
 func void DIA_Addon_Greg_ImNew_turm()
 {
-	AI_Output(other,self,"DIA_Addon_Greg_ImNew_turm_15_00");	//Я работал.
-	AI_Output(self,other,"DIA_Addon_Greg_ImNew_turm_01_01");	//Правда? И что?
+	AI_Output(other,self,"DIA_Addon_Greg_ImNew_turm_15_00");	//I've been working.
+	AI_Output(self,other,"DIA_Addon_Greg_ImNew_turm_01_01");	//Have you? And what?
 	if(C_TowerBanditsDead())
 	{
-		AI_Output(other,self,"DIA_Addon_Greg_ImNew_turm_15_02");	//Я разобрался с бандитами из башни.
+		AI_Output(other,self,"DIA_Addon_Greg_ImNew_turm_15_02");	//I've done away with the bandits in the tower.
 	};
 	if(C_NorthBeachMonstersDead() && (MIS_Addon_MorganLurker != FALSE))
 	{
-		AI_Output(other,self,"DIA_Addon_Greg_ImNew_turm_15_03");	//На побережье к северу больше нет диких зверей.
+		AI_Output(other,self,"DIA_Addon_Greg_ImNew_turm_15_03");	//There are no more beasts on the beach to the north.
 	};
-	AI_Output(self,other,"DIA_Addon_Greg_ImNew_turm_01_04");	//Ну что ж. Полагаю, хорошее начало.
+	AI_Output(self,other,"DIA_Addon_Greg_ImNew_turm_01_04");	//Well. It's a beginning, I guess.
 	B_UseRakeBilanz();
 };
 
@@ -150,7 +150,7 @@ func void B_GregHints_Followers()
 {
 	if(GregHints_Followers == FALSE)
 	{
-		B_LogEntry(TOPIC_Addon_ClearCanyon,"Грег сказал, что я могу взять с собой нескольких ребят.");
+		B_LogEntry(TOPIC_Addon_ClearCanyon,"Greg even seemed to be a bit impressed that I killed all the razors in the canyon.");
 		GregHints_Followers = TRUE;
 	};
 };
@@ -159,7 +159,7 @@ func void B_GregHints_Razors()
 {
 	if(GregHints_Razors == FALSE)
 	{
-		B_LogEntry(TOPIC_Addon_ClearCanyon,"Охотиться я должен на бритвозубов.");
+		B_LogEntry(TOPIC_Addon_ClearCanyon,"Greg even seemed to be a bit impressed that I killed all the razors in the canyon.");
 		GregHints_Razors = TRUE;
 	};
 };
@@ -170,7 +170,7 @@ instance DIA_Addon_Greg_JoinPirates(C_Info)
 	nr = 5;
 	condition = DIA_Addon_Greg_JoinPirates_Condition;
 	information = DIA_Addon_Greg_JoinPirates_Info;
-	description = "Что нужно сделать?";
+	description = "What is there to do?";
 };
 
 
@@ -184,36 +184,36 @@ func int DIA_Addon_Greg_JoinPirates_Condition()
 
 func void DIA_Addon_Greg_JoinPirates_Info()
 {
-	AI_Output(other,self,"DIA_Addon_Greg_JoinPirates_15_00");	//Что нужно сделать?
-	AI_Output(self,other,"DIA_Addon_Greg_JoinPirates_01_01");	//Прежде всего необходимо разобраться с делами здесь.
+	AI_Output(other,self,"DIA_Addon_Greg_JoinPirates_15_00");	//What is there to do?
+	AI_Output(self,other,"DIA_Addon_Greg_JoinPirates_01_01");	//First of all we'll make things hum around here.
 	if(!Npc_IsDead(Morgan))
 	{
-		AI_Output(self,other,"DIA_Addon_Greg_JoinPirates_01_02");	//Эта ленивая свинья Морган будет пилить древесину.
+		AI_Output(self,other,"DIA_Addon_Greg_JoinPirates_01_02");	//Morgan, that lazy pig, gets to saw planks.
 	};
-	AI_Output(self,other,"DIA_Addon_Greg_JoinPirates_01_03");	//А ты займешься работой Моргана и очистишь каньон от этих проклятых зверей.
+	AI_Output(self,other,"DIA_Addon_Greg_JoinPirates_01_03");	//YOU will take over Morgan's job and clear those beasts out of the damn canyon.
 	MIS_Addon_Greg_ClearCanyon = LOG_RUNNING;
 	Log_CreateTopic(TOPIC_Addon_ClearCanyon,LOG_MISSION);
 	Log_SetTopicStatus(TOPIC_Addon_ClearCanyon,LOG_RUNNING);
 	if(Greg_NoHelpInNW < 2)
 	{
-		B_LogEntry(TOPIC_Addon_ClearCanyon,"Грег хочет, чтобы я взял на себя работу Моргана и очистил каньон от зверей.");
+		B_LogEntry(TOPIC_Addon_ClearCanyon,"Greg even seemed to be a bit impressed that I killed all the razors in the canyon.");
 	}
 	else
 	{
-		B_LogEntry(TOPIC_Addon_ClearCanyon,"Грег хочет, чтобы я взял на себя работу Моргана и очистил каньон от зверей. Похоже, он все еще злится на меня за то, что я не помог ему в Хоринисе.");
+		B_LogEntry(TOPIC_Addon_ClearCanyon,"Greg even seemed to be a bit impressed that I killed all the razors in the canyon.");
 	};
 	Info_ClearChoices(DIA_Addon_Greg_JoinPirates);
-	Info_AddChoice(DIA_Addon_Greg_JoinPirates,"В таком случае мне пора.",DIA_Addon_Greg_JoinPirates_Leave);
-	Info_AddChoice(DIA_Addon_Greg_JoinPirates,"Я что, должен делать это в одиночку?",DIA_Addon_Greg_JoinPirates_Compadres);
-	Info_AddChoice(DIA_Addon_Greg_JoinPirates,"Что это за звери?",DIA_Addon_Greg_JoinPirates_ClearCanyon);
+	Info_AddChoice(DIA_Addon_Greg_JoinPirates,"I guess I'll get going then.",DIA_Addon_Greg_JoinPirates_Leave);
+	Info_AddChoice(DIA_Addon_Greg_JoinPirates,"Am I supposed to do that all by myself?",DIA_Addon_Greg_JoinPirates_Compadres);
+	Info_AddChoice(DIA_Addon_Greg_JoinPirates,"What beasts?",DIA_Addon_Greg_JoinPirates_ClearCanyon);
 };
 
 func void DIA_Addon_Greg_JoinPirates_Leave()
 {
-	AI_Output(other,self,"DIA_Addon_Greg_JoinPirates_Leave_15_00");	//В таком случае мне пора.
-	AI_Output(self,other,"DIA_Addon_Greg_JoinPirates_Leave_01_01");	//И еще кое-что. Теперь ты один из нас.
-	AI_Output(self,other,"DIA_Addon_Greg_JoinPirates_Leave_01_02");	//Поэтому сначала найди себе нормальную одежду охотника.
-	AI_Output(self,other,"DIA_Addon_Greg_JoinPirates_Leave_01_03");	//Вот, надень это. Надеюсь, тебе это снаряжение придется впору.
+	AI_Output(other,self,"DIA_Addon_Greg_JoinPirates_Leave_15_00");	//I guess I'll get going then.
+	AI_Output(self,other,"DIA_Addon_Greg_JoinPirates_Leave_01_01");	//One more thing. You're one of us now.
+	AI_Output(self,other,"DIA_Addon_Greg_JoinPirates_Leave_01_02");	//So get yourself a decent hunting outfit first.
+	AI_Output(self,other,"DIA_Addon_Greg_JoinPirates_Leave_01_03");	//Here's some of our armor for you. I hope it fits.
 	if(Greg_NoHelpInNW < 2)
 	{
 		B_GiveArmor(ITAR_PIR_M_Addon);
@@ -223,17 +223,17 @@ func void DIA_Addon_Greg_JoinPirates_Leave()
 		B_GiveArmor(ITAR_PIR_L_Addon);
 		Greg_LightArmorGiven = TRUE;
 	};
-	AI_Output(self,other,"DIA_Addon_Greg_JoinPirates_Leave_01_04");	//И не мешкай, скорее принимайся за дело!
+	AI_Output(self,other,"DIA_Addon_Greg_JoinPirates_Leave_01_04");	//And don't dawdle - get right to it!
 	Info_ClearChoices(DIA_Addon_Greg_JoinPirates);
 };
 
 func void DIA_Addon_Greg_JoinPirates_Compadres()
 {
-	AI_Output(other,self,"DIA_Addon_Greg_JoinPirates_Compadres_15_00");	//Я что, должен делать это в одиночку?
+	AI_Output(other,self,"DIA_Addon_Greg_JoinPirates_Compadres_15_00");	//Am I supposed to do that all by myself?
 	if(C_PiratesAvailableToFollow())
 	{
-		AI_Output(self,other,"DIA_Addon_Greg_JoinPirates_Compadres_01_01");	//Можешь захватить с собой парней.
-		AI_Output(self,other,"DIA_Addon_Greg_JoinPirates_Compadres_01_02");	//Пусть отрабатывают свою зарплату.
+		AI_Output(self,other,"DIA_Addon_Greg_JoinPirates_Compadres_01_01");	//Just go ahead and grab some of the boys.
+		AI_Output(self,other,"DIA_Addon_Greg_JoinPirates_Compadres_01_02");	//Let them earn their pay instead of just gabbing all day.
 		B_GregHints_Followers();
 	}
 	else
@@ -244,9 +244,9 @@ func void DIA_Addon_Greg_JoinPirates_Compadres()
 
 func void DIA_Addon_Greg_JoinPirates_ClearCanyon()
 {
-	AI_Output(other,self,"DIA_Addon_Greg_JoinPirates_ClearCanyon_15_00");	//Что это за звери?
-	AI_Output(self,other,"DIA_Addon_Greg_JoinPirates_ClearCanyon_01_01");	//Бритвозубы в каньоне все ближе подбираются к нашему лагерю.
-	AI_Output(self,other,"DIA_Addon_Greg_JoinPirates_ClearCanyon_01_02");	//Я не собираюсь ждать, пока они сожрут кого-нибудь из моих людей.
+	AI_Output(other,self,"DIA_Addon_Greg_JoinPirates_ClearCanyon_15_00");	//What beasts?
+	AI_Output(self,other,"DIA_Addon_Greg_JoinPirates_ClearCanyon_01_01");	//The razors in the canyon are coming closer and closer to our camp.
+	AI_Output(self,other,"DIA_Addon_Greg_JoinPirates_ClearCanyon_01_02");	//I won't wait until they eat one of my men who's had a few too many.
 	B_GregHints_Razors();
 };
 
@@ -258,7 +258,7 @@ instance DIA_Addon_Greg_AboutCanyon(C_Info)
 	condition = DIA_Addon_Greg_AboutCanyon_Condition;
 	information = DIA_Addon_Greg_AboutCanyon_Info;
 	permanent = TRUE;
-	description = "Насчет каньона...";
+	description = "About that canyon...";
 };
 
 
@@ -272,18 +272,18 @@ func int DIA_Addon_Greg_AboutCanyon_Condition()
 
 func void DIA_Addon_Greg_AboutCanyon_Info()
 {
-	AI_Output(other,self,"DIA_Addon_Greg_AboutCanyon_15_00");	//Насчет каньона...
-	AI_Output(self,other,"DIA_Addon_Greg_AboutCanyon_01_01");	//Да, что там?
+	AI_Output(other,self,"DIA_Addon_Greg_AboutCanyon_15_00");	//About that canyon...
+	AI_Output(self,other,"DIA_Addon_Greg_AboutCanyon_01_01");	//Yeah, what about it?
 	Info_ClearChoices(DIA_Addon_Greg_AboutCanyon);
 	if(CanyonRazorBodyCount < 10)
 	{
-		Info_AddChoice(DIA_Addon_Greg_AboutCanyon,"Пока ничего важного.",DIA_Addon_Greg_AboutCanyon_Back);
-		Info_AddChoice(DIA_Addon_Greg_AboutCanyon,"Мне кто-нибудь может помочь?",DIA_Addon_Greg_AboutCanyon_Compadres);
-		Info_AddChoice(DIA_Addon_Greg_AboutCanyon,"А что это за звери, которых я должен убить?",DIA_Addon_Greg_AboutCanyon_Job);
+		Info_AddChoice(DIA_Addon_Greg_AboutCanyon,"Nothing so far...",DIA_Addon_Greg_AboutCanyon_Back);
+		Info_AddChoice(DIA_Addon_Greg_AboutCanyon,"Who can help me with that?",DIA_Addon_Greg_AboutCanyon_Compadres);
+		Info_AddChoice(DIA_Addon_Greg_AboutCanyon,"What beasts am I supposed to kill?",DIA_Addon_Greg_AboutCanyon_Job);
 	}
 	else
 	{
-		Info_AddChoice(DIA_Addon_Greg_AboutCanyon,"Я уничтожил всех бритвозубов.",DIA_Addon_Greg_AboutCanyon_RazorsDead);
+		Info_AddChoice(DIA_Addon_Greg_AboutCanyon,"I killed all the razors.",DIA_Addon_Greg_AboutCanyon_RazorsDead);
 	};
 };
 
@@ -295,16 +295,16 @@ func void DIA_Addon_Greg_AboutCanyon_Back()
 
 func void DIA_Addon_Greg_AboutCanyon_Compadres()
 {
-	AI_Output(other,self,"DIA_Addon_Greg_AboutCanyon_Compadres_15_00");	//Мне кто-нибудь может помочь?
+	AI_Output(other,self,"DIA_Addon_Greg_AboutCanyon_Compadres_15_00");	//Who can help me with that?
 	if(C_PiratesAvailableToFollow())
 	{
-		AI_Output(self,other,"DIA_Addon_Greg_AboutCanyon_Compadres_01_01");	//Захвати с собой пару ребят.
-		AI_Output(self,other,"DIA_Addon_Greg_AboutCanyon_Compadres_01_02");	//Они все равно болтаются без дела.
+		AI_Output(self,other,"DIA_Addon_Greg_AboutCanyon_Compadres_01_01");	//Take a few of the boys along.
+		AI_Output(self,other,"DIA_Addon_Greg_AboutCanyon_Compadres_01_02");	//They do nothing but loiter about anyway.
 		B_GregHints_Followers();
 	}
 	else
 	{
-		AI_Output(self,other,"DIA_Addon_Greg_NW_Bigcross_01_07_add");	//Не так уж это и сложно!
+		AI_Output(self,other,"DIA_Addon_Greg_NW_Bigcross_01_07_add");	//It can't be all that difficult.
 	};
 	Info_ClearChoices(DIA_Addon_Greg_AboutCanyon);
 };
@@ -319,9 +319,9 @@ func void DIA_Addon_Greg_AboutCanyon_Job()
 
 func void DIA_Addon_Greg_AboutCanyon_RazorsDead()
 {
-	AI_Output(other,self,"DIA_Addon_Greg_AboutCanyon_RazorsDead_15_00");	//Я уничтожил всех бритвозубов.
-	AI_Output(self,other,"DIA_Addon_Greg_AboutCanyon_RazorsDead_01_01");	//Хорошо. Похоже, от тебя есть польза.
-	B_LogEntry(TOPIC_Addon_ClearCanyon,"Грег был впечатлен, когда я сообщил ему, что убил всех бритвозубов в каньоне.");
+	AI_Output(other,self,"DIA_Addon_Greg_AboutCanyon_RazorsDead_15_00");	//I killed all the razors.
+	AI_Output(self,other,"DIA_Addon_Greg_AboutCanyon_RazorsDead_01_01");	//Good. You seem to be a useful fellow.
+	B_LogEntry(TOPIC_Addon_ClearCanyon,"Greg even seemed to be a bit impressed that I killed all the razors in the canyon.");
 	MIS_Addon_Greg_ClearCanyon = LOG_SUCCESS;
 	B_Addon_PiratesGoHome();
 	B_GivePlayerXP(XP_Addon_ClearCanyon);
@@ -338,7 +338,7 @@ instance DIA_Addon_Greg_BanditArmor(C_Info)
 	condition = DIA_Addon_Greg_BanditArmor_Condition;
 	information = DIA_Addon_Greg_BanditArmor_Info;
 	permanent = TRUE;
-	description = "Мне нужны бандитские доспехи.";
+	description = "I need that bandits' armor.";
 };
 
 
@@ -355,29 +355,29 @@ func int DIA_Addon_Greg_BanditArmor_Condition()
 
 func void DIA_Addon_Greg_BanditArmor_Info()
 {
-	AI_Output(other,self,"DIA_Addon_Greg_BanditArmor_15_00");	//Мне нужны бандитские доспехи.
+	AI_Output(other,self,"DIA_Addon_Greg_BanditArmor_15_00");	//I need that bandits' armor.
 	if(MIS_Addon_Greg_ClearCanyon != LOG_SUCCESS)
 	{
-		AI_Output(self,other,"DIA_Addon_Greg_BanditArmor_01_01");	//Сначала покажи, на что ты способен. После этого поговорим.
+		AI_Output(self,other,"DIA_Addon_Greg_BanditArmor_01_01");	//Prove yourself useful first. Then we can talk.
 		if(MIS_Addon_Greg_ClearCanyon == LOG_RUNNING)
 		{
-			AI_Output(self,other,"DIA_Addon_Greg_BanditArmor_01_02");	//Сначала ты должен убить всех бритвозубов!
+			AI_Output(self,other,"DIA_Addon_Greg_BanditArmor_01_02");	//First, kill all the razors in the canyon!
 		};
 		if(Greg_BanditArmor_Once == FALSE)
 		{
-			B_LogEntry(TOPIC_Addon_BDTRuestung,"Грег хочет, чтобы я помог ему навести порядок в лагере. После этого я смогу поговорить с ним о доспехах.");
+			B_LogEntry(TOPIC_Addon_BDTRuestung,"Greg wants me to help him put some life back into the camp. Afterwards, I can talk to him about the armor.");
 			Greg_BanditArmor_Once = TRUE;
 		};
 	}
 	else
 	{
-		AI_Output(self,other,"DIA_Addon_Greg_BanditArmor_01_03");	//А ты молодец!
-		AI_Output(self,other,"DIA_Addon_Greg_BanditArmor_01_04");	//Следить за бандитами должен был Бонес. Для него и предназначались эти доспехи.
-		AI_Output(self,other,"DIA_Addon_Greg_BanditArmor_01_05");	//Но, быть может, для этой работы больше подойдет ТВОЯ кандидатура.
-		AI_Output(self,other,"DIA_Addon_Greg_BanditArmor_01_06");	//Возможно, у тебя даже получится выбраться оттуда живым.
-		AI_Output(self,other,"DIA_Addon_Greg_BanditArmor_01_07");	//Поговори с Бонесом, чтобы он дал тебе броню. Потом надевай ее и отправляйся в лагерь бандитов.
-		AI_Output(self,other,"DIA_Addon_Greg_BanditArmor_01_08");	//Я хочу узнать, почему эти ублюдки приперлись в нашу долину.
-		AI_Output(other,self,"DIA_Addon_Greg_BanditArmor_15_09");	//Будет сделано, капитан!
+		AI_Output(self,other,"DIA_Addon_Greg_BanditArmor_01_03");	//Hey, you're quite something!
+		AI_Output(self,other,"DIA_Addon_Greg_BanditArmor_01_04");	//Bones was supposed to wear that armor and spy on the bandits.
+		AI_Output(self,other,"DIA_Addon_Greg_BanditArmor_01_05");	//But maybe YOU'RE the better man for the job.
+		AI_Output(self,other,"DIA_Addon_Greg_BanditArmor_01_06");	//Perhaps you even stand a chance of coming out of there alive.
+		AI_Output(self,other,"DIA_Addon_Greg_BanditArmor_01_07");	//Talk to Bones and let him give you the armor. Then put it on and go to the bandits' camp.
+		AI_Output(self,other,"DIA_Addon_Greg_BanditArmor_01_08");	//I need to know why those scumbags came to our valley in the first place.
+		AI_Output(other,self,"DIA_Addon_Greg_BanditArmor_15_09");	//Aye aye, Captain!
 		B_LogEntries(TOPIC_Addon_BDTRuestung,"Я разобрался с бритвозубами для Грега и теперь могу забрать доспехи у Бонеса.");
 		Log_CreateTopic(TOPIC_Addon_ScoutBandits,LOG_MISSION);
 		Log_SetTopicStatus(TOPIC_Addon_ScoutBandits,LOG_RUNNING);
@@ -393,7 +393,7 @@ instance DIA_Addon_Greg_Auftraege2(C_Info)
 	nr = 5;
 	condition = DIA_Addon_Greg_Auftraege2_Condition;
 	information = DIA_Addon_Greg_Auftraege2_Info;
-	description = "Есть для меня еще работа?";
+	description = "Have you got anything else for me to do?";
 };
 
 
@@ -414,26 +414,26 @@ func int DIA_Addon_Greg_Auftraege2_Condition()
 
 func void DIA_Addon_Greg_Auftraege2_Info()
 {
-	AI_Output(other,self,"DIA_Addon_Greg_Auftraege2_15_00");	//Есть для меня еще работа?
+	AI_Output(other,self,"DIA_Addon_Greg_Auftraege2_15_00");	//Have you got anything else for me to do?
 	if(!C_NorthBeachMonstersDead())
 	{
-		AI_Output(self,other,"DIA_Addon_Greg_Auftraege2_01_01");	//Северное побережье все еще населяют звери.
-		AI_Output(self,other,"DIA_Addon_Greg_Auftraege2_01_02");	//Похоже, Морган ничего не сделал.
+		AI_Output(self,other,"DIA_Addon_Greg_Auftraege2_01_01");	//The beach to the north is still teeming with beasts.
+		AI_Output(self,other,"DIA_Addon_Greg_Auftraege2_01_02");	//Looks like Morgan hasn't done a thing.
 		Log_CreateTopic(TOPIC_Addon_MorganBeach,LOG_MISSION);
 		Log_SetTopicStatus(TOPIC_Addon_MorganBeach,LOG_RUNNING);
-		B_LogEntry(TOPIC_Addon_MorganBeach,"Грег хочет, чтобы я очистил кишащий монстрами пляж.");
+		B_LogEntry(TOPIC_Addon_MorganBeach,"I have reported to Greg that the beach in the north is clean.");
 		MIS_Addon_MorganLurker = LOG_RUNNING;
 	};
 	if(!C_TowerBanditsDead())
 	{
-		AI_Output(self,other,"DIA_Addon_Greg_Auftraege2_01_03");	//В южной башне все еще есть бандиты.
-		AI_Output(self,other,"DIA_Addon_Greg_Auftraege2_01_04");	//Фрэнсис должен был уже давно с ними разобраться, но ничего не сделал.
+		AI_Output(self,other,"DIA_Addon_Greg_Auftraege2_01_03");	//There are still bandits in the southern tower on the cliff.
+		AI_Output(self,other,"DIA_Addon_Greg_Auftraege2_01_04");	//Francis should have dealt with them.
 		Log_CreateTopic(TOPIC_Addon_BanditsTower,LOG_MISSION);
 		Log_SetTopicStatus(TOPIC_Addon_BanditsTower,LOG_RUNNING);
-		B_LogEntry(TOPIC_Addon_BanditsTower,"Грег попросил меня разобраться с бандитами, занявшими башню к югу от лагеря.");
+		B_LogEntry(TOPIC_Addon_BanditsTower,"The bandits in the tower are dead.");
 		MIS_Henry_FreeBDTTower = LOG_RUNNING;
 	};
-	AI_Output(self,other,"DIA_Addon_Greg_Auftraege2_01_05");	//Думаю, ты можешь этим заняться.
+	AI_Output(self,other,"DIA_Addon_Greg_Auftraege2_01_05");	//You can handle that as well if you like.
 };
 
 
@@ -443,7 +443,7 @@ instance DIA_Addon_Greg_Sauber2(C_Info)
 	nr = 5;
 	condition = DIA_Addon_Greg_Sauber2_Condition;
 	information = DIA_Addon_Greg_Sauber2_Info;
-	description = "На северном побережье теперь безопасно.";
+	description = "The northern beach is cleared.";
 };
 
 
@@ -460,8 +460,8 @@ func int DIA_Addon_Greg_Sauber2_Condition()
 
 func void DIA_Addon_Greg_Sauber2_Info()
 {
-	AI_Output(other,self,"DIA_Addon_Greg_Sauber2_15_00");	//На северном побережье теперь безопасно.
-	AI_Output(self,other,"DIA_Addon_Greg_Sauber2_01_01");	//Отлично. Держи свою награду.
+	AI_Output(other,self,"DIA_Addon_Greg_Sauber2_15_00");	//The northern beach is cleared.
+	AI_Output(self,other,"DIA_Addon_Greg_Sauber2_01_01");	//Great. Here's your reward.
 	if(Greg_NoHelpInNW < 2)
 	{
 		CreateInvItems(self,ItMi_Gold,200);
@@ -474,7 +474,7 @@ func void DIA_Addon_Greg_Sauber2_Info()
 	};
 	if(MIS_Addon_MorganLurker != LOG_SUCCESS)
 	{
-		B_LogEntry(TOPIC_Addon_MorganBeach,"Я доложил Грегу, что пляж на севере очищен от монстров.");
+		B_LogEntry(TOPIC_Addon_MorganBeach,"I have reported to Greg that the beach in the north is clean.");
 		MIS_Addon_MorganLurker = LOG_SUCCESS;
 		B_GivePlayerXP(XP_Addon_Morgan_LurkerPlatt);
 	};
@@ -487,7 +487,7 @@ instance DIA_Addon_Greg_BanditPlatt2(C_Info)
 	nr = 5;
 	condition = DIA_Addon_Greg_BanditPlatt2_Condition;
 	information = DIA_Addon_Greg_BanditPlatt2_Info;
-	description = "Бандиты в башне уничтожены.";
+	description = "The bandits in the tower have been dealt with.";
 };
 
 
@@ -504,8 +504,8 @@ func int DIA_Addon_Greg_BanditPlatt2_Condition()
 
 func void DIA_Addon_Greg_BanditPlatt2_Info()
 {
-	AI_Output(other,self,"DIA_Addon_Greg_BanditPlatt2_15_00");	//Бандиты в башне уничтожены.
-	AI_Output(self,other,"DIA_Addon_Greg_BanditPlatt2_01_01");	//Прекрасно. Хорошая работа. Вот твоя награда.
+	AI_Output(other,self,"DIA_Addon_Greg_BanditPlatt2_15_00");	//The bandits in the tower have been dealt with.
+	AI_Output(self,other,"DIA_Addon_Greg_BanditPlatt2_01_01");	//Excellent. Good work. Here's your reward.
 	if(Greg_NoHelpInNW < 2)
 	{
 		CreateInvItems(self,ItMi_Gold,200);
@@ -519,7 +519,7 @@ func void DIA_Addon_Greg_BanditPlatt2_Info()
 	B_ResetHenryPirates();
 	if(MIS_Henry_FreeBDTTower != LOG_SUCCESS)
 	{
-		B_LogEntry(TOPIC_Addon_BanditsTower,"Бандиты из башни мертвы. Грег очень доволен.");
+		B_LogEntry(TOPIC_Addon_BanditsTower,"The bandits in the tower are dead.");
 		MIS_Henry_FreeBDTTower = LOG_SUCCESS;
 		B_GivePlayerXP(XP_Addon_Henry_FreeBDTTower);
 	};
@@ -533,7 +533,7 @@ instance DIA_Addon_Greg_BanditGoldmine(C_Info)
 	condition = DIA_Addon_Greg_BanditGoldmine_Condition;
 	information = DIA_Addon_Greg_BanditGoldmine_Info;
 	permanent = TRUE;
-	description = "Бандиты нашли шахту с золотом.";
+	description = "The bandits have found a gold mine.";
 };
 
 
@@ -547,19 +547,19 @@ func int DIA_Addon_Greg_BanditGoldmine_Condition()
 
 func void DIA_Addon_Greg_BanditGoldmine_Info()
 {
-	AI_Output(other,self,"DIA_Addon_Greg_BanditGoldmine_15_00");	//Бандиты нашли шахту с золотом.
-	AI_Output(self,other,"DIA_Addon_Greg_BanditGoldmine_01_01");	//Я так и знал! Вот почему они приперлись сюда.
-	AI_Output(self,other,"DIA_Addon_Greg_BanditGoldmine_01_02");	//Никто не захочет жить в этой дыре.
+	AI_Output(other,self,"DIA_Addon_Greg_BanditGoldmine_15_00");	//The bandits have found a gold mine.
+	AI_Output(self,other,"DIA_Addon_Greg_BanditGoldmine_01_01");	//I knew it! THAT'S why they came here.
+	AI_Output(self,other,"DIA_Addon_Greg_BanditGoldmine_01_02");	//Nobody would volunteer to live in this monster-ridden bog.
 	if(Greg_NoHelpInNW < 2)
 	{
-		AI_Output(self,other,"DIA_Addon_Greg_BanditGoldmine_01_03");	//Хорошая работа. Вот, держи, у меня для тебя награда.
+		AI_Output(self,other,"DIA_Addon_Greg_BanditGoldmine_01_03");	//Good work. Here, I've got something for you.
 		B_GiveInvItems(self,other,ItRi_Addon_STR_01,1);
 	}
 	else
 	{
 		CreateInvItem(self,ItRi_Addon_STR_01);
 	};
-	B_LogEntry(TOPIC_Addon_ScoutBandits,"Я рассказал Грегу о золотой шахте.");
+	B_LogEntry(TOPIC_Addon_ScoutBandits,"I have informed Greg about the gold mine.");
 	MIS_Greg_ScoutBandits = LOG_SUCCESS;
 	B_GivePlayerXP(XP_Greg_ScoutBandits);
 };
@@ -571,7 +571,7 @@ instance DIA_Addon_Greg_WhoAreYou(C_Info)
 	nr = 2;
 	condition = DIA_Addon_Greg_WhoAreYou_Condition;
 	information = DIA_Addon_Greg_WhoAreYou_Info;
-	description = "Кто ты?";
+	description = "Who are you?";
 };
 
 
@@ -585,9 +585,9 @@ func int DIA_Addon_Greg_WhoAreYou_Condition()
 
 func void DIA_Addon_Greg_WhoAreYou_Info()
 {
-	AI_Output(other,self,"DIA_Addon_Greg_WhoAreYou_15_00");	//Кто ты?
-	AI_Output(self,other,"DIA_Addon_Greg_WhoAreYou_01_01");	//Я Грег, предводитель этой ленивой своры.
-	AI_Output(self,other,"DIA_Addon_Greg_WhoAreYou_01_02");	//Тебя устраивает такой ответ?
+	AI_Output(other,self,"DIA_Addon_Greg_WhoAreYou_15_00");	//Who are you?
+	AI_Output(self,other,"DIA_Addon_Greg_WhoAreYou_01_01");	//I'm Greg, the leader of this lazy bunch.
+	AI_Output(self,other,"DIA_Addon_Greg_WhoAreYou_01_02");	//Is that enough for you?
 };
 
 
@@ -597,7 +597,7 @@ instance DIA_Addon_Greg_NiceToSeeYou(C_Info)
 	nr = 5;
 	condition = DIA_Addon_Greg_NiceToSeeYou_Condition;
 	information = DIA_Addon_Greg_NiceToSeeYou_Info;
-	description = "А как ты сюда попал?";
+	description = "So how did you get here?";
 };
 
 
@@ -611,10 +611,10 @@ func int DIA_Addon_Greg_NiceToSeeYou_Condition()
 
 func void DIA_Addon_Greg_NiceToSeeYou_Info()
 {
-	AI_Output(other,self,"DIA_Addon_Greg_NiceToSeeYou_15_00");	//А как ты сюда попал?
-	AI_Output(self,other,"DIA_Addon_Greg_NiceToSeeYou_01_01");	//Не ожидал увидеть меня здесь, да?
-	AI_Output(self,other,"DIA_Addon_Greg_NiceToSeeYou_01_02");	//Давай сразу расставим точки над 'i'. Я Грег, и это мой лагерь.
-	AI_Output(self,other,"DIA_Addon_Greg_NiceToSeeYou_01_03");	//Тебя устраивает такой ответ?
+	AI_Output(other,self,"DIA_Addon_Greg_NiceToSeeYou_15_00");	//So how did you get here?
+	AI_Output(self,other,"DIA_Addon_Greg_NiceToSeeYou_01_01");	//You weren't expecting me, huh?
+	AI_Output(self,other,"DIA_Addon_Greg_NiceToSeeYou_01_02");	//Just so we set this straight. I'm Greg, and this here is my camp.
+	AI_Output(self,other,"DIA_Addon_Greg_NiceToSeeYou_01_03");	//That enough for you?
 };
 
 
@@ -625,7 +625,7 @@ instance DIA_Addon_Greg_Story(C_Info)
 	condition = DIA_Addon_Greg_Story_Condition;
 	information = DIA_Addon_Greg_Story_Info;
 	permanent = TRUE;
-	description = "Я хотел бы знать еще кое-что.";
+	description = "There's one more thing I'd like to know.";
 };
 
 
@@ -646,15 +646,15 @@ func int DIA_Addon_Greg_Story_Condition()
 
 func void DIA_Addon_Greg_Story_Info()
 {
-	AI_Output(other,self,"DIA_Addon_Greg_Story_15_00");	//Я хотел бы знать еще кое-что.
-	AI_Output(self,other,"DIA_Addon_Greg_Story_01_01");	//Что именно?
+	AI_Output(other,self,"DIA_Addon_Greg_Story_15_00");	//There's one more thing I'd like to know.
+	AI_Output(self,other,"DIA_Addon_Greg_Story_01_01");	//And that is?
 	Info_ClearChoices(DIA_Addon_Greg_Story);
 	Info_AddChoice(DIA_Addon_Greg_Story,Dialog_Back,DIA_Addon_Greg_Story_Back);
-	Info_AddChoice(DIA_Addon_Greg_Story,"Как ты сюда попал?",DIA_Addon_Greg_Story_Way);
-	Info_AddChoice(DIA_Addon_Greg_Story,"А где твой корабль?",DIA_Addon_Greg_Story_Ship);
+	Info_AddChoice(DIA_Addon_Greg_Story,"How did you get here?",DIA_Addon_Greg_Story_Way);
+	Info_AddChoice(DIA_Addon_Greg_Story,"Where's your ship?",DIA_Addon_Greg_Story_Ship);
 	if(RavenIsDead == FALSE)
 	{
-		Info_AddChoice(DIA_Addon_Greg_Story,"Что ты знаешь о Вороне?",DIA_Addon_Greg_Story_Raven);
+		Info_AddChoice(DIA_Addon_Greg_Story,"What do you know about Raven?",DIA_Addon_Greg_Story_Raven);
 	};
 };
 
@@ -665,30 +665,30 @@ func void DIA_Addon_Greg_Story_Back()
 
 func void DIA_Addon_Greg_Story_Way()
 {
-	AI_Output(other,self,"DIA_Addon_Greg_Story_Way_15_00");	//Как ты сюда попал?
-	AI_Output(self,other,"DIA_Addon_Greg_Story_Way_01_01");	//Я обнаружил вход в тоннель возле древней пирамиды, которую охраняли несколько магов.
-	AI_Output(self,other,"DIA_Addon_Greg_Story_Way_01_02");	//Мне удалось незаметно проскользнуть мимо этих слепцов.
-	AI_Output(self,other,"DIA_Addon_Greg_Story_Way_01_03");	//Сначала я принял это место за древний склеп и решил проверить, чем там можно поживиться.
-	AI_Output(self,other,"DIA_Addon_Greg_Story_Way_01_04");	//Представь мое удивление, когда я оказался в этой чудесной долине.
-	AI_Output(self,other,"DIA_Addon_Greg_Story_Way_01_05");	//И это произошло как раз в тот момент, когда я уже решил, что весь остаток жизни мне придется скрываться от ополчения.
+	AI_Output(other,self,"DIA_Addon_Greg_Story_Way_15_00");	//How did you get here?
+	AI_Output(self,other,"DIA_Addon_Greg_Story_Way_01_01");	//I found a tunnel near the old pyramid, guarded by a few mages.
+	AI_Output(self,other,"DIA_Addon_Greg_Story_Way_01_02");	//I simply sneaked past those blindworms.
+	AI_Output(self,other,"DIA_Addon_Greg_Story_Way_01_03");	//First I took it for an ancient burial chamber and decided to check out what I could find there.
+	AI_Output(self,other,"DIA_Addon_Greg_Story_Way_01_04");	//Imagine my surprise when I suddenly found myself in my beloved valley.
+	AI_Output(self,other,"DIA_Addon_Greg_Story_Way_01_05");	//Just when I thought I would have to spend the rest of my life running away from the militia.
 };
 
 func void DIA_Addon_Greg_Story_Ship()
 {
-	AI_Output(other,self,"DIA_Addon_Greg_Story_Ship_15_00");	//А где твой корабль?
-	AI_Output(self,other,"DIA_Addon_Greg_Story_Ship_01_01");	//(с сарказмом) Я чертовски удачливый человек. Уже несколько месяцев сюда не приплывали корабли.
-	AI_Output(self,other,"DIA_Addon_Greg_Story_Ship_01_02");	//Несколько месяцев! И первый корабль, который мне после этого встречается, оказывается боевым кораблем, принадлежащим королю.
-	AI_Output(self,other,"DIA_Addon_Greg_Story_Ship_01_03");	//Он был битком набит паладинами.
-	AI_Output(other,self,"DIA_Addon_Greg_Story_Ship_15_04");	//Да уж, не повезло тебе.
-	AI_Output(self,other,"DIA_Addon_Greg_Story_Ship_01_05");	//Вот именно. Они тут же потопили нас. Я единственный, кто добрался до берега.
+	AI_Output(other,self,"DIA_Addon_Greg_Story_Ship_15_00");	//Where's your ship?
+	AI_Output(self,other,"DIA_Addon_Greg_Story_Ship_01_01");	//This is just my luck. For months, no ships have sailed between here and the mainland.
+	AI_Output(self,other,"DIA_Addon_Greg_Story_Ship_01_02");	//For months! And the first ship I run into happens to be a fully manned warship, belonging to the King.
+	AI_Output(self,other,"DIA_Addon_Greg_Story_Ship_01_03");	//Full of paladins, from her keel to the top of her mast.
+	AI_Output(other,self,"DIA_Addon_Greg_Story_Ship_15_04");	//That's what I call bad luck.
+	AI_Output(self,other,"DIA_Addon_Greg_Story_Ship_01_05");	//You can say that again. They sank us right away. I'm the only one who made it to shore.
 };
 
 func void DIA_Addon_Greg_Story_Raven()
 {
-	AI_Output(other,self,"DIA_Addon_Greg_Story_Raven_15_00");	//Что ты знаешь о Вороне?
-	AI_Output(self,other,"DIA_Addon_Greg_Story_Raven_01_01");	//Он торговал рудой. Довольно крупная шишка в колонии.
-	AI_Output(self,other,"DIA_Addon_Greg_Story_Raven_01_02");	//Я не имею ни малейшего представления, где он может быть сейчас и почему люди все еще следуют за ним.
-	AI_Output(self,other,"DIA_Addon_Greg_Story_Raven_01_03");	//Но он явно что-то замышляет. Он-то уж точно не будет отсиживаться в укромном месте.
+	AI_Output(other,self,"DIA_Addon_Greg_Story_Raven_15_00");	//What do you know about Raven?
+	AI_Output(self,other,"DIA_Addon_Greg_Story_Raven_01_01");	//He used to be an ore baron as far as I know. Quite a big shot in the colony.
+	AI_Output(self,other,"DIA_Addon_Greg_Story_Raven_01_02");	//I haven't a clue why he's here now and why people are following him.
+	AI_Output(self,other,"DIA_Addon_Greg_Story_Raven_01_03");	//But he's certainly up to something. He's not the kind who would hide out in a swamp.
 };
 
 
@@ -698,7 +698,7 @@ instance DIA_Addon_Greg_RavenDead(C_Info)
 	nr = 2;
 	condition = DIA_Addon_Greg_RavenDead_Condition;
 	information = DIA_Addon_Greg_RavenDead_Info;
-	description = "С Вороном покончено...";
+	description = "So much for Raven.";
 };
 
 
@@ -712,15 +712,15 @@ func int DIA_Addon_Greg_RavenDead_Condition()
 
 func void DIA_Addon_Greg_RavenDead_Info()
 {
-	AI_Output(other,self,"DIA_Addon_Greg_RavenDead_15_00");	//С Вороном покончено...
-	AI_Output(self,other,"DIA_Addon_Greg_RavenDead_01_01");	//Чтоб меня... Не ожидал я этого... Застал его врасплох, да?
+	AI_Output(other,self,"DIA_Addon_Greg_RavenDead_15_00");	//So much for Raven.
+	AI_Output(self,other,"DIA_Addon_Greg_RavenDead_01_01");	//Well, I'll be... That's unexpected. Caught him with his pants down, did you?
 	if(Greg_NoHelpInNW < 2)
 	{
-		AI_Output(self,other,"DIA_Addon_Greg_RavenDead_01_02");	//Ну, на мой взгляд, это стоит пятиста золотых монет.
+		AI_Output(self,other,"DIA_Addon_Greg_RavenDead_01_02");	//That's certainly worth 500 gold pieces to me.
 		CreateInvItems(self,ItMi_Gold,500);
 		B_GiveInvItems(self,other,ItMi_Gold,500);
 	};
-	AI_Output(self,other,"DIA_Addon_Greg_RavenDead_01_03");	//А ты смелый. Продолжай в том же духе.
+	AI_Output(self,other,"DIA_Addon_Greg_RavenDead_01_03");	//You're quite the daredevil. Carry on like that.
 	B_GivePlayerXP(XP_Addon_GregRavenLohn);
 	if(MIS_Henry_HolOwen == LOG_SUCCESS)
 	{
@@ -735,7 +735,7 @@ instance DIA_Addon_Greg_ItemsInADW(C_Info)
 	nr = 800;
 	condition = DIA_Addon_Greg_ItemsInADW_Condition;
 	information = DIA_Addon_Greg_ItemsInADW_Info;
-	description = "Вот твои вещи.";
+	description = "Here's your stuff.";
 };
 
 
@@ -763,7 +763,7 @@ instance DIA_Addon_Greg_BeMyCap(C_Info)
 	nr = 850;
 	condition = DIA_Addon_Greg_BeMyCap_Condition;
 	information = DIA_Addon_Greg_BeMyCap_Info;
-	description = "Может быть, я смогу предложить тебе работу капитана.";
+	description = "Maybe I could offer you a job as a captain.";
 };
 
 
@@ -785,11 +785,11 @@ func int DIA_Addon_Greg_BeMyCap_Condition()
 func void DIA_Addon_Greg_BeMyCap_Info()
 {
 	DIA_Common_MaybeICanOfferYouCaptainJob();
-	AI_Output(self,other,"DIA_Addon_Greg_NW_RavensLetter_01_06");	//Что это за бред?
-	AI_Output(other,self,"DIA_Pyrokar_SCKNOWSWAYTOIRDORATH_15_00");	//Я знаю, где нужно искать Чертоги Ирдората.
-	AI_Output(self,other,"DIA_Addon_Greg_NW_WasWillstDu_da_01_01");	//Э-э, тебе даже не стоит пытаться туда попасть.
+	AI_Output(self,other,"DIA_Addon_Greg_NW_RavensLetter_01_06");	//(angrily) What's this nonsense?
+	AI_Output(other,self,"DIA_Pyrokar_SCKNOWSWAYTOIRDORATH_15_00");	//I know where to find the Halls of Irdorath.
+	AI_Output(self,other,"DIA_Addon_Greg_NW_WasWillstDu_da_01_01");	//You had better not try to go there.
 	DIA_Common_SoWhatYouSay();
-	AI_Output(self,other,"DIA_Addon_Greg_NW_was_SLD_01_02");	//Неплохо для сухопутной крысы.
+	AI_Output(self,other,"DIA_Addon_Greg_NW_was_SLD_01_02");	//(laughs) Not too bad for a landlubber.
 	B_LogEntry(TOPIC_Captain,"Грега не заинтересовало мое предложение.");
 	AI_StopProcessInfos(self);
 };

@@ -27,7 +27,7 @@ instance DIA_Addon_Myxir_ADWHello(C_Info)
 	nr = 5;
 	condition = DIA_Addon_Myxir_ADWHello_Condition;
 	information = DIA_Addon_Myxir_ADWHello_Info;
-	description = "Есть новые находки?";
+	description = "Any new findings?";
 };
 
 
@@ -38,17 +38,17 @@ func int DIA_Addon_Myxir_ADWHello_Condition()
 
 func void DIA_Addon_Myxir_ADWHello_Info()
 {
-	AI_Output(other,self,"DIA_Addon_Myxir_ADWHello_15_00");	//Есть новые находки?
-	AI_Output(self,other,"DIA_Addon_Myxir_ADWHello_12_01");	//Зодчие просто поражают меня!
-	AI_Output(self,other,"DIA_Addon_Myxir_ADWHello_12_02");	//Жаль, что все они мертвы, как и их язык.
-	AI_Output(self,other,"DIA_Addon_Myxir_ADWHello_12_03");	//(задумчиво) Даже их могущественные ритуалы и духи предков не могли спасти их.
-	AI_Output(other,self,"DIA_Addon_Myxir_ADWHello_15_04");	//Духи предков?
-	AI_Output(self,other,"DIA_Addon_Myxir_ADWHello_12_05");	//Зодчие жили в тесной связи с миром духов.
-	AI_Output(self,other,"DIA_Addon_Myxir_ADWHello_12_06");	//Если я правильно понял, они верили, что их предки поддерживают с ними постоянный контакт.
-	AI_Output(self,other,"DIA_Addon_Myxir_ADWHello_12_07");	//Они регулярно проводили ритуалы, призывающие духов. Духи давали им советы и помогали достичь просвещения.
+	AI_Output(other,self,"DIA_Addon_Myxir_ADWHello_15_00");	//Any new findings?
+	AI_Output(self,other,"DIA_Addon_Myxir_ADWHello_12_01");	//The builders of these ruins fascinate me!
+	AI_Output(self,other,"DIA_Addon_Myxir_ADWHello_12_02");	//It is just too bad that their language is as dead as they are.
+	AI_Output(self,other,"DIA_Addon_Myxir_ADWHello_12_03");	//(considering) Even their mighty rituals and summonings could not save them.
+	AI_Output(other,self,"DIA_Addon_Myxir_ADWHello_15_04");	//Summonings?
+	AI_Output(self,other,"DIA_Addon_Myxir_ADWHello_12_05");	//The builders had a strong connection to the spirit world.
+	AI_Output(self,other,"DIA_Addon_Myxir_ADWHello_12_06");	//If I have understood correctly, they believed they were in constant contact with their ancestors.
+	AI_Output(self,other,"DIA_Addon_Myxir_ADWHello_12_07");	//They held regular summonings and rituals to ask the spirits for advice or to gain enlightenment.
 	Info_ClearChoices(DIA_Addon_Myxir_ADWHello);
-	Info_AddChoice(DIA_Addon_Myxir_ADWHello,"Как работали эти ритуалы?",DIA_Addon_Myxir_ADWHello_wie);
-	Info_AddChoice(DIA_Addon_Myxir_ADWHello,"Та нежить, что мне доводилось встречать, была не очень-то разговорчивой.",DIA_Addon_Myxir_ADWHello_Watt);
+	Info_AddChoice(DIA_Addon_Myxir_ADWHello,"How did these spirit summonings work?",DIA_Addon_Myxir_ADWHello_wie);
+	Info_AddChoice(DIA_Addon_Myxir_ADWHello,"The undead that I know never had much to say.",DIA_Addon_Myxir_ADWHello_Watt);
 	if(Myxir_Addon_TeachPlayer == FALSE)
 	{
 		Info_AddChoice(DIA_Addon_Myxir_ADWHello,"Ты можешь научить меня языку зодчих?",B_Myxir_WillYouTeachMe);
@@ -57,17 +57,17 @@ func void DIA_Addon_Myxir_ADWHello_Info()
 
 func void DIA_Addon_Myxir_ADWHello_wie()
 {
-	AI_Output(other,self,"DIA_Addon_Myxir_ADWHello_wie_15_00");	//Как работали эти ритуалы?
-	AI_Output(self,other,"DIA_Addon_Myxir_ADWHello_wie_12_01");	//Стражам мертвых были известны особые заклинания, которые использовались для умиротворения духов.
-	AI_Output(self,other,"DIA_Addon_Myxir_ADWHello_wie_12_02");	//Впрочем, описания, которые я здесь нахожу, большей частью малопонятны. Очень редко мне удается найти четкий ответ на интересующий меня вопрос.
+	AI_Output(other,self,"DIA_Addon_Myxir_ADWHello_wie_15_00");	//How did these spirit summonings work?
+	AI_Output(self,other,"DIA_Addon_Myxir_ADWHello_wie_12_01");	//The guardians of the dead had their special formulas they used to pacify the spirits.
+	AI_Output(self,other,"DIA_Addon_Myxir_ADWHello_wie_12_02");	//The descriptions I could find here, however, are in part very confusing. Only rarely do I get a clear answer to my questions.
 };
 
 func void DIA_Addon_Myxir_ADWHello_Watt()
 {
-	AI_Output(other,self,"DIA_Addon_Myxir_ADWHello_Watt_15_00");	//Та нежить, что мне доводилось встречать, была не очень-то разговорчивой.
-	AI_Output(self,other,"DIA_Addon_Myxir_ADWHello_Watt_12_01");	//Но зодчие призывали не злобных бездушных созданий, таких, как зомби или скелеты.
-	AI_Output(self,other,"DIA_Addon_Myxir_ADWHello_Watt_12_02");	//Им удавалось вызывать духов великих воинов, жрецов и правителей.
-	AI_Output(self,other,"DIA_Addon_Myxir_ADWHello_Watt_12_03");	//Я не сомневаюсь, что они на самом деле существовали.
+	AI_Output(other,self,"DIA_Addon_Myxir_ADWHello_Watt_15_00");	//The undead that I know never had much to say.
+	AI_Output(self,other,"DIA_Addon_Myxir_ADWHello_Watt_12_01");	//The builders did not create soulless undead such as zombies or other evil creatures.
+	AI_Output(self,other,"DIA_Addon_Myxir_ADWHello_Watt_12_02");	//These spirits were the souls of great warriors, priests and rulers.
+	AI_Output(self,other,"DIA_Addon_Myxir_ADWHello_Watt_12_03");	//So far, I have no doubt that they really exist.
 };
 
 
@@ -78,7 +78,7 @@ instance DIA_Addon_Myxir_PermADW(C_Info)
 	condition = DIA_Addon_Myxir_PermADW_Condition;
 	information = DIA_Addon_Myxir_PermADW_Info;
 	permanent = TRUE;
-	description = "Если я встречу духа, то обязательно тебе сообщу.";
+	description = "If I see a spirit, I'll let you know.";
 };
 
 
@@ -92,8 +92,8 @@ func int DIA_Addon_Myxir_PermADW_Condition()
 
 func void DIA_Addon_Myxir_PermADW_Info()
 {
-	AI_Output(other,self,"DIA_Addon_Myxir_PermADW_15_00");	//Если я встречу духа, то обязательно тебе сообщу.
-	AI_Output(self,other,"DIA_Addon_Myxir_PermADW_12_01");	//(смеется) Да, я на этом настаиваю.
+	AI_Output(other,self,"DIA_Addon_Myxir_PermADW_15_00");	//If I see a spirit, I'll let you know.
+	AI_Output(self,other,"DIA_Addon_Myxir_PermADW_12_01");	//(laughs) Yes, I insist on it.
 };
 
 
@@ -103,7 +103,7 @@ instance DIA_Addon_Myxir_GeistTafel(C_Info)
 	nr = 5;
 	condition = DIA_Addon_Myxir_GeistTafel_Condition;
 	information = DIA_Addon_Myxir_GeistTafel_Info;
-	description = "Меня послал Сатурас.";
+	description = "Saturas sent me.";
 };
 
 
@@ -117,62 +117,62 @@ func int DIA_Addon_Myxir_GeistTafel_Condition()
 
 func void DIA_Addon_Myxir_GeistTafel_Info()
 {
-	AI_Output(other,self,"DIA_Addon_Myxir_GeistTafel_15_00");	//Меня послал Сатурас.
-	AI_Output(other,self,"DIA_Addon_Myxir_GeistTafel_15_01");	//Ворон проник в храм и закрыл его двери изнутри.
-	AI_Output(other,self,"DIA_Addon_Myxir_GeistTafel_15_02");	//Сатурас считает, что он узнал о том, как попасть в храм, у духа!
-	AI_Output(self,other,"DIA_Addon_Myxir_GeistTafel_12_03");	//(пораженно) О, Аданос!
-	AI_Output(self,other,"DIA_Addon_Myxir_GeistTafel_12_04");	//Должно быть, чтобы узнать, как открыть ворота, он призвал верховного жреца Кардимона.
-	AI_Output(self,other,"DIA_Addon_Myxir_GeistTafel_12_05");	//Судя по записям, его гробница была в пещерах под крепостью!
-	AI_Output(self,other,"DIA_Addon_Myxir_GeistTafel_12_06");	//Ты должен поступить так же.
-	AI_Output(self,other,"DIA_Addon_Myxir_GeistTafel_12_07");	//Но Кардимона тебе вызвать уже не удастся...
-	AI_Output(self,other,"DIA_Addon_Myxir_GeistTafel_12_08");	//На западе долины находится гробница Куарходрона, предводителя воинов.
-	AI_Output(self,other,"DIA_Addon_Myxir_GeistTafel_12_09");	//Ты должен отыскать ее... и пробудить Куарходрона.
-	AI_Output(self,other,"DIA_Addon_Myxir_GeistTafel_12_10");	//Здесь написано, как тот, кто верит в Аданоса, может вызвать духа.
-	AI_Output(other,self,"DIA_Addon_Myxir_GeistTafel_15_11");	//Ты думаешь, что это сработает?
-	AI_Output(self,other,"DIA_Addon_Myxir_GeistTafel_12_12");	//Мне в руки попадалось множество бессмысленных манускриптов.
-	AI_Output(self,other,"DIA_Addon_Myxir_GeistTafel_12_13");	//Например, записи Ю'Бериона, предводителя Братства Спящего.
-	AI_Output(self,other,"DIA_Addon_Myxir_GeistTafel_12_14");	//Но автору ЭТИХ записей я верю.
+	AI_Output(other,self,"DIA_Addon_Myxir_GeistTafel_15_00");	//Saturas sent me.
+	AI_Output(other,self,"DIA_Addon_Myxir_GeistTafel_15_01");	//Raven has made his way into the temple and blocked the portal from the inside.
+	AI_Output(other,self,"DIA_Addon_Myxir_GeistTafel_15_02");	//Saturas thinks he got his information about the temple from a ghost!
+	AI_Output(self,other,"DIA_Addon_Myxir_GeistTafel_12_03");	//(stunned) By Adanaos!
+	AI_Output(self,other,"DIA_Addon_Myxir_GeistTafel_12_04");	//He must have summoned the high priest Khardimon to ask him about a way into the temple.
+	AI_Output(self,other,"DIA_Addon_Myxir_GeistTafel_12_05");	//According to the records, his grave was in the caves under the fortress!
+	AI_Output(self,other,"DIA_Addon_Myxir_GeistTafel_12_06");	//You will have to do the same.
+	AI_Output(self,other,"DIA_Addon_Myxir_GeistTafel_12_07");	//But you cannot ask Khardimon any more...
+	AI_Output(self,other,"DIA_Addon_Myxir_GeistTafel_12_08");	//The grave of the warrior prince Quahodron is supposed to lie in the west of the valley.
+	AI_Output(self,other,"DIA_Addon_Myxir_GeistTafel_12_09");	//You will have to find it... and waken Quahodron.
+	AI_Output(self,other,"DIA_Addon_Myxir_GeistTafel_12_10");	//It is written in these inscriptions how a believer of Adanos can summon a spirit.
+	AI_Output(other,self,"DIA_Addon_Myxir_GeistTafel_15_11");	//Do you think that will really work?
+	AI_Output(self,other,"DIA_Addon_Myxir_GeistTafel_12_12");	//I've read a lot of crazy ramblings.
+	AI_Output(self,other,"DIA_Addon_Myxir_GeistTafel_12_13");	//For example, the writings of Y'Berion, the leader of the Brotherhood of the Sleeper.
+	AI_Output(self,other,"DIA_Addon_Myxir_GeistTafel_12_14");	//But I believe every word of the author of THESE writings.
 	MIS_Addon_Myxir_GeistBeschwoeren = LOG_RUNNING;
 	Info_ClearChoices(DIA_Addon_Myxir_GeistTafel);
-	Info_AddChoice(DIA_Addon_Myxir_GeistTafel,"Ты серьезно?",DIA_Addon_Myxir_GeistTafel_geist);
-	Info_AddChoice(DIA_Addon_Myxir_GeistTafel,"Почему Куарходрон? Почему не верховный жрец Кардимон?",DIA_Addon_Myxir_GeistTafel_Khardimon);
-	Info_AddChoice(DIA_Addon_Myxir_GeistTafel,"Братство Спящего распространяло не одну лишь ложь.",DIA_Addon_Myxir_GeistTafel_psi);
+	Info_AddChoice(DIA_Addon_Myxir_GeistTafel,"Are you really serious?",DIA_Addon_Myxir_GeistTafel_geist);
+	Info_AddChoice(DIA_Addon_Myxir_GeistTafel,"Why Quarhodron? Why not the high priest Khardimon?",DIA_Addon_Myxir_GeistTafel_Khardimon);
+	Info_AddChoice(DIA_Addon_Myxir_GeistTafel,"The Brotherhood of the Sleeper didn't spread JUST lies.",DIA_Addon_Myxir_GeistTafel_psi);
 };
 
 func void DIA_Addon_Myxir_GeistTafel_Khardimon()
 {
-	AI_Output(other,self,"DIA_Addon_Myxir_GeistTafel_Khardimon_15_00");	//Почему Куарходрон? Почему не верховный жрец Кардимон?
-	AI_Output(self,other,"DIA_Addon_Myxir_GeistTafel_Khardimon_12_01");	//Своим ритуалом Ворон осквернил гробницу Кардимона.
-	AI_Output(self,other,"DIA_Addon_Myxir_GeistTafel_Khardimon_12_02");	//Так что тебе придется найти другого духа.
+	AI_Output(other,self,"DIA_Addon_Myxir_GeistTafel_Khardimon_15_00");	//Why Quarhodron? Why not the high priest Khardimon?
+	AI_Output(self,other,"DIA_Addon_Myxir_GeistTafel_Khardimon_12_01");	//Raven has desecrated the grave of Khardimon with his summoning. We can assume that.
+	AI_Output(self,other,"DIA_Addon_Myxir_GeistTafel_Khardimon_12_02");	//We shall have to look for another spirit.
 };
 
 func void DIA_Addon_Myxir_GeistTafel_psi()
 {
-	AI_Output(other,self,"DIA_Addon_Myxir_GeistTafel_psi_15_00");	//Братство Спящего распространяло не одну лишь ложь. Спящий на самом деле существовал.
-	AI_Output(self,other,"DIA_Addon_Myxir_GeistTafel_psi_12_01");	//Не то, о чем они говорили, заставляло сомневаться в их правдивости, а те слова, которые они использовали.
-	AI_Output(self,other,"DIA_Addon_Myxir_GeistTafel_psi_12_02");	//Речи членов Братства были запутанны и непонятны. Их разум был затуманен болотной травой, которую они курили без остановки.
-	AI_Output(self,other,"DIA_Addon_Myxir_GeistTafel_psi_12_03");	//А текст на этой табличке написан серьезным и разумным человеком. Это убеждает меня в правдивости его слов.
+	AI_Output(other,self,"DIA_Addon_Myxir_GeistTafel_psi_15_00");	//The Brotherhood of the Sleeper didn't spread JUST lies. The Sleeper really existed.
+	AI_Output(self,other,"DIA_Addon_Myxir_GeistTafel_psi_12_01");	//But it wasn't their lies that made them implausible, it was their words as such.
+	AI_Output(self,other,"DIA_Addon_Myxir_GeistTafel_psi_12_02");	//They were more confused than believable. They showed the excessive use of the swampweed they smoked.
+	AI_Output(self,other,"DIA_Addon_Myxir_GeistTafel_psi_12_03");	//It is the seriousness and prudence in the words on this stone tablet that convince me that THIS man wrote the truth.
 };
 
 func void DIA_Addon_Myxir_GeistTafel_geist()
 {
-	AI_Output(other,self,"DIA_Addon_Myxir_GeistTafel_geist_15_00");	//Ты серьезно?
-	AI_Output(self,other,"DIA_Addon_Myxir_GeistTafel_geist_12_01");	//Мы должны использовать любую возможность.
-	AI_Output(self,other,"DIA_Addon_Myxir_GeistTafel_geist_12_02");	//Даже если у нас есть лишь призрачный шанс встретиться с одним из зодчих, мы должны его использовать.
-	AI_Output(self,other,"DIA_Addon_Myxir_GeistTafel_geist_12_03");	//В конце концов, Ворону-то это удалось.
-	Info_AddChoice(DIA_Addon_Myxir_GeistTafel,"И что же мне нужно сделать, чтобы вызвать этого духа?",DIA_Addon_Myxir_GeistTafel_wie);
+	AI_Output(other,self,"DIA_Addon_Myxir_GeistTafel_geist_15_00");	//Are you really serious?
+	AI_Output(self,other,"DIA_Addon_Myxir_GeistTafel_geist_12_01");	//I want to explore every possibility.
+	AI_Output(self,other,"DIA_Addon_Myxir_GeistTafel_geist_12_02");	//Even if there is only a ghost of a chance for us to meet one of the builders, then we have to do it.
+	AI_Output(self,other,"DIA_Addon_Myxir_GeistTafel_geist_12_03");	//Raven has managed to do it, after all.
+	Info_AddChoice(DIA_Addon_Myxir_GeistTafel,"Supposing I wanted to summon this ghost...",DIA_Addon_Myxir_GeistTafel_wie);
 };
 
 func void DIA_Addon_Myxir_GeistTafel_wie()
 {
-	AI_Output(other,self,"DIA_Addon_Myxir_GeistTafel_wie_15_00");	//И что же мне нужно сделать, чтобы вызвать этого духа?
-	AI_Output(self,other,"DIA_Addon_Myxir_GeistTafel_wie_12_01");	//Найди гробницу Куарходрона. Она находится на западе долины.
-	AI_Output(self,other,"DIA_Addon_Myxir_GeistTafel_wie_12_02");	//Духа вызвать можно при помощи заклинания стражей мертвых. Вот, я записал его.
+	AI_Output(other,self,"DIA_Addon_Myxir_GeistTafel_wie_15_00");	//Assuming I want to summon this ghost, what do I have to do?
+	AI_Output(self,other,"DIA_Addon_Myxir_GeistTafel_wie_12_01");	//Find Quahodron's grave in the west of the valley.
+	AI_Output(self,other,"DIA_Addon_Myxir_GeistTafel_wie_12_02");	//His ghost can be summoned by the words of the guardians of the dead which I have written for you here.
 	CreateInvItems(self,ItWr_Addon_SUMMONANCIENTGHOST,1);
 	B_GiveInvItems(self,other,ItWr_Addon_SUMMONANCIENTGHOST,1);
-	AI_Output(self,other,"DIA_Addon_Myxir_GeistTafel_wie_12_03");	//Это все. Теперь тебе нужно лишь отыскать гробницу.
-	AI_Output(self,other,"DIA_Addon_Myxir_GeistTafel_wie_12_04");	//Удачи, сын мой!
-	B_LogEntry(TOPIC_Addon_Quarhodron,"Миксир хочет, чтобы я пробудил дух древнего короля воинов Куарходрона и попросил у него совета. Он дал мне бумагу с заклинанием, которое я должен прочитать в гробнице Куарходрона. Она находится на западе.");
+	AI_Output(self,other,"DIA_Addon_Myxir_GeistTafel_wie_12_03");	//That's all. Now you just have to find the grave.
+	AI_Output(self,other,"DIA_Addon_Myxir_GeistTafel_wie_12_04");	//Good luck, my son!
+	B_LogEntry(TOPIC_Addon_Quarhodron,"I should report to Saturas that I have woken Quarhodron.");
 	Info_ClearChoices(DIA_Addon_Myxir_GeistTafel);
 };
 
@@ -184,7 +184,7 @@ instance DIA_Addon_Myxir_GeistPerm(C_Info)
 	condition = DIA_Addon_Myxir_GeistPerm_Condition;
 	information = DIA_Addon_Myxir_GeistPerm_Info;
 	permanent = TRUE;
-	description = "Расскажи мне еще раз о том, как вызвать дух Куарходрона.";
+	description = "What was that again about the warrior prince Quarhodron?";
 };
 
 
@@ -198,10 +198,10 @@ func int DIA_Addon_Myxir_GeistPerm_Condition()
 
 func void DIA_Addon_Myxir_GeistPerm_Info()
 {
-	AI_Output(other,self,"DIA_Addon_Myxir_GeistPerm_15_00");	//Расскажи мне еще раз о том, как вызвать дух Куарходрона.
-	AI_Output(self,other,"DIA_Addon_Myxir_GeistPerm_12_01");	//Найди его гробницу и прочитай в ней заклинание стражей мертвых.
-	AI_Output(other,self,"DIA_Canthar_PersonalCRIMES_15_03");	//А что именно ты имел в виду?
-	AI_Output(self,other,"DIA_Addon_Myxir_GeistPerm_12_02");	//Я записал слова. Ты должен просто прочитать их вслух.
+	AI_Output(other,self,"DIA_Addon_Myxir_GeistPerm_15_00");	//What was that again about the warrior prince Quarhodron?
+	AI_Output(self,other,"DIA_Addon_Myxir_GeistPerm_12_01");	//You have to find his grave and summon his ghost with the words of the guardians of the dead.
+	AI_Output(other,self,"DIA_Canthar_PersonalCRIMES_15_03");	//And what exactly did you have in mind?
+	AI_Output(self,other,"DIA_Addon_Myxir_GeistPerm_12_02");	//I have written the words down. You just have to read them aloud.
 };
 
 
@@ -211,7 +211,7 @@ instance DIA_Addon_Myxir_TalkedToGhost(C_Info)
 	nr = 5;
 	condition = DIA_Addon_Myxir_TalkedToGhost_Condition;
 	information = DIA_Addon_Myxir_TalkedToGhost_Info;
-	description = "Я говорил с Куарходроном.";
+	description = "I've talked to Quarhodron.";
 };
 
 
@@ -225,22 +225,22 @@ func int DIA_Addon_Myxir_TalkedToGhost_Condition()
 
 func void DIA_Addon_Myxir_TalkedToGhost_Info()
 {
-	AI_Output(other,self,"DIA_Addon_Myxir_TalkedToGhost_15_00");	//Я говорил с Куарходроном.
-	AI_Output(self,other,"DIA_Addon_Myxir_TalkedToGhost_12_01");	//(восхищенно) Тебе действительно удалось пробудить его от смертного сна?
-	AI_Output(self,other,"DIA_Addon_Myxir_TalkedToGhost_12_02");	//Невероятно! Меня все больше и больше восхищают эти зодчие.
-	AI_Output(self,other,"DIA_Addon_Myxir_TalkedToGhost_12_03");	//Кто знает, чего бы они могли добиться, если бы их цивилизация не погибла...
-	AI_Output(self,other,"DIA_Addon_Myxir_TalkedToGhost_12_04");	//И что же сказал дух?
+	AI_Output(other,self,"DIA_Addon_Myxir_TalkedToGhost_15_00");	//I've talked to Quarhodron.
+	AI_Output(self,other,"DIA_Addon_Myxir_TalkedToGhost_12_01");	//(excited) Then you were really able to waken him from the realm of the dead?
+	AI_Output(self,other,"DIA_Addon_Myxir_TalkedToGhost_12_02");	//That's unbelievable. I am more and more amazed by these builders.
+	AI_Output(self,other,"DIA_Addon_Myxir_TalkedToGhost_12_03");	//Who knows what they could have achieved if they still existed today...
+	AI_Output(self,other,"DIA_Addon_Myxir_TalkedToGhost_12_04");	//What did the ghost say?
 	if(Ghost_SCKnowsHow2GetInAdanosTempel == TRUE)
 	{
-		AI_Output(other,self,"DIA_Addon_Myxir_TalkedToGhost_15_05");	//Он рассказал мне о том, как попасть в храм Аданоса.
+		AI_Output(other,self,"DIA_Addon_Myxir_TalkedToGhost_15_05");	//He gave me something that will let me get into the temple of Adanos.
 		if(Saturas_KnowsHow2GetInTempel == FALSE)
 		{
-			AI_Output(self,other,"DIA_Addon_Myxir_TalkedToGhost_12_06");	//Тогда скорее иди к Сатурасу. Его, несомненно, заинтересует то, что ты ему расскажешь.
-			B_LogEntry(TOPIC_Addon_Quarhodron,"Я должен сказать Сатурасу, что пробудил Куарходрона.");
+			AI_Output(self,other,"DIA_Addon_Myxir_TalkedToGhost_12_06");	//Then go straight to Saturas. He will certainly be interested in what you have to say.
+			B_LogEntry(TOPIC_Addon_Quarhodron,"I should report to Saturas that I have woken Quarhodron.");
 		}
 		else
 		{
-			AI_Output(self,other,"DIA_Addon_Myxir_ADWHello_12_01");	//Зодчие просто поражают меня!
+			AI_Output(self,other,"DIA_Addon_Myxir_ADWHello_12_01");	//The builders of these ruins fascinate me!
 		};
 	}
 	else

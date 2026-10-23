@@ -33,8 +33,8 @@ instance MENU_OPT_GRAPHICS(C_MENU_DEF)
 instance MENUITEM_GRA_SKY_EFFECTS(C_MENU_ITEM_DEF)
 {
 	backpic = MENU_ITEM_BACK_PIC;
-	text[0] = "Эффекты погоды";
-	text[1] = "Дождь, гроза и снег вкл/откл";
+	text[0] = "Weather effects";
+	text[1] = "Rain, storm and snow on/off";
 	posx = 1000;
 	posy = MENU_START_Y;
 	dimx = 4000;
@@ -62,8 +62,8 @@ instance MENUITEM_GRA_SKY_EFFECTS_CHOICE(C_MENU_ITEM_DEF)
 instance MENUITEM_GRA_ITEMS_EFFECTS(C_MENU_ITEM_DEF)
 {
 	backpic = MENU_ITEM_BACK_PIC;
-	text[0] = "Эфф. предметов";
-	text[1] = "Эффекты вокруг предметов вкл/откл";
+	text[0] = "Item effects";
+	text[1] = "Particle effects around items on/off";
 	posx = 1000;
 	posy = MENU_START_Y + MENU_STEP_Y;
 	dimx = 4000;
@@ -91,8 +91,8 @@ instance MENUITEM_GRA_ITEMS_EFFECTS_CHOICE(C_MENU_ITEM_DEF)
 instance MENUITEM_EXT_FFT(C_MENU_ITEM_DEF)
 {
 	backpic = MENU_ITEM_BACK_PIC;
-	text[0] = "Волны на воде";
-	text[1] = "Движение воды на ветру вкл/откл";
+	text[0] = "Water waves";
+	text[1] = "Water affected by wind on/off";
 	posx = 1000;
 	posy = MENU_START_Y + (MENU_STEP_Y * 2);
 	dimx = 4000;
@@ -120,8 +120,8 @@ instance MENUITEM_EXT_FFT_CHOICE(C_MENU_ITEM_DEF)
 instance MENUITEM_EXT_WATERFADE(C_MENU_ITEM_DEF)
 {
 	backpic = MENU_ITEM_BACK_PIC;
-	text[0] = "Плавный горизонт";
-	text[1] = "Туман на горизонте вкл/откл";
+	text[0] = "Clear horizon";
+	text[1] = "Fog effects on the horizon on/off";
 	posx = 1000;
 	posy = MENU_START_Y + (MENU_STEP_Y * 3);
 	dimx = 4000;
@@ -149,8 +149,8 @@ instance MENUITEM_EXT_WATERFADE_CHOICE(C_MENU_ITEM_DEF)
 instance MENUITEM_EXT_OBJWIND(C_MENU_ITEM_DEF)
 {
 	backpic = MENU_ITEM_BACK_PIC;
-	text[0] = "Ветер";
-	text[1] = "Движение объектов на ветру вкл/откл";
+	text[0] = "Wind";
+	text[1] = "Objects affected by wind on/off";
 	posx = 1000;
 	posy = MENU_START_Y + (MENU_STEP_Y * 4);
 	dimx = 4000;
@@ -178,8 +178,8 @@ instance MENUITEM_EXT_OBJWIND_CHOICE(C_MENU_ITEM_DEF)
 instance MENUITEM_EXT_CLOUDSHADOW(C_MENU_ITEM_DEF)
 {
 	backpic = MENU_ITEM_BACK_PIC;
-	text[0] = "Тени от облаков";
-	text[1] = "Тени от облаков вкл/откл";
+	text[0] = "Shadows & clouds";
+	text[1] = "Shadows created by clouds on/off";
 	posx = 1000;
 	posy = MENU_START_Y + (MENU_STEP_Y * 5);
 	dimx = 4000;
@@ -207,8 +207,8 @@ instance MENUITEM_EXT_CLOUDSHADOW_CHOICE(C_MENU_ITEM_DEF)
 instance MENUITEM_EXT_AMBIENTPFX(C_MENU_ITEM_DEF)
 {
 	backpic = MENU_ITEM_BACK_PIC;
-	text[0] = "Фоновые эффекты";
-	text[1] = "Фоновые эффекты частиц вкл/откл";
+	text[0] = "Ambient FX";
+	text[1] = "Toggle unnecessary particle effects on/off";
 	posx = 1000;
 	posy = MENU_START_Y + (MENU_STEP_Y * 6);
 	dimx = 4000;
@@ -236,8 +236,8 @@ instance MENUITEM_EXT_AMBIENTPFX_CHOICE(C_MENU_ITEM_DEF)
 instance MENUITEM_EXT_ENVMAP(C_MENU_ITEM_DEF)
 {
 	backpic = MENU_ITEM_BACK_PIC;
-	text[0] = "Отражения";
-	text[1] = "Отражения на стекле и металле вкл/откл";
+	text[0] = "Reflections";
+	text[1] = "Glass and metal reflections on/off";
 	posx = 1000;
 	posy = MENU_START_Y + (MENU_STEP_Y * 7);
 	dimx = 4000;
@@ -265,8 +265,8 @@ instance MENUITEM_EXT_ENVMAP_CHOICE(C_MENU_ITEM_DEF)
 instance MENUITEM_EXT_RADIALFOG(C_MENU_ITEM_DEF)
 {
 	backpic = MENU_ITEM_BACK_PIC;
-	text[0] = "Радиальный туман";
-	text[1] = "Туман высокого качества вкл/откл";
+	text[0] = "Radial fog";
+	text[1] = "Toggle radial fog on/off";
 	posx = 1000;
 	posy = MENU_START_Y + (MENU_STEP_Y * 8);
 	dimx = 4000;
@@ -294,8 +294,8 @@ instance MENUITEM_EXT_RADIALFOG_CHOICE(C_MENU_ITEM_DEF)
 instance MENUITEM_EXT_VIDS(C_MENU_ITEM_DEF)
 {
 	backpic = MENU_ITEM_BACK_PIC;
-	text[0] = "Полноэкр. видео";
-	text[1] = "Отключите, если видео не воспроизводится";
+	text[0] = "Fullscr. video";
+	text[1] = "Turn off if the video is not displayed";
 	posx = 1000;
 	posy = MENU_START_Y + (MENU_STEP_Y * 9);
 	dimx = 4000;
@@ -323,7 +323,7 @@ instance MENUITEM_EXT_VIDS_CHOICE(C_MENU_ITEM_DEF)
 instance MENUITEM_WEAPONTRAILS(C_MENU_ITEM_DEF)
 {
 	backpic = MENU_ITEM_BACK_PIC;
-	text[0] = "Следы от оружия";
+	text[0] = "Weapon trails";
 	text[1] = NEEDS_RESTART;
 	posx = 1000;
 	posy = MENU_START_Y + (MENU_STEP_Y * 10);
@@ -352,7 +352,7 @@ instance MENUITEM_WEAPONTRAILS_CHOICE(C_MENU_ITEM_DEF)
 instance MENUITEM_SKYDOME(C_MENU_ITEM_DEF)
 {
 	backpic = MENU_ITEM_BACK_PIC;
-	text[0] = "Трехмерное небо";
+	text[0] = "3D sky";
 	text[1] = NEEDS_RESTART;
 	posx = 1000;
 	posy = MENU_START_Y + (MENU_STEP_Y * 11);
