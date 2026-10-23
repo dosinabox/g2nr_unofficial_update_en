@@ -174,7 +174,7 @@ func void DIA_Nagur_Auftrag_Info()
 		AI_Output(self,other,"DIA_Nagur_Auftrag_08_02");	//This Baltram has a messenger who supplies him with goods from Akil's farm.
 		if(!Npc_IsDead(Bote))
 		{
-			AI_Output(self,other,"DIA_Nagur_Auftrag_08_03");	///That is, he HAD a messenger, until I cut his throat. And now Baltram has to get a new one. And that will be you.
+			AI_Output(self,other,"DIA_Nagur_Auftrag_08_03");	//That is, he HAD a messenger, until I cut his throat. And now Baltram has to get a new one. And that will be you.
 			B_DeletePetzCrime(Bote);
 			B_RemoveNpc(VLK_4006_Bote);
 			Bote_Killed = TRUE;

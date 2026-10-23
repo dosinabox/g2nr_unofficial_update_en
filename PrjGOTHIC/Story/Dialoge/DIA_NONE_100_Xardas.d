@@ -91,7 +91,7 @@ func void DIA_Xardas_Hello_Info()
 	AI_Output(self,other,"DIA_Addon_Xardas_Hello_14_05");	//There's a NEW threat that we have to deal with.
 	Info_ClearChoices(DIA_Xardas_Hello);
 	Info_AddChoice(DIA_Xardas_Hello,"At least we have enough time now. I did it. The Sleeper has been vanquished.",DIA_Addon_Xardas_Hello_Dragons);
-	Info_AddChoice(DIA_Xardas_Hello,"What ANOTHER threat are you talking about?",DIA_Addon_Xardas_Hello_Man);
+	Info_AddChoice(DIA_Xardas_Hello,"What NEW threat are you talking about?",DIA_Addon_Xardas_Hello_Man);
 };
 
 func void DIA_Addon_Xardas_Hello_Man()
@@ -128,7 +128,7 @@ func void DIA_Addon_Xardas_Hello_Dragons()
 	{
 		AI_Output(self,other,"DIA_Addon_Xardas_Hello_Dragons_14_06");	//But that's not all. There is yet ANOTHER threat of which I have learned only recently.
 		Info_ClearChoices(DIA_Xardas_Hello);
-		Info_AddChoice(DIA_Xardas_Hello,"What ANOTHER threat are you talking about?",DIA_Addon_Xardas_Hello_Man);
+		Info_AddChoice(DIA_Xardas_Hello,"What NEW threat are you talking about?",DIA_Addon_Xardas_Hello_Man);
 	};
 };
 
@@ -964,10 +964,10 @@ func void B_XardasGivesProofForPyrokar()
 	AI_Output(self,other,"DIA_Xardas_PYROWILLNICHT_14_02");	//Ah really. Pyrokar. How interesting.
 	AI_Output(self,other,"DIA_Xardas_PYROWILLNICHT_14_03");	//That old geezer is getting to be a nuisance. But I think I've got something for you that will be useful.
 	AI_Output(self,other,"DIA_Xardas_PYROWILLNICHT_14_04");	//Back when I left the Order of the Fire Magicians, I took a few things with me from the monastery.
-	/*if(Npc_GetDistToWP(self,"NW_XARDAS_START") <= 2000)
+	if(Npc_GetDistToWP(self,"NW_XARDAS_START") <= 2000)
 	{
 		AI_Output(self,other,"DIA_Xardas_PYROWILLNICHT_14_05");	//Now that I've built my tower so close to town, I have to be prepared. Someone could come here and look for them at anytime.
-	};*/
+	};
 	AI_Output(self,other,"DIA_Xardas_PYROWILLNICHT_14_06");	//I didn't want a troop of paladins or Fire Magicians to turn my tower upside down at some point, and find all those things.
 	AI_Output(self,other,"DIA_Xardas_PYROWILLNICHT_14_07");	//So I hid them in safe places where the magicians would certainly never look for them.
 	AI_Output(other,self,"DIA_Xardas_PYROWILLNICHT_15_08");	//And where?

@@ -32,7 +32,7 @@ func void DIA_Buster_Hello_Info()
 {
 	AI_Output(self,other,"DIA_Buster_Hello_13_00");	//Who do we have here? Don't I know you from somewhere?
 	Info_ClearChoices(DIA_Buster_Hello);
-	Info_AddChoice(DIA_Buster_Hello,"I'm just a traveler on his way to see the landlord.",DIA_Buster_Hello_GoingToFarm);
+	Info_AddChoice(DIA_Buster_Hello,"If you say so. I'm on my way to see the landowner.",DIA_Buster_Hello_GoingToFarm);
 	Info_AddChoice(DIA_Buster_Hello,"Who wants to know?",DIA_Buster_Hello_WhoAreYou);
 };
 
@@ -45,7 +45,7 @@ func void DIA_Buster_Hello_WhoAreYou()
 	Info_ClearChoices(DIA_Buster_Hello);
 	Info_AddChoice(DIA_Buster_Hello,"That's none of your business.",DIA_Buster_Hello_NotYourBusiness);
 	Info_AddChoice(DIA_Buster_Hello,"I know Lee!",DIA_Buster_Hello_IKnowLee);
-	Info_AddChoice(DIA_Buster_Hello,"I'm just a traveler on his way to see the landlord.",DIA_Buster_Hello_GoingToFarm);
+	Info_AddChoice(DIA_Buster_Hello,"If you say so. I'm on my way to see the landowner.",DIA_Buster_Hello_GoingToFarm);
 };
 
 func void DIA_Buster_Hello_IKnowLee()
@@ -55,7 +55,7 @@ func void DIA_Buster_Hello_IKnowLee()
 	AI_Output(self,other,"DIA_Buster_Hello_IKnowLee_13_02");	//So, where are you headed?
 	Info_ClearChoices(DIA_Buster_Hello);
 	Info_AddChoice(DIA_Buster_Hello,"That's none of your business.",DIA_Buster_Hello_NotYourBusiness);
-	Info_AddChoice(DIA_Buster_Hello,"I'm just a traveler on his way to see the landlord.",DIA_Buster_Hello_GoingToFarm);
+	Info_AddChoice(DIA_Buster_Hello,"If you say so. I'm on my way to see the landowner.",DIA_Buster_Hello_GoingToFarm);
 };
 
 func void DIA_Buster_Hello_NotYourBusiness()

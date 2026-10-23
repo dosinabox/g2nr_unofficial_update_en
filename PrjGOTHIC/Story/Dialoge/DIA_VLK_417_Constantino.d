@@ -800,11 +800,11 @@ func void DIA_Constantino_MushroomsRunning_Info()
 	};
 	if(Npc_HasItems(other,ItPl_Mushroom_01))
 	{
-		Info_AddChoice(DIA_Constantino_MushroomsRunning,"I've got a few mushrooms here...",DIA_Constantino_MushroomsRunning_Sell);
+		Info_AddChoice(DIA_Constantino_MushroomsRunning,"I've got a few murky mushrooms here...",DIA_Constantino_MushroomsRunning_Sell);
 	}
 	else if(Npc_HasItems(other,ItPl_Mushroom_02))
 	{
-		Info_AddChoice(DIA_Constantino_MushroomsRunning,"I've got a few mushrooms here...",DIA_Constantino_MushroomsRunning_Sell);
+		Info_AddChoice(DIA_Constantino_MushroomsRunning,"I've got a few mushrooms here!",DIA_Constantino_MushroomsRunning_Sell);
 	};
 };
 

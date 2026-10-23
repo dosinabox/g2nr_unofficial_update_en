@@ -170,7 +170,7 @@ func int DIA_Egill_PERMKAP1_Condition()
 
 func void DIA_Egill_PERMKAP1_Info()
 {
-	AI_Output(self,other,"DIA_Egill_PERMKAP1_08_00");	///Haven't you done enough damage? I think you should go now.
+	AI_Output(self,other,"DIA_Egill_PERMKAP1_08_00");	//Haven't you done enough damage? I think you should go now.
 	AI_StopProcessInfos_Pickpocket();
 };
 

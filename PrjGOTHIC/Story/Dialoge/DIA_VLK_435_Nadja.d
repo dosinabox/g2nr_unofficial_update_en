@@ -220,7 +220,7 @@ func void DIA_Addon_Nadja_LuciaInfo_sonst()
 		};
 	};
 	Info_AddChoice(DIA_Addon_Nadja_LuciaInfo,"Thanks, but I've got to go now.",DIA_Addon_Nadja_LuciaInfo_weiter);
-	Info_AddChoice(DIA_Addon_Nadja_LuciaInfo,"Too bad. Well, maybe next time.",DIA_Nadja_Poppen_Start1);
+	Info_AddChoice(DIA_Addon_Nadja_LuciaInfo,"Why not?",DIA_Nadja_Poppen_Start1);
 };
 
 func void DIA_Nadja_Poppen_Start1()
@@ -228,7 +228,7 @@ func void DIA_Nadja_Poppen_Start1()
 	DIA_Common_WhyNot();
 	B_Nadja_Poppen_Start();
 	Info_ClearChoices(DIA_Addon_Nadja_LuciaInfo);
-	Info_AddChoice(DIA_Addon_Nadja_LuciaInfo,"Here...",DIA_Nadja_Poppen_Start);
+	Info_AddChoice(DIA_Addon_Nadja_LuciaInfo,"Okay...",DIA_Nadja_Poppen_Start);
 };
 
 func void DIA_Addon_Nadja_LuciaInfo_weiter()
@@ -300,7 +300,7 @@ func void B_Nadja_GiveGoldNow()
 	B_Nadja_WhatsNextHoney();
 	Info_ClearChoices(DIA_Addon_Nadja_LuciaInfo);
 	Info_AddChoice(DIA_Addon_Nadja_LuciaInfo,"Thanks, but I've got to go now.",DIA_Addon_Nadja_LuciaInfo_weiter);
-	Info_AddChoice(DIA_Addon_Nadja_LuciaInfo,"Too bad. Well, maybe next time.",DIA_Nadja_Poppen_Start1);
+	Info_AddChoice(DIA_Addon_Nadja_LuciaInfo,"Why not?",DIA_Nadja_Poppen_Start1);
 };
 
 func void DIA_Addon_Nadja_WAIT()
@@ -323,7 +323,7 @@ func void DIA_Addon_Nadja_WAIT_GiveGoldLater()
 	B_Nadja_GiveGoldLater();
 	Info_ClearChoices(DIA_Addon_Nadja_LuciaInfo);
 	Info_AddChoice(DIA_Addon_Nadja_LuciaInfo,"Thanks, but I've got to go now.",DIA_Addon_Nadja_LuciaInfo_weiter);
-	Info_AddChoice(DIA_Addon_Nadja_LuciaInfo,"Too bad. Well, maybe next time.",DIA_Nadja_Poppen_Start1);
+	Info_AddChoice(DIA_Addon_Nadja_LuciaInfo,"Why not?",DIA_Nadja_Poppen_Start1);
 };
 
 func void DIA_Addon_Nadja_WAIT_GiveGold()

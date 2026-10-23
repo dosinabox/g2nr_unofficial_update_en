@@ -21,7 +21,7 @@ func void B_Build_Settings_Diag()
 	}
 	else
 	{
-		Info_AddChoice(StoryHelper_PatchSettings,"Enable full NPCs removal",StoryHelper_FullNPCRemoval);
+		Info_AddChoice(StoryHelper_PatchSettings,"Disable full NPCs removal",StoryHelper_FullNPCRemoval);
 	};
 	if(AlternativeSmithing == FALSE)
 	{
@@ -29,7 +29,7 @@ func void B_Build_Settings_Diag()
 	}
 	else
 	{
-		Info_AddChoice(StoryHelper_PatchSettings,"Enable Bennet's alternative smithing skills tree",StoryHelper_AlternativeSmithing);
+		Info_AddChoice(StoryHelper_PatchSettings,"Disable Bennet's alternative smithing skills tree",StoryHelper_AlternativeSmithing);
 	};
 	if(EasyLowDexPickpocketDisabled == FALSE)
 	{
@@ -45,7 +45,7 @@ func void B_Build_Settings_Diag()
 	}
 	else
 	{
-		Info_AddChoice(StoryHelper_PatchSettings,"Enable increased difficulty",StoryHelper_HardMode);
+		Info_AddChoice(StoryHelper_PatchSettings,"Disable increased difficulty",StoryHelper_HardMode);
 	};
 	if(ClassicAlchemy == FALSE)
 	{
@@ -53,7 +53,7 @@ func void B_Build_Settings_Diag()
 	}
 	else
 	{
-		Info_AddChoice(StoryHelper_PatchSettings,"Enable pre-addon G2 alchemy",StoryHelper_ClassicAlchemy);
+		Info_AddChoice(StoryHelper_PatchSettings,"Disable pre-addon G2 alchemy",StoryHelper_ClassicAlchemy);
 	};
 	if(Helmets_Enabled == FALSE)
 	{
@@ -61,7 +61,7 @@ func void B_Build_Settings_Diag()
 	}
 	else
 	{
-		Info_AddChoice(StoryHelper_PatchSettings,"Enable separate helmets and armors",StoryHelper_Helmets);
+		Info_AddChoice(StoryHelper_PatchSettings,"Disable separate helmets and armors",StoryHelper_Helmets);
 	};
 	if(RavenIsDead == FALSE)
 	{
@@ -71,7 +71,7 @@ func void B_Build_Settings_Diag()
 		}
 		else
 		{
-			Info_AddChoice(StoryHelper_PatchSettings,"Enable walkthrough without addon",StoryHelper_Addon);
+			Info_AddChoice(StoryHelper_PatchSettings,"Disable walkthrough without addon",StoryHelper_Addon);
 		};
 	};
 	if(GuildlessMode == FALSE)
@@ -80,7 +80,7 @@ func void B_Build_Settings_Diag()
 	}
 	else
 	{
-		Info_AddChoice(StoryHelper_PatchSettings,"Enable walkthrough without guild",StoryHelper_Guildless);
+		Info_AddChoice(StoryHelper_PatchSettings,"Disable walkthrough without guild",StoryHelper_Guildless);
 	};
 	if(!Npc_KnowsInfo(other,DIA_Coragon_GiveBook) && !Npc_KnowsInfo(other,DIA_Thorben_GiveBook))
 	{
@@ -107,7 +107,7 @@ func void B_Build_Settings_Diag()
 	}
 	else
 	{
-		Info_AddChoice(StoryHelper_PatchSettings,"Enable coward mode for humans and animals",StoryHelper_Flee);
+		Info_AddChoice(StoryHelper_PatchSettings,"Disable coward mode for humans and animals",StoryHelper_Flee);
 	};
 	if(RandomGoblinBerries == FALSE)
 	{
@@ -139,7 +139,7 @@ func void B_Build_Settings_Diag()
 	}
 	else
 	{
-		Info_AddChoice(StoryHelper_PatchSettings,"Enable static XP",StoryHelper_XP);
+		Info_AddChoice(StoryHelper_PatchSettings,"Disable static XP",StoryHelper_XP);
 	};
 	if(LP_Static == 0)
 	{

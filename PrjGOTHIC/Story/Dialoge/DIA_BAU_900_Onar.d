@@ -368,8 +368,7 @@ func void DIA_Onar_HowMuch_Info()
 func void DIA_Onar_HowMuch_PerDay()
 {
 	AI_Output(other,self,"DIA_Onar_HowMuch_PerDay_15_00");	//Per day?
-	//AI_Output(self,other,"DIA_Onar_HowMuch_PerDay_14_01");	//What did you think? Per week? You're really none too bright.
-	AI_Output(self,other,"DIA_Onar_HowMuch_PerDay_14_01_add");	//Нет. В неделю! (смеется)
+	AI_Output(self,other,"DIA_Onar_HowMuch_PerDay_14_01");	//What did you think? Per week? You're really none too bright.
 };
 
 func void DIA_Onar_HowMuch_More()

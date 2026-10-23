@@ -349,9 +349,9 @@ func void DIA_Neoras_BrewForMe_Info()
 {
 	Info_ClearChoices(DIA_Neoras_BrewForMe);
 	Info_AddChoice(DIA_Neoras_BrewForMe,Dialog_Back,DIA_Neoras_BrewForMe_Back);
-	Info_AddChoice(DIA_Neoras_BrewForMe,"Brew me a potion of great speed.",DIA_Neoras_BrewForMe_Speed);
-	Info_AddChoice(DIA_Neoras_BrewForMe,"Brew me a mana extract.",DIA_Neoras_BrewForMe_Mana);
-	Info_AddChoice(DIA_Neoras_BrewForMe,"Brew me an extract of healing.",DIA_Neoras_BrewForMe_Health);
+	Info_AddChoice(DIA_Neoras_BrewForMe,"a potion of speed.",DIA_Neoras_BrewForMe_Speed);
+	Info_AddChoice(DIA_Neoras_BrewForMe,"a mana extract.",DIA_Neoras_BrewForMe_Mana);
+	Info_AddChoice(DIA_Neoras_BrewForMe,"an extract of healing.",DIA_Neoras_BrewForMe_Health);
 };
 
 func void DIA_Neoras_BrewForMe_Back()
@@ -365,9 +365,9 @@ func void B_Neoras_BuildBrewDialog()
 {
 	Info_ClearChoices(DIA_Neoras_BrewForMe);
 	Info_AddChoice(DIA_Neoras_BrewForMe,Dialog_Back,DIA_Neoras_BrewForMe_Back);
-	Info_AddChoice(DIA_Neoras_BrewForMe,"Brew me a potion of great speed.",DIA_Neoras_BrewForMe_Speed);
-	Info_AddChoice(DIA_Neoras_BrewForMe,"Brew me a mana extract.",DIA_Neoras_BrewForMe_Mana);
-	Info_AddChoice(DIA_Neoras_BrewForMe,"Brew me an extract of healing.",DIA_Neoras_BrewForMe_Health);
+	Info_AddChoice(DIA_Neoras_BrewForMe,"a potion of speed.",DIA_Neoras_BrewForMe_Speed);
+	Info_AddChoice(DIA_Neoras_BrewForMe,"a mana extract.",DIA_Neoras_BrewForMe_Mana);
+	Info_AddChoice(DIA_Neoras_BrewForMe,"an extract of healing.",DIA_Neoras_BrewForMe_Health);
 };
 
 func void DIA_Neoras_BrewForMe_Speed()
@@ -396,7 +396,7 @@ func void DIA_Neoras_BrewForMe_Speed()
 		{
 			AI_Output(other,self,"DIA_Neoras_INGREDIENCES_Speed_15_00");	//What ingredients do I need for a potion of great speed?
 			DIA_Common_14_GoReadAboutIt();
-			//AI_Output(self,other,"DIA_Neoras_INGREDIENCES_Speed_01_02");	//And don't forget the gold!
+			AI_Output(self,other,"DIA_Neoras_INGREDIENCES_Speed_01_02");	//And don't forget the gold!
 			Neoras_Ingrediences_Advice = TRUE;
 		};
 	};
@@ -428,9 +428,9 @@ func void DIA_Neoras_BrewForMe_Mana()
 		if(Neoras_Ingrediences_Advice == FALSE)
 		{
 			AI_Output(other,self,"DIA_Neoras_INGREDIENCES_Mana_15_00");	//What ingredients do I need for a mana extract?
-			//AI_Output(self,other,"DIA_Neoras_INGREDIENCES_Mana_01_01");	//A mana potion is not terribly complicated.
+			AI_Output(self,other,"DIA_Neoras_INGREDIENCES_Mana_01_01");	//A mana potion is not terribly complicated.
 			DIA_Common_14_GoReadAboutIt();
-			//AI_Output(self,other,"DIA_Neoras_INGREDIENCES_Mana_01_03");	//And don't forget the gold!
+			AI_Output(self,other,"DIA_Neoras_INGREDIENCES_Mana_01_03");	//And don't forget the gold!
 			Neoras_Ingrediences_Advice = TRUE;
 		};
 	};
@@ -462,9 +462,9 @@ func void DIA_Neoras_BrewForMe_Health()
 		if(Neoras_Ingrediences_Advice == FALSE)
 		{
 			DIA_Common_SureWhatsNeeded();
-			//AI_Output(self,other,"DIA_Neoras_INGREDIENCES_Health_01_01");	//A potion like that is not especially complicated.
+			AI_Output(self,other,"DIA_Neoras_INGREDIENCES_Health_01_01");	//A potion like that is not especially complicated.
 			DIA_Common_14_GoReadAboutIt();
-			//AI_Output(self,other,"DIA_Neoras_INGREDIENCES_Health_01_03");	//And don't forget the gold!
+			AI_Output(self,other,"DIA_Neoras_INGREDIENCES_Health_01_03");	//And don't forget the gold!
 			Neoras_Ingrediences_Advice = TRUE;
 		};
 	};

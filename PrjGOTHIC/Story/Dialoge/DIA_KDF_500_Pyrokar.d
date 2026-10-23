@@ -1214,7 +1214,7 @@ func void DIA_Pyrokar_GIVEINNOSEYE_Info()
 	};
 	if((other.guild == GIL_KDF) || (other.guild == GIL_NOV))
 	{
-		Info_AddChoice(DIA_Pyrokar_GIVEINNOSEYE,"Who did this?",DIA_Pyrokar_GIVEINNOSEYE_wer);
+		Info_AddChoice(DIA_Pyrokar_GIVEINNOSEYE,"Who could be so impudent, Master?",DIA_Pyrokar_GIVEINNOSEYE_wer);
 	}
 	else
 	{

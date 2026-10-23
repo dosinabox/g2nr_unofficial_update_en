@@ -374,7 +374,7 @@ func void DIA_Addon_Greg_NW_was_UnNun()
 	}
 	else
 	{
-		Info_AddChoice(DIA_Addon_Greg_NW_was,"Here's 10 gold coins.",DIA_Addon_Greg_NW_was_HierGold);
+		Info_AddChoice(DIA_Addon_Greg_NW_was,"Ёээ... я только что пон€л, что у мен€ не осталось даже дес€ти монет.",DIA_Addon_Greg_NW_was_HierGold);
 	};
 	Info_AddChoice(DIA_Addon_Greg_NW_was,"Didn't you find a weapons dealer in the city?",DIA_Addon_Greg_NW_was_Waffenhaendler);
 	Info_AddChoice(DIA_Addon_Greg_NW_was,"Gold? We all want gold.",DIA_Addon_Greg_NW_was_Gold);

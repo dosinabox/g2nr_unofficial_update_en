@@ -2259,7 +2259,7 @@ func void DIA_Vatras_INNOSEYEKAPUTT_Auge()
 		{
 			Info_AddChoice(DIA_Vatras_INNOSEYEKAPUTT,"Where can I find a smith capable of repairing the setting?",DIA_Vatras_INNOSEYEKAPUTT_Auge_schmied);
 		};
-		Info_AddChoice(DIA_Vatras_INNOSEYEKAPUTT,"So what shall we do next?",DIA_Vatras_INNOSEYEKAPUTT_Auge_Stein);
+		Info_AddChoice(DIA_Vatras_INNOSEYEKAPUTT,"How can the gem get its power back?",DIA_Vatras_INNOSEYEKAPUTT_Auge_Stein);
 	}
 	else
 	{

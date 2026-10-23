@@ -1,62 +1,62 @@
 
 func void DIA_Common_WantToLearnNewRunes()
 {
-	AI_Output(other,self,"DIA_MiltenOW_Teach_15_00");	//Я хочу изучить новые заклинания.
+	AI_Output(other,self,"DIA_MiltenOW_Teach_15_00");	//I want to learn some new spells.
 };
 
 func void DIA_Common_HeIsDead()
 {
-	AI_Output(other,self,"DIA_Lobart_VINOTOT_15_01");	//Он мертв.
+	AI_Output(other,self,"DIA_Lobart_VINOTOT_15_01");	//He is dead.
 };
 
 func void DIA_Common_TeachMe_FirstMagicCirlce()
 {
-	AI_Output(other,self,"DIA_Parlan_TECH_CIRCLE1_15_00");	//Научи меня первому Кругу магии.
+	AI_Output(other,self,"DIA_Parlan_TECH_CIRCLE1_15_00");	//Teach me the first Circle of Magic.
 };
 
 func void DIA_Common_TakeIt()
 {
-	AI_Output(other,self,"DIA_Addon_Greg_NW_RakeCavePlundered_gold_15_02");	//Держи.
+	AI_Output(other,self,"DIA_Addon_Greg_NW_RakeCavePlundered_gold_15_02");	//Here you are.
 };
 
 func void DIA_Common_IWillThinkAboutIt()
 {
-	AI_Output(other,self,"DIA_Lehmar_GELDLEIHEN_back_15_00");	//Я подумаю над этим.
+	AI_Output(other,self,"DIA_Lehmar_GELDLEIHEN_back_15_00");	//I'll think about it.
 };
 
 func void DIA_Common_IHaveToGo_v1()
 {
-	AI_Output(other,self,"DIA_Lothar_FirstEXIT_15_00");	//Я должен идти!
+	AI_Output(other,self,"DIA_Lothar_FirstEXIT_15_00");	//I've got to go!
 };
 
 func void DIA_Common_IHaveToGo_v2()
 {
-	AI_Output(other,self,"DIA_Landstreicher_HALLO_weg_15_00");	//Мне нужно идти.
+	AI_Output(other,self,"DIA_Landstreicher_HALLO_weg_15_00");	//I need to get going.
 };
 
 func void DIA_Common_SeeYou()
 {
-	AI_Output(other,self,"DIA_GornDJG_STARTCAMP_By_15_00");	//Еще увидимся.
+	AI_Output(other,self,"DIA_GornDJG_STARTCAMP_By_15_00");	//I'll see you around.
 };
 
 func void DIA_Common_IllBeBackLater()
 {
-	AI_Output(other,self,"DIA_Addon_Logan_EXIT_15_00");	//Я вернусь позже...
+	AI_Output(other,self,"DIA_Addon_Logan_EXIT_15_00");	//I'll come back later...
 };
 
 func void DIA_Common_LookWhatIGot()
 {
-	AI_Output(other,self,"DIA_Coragon_Add_15_15");	//Посмотри, что у меня есть...
+	AI_Output(other,self,"DIA_Coragon_Add_15_15");	//Look what I have here...
 };
 
 func void DIA_Common_HereIsYourBook()
 {
-	AI_Output(other,self,"DIA_Coragon_Add_15_18");	//Вот твоя книга.
+	AI_Output(other,self,"DIA_Coragon_Add_15_18");	//Here is your book.
 };
 
 func void DIA_Common_INeedToThinkAboutIt()
 {
-	AI_Output(other,self,"DIA_Addon_Greg_NW_Stadtwachen_nochnicht_15_00");	//Я должен еще подумать.
+	AI_Output(other,self,"DIA_Addon_Greg_NW_Stadtwachen_nochnicht_15_00");	//I'll have to think about it first.
 };
 
 func void DIA_Common_NothingImportantYet()
@@ -186,7 +186,7 @@ func void DIA_Common_GiveMeThatArmor()
 
 func void DIA_Common_WhyNot()
 {
-	AI_Output(other,self,"DIA_Addon_Greg_NW_Hallo_ja_15_00");	//Почему бы и нет?
+	AI_Output(other,self,"DIA_Addon_Greg_NW_Hallo_ja_15_00");	//Why not?
 };
 
 func void DIA_Common_ImBack()

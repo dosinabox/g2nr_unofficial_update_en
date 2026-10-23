@@ -54,11 +54,11 @@ func void DIA_MiltenNW_KAP3_Hello_FirstMeet_Info()
 	Info_ClearChoices(DIA_MiltenNW_KAP3_Hello_FirstMeet);
 	if((other.guild == GIL_PAL) || (other.guild == GIL_DJG))
 	{
-		Info_AddChoice(DIA_MiltenNW_KAP3_Hello_FirstMeet,"It'll be all right.",DIA_MiltenNW_KAP3_Hello_FirstMeet_YES);
+		Info_AddChoice(DIA_MiltenNW_KAP3_Hello_FirstMeet,"This is not only about the orcs.",DIA_MiltenNW_KAP3_Hello_FirstMeet_YES);
 	}
 	else
 	{
-		Info_AddChoice(DIA_MiltenNW_KAP3_Hello_FirstMeet,"It'll be all right.",DIA_MiltenNW_KAP3_Hello_FirstMeet_YES);
+		Info_AddChoice(DIA_MiltenNW_KAP3_Hello_FirstMeet,"Все будет в порядке.",DIA_MiltenNW_KAP3_Hello_FirstMeet_YES);
 	};
 	Info_AddChoice(DIA_MiltenNW_KAP3_Hello_FirstMeet,"Should I know you?",DIA_MiltenNW_KAP3_Hello_FirstMeet_NO);
 };
