@@ -1,0 +1,144 @@
+
+instance DIA_Wambo_EXIT(C_Info)
+{
+	npc = MIL_316_Wambo;
+	nr = 999;
+	condition = DIA_Wambo_EXIT_Condition;
+	information = DIA_Wambo_EXIT_Info;
+	permanent = TRUE;
+	description = Dialog_Ende;
+};
+
+
+func int DIA_Wambo_EXIT_Condition()
+{
+	return TRUE;
+};
+
+func void DIA_Wambo_EXIT_Info()
+{
+	AI_StopProcessInfos(self);
+};
+
+
+instance DIA_Wambo_Job(C_Info)
+{
+	npc = MIL_316_Wambo;
+	nr = 5;
+	condition = DIA_Wambo_Job_Condition;
+	information = DIA_Wambo_Job_Info;
+	description = "Что ты делаешь здесь?";
+};
+
+
+func int DIA_Wambo_Job_Condition()
+{
+	if(WamboLocation == LOC_NONE)
+	{
+		return TRUE;
+	};
+};
+
+func void DIA_Wambo_Job_Info()
+{
+	AI_Output(other,self,"DIA_Wambo_Job_15_00");	//Что ты делаешь здесь?
+	AI_Output(self,other,"DIA_Wambo_Job_03_01");	//Я слежу за тем, чтобы никто не входил в дома.
+	AI_Output(self,other,"DIA_Wambo_Job_03_02");	//Лорд Хаген лично отдал этот приказ. И даже не думай нарушить его!
+};
+
+
+instance DIA_Wambo_Situation(C_Info)
+{
+	npc = MIL_316_Wambo;
+	nr = 10;
+	condition = DIA_Wambo_Situation_Condition;
+	information = DIA_Wambo_Situation_Info;
+	permanent = TRUE;
+	description = "Как дела?";
+};
+
+
+func int DIA_Wambo_Situation_Condition()
+{
+	if(Npc_KnowsInfo(other,DIA_Wambo_Job) || (WamboLocation != LOC_NONE))
+	{
+		return TRUE;
+	};
+};
+
+func void DIA_Wambo_Situation_Info()
+{
+	AI_Output(other,self,"DIA_Wambo_Situation_15_00");	//Как дела?
+	AI_Output(self,other,"DIA_Wambo_Situation_03_01");	//Сейчас все спокойно.
+};
+
+
+instance DIA_Wambo_Ramirez(C_Info)
+{
+	npc = MIL_316_Wambo;
+	nr = 5;
+	condition = DIA_Wambo_Ramirez_Condition;
+	information = DIA_Wambo_Ramirez_Info;
+	description = "Я пришел от нашего общего друга, Рамиреза.";
+};
+
+
+func int DIA_Wambo_Ramirez_Condition()
+{
+	if(RamirezToldAboutWambo == TRUE)
+	{
+		return TRUE;
+	};
+};
+
+func void DIA_Wambo_Ramirez_Info()
+{
+	AI_Output(other,self,"DIA_Wambo_Ramirez_15_00");	//Я пришел от нашего общего друга, Рамиреза.
+	AI_Output(self,other,"DIA_Wambo_Ramirez_03_01");	//Ох? Этот Рамирез тот еще подлец. И он мне не друг. Да, ладно. Ты принес мне что-нибудь?
+	AI_Output(other,self,"DIA_Wambo_Ramirez_15_02");	//Это зависит от того, что ты хочешь.
+	AI_WaitTillEnd(self,other);
+	AI_PlayAni(self,"T_SEARCH");
+	AI_Output(self,other,"DIA_Wambo_Ramirez_03_03");	//(тихо) Хорошо, поступим так: ты платишь мне 250 золотых монет. И меня не будет здесь всю ночь.
+	AI_Output(self,other,"DIA_Wambo_Ramirez_03_04");	//И, если ты уж такой подозрительный, давай договоримся так: если я появлюсь здесь, то нашу сделку можно будет считать расторгнутой.
+};
+
+
+instance DIA_Wambo_Deal(C_Info)
+{
+	npc = MIL_316_Wambo;
+	nr = 5;
+	condition = DIA_Wambo_Deal_Condition;
+	information = DIA_Wambo_Deal_Info;
+	permanent = TRUE;
+	description = "У меня есть деньги...";
+};
+
+
+func int DIA_Wambo_Deal_Condition()
+{
+	if(Npc_KnowsInfo(other,DIA_Wambo_Ramirez) && (WamboLocation == LOC_NONE))
+	{
+		return TRUE;
+	};
+};
+
+func void DIA_Wambo_Deal_Info()
+{
+	AI_Output(other,self,"DIA_Wambo_Deal_15_00");	//У меня есть деньги...
+	if(B_GiveInvItems(other,self,ItMi_Gold,250))
+	{
+		AI_Output(self,other,"DIA_Wambo_Deal_03_01");	//Хорошо, тогда я исчезаю на всю ночь.
+		AI_Output(self,other,"DIA_Wambo_Deal_03_02");	//И помни: если у тебя возникнут проблемы, я не знаю тебя.
+		Wambo_Day = Wld_GetDay();
+		WamboLocation = Q_HAFEN;
+		AI_StopProcessInfos(self);
+		Npc_ExchangeRoutine(self,"DRINK");
+	}
+	else
+	{
+		AI_Output(other,self,"DIA_Wambo_Deal_15_03");	//... но с собой их не захватил.
+		AI_Output(self,other,"DIA_Wambo_Deal_03_04");	//Я не выношу, когда кто-нибудь пытается одурачить меня. Так что давай сюда золото.
+		AI_StopProcessInfos(self);
+	};
+};
+

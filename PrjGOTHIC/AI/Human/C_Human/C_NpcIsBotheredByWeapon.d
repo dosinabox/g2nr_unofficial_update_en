@@ -1,0 +1,78 @@
+
+func int C_NpcIsBotheredByWeapon(var C_Npc slf,var C_Npc oth)
+{
+	if(slf.aivar[AIV_PARTYMEMBER] == TRUE)
+	{
+		return FALSE;
+	};
+	if(Npc_IsInFightMode(oth,FMODE_FIST))
+	{
+		return FALSE;
+	};
+	if(Npc_IsInFightMode(oth,FMODE_MAGIC) && (Npc_GetActiveSpellCat(oth) != SPELL_BAD))
+	{
+		return FALSE;
+	};
+	if(slf.guild == GIL_DMT)
+	{
+		return FALSE;
+	};
+	if(slf.guild == GIL_STRF)
+	{
+		if(!C_IsNpc(slf,STRF_1115_Geppert) && !C_IsNpc(slf,STRF_1116_Kervo))
+		{
+			return FALSE;
+		};
+	};
+	if((slf.guild == GIL_KDW) && (SC_KnowsPortal == TRUE))
+	{
+		return FALSE;
+	};
+	if(Npc_GetAttitude(slf,oth) == ATT_FRIENDLY)
+	{
+		return FALSE;
+	};
+	if((slf.npcType == NPCTYPE_FRIEND) && Npc_IsPlayer(oth))
+	{
+		return FALSE;
+	};
+	if(C_NpcIsOrc(slf))
+	{
+		return FALSE;
+	};
+	if(C_NpcIsToughGuy(slf))
+	{
+		if(Npc_IsInFightMode(oth,FMODE_MELEE))
+		{
+			return FALSE;
+		};
+		if(Npc_IsInFightMode(oth,FMODE_FAR))
+		{
+			return FALSE;
+		};
+	};
+	if(C_NpcIsGateGuard(slf))
+	{
+		return FALSE;
+	};
+	if(C_IsNpc(slf,MIL_328_Miliz))
+	{
+		return FALSE;
+	};
+	if(C_IsNpc(slf,VLK_422_Salandril))
+	{
+		if(Salandril_SentToMonastery == TRUE)
+		{
+			return FALSE;
+		};
+	};
+	if(C_IsNpc(slf,BDT_1061_Wache))
+	{
+		if(BDT_1061_FirstContact == FALSE)
+		{
+			return FALSE;
+		};
+	};
+	return TRUE;
+};
+

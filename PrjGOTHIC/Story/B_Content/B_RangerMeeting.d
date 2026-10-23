@@ -1,0 +1,140 @@
+
+func void B_MakeRangerReadyForMeeting(var C_Npc ranger)
+{
+	if(!Npc_IsDead(ranger))
+	{
+		ranger.npcType = NPCTYPE_FRIEND;
+		B_EquipArmor(ranger,ITAR_Fake_RANGER);
+	};
+};
+
+func void B_MakeRangerReadyToLeaveMeeting(var C_Npc ranger)
+{
+	if(Npc_IsDead(ranger))
+	{
+		return;
+	};
+	if(C_IsNpc(ranger,MIL_350_Addon_Martin))
+	{
+		B_EquipArmor(ranger,ITAR_MIL_L);
+	}
+	else if(C_IsNpc(ranger,VLK_449_Lares))
+	{
+		B_EquipArmor(ranger,ITAR_VLK_L);
+	}
+	else if(C_IsNpc(ranger,SLD_805_Cord))
+	{
+		B_EquipArmor(ranger,ITAR_SLD_H);
+	}
+	else if(C_IsNpc(ranger,BAU_961_Gaan))
+	{
+		B_EquipArmor(ranger,ITAR_BAU_L);
+	}
+	else if(C_IsNpc(ranger,BAU_970_Orlan))
+	{
+		B_EquipArmor(ranger,ITAR_BAU_M);
+	}
+	else if(C_IsNpc(ranger,BAU_4300_Addon_Cavalorn))
+	{
+		if(MIS_Addon_Cavalorn_GetOrnamentFromPAL != FALSE)
+		{
+			B_EquipArmor(ranger,ITAR_BAU_L);
+		};
+	};
+};
+
+func void B_MakeRangerReadyForMeetingALL()
+{
+	B_MakeRangerReadyForMeeting(Martin);
+	B_MakeRangerReadyForMeeting(Lares);
+	B_MakeRangerReadyForMeeting(Cord);
+	B_MakeRangerReadyForMeeting(Gaan);
+	B_MakeRangerReadyForMeeting(Orlan);
+	B_MakeRangerReadyForMeeting(Cavalorn);
+};
+
+func void B_MakeRangerReadyToLeaveMeetingALL()
+{
+	B_MakeRangerReadyToLeaveMeeting(Martin);
+	B_MakeRangerReadyToLeaveMeeting(Lares);
+	B_MakeRangerReadyToLeaveMeeting(Cord);
+	B_MakeRangerReadyToLeaveMeeting(Gaan);
+	B_MakeRangerReadyToLeaveMeeting(Orlan);
+	B_MakeRangerReadyToLeaveMeeting(Cavalorn);
+};
+
+func void B_Addon_Orlan_RangersReadyForComing()
+{
+	if(MIS_Addon_Cavalorn_GetOrnamentFromPAL != FALSE)
+	{
+		B_StartOtherRoutine(Cavalorn,"PRERANGERMEETING");
+	};
+	if(!Npc_IsDead(Lares))
+	{
+		B_StartOtherRoutine(Lares,"PRERANGERMEETING");
+		Lares.aivar[AIV_PARTYMEMBER] = FALSE;
+	};
+	B_StartOtherRoutine(Martin,"PRERANGERMEETING");
+	B_StartOtherRoutine(Cord,"PRERANGERMEETING");
+	B_StartOtherRoutine(Gaan,"PRERANGERMEETING");
+};
+
+func void B_Addon_Orlan_ComingRanger()
+{
+	if(MIS_Addon_Cavalorn_GetOrnamentFromPAL != FALSE)
+	{
+		B_StartOtherRoutine(Cavalorn,"RANGERMEETING");
+	};
+	B_StartOtherRoutine(Martin,"RANGERMEETING");
+	B_StartOtherRoutine(Lares,"RANGERMEETING");
+	B_StartOtherRoutine(Cord,"RANGERMEETING");
+	B_StartOtherRoutine(Gaan,"RANGERMEETING");
+	B_StartOtherRoutine(Orlan,"RANGERMEETING");
+	RangerMeetingRunning = LOG_RUNNING;
+};
+
+func void B_RangerMeetingParking()
+{
+	if(MIS_Addon_Cavalorn_GetOrnamentFromPAL != FALSE)
+	{
+		B_StartOtherRoutine(Cavalorn,"STADT");
+	};
+	B_StartOtherRoutine(Orlan,"START");
+	B_StartOtherRoutine(Lares,"PARKING");
+	B_StartOtherRoutine(Cord,"PARKING");
+	B_StartOtherRoutine(Gaan,"PARKING");
+	B_StartOtherRoutine(Martin,"PARKING");
+	Lares_HaltsMaul = TRUE;
+};
+
+func void B_SchlussMitRangerMeeting()
+{
+	if(MIS_Addon_Cavalorn_GetOrnamentFromPAL != FALSE)
+	{
+		B_StartOtherRoutine(Cavalorn,"STADT");
+	};
+	if(!Npc_IsDead(Gaan))
+	{
+		if(Gaan.aivar[AIV_TalkedToPlayer] == FALSE)
+		{
+			B_StartOtherRoutine(Gaan,"PRESTART");
+		}
+		else
+		{
+			B_StartOtherRoutine(Gaan,"START");
+		};
+	};
+	if(MIS_Addon_Martin_GetRangar == FALSE)
+	{
+		B_StartOtherRoutine(Martin,"PRESTART");
+	}
+	else
+	{
+		B_StartOtherRoutine(Martin,"START");
+	};
+	B_StartOtherRoutine(Orlan,"START");
+	B_StartOtherRoutine(Cord,"START");
+	B_ResetLares();
+	Lares_HaltsMaul = LOG_OBSOLETE;
+};
+

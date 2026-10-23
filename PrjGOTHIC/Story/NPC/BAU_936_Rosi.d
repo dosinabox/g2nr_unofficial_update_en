@@ -1,0 +1,66 @@
+
+instance BAU_936_Rosi(Npc_Default)
+{
+	name[0] = "Рози";
+	guild = GIL_BAU;
+	id = 936;
+	voice = 17;
+	flags = 0;
+	npcType = NPCTYPE_MAIN;
+	aivar[AIV_NPCIsTrader] = TRUE;
+	B_SetAttributesToChapter(self,1);
+	attribute[ATR_DEXTERITY] = 1;
+	fight_tactic = FAI_HUMAN_COWARD;
+	EquipItem(self,ItMw_1H_VLK_Axe);
+	B_CreateItemToSteal(self,30,ItMi_Gold,75);
+	B_SetNpcVisual(self,FEMALE,"Hum_Head_Babe8",FaceBabe_N_Hure,BodyTexBabe_N,ITAR_BauBabe_M);
+	Mdl_SetModelFatness(self,0);
+	Mdl_ApplyOverlayMds(self,"Humans_Tired.mds");
+	B_GiveNpcTalents(self);
+	B_SetFightSkills(self,15);
+	daily_routine = Rtn_Start_936;
+};
+
+
+func void Rtn_Start_936()
+{
+	TA_Cook_Stove(8,0,22,0,"NW_FARM4_ROSI");
+	TA_Cook_Stove(22,0,8,0,"NW_FARM4_ROSI");
+};
+
+func void Rtn_FleeDMT_936()
+{
+	TA_Stand_ArmsCrossed(8,0,22,0,"NW_FLEEDMT_KAP3");
+	TA_Stand_ArmsCrossed(22,0,8,0,"NW_FLEEDMT_KAP3");
+};
+
+func void Rtn_FleeFromSekob_936()
+{
+	TA_Stand_ArmsCrossed(8,0,22,0,"NW_TAVERNE_TROLLAREA_14");
+	TA_Stand_ArmsCrossed(22,0,8,0,"NW_TAVERNE_TROLLAREA_14");
+};
+
+func void Rtn_Follow_936()
+{
+	TA_Follow_Player(8,0,22,0,"NW_TAVERNE_TROLLAREA_14");
+	TA_Follow_Player(22,0,8,0,"NW_TAVERNE_TROLLAREA_14");
+};
+
+func void Rtn_City_936()
+{
+	TA_Sit_Bench(8,0,22,0,"NW_CITY_MERCHANT_PATH_25");
+	TA_Sit_Bench(22,0,8,0,"NW_CITY_MERCHANT_PATH_25");
+};
+
+func void Rtn_Bigfarm_936()
+{
+	TA_Sit_Chair(8,0,22,0,"NW_BIGFARM_KITCHEN_02");
+	TA_Sit_Chair(22,0,8,0,"NW_BIGFARM_KITCHEN_02");
+};
+
+func void Rtn_Kloster_936()
+{
+	TA_Stand_ArmsCrossed(8,0,22,0,"NW_MONASTERY_SHEEP_01");
+	TA_Sleep(22,0,8,0,"NW_MONASTERY_NOVICE01_07");
+};
+

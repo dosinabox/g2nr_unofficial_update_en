@@ -1,0 +1,97 @@
+
+func int B_GetCurrentLevelExp(var C_Npc slf)
+{
+	return (XP_PER_LEVEL / 2) * (slf.level + 1) * slf.level;
+};
+
+func int B_GetNextLevelExp(var C_Npc slf)
+{
+	return B_GetCurrentLevelExp(slf) + (XP_PER_LEVEL * (slf.level + 1));
+};
+
+func void B_IncreaseHeroMaxHP(var int levels)
+{
+	hero.attribute[ATR_HITPOINTS_MAX] += levels * HP_PER_LEVEL;
+	hero.attribute[ATR_HITPOINTS] += levels * HP_PER_LEVEL;
+	if(C_NpcIsHero(hero))
+	{
+		ATR_Training[ATR_HITPOINTS_MAX] += levels * HP_PER_LEVEL;
+	};
+};
+
+func void B_LevelUp(var int levels)
+{
+	if(PlayerIsTransformed == TRUE)
+	{
+		LevelUpsDuringTransform += levels;
+	};
+	hero.level += levels;
+	hero.exp_next = B_GetNextLevelExp(hero);
+	hero.lp += levels * LP_PER_LEVEL;
+	B_IncreaseHeroMaxHP(levels);
+	PrintScreen(PRINT_LevelUp,-1,YPOS_LevelUp,FONT_Screen,2);
+	Snd_Play("LEVELUP");
+};
+
+func int CalculateLowerXP(var int add_xp)
+{
+	if(add_xp > 0)
+	{
+		return add_xp * (100 - HardModeXPModifier) / 100;
+	};
+	return add_xp;
+};
+
+func void B_GivePlayerXP(var int add_xp)
+{
+	var string concatText;
+	if(!Npc_IsDead(hero))
+	{
+		if(HardModeXPModifier > 0)
+		{
+			add_xp = CalculateLowerXP(add_xp);
+		};
+		hero.exp += add_xp;
+		if(add_xp >= 0)
+		{
+			concatText = PRINT_XPGained;
+		}
+		else
+		{
+			if(hero.exp < 0)
+			{
+				hero.exp = 0;
+			};
+			concatText = PRINT_XPLost;
+		};
+		concatText = ConcatStrings(concatText,IntToString(add_xp));
+		PrintScreen(concatText,-1,YPOS_XPGained,FONT_ScreenSmall,2);
+		if(hero.exp >= hero.exp_next)
+		{
+			B_LevelUp(1);
+		};
+		B_CheckLog();
+	};
+};
+
+func void B_GiveDeathXP(var C_Npc killer,var C_Npc target)
+{
+	if(Npc_IsPlayer(target))
+	{
+		return;
+	};
+	if(target.level <= 0)
+	{
+		return;
+	};
+	if(Npc_IsPlayer(killer) || (killer.aivar[AIV_PARTYMEMBER] == TRUE))
+	{
+		if(target.aivar[AIV_VictoryXPGiven] == FALSE)
+		{
+			B_GivePlayerXP(target.level * XP_PER_VICTORY);
+			B_UpdateKilledStats(target);
+			target.aivar[AIV_VictoryXPGiven] = TRUE;
+		};
+	};
+};
+

@@ -1,0 +1,395 @@
+
+instance DIA_DJG_715_Ferros_EXIT(C_Info)
+{
+	npc = DJG_715_Ferros;
+	nr = 999;
+	condition = DIA_Common_EXIT_Condition;
+	information = DIA_Common_EXIT_Info;
+	permanent = TRUE;
+	description = Dialog_Ende;
+};
+
+
+instance DIA_DJG_715_Ferros_Hello(C_Info)
+{
+	npc = DJG_715_Ferros;
+	nr = 4;
+	condition = DIA_DJG_715_Ferros_Hello_Condition;
+	information = DIA_DJG_715_Ferros_Hello_Info;
+	description = "Откуда ты?";
+};
+
+
+func int DIA_DJG_715_Ferros_Hello_Condition()
+{
+	return TRUE;
+};
+
+func void DIA_DJG_715_Ferros_Hello_Info()
+{
+	AI_Output(other,self,"DIA_DJG_715_Ferros_Hello_15_00");	//Откуда ты?
+	AI_Output(self,other,"DIA_DJG_715_Ferros_Hello_01_01");	//С материка. Мои люди и я бежали оттуда.
+	AI_Output(self,other,"DIA_DJG_715_Ferros_Hello_01_02");	//Там становится все хуже. Орки сжигают за собой все, что горит.
+	AI_Output(self,other,"DIA_DJG_715_Ferros_Hello_01_03");	//Король потерял контроль над своим королевством.
+	if(other.guild == GIL_PAL)
+	{
+		AI_Output(self,other,"DIA_DJG_715_Ferros_Hello_01_04");	//Вы, паладины, провалили все дело, если тебе интересно мое мнение.
+	};
+};
+
+
+instance DIA_DJG_715_Ferros_Friends(C_Info)
+{
+	npc = DJG_715_Ferros;
+	nr = 5;
+	condition = DIA_DJG_715_Ferros_Friends_Condition;
+	information = DIA_DJG_715_Ferros_Friends_Info;
+	description = "А где сейчас твои люди?";
+};
+
+
+func int DIA_DJG_715_Ferros_Friends_Condition()
+{
+	if(Npc_KnowsInfo(other,DIA_DJG_715_Ferros_Hello))
+	{
+		return TRUE;
+	};
+};
+
+func void DIA_DJG_715_Ferros_Friends_Info()
+{
+	AI_Output(other,self,"DIA_DJG_715_Ferros_Friends_15_00");	//А где сейчас твои люди?
+	AI_Output(self,other,"DIA_DJG_715_Ferros_Friends_01_01");	//Я покинул их.
+	AI_Output(self,other,"DIA_DJG_715_Ferros_Friends_01_02");	//Они думали, что им дозволено брать все, что им угодно, даже если это не принадлежит им. Я не хочу принимать в этом участия.
+};
+
+
+instance DIA_DJG_715_Ferros_War(C_Info)
+{
+	npc = DJG_715_Ferros;
+	nr = 6;
+	condition = DIA_DJG_715_Ferros_War_Condition;
+	information = DIA_DJG_715_Ferros_War_Info;
+	description = "Что еще ты знаешь о войне?";
+};
+
+
+func int DIA_DJG_715_Ferros_War_Condition()
+{
+	if(Npc_KnowsInfo(other,DIA_DJG_715_Ferros_Hello))
+	{
+		return TRUE;
+	};
+};
+
+func void DIA_DJG_715_Ferros_War_Info()
+{
+	AI_Output(other,self,"DIA_DJG_715_Ferros_War_15_00");	//Что еще ты знаешь о войне?
+	if(other.guild == GIL_PAL)
+	{
+		AI_Output(self,other,"DIA_DJG_715_Ferros_War_01_01");	//Ты ведь давно не видел своего короля, а?
+	};
+	AI_Output(self,other,"DIA_DJG_715_Ferros_War_01_02");	//Орки окружили столицу. Но пала она уже или нет, я не знаю.
+	AI_Output(self,other,"DIA_DJG_715_Ferros_War_01_03");	//Последнее, что я слышал - что король мертв. Но я в это не верю.
+};
+
+
+instance DIA_DJG_715_Ferros_OldCamp(C_Info)
+{
+	npc = DJG_715_Ferros;
+	nr = 7;
+	condition = DIA_DJG_715_Ferros_OldCamp_Condition;
+	information = DIA_DJG_715_Ferros_OldCamp_Info;
+	description = "А что ты делаешь здесь, в замке?";
+};
+
+
+func int DIA_DJG_715_Ferros_OldCamp_Condition()
+{
+	return TRUE;
+};
+
+func void DIA_DJG_715_Ferros_OldCamp_Info()
+{
+	AI_Output(other,self,"DIA_DJG_715_Ferros_OldCamp_15_00");	//А что ты делаешь здесь, в замке?
+	AI_Output(self,other,"DIA_DJG_715_Ferros_OldCamp_01_01");	//Я услышал о драконах и пришел помочь сражаться с ними.
+	AI_Output(self,other,"DIA_DJG_715_Ferros_OldCamp_01_02");	//К несчастью, я потерял свой меч, когда пробирался мимо орков. И вот я застрял здесь.
+	AI_Output(self,other,"DIA_DJG_715_Ferros_OldCamp_01_03");	//Без меча я не могу выйти отсюда, а те мечи, что продают здесь - бесполезный хлам.
+	Info_ClearChoices(DIA_DJG_715_Ferros_OldCamp);
+	Info_AddChoice(DIA_DJG_715_Ferros_OldCamp,"Я желаю тебе удачи в твоих поисках.",DIA_DJG_715_Ferros_OldCamp_No);
+	Info_AddChoice(DIA_DJG_715_Ferros_OldCamp,"Что ты дашь мне, если я найду твой меч?",DIA_DJG_715_Ferros_OldCamp_Price);
+	Info_AddChoice(DIA_DJG_715_Ferros_OldCamp,"Я найду твой меч.",DIA_DJG_715_Ferros_OldCamp_Yes);
+	MIS_FerrosSword = LOG_RUNNING;
+};
+
+func void DIA_DJG_715_Ferros_OldCamp_No()
+{
+	AI_Output(other,self,"DIA_DJG_715_Ferros_OldCamp_No_15_00");	//Я желаю тебе удачи в твоих поисках.
+	AI_Output(self,other,"DIA_DJG_715_Ferros_OldCamp_No_01_01");	//Я все задаю себе вопрос - а зачем я вообще пришел сюда?
+	Info_ClearChoices(DIA_DJG_715_Ferros_OldCamp);
+};
+
+func void DIA_DJG_715_Ferros_OldCamp_Price()
+{
+	AI_Output(other,self,"DIA_DJG_715_Ferros_OldCamp_Price_15_00");	//Что ты дашь мне, если я найду твой меч?
+	AI_Output(self,other,"DIA_DJG_715_Ferros_OldCamp_Price_01_01");	//Боже, я ничего не могу дать. Я потратил все свои деньги на этот меч.
+};
+
+func void DIA_DJG_715_Ferros_OldCamp_Yes()
+{
+	AI_Output(other,self,"DIA_DJG_715_Ferros_OldCamp_Yes_15_00");	//Я найду твой меч.
+	AI_Output(self,other,"DIA_DJG_715_Ferros_OldCamp_Yes_01_01");	//Это было бы великолепно. Тебе стоит поискать у большого утеса на юге.
+	AI_Output(self,other,"DIA_DJG_715_Ferros_OldCamp_Yes_01_02");	//Я, вероятно, потерял его там, около палаток орков.
+	Log_CreateTopic(TOPIC_FerrosSword,LOG_MISSION);
+	Log_SetTopicStatus(TOPIC_FerrosSword,LOG_RUNNING);
+	B_LogEntry(TOPIC_FerrosSword,"Похоже, Феррос потерял свой меч на высоком утесе на юге, там, где находятся палатки орков. Как безрассудно.");
+	Info_ClearChoices(DIA_DJG_715_Ferros_OldCamp);
+};
+
+
+instance DIA_DJG_715_Ferros_FerrosAnySword(C_Info)
+{
+	npc = DJG_715_Ferros;
+	nr = 6;
+	condition = DIA_DJG_715_Ferros_FerrosAnySword_Condition;
+	information = DIA_DJG_715_Ferros_FerrosAnySword_Info;
+	permanent = TRUE;
+	description = "Возможно, у меня есть для тебя другой меч.";
+};
+
+
+func int DIA_DJG_715_Ferros_FerrosAnySword_Condition()
+{
+	if(MIS_FerrosSword == LOG_RUNNING)
+	{
+		if(Npc_HasItems(other,ItMw_1H_Special_01))
+		{
+			return TRUE;
+		};
+		if(Npc_HasItems(other,ItMw_1H_Special_02))
+		{
+			return TRUE;
+		};
+	};
+};
+
+func void DIA_DJG_715_Ferros_FerrosAnySword_Info()
+{
+	AI_Output(other,self,"DIA_DJG_715_Ferros_FerrosAnySword_Silverblade_15_00");	//Возможно, у меня есть для тебя другой меч.
+	Info_ClearChoices(DIA_DJG_715_Ferros_FerrosAnySword);
+	Info_AddChoice(DIA_DJG_715_Ferros_FerrosAnySword,Dialog_Back,DIA_DJG_715_Ferros_FerrosAnySword_Back);
+	if(Npc_HasItems(other,ItMw_1H_Special_01))
+	{
+		Info_AddChoice(DIA_DJG_715_Ferros_FerrosAnySword,"(отдать 'Длинный рудный меч')",DIA_DJG_715_Ferros_FerrosAnySword_Silverblade);
+	};
+	if(Npc_HasItems(other,ItMw_1H_Special_02))
+	{
+		Info_AddChoice(DIA_DJG_715_Ferros_FerrosAnySword,"(отдать 'Полуторный рудный меч')",DIA_DJG_715_Ferros_FerrosAnySword_Oreblade);
+	};
+};
+
+func void DIA_DJG_715_Ferros_FerrosAnySword_Back()
+{
+	Info_ClearChoices(DIA_DJG_715_Ferros_FerrosAnySword);
+};
+
+func void B_Ferros_FerrosAnySword_Give()
+{
+	AI_Output(self,other,"DIA_DJG_715_Ferros_FerrosAnySword_Give_01_00");	//Это хороший клинок. Превосходной работы.
+	AI_Output(self,other,"DIA_DJG_715_Ferros_FerrosAnySword_Give_01_01");	//Ты уверен, что хочешь отдать его мне просто так?
+};
+
+func void DIA_DJG_715_Ferros_FerrosAnySword_Silverblade()
+{
+	B_Ferros_FerrosAnySword_Give();
+	Info_ClearChoices(DIA_DJG_715_Ferros_FerrosAnySword);
+	Info_AddChoice(DIA_DJG_715_Ferros_FerrosAnySword,"Нет, он нужен мне самому.",DIA_DJG_715_Ferros_FerrosAnySword_No);
+	Info_AddChoice(DIA_DJG_715_Ferros_FerrosAnySword,"Да, забирай.",DIA_DJG_715_Ferros_FerrosAnySword_Silverblade_Yes);
+};
+
+func void DIA_DJG_715_Ferros_FerrosAnySword_Oreblade()
+{
+	B_Ferros_FerrosAnySword_Give();
+	Info_ClearChoices(DIA_DJG_715_Ferros_FerrosAnySword);
+	Info_AddChoice(DIA_DJG_715_Ferros_FerrosAnySword,"Нет, он нужен мне самому.",DIA_DJG_715_Ferros_FerrosAnySword_No);
+	Info_AddChoice(DIA_DJG_715_Ferros_FerrosAnySword,"Да, забирай.",DIA_DJG_715_Ferros_FerrosAnySword_Oreblade_Yes);
+};
+
+func void DIA_DJG_715_Ferros_FerrosAnySword_No()
+{
+	AI_Output(other,self,"DIA_DJG_715_Ferros_FerrosAnySword_Blade_No_15_00");	//Нет, он нужен мне самому.
+	AI_Output(self,other,"DIA_DJG_715_Ferros_FerrosAnySword_Blade_No_01_01");	//Понимаю.
+	Info_ClearChoices(DIA_DJG_715_Ferros_FerrosAnySword);
+};
+
+func void B_Ferros_FerrosAnySword_Yes1()
+{
+	AI_Output(other,self,"DIA_DJG_715_Ferros_FerrosAnySword_Blade_Yes_15_00");	//Да, забирай.
+};
+
+func void B_Ferros_FerrosAnySword_Yes2()
+{
+	AI_Output(self,other,"DIA_DJG_715_Ferros_FerrosAnySword_Blade_Yes2_01_00");	//Спасибо. Я твой должник.
+	AI_Output(self,other,"DIA_DJG_715_Ferros_FerrosAnySword_Blade_Yes2_01_01");	//Взамен я покажу тебе парочку трюков, которые позволят тебе лучше использовать силу и ловкость в бою.
+	Log_CreateTopic(TOPIC_Teacher_OC,LOG_NOTE);
+	B_LogEntry(TOPIC_Teacher_OC,"Феррос может повысить мою силу и ловкость.");
+	MIS_FerrosSword = LOG_SUCCESS;
+	B_GivePlayerXP(XP_FerrosSword);
+};
+
+func void DIA_DJG_715_Ferros_FerrosAnySword_Silverblade_Yes()
+{
+	B_Ferros_FerrosAnySword_Yes1();
+	B_GiveWeapon(other,self,ItMw_1H_Special_01,1);
+	AI_WaitTillEnd(self,other);
+	B_InspectMeleeWeapon(self);
+	B_Ferros_FerrosAnySword_Yes2();
+	Info_ClearChoices(DIA_DJG_715_Ferros_FerrosAnySword);
+};
+
+func void DIA_DJG_715_Ferros_FerrosAnySword_Oreblade_Yes()
+{
+	B_Ferros_FerrosAnySword_Yes1();
+	B_GiveWeapon(other,self,ItMw_1H_Special_02,1);
+	AI_WaitTillEnd(self,other);
+	B_InspectMeleeWeapon(self);
+	B_Ferros_FerrosAnySword_Yes2();
+	Info_ClearChoices(DIA_DJG_715_Ferros_FerrosAnySword);
+};
+
+
+instance DIA_DJG_715_Ferros_FerrosHisSword(C_Info)
+{
+	npc = DJG_715_Ferros;
+	nr = 6;
+	condition = DIA_DJG_715_Ferros_FerrosHisSword_Condition;
+	information = DIA_DJG_715_Ferros_FerrosHisSword_Info;
+	description = "Я нашел твой меч.";
+};
+
+
+func int DIA_DJG_715_Ferros_FerrosHisSword_Condition()
+{
+	if(MIS_FerrosSword == LOG_RUNNING)
+	{
+		if(Npc_HasItems(other,ItMw_1H_FerrosSword_MIS))
+		{
+			return TRUE;
+		};
+	};
+};
+
+func void DIA_DJG_715_Ferros_FerrosHisSword_Info()
+{
+	AI_Output(other,self,"DIA_DJG_715_Ferros_FerrosHisSword_15_00");	//Я нашел твой меч.
+	B_GiveWeapon(other,self,ItMw_1H_FerrosSword_MIS,1);
+	AI_WaitTillEnd(self,other);
+	B_InspectMeleeWeapon(self);
+	B_Ferros_FerrosAnySword_Yes2();
+};
+
+
+func void B_BuildLearnDialog_Ferros()
+{
+	Info_ClearChoices(DIA_Ferros_Teach);
+	Info_AddChoice(DIA_Ferros_Teach,Dialog_Back,DIA_Ferros_Teach_Back);
+	Info_AddChoice(DIA_Ferros_Teach,B_BuildLearnAttributeString(ATR_STRENGTH,1),DIA_Ferros_Teach_STR_1);
+	Info_AddChoice(DIA_Ferros_Teach,B_BuildLearnAttributeString(ATR_STRENGTH,5),DIA_Ferros_Teach_STR_5);
+	Info_AddChoice(DIA_Ferros_Teach,B_BuildLearnAttributeString(ATR_DEXTERITY,1),DIA_Ferros_Teach_DEX_1);
+	Info_AddChoice(DIA_Ferros_Teach,B_BuildLearnAttributeString(ATR_DEXTERITY,5),DIA_Ferros_Teach_DEX_5);
+};
+
+instance DIA_Ferros_Teach(C_Info)
+{
+	npc = DJG_715_Ferros;
+	nr = 1;
+	condition = DIA_Ferros_Teach_Condition;
+	information = DIA_Ferros_Teach_Info;
+	permanent = TRUE;
+	description = "Покажи мне, как можно улучшить свои способности.";
+};
+
+
+func int DIA_Ferros_Teach_Condition()
+{
+	if(MIS_FerrosSword == LOG_SUCCESS)
+	{
+		return TRUE;
+	};
+};
+
+func void DIA_Ferros_Teach_Info()
+{
+	AI_Output(other,self,"DIA_Ferros_Teach_15_00");	//Покажи мне, как можно улучшить свои способности.
+	if(MIS_OCGateOpen == TRUE)
+	{
+		AI_Output(self,other,"DIA_Ferros_Teach_01_01");	//После всех этих нападений орков я больше этим не занимаюсь. Я рад, что вообще остался жив, парень.
+	}
+	else
+	{
+		AI_Output(self,other,"DIA_Ferros_Teach_01_02");	//Хороший боец должен уметь напрямую передавать свои способности своему оружию.
+		B_BuildLearnDialog_Ferros();
+	};
+};
+
+func void DIA_Ferros_Teach_Back()
+{
+	Info_ClearChoices(DIA_Ferros_Teach);
+};
+
+func void DIA_Ferros_Teach_STR_1()
+{
+	if(B_TeachAttributePoints(self,other,ATR_STRENGTH,1,T_MED))
+	{
+		B_BuildLearnDialog_Ferros();
+	};
+};
+
+func void DIA_Ferros_Teach_STR_5()
+{
+	if(B_TeachAttributePoints(self,other,ATR_STRENGTH,5,T_MED))
+	{
+		B_BuildLearnDialog_Ferros();
+	};
+};
+
+func void DIA_Ferros_Teach_DEX_1()
+{
+	if(B_TeachAttributePoints(self,other,ATR_DEXTERITY,1,T_MED))
+	{
+		B_BuildLearnDialog_Ferros();
+	};
+};
+
+func void DIA_Ferros_Teach_DEX_5()
+{
+	if(B_TeachAttributePoints(self,other,ATR_DEXTERITY,5,T_MED))
+	{
+		B_BuildLearnDialog_Ferros();
+	};
+};
+
+instance DIA_Ferros_AllDragonsDead(C_Info)
+{
+	npc = DJG_715_Ferros;
+	nr = 5;
+	condition = DIA_Ferros_AllDragonsDead_Condition;
+	information = DIA_Ferros_AllDragonsDead_Info;
+	description = "Все драконы мертвы.";
+};
+
+
+func int DIA_Ferros_AllDragonsDead_Condition()
+{
+	if(MIS_AllDragonsDead == TRUE)
+	{
+		return TRUE;
+	};
+};
+
+func void DIA_Ferros_AllDragonsDead_Info()
+{
+	AI_Output(other,self,"DIA_Ferros_AllDragonsDead_15_00");	//Все драконы мертвы.
+	AI_Output(self,other,"DIA_Ferros_AllDragonsDead_01_01");	//Отлично! Если бы у нас было побольше людей вроде тебя, все, возможно, не зашло бы так далеко.
+};
+

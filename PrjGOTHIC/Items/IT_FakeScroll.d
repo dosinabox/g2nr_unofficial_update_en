@@ -1,0 +1,76 @@
+
+instance FakeScroll(C_Item)
+{
+	name = NAME_Letter;
+	mainflag = ITEM_KAT_DOCS;
+	flags = 0;
+	value = 0;
+	visual = "ItWr_Scroll_01.3ds";
+	material = MAT_LEATHER;
+	scemeName = "MAPSEALED";
+	description = name;
+	inv_rotz = 180;
+	inv_rotx = 90;
+	inv_roty = 180;
+};
+
+instance FakeHeroFace(C_Item)
+{
+	name = "Объявление о розыске";
+	mainflag = ITEM_KAT_DOCS;
+	flags = 0;
+	value = 0;
+	visual = "ItWr_Poster_MIS.3DS";
+	material = MAT_LEATHER;
+	scemeName = "MAPSEALED";
+	description = name;
+	inv_rotz = 180;
+	inv_rotx = 90;
+	inv_roty = 180;
+};
+
+instance FakeMap(C_Item)
+{
+	name = "Карта";
+	mainflag = ITEM_KAT_DOCS;
+	flags = 0;
+	value = 0;
+	visual = "ItWr_Map_NW_01.3DS";
+	material = MAT_LEATHER;
+	scemeName = "MAPSEALED";
+	description = name;
+	inv_rotz = 180;
+	inv_rotx = 90;
+	inv_roty = 180;
+};
+
+instance OpenBook1(C_Item)
+{
+	name = "Открытая книга 1";
+	mainflag = ITEM_KAT_DOCS;
+	flags = 0;
+	value = 0;
+	visual = "ItWr_Book_01_Open.3DS";
+	material = MAT_LEATHER;
+	scemeName = "MAPSEALED";
+	description = name;
+	inv_rotz = 180;
+	inv_rotx = 90;
+	inv_roty = 180;
+};
+
+instance OpenBook2(C_Item)
+{
+	name = "Открытая книга 2";
+	mainflag = ITEM_KAT_DOCS;
+	flags = 0;
+	value = 0;
+	visual = "ItWr_Book_02_Open.3DS";
+	material = MAT_LEATHER;
+	scemeName = "MAPSEALED";
+	description = name;
+	inv_rotz = 180;
+	inv_rotx = 90;
+	inv_roty = 180;
+};
+

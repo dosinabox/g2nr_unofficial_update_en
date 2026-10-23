@@ -1,0 +1,392 @@
+
+instance DIA_PAL_205_Torwache_EXIT(C_Info)
+{
+	npc = PAL_205_Torwache;
+	nr = 999;
+	condition = DIA_Common_EXIT_Condition;
+	information = DIA_Common_EXIT_Info;
+	permanent = TRUE;
+	description = Dialog_Ende;
+};
+
+
+func void B_PAL_205_Torwache_Crimes()
+{
+	if(B_GetGreatestPetzCrime(self) == CRIME_MURDER)
+	{
+		AI_Output(self,other,"DIA_PAL_205_Torwache_FirstWarn_12_01");	//Я нарушу свой самый священный долг, если пущу сюда убийцу.
+	};
+	if(B_GetGreatestPetzCrime(self) == CRIME_THEFT)
+	{
+		AI_Output(self,other,"DIA_PAL_205_Torwache_FirstWarn_12_02");	//Ты обвиняешься в воровстве. Пока не доказано обратное, ты не можешь войти сюда!
+	};
+	if(B_GetGreatestPetzCrime(self) == CRIME_ATTACK)
+	{
+		AI_Output(self,other,"DIA_PAL_205_Torwache_FirstWarn_12_03");	//Говорят, ты принимал участие в драке. Я не пропущу тебя.
+	};
+	AI_Output(self,other,"DIA_PAL_205_Torwache_FirstWarn_12_04");	//Иди к лорду Андрэ и урегулируй этот вопрос!
+};
+
+const string PAL_205_Checkpoint = "NW_CITY_CITYHALL_IN";
+
+instance DIA_PAL_205_Torwache_FirstWarn(C_Info)
+{
+	npc = PAL_205_Torwache;
+	nr = 1;
+	condition = DIA_PAL_205_Torwache_FirstWarn_Condition;
+	information = DIA_PAL_205_Torwache_FirstWarn_Info;
+	permanent = TRUE;
+	important = TRUE;
+};
+
+
+func int DIA_PAL_205_Torwache_FirstWarn_Condition()
+{
+	if(B_GetGreatestPetzCrime(self) < CRIME_ATTACK)
+	{
+		if(VisibleGuild(other) == GIL_MIL)
+		{
+			return FALSE;
+		};
+		if(VisibleGuild(other) == GIL_PAL)
+		{
+			return FALSE;
+		};
+	}
+	else if(Npc_GetDistToWP(other,PAL_205_Checkpoint) <= 550)
+	{
+		Npc_SetRefuseTalk(self,5);
+		return FALSE;
+	};
+	if((B_GetGreatestPetzCrime(self) >= CRIME_ATTACK) && (PAL_205_schonmalreingelassen == TRUE))
+	{
+		self.aivar[AIV_PASSGATE] = FALSE;
+	}
+	else if(PAL_205_schonmalreingelassen == TRUE)
+	{
+		self.aivar[AIV_PASSGATE] = TRUE;
+	};
+	if(C_NpcHasGuardStatus(self,PAL_205_Checkpoint,GP_NONE) && !Npc_RefuseTalk(self))
+	{
+		return TRUE;
+	};
+};
+
+func void DIA_PAL_205_Torwache_FirstWarn_Info()
+{
+	AI_Output(self,other,"DIA_PAL_205_Torwache_FirstWarn_12_00");	//СТОЙ!
+	if(B_GetGreatestPetzCrime(self) >= CRIME_ATTACK)
+	{
+		B_PAL_205_Torwache_Crimes();
+	}
+	else
+	{
+		AI_Output(self,other,"DIA_PAL_205_Torwache_FirstWarn_12_05");	//Только люди, состоящие на службе у короля, могут войти в ратушу.
+	};
+	other.aivar[AIV_LastDistToWP] = Npc_GetDistToWP(other,PAL_205_Checkpoint);
+	self.aivar[AIV_Guardpassage_Status] = GP_FirstWarnGiven;
+};
+
+
+instance DIA_PAL_205_Torwache_SecondWarn(C_Info)
+{
+	npc = PAL_205_Torwache;
+	nr = 2;
+	condition = DIA_PAL_205_Torwache_SecondWarn_Condition;
+	information = DIA_PAL_205_Torwache_SecondWarn_Info;
+	permanent = TRUE;
+	important = TRUE;
+};
+
+
+func int DIA_PAL_205_Torwache_SecondWarn_Condition()
+{
+	if(B_GetGreatestPetzCrime(self) < CRIME_ATTACK)
+	{
+		if(VisibleGuild(other) == GIL_MIL)
+		{
+			return FALSE;
+		};
+		if(VisibleGuild(other) == GIL_PAL)
+		{
+			return FALSE;
+		};
+	};
+	if(C_NpcHasGuardStatus(self,PAL_205_Checkpoint,GP_FirstWarnGiven))
+	{
+		return TRUE;
+	};
+};
+
+func void DIA_PAL_205_Torwache_SecondWarn_Info()
+{
+	AI_Output(self,other,"DIA_PAL_205_Torwache_SecondWarn_12_00");	//Если ты сделаешь еще шаг вперед, клянусь Инносом, я применю оружие!
+	other.aivar[AIV_LastDistToWP] = Npc_GetDistToWP(other,PAL_205_Checkpoint);
+	self.aivar[AIV_Guardpassage_Status] = GP_SecondWarnGiven;
+	AI_StopProcessInfos(self);
+};
+
+
+instance DIA_PAL_205_Torwache_Attack(C_Info)
+{
+	npc = PAL_205_Torwache;
+	nr = 3;
+	condition = DIA_PAL_205_Torwache_Attack_Condition;
+	information = DIA_PAL_205_Torwache_Attack_Info;
+	permanent = TRUE;
+	important = TRUE;
+};
+
+
+func int DIA_PAL_205_Torwache_Attack_Condition()
+{
+	if(B_GetGreatestPetzCrime(self) < CRIME_ATTACK)
+	{
+		if(VisibleGuild(other) == GIL_MIL)
+		{
+			return FALSE;
+		};
+		if(VisibleGuild(other) == GIL_PAL)
+		{
+			return FALSE;
+		};
+	};
+	if(C_NpcHasGuardStatus(self,PAL_205_Checkpoint,GP_SecondWarnGiven))
+	{
+		return TRUE;
+	};
+};
+
+func void DIA_PAL_205_Torwache_Attack_Info()
+{
+	other.aivar[AIV_LastDistToWP] = 0;
+	self.aivar[AIV_Guardpassage_Status] = GP_NONE;
+	AI_StopProcessInfos(self);
+	B_Attack(self,other,AR_GuardStopsIntruder,0);
+};
+
+
+instance DIA_PAL_205_Torwache_Hagen(C_Info)
+{
+	npc = PAL_205_Torwache;
+	nr = 2;
+	condition = DIA_PAL_205_Torwache_Hagen_Condition;
+	information = DIA_PAL_205_Torwache_Hagen_Info;
+	permanent = TRUE;
+	description = "Мне нужно поговорить с лордом Хагеном!";
+};
+
+
+func int DIA_PAL_205_Torwache_Hagen_Condition()
+{
+	if(PAL_205_schonmalreingelassen == FALSE)
+	{
+		if(other.guild == GIL_NONE)
+		{
+			return TRUE;
+		};
+		if(other.guild == GIL_NOV)
+		{
+			return TRUE;
+		};
+	};
+};
+
+func void DIA_PAL_205_Torwache_Hagen_Info()
+{
+	AI_Output(other,self,"DIA_PAL_205_Torwache_Hagen_15_00");	//Мне нужно поговорить с лордом Хагеном!
+	AI_Output(self,other,"DIA_PAL_205_Torwache_Hagen_12_01");	//Да ты знаешь, как часто я слышу это? Я не пущу тебя. А если ты все же попытаешься войти, мне придется убить тебя.
+	AI_StopProcessInfos(self);
+};
+
+
+func void B_CityHallPass()
+{
+	self.aivar[AIV_PASSGATE] = TRUE;
+	PAL_205_schonmalreingelassen = TRUE;
+	STORYPOINT[SP_C1_P3] = TRUE;
+	CurrentStoryPoint = SP_C1_P3;
+	B_PlayerEnteredCity();
+};
+
+instance DIA_PAL_205_Torwache_PassAsArmoredMIL(C_Info)
+{
+	npc = PAL_205_Torwache;
+	nr = 3;
+	condition = DIA_PAL_205_Torwache_PassAsArmoredMIL_Condition;
+	information = DIA_PAL_205_Torwache_PassAsArmoredMIL_Info;
+	important = TRUE;
+};
+
+
+func int DIA_PAL_205_Torwache_PassAsArmoredMIL_Condition()
+{
+	if(PAL_205_schonmalreingelassen == FALSE)
+	{
+		if((VisibleGuild(other) == GIL_MIL) && (B_GetGreatestPetzCrime(self) < CRIME_ATTACK))
+		{
+			return TRUE;
+		};
+	};
+};
+
+func void DIA_PAL_205_Torwache_PassAsArmoredMIL_Info()
+{
+	AI_Output(self,other,"DIA_PAL_205_Torwache_PassAsMIL_12_01");	//Хорошо, ты можешь войти.
+	B_CityHallPass();
+	AI_StopProcessInfos(self);
+};
+
+
+instance DIA_PAL_205_Torwache_PassAsMIL(C_Info)
+{
+	npc = PAL_205_Torwache;
+	nr = 3;
+	condition = DIA_PAL_205_Torwache_PassAsMIL_Condition;
+	information = DIA_PAL_205_Torwache_PassAsMIL_Info;
+	permanent = TRUE;
+	description = "Я состою в ополчении.";
+};
+
+
+func int DIA_PAL_205_Torwache_PassAsMIL_Condition()
+{
+	if((other.guild == GIL_MIL) && (PAL_205_schonmalreingelassen == FALSE))
+	{
+		return TRUE;
+	};
+};
+
+func void DIA_PAL_205_Torwache_PassAsMIL_Info()
+{
+	AI_Output(other,self,"DIA_PAL_205_Torwache_PassAsMIL_15_00");	//Я состою в ополчении.
+	if(B_GetGreatestPetzCrime(self) >= CRIME_ATTACK)
+	{
+		B_PAL_205_Torwache_Crimes();
+	}
+	else
+	{
+		AI_Output(self,other,"DIA_PAL_205_Torwache_PassAsMIL_12_01");	//Хорошо, ты можешь войти.
+		B_CityHallPass();
+	};
+	AI_StopProcessInfos(self);
+};
+
+
+instance DIA_PAL_205_Torwache_PassAsMage(C_Info)
+{
+	npc = PAL_205_Torwache;
+	nr = 3;
+	condition = DIA_PAL_205_Torwache_PassAsMage_Condition;
+	information = DIA_PAL_205_Torwache_PassAsMage_Info;
+	permanent = TRUE;
+	description = "Я маг Огня.";
+};
+
+
+func int DIA_PAL_205_Torwache_PassAsMage_Condition()
+{
+	if((other.guild == GIL_KDF) && (PAL_205_schonmalreingelassen == FALSE))
+	{
+		return TRUE;
+	};
+};
+
+func void DIA_PAL_205_Torwache_PassAsMage_Info()
+{
+	DIA_Common_IAmFireMage();
+	if(B_GetGreatestPetzCrime(self) >= CRIME_ATTACK)
+	{
+		B_PAL_205_Torwache_Crimes();
+	}
+	else
+	{
+		AI_Output(self,other,"DIA_PAL_205_Torwache_PassAsMage_12_01");	//Да, конечно. Прошу простить меня, о, Избранный, я просто выполняю свой долг.
+		B_CityHallPass();
+	};
+	AI_StopProcessInfos(self);
+};
+
+
+instance DIA_PAL_205_Torwache_PassAsSLD(C_Info)
+{
+	npc = PAL_205_Torwache;
+	nr = 3;
+	condition = DIA_PAL_205_Torwache_PassAsSLD_Condition;
+	information = DIA_PAL_205_Torwache_PassAsSLD_Info;
+	permanent = TRUE;
+	description = "Дай мне пройти, я несу послание от наемников.";
+};
+
+
+func int DIA_PAL_205_Torwache_PassAsSLD_Condition()
+{
+	if(PAL_205_schonmalreingelassen == FALSE)
+	{
+		if(Npc_HasItems(other,ItWr_Passage_MIS))
+		{
+			return TRUE;
+		};
+	};
+};
+
+func void DIA_PAL_205_Torwache_PassAsSLD_Info()
+{
+	AI_Output(other,self,"DIA_PAL_205_Torwache_PassAsSLD_15_00");	//Дай мне пройти, я несу послание от наемников.
+	if(B_GetGreatestPetzCrime(self) >= CRIME_ATTACK)
+	{
+		B_PAL_205_Torwache_Crimes();
+	}
+	else
+	{
+		AI_Output(self,other,"DIA_PAL_205_Torwache_PassAsSLD_12_01");	//Хорошо, но предупреждаю тебя. Если возникнут какие-нибудь проблемы, то ты не успеешь даже пожалеть об этом.
+		B_CityHallPass();
+	};
+	AI_StopProcessInfos(self);
+};
+
+
+instance DIA_PAL_205_Torwache_PERM(C_Info)
+{
+	npc = PAL_205_Torwache;
+	nr = 2;
+	condition = DIA_PAL_205_Torwache_PERM_Condition;
+	information = DIA_PAL_205_Torwache_PERM_Info;
+	permanent = TRUE;
+	description = "Как идет служба?";
+};
+
+
+func int DIA_PAL_205_Torwache_PERM_Condition()
+{
+	if(PAL_205_schonmalreingelassen == TRUE)
+	{
+		if(B_GetGreatestPetzCrime(self) < CRIME_ATTACK)
+		{
+			return TRUE;
+		};
+	};
+};
+
+func void DIA_PAL_205_Torwache_PERM_Info()
+{
+	AI_Output(other,self,"DIA_PAL_205_Torwache_PERM_15_00");	//Как идет служба?
+	if((other.guild == GIL_PAL) || (other.guild == GIL_MIL))
+	{
+		AI_Output(self,other,"DIA_PAL_205_Torwache_PERM_12_01");	//Мы все держим под контролем.
+	}
+	else if(other.guild == GIL_KDF)
+	{
+		AI_Output(self,other,"DIA_PAL_205_Torwache_PERM_12_02");	//Я полностью доволен службой, о, Избранный.
+	}
+	else if((other.guild == GIL_SLD) || (other.guild == GIL_DJG))
+	{
+		AI_Output(self,other,"DIA_PAL_205_Torwache_PERM_12_03");	//Проходи и заткнись.
+	}
+	else
+	{
+		AI_Output(self,other,"DIA_PAL_205_Torwache_PERM_12_04");	//Что тебе нужно?
+	};
+	AI_StopProcessInfos(self);
+};
+

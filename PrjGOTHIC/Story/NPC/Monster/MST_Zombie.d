@@ -1,0 +1,279 @@
+
+prototype Mst_Default_Zombie(C_Npc)
+{
+	name[0] = "Зомби";
+	guild = GIL_ZOMBIE;
+	aivar[AIV_MM_REAL_ID] = ID_ZOMBIE;
+	level = 20;
+	attribute[ATR_STRENGTH] = 100;
+	attribute[ATR_DEXTERITY] = 100;
+	attribute[ATR_HITPOINTS_MAX] = 400;
+	attribute[ATR_HITPOINTS] = 400;
+	attribute[ATR_MANA_MAX] = 100;
+	attribute[ATR_MANA] = 100;
+	protection[PROT_BLUNT] = 50;
+	protection[PROT_EDGE] = 50;
+	protection[PROT_POINT] = 50;
+	protection[PROT_FIRE] = 50;
+	protection[PROT_FLY] = 50;
+	protection[PROT_MAGIC] = 0;
+	damagetype = DAM_EDGE;
+	fight_tactic = FAI_ZOMBIE;
+	senses = SENSE_HEAR | SENSE_SEE | SENSE_SMELL;
+	senses_range = PERC_DIST_MONSTER_ACTIVE_MAX;
+	aivar[AIV_MM_FollowTime] = FOLLOWTIME_MEDIUM;
+	aivar[AIV_MM_FollowInWater] = FALSE;
+	start_aistate = ZS_MM_AllScheduler;
+	aivar[AIV_MM_RestStart] = OnlyRoutine;
+};
+
+func void B_SetVisuals_Zombie01()
+{
+	Mdl_SetVisual(self,"Zombie.mds");
+	Mdl_SetVisualBody(self,"Zom_Body",0,0,"Zom_Head",0,3,NO_ARMOR);
+};
+
+func void B_SetVisuals_Zombie02()
+{
+	Mdl_SetVisual(self,"Zombie.mds");
+	Mdl_SetVisualBody(self,"Zom_Body",0,0,"Zom_Head",1,3,NO_ARMOR);
+};
+
+func void B_SetVisuals_Zombie03()
+{
+	Mdl_SetVisual(self,"Zombie.mds");
+	Mdl_SetVisualBody(self,"Zom_Body",0,1,"Zom_Head",0,3,NO_ARMOR);
+};
+
+func void B_SetVisuals_Zombie04()
+{
+	Mdl_SetVisual(self,"Zombie.mds");
+	Mdl_SetVisualBody(self,"Zom_Body",0,1,"Zom_Head",1,3,NO_ARMOR);
+};
+
+instance Zombie01(Mst_Default_Zombie)
+{
+	B_SetVisuals_Zombie01();
+	Npc_SetToFistMode(self);
+};
+
+instance Zombie02(Mst_Default_Zombie)
+{
+	B_SetVisuals_Zombie02();
+	Npc_SetToFistMode(self);
+};
+
+instance Zombie03(Mst_Default_Zombie)
+{
+	B_SetVisuals_Zombie03();
+	Npc_SetToFistMode(self);
+};
+
+instance Zombie04(Mst_Default_Zombie)
+{
+	B_SetVisuals_Zombie04();
+	Npc_SetToFistMode(self);
+};
+
+/*instance STT_Zombie(Mst_Default_Zombie)
+{
+	protection[PROT_FIRE] = 0;
+	Mdl_SetVisual(self,"Zombie.mds");
+	Mdl_SetVisualBody(self,"Zom_Body",0,0,"Zom_Head",1,DEFAULT,ITAR_Bloodwyn_Addon);
+	Npc_SetToFistMode(self);
+};*/
+
+instance Zombie_Addon_Knecht(Mst_Default_Zombie)
+{
+	name[0] = "Приспешник Ворона";
+	protection[PROT_FIRE] = 0;
+	Mdl_SetVisual(self,"Zombie.mds");
+	Mdl_SetVisualBody(self,"Zom_Body",0,0,"Zom_Head",0,3,ITAR_Thorus_Addon);
+	Npc_SetToFistMode(self);
+};
+
+/*instance Zombie_Addon_Bloodwyn(Mst_Default_Zombie)
+{
+	name[0] = "Пробудившийся Бладвин";
+	level = 25;
+	attribute[ATR_HITPOINTS_MAX] = 1600;
+	attribute[ATR_HITPOINTS] = 1600;
+	protection[PROT_FIRE] = 0;
+	Mdl_SetVisual(self,"Zombie.mds");
+	Mdl_SetVisualBody(self,"Zom_Body",0,0,"Zom_Head",0,3,ITAR_Thorus_Addon);
+	Npc_SetToFistMode(self);
+};
+
+instance Zombie_Addon_Bloodwyn_Headless(Mst_Default_Zombie)
+{
+	name[0] = "Пробудившийся Бладвин";
+	level = 25;
+	attribute[ATR_HITPOINTS_MAX] = 1600;
+	attribute[ATR_HITPOINTS] = 1600;
+	protection[PROT_FIRE] = 0;
+	Mdl_SetVisual(self,"Zombie.mds");
+	Mdl_SetVisualBody(self,"Zom_Body",0,0,"Hum_Headless",0,DEFAULT,ITAR_Thorus_Addon);
+	Npc_SetToFistMode(self);
+};*/
+
+func void B_SetVisuals_Pal_Zombie01()
+{
+	Mdl_SetVisual(self,"Zombie.mds");
+	Mdl_SetVisualBody(self,"Zom_Body",0,0,"Zom_Head",0,3,ITAR_PAL_Skel);
+};
+
+func void B_SetVisuals_Pal_Zombie02()
+{
+	Mdl_SetVisual(self,"Zombie.mds");
+	Mdl_SetVisualBody(self,"Zom_Body",0,0,"Zom_Head",1,3,ITAR_PAL_Skel);
+};
+
+func void B_SetVisuals_Pal_Zombie03()
+{
+	Mdl_SetVisual(self,"Zombie.mds");
+	Mdl_SetVisualBody(self,"Zom_Body",0,1,"Zom_Head",0,3,ITAR_PAL_Skel);
+};
+
+func void B_SetVisuals_Pal_Zombie04()
+{
+	Mdl_SetVisual(self,"Zombie.mds");
+	Mdl_SetVisualBody(self,"Zom_Body",0,1,"Zom_Head",1,3,ITAR_PAL_Skel);
+};
+
+
+instance Pal_Zombie01(Mst_Default_Zombie)
+{
+	protection[PROT_FIRE] = 0;
+	flags = NPC_FLAG_IMMORTAL;
+	B_SetVisuals_Pal_Zombie01();
+	Npc_SetToFistMode(self);
+	start_aistate = ZS_ZombieDown;
+	aivar[AIV_MM_RestStart] = OnlyRoutine;
+};
+
+instance Pal_Zombie02(Mst_Default_Zombie)
+{
+	protection[PROT_FIRE] = 0;
+	flags = NPC_FLAG_IMMORTAL;
+	B_SetVisuals_Pal_Zombie02();
+	Npc_SetToFistMode(self);
+	start_aistate = ZS_ZombieDown;
+	aivar[AIV_MM_RestStart] = OnlyRoutine;
+};
+
+instance Pal_Zombie03(Mst_Default_Zombie)
+{
+	protection[PROT_FIRE] = 0;
+	flags = NPC_FLAG_IMMORTAL;
+	B_SetVisuals_Pal_Zombie03();
+	Npc_SetToFistMode(self);
+	start_aistate = ZS_ZombieDown;
+	aivar[AIV_MM_RestStart] = OnlyRoutine;
+};
+
+instance Pal_Zombie04(Mst_Default_Zombie)
+{
+	protection[PROT_FIRE] = 0;
+	flags = NPC_FLAG_IMMORTAL;
+	B_SetVisuals_Pal_Zombie04();
+	Npc_SetToFistMode(self);
+	start_aistate = ZS_ZombieDown;
+	aivar[AIV_MM_RestStart] = OnlyRoutine;
+};
+
+instance Pal_Zombie05(Mst_Default_Zombie)
+{
+	protection[PROT_FIRE] = 0;
+	B_SetVisuals_Pal_Zombie01();
+	Npc_SetToFistMode(self);
+};
+
+instance Pal_Zombie06(Mst_Default_Zombie)
+{
+	protection[PROT_FIRE] = 0;
+	B_SetVisuals_Pal_Zombie02();
+	Npc_SetToFistMode(self);
+};
+
+func void B_SetVisuals_Maya_Zombie01()
+{
+	Mdl_SetVisual(self,"Zombie.mds");
+	Mdl_SetVisualBody(self,"Zom_Body",0,0,"Zom_Head",0,3,ITAR_MayaZombie_Addon);
+};
+
+func void B_SetVisuals_Maya_Zombie02()
+{
+	Mdl_SetVisual(self,"Zombie.mds");
+	Mdl_SetVisualBody(self,"Zom_Body",0,0,"Zom_Head",1,3,ITAR_MayaZombie_Addon);
+};
+
+func void B_SetVisuals_Maya_Zombie03()
+{
+	Mdl_SetVisual(self,"Zombie.mds");
+	Mdl_SetVisualBody(self,"Zom_Body",0,1,"Zom_Head",0,3,ITAR_MayaZombie_Addon);
+};
+
+func void B_SetVisuals_Maya_Zombie04()
+{
+	Mdl_SetVisual(self,"Zombie.mds");
+	Mdl_SetVisualBody(self,"Zom_Body",0,1,"Zom_Head",1,3,ITAR_MayaZombie_Addon);
+};
+
+
+instance MayaZombie01(Mst_Default_Zombie)
+{
+	protection[PROT_FIRE] = 0;
+	flags = NPC_FLAG_IMMORTAL;
+	B_SetVisuals_Maya_Zombie01();
+	Npc_SetToFistMode(self);
+	start_aistate = ZS_ZombieDown;
+	aivar[AIV_MM_RestStart] = OnlyRoutine;
+};
+
+instance MayaZombie02(Mst_Default_Zombie)
+{
+	protection[PROT_FIRE] = 0;
+	B_SetVisuals_Maya_Zombie02();
+	Npc_SetToFistMode(self);
+};
+
+instance MayaZombie03(Mst_Default_Zombie)
+{
+	protection[PROT_FIRE] = 0;
+	flags = NPC_FLAG_IMMORTAL;
+	B_SetVisuals_Maya_Zombie03();
+	Npc_SetToFistMode(self);
+	start_aistate = ZS_ZombieDown;
+	aivar[AIV_MM_RestStart] = OnlyRoutine;
+};
+
+instance MayaZombie04(Mst_Default_Zombie)
+{
+	protection[PROT_FIRE] = 0;
+	B_SetVisuals_Maya_Zombie04();
+	Npc_SetToFistMode(self);
+};
+
+instance MayaZombie04_Totenw(Mst_Default_Zombie)
+{
+	protection[PROT_FIRE] = 0;
+	B_SetVisuals_Maya_Zombie04();
+	Npc_SetToFistMode(self);
+};
+
+instance Summoned_Zombie(Mst_Default_Zombie)
+{
+	name[0] = NAME_Addon_Summoned_Zombie;
+	guild = GIL_SUMMONED_ZOMBIE;
+	aivar[AIV_MM_REAL_ID] = ID_SUMMONED_ZOMBIE;
+	level = 0;
+	attribute[ATR_STRENGTH] = 200;
+	attribute[ATR_DEXTERITY] = 200;
+	protection[PROT_FIRE] = 0;
+	aivar[AIV_PARTYMEMBER] = TRUE;
+	B_SetAttitude(self,ATT_FRIENDLY);
+	start_aistate = ZS_MM_Rtn_Summoned;
+	B_SetVisuals_Maya_Zombie04();
+	Npc_SetToFistMode(self);
+};
+
