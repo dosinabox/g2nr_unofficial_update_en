@@ -85,7 +85,7 @@ func int DIA_BDT_1024_MalethsBandit_AMBUSH_Condition()
 
 func void DIA_BDT_1024_MalethsBandit_AMBUSH_Info()
 {
-	AI_Output(self,other,"DIA_Canthar_Hallo_09_00");	//Who do we have here then?
+	AI_Output(self,other,"DIA_Canthar_Hallo_09_00");	//Who do we have here?
 	B_ReadFakeItem(self,other,FakeHeroFace,1);
 	B_Say(self,other,"$IGETYOUSTILL");
 	AI_Output(other,self,"DIA_Attila_Willkommen_15_01");	//Who are you, and what do you want from me?

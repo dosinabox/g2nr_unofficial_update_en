@@ -183,7 +183,7 @@ func void DIA_Rengaru_GOTYOU_WhoAreYou()
 	AI_Output(self,other,"DIA_Rengaru_GOTYOU_WhoAreYou_07_02");	//What else can I do? I can't find a job in town ...
 	if(RengaruGold == 0)
 	{
-		AI_Output(self,other,"DIA_Rengaru_GOTYOU_Anteil_alles_07_03");	//But why am I telling you that? You've robbed me already!
+		AI_Output(self,other,"DIA_Rengaru_GOTYOU_Anteil_alles_07_03");	//I would give you the gold, but I don't have it any more.
 	};
 	AI_Output(other,self,"DIA_Rengaru_GOTYOU_WhoAreYou_15_03");	//...all right, I see. Spare me your whining.
 };
