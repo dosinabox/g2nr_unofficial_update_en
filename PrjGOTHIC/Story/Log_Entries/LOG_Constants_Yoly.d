@@ -127,7 +127,7 @@ var int TOPIC_END_MinenAnteile;
 
 const string TOPIC_RichterLakai = "The Judge's Lackey";
 const string TOPIC_KillTrollBlack = "Black Hide";
-const string TOPIC_Torlof_DMT = "Боязнь Торлофа людей в черном";
+const string TOPIC_Torlof_DMT = "Torlof's Fear of the Dark Man";
 const string TOPIC_KillHoshPak = "Hosh-Pak";
 const string TOPIC_Urshak = "Ur-Shak";
 const string TOPIC_DRACHENJAGD = "The Dragon Hunt";
@@ -169,7 +169,7 @@ var int TOPIC_END_KerolothsGeldbeutel;
 
 const string TOPIC_BuchHallenVonIrdorath = "The Master of Dragons";
 const string TOPIC_RosisFlucht = "Rosi's Flight";
-const string TOPIC_BringRosiBackToSekob = "Пропавшая жена Секоба";
+const string TOPIC_BringRosiBackToSekob = "Sekob Misses his Wife";
 const string TOPIC_HealRandolph = "Deprivation";
 const string TOPIC_GeroldGiveFood = "Hunger";
 const string TOPIC_HallenVonIrdorath = "The Halls of Irdorath";

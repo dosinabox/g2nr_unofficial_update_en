@@ -13,13 +13,13 @@ const string TOPIC_Addon_KillJuan = "The murderer of Angus and Hank";
 const string TOPIC_Addon_ClearCanyon = "Razor hunt";
 const string TOPIC_Addon_ScoutBandits = "Spying on the bandits";
 const string TOPIC_Addon_MalcomsStunt = "Malcom";
-const string TOPIC_Addon_PIR_Trader = "Торговля с пиратами";
-const string TOPIC_Addon_PIR_Teacher = "Обучение у пиратов";
+const string TOPIC_Addon_PIR_Trader = "Trading with the pirates";
+const string TOPIC_Addon_PIR_Teacher = "Learning from the pirates";
 
 const string TOPIC_RescueBennet = "Bennet is in jail";
-const string TOPIC_Ship = "Мне нужен корабль";
-const string TOPIC_Crew = "Невозможно плыть без команды";
-const string TOPIC_Captain = "Кто будет моим капитаном?";
+const string TOPIC_Ship = "I need a ship";
+const string TOPIC_Crew = "No traveling without a crew";
+const string TOPIC_Captain = "Who will be my captain?";
 
 const string Log_Text_Addon_ScoutBandits = "The bandits have a gold mine. So that's why they are here.";
 const string Log_Text_Addon_HenryTeach = "Henry can show me how to fight with two-handed weapons and crossbows.";

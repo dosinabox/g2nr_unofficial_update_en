@@ -19,6 +19,6 @@ const string TOPIC_TalentMagicCircle = "The Circles of Magic";
 const string TOPIC_WispDetector = "The searching will-o'-the-wisp";
 const string TOPIC_Language = "The language of the builders";
 
-const string TOPIC_Bonus = "Особое";
-const string TOPIC_Diebesgilde = "Гильдия воров";
-const string TOPIC_PickPocket = "Карманная кража";
+const string TOPIC_Bonus = "Specials";
+const string TOPIC_Diebesgilde = "Thieves' Guild";
+const string TOPIC_PickPocket = "Pickpocket";
