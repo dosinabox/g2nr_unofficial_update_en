@@ -274,24 +274,24 @@ func int DIA_Dar_PilzTabak_Condition()
 
 func void DIA_Dar_PilzTabak_Info()
 {
-	AI_Output(other,self,"DIA_Dar_PilzTabak_15_00");	//Ты когда-нибудь пробовал грибной табак?
-	AI_Output(self,other,"DIA_Dar_PilzTabak_03_01");	//Звучит интересно. Дай его сюда.
+	AI_Output(other,self,"DIA_Dar_PilzTabak_15_00");	//Have you ever tried shroom tobacco?
+	AI_Output(self,other,"DIA_Dar_PilzTabak_03_01");	//Sounds interesting. Give it here.
 	B_GiveInvItems(other,self,ItMi_PilzTabak,1);
 	Npc_RemoveInvItem(self,ItMi_PilzTabak);
-	AI_Output(self,other,"DIA_Dar_PilzTabak_03_02");	//Так, попробуем...
+	AI_Output(self,other,"DIA_Dar_PilzTabak_03_02");	//All right, here we go...
 	CreateInvItem(self,ItMi_Joint);
 	B_UseItem(self,ItMi_Joint);
-	AI_Output(self,other,"DIA_Dar_PilzTabak_03_03");	//Ты когда-нибудь курил его сам?
-	AI_Output(other,self,"DIA_Dar_PilzTabak_15_04");	//Ну...
+	AI_Output(self,other,"DIA_Dar_PilzTabak_03_03");	//Have you ever smoked that stuff YOURSELF?
+	AI_Output(other,self,"DIA_Dar_PilzTabak_15_04");	//Well...
 	CreateInvItem(self,ItMi_Joint);
 	B_UseItem(self,ItMi_Joint);
-	AI_Output(self,other,"DIA_Dar_PilzTabak_03_05");	//Курил или нет?
-	AI_Output(other,self,"DIA_Dar_PilzTabak_15_06");	//Мне было некогда...
-	AI_Output(self,other,"DIA_Dar_PilzTabak_03_07");	//Ох, черт!
+	AI_Output(self,other,"DIA_Dar_PilzTabak_03_05");	//Have you or haven't you?
+	AI_Output(other,self,"DIA_Dar_PilzTabak_15_06");	//I've been sort of busy...
+	AI_Output(self,other,"DIA_Dar_PilzTabak_03_07");	//Oh, shit!
 	AI_PlayAni(self,"T_MAGRUN_2_HEASHOOT");
-	AI_Output(self,other,"DIA_Dar_PilzTabak_03_08");	//Святой Робар!
+	AI_Output(self,other,"DIA_Dar_PilzTabak_03_08");	//Holy Rhobar!
 	AI_PlayAni(self,"T_HEASHOOT_2_STAND");
-	AI_Output(self,other,"DIA_Dar_PilzTabak_03_09");	//Это дерьмо слишком крутое! Даже и не вздумай пробовать!
+	AI_Output(self,other,"DIA_Dar_PilzTabak_03_09");	//That stuff is way too harsh! Don't even try it!
 	B_GivePlayerXP(XP_Ambient);
 };
 

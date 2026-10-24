@@ -510,7 +510,7 @@ func void DIA_Bartok_Angekommen_Info()
 	AI_Output(self,other,"DIA_Bartok_Angekommen_04_01");	//It's just too dangerous out here for me - even with two of us.
 	if(Bartok_OrkStillThere == TRUE)
 	{
-		AI_Output(self,other,"DIA_Bartok_Angekommen_04_02");	//(себе под нос) Орк прямо у ворот города - черт побери...
+		AI_Output(self,other,"DIA_Bartok_Angekommen_04_02");	//(to himself) An orc right outside the city - holy shit ...
 		Bartok_OrkGesagt = TRUE;
 		Knows_Ork = TRUE;
 	};

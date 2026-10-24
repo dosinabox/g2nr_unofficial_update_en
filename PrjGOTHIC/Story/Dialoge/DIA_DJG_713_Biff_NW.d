@@ -31,8 +31,8 @@ func int DIA_Biff_NW_Hafen_Condition()
 
 func void DIA_Biff_NW_Hafen_Info()
 {
-	AI_Output(other,self,"DIA_Biff_NW_Hafen_15_00");	//Хорошо. Осталось недолго.
-	AI_Output(self,other,"DIA_Biff_NW_Hafen_07_01");	//Я не могу ждать.
+	AI_Output(other,self,"DIA_Biff_NW_Hafen_15_00");	//OK. Not much longer now.
+	AI_Output(self,other,"DIA_Biff_NW_Hafen_07_01");	//I can't wait.
 	AI_StopProcessInfos(self);
 	if(MIS_ReadyforChapter6 == TRUE)
 	{

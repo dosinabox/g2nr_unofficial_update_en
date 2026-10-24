@@ -171,9 +171,9 @@ func int DIA_Addon_Saturas_MissingPeople_Condition()
 
 func void DIA_Addon_Saturas_MissingPeople_Info()
 {
-	AI_Output(other,self,"DIA_Addon_Saturas_ADWStart_MissingPeople_15_00");	//Есть какие-нибудь следы пропавших людей?
-	AI_Output(self,other,"DIA_Addon_Saturas_ADWStart_MissingPeople_14_01");	//Только вчера мы нашли тело рыбака. Оно лежало под развалинами к востоку отсюда.
-	AI_Output(self,other,"DIA_Addon_Saturas_ADWStart_MissingPeople_14_02");	//Похоже, это был рыбак из Хориниса. Взгляни там.
+	AI_Output(other,self,"DIA_Addon_Saturas_ADWStart_MissingPeople_15_00");	//Have you found a trace of the missing people?
+	AI_Output(self,other,"DIA_Addon_Saturas_ADWStart_MissingPeople_14_01");	//Only yesterday we found the body of a fisherman. He was lying under one of the ruins to the east.
+	AI_Output(self,other,"DIA_Addon_Saturas_ADWStart_MissingPeople_14_02");	//It looks as though the fisherman was from Khorinis. You should look into this.
 	if(!Npc_HasItems(William,ItWr_Addon_William_01))
 	{
 		DIA_Common_IFoundHim();

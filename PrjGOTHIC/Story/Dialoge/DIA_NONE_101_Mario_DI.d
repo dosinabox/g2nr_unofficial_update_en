@@ -71,11 +71,11 @@ func void DIA_NONE_101_MARIO_DI_Ambush_Info()
 {
 	if(UndeadDragonIsDead == FALSE)
 	{
-		AI_Output(self,other,"DIA_NONE_101_MARIO_DI_Ambush_07_00");	//Подойди поближе. Так, мой друг. А теперь покажи мне, на что ты способен.
-		AI_Output(other,self,"DIA_NONE_101_MARIO_DI_Ambush_15_01");	//Что ты имеешь в виду?
-		AI_Output(self,other,"DIA_NONE_101_MARIO_DI_Ambush_07_02");	//Это просто. Хозяин уже устал от тебя.
+		AI_Output(self,other,"DIA_NONE_101_MARIO_DI_Ambush_07_00");	//Come closer. So, my friend. Now show me what you've got.
+		AI_Output(other,self,"DIA_NONE_101_MARIO_DI_Ambush_15_01");	//What do you mean by that?
+		AI_Output(self,other,"DIA_NONE_101_MARIO_DI_Ambush_07_02");	//Quite simple. The Master has had more than enough of you.
 	};
-	AI_Output(self,other,"DIA_NONE_101_MARIO_DI_Ambush_07_03");	//Мне стоило убить тебя раньше. Но мои друзья и я сейчас исправим эту ошибку.
+	AI_Output(self,other,"DIA_NONE_101_MARIO_DI_Ambush_07_03");	//I should have killed you sooner. But my friends and I will correct that mistake here and now.
 	B_GivePlayerXP(XP_Mario_Ambush);
 	Info_ClearChoices(DIA_NONE_101_MARIO_DI_Ambush);
 	Info_AddChoice(DIA_NONE_101_MARIO_DI_Ambush,Dialog_Ende,DIA_NONE_101_MARIO_DI_Ambush_Attack);

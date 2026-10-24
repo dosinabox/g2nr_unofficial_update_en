@@ -30,22 +30,22 @@ func void DIA_Addon_BenchPirate_Hello_Info()
 {
 	var int random;
 	random = Hlp_Random(3);
-	AI_Output(other,self,"DIA_Addon_PIR_7_Hello_15_00");	//Как дела?
+	AI_Output(other,self,"DIA_Addon_PIR_7_Hello_15_00");	//How are things?
 	if(GregIsBack == TRUE)
 	{
 		if(!Npc_IsDead(Greg))
 		{
 			if(random == 0)
 			{
-				AI_Output(self,other,"DIA_Addon_PIR_7_Hello_07_01");	//Грег наконец-то вернулся. Самое время.
+				AI_Output(self,other,"DIA_Addon_PIR_7_Hello_07_01");	//Greg's back at last. And none too soon.
 			}
 			else if((random == 1) && !Npc_IsDead(Francis) && !Npc_KnowsInfo(other,DIA_Addon_Greg_GiveFrancisBook))
 			{
-				AI_Output(self,other,"DIA_Addon_PIR_7_Hello_07_02");	//Теперь Фрэнсису приходится пилить деревья для частокола. Надеюсь, это для него не слишком большой удар.
+				AI_Output(self,other,"DIA_Addon_PIR_7_Hello_07_02");	//Francis should get some wood for the palisade. Hope that's not too much for him.
 			}
 			else
 			{
-				AI_Output(self,other,"DIA_Addon_PIR_7_Hello_07_03");	//Что ж, пусть приходят бандиты. Пока с нами Грег, они нам не страшны.
+				AI_Output(self,other,"DIA_Addon_PIR_7_Hello_07_03");	//Bring on the bandits, then. With Greg by our side, we're not afraid of them.
 			};
 		}
 		else
@@ -55,15 +55,15 @@ func void DIA_Addon_BenchPirate_Hello_Info()
 	}
 	else if(random == 0)
 	{
-		AI_Output(self,other,"DIA_Addon_PIR_7_Hello_07_04");	//Фрэнсис, который остался за главного - всего лишь жалкий клоун. Никто не воспринимает его всерьез.
+		AI_Output(self,other,"DIA_Addon_PIR_7_Hello_07_04");	//Francis, the camp leader, is nothing but a clown. How can anyone take him seriously?
 	}
 	else if(random == 1)
 	{
-		AI_Output(self,other,"DIA_Addon_PIR_7_Hello_07_05");	//Грег доверяет Фрэнсису, потому что тот слишком туп, чтобы его обманывать. Но делать его за это командиром...
+		AI_Output(self,other,"DIA_Addon_PIR_7_Hello_07_05");	//Greg trusts Francis because he's too dumb to cheat! But to make him our leader for that...
 	}
 	else
 	{
-		AI_Output(self,other,"DIA_Addon_PIR_7_Hello_07_06");	//Если в ближайшее время Грег не вернется, и я не почувствую палубу под своими ногами, у меня будет земная болезнь!
+		AI_Output(self,other,"DIA_Addon_PIR_7_Hello_07_06");	//If Greg doesn't come back soon and I don't get a deck under my feet before too long, I'll be getting landsick!
 	};
 };
 

@@ -55,8 +55,8 @@ func void DIA_MIL_325_Miliz_FirstWarn_Info()
 	}
 	else
 	{
-		AI_Output(self,other,"DIA_MIL_325_Miliz_FirstWarn_12_00");	//СТОЙ!
-		AI_Output(self,other,"DIA_MIL_325_Miliz_FirstWarn_12_01");	//Сюда вход запрещен!
+		AI_Output(self,other,"DIA_MIL_325_Miliz_FirstWarn_12_00");	//HALT!
+		AI_Output(self,other,"DIA_MIL_325_Miliz_FirstWarn_12_01");	//No one may enter the store room.
 		other.aivar[AIV_LastDistToWP] = Npc_GetDistToWP(other,MIL_325_Checkpoint);
 		self.aivar[AIV_Guardpassage_Status] = GP_FirstWarnGiven;
 	};
@@ -94,7 +94,7 @@ func void DIA_MIL_325_Miliz_SecondWarn_Info()
 	}
 	else
 	{
-		AI_Output(self,other,"DIA_MIL_325_Miliz_SecondWarn_12_00");	//Ты что, оглох? Еще один шаг, и я порублю тебя в капусту!
+		AI_Output(self,other,"DIA_MIL_325_Miliz_SecondWarn_12_00");	//re you deaf? One step closer and I'll chop you to bits!
 		other.aivar[AIV_LastDistToWP] = Npc_GetDistToWP(other,MIL_325_Checkpoint);
 		self.aivar[AIV_Guardpassage_Status] = GP_SecondWarnGiven;
 		AI_StopProcessInfos(self);
@@ -135,7 +135,7 @@ func void DIA_MIL_325_Miliz_Attack_Info()
 	{
 		other.aivar[AIV_LastDistToWP] = 0;
 		self.aivar[AIV_Guardpassage_Status] = GP_NONE;
-		AI_Output(self,other,"DIA_MIL_325_Miliz_Attack_12_00");	//Это была твоя ошибка!
+		AI_Output(self,other,"DIA_MIL_325_Miliz_Attack_12_00");	//That was a mistake!
 		AI_StopProcessInfos(self);
 		B_Attack(self,other,AR_GuardStopsIntruder,0);
 	};
@@ -144,7 +144,7 @@ func void DIA_MIL_325_Miliz_Attack_Info()
 
 func void B_MIL_325_Storage_Pass()
 {
-	AI_Output(self,other,"DIA_MIL_325_Miliz_Pass_Yes_12_01");	//Хорошо, ты можешь войти!
+	AI_Output(self,other,"DIA_MIL_325_Miliz_Pass_Yes_12_01");	//Fine, you can go in!
 	self.aivar[AIV_PASSGATE] = TRUE;
 	AI_StopProcessInfos(self);
 };
@@ -169,8 +169,8 @@ func int DIA_MIL_325_Miliz_Pass_Condition()
 
 func void DIA_MIL_325_Miliz_Pass_Info()
 {
-	AI_Output(other,self,"DIA_MIL_325_Miliz_Pass_15_00");	//Я состою в королевской армии. Я хочу взять снаряжение!
-	AI_Output(self,other,"DIA_MIL_325_Miliz_Pass_12_01");	//У тебя есть разрешение на это?
+	AI_Output(other,self,"DIA_MIL_325_Miliz_Pass_15_00");	//I belong to the royal army. I want to equip myself!
+	AI_Output(self,other,"DIA_MIL_325_Miliz_Pass_12_01");	//Do you have an order for that?
 	Info_ClearChoices(DIA_MIL_325_Miliz_Pass);
 	Info_AddChoice(DIA_MIL_325_Miliz_Pass,"Нет.",DIA_MIL_325_Miliz_Pass_No);
 	Info_AddChoice(DIA_MIL_325_Miliz_Pass,"Конечно.",DIA_MIL_325_Miliz_Pass_Yes);
@@ -178,14 +178,14 @@ func void DIA_MIL_325_Miliz_Pass_Info()
 
 func void DIA_MIL_325_Miliz_Pass_Yes()
 {
-	AI_Output(other,self,"DIA_MIL_325_Miliz_Pass_Yes_15_00");	//Конечно.
+	AI_Output(other,self,"DIA_MIL_325_Miliz_Pass_Yes_15_00");	//Sure.
 	B_MIL_325_Storage_Pass();
 };
 
 func void DIA_MIL_325_Miliz_Pass_No()
 {
-	AI_Output(other,self,"DIA_MIL_325_Miliz_Pass_No_15_00");	//Нет.
-	AI_Output(self,other,"DIA_MIL_325_Miliz_Pass_No_12_01");	//Тогда убирайся отсюда.
+	AI_Output(other,self,"DIA_MIL_325_Miliz_Pass_No_15_00");	//No.
+	AI_Output(self,other,"DIA_MIL_325_Miliz_Pass_No_12_01");	//Then get out of here.
 	AI_StopProcessInfos(self);
 };
 
@@ -236,7 +236,7 @@ func int DIA_MIL_325_Miliz_PERM_Condition()
 
 func void DIA_MIL_325_Miliz_PERM_Info()
 {
-	AI_Output(other,self,"DIA_MIL_325_Miliz_PERM_15_00");	//Почему никому нельзя входить на этот склад?
-	AI_Output(self,other,"DIA_MIL_325_Miliz_PERM_12_01");	//Достопочтенный лорд Хаген хранит здесь товары, конфискованные для королевской армии.
+	AI_Output(other,self,"DIA_MIL_325_Miliz_PERM_15_00");	//Why can't anyone enter the storeroom?
+	AI_Output(self,other,"DIA_MIL_325_Miliz_PERM_12_01");	//The honorable Lord Hagen has confiscated the goods for the king's army.
 };
 

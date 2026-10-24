@@ -30,8 +30,8 @@ func int DIA_PAL_212_Schiffswache_WERSEIDIHR_Condition()
 
 func void DIA_PAL_212_Schiffswache_WERSEIDIHR_Info()
 {
-	AI_Output(other,self,"DIA_PAL_212_Schiffswache_WERSEIDIHR_15_00");	//Кто вы?
-	AI_Output(self,other,"DIA_PAL_212_Schiffswache_WERSEIDIHR_08_01");	//Мы эмиссары короля Робара и слуги Инноса. Также нас еще называют паладинами.
+	AI_Output(other,self,"DIA_PAL_212_Schiffswache_WERSEIDIHR_15_00");	//Who are you?
+	AI_Output(self,other,"DIA_PAL_212_Schiffswache_WERSEIDIHR_08_01");	//We are the emissaries of King Rhobar, the servants of Innos, also called paladins in the common tongue.
 };
 
 
@@ -52,21 +52,21 @@ func int DIA_PAL_212_Schiffswache_WASMACHSTDU2_Condition()
 
 func void DIA_PAL_212_Schiffswache_WASMACHSTDU2_Info()
 {
-	AI_Output(other,self,"DIA_PAL_212_Schiffswache_WASMACHSTDU2_15_00");	//Что вы делаете здесь?
+	AI_Output(other,self,"DIA_PAL_212_Schiffswache_WASMACHSTDU2_15_00");	//What are you doing here?
 	if(MIS_ShipIsFree == FALSE)
 	{
 		if((other.guild != GIL_PAL) && (other.guild != GIL_KDF))
 		{
-			AI_Output(self,other,"DIA_PAL_212_Schiffswache_WASMACHSTDU2_08_01");	//Тебе не попасть на этот корабль. Это все, что тебе нужно знать.
+			AI_Output(self,other,"DIA_PAL_212_Schiffswache_WASMACHSTDU2_08_01");	//You are not coming onto the ship. That is all you need to know.
 		}
 		else
 		{
-			AI_Output(self,other,"DIA_PAL_212_Schiffswache_WASMACHSTDU2_08_02");	//Мы стоим здесь на страже. Никто не может взойти на этот корабль. Ты в том числе. Извини.
+			AI_Output(self,other,"DIA_PAL_212_Schiffswache_WASMACHSTDU2_08_02");	//We have been assigned here as guards. No trespasser may enter the ship. Not you either, sorry.
 		};
 	}
 	else
 	{
-		AI_Output(self,other,"DIA_PAL_212_Schiffswache_WASMACHSTDU2_08_03");	//Из-за таких, как ты, мне приходится тратить мое время попусту. Я бы уж лучше отправился с нашими братьями в Долину Рудников.
+		AI_Output(self,other,"DIA_PAL_212_Schiffswache_WASMACHSTDU2_08_03");	//Frittering away my time. I would much rather be with our brothers in the Valley of Mines.
 	};
 	AI_StopProcessInfos(self);
 };

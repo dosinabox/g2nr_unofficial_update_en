@@ -101,11 +101,11 @@ func int DIA_Hodges_AboutSLD_Condition()
 
 func void DIA_Hodges_AboutSLD_Info()
 {
-	AI_Output(other,self,"DIA_Hodges_AboutSLD_15_00");	//А что насчет наемников?
-	AI_Output(self,other,"DIA_Hodges_AboutSLD_03_01");	//Онар нанял их, чтобы они не пускали сюда ополчение.
-	AI_Output(self,other,"DIA_Hodges_AboutSLD_03_02");	//Но также они охраняют ферму, наших овец и самих фермеров.
-	AI_Output(self,other,"DIA_Hodges_AboutSLD_03_03");	//Так что даже не думай украсть что-нибудь или пошарить в чужом сундуке.
-	AI_Output(self,other,"DIA_Hodges_AboutSLD_03_04");	//Они только и ждут шанса, чтобы задать тебе трепку.
+	AI_Output(other,self,"DIA_Hodges_AboutSLD_15_00");	//What about the mercenaries?
+	AI_Output(self,other,"DIA_Hodges_AboutSLD_03_01");	//Onar hired them to keep the city militia off our backs.
+	AI_Output(self,other,"DIA_Hodges_AboutSLD_03_02");	//But they also guard the farm, the sheep and us farmers.
+	AI_Output(self,other,"DIA_Hodges_AboutSLD_03_03");	//So don't even think about stealing anything or rummaging around in somebody's chest.
+	AI_Output(self,other,"DIA_Hodges_AboutSLD_03_04");	//They're just waiting for a chance to knock you down.
 };
 
 

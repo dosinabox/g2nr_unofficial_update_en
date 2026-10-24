@@ -296,10 +296,10 @@ func void DIA_Addon_10018_Torwache_Kopf_Info()
 	CreateInvItem(other,ItMi_FakeBloodwynHead);
 	AI_UseItemToState(other,ItMi_FakeBloodwynHead,1);
 	B_LookAtNpc(other,self);
-	AI_Output(other,self,"DIA_Addon_BDT_10018_Torwache_Kopf_15_00");	//Вот! Ты все еще хочешь остановить меня?!
+	AI_Output(other,self,"DIA_Addon_BDT_10018_Torwache_Kopf_15_00");	//Here! Do you still want to stop me now!?
 	AI_UseItemToState(other,ItMi_FakeBloodwynHead,-1);
-	AI_Output(self,other,"DIA_Addon_BDT_10018_Torwache_Kopf_04_01");	//Это что... это... Бладвин?.. (тошнит) Это...
-	AI_Output(self,other,"DIA_Addon_BDT_10018_Torwache_Kopf_04_02");	//Н-нет... Я хочу сказать... Да, проходи...
+	AI_Output(self,other,"DIA_Addon_BDT_10018_Torwache_Kopf_04_01");	//Is that... is that... Bloodwyn? ... bleah, that's...
+	AI_Output(self,other,"DIA_Addon_BDT_10018_Torwache_Kopf_04_02");	//Uh...yes, uh no. I mean... uh... you can go in...
 	MIS_BloodwynRaus = LOG_SUCCESS;
 	B_CheckLog();
 	self.aivar[AIV_PASSGATE] = TRUE;

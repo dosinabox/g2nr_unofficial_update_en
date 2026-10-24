@@ -171,8 +171,8 @@ func void DIA_Addon_Elvrich_WhatExactly_Here()
 
 func void DIA_Addon_Elvrich_WhatExactly_Lucia()
 {
-	AI_Output(other,self,"DIA_Addon_Elvrich_WhatExactly_Lucia_15_00");	//Расскажи мне о Люсии.
-	AI_Output(self,other,"DIA_Addon_Elvrich_WhatExactly_Lucia_04_01");	//Это девушка из портового района. Очень красивая. Она работала на этого мерзавца Бромора.
+	AI_Output(other,self,"DIA_Addon_Elvrich_WhatExactly_Lucia_15_00");	//Tell me about Lucia.
+	AI_Output(self,other,"DIA_Addon_Elvrich_WhatExactly_Lucia_04_01");	//A girl from the harbor district. She used to work for that horrible Bromor. She's very pretty.
 	Elvrich_AskedLucia = TRUE;
 };
 

@@ -107,12 +107,12 @@ func int DIA_Addon_Patrick_Ready_Condition()
 
 func void DIA_Addon_Patrick_Ready_Info()
 {
-	AI_Output(other,self,"DIA_Addon_Patrick_Ready_15_00");	//Все хорошо. Вы можете идти.
-	AI_Output(self,other,"DIA_Addon_Patrick_Ready_07_01");	//Отлично! Я знаю на болоте одну пещеру, где мы можем укрыться. Но что нам делать дальше?
-	AI_Output(other,self,"DIA_Addon_Patrick_Ready_15_02");	//Идите на юго-запад. Покинув болото, вы найдете развалины древнего храма. Там устроили лагерь маги Воды.
-	AI_Output(other,self,"DIA_Addon_Patrick_Ready_15_03");	//Они расскажут вам, как выбраться из этой долины.
-	AI_Output(self,other,"DIA_Addon_Patrick_Ready_07_04");	//Спасибо, спасибо большое. Мы все перед тобой в долгу...
-	AI_Output(other,self,"DIA_Addon_Patrick_Ready_15_05");	//Не за что.
+	AI_Output(other,self,"DIA_Addon_Patrick_Ready_15_00");	//All's well, you can make yourselves scarce.
+	AI_Output(self,other,"DIA_Addon_Patrick_Ready_07_01");	//Great. I know a cave in the swamp where we can gather for now. But then what?
+	AI_Output(other,self,"DIA_Addon_Patrick_Ready_15_02");	//Leave the swamp towards the south-west. The Water Mages have set up their camp near the ruins of the old temple.
+	AI_Output(other,self,"DIA_Addon_Patrick_Ready_15_03");	//They're going to show you the way out of this valley.
+	AI_Output(self,other,"DIA_Addon_Patrick_Ready_07_04");	//Thanks, thank you so much. (commencing) We are all very deeply ...
+	AI_Output(other,self,"DIA_Addon_Patrick_Ready_15_05");	//Never mind.
 	Sklaven_Flucht = TRUE;
 	B_GivePlayerXP(XP_Addon_Flucht);
 	Info_ClearChoices(DIA_Addon_Patrick_Ready);

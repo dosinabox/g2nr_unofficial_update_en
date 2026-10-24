@@ -31,9 +31,9 @@ func int DIA_NONE_101_Mario_Job_Condition()
 
 func void DIA_NONE_101_Mario_Job_Info()
 {
-	AI_Output(other,self,"DIA_NONE_101_Mario_Job_15_00");	//Что ты делаешь здесь?
-	AI_Output(self,other,"DIA_NONE_101_Mario_Job_07_01");	//Надеюсь, скоро придет какой-нибудь корабль, и я наймусь на него.
-	AI_Output(self,other,"DIA_NONE_101_Mario_Job_07_02");	//Это шатание без дела уже действует мне на нервы.
+	AI_Output(other,self,"DIA_NONE_101_Mario_Job_15_00");	//What are you doing here?
+	AI_Output(self,other,"DIA_NONE_101_Mario_Job_07_01");	//I hope it won't be too long before a ship comes in where I can hire on.
+	AI_Output(self,other,"DIA_NONE_101_Mario_Job_07_02");	//This hanging around is really getting on my nerves.
 };
 
 
@@ -57,9 +57,9 @@ func int DIA_NONE_101_Mario_YouNeedMe_Condition()
 
 func void DIA_NONE_101_Mario_YouNeedMe_Info()
 {
-	AI_Output(self,other,"DIA_NONE_101_Mario_YouNeedMe_07_00");	//Я слышал, что ты набираешь команду на свой корабль?
-	AI_Output(other,self,"DIA_NONE_101_Mario_YouNeedMe_15_01");	//И?
-	AI_Output(self,other,"DIA_NONE_101_Mario_YouNeedMe_07_02");	//Я готов!
+	AI_Output(self,other,"DIA_NONE_101_Mario_YouNeedMe_07_00");	//I've heard that you're looking for people for your ship?
+	AI_Output(other,self,"DIA_NONE_101_Mario_YouNeedMe_15_01");	//And?
+	AI_Output(self,other,"DIA_NONE_101_Mario_YouNeedMe_07_02");	//I'm in!
 	B_LogEntry(TOPIC_Crew,"Некто Марио заговорил со мной в портовой таверне. Он вызвался плыть на корабле.");
 };
 
@@ -84,12 +84,12 @@ func int DIA_NONE_101_Mario_WhyNeedYou_Condition()
 
 func void DIA_NONE_101_Mario_WhyNeedYou_Info()
 {
-	AI_Output(other,self,"DIA_NONE_101_Mario_WhyNeedYou_15_00");	//Почему я должен брать тебя?
-	AI_Output(self,other,"DIA_NONE_101_Mario_WhyNeedYou_07_01");	//Это просто. Потому что я нужен тебе.
-	AI_Output(self,other,"DIA_NONE_101_Mario_WhyNeedYou_07_02");	//Я... я был лейтенантом в королевском флоте.
-	AI_Output(self,other,"DIA_NONE_101_Mario_WhyNeedYou_07_03");	//Я служил моряком на 'Короле Робаре' и 'Гордости Миртаны'.
-	AI_Output(self,other,"DIA_NONE_101_Mario_WhyNeedYou_07_04");	//В битве у восточного архипелага я собственноручно отправил пару десятков орков назад в царство Белиара.
-	AI_Output(self,other,"DIA_NONE_101_Mario_WhyNeedYou_07_05");	//К сожалению, нас осталось слишком мало, когда наш флагман затонул и нам пришлось отступить.
+	AI_Output(other,self,"DIA_NONE_101_Mario_WhyNeedYou_15_00");	//Why would I take you along?
+	AI_Output(self,other,"DIA_NONE_101_Mario_WhyNeedYou_07_01");	//Quite simply, because you need me.
+	AI_Output(self,other,"DIA_NONE_101_Mario_WhyNeedYou_07_02");	//I'm ... I was a lieutenant with the royal navy.
+	AI_Output(self,other,"DIA_NONE_101_Mario_WhyNeedYou_07_03");	//I've served as a marine on the King Rhobar and the Pride of Myrtana.
+	AI_Output(self,other,"DIA_NONE_101_Mario_WhyNeedYou_07_04");	//In the Battle of the Eastern Archipelago, I single-handedly sent two dozen orcs back to Beliar's realm.
+	AI_Output(self,other,"DIA_NONE_101_Mario_WhyNeedYou_07_05");	//Unfortunately, there were too few of us after our flagship sank, and we were forced to retreat.
 	B_LogEntry(TOPIC_Crew,"Марио - бывший моряк королевского флота.");
 };
 
@@ -114,9 +114,9 @@ func int DIA_NONE_101_Mario_WhyHere_Condition()
 
 func void DIA_NONE_101_Mario_WhyHere_Info()
 {
-	AI_Output(other,self,"DIA_NONE_101_Mario_WhyHere_15_00");	//А что ты делаешь здесь?
-	AI_Output(self,other,"DIA_NONE_101_Mario_WhyHere_07_01");	//Флоту пришлось бежать, и мы лишились жалования.
-	AI_Output(self,other,"DIA_NONE_101_Mario_WhyHere_07_02");	//После моего списания на берег я застрял в этой дыре, и вот теперь ищу новое судно.
+	AI_Output(other,self,"DIA_NONE_101_Mario_WhyHere_15_00");	//Why are you here, then?
+	AI_Output(self,other,"DIA_NONE_101_Mario_WhyHere_07_01");	//The fleet is routed, and the payroll coffers are empty.
+	AI_Output(self,other,"DIA_NONE_101_Mario_WhyHere_07_02");	//After my discharge I wound up stranded in this dump, and I'm looking for a new berth.
 };
 
 
@@ -140,9 +140,9 @@ func int DIA_NONE_101_Mario_Abilities_Condition()
 
 func void DIA_NONE_101_Mario_Abilities_Info()
 {
-	AI_Output(other,self,"DIA_NONE_101_Mario_Abilities_15_00");	//Что ты можешь делать?
-	AI_Output(self,other,"DIA_NONE_101_Mario_Abilities_07_01");	//Я обучен абордажу и ближнему бою, к тому же я метко стреляю из корабельной пушки.
-	AI_Output(self,other,"DIA_NONE_101_Mario_Abilities_07_02");	//Я уверен, что я смогу обучить тебя чему-нибудь во время путешествия.
+	AI_Output(other,self,"DIA_NONE_101_Mario_Abilities_15_00");	//What can you do?
+	AI_Output(self,other,"DIA_NONE_101_Mario_Abilities_07_01");	//I'm trained for boarding and close combat, plus I'm a passable shot with the ship's cannon.
+	AI_Output(self,other,"DIA_NONE_101_Mario_Abilities_07_02");	//I bet there's a thing or two that I can teach you on the trip.
 	B_LogEntry(TOPIC_Crew,"Марио, похоже, собаку съел в том, что касается морских боев. Возможно, он сможет научить меня кое-чему.");
 };
 
@@ -167,9 +167,9 @@ func int DIA_NONE_101_Mario_YourPrice_Condition()
 
 func void DIA_NONE_101_Mario_YourPrice_Info()
 {
-	AI_Output(other,self,"DIA_NONE_101_Mario_YourPrice_15_00");	//Что ты за это хочешь?
-	AI_Output(self,other,"DIA_NONE_101_Mario_YourPrice_07_01");	//Что я хочу? Да я буду рад просто убраться отсюда.
-	AI_Output(self,other,"DIA_NONE_101_Mario_YourPrice_07_02");	//Я помогу тебе, а ты поможешь мне выбраться из этой дыры.
+	AI_Output(other,self,"DIA_NONE_101_Mario_YourPrice_15_00");	//What are you asking?
+	AI_Output(self,other,"DIA_NONE_101_Mario_YourPrice_07_01");	//What can I ask? I'd be glad to get away from here.
+	AI_Output(self,other,"DIA_NONE_101_Mario_YourPrice_07_02");	//A hand for a bunk. I help you and you take me along.
 };
 
 
@@ -193,10 +193,10 @@ func int DIA_NONE_101_Mario_CouldBeDangerous_Condition()
 
 func void DIA_NONE_101_Mario_CouldBeDangerous_Info()
 {
-	AI_Output(other,self,"DIA_NONE_101_Mario_CouldBeDangerous_15_00");	//Путешествие может быть опасным.
-	AI_Output(self,other,"DIA_NONE_101_Mario_CouldBeDangerous_07_01");	//Я привык к опасности. Когда ты вдали от дома, каждый день для тебя полон опасностей.
-	AI_Output(self,other,"DIA_NONE_101_Mario_CouldBeDangerous_07_02");	//Любой шторм может стать для тебя последним, а монстры с глубин могут проглотить твой корабль целиком.
-	AI_Output(self,other,"DIA_NONE_101_Mario_CouldBeDangerous_07_03");	//Не говоря уже о галерах орков. Поверь мне, я ничего не боюсь. Матрос, который боится, обречен на гибель.
+	AI_Output(other,self,"DIA_NONE_101_Mario_CouldBeDangerous_15_00");	//The journey may be perilous.
+	AI_Output(self,other,"DIA_NONE_101_Mario_CouldBeDangerous_07_01");	//I'm used to danger. When you're out there, every day is dangerous.
+	AI_Output(self,other,"DIA_NONE_101_Mario_CouldBeDangerous_07_02");	//The next storm could be your death, and the monsters of the deep could swallow your ship whole.
+	AI_Output(self,other,"DIA_NONE_101_Mario_CouldBeDangerous_07_03");	//And I don't need to mention the orcish galleys, do I? Believe me, there's nothing I'm afraid of. A sailor who's afraid is already dead.
 };
 
 
@@ -220,10 +220,10 @@ func int DIA_NONE_101_Mario_DontNeedYou_Condition()
 
 func void DIA_NONE_101_Mario_DontNeedYou_Info()
 {
-	AI_Output(other,self,"DIA_NONE_101_Mario_DontNeedYou_15_00");	//Ты не нужен мне.
-	AI_Output(self,other,"DIA_NONE_101_Mario_DontNeedYou_07_01");	//Я лучший матрос, которого можно найти здесь.
-	AI_Output(self,other,"DIA_NONE_101_Mario_DontNeedYou_07_02");	//Мне кажется, ты не очень-то разбираешься в навигации.
-	AI_Output(self,other,"DIA_NONE_101_Mario_DontNeedYou_07_03");	//Так что дважды подумай, прежде чем доверяться кому-нибудь.
+	AI_Output(other,self,"DIA_NONE_101_Mario_DontNeedYou_15_00");	//I have no use for you.
+	AI_Output(self,other,"DIA_NONE_101_Mario_DontNeedYou_07_01");	//I'm the best sailor you'll find here.
+	AI_Output(self,other,"DIA_NONE_101_Mario_DontNeedYou_07_02");	//From the look of you, you don't know the first thing about navigation.
+	AI_Output(self,other,"DIA_NONE_101_Mario_DontNeedYou_07_03");	//So think twice before you trust anyone.
 };
 
 
@@ -247,8 +247,8 @@ func int DIA_NONE_101_Mario_NeedGoodMen_Condition()
 
 func void DIA_NONE_101_Mario_NeedGoodMen_Info()
 {
-	AI_Output(other,self,"DIA_NONE_101_Mario_NeedGoodMen_15_00");	//Я всегда найду место для хороших людей.
-	AI_Output(self,other,"DIA_NONE_101_Mario_NeedGoodMen_07_01");	//Конечно, увидимся на корабле.
+	AI_Output(other,self,"DIA_NONE_101_Mario_NeedGoodMen_15_00");	//I can always use good people.
+	AI_Output(self,other,"DIA_NONE_101_Mario_NeedGoodMen_07_01");	//Sure thing, I'll see you on the ship.
 	B_JoinShip(self);
 };
 

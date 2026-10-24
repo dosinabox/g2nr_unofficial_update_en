@@ -1356,8 +1356,8 @@ func int DIA_Lares_AboutSLD_Condition()
 
 func void DIA_Lares_AboutSLD_Info()
 {
-	AI_Output(other,self,"DIA_ADDON_Lares_AboutSLD_15_00");	//Расскажи мне о Ли и наемниках...
-	AI_Output(self,other,"DIA_ADDON_Lares_AboutSLD_09_01");	//Что ты хочешь узнать?
+	AI_Output(other,self,"DIA_ADDON_Lares_AboutSLD_15_00");	//Tell me more about Lee and his mercenaries ...
+	AI_Output(self,other,"DIA_ADDON_Lares_AboutSLD_09_01");	//What do you want to know?
 	Info_ClearChoices(DIA_Lares_AboutSLD);
 	Info_AddChoice(DIA_Lares_AboutSLD,Dialog_Back,DIA_Lares_AboutSLD_BACK);
 	Info_AddChoice(DIA_Lares_AboutSLD,"А почему ТЫ не с Ли и наемниками?",DIA_Lares_AboutSLD_WhyNotYou);
@@ -1375,10 +1375,10 @@ func void DIA_Lares_AboutSLD_BACK()
 
 func void DIA_Lares_AboutSLD_SLD()
 {
-	AI_Output(other,self,"DIA_Lares_AboutSLD_15_00");	//Расскажи мне подробнее о наемниках.
-	AI_Output(self,other,"DIA_Lares_AboutSLD_09_01");	//Ну, если ты так же силен, как был в долине, то у тебя не должно возникнуть проблем с ними.
-	AI_Output(self,other,"DIA_Lares_AboutSLD_09_02");	//Большинство из них настоящие головорезы, и если ты не сможешь дать им отпор, то далеко ты не продвинешься.
-	AI_Output(self,other,"DIA_Lares_AboutSLD_09_03");	//(смеется) Если ты проявишь слабость, у тебя не будет шансов присоединиться к ним...
+	AI_Output(other,self,"DIA_Lares_AboutSLD_15_00");	//Tell me more about the mercenaries.
+	AI_Output(self,other,"DIA_Lares_AboutSLD_09_01");	//Well, if you're as tough as you were back then, you shouldn't have any problems with them.
+	AI_Output(self,other,"DIA_Lares_AboutSLD_09_02");	//Most of them are ruffians and if you can't stand up to them, you won't get far.
+	AI_Output(self,other,"DIA_Lares_AboutSLD_09_03");	//(laughs) If you're squeamish, you don't have a chance of landing with them...
 };
 
 func void DIA_Lares_AboutSLD_WhyNotYou()

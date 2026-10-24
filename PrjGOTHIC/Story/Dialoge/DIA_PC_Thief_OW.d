@@ -27,25 +27,25 @@ func int DIA_DiegoOW_Hallo_Condition()
 
 func void DIA_DiegoOW_Hallo_Info()
 {
-	AI_Output(self,other,"DIA_DiegoOW_Hallo_11_00");	//Эй, я думал, ты мертв.
-	AI_Output(other,self,"DIA_DiegoOW_Hallo_15_01");	//Да... так было.
-	AI_Output(other,self,"DIA_DiegoOW_Hallo_15_02");	//Ну, теперь я вернулся и ищу доказательства появления драконов.
+	AI_Output(self,other,"DIA_DiegoOW_Hallo_11_00");	//Hey, I thought you were dead.
+	AI_Output(other,self,"DIA_DiegoOW_Hallo_15_01");	//Yes... so I was.
+	AI_Output(other,self,"DIA_DiegoOW_Hallo_15_02");	//But now I'm back, and looking for proof of the arrival of the dragons.
 	if(Kapitel == 2)
 	{
-		AI_Output(self,other,"DIA_DiegoOW_Hallo_11_03");	//Для кого ты это делаешь?
-		AI_Output(other,self,"DIA_DiegoOW_Hallo_15_04");	//Я работаю на лорда Хагена. С помощью паладинов драконов можно остановить.
-		AI_Output(self,other,"DIA_DiegoOW_Hallo_11_05");	//Паладины? Позволь мне сказать тебе кое-что. После того, как мне удалось вырваться отсюда, я отправился в Хоринис.
+		AI_Output(self,other,"DIA_DiegoOW_Hallo_11_03");	//Who are you doing that for?
+		AI_Output(other,self,"DIA_DiegoOW_Hallo_15_04");	//I work for Lord Hagen. With the help of the paladins, the dragons can be stopped.
+		AI_Output(self,other,"DIA_DiegoOW_Hallo_11_05");	//The paladins? Let me tell you something. After I managed to flee from here, I went to Khorinis.
 	};
-	AI_Output(self,other,"DIA_DiegoOW_Hallo_11_06");	//Я хотел предупредить паладинов о драконах. Сам не знаю, зачем мне это было нужно.
-	AI_Output(self,other,"DIA_DiegoOW_Hallo_11_07");	//Этот напыщенный Лотар даже не стал слушать меня - и, конечно же, не позволил мне поговорить с лордом Хагеном.
-	AI_Output(self,other,"DIA_DiegoOW_Hallo_11_08");	//Вместо этого они отправили меня назад, с экспедицией. Так что лучше не напоминай мне о паладинах...
-	AI_Output(other,self,"DIA_DiegoOW_Hallo_15_09");	//Очень важно остановить драконов, пока у нас еще есть время - и не важно, кто поможет нам сделать это.
-	AI_Output(self,other,"DIA_DiegoOW_Hallo_11_10");	//Остановить их? Да нам нужно уносить ноги из этой долины, пока у нас еще есть время для этого!
-	AI_Output(self,other,"DIA_DiegoOW_Silvestro_11_03");	//Скажи - как тебе удалось пробраться через Проход? Я думал, там все кишит орками.
+	AI_Output(self,other,"DIA_DiegoOW_Hallo_11_06");	//I wanted to warn the paladins about the dragons. Heaven knows why I even tried.
+	AI_Output(self,other,"DIA_DiegoOW_Hallo_11_07");	//That puffed-up Lothar didn't even listen to me - and certainly didn't let me talk to Lord Hagen.
+	AI_Output(self,other,"DIA_DiegoOW_Hallo_11_08");	//Instead, they sent me back here with the expedition. So don't talk to me about paladins ...
+	AI_Output(other,self,"DIA_DiegoOW_Hallo_15_09");	//The important thing is to stop the dragons as long as there's still time - no matter who helps us achieve that.
+	AI_Output(self,other,"DIA_DiegoOW_Hallo_11_10");	//Stop them? We should get our asses out of this valley as long as we still have time for THAT.
+	AI_Output(self,other,"DIA_DiegoOW_Silvestro_11_03");	//Say - how did you manage to get across the pass? I thought that it was swarming with orcs.
 	if(PlayerPassedAbandonedMine == TRUE)
 	{
-		AI_Output(other,self,"DIA_DiegoOW_Silvestro_15_04");	//Есть путь через заброшенные шахты, где нет орков.
-		AI_Output(self,other,"DIA_DiegoOW_Silvestro_11_05");	//Это хорошая новость. Тогда я должен как можно быстрее отправляться в Хоринис - мне там нужно кое с кем свести счеты.
+		AI_Output(other,self,"DIA_DiegoOW_Silvestro_15_04");	//There is a path through the abandoned mine which isn't held by orcs.
+		AI_Output(self,other,"DIA_DiegoOW_Silvestro_11_05");	//That's good to know. Then I will head for Khorinis before long - I've got a few old accounts to settle there.
 	}
 	else
 	{
@@ -74,17 +74,17 @@ func int DIA_DiegoOW_Beweise_Condition()
 
 func void DIA_DiegoOW_Beweise_Info()
 {
-	AI_Output(other,self,"DIA_DiegoOW_Hallo_15_11");	//Послушай, мне нужны доказательства.
+	AI_Output(other,self,"DIA_DiegoOW_Hallo_15_11");	//Listen, I need this proof.
 	if(MIS_ScoutMine == LOG_RUNNING)
 	{
-		AI_Output(self,other,"DIA_DiegoOW_Hallo_11_14");	//Хорошо, я помогу тебе, чем смогу. Но я не буду рисковать своей шкурой неизвестно из-за чего.
-		AI_Output(other,self,"DIA_DiegoOW_Garond_15_00");	//Я здесь по поручению Гаронда. Он хочет знать, сколько руды было добыто к этому времени.
-		AI_Output(self,other,"DIA_DiegoOW_Garond_11_01");	//И тогда он даст тебе доказательства?
-		AI_Output(other,self,"DIA_DiegoOW_Garond_15_02");	//Именно. Поэтому - ты можешь сказать что-нибудь на этот счет?
+		AI_Output(self,other,"DIA_DiegoOW_Hallo_11_14");	//All right, I'll help you if I can. But I'm not going to stick my neck out for anyone.
+		AI_Output(other,self,"DIA_DiegoOW_Garond_15_00");	//I'm traveling on behalf of Garond. He needs to know how much ore has been mined so far.
+		AI_Output(self,other,"DIA_DiegoOW_Garond_11_01");	//And then he will give you the proof you want?
+		AI_Output(other,self,"DIA_DiegoOW_Garond_15_02");	//That's right. So - can you tell me anything about it?
 		if(Npc_KnowsInfo(other,DIA_Parcival_Diego))
 		{
-			AI_Output(self,other,"DIA_DiegoOW_Garond_11_03");	//Конечно, что ты хочешь знать?
-			AI_Output(other,self,"DIA_DiegoOW_Silvestro_15_00");	//Что ты знаешь о руде Сильвестро?
+			AI_Output(self,other,"DIA_DiegoOW_Garond_11_03");	//Sure, what do you want to know?
+			AI_Output(other,self,"DIA_DiegoOW_Silvestro_15_00");	//What do you know about Silvestro's ore.
 		};
 		if(Log_Silvestro_Ore == FALSE)
 		{
@@ -94,19 +94,19 @@ func void DIA_DiegoOW_Beweise_Info()
 	}
 	else
 	{
-		AI_Output(self,other,"DIA_DiegoOW_Hallo_11_12");	//Хорошо, если такова твоя задача - иди, поговори с командующим Гарондом.
-		AI_Output(self,other,"DIA_DiegoOW_Hallo_11_13");	//Если уж кто и знает что-нибудь о нападении драконов, то это парни из замка.
-		AI_Output(self,other,"DIA_Addon_DiegoOW_Garond_11_01");	//Когда ты будешь в замке, можешь сказать Гаронду кое-что, что его очень заинтересует:
+		AI_Output(self,other,"DIA_DiegoOW_Hallo_11_12");	//All right, if that's your mission - go talk to Commander Garond.
+		AI_Output(self,other,"DIA_DiegoOW_Hallo_11_13");	//If anyone knows anything about the dragon attacks, it will be the boys in the castle.
+		AI_Output(self,other,"DIA_Addon_DiegoOW_Garond_11_01");	//And while you're in the castle, you can tell Garond something that should interest him a lot:
 	};
 	if(Npc_GetDistToWP(self,"LOCATION_02_05") <= 1000)
 	{
-		AI_Output(self,other,"DIA_DiegoOW_Silvestro_11_01");	//Здесь, в задней части пещеры хранятся ЧЕТЫРЕ ящика руды. Их добыли люди Сильвестро.
-		AI_Output(self,other,"DIA_DiegoOW_Silvestro_11_02");	//Гаронд может прийти и забрать их, но меня здесь к тому времени уже не будет.
+		AI_Output(self,other,"DIA_DiegoOW_Silvestro_11_01");	//There are FOUR chests of ore here in the back of the cave. Silvestro's people mined them.
+		AI_Output(self,other,"DIA_DiegoOW_Silvestro_11_02");	//Garond is welcome to come and get them - but I won't be here then.
 	}
 	else
 	{
-		AI_Output(self,other,"DIA_Addon_DiegoOW_Silvestro_11_01");	//В пещере неподалеку от того места, где я спрятался, хранятся ЧЕТЫРЕ ящика руды. Их добыли люди Сильвестро.
-		AI_Output(self,other,"DIA_Addon_DiegoOW_Silvestro_11_02");	//Гаронд может прийти и забрать их.
+		AI_Output(self,other,"DIA_Addon_DiegoOW_Silvestro_11_01");	//In the cave close to where I hid he'll find the FOUR crates of ore. Silvestro's men mined them.
+		AI_Output(self,other,"DIA_Addon_DiegoOW_Silvestro_11_02");	//Garond is welcome to go and get them. I have no use for them anyway.
 	};
 	Silvestro_Ore = TRUE;
 };
@@ -132,11 +132,11 @@ func int DIA_DiegoOW_Mine_Condition()
 
 func void DIA_DiegoOW_Mine_Info()
 {
-	AI_Output(other,self,"DIA_DiegoOW_Mine_15_00");	//А какое ты имеешь отношение к руде?
-	AI_Output(self,other,"DIA_DiegoOW_Mine_11_01");	//Я был с группой Сильвестро. Мы добывали руду уже несколько дней, когда Сильвестро вдруг занервничал.
-	AI_Output(self,other,"DIA_DiegoOW_Mine_11_02");	//Он сказал, что мы должны переправить руду в безопасное место.
-	AI_Output(self,other,"DIA_DiegoOW_Mine_11_03");	//Ну, так как я все равно собирался линять, я вызвался добровольцем.
-	AI_Output(self,other,"DIA_DiegoOW_Mine_11_04");	//И в этом мне очень повезло. Потому что вскоре на старателей напали краулеры. И никто из них не выжил.
+	AI_Output(other,self,"DIA_DiegoOW_Mine_15_00");	//How did you come by the ore?
+	AI_Output(self,other,"DIA_DiegoOW_Mine_11_01");	//I was with Silvestro's group. We had been prospecting for several days when Silvestro suddenly became nervous.
+	AI_Output(self,other,"DIA_DiegoOW_Mine_11_02");	//He said that we should take the ore to a safe place.
+	AI_Output(self,other,"DIA_DiegoOW_Mine_11_03");	//Well, since I was planning to skedaddle anyway, I volunteered to hide the ore.
+	AI_Output(self,other,"DIA_DiegoOW_Mine_11_04");	//And that was lucky for me. Because the scrapers met with a few minecrawlers. And none of them survived.
 };
 
 
@@ -157,9 +157,9 @@ func int DIA_DiegoOW_Ritter_Condition()
 
 func void DIA_DiegoOW_Ritter_Info()
 {
-	AI_Output(other,self,"DIA_DiegoOW_Ritter_15_00");	//А что насчет этих двух мертвых рыцарей перед твоим укрытием?
-	AI_Output(self,other,"DIA_DiegoOW_Ritter_11_01");	//Они нашли свою судьбу во время битвы со стаей снепперов.
-	AI_Output(self,other,"DIA_DiegoOW_Ritter_11_02");	//Да уж, у Долины Рудников свои собственные правила. Я говорил им это. Но они меня не слушали.
+	AI_Output(other,self,"DIA_DiegoOW_Ritter_15_00");	//What about the two dead knights in front of your hideout?
+	AI_Output(self,other,"DIA_DiegoOW_Ritter_11_01");	//They met their doom during a fight with a group of snappers.
+	AI_Output(self,other,"DIA_DiegoOW_Ritter_11_02");	//Well, the Valley of Mines has its own rules. I told them so. But they wouldn't listen to me.
 };
 
 
@@ -180,10 +180,10 @@ func int DIA_DiegoOW_Perm_Condition()
 
 func void DIA_DiegoOW_Perm_Info()
 {
-	AI_Output(other,self,"DIA_DiegoOW_Perm_15_00");	//Что мне нужно знать о Долине?
-	AI_Output(self,other,"DIA_DiegoOW_Perm_11_01");	//С тех пор, как Барьер пал, здесь многое переменилось. Теперь здесь заправляют орки.
-	AI_Output(self,other,"DIA_DiegoOW_Perm_11_02");	//А мы, люди, теперь не более чем корм для истинных правителей этой Долины: драконов.
-	AI_Output(self,other,"DIA_DiegoOW_Perm_11_03");	//Держись подальше от всех, кто сильнее тебя - и избегай всего, что напоминает дракона.
+	AI_Output(other,self,"DIA_DiegoOW_Perm_15_00");	//What do I need to know about the valley?
+	AI_Output(self,other,"DIA_DiegoOW_Perm_11_01");	//Since the fall of the Barrier, a few things have changed around here. The orcs are now in charge.
+	AI_Output(self,other,"DIA_DiegoOW_Perm_11_02");	//We humans are nothing but fodder for the true rulers of the valley: the dragons.
+	AI_Output(self,other,"DIA_DiegoOW_Perm_11_03");	//Stay away from anything that is stronger than you - and avoid everything that resembles a dragon.
 };
 
 
@@ -207,8 +207,8 @@ func int DIA_DiegoOW_Gorn_Condition()
 
 func void DIA_DiegoOW_Gorn_Info()
 {
-	AI_Output(other,self,"DIA_DiegoOW_Gorn_15_00");	//Я хочу купить свободу Горну, но Гаронд просит за это 1000 золотых.
-	AI_Output(self,other,"DIA_DiegoOW_Gorn_11_01");	//Немаленькая сумма. У меня есть 300 монет, ты можешь взять их. Остальное найди сам.
+	AI_Output(other,self,"DIA_DiegoOW_Gorn_15_00");	//I want to buy Gorn his freedom, but Garond is asking 1000 pieces of gold.
+	AI_Output(self,other,"DIA_DiegoOW_Gorn_11_01");	//A tidy sum of gold. I've got 300 gold pieces on me, you can take them. The rest is up to you.
 	B_GiveInvItems(self,other,ItMi_Gold,300);
 	B_LogEntry(TOPIC_RescueGorn,"Diego has paid 300 pieces of gold to help free Gorn.");
 };
@@ -245,8 +245,8 @@ func int DIA_DiegoOW_Teach_Condition()
 
 func void DIA_DiegoOW_Teach_Info()
 {
-	AI_Output(other,self,"DIA_DiegoOW_Teach_15_00");	//Ты можешь научить меня чему-нибудь?
-	AI_Output(self,other,"DIA_Addon_DiegoOW_Teach_11_01");	//Конечно. Что ты хочешь знать?
+	AI_Output(other,self,"DIA_DiegoOW_Teach_15_00");	//Can you teach me something?
+	AI_Output(self,other,"DIA_Addon_DiegoOW_Teach_11_01");	//Sure, what would you like to know?
 	if(DiegoOW_Teach == FALSE)
 	{
 		Log_CreateTopic(TOPIC_OutTeacher,LOG_NOTE);
@@ -262,11 +262,11 @@ func void DIA_DiegoOW_TEACH_BACK()
 {
 	if(ATR_Training[ATR_DEXTERITY] > Diego_MerkeDEX)
 	{
-		AI_Output(self,other,"DIA_Addon_DiegoOW_Teach_11_02");	//Ты уже стал более ловким.
+		AI_Output(self,other,"DIA_Addon_DiegoOW_Teach_11_02");	//You have gained a little dexterity already.
 	};
 	if(ATR_Training[ATR_STRENGTH] > Diego_MerkeSTR)
 	{
-		AI_Output(self,other,"DIA_Addon_DiegoOW_Teach_11_03");	//(оценивающе) Очень хорошо. Твоя сила увеличилась.
+		AI_Output(self,other,"DIA_Addon_DiegoOW_Teach_11_03");	//(appraisingly) Good. Your strength has increased.
 	};
 	Info_ClearChoices(DIA_DiegoOW_Teach);
 };

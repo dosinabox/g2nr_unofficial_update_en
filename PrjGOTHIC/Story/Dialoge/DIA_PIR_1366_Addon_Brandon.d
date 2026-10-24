@@ -106,7 +106,7 @@ func void DIA_Addon_Brandon_WannaLearn_Info()
 	AI_Output(other,self,"DIA_Addon_Brandon_WannaLearn_15_00");	//Can you teach me something?
 	AI_Output(self,other,"DIA_Addon_Brandon_WannaLearn_04_01");	//Teach you? You bet! I could teach you to become stronger and improve your dexterity.
 	AI_Output(self,other,"DIA_Addon_Brandon_WannaLearn_04_02");	//But why would I want to do that?
-	AI_Output(other,self,"DIA_Addon_PIR_7_HenrysCrew_OfferDrink_15_00");	//Затем, что я угощу тебя выпивкой.
+	AI_Output(other,self,"DIA_Addon_PIR_7_HenrysCrew_OfferDrink_15_00");	//Because I'll buy you a drink?
 	AI_Output(self,other,"DIA_Addon_Brandon_WannaLearn_04_03");	//(grinning) Not bad, kiddo! Got it - first try.
 	AI_Output(self,other,"DIA_Addon_Brandon_WannaLearn_04_04");	//But don't even bother to bring me some cheap rotgut.
 	MIS_Brandon_BringHering = LOG_RUNNING;
@@ -136,7 +136,7 @@ func int DIA_Addon_Brandon_HoleGrog_Condition()
 
 func void DIA_Addon_Brandon_HoleGrog_Info()
 {
-	AI_Output(other,self,"DIA_Addon_PIR_7_HenrysCrew_BringGrog_15_00");	//Я принесу тебе грога.
+	AI_Output(other,self,"DIA_Addon_PIR_7_HenrysCrew_BringGrog_15_00");	//I'll get you some grog.
 	AI_Output(self,other,"DIA_Addon_Brandon_HoleGrog_04_01");	//Are you trying to poison me???
 	AI_Output(self,other,"DIA_Addon_Brandon_HoleGrog_04_02");	//I'm NOT touching that muck! Do you have any idea what's IN there?
 	AI_Output(self,other,"DIA_Addon_Brandon_HoleGrog_04_03");	//Old Samuel has some GOOD stuff as well! Go get me some of THAT!
@@ -179,7 +179,7 @@ func int DIA_Addon_Brandon_SchnellerHering_Condition()
 
 func void DIA_Addon_Brandon_SchnellerHering_Info()
 {
-	AI_Output(other,self,"DIA_Addon_PIR_7_HenrysCrew_GiveGrog_15_00");	//Получай.
+	AI_Output(other,self,"DIA_Addon_PIR_7_HenrysCrew_GiveGrog_15_00");	//Here you go.
 	AI_WaitTillEnd(self,other);
 	B_GiveInvItems(other,self,ItFo_Addon_SchnellerHering,1);
 	B_UseItem(self,ItFo_Addon_SchnellerHering);

@@ -36,15 +36,15 @@ func int DIA_PAL_213_Schiffswache_FirstWarn_Condition()
 
 func void DIA_PAL_213_Schiffswache_FirstWarn_Info()
 {
-	AI_Output(self,other,"DIA_PAL_213_Schiffswache_FirstWarn_01_00");	//Стой! Куда это ты идешь?
-	AI_Output(other,self,"DIA_PAL_213_Schiffswache_FirstWarn_15_01");	//Я хотел...
+	AI_Output(self,other,"DIA_PAL_213_Schiffswache_FirstWarn_01_00");	//Wait a moment! Where do you think you're going?
+	AI_Output(other,self,"DIA_PAL_213_Schiffswache_FirstWarn_15_01");	//I wanted to ...
 	if((other.guild == GIL_PAL) || (other.guild == GIL_KDF))
 	{
-		AI_Output(self,other,"DIA_PAL_213_Schiffswache_FirstWarn_01_02");	//Извини. Но тебе сюда нельзя.
+		AI_Output(self,other,"DIA_PAL_213_Schiffswache_FirstWarn_01_02");	//Sorry. You can't go through here.
 	}
 	else
 	{
-		AI_Output(self,other,"DIA_PAL_213_Schiffswache_FirstWarn_01_03");	//Здесь не на что смотреть. Иди своей дорогой.
+		AI_Output(self,other,"DIA_PAL_213_Schiffswache_FirstWarn_01_03");	//There's nothing here to see. Now move along.
 	};
 	other.aivar[AIV_LastDistToWP] = Npc_GetDistToWP(other,PAL_213_Checkpoint);
 	self.aivar[AIV_Guardpassage_Status] = GP_FirstWarnGiven;
@@ -77,11 +77,11 @@ func void DIA_PAL_213_Schiffswache_SecondWarn_Info()
 {
 	if((other.guild == GIL_PAL) || (other.guild == GIL_KDF))
 	{
-		AI_Output(self,other,"DIA_PAL_213_Schiffswache_SecondWarn_01_00");	//Ни шагу дальше. Исключений нет ни для кого.
+		AI_Output(self,other,"DIA_PAL_213_Schiffswache_SecondWarn_01_00");	//Not one step further. No exceptions.
 	}
 	else
 	{
-		AI_Output(self,other,"DIA_PAL_213_Schiffswache_SecondWarn_01_01");	//Ты же не хочешь ЗАСТАВИТЬ меня ударить тебя, правда?
+		AI_Output(self,other,"DIA_PAL_213_Schiffswache_SecondWarn_01_01");	//You don't want to FORCE me to hurt you, do you?
 	};
 	other.aivar[AIV_LastDistToWP] = Npc_GetDistToWP(other,PAL_213_Checkpoint);
 	self.aivar[AIV_Guardpassage_Status] = GP_SecondWarnGiven;
@@ -140,10 +140,10 @@ func int DIA_PAL_213_Schiffswache_GoOnBoard_Condition()
 
 func void DIA_PAL_213_Schiffswache_GoOnBoard_Info()
 {
-	AI_Output(other,self,"DIA_PAL_213_Schiffswache_GoOnBoard_15_00");	//Я хочу попасть на борт корабля.
-	AI_Output(self,other,"DIA_PAL_213_Schiffswache_GoOnBoard_01_01");	//Никому не позволено входить на корабль! У меня есть приказ!
-	AI_Output(self,other,"DIA_PAL_213_Schiffswache_GoOnBoard_01_02");	//Я должен убить всякого, кто войдет на корабль без соответствующего разрешения.
-	AI_Output(self,other,"DIA_PAL_213_Schiffswache_GoOnBoard_01_03");	//Во имя Инноса, я буду защищать этот корабль даже ценой своей жизни.
+	AI_Output(other,self,"DIA_PAL_213_Schiffswache_GoOnBoard_15_00");	//I want to get aboard the ship.
+	AI_Output(self,other,"DIA_PAL_213_Schiffswache_GoOnBoard_01_01");	//No one may enter the ship! I have my orders!
+	AI_Output(self,other,"DIA_PAL_213_Schiffswache_GoOnBoard_01_02");	//I shall kill anyone who enters the ship without authorization.
+	AI_Output(self,other,"DIA_PAL_213_Schiffswache_GoOnBoard_01_03");	//In the name of Innos, I shall defend the ship with my life.
 };
 
 
@@ -167,10 +167,10 @@ func int DIA_PAL_213_Schiffswache_IAmKDF_Condition()
 
 func void DIA_PAL_213_Schiffswache_IAmKDF_Info()
 {
-	AI_Output(other,self,"DIA_PAL_213_Schiffswache_IAmKDF_15_00");	//Ты сомневаешься в намерениях мага Огня?
-	AI_Output(self,other,"DIA_PAL_213_Schiffswache_IAmKDF_01_01");	//(нервно) Нет, конечно же, нет. Да простит меня Иннос.
-	AI_Output(self,other,"DIA_PAL_213_Schiffswache_IAmKDF_01_02");	//(нервно) Маги Огня - стражи мудрости Инноса...
-	AI_Output(self,other,"DIA_PAL_213_Schiffswache_IAmKDF_01_03");	//(нервно) ...тот, кто сомневается в них, сомневается в Инносе и не заслуживает пощады.
+	AI_Output(other,self,"DIA_PAL_213_Schiffswache_IAmKDF_15_00");	//You question the wish of a Fire Magician?
+	AI_Output(self,other,"DIA_PAL_213_Schiffswache_IAmKDF_01_01");	//(nervous) No, of course not. May Innos forgive me.
+	AI_Output(self,other,"DIA_PAL_213_Schiffswache_IAmKDF_01_02");	//(nervous) The Magicians of Fire are the guardians of the wisdom of Innos ...
+	AI_Output(self,other,"DIA_PAL_213_Schiffswache_IAmKDF_01_03");	//(nervous) ... whoever doubts them, doubts Innos and forfeits any right to mercy.
 };
 
 
@@ -194,8 +194,8 @@ func int DIA_PAL_213_Schiffswache_IAmKDF2_Condition()
 
 func void DIA_PAL_213_Schiffswache_IAmKDF2_Info()
 {
-	AI_Output(other,self,"DIA_PAL_213_Schiffswache_IAmKDF2_15_00");	//Что будет, если я взойду на борт?
-	AI_Output(self,other,"DIA_PAL_213_Schiffswache_IAmKDF2_01_01");	//(нервно) Я должен убить... я хочу сказать, остановить тебя.
+	AI_Output(other,self,"DIA_PAL_213_Schiffswache_IAmKDF2_15_00");	//What happens if I go aboard?
+	AI_Output(self,other,"DIA_PAL_213_Schiffswache_IAmKDF2_01_01");	//(nervous) I shall kill... I mean, stop you.
 };
 
 
@@ -219,10 +219,10 @@ func int DIA_PAL_213_Schiffswache_IAmKDF3_Condition()
 
 func void DIA_PAL_213_Schiffswache_IAmKDF3_Info()
 {
-	AI_Output(other,self,"DIA_PAL_213_Schiffswache_IAmKDF3_15_00");	//Ты осмелишься атаковать мага Огня?
-	AI_Output(self,other,"DIA_PAL_213_Schiffswache_IAmKDF3_01_01");	//(нервно) Я никогда не подниму руку на мага.
-	AI_Output(other,self,"DIA_PAL_213_Schiffswache_IAmKDF3_15_02");	//Так что ты все-таки будешь делать, если я взойду на борт?
-	AI_Output(self,other,"DIA_PAL_213_Schiffswache_IAmKDF3_01_03");	//(робко) Ничего, господин.
+	AI_Output(other,self,"DIA_PAL_213_Schiffswache_IAmKDF3_15_00");	//You would attack a Fire Magician?
+	AI_Output(self,other,"DIA_PAL_213_Schiffswache_IAmKDF3_01_01");	//(nervous) I would never lay a hand on a magician.
+	AI_Output(other,self,"DIA_PAL_213_Schiffswache_IAmKDF3_15_02");	//So what would you do if I went aboard?
+	AI_Output(self,other,"DIA_PAL_213_Schiffswache_IAmKDF3_01_03");	//(sheepishly) Nothing, Sir.
 };
 
 
@@ -246,8 +246,8 @@ func int DIA_PAL_213_Schiffswache_IAmKDF4_Condition()
 
 func void DIA_PAL_213_Schiffswache_IAmKDF4_Info()
 {
-	AI_Output(other,self,"DIA_PAL_213_Schiffswache_IAmKDF4_15_00");	//Тогда я сейчас взойду на борт.
-	AI_Output(self,other,"DIA_PAL_213_Schiffswache_IAmKDF4_01_01");	//(нервно) Ты не должен делать этого, приказы лорда Хагена были вполне конкретными.
+	AI_Output(other,self,"DIA_PAL_213_Schiffswache_IAmKDF4_15_00");	//I will go aboard now.
+	AI_Output(self,other,"DIA_PAL_213_Schiffswache_IAmKDF4_01_01");	//(nervous) You mustn't do that, Lord Hagen's orders were quite clear.
 };
 
 
@@ -271,10 +271,10 @@ func int DIA_PAL_213_Schiffswache_IAmKDF5_Condition()
 
 func void DIA_PAL_213_Schiffswache_IAmKDF5_Info()
 {
-	AI_Output(other,self,"DIA_PAL_213_Schiffswache_IAmKDF5_15_00");	//Приказы лорда Хагена касаются и меня тоже?
-	AI_Output(self,other,"DIA_PAL_213_Schiffswache_IAmKDF5_01_01");	//(нервно) Я не знаю.
-	AI_Output(other,self,"DIA_PAL_213_Schiffswache_IAmKDF5_15_02");	//Сам подумай - разве лорд Хаген осмелился бы подозревать мага в воровстве?
-	AI_Output(self,other,"DIA_PAL_213_Schiffswache_IAmKDF5_01_03");	//Я в это не верю.
+	AI_Output(other,self,"DIA_PAL_213_Schiffswache_IAmKDF5_15_00");	//Do Lord Hagen's orders include me, too?
+	AI_Output(self,other,"DIA_PAL_213_Schiffswache_IAmKDF5_01_01");	//(nervous) I don't know.
+	AI_Output(other,self,"DIA_PAL_213_Schiffswache_IAmKDF5_15_02");	//Just think - would Lord Hagen dare to suspect a magician of theft?
+	AI_Output(self,other,"DIA_PAL_213_Schiffswache_IAmKDF5_01_03");	//I don't believe that.
 };
 
 
@@ -298,8 +298,8 @@ func int DIA_PAL_213_Schiffswache_IAmKDF6_Condition()
 
 func void DIA_PAL_213_Schiffswache_IAmKDF6_Info()
 {
-	AI_Output(other,self,"DIA_PAL_213_Schiffswache_IAmKDF6_15_00");	//В последний раз: позволь мне взойти на корабль!
-	AI_Output(self,other,"DIA_PAL_213_Schiffswache_IAmKDF6_01_01");	//(нервно) Понятно. Ты можешь взойти на корабль.
+	AI_Output(other,self,"DIA_PAL_213_Schiffswache_IAmKDF6_15_00");	//For the last time: Let me board the ship!
+	AI_Output(self,other,"DIA_PAL_213_Schiffswache_IAmKDF6_01_01");	//(nervous) Understood. You may go on board.
 	B_ShipIsFree();
 };
 
@@ -324,8 +324,8 @@ func int DIA_PAL_213_Schiffswache_IAmPAL_Condition()
 
 func void DIA_PAL_213_Schiffswache_IAmPAL_Info()
 {
-	AI_Output(other,self,"DIA_PAL_213_Schiffswache_IAmPAL_15_00");	//Ты не доверяешь мне, рыцарь?
-	AI_Output(self,other,"DIA_PAL_213_Schiffswache_IAmPAL_01_01");	//Никак нет, я просто выполняю приказ.
+	AI_Output(other,self,"DIA_PAL_213_Schiffswache_IAmPAL_15_00");	//Do you not trust me, knight?
+	AI_Output(self,other,"DIA_PAL_213_Schiffswache_IAmPAL_01_01");	//No, I just follow my orders.
 };
 
 
@@ -349,8 +349,8 @@ func int DIA_PAL_213_Schiffswache_IAmPAL2_Condition()
 
 func void DIA_PAL_213_Schiffswache_IAmPAL2_Info()
 {
-	AI_Output(other,self,"DIA_PAL_213_Schiffswache_IAmPAL2_15_00");	//Тогда ты должен знать, кто из нас выше званием.
-	AI_Output(self,other,"DIA_PAL_213_Schiffswache_IAmPAL2_01_01");	//Так точно!
+	AI_Output(other,self,"DIA_PAL_213_Schiffswache_IAmPAL2_15_00");	//Then you should know which of us has the higher rank.
+	AI_Output(self,other,"DIA_PAL_213_Schiffswache_IAmPAL2_01_01");	//Yes, Sir!
 };
 
 
@@ -374,8 +374,8 @@ func int DIA_PAL_213_Schiffswache_IAmPAL3_Condition()
 
 func void DIA_PAL_213_Schiffswache_IAmPAL3_Info()
 {
-	AI_Output(other,self,"DIA_PAL_213_Schiffswache_IAmPAL3_15_00");	//И я приказываю тебе пропустить меня на этот корабль.
-	AI_Output(self,other,"DIA_PAL_213_Schiffswache_IAmPAL3_01_01");	//Есть, сэр, вы можете взойти на корабль.
+	AI_Output(other,self,"DIA_PAL_213_Schiffswache_IAmPAL3_15_00");	//I hereby command you to grant me access to the ship.
+	AI_Output(self,other,"DIA_PAL_213_Schiffswache_IAmPAL3_01_01");	//Understood, Sir, access will be granted.
 	B_ShipIsFree();
 };
 
@@ -400,8 +400,8 @@ func int DIA_PAL_213_Schiffswache_IAmDJG_Condition()
 
 func void DIA_PAL_213_Schiffswache_IAmDJG_Info()
 {
-	AI_Output(other,self,"DIA_PAL_213_Schiffswache_IAmDJG_15_00");	//А этот вопрос нельзя как-нибудь решить?
-	AI_Output(self,other,"DIA_PAL_213_Schiffswache_IAmDJG_01_01");	//Я не понимаю.
+	AI_Output(other,self,"DIA_PAL_213_Schiffswache_IAmDJG_15_00");	//Is there nothing to be done about that?
+	AI_Output(self,other,"DIA_PAL_213_Schiffswache_IAmDJG_01_01");	//I don't think I understand.
 };
 
 
@@ -425,8 +425,8 @@ func int DIA_PAL_213_Schiffswache_IAmDJG2_Condition()
 
 func void DIA_PAL_213_Schiffswache_IAmDJG2_Info()
 {
-	AI_Output(other,self,"DIA_PAL_213_Schiffswache_IAmDJG2_15_00");	//Я могу дать тебе денег. За то, что ты будешь смотреть в другую сторону.
-	AI_Output(self,other,"DIA_PAL_213_Schiffswache_IAmDJG2_01_01");	//Меня нельзя подкупить, и если ты сейчас не исчезнешь, я сочту это оскорблением.
+	AI_Output(other,self,"DIA_PAL_213_Schiffswache_IAmDJG2_15_00");	//I could give you money. For looking the other way.
+	AI_Output(self,other,"DIA_PAL_213_Schiffswache_IAmDJG2_01_01");	//I cannot be bribed, and if you don't disappear right now, I will take that as an insult.
 };
 
 
@@ -453,11 +453,11 @@ func int DIA_PAL_213_Schiffswache_IAmDJG3_Condition()
 
 func void DIA_PAL_213_Schiffswache_IAmDJG3_Info()
 {
-	AI_Output(other,self,"DIA_PAL_213_Schiffswache_IAmDJG3_15_00");	//У меня письменное разрешение. Я уполномочен взойти на этот корабль.
-	AI_Output(self,other,"DIA_PAL_213_Schiffswache_IAmDJG3_01_01");	//Дай я взгляну.
+	AI_Output(other,self,"DIA_PAL_213_Schiffswache_IAmDJG3_15_00");	//I have a written authorization. I am permitted to board the ship.
+	AI_Output(self,other,"DIA_PAL_213_Schiffswache_IAmDJG3_01_01");	//Let me see.
 	B_GiveInvItems(other,self,ItWr_ForgedShipLetter_MIS,1);
 	B_ReadFakeItem(self,other,FakeScroll,1);
-	AI_Output(self,other,"DIA_PAL_213_Schiffswache_IAmDJG3_01_02");	//Все правильно, ты можешь пройти.
+	AI_Output(self,other,"DIA_PAL_213_Schiffswache_IAmDJG3_01_02");	//All right, you may pass.
 	B_ShipIsFree();
 };
 

@@ -28,14 +28,14 @@ func int DIA_MIL_304_Torwache_WASMACHSTDU_Condition()
 
 func void DIA_MIL_304_Torwache_WASMACHSTDU_Info()
 {
-	AI_Output(other,self,"DIA_MIL_304_Torwache_WASMACHSTDU_15_00");	// ак дела?
+	AI_Output(other,self,"DIA_MIL_304_Torwache_WASMACHSTDU_15_00");	//So how are things?
 	if((other.guild == GIL_PAL) || (other.guild == GIL_KDF))
 	{
-		AI_Output(self,other,"DIA_MIL_304_Torwache_WASMACHSTDU_08_01");	//ћне не на что жаловатьс€. я выполн€ю свои об€занности, как того желает »ннос.
+		AI_Output(self,other,"DIA_MIL_304_Torwache_WASMACHSTDU_08_01");	//I can't complain. I do my duty as Innos expects of me.
 	}
 	else
 	{
-		AI_Output(self,other,"DIA_MIL_304_Torwache_WASMACHSTDU_08_02");	//Ёй, хватит нести чушь вроде 'как поживаешь'. ”бирайс€ с глаз моих, пон€тно?
+		AI_Output(self,other,"DIA_MIL_304_Torwache_WASMACHSTDU_08_02");	//Hey, don't try pulling that 'so how are things' number here. Just get out of my sight, okay?
 	};
 	AI_StopProcessInfos(self);
 };

@@ -232,7 +232,7 @@ func int DIA_PAL_205_Torwache_PassAsArmoredMIL_Condition()
 
 func void DIA_PAL_205_Torwache_PassAsArmoredMIL_Info()
 {
-	AI_Output(self,other,"DIA_PAL_205_Torwache_PassAsMIL_12_01");	//’орошо, ты можешь войти.
+	AI_Output(self,other,"DIA_PAL_205_Torwache_PassAsMIL_12_01");	//All right, you can go in.
 	B_CityHallPass();
 	AI_StopProcessInfos(self);
 };
@@ -259,14 +259,14 @@ func int DIA_PAL_205_Torwache_PassAsMIL_Condition()
 
 func void DIA_PAL_205_Torwache_PassAsMIL_Info()
 {
-	AI_Output(other,self,"DIA_PAL_205_Torwache_PassAsMIL_15_00");	//я состою в ополчении.
+	AI_Output(other,self,"DIA_PAL_205_Torwache_PassAsMIL_15_00");	//I am a member of the militia.
 	if(B_GetGreatestPetzCrime(self) >= CRIME_ATTACK)
 	{
 		B_PAL_205_Torwache_Crimes();
 	}
 	else
 	{
-		AI_Output(self,other,"DIA_PAL_205_Torwache_PassAsMIL_12_01");	//’орошо, ты можешь войти.
+		AI_Output(self,other,"DIA_PAL_205_Torwache_PassAsMIL_12_01");	//All right, you can go in.
 		B_CityHallPass();
 	};
 	AI_StopProcessInfos(self);
@@ -332,14 +332,14 @@ func int DIA_PAL_205_Torwache_PassAsSLD_Condition()
 
 func void DIA_PAL_205_Torwache_PassAsSLD_Info()
 {
-	AI_Output(other,self,"DIA_PAL_205_Torwache_PassAsSLD_15_00");	//ƒай мне пройти, € несу послание от наемников.
+	AI_Output(other,self,"DIA_PAL_205_Torwache_PassAsSLD_15_00");	//Let me through, I bear a message from the mercenaries.
 	if(B_GetGreatestPetzCrime(self) >= CRIME_ATTACK)
 	{
 		B_PAL_205_Torwache_Crimes();
 	}
 	else
 	{
-		AI_Output(self,other,"DIA_PAL_205_Torwache_PassAsSLD_12_01");	//’орошо, но предупреждаю теб€. ≈сли возникнут какие-нибудь проблемы, то ты не успеешь даже пожалеть об этом.
+		AI_Output(self,other,"DIA_PAL_205_Torwache_PassAsSLD_12_01");	//All right, but I'm warning you. If you cause any trouble here, you won't have time to regret it.
 		B_CityHallPass();
 	};
 	AI_StopProcessInfos(self);

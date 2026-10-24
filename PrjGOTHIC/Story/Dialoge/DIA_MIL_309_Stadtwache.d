@@ -28,32 +28,32 @@ func int DIA_MIL_309_Stadtwache_Hallo_Condition()
 
 func void DIA_MIL_309_Stadtwache_Hallo_Info()
 {
-	AI_Output(other,self,"DIA_MIL_309_Stadtwache_Hallo_15_00");	//В чем дело?
+	AI_Output(other,self,"DIA_MIL_309_Stadtwache_Hallo_15_00");	//What's up?
 	if((other.guild == GIL_MIL) || (other.guild == GIL_PAL) || (other.guild == GIL_KDF))
 	{
-		AI_Output(self,other,"DIA_MIL_309_Stadtwache_Hallo_06_01");	//Все в порядке. Но мы должны быть настороже.
+		AI_Output(self,other,"DIA_MIL_309_Stadtwache_Hallo_06_01");	//All is quiet. We shall keep our eyes peeled.
 	}
 	else if(B_GetGreatestPetzCrime(self) >= CRIME_ATTACK)
 	{
-		AI_Output(self,other,"DIA_MIL_309_Stadtwache_Hallo_06_05");	//Возвращайся туда, откуда выполз, подонок!
+		AI_Output(self,other,"DIA_MIL_309_Stadtwache_Hallo_06_05");	//Crawl back under your rock, you lowlife!
 	}
 	else if(Stadtwache_310.aivar[AIV_PASSGATE] == FALSE)
 	{
-		AI_Output(self,other,"DIA_MIL_309_Stadtwache_Hallo_06_02");	//Послушай. Мы не можем пропустить тебя в город.
-		AI_Output(self,other,"DIA_MIL_309_Stadtwache_Hallo_06_03");	//Но я дам тебе совет, и совершенно бесплатно.
-		AI_Output(self,other,"DIA_MIL_309_Stadtwache_Hallo_06_04");	//Держись подальше от этого леса впереди - там бродят полчища ужасных монстров.
+		AI_Output(self,other,"DIA_MIL_309_Stadtwache_Hallo_06_02");	//Now listen. We can't let you into the city.
+		AI_Output(self,other,"DIA_MIL_309_Stadtwache_Hallo_06_03");	//But I'll give you a tip, it's completely free of charge.
+		AI_Output(self,other,"DIA_MIL_309_Stadtwache_Hallo_06_04");	//Stay well away from the forest in front of us - it's haunted by ferocious monsters.
 	}
 	else
 	{
 		if(MIL_309_News == FALSE)
 		{
-			AI_Output(self,other,"DIA_MIL_309_Stadtwache_Hallo_06_06");	//Послушай, ты имеешь право находиться в городе. Но это не означает, что ты можешь делать здесь все, что тебе заблагорассудится.
-			AI_Output(self,other,"DIA_MIL_309_Stadtwache_Hallo_06_07");	//Если ты не придерживаешься общепринятых правил, ты потеряешь свои права здесь!
+			AI_Output(self,other,"DIA_MIL_309_Stadtwache_Hallo_06_06");	//Listen - you now have access to the city. But that doesn't mean that you can do whatever you want around here.
+			AI_Output(self,other,"DIA_MIL_309_Stadtwache_Hallo_06_07");	//If you don't stick to the rules, you'll lose all your rights here!
 			MIL_309_News = TRUE;
 		}
 		else
 		{
-			AI_Output(self,other,"DIA_MIL_309_Stadtwache_Hallo_06_08");	//Давай - проходи!
+			AI_Output(self,other,"DIA_MIL_309_Stadtwache_Hallo_06_08");	//Move on - go ahead!
 		};
 	};
 	AI_StopProcessInfos(self);

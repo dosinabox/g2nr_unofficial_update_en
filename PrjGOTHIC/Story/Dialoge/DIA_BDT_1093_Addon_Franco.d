@@ -120,8 +120,8 @@ func void DIA_Addon_Franco_Wo_Info()
 
 func void B_LoganIsDead()
 {
-	AI_Output(self,other,"DIA_Addon_Franco_Tot_08_01");	//Черт! Он был нашим лучшим охотником. Дьявол, опять эти проблемы.
-	AI_Output(self,other,"DIA_Addon_Franco_Tot_08_02");	//Ну ладно. Но я уже послал в лагерь другого человека.
+	AI_Output(self,other,"DIA_Addon_Franco_Tot_08_01");	//Damn. He was the best hunter we had out here. Cursed nuisance.
+	AI_Output(self,other,"DIA_Addon_Franco_Tot_08_02");	//Be that as it may, I already sent someone else into the camp.
 };
 
 instance DIA_Addon_Franco_Tot(C_Info)
@@ -147,7 +147,7 @@ func int DIA_Addon_Franco_Tot_Condition()
 
 func void DIA_Addon_Franco_Tot_Info()
 {
-	AI_Output(other,self,"DIA_Addon_Franco_Tot_15_00");	//Логан мертв.
+	AI_Output(other,self,"DIA_Addon_Franco_Tot_15_00");	//Logan is dead.
 	B_LoganIsDead();
 	if(MIS_HlpLogan == LOG_RUNNING)
 	{
@@ -330,9 +330,9 @@ func int DIA_Addon_Franco_Tafel_Condition()
 
 func void DIA_Addon_Franco_Tafel_Info()
 {
-	AI_Output(other,self,"DIA_Addon_Franco_Tafel_15_00");	//Вот твоя каменная табличка.
+	AI_Output(other,self,"DIA_Addon_Franco_Tafel_15_00");	//Here's the stone tablet.
 	B_GiveInvItems(other,self,ItMi_Addon_Stone_04,1);
-	AI_Output(self,other,"DIA_Addon_Franco_Tafel_08_01");	//Очень хорошо. Ворон будет доволен.
+	AI_Output(self,other,"DIA_Addon_Franco_Tafel_08_01");	//Good, very good. Raven will be pleased with you.
 	MIS_HlpEdgor = LOG_SUCCESS;
 	B_GivePlayerXP(XP_Addon_HlpEdgor);
 	B_LogEntry(TOPIC_Addon_Franco,"Я принес Франко его каменную табличку.");

@@ -91,13 +91,13 @@ func void DIA_BDT_1024_MalethsBandit_AMBUSH_Info()
 	AI_Output(other,self,"DIA_Attila_Willkommen_15_01");	//Who are you, and what do you want from me?
 	AI_Output(self,other,"DIA_Addon_Dexter_Hallo_09_06");	//Me? Nothing whatsoever. But my boss is hell-bent on seeing you dead.
 	AI_Output(other,self,"DIA_Attila_Hallo_Warum_15_00");	//Why do you want to kill me?
-	AI_Output(self,other,"DIA_Dexter_Hallo_09_05");	//Когда я пытался выбраться из Долины Рудников, солдаты обнаружили меня и устроили мне ловушку.
-	AI_Output(self,other,"DIA_Dexter_Hallo_09_06");	//Я уже думал, что мне конец, но неожиданно эта... фигура... появилась во тьме.
-	AI_Output(self,other,"DIA_Dexter_Hallo_09_07");	//На нем была черная ряса с капюшоном, нависавшим над его лицом. И он заговорил голосом, лишь отдаленно напоминающим человеческий.
-	AI_Output(self,other,"DIA_Dexter_Hallo_09_08");	//Он предложил мне свою помощь. Он вывел меня из Долины и предложил тысячу золотых за твою голову.
-	AI_Output(self,other,"DIA_Dexter_Hallo_09_09");	//Эй, а что мне было делать? Если бы я отказался, он убил бы меня!
-	AI_Output(other,self,"DIA_Dexter_Wo_15_00");	//Где мне найти этого человека?
-	AI_Output(self,other,"DIA_Dexter_Wo_09_02");	//Этот парень здесь, и он не один. Их тут много, они повсюду! И они ищут тебя.
-	AI_Output(self,other,"DIA_Dexter_Kill_09_00");	//Я предупредил тебя. Если я не убью тебя, они убьют меня. Так что ты не оставляешь мне выбора.
+	AI_Output(self,other,"DIA_Dexter_Hallo_09_05");	//When i tried to escape the Valley of Mines, the soldiers discovered me and drove me into a trap.
+	AI_Output(self,other,"DIA_Dexter_Hallo_09_06");	//I thought I was done for, but then suddenly this... figure appeared out of the darkness.
+	AI_Output(self,other,"DIA_Dexter_Hallo_09_07");	//He wore a black robe with a hood and a mask over his face. And he spoke with a voice that was altogether not human.
+	AI_Output(self,other,"DIA_Dexter_Hallo_09_08");	//But he offered me his help. he brought me out of the valley, and offered me a thousand gold pieces for your head.
+	AI_Output(self,other,"DIA_Dexter_Hallo_09_09");	//Hey, what was I supposed to do? If I'd turned him down, he'd have killed me!
+	AI_Output(other,self,"DIA_Dexter_Wo_15_00");	//Where can I find this man?
+	AI_Output(self,other,"DIA_Dexter_Wo_09_02");	//The guy is here, and he's not alone. There's a whole mob of those boys everywhere, and they're looking for you.
+	AI_Output(self,other,"DIA_Dexter_Kill_09_00");	//I warned you, if I don't kill you, he'll kill me. So, you leave me no choice.
 };
 

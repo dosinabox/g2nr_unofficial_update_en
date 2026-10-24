@@ -995,9 +995,9 @@ func int DIA_Torlof_DMTSuccess_Condition()
 
 func void DIA_Torlof_DMTSuccess_Info()
 {
-	AI_Output(other,self,"DIA_Torlof_DMTSuccess_15_00");	//Ћюди с гор в черных р€сах больше не будут беспокоить нас.
-	AI_Output(self,other,"DIA_Torlof_DMTSuccess_01_01");	//“ы смог разобратьс€ с ними? ќтлично!
-	AI_Output(self,other,"DIA_Torlof_DMTSuccess_01_02");	//я сразу не довер€л этим парн€м. «а версту было видно, что от них будут одни непри€тности...
+	AI_Output(other,self,"DIA_Torlof_DMTSuccess_15_00");	//The black-hooded men in the mountains are no longer with us.
+	AI_Output(self,other,"DIA_Torlof_DMTSuccess_01_01");	//You were able to deal with them? Good man!
+	AI_Output(self,other,"DIA_Torlof_DMTSuccess_01_02");	//I didn't trust those guys one bit. They were bound to cause a lot of trouble ...
 	MIS_Torlof_DMT = LOG_SUCCESS;
 	B_GivePlayerXP(XP_Torlof_DMT);
 };

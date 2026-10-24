@@ -71,48 +71,48 @@ func int DIA_MIL_333_Stadtwache_FirstWarn_Condition()
 
 func void DIA_MIL_333_Stadtwache_FirstWarn_Info()
 {
-	AI_Output(self,other,"DIA_MIL_333_Stadtwache_FirstWarn_06_00");	//СТОЙ!
+	AI_Output(self,other,"DIA_MIL_333_Stadtwache_FirstWarn_06_00");	//HALT!
 	if(B_GetGreatestPetzCrime(self) >= CRIME_ATTACK)
 	{
-		AI_Output(other,self,"DIA_MIL_333_Stadtwache_FirstWarn_15_01");	//(вздыхает) Что еще?
-		AI_Output(self,other,"DIA_MIL_333_Stadtwache_FirstWarn_06_02");	//Ты прекрасно знаешь, что!
+		AI_Output(other,self,"DIA_MIL_333_Stadtwache_FirstWarn_15_01");	//(sighs) What is it?
+		AI_Output(self,other,"DIA_MIL_333_Stadtwache_FirstWarn_06_02");	//You know that only too well!
 		if(B_GetGreatestPetzCrime(self) == CRIME_MURDER)
 		{
-			AI_Output(self,other,"DIA_MIL_333_Stadtwache_FirstWarn_06_03");	//Ты разыскиваешься за убийство в городе!
+			AI_Output(self,other,"DIA_MIL_333_Stadtwache_FirstWarn_06_03");	//You're wanted for murder in town!
 		}
 		else if(B_GetGreatestPetzCrime(self) == CRIME_THEFT)
 		{
-			AI_Output(self,other,"DIA_MIL_333_Stadtwache_FirstWarn_06_04");	//Мы не потерпим здесь грязных воров!
+			AI_Output(self,other,"DIA_MIL_333_Stadtwache_FirstWarn_06_04");	//We need no filthy thieves around here!
 		}
 		else if(B_GetGreatestPetzCrime(self) == CRIME_ATTACK)
 		{
-			AI_Output(self,other,"DIA_MIL_333_Stadtwache_FirstWarn_06_05");	//Нам не нужны смутьяны в городе!
+			AI_Output(self,other,"DIA_MIL_333_Stadtwache_FirstWarn_06_05");	//We have no use for troublemakers in our town!
 		};
-		AI_Output(self,other,"DIA_MIL_333_Stadtwache_FirstWarn_06_06");	//С чего ты взял, что мы должны впустить тебя?
+		AI_Output(self,other,"DIA_MIL_333_Stadtwache_FirstWarn_06_06");	//Why do you think we should let you in?
 	}
 	else
 	{
 		if(!Npc_HasEquippedArmor(other) || (VisibleGuild(other) == GIL_BAU))
 		{
-			AI_Output(other,self,"DIA_MIL_333_Stadtwache_FirstWarn_15_07");	//Да?
-			AI_Output(self,other,"DIA_MIL_333_Stadtwache_FirstWarn_06_08");	//Ты похож на нищего. В этом городе нам не нужны люди, у которых нет денег.
+			AI_Output(other,self,"DIA_MIL_333_Stadtwache_FirstWarn_15_07");	//Yes?
+			AI_Output(self,other,"DIA_MIL_333_Stadtwache_FirstWarn_06_08");	//You look like a poor blighter. In this town, we have no use for people without money.
 			if(Npc_HasItems(other,ItWr_Passierschein))
 			{
-				AI_Output(other,self,"DIA_MIL_333_Stadtwache_FirstWarn_15_09");	//Но у меня есть пропуск!
-				AI_Output(self,other,"DIA_MIL_333_Stadtwache_FirstWarn_06_10");	//Он годен только для других ворот!
+				AI_Output(other,self,"DIA_MIL_333_Stadtwache_FirstWarn_15_09");	//But I've got a pass!
+				AI_Output(self,other,"DIA_MIL_333_Stadtwache_FirstWarn_06_10");	//That one's only good for the other gate!
 			};
 			if(Npc_KnowsInfo(other,DIA_MIL_310_Stadtwache_MilizWerden) && (other.guild == GIL_NONE))
 			{
-				AI_Output(other,self,"DIA_MIL_333_Stadtwache_FirstWarn_15_11");	//Но я хочу вступить в городскую стражу!
-				AI_Output(self,other,"DIA_MIL_333_Stadtwache_FirstWarn_06_12");	//Ха! Не смеши меня! Иди к другим воротам и попробуй рассказать это там.
-				AI_Output(other,self,"DIA_MIL_333_Stadtwache_FirstWarn_15_13");	//Я уже был там, они отправили меня сюда.
-				AI_Output(self,other,"DIA_MIL_333_Stadtwache_FirstWarn_06_14");	//(грязный смех) Ох, парень! Они всегда посылают к нам сливки общества...
+				AI_Output(other,self,"DIA_MIL_333_Stadtwache_FirstWarn_15_11");	//But I'm planning to join the city guard!
+				AI_Output(self,other,"DIA_MIL_333_Stadtwache_FirstWarn_06_12");	//Hah! Don't make me laugh! Go to the other gate and try to sell that story to THEM.
+				AI_Output(other,self,"DIA_MIL_333_Stadtwache_FirstWarn_15_13");	//I've already been there - they sent me to you.
+				AI_Output(self,other,"DIA_MIL_333_Stadtwache_FirstWarn_06_14");	//(dirty laugh) Oh man! They're always sending us the cream of the crop ...
 			};
 		}
 		else
 		{
-			AI_Output(other,self,"DIA_MIL_333_Stadtwache_FirstWarn_15_15");	//(спокойно) Что?
-			AI_Output(self,other,"DIA_MIL_333_Stadtwache_FirstWarn_06_16");	//Я просто хотел посмотреть на тебя. Ох, да похоже, у тебя есть деньги. Проходи.
+			AI_Output(other,self,"DIA_MIL_333_Stadtwache_FirstWarn_15_15");	//(calmly) What?
+			AI_Output(self,other,"DIA_MIL_333_Stadtwache_FirstWarn_06_16");	//Just wanted to have a look at you. Oh well, you seem to have some money. Go on in.
 			B_CitySecondGatesPass();
 			AI_StopProcessInfos(self);
 		};
@@ -143,7 +143,7 @@ func int DIA_MIL_333_Stadtwache_SecondWarn_Condition()
 
 func void DIA_MIL_333_Stadtwache_SecondWarn_Info()
 {
-	AI_Output(self,other,"DIA_MIL_333_Stadtwache_SecondWarn_06_00");	//У тебя со слухом все в порядке? Еще один шаг, и ты познакомишься с моим мечом!
+	AI_Output(self,other,"DIA_MIL_333_Stadtwache_SecondWarn_06_00");	//Something wrong with your ears? Take one more step and you'll feel my blade!
 	other.aivar[AIV_LastDistToWP] = Npc_GetDistToWP(other,MIL_333_Checkpoint);
 	self.aivar[AIV_Guardpassage_Status] = GP_SecondWarnGiven;
 	AI_StopProcessInfos(self);
@@ -173,7 +173,7 @@ func void DIA_MIL_333_Stadtwache_Attack_Info()
 {
 	other.aivar[AIV_LastDistToWP] = 0;
 	self.aivar[AIV_Guardpassage_Status] = GP_NONE;
-	AI_Output(self,other,"DIA_MIL_333_Stadtwache_Attack_06_00");	//Ты сам напросился...
+	AI_Output(self,other,"DIA_MIL_333_Stadtwache_Attack_06_00");	//You asked for it...
 	AI_StopProcessInfos(self);
 	B_Attack(self,other,AR_GuardStopsIntruder,0);
 };
@@ -200,20 +200,20 @@ func int DIA_MIL_333_Stadtwache_Bribe_Condition()
 
 func void DIA_MIL_333_Stadtwache_Bribe_Info()
 {
-	AI_Output(other,self,"DIA_MIL_333_Stadtwache_Bribe_15_00");	//Вот 100 золотых. Позволь мне пройти!
+	AI_Output(other,self,"DIA_MIL_333_Stadtwache_Bribe_15_00");	//Here's 100 gold pieces. Let me pass!
 	if(B_GiveInvItems(other,self,ItMi_Gold,100))
 	{
-		AI_Output(self,other,"DIA_MIL_333_Stadtwache_Bribe_06_01");	//(жадно) 100 золотых - это неплохо. Проходи, конечно.
+		AI_Output(self,other,"DIA_MIL_333_Stadtwache_Bribe_06_01");	//(greedily) 100 pieces of gold sounds fine. In you go, then.
 		if(B_GetGreatestPetzCrime(self) >= CRIME_ATTACK)
 		{
-			AI_Output(self,other,"DIA_MIL_333_Stadtwache_Bribe_06_02");	//И сразу иди к Андрэ! Или я в следующий раз опять возьму с тебя 100 золотых!
+			AI_Output(self,other,"DIA_MIL_333_Stadtwache_Bribe_06_02");	//And go directly to Andre! Or I'll charge you another 100 gold pieces the next time!
 		};
 		B_CitySecondGatesPass();
 		MIL_333_Personal_AbsolutionLevel = B_GetCurrentAbsolutionLevel(self) + 1;
 	}
 	else
 	{
-		AI_Output(self,other,"DIA_MIL_333_Stadtwache_Bribe_06_03");	//Что?! Где?! Я не вижу золота. Проваливай!
+		AI_Output(self,other,"DIA_MIL_333_Stadtwache_Bribe_06_03");	//What?! Where?! I don't see any gold coins. Get lost!
 		AI_PlayAni(self,"T_GETLOST");
 	};
 	AI_StopProcessInfos(self);
@@ -243,7 +243,7 @@ func void DIA_MIL_333_Stadtwache_PERM_Info()
 {
 	B_StopLookAt(self);
 	AI_PlayAni(self,"T_HGUARD_COMEIN");
-	AI_Output(self,other,"DIA_MIL_333_Stadtwache_PERM_06_00");	//Проходи!
+	AI_Output(self,other,"DIA_MIL_333_Stadtwache_PERM_06_00");	//Move on!
 	AI_StopProcessInfos(self);
 };
 

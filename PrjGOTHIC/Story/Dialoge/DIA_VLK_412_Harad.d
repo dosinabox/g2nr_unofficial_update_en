@@ -1058,7 +1058,7 @@ func void B_Harad_HaveFunWithYourSword()
 
 func void DIA_Harad_Erzklingen_2H()
 {
-	AI_Output(other,self,"DIA_Harad_Erzklingen_2H_15_00");	//Я возьму двуручный меч!
+	AI_Output(other,self,"DIA_Harad_Erzklingen_2H_15_00");	//I'll take the two-handed sword!
 	if(Npc_HasItems(other,ItMi_Gold) >= Value_Blessed_2H_1)
 	{
 		B_GiveInvItems(other,self,ItMi_Gold,Value_Blessed_2H_1);
@@ -1075,7 +1075,7 @@ func void DIA_Harad_Erzklingen_2H()
 
 func void DIA_Harad_Erzklingen_1H()
 {
-	AI_Output(other,self,"DIA_Harad_Erzklingen_1H_15_00");	//Я возьму одноручный меч!
+	AI_Output(other,self,"DIA_Harad_Erzklingen_1H_15_00");	//I'll take the one-handed sword!
 	if(Npc_HasItems(other,ItMi_Gold) >= Value_Blessed_1H_1)
 	{
 		B_GiveInvItems(other,self,ItMi_Gold,Value_Blessed_1H_1);

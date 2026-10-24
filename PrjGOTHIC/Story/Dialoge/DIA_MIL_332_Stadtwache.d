@@ -39,8 +39,8 @@ func int DIA_MIL_332_Stadtwache_PERM_Condition()
 
 func void DIA_MIL_332_Stadtwache_PERM_Info()
 {
-	AI_Output(other,self,"DIA_MIL_332_Stadtwache_PERM_15_00");	//Как дела?
-	AI_Output(self,other,"DIA_MIL_332_Stadtwache_PERM_04_01");	//Проходи! Я на посту!
+	AI_Output(other,self,"DIA_MIL_332_Stadtwache_PERM_15_00");	//How's it going?
+	AI_Output(self,other,"DIA_MIL_332_Stadtwache_PERM_04_01");	//Move along! I'm on duty!
 	AI_StopProcessInfos(self);
 };
 

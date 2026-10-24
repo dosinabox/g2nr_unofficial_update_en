@@ -554,7 +554,7 @@ func void DIA_Jora_BUYAlriksSchwert_Info()
 	else
 	{
 		AI_Output(self,other,"DIA_Jora_BUYAlriksSchwert_08_05");	//You don't have enough gold. But don't worry - I'll keep the sword for a while. Come back later, then...
-//		AI_Output(self,other,"DIA_Jora_BUYAlriksSchwert_08_03");	//You can always do that - for 50 gold pieces it's yours.
+		AI_Output(self,other,"DIA_Jora_BUYAlriksSchwert_08_03");	//You can always do that - for 50 gold pieces it's yours.
 	};
 };
 

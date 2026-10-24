@@ -268,7 +268,7 @@ func void DIA_PC_Thief_DI_UndeadDragonDead_Info()
 		AI_Output(other,self,"DIA_PC_Thief_DI_UndeadDragonDead_15_06");	//What are you going to do now?
 		if(MIS_HelpDiegoNW != LOG_SUCCESS)
 		{
-			AI_Output(self,other,"DIA_DiegoNW_NeedHelp_Problem_WillHelpYou_11_01");	//Я спрятал небольшое состояние в Долине Рудников...
+			AI_Output(self,other,"DIA_DiegoNW_NeedHelp_Problem_WillHelpYou_11_01");	//I've hidden a small fortune in the Valley of the Mines.
 		}
 		else
 		{

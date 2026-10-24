@@ -488,7 +488,7 @@ func int DIA_DiegoNW_Teach_Condition()
 func void DIA_DiegoNW_Teach_Info()
 {
 	AI_Output(other,self,"DIA_DiegoNW_Teach_15_00");	//Teach me.
-	AI_Output(self,other,"DIA_Addon_DiegoOW_Teach_11_01");	//Конечно. Что ты хочешь знать?
+	AI_Output(self,other,"DIA_Addon_DiegoOW_Teach_11_01");	//Sure, what would you like to know?
 	DiegoNW_Merke_DEX = ATR_Training[ATR_DEXTERITY];
 	DiegoNW_Merke_STR = ATR_Training[ATR_STRENGTH];
 	B_BuildLearnDialog_Diego_NW();
@@ -502,7 +502,7 @@ func void DIA_DiegoNW_Teach_BACK()
 	};
 	if(DiegoNW_Merke_STR < ATR_Training[ATR_STRENGTH])
 	{
-		AI_Output(self,other,"DIA_Addon_DiegoOW_Teach_11_03");	//(оценивающе) Очень хорошо. Твоя сила увеличилась.
+		AI_Output(self,other,"DIA_Addon_DiegoOW_Teach_11_03");	//(appraisingly) Good. Your strength has increased.
 	};
 	Info_ClearChoices(DIA_DiegoNW_Teach);
 };

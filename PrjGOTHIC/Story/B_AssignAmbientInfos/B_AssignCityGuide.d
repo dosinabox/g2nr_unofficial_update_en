@@ -51,7 +51,7 @@ func int DIA_CityGuide_Condition()
 
 func void DIA_CityGuide_Info()
 {
-	AI_Output(other,self,"DIA_CityGuide_15_00");	//Что ты можешь рассказать мне об этом квартале?
+	AI_Output(other,self,"DIA_CityGuide_15_00");	//What can you tell me about this area?
 	if(C_NpcIsInQuarter(self) == Q_UNTERSTADT)
 	{
 		B_Say(self,other,"$UNTERSTADT");
@@ -86,13 +86,13 @@ func void DIA_CityGuide_Info()
 
 func void DIA_CityGuide_Back()
 {
-	AI_Output(other,self,"DIA_CityGuide_BACK_15_00");	//Спасибо. Именно это я и хотел узнать!
+	AI_Output(other,self,"DIA_CityGuide_BACK_15_00");	//Thanks - that was all I wanted to know!
 	Info_ClearChoices(DIA_CityGuide);
 };
 
 func void DIA_CityGuide_Unterstadt()
 {
-	AI_Output(other,self,"DIA_CityGuide_UNTERSTADT_15_00");	//Как мне попасть в нижнюю часть города?
+	AI_Output(other,self,"DIA_CityGuide_UNTERSTADT_15_00");	//How do I get to the lower part of town?
 	if(C_NpcIsInQuarter(self) == Q_OBERSTADT)
 	{
 		B_Say(self,other,"$OBERSTADT_2_UNTERSTADT");
@@ -126,7 +126,7 @@ func void DIA_CityGuide_Unterstadt()
 
 func void DIA_CityGuide_Oberstadt()
 {
-	AI_Output(other,self,"DIA_CityGuide_OBERSTADT_15_00");	//Как мне попасть в верхний квартал?
+	AI_Output(other,self,"DIA_CityGuide_OBERSTADT_15_00");	//How to I get to the upper quarter?
 	if(C_NpcIsInQuarter(self) == Q_UNTERSTADT)
 	{
 		B_Say(self,other,"$UNTERSTADT_2_OBERSTADT");
@@ -165,7 +165,7 @@ func void DIA_CityGuide_Oberstadt()
 
 func void DIA_CityGuide_Tempel()
 {
-	AI_Output(other,self,"DIA_CityGuide_TEMPEL_15_00");	//Я ищу храм.
+	AI_Output(other,self,"DIA_CityGuide_TEMPEL_15_00");	//I'm looking for the temple.
 	if(C_NpcIsInQuarter(self) == Q_UNTERSTADT)
 	{
 		B_Say(self,other,"$UNTERSTADT_2_TEMPEL");
@@ -198,7 +198,7 @@ func void DIA_CityGuide_Tempel()
 
 func void DIA_CityGuide_Markt()
 {
-	AI_Output(other,self,"DIA_CityGuide_MARKT_15_00");	//Где находится рыночная площадь?
+	AI_Output(other,self,"DIA_CityGuide_MARKT_15_00");	//Where's the marketplace?
 	if(C_NpcIsInQuarter(self) == Q_UNTERSTADT)
 	{
 		B_Say(self,other,"$UNTERSTADT_2_TEMPEL");
@@ -233,7 +233,7 @@ func void DIA_CityGuide_Markt()
 
 func void DIA_CityGuide_Galgen()
 {
-	AI_Output(other,self,"DIA_CityGuide_GALGEN_15_00");	//Как мне попасть на площадь Правосудия?
+	AI_Output(other,self,"DIA_CityGuide_GALGEN_15_00");	//How do I get to the gallows square?
 	if(C_NpcIsInQuarter(self) == Q_UNTERSTADT)
 	{
 		B_Say(self,other,"$UNTERSTADT_2_TEMPEL");
@@ -268,7 +268,7 @@ func void DIA_CityGuide_Galgen()
 
 func void DIA_CityGuide_Kaserne()
 {
-	AI_Output(other,self,"DIA_CityGuide_KASERNE_15_00");	//Где находятся казармы?
+	AI_Output(other,self,"DIA_CityGuide_KASERNE_15_00");	//Where's the barracks?
 	if(C_NpcIsInQuarter(self) == Q_UNTERSTADT)
 	{
 		B_Say(self,other,"$UNTERSTADT_2_TEMPEL");
@@ -307,7 +307,7 @@ func void DIA_CityGuide_Kaserne()
 
 func void DIA_CityGuide_Hafen()
 {
-	AI_Output(other,self,"DIA_CityGuide_HAFEN_15_00");	//Где находится портовый квартал?
+	AI_Output(other,self,"DIA_CityGuide_HAFEN_15_00");	//Where's the harbor district?
 	if(C_NpcIsInQuarter(self) == Q_UNTERSTADT)
 	{
 		B_Say(self,other,"$UNTERSTADT_2_HAFEN");

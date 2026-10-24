@@ -839,21 +839,21 @@ func int DIA_Karras_ItAm_Prot_BlackEye_MIS_Condition()
 
 func void DIA_Karras_ItAm_Prot_BlackEye_MIS_Info()
 {
-	AI_Output(other,self,"DIA_Karras_ItAm_Prot_BlackEye_MIS_15_00");	//Так как насчет защитного амулета, что ты обещал мне?
+	AI_Output(other,self,"DIA_Karras_ItAm_Prot_BlackEye_MIS_15_00");	//So what about the protective amulet you promised me?
 	if(C_DaysSinceEvent(KarrasMakesBlessedStone_Day,2))
 	{
-		AI_Output(self,other,"DIA_Karras_ItAm_Prot_BlackEye_MIS_10_01");	//Я закончил. Вот, взгляни. Он получился очень изящным.
+		AI_Output(self,other,"DIA_Karras_ItAm_Prot_BlackEye_MIS_10_01");	//I'm finished. Here, take a look. It has turned out beautifully.
 		CreateInvItems(self,ItAm_Prot_BlackEye_MIS,1);
 		B_GiveInvItems(self,other,ItAm_Prot_BlackEye_MIS,1);
-		AI_Output(self,other,"DIA_Karras_ItAm_Prot_BlackEye_MIS_10_02");	//Носи его, не снимая, и Ищущие не смогут затянуть тебя в свою ментальную пропасть.
-		AI_Output(other,self,"DIA_Karras_ItAm_Prot_BlackEye_MIS_15_03");	//Спасибо.
+		AI_Output(self,other,"DIA_Karras_ItAm_Prot_BlackEye_MIS_10_02");	//Carry it with you always and the Seekers will not be able to drag you down into their mental abyss.
+		AI_Output(other,self,"DIA_Karras_ItAm_Prot_BlackEye_MIS_15_03");	//Thank you.
 		B_LogEntry(TOPIC_DEMENTOREN,"Karras gave me an amulet for protection against the black look of the Seekers.");
 		DIA_Karras_ItAm_Prot_BlackEye_MIS_NoPerm = TRUE;
 		B_GivePlayerXP(XP_Ambient);
 	}
 	else
 	{
-		AI_Output(self,other,"DIA_Karras_ItAm_Prot_BlackEye_MIS_10_04");	//Спокойствие. Я все еще работаю над ним.
+		AI_Output(self,other,"DIA_Karras_ItAm_Prot_BlackEye_MIS_10_04");	//Patience. I'm still working on it.
 		AI_Output(self,other,"DIA_Karras_CIRCLE4_10_03");	//It is still not finished.
 	};
 };

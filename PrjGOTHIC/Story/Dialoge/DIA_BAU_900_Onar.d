@@ -140,9 +140,9 @@ func int DIA_Onar_WorkAsSLD_Condition()
 
 func void DIA_Onar_WorkAsSLD_Info()
 {
-	AI_Output(other,self,"DIA_Onar_WorkAsSLD_15_00");	//Я хочу поработать здесь в качестве наемника!
-	AI_Output(self,other,"DIA_Onar_WorkAsSLD_14_01");	//Ты? Наемника? Не смеши меня! Если бы из тебя мог получиться хороший наемник, Ли наверняка бы рассказал мне о тебе.
-	AI_Output(self,other,"DIA_Onar_WorkAsSLD_14_02");	//А теперь убирайся отсюда, и поживее!
+	AI_Output(other,self,"DIA_Onar_WorkAsSLD_15_00");	//I want to work here as a mercenary!
+	AI_Output(self,other,"DIA_Onar_WorkAsSLD_14_01");	//You? A mercenary? Don't make me laugh! If you were any good as a mercenary, Lee would have told me about you.
+	AI_Output(self,other,"DIA_Onar_WorkAsSLD_14_02");	//Now get yourself out of here, pronto!
 	Onar_WegenSldWerden = TRUE;
 	AI_StopProcessInfos(self);
 };

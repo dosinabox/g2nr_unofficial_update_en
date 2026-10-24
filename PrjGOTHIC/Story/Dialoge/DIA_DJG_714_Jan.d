@@ -82,15 +82,15 @@ func void DIA_Jan_Dragons_Info()
 
 func void DIA_Jan_Dragons_HelpYou()
 {
-	AI_Output(other,self,"DIA_Jan_Dragons_HelpYou_15_00");	//Я попробую помочь тебе.
+	AI_Output(other,self,"DIA_Jan_Dragons_HelpYou_15_00");	//I'll try to help you.
 	Log_CreateTopic(TOPIC_JanBecomesSmith,LOG_MISSION);
 	Log_SetTopicStatus(TOPIC_JanBecomesSmith,LOG_RUNNING);
 	if(!Npc_IsDead(Parcival))
 	{
-		AI_Output(self,other,"DIA_Jan_Dragons_HelpYou_10_01");	//Как тебе это удастся? Парсиваль приказал страже ни к чему нас не подпускать.
-		AI_Output(self,other,"DIA_Jan_Dragons_HelpYou_10_02");	//Никто не осмелится нарушить его.
-		AI_Output(other,self,"DIA_Jan_Dragons_HelpYou_15_03");	//Я сделаю все, что смогу.
-		AI_Output(self,other,"DIA_Jan_Dragons_HelpYou_10_04");	//Представить себе не могу, что он послушает тебя.
+		AI_Output(self,other,"DIA_Jan_Dragons_HelpYou_10_01");	//How will you manage that? Parcival has ordered a watch kept on us.
+		AI_Output(self,other,"DIA_Jan_Dragons_HelpYou_10_02");	//No one would dare to disregard it.
+		AI_Output(other,self,"DIA_Jan_Dragons_HelpYou_15_03");	//I'll do whatever I can.
+		AI_Output(self,other,"DIA_Jan_Dragons_HelpYou_10_04");	//I can't imagine that he would listen to you.
 		B_LogEntry(TOPIC_JanBecomesSmith,"Jan, the Dragon Hunter in the castle in the Valley of Mines, wants to work at the smithy. But Parcival forbids it.");
 	}
 	else
@@ -103,11 +103,11 @@ func void DIA_Jan_Dragons_HelpYou()
 
 func void DIA_Jan_Dragons_Reward()
 {
-	AI_Output(other,self,"DIA_Jan_Dragons_Reward_15_00");	//А что мне будет, если я помогу тебе?
-	AI_Output(self,other,"DIA_Jan_Dragons_Reward_10_01");	//У меня ничего нет. Единственное, я могу научить тебя чему-нибудь.
+	AI_Output(other,self,"DIA_Jan_Dragons_Reward_15_00");	//What's in it for me if I help you?
+	AI_Output(self,other,"DIA_Jan_Dragons_Reward_10_01");	//I don't have anything. At the most, I could teach you something.
 	if((other.guild == GIL_SLD) || (other.guild == GIL_DJG))
 	{
-		AI_Output(self,other,"DIA_Jan_Dragons_Reward_10_02");	//Я знаю способ, как сделать клинок, выкованный из магической руды, еще прочнее.
+		AI_Output(self,other,"DIA_Jan_Dragons_Reward_10_02");	//I know a method of making blades forged from magic ore even harder.
 	}
 	else
 	{
@@ -118,8 +118,8 @@ func void DIA_Jan_Dragons_Reward()
 
 func void DIA_Jan_Dragons_ShitHappen()
 {
-	AI_Output(other,self,"DIA_Jan_Dragons_ShitHappen_15_00");	//Мне нужно идти.
-	AI_Output(self,other,"DIA_Jan_Dragons_ShitHappen_10_01");	//Все просто ужасно. Я не могу покинуть этот замок и не могу работать в кузнице.
+	AI_Output(other,self,"DIA_Jan_Dragons_ShitHappen_15_00");	//I've got to be on my way.
+	AI_Output(self,other,"DIA_Jan_Dragons_ShitHappen_10_01");	//Terrific. I can't leave the castle now, and I can't forge anything either.
 	Info_ClearChoices(DIA_Jan_Dragons);
 };
 
@@ -415,18 +415,18 @@ func void DIA_Jan_SellArmor_Info()
 
 func void DIA_Jan_SellArmor_Sorry()
 {
-	AI_Output(other,self,"DIA_Jan_SellArmor_Sorry_15_00");	//Думаю, ничего не получится.
-	AI_Output(self,other,"DIA_Jan_SellArmor_Sorry_10_01");	//Ну, если все же что-нибудь придумаешь, дай мне знать.
+	AI_Output(other,self,"DIA_Jan_SellArmor_Sorry_15_00");	//I guess there's nothing to be done.
+	AI_Output(self,other,"DIA_Jan_SellArmor_Sorry_10_01");	//Once you've got something after all, just let me know.
 	Info_ClearChoices(DIA_Jan_SellArmor);
 };
 
 func void DIA_Jan_SellArmor_BuildOne()
 {
-	AI_Output(other,self,"DIA_Jan_SellArmor_BuildOne_15_00");	//Ты можешь изготовить что-нибудь для меня?
-	AI_Output(self,other,"DIA_Jan_SellArmor_BuildOne_10_01");	//Ну, если ты хочешь что-нибудь получше, ты должен принести мне необходимые материалы.
-	AI_Output(other,self,"DIA_Jan_SellArmor_BuildOne_15_02");	//А что нужно?
-	AI_Output(self,other,"DIA_Jan_SellArmor_BuildOne_10_03");	//Ты хочешь сражаться с драконами, да? Принеси мне драконьи чешуйки - из них я смогу собрать что-нибудь для тебя.
-	AI_Output(self,other,"DIA_Jan_SellArmor_BuildOne_10_04");	//20 чешуек должно быть достаточно.
+	AI_Output(other,self,"DIA_Jan_SellArmor_BuildOne_15_00");	//Can you make one for me, then?
+	AI_Output(self,other,"DIA_Jan_SellArmor_BuildOne_10_01");	//Well, if you want something better, you'll have to get me the materials.
+	AI_Output(other,self,"DIA_Jan_SellArmor_BuildOne_15_02");	//What is it you need?
+	AI_Output(self,other,"DIA_Jan_SellArmor_BuildOne_10_03");	//You want to fight the dragons, don't you? Bring me some dragon scales - with those, I should be able to cobble something together for you.
+	AI_Output(self,other,"DIA_Jan_SellArmor_BuildOne_10_04");	//20 scales should be enough.
 	DIA_Jan_SellArmor_permanent = TRUE;
 	Info_ClearChoices(DIA_Jan_SellArmor);
 };
@@ -459,13 +459,13 @@ func int DIA_Jan_Dragonscales_Condition()
 
 func void DIA_Jan_Dragonscales_Info()
 {
-	AI_Output(other,self,"DIA_Jan_Dragonscales_15_00");	//Я принес драконьи чешуйки.
+	AI_Output(other,self,"DIA_Jan_Dragonscales_15_00");	//I've got the dragon scales for you.
 	if(Npc_HasItems(other,ItAt_DragonScale) >= 20)
 	{
 		B_GiveInvItems(other,self,ItAt_DragonScale,20);
 		Npc_RemoveInvItems(self,ItAt_DragonScale,20);
-		AI_Output(self,other,"DIA_Jan_Dragonscales_10_01");	//Хорошо. Думаю, из этого что-нибудь получится.
-		AI_Output(self,other,"DIA_Jan_Dragonscales_10_02");	//Заходи завтра и получишь свои новые доспехи.
+		AI_Output(self,other,"DIA_Jan_Dragonscales_10_01");	//Good, something can be done with that.
+		AI_Output(self,other,"DIA_Jan_Dragonscales_10_02");	//Come back tomorrow, the part should be finished then.
 		if(DIA_Jan_Dragonscales_OneTime == FALSE)
 		{
 			B_GivePlayerXP(XP_Addon_JanSellsArmor);
@@ -475,7 +475,7 @@ func void DIA_Jan_Dragonscales_Info()
 	}
 	else
 	{
-		AI_Output(self,other,"DIA_Jan_Dragonscales_10_03");	//Мне нужно 20 драконьих чешуек, иначе я не смогу сделать тебе доспехи.
+		AI_Output(self,other,"DIA_Jan_Dragonscales_10_03");	//I need 20 dragon scales, otherwise I can't make you any armor.
 	};
 };
 
@@ -504,17 +504,17 @@ func int DIA_Jan_ArmorReady_Condition()
 
 func void DIA_Jan_ArmorReady_Info()
 {
-	AI_Output(other,self,"DIA_Jan_ArmorReady_15_00");	//Доспехи готовы?
+	AI_Output(other,self,"DIA_Jan_ArmorReady_15_00");	//Is the armor ready?
 	if(Jan_Sells_Armor == Wld_GetDay())
 	{
-		AI_Output(self,other,"DIA_Jan_ArmorReady_10_01");	//Пока еще нет. Заходи завтра.
+		AI_Output(self,other,"DIA_Jan_ArmorReady_10_01");	//No, not yet. Come back tomorrow.
 	}
 	else
 	{
-		AI_Output(self,other,"DIA_Jan_ArmorReady_10_02");	//Это настоящее произведение искусства. Ты можешь купить их, если хочешь.
-		AI_Output(self,other,"DIA_Jan_ArmorReady_10_03");	//Для тебя особая цена. 12000 золотых монет.
-		AI_Output(other,self,"DIA_Jan_ArmorReady_15_04");	//Что?! И это после того, что я сделал для тебя?
-		AI_Output(self,other,"DIA_Jan_ArmorReady_10_05");	//Ну не надо так. Мне же тоже нужно зарабатывать на жизнь. Не хочешь - не бери.
+		AI_Output(self,other,"DIA_Jan_ArmorReady_10_02");	//Yes, a real masterpiece. You can buy it if you want.
+		AI_Output(self,other,"DIA_Jan_ArmorReady_10_03");	//I'll give you a special price. 12,000 gold pieces.
+		AI_Output(other,self,"DIA_Jan_ArmorReady_15_04");	//What? After all I've done for you?
+		AI_Output(self,other,"DIA_Jan_ArmorReady_10_05");	//Don't be like that. I've got to make a living here. Take it or leave it.
 		DJG_Armor_is_offered = TRUE;
 		DIA_Jan_ArmorReady_NoPerm = TRUE;
 	};

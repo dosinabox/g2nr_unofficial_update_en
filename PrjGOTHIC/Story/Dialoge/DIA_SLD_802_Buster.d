@@ -318,26 +318,26 @@ func int DIA_Buster_OtherSLD_Condition()
 
 func void DIA_Buster_OtherSLD_Info()
 {
-	AI_Output(other,self,"DIA_Buster_OtherSLD_15_00");	//Я хочу узнать больше о наемниках и этой местности.
-	AI_Output(self,other,"DIA_Buster_OtherSLD_13_01");	//О местности я мало что могу сказать. Тебе лучше поспрашивать фермеров.
+	AI_Output(other,self,"DIA_Buster_OtherSLD_15_00");	//I want to find out more about the mercenaries and this region.
+	AI_Output(self,other,"DIA_Buster_OtherSLD_13_01");	//I can't tell you much about this region. You had better ask the farmers.
 	if(other.guild == GIL_NONE)
 	{
-		AI_Output(self,other,"DIA_Buster_OtherSLD_13_02");	//А что касается наемников - то правила у нас просты: если можешь постоять за себя - добро пожаловать к нам.
+		AI_Output(self,other,"DIA_Buster_OtherSLD_13_02");	//And as for us mercenaries - we have a very simple rule: If you can stand your ground, you're in.
 	};
 	if(self.aivar[AIV_LastFightAgainstPlayer] == FIGHT_LOST)
 	{
 		if(other.guild == GIL_NONE)
 		{
-			AI_Output(self,other,"DIA_Buster_OtherSLD_13_03");	//Я думаю, ты достоин стать одним из нас.
-			AI_Output(self,other,"DIA_Buster_OtherSLD_13_04");	//Но не стоит обольщаться. Тебе просто повезло во время нашего последнего боя.
+			AI_Output(self,other,"DIA_Buster_OtherSLD_13_03");	//I think you're made of the right stuff to be one of us.
+			AI_Output(self,other,"DIA_Buster_OtherSLD_13_04");	//But you shouldn't let it get to your head that you lucked out during our last fight.
 		};
-		AI_Output(self,other,"DIA_Buster_OtherSLD_13_05");	//На этой ферме полно парней, которые будут получше меня...
-		AI_Output(self,other,"DIA_Buster_OtherSLD_13_06");	//Сентенза, например. Он охраняет вход на ферму. Тебе лучше не связываться с ним.
+		AI_Output(self,other,"DIA_Buster_OtherSLD_13_05");	//There are plenty of lads on the farm who are quite a bit better than I am...
+		AI_Output(self,other,"DIA_Buster_OtherSLD_13_06");	//Sentenza, for one. He guards the entry to the farm. Whatever you do, don't pick a fight with him.
 		Buster_SentenzaTip = TRUE;
 	}
 	else
 	{
-		AI_Output(self,other,"DIA_Buster_OtherSLD_13_07");	//Но зачем я говорю тебе все это, слизняк?!
+		AI_Output(self,other,"DIA_Buster_OtherSLD_13_07");	//But why am I telling that to YOU, you wuss!
 		AI_StopProcessInfos(self);
 	};
 };

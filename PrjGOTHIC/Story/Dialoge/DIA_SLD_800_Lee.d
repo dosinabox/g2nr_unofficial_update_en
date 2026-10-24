@@ -529,11 +529,11 @@ func int DIA_Lee_OtherSLD_Condition()
 
 func void DIA_Lee_OtherSLD_Info()
 {
-	AI_Output(other,self,"DIA_Lee_OtherSLD_15_00");	//Как мне убедить наемников проголосовать за меня?
-	AI_Output(self,other,"DIA_Lee_OtherSLD_04_01");	//Делая то, что ожидается от тебя, когда ты будешь наемником, я бы сказал.
-	AI_Output(self,other,"DIA_Lee_OtherSLD_04_02");	//Поговори с Торлофом. Он обычно находится перед домом. Он даст тебе испытание.
-	AI_Output(self,other,"DIA_Lee_OtherSLD_04_03");	//Если ты сможешь пройти его, ты завоюешь большую часть необходимого уважения.
-	AI_Output(self,other,"DIA_Lee_OtherSLD_04_04");	//Он расскажет тебе обо всем, что тебе нужно знать.
+	AI_Output(other,self,"DIA_Lee_OtherSLD_15_00");	//How can I convince the mercenaries to vote me in?
+	AI_Output(self,other,"DIA_Lee_OtherSLD_04_01");	//By doing what is expected of you as a mercenary, I should say.
+	AI_Output(self,other,"DIA_Lee_OtherSLD_04_02");	//Talk to Torlof. He's usually outside in front of the house. He'll put you to the test.
+	AI_Output(self,other,"DIA_Lee_OtherSLD_04_03");	//If you can pass that, you should have earned a large part of the necessary respect.
+	AI_Output(self,other,"DIA_Lee_OtherSLD_04_04");	//He'll tell you everything else you need to know.
 	Log_CreateTopic(TOPIC_BecomeSLD,LOG_MISSION);
 	Log_SetTopicStatus(TOPIC_BecomeSLD,LOG_RUNNING);
 	B_LogEntry(TOPIC_BecomeSLD,"All I need now is Onar's approval.");
@@ -699,16 +699,16 @@ func void DIA_Lee_KeinSLD_Info()
 {
 	if((other.guild == GIL_MIL) || (other.guild == GIL_PAL))
 	{
-		AI_Output(self,other,"DIA_Lee_KeinSLD_04_00");	//Я вижу, ты поступил на службу к паладинам.
+		AI_Output(self,other,"DIA_Lee_KeinSLD_04_00");	//I see you've placed yourself in the service of the paladins.
 	}
 	else if((other.guild == GIL_NOV) || (other.guild == GIL_KDF))
 	{
-		AI_Output(self,other,"DIA_Lee_KeinSLD_04_01");	//Ты постригся в монастырь? (смеется) Я всего ожидал, только не этого.
+		AI_Output(self,other,"DIA_Lee_KeinSLD_04_01");	//You entered the monastery? (laughs) I'd have expected anything but that.
 	};
-	AI_Output(self,other,"DIA_Lee_KeinSLD_04_02");	//Что ж, теперь ты не сможешь стать наемником.
-	AI_Output(self,other,"DIA_Lee_KeinSLD_04_03");	//Но кто знает, может быть, ты сможешь сделать что-нибудь для меня - или я для тебя.
-	AI_Output(self,other,"DIA_Lee_KeinSLD_04_04");	//Посмотрим. Но, как бы то ни было, я желаю тебе всего наилучшего.
-	AI_Output(self,other,"DIA_Lee_KeinSLD_04_05");	//Но даже и не думай обвести меня вокруг пальца, понял?
+	AI_Output(self,other,"DIA_Lee_KeinSLD_04_02");	//Well, you can't become a mercenary any more now.
+	AI_Output(self,other,"DIA_Lee_KeinSLD_04_03");	//But who knows, maybe you can do one or two things for me - or me for you.
+	AI_Output(self,other,"DIA_Lee_KeinSLD_04_04");	//We'll see. In any case, I wish you all the best.
+	AI_Output(self,other,"DIA_Lee_KeinSLD_04_05");	//But don't even think of pulling the wool over my eyes, got it?
 };
 
 

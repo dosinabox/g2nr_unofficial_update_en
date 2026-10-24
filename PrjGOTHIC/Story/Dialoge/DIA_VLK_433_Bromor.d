@@ -177,9 +177,9 @@ func void DIA_Addon_Bromor_LuciaGold_einfachgeben()
 
 func void DIA_Addon_Bromor_LuciaGold_Lucia()
 {
-	AI_Output(other,self,"DIA_Addon_Bromor_LuciaGold_Lucia_15_00");	//Тебе не интересно, что случилось с Люсией?
-	AI_Output(self,other,"DIA_Addon_Bromor_LuciaGold_Lucia_07_01");	//Нет. А зачем мне знать? Главное, что блюдо у меня.
-	AI_Output(self,other,"DIA_Addon_Bromor_LuciaGold_Lucia_07_02");	//Я обходился без Люсии все это время, обойдусь и дальше. Почему я должен пытаться ее вернуть?
+	AI_Output(other,self,"DIA_Addon_Bromor_LuciaGold_Lucia_15_00");	//Don't you want to know what became of Lucia?
+	AI_Output(self,other,"DIA_Addon_Bromor_LuciaGold_Lucia_07_01");	//No. Why? I've got the dish back, haven't I?
+	AI_Output(self,other,"DIA_Addon_Bromor_LuciaGold_Lucia_07_02");	//I've managed without Lucia so far, and I will in the future. Why would I try to make her come back?
 	DIA_Addon_Bromor_LuciaGold_Lucia_OneTime = TRUE;
 };
 

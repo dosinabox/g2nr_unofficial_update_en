@@ -32,16 +32,16 @@ func void DIA_SLD_820_Halt_Info()
 {
 	if(Npc_GetDistToWP(other,"NW_BIGFARM_HOUSE_01") >= 500)
 	{
-		AI_Output(self,other,"DIA_SLD_820_Halt_07_00");	//И куда ты идешь?
-		AI_Output(other,self,"DIA_SLD_820_Halt_15_01");	//В дом, конечно же.
+		AI_Output(self,other,"DIA_SLD_820_Halt_07_00");	//Where d'you think you're going?
+		AI_Output(other,self,"DIA_SLD_820_Halt_15_01");	//To the house, of course.
 	};
-	AI_Output(self,other,"DIA_SLD_820_Halt_07_02");	//Онар платит нам за то, чтобы мы не пускали в дом парней вроде тебя!
+	AI_Output(self,other,"DIA_SLD_820_Halt_07_02");	//Onar pays us not to let guys like you in here!
 	if(VisibleGuild(other) == GIL_MIL)
 	{
-		AI_Output(self,other,"DIA_SLD_820_Halt_07_03");	//Здесь не место ополчению! Он именно так и сказал.
+		AI_Output(self,other,"DIA_SLD_820_Halt_07_03");	//Just don't let any militia in here! - Those were his exact words.
 	};
-	AI_Output(other,self,"DIA_SLD_820_Halt_15_04");	//Я хочу поговорить с Ли!
-	AI_Output(self,other,"DIA_SLD_820_Halt_07_05");	//Что тебе нужно от него?
+	AI_Output(other,self,"DIA_SLD_820_Halt_15_04");	//I want to talk to Lee!
+	AI_Output(self,other,"DIA_SLD_820_Halt_07_05");	//What do you want from him?
 	Info_ClearChoices(DIA_SLD_820_Halt);
 	Info_AddChoice(DIA_SLD_820_Halt,"Он и я давние знакомые...",DIA_SLD_820_Halt_KenneLee);
 	if(other.guild == GIL_NONE)
@@ -52,22 +52,22 @@ func void DIA_SLD_820_Halt_Info()
 
 func void B_SLD_820_LeeIsRight()
 {
-	AI_Output(self,other,"B_SLD_820_LeeIsRight_07_00");	//Ли в правом крыле. И даже не пытайся заглянуть куда-либо еще!
+	AI_Output(self,other,"B_SLD_820_LeeIsRight_07_00");	//Lee is in the right wing. Don't even think about wandering around anywhere else!
 };
 
 func void DIA_SLD_820_Halt_WannaJoin()
 {
-	AI_Output(other,self,"DIA_SLD_820_Halt_WannaJoin_15_00");	//Я хочу присоединиться к наемникам!
-	AI_Output(self,other,"DIA_SLD_820_Halt_WannaJoin_07_01");	//Ах, свежее пушечное мясо! Добро пожаловать.
+	AI_Output(other,self,"DIA_SLD_820_Halt_WannaJoin_15_00");	//I want to join the mercenaries!
+	AI_Output(self,other,"DIA_SLD_820_Halt_WannaJoin_07_01");	//Ah, fresh cannon fodder! Then go on in.
 	B_SLD_820_LeeIsRight();
-	AI_Output(self,other,"DIA_SLD_820_Halt_WannaJoin_07_02");	//Но только предупреждаю: оставь Онара в покое! Он очень не любит, когда с ним заговаривают посторонние. Особенно парни вроде тебя.
+	AI_Output(self,other,"DIA_SLD_820_Halt_WannaJoin_07_02");	//But above all, leave Onar alone! He doesn't like it when people talk to him without being asked. Especially not guys like you.
 	AI_StopProcessInfos(self);
 };
 
 func void DIA_SLD_820_Halt_KenneLee()
 {
-	AI_Output(other,self,"DIA_SLD_820_Halt_KenneLee_15_00");	//Он и я давние знакомые...
-	AI_Output(self,other,"DIA_SLD_820_Halt_KenneLee_07_01");	//Ты приятель Ли? Я не верю в это! Но все равно, проходи, и если он не узнает тебя, тогда держись... (смеется)
+	AI_Output(other,self,"DIA_SLD_820_Halt_KenneLee_15_00");	//He and I go way back...
+	AI_Output(self,other,"DIA_SLD_820_Halt_KenneLee_07_01");	//YOU'RE a pal of Lee's? I don't believe a word! But go on in, if he doesn't recognize you, you'll know it ... (laughs)
 	B_SLD_820_LeeIsRight();
 	AI_StopProcessInfos(self);
 };
@@ -91,8 +91,8 @@ func int DIA_SLD_820_PERM_Condition()
 
 func void DIA_SLD_820_PERM_Info()
 {
-	AI_Output(other,self,"DIA_SLD_820_PERM_15_00");	//Как дела?
-	AI_Output(self,other,"DIA_SLD_820_PERM_07_01");	//Проходи, если хочешь, но не надо трепаться здесь.
+	AI_Output(other,self,"DIA_SLD_820_PERM_15_00");	//How's it going?
+	AI_Output(self,other,"DIA_SLD_820_PERM_07_01");	//Go on in, if you want, but don't babble at me.
 	AI_StopProcessInfos(self);
 };
 
