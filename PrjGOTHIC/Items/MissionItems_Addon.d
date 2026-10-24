@@ -1023,7 +1023,7 @@ func void Use_Addon_Stone_05()
 
 instance ItMi_Addon_Kompass_MIS(C_Item)
 {
-	name = "Золотой компас";
+	name = "Golden Compass";
 	mainflag = ITEM_KAT_NONE;
 	flags = ITEM_MULTI | ITEM_MISSION;
 	value = 500;
@@ -1036,7 +1036,7 @@ instance ItMi_Addon_Kompass_MIS(C_Item)
 
 instance ItSe_Addon_FrancisChest(C_Item)
 {
-	name = "Сундук с сокровищами";
+	name = "Treasure Chest";
 	mainflag = ITEM_KAT_NONE;
 	flags = ITEM_MISSION;
 	value = 750;
@@ -1045,7 +1045,7 @@ instance ItSe_Addon_FrancisChest(C_Item)
 	material = MAT_METAL;
 	on_state[0] = FrancisChest;
 	description = name;
-	text[0] = "Сундук очень тяжелый.";
+	text[0] = "The chest is very heavy.";
 	text[5] = NAME_Value;
 	count[5] = value;
 };
@@ -1070,7 +1070,7 @@ func void FrancisChest()
 
 instance ItSe_Addon_EmptyFrancisChest(C_Item)
 {
-	name = "Пустой сундук";
+	name = "Empty Chest";
 	mainflag = ITEM_KAT_NONE;
 	value = 200;
 	visual = "ItSe_Addon_FrancisChest.3ds";
@@ -1083,7 +1083,7 @@ instance ItSe_Addon_EmptyFrancisChest(C_Item)
 
 instance ItWr_Addon_FrancisAbrechnung_MIS(C_Item)
 {
-	name = "Книга платежей";
+	name = "Paybook";
 	mainflag = ITEM_KAT_DOCS;
 	flags = ITEM_MISSION;
 	value = 0;
@@ -1166,7 +1166,7 @@ func void UseFrancisAbrechnung_MIS()
 
 instance ItWr_Addon_GregsLogbuch_MIS(C_Item)
 {
-	name = "Дневник Грега";
+	name = "Greg's Diary";
 	mainflag = ITEM_KAT_DOCS;
 	flags = ITEM_MISSION;
 	value = 0;
@@ -1212,8 +1212,8 @@ instance ItKe_Addon_Bloodwyn_01(C_Item)
 	value = 0;
 	visual = "ItKe_Key_02.3ds";
 	material = MAT_METAL;
-	description = "Ключ Бладвина";
-	text[0] = "Открывает его сундук в храме.";
+	description = "Bloodwyn's key";
+	text[0] = "Fits his chest inside the temple.";
 	inv_rotz = -45;
 	inv_rotx = -25;
 	inv_roty = 0;
@@ -1228,9 +1228,9 @@ instance ItKe_Addon_Heiler(C_Item)
 	value = 0;
 	visual = "ItKe_Key_05.3ds";
 	material = MAT_METAL;
-	description = "Ключ каменного стража";
-	text[0] = "Ключ от сундука в странном";
-	text[1] = "древнем строении на болоте.";
+	description = "A stone sentinel's key";
+	text[0] = "Fits a chest";
+	text[1] = "In a strange old building in the swamp.";
 	inv_rotz = -45;
 	inv_rotx = -25;
 	inv_roty = 0;
@@ -1291,7 +1291,7 @@ instance ItMi_FakeBloodwynHead(C_Item)
 
 instance ItWr_Addon_TreasureMap(C_Item)
 {
-	name = "Карта сокровищ";
+	name = "Treasure map";
 	mainflag = ITEM_KAT_DOCS;
 	flags = ITEM_MULTI;
 	value = 250;
@@ -1300,7 +1300,7 @@ instance ItWr_Addon_TreasureMap(C_Item)
 	scemeName = "MAP";
 	on_state[0] = Use_TreasureMap;
 	description = name;
-	text[0] = "На карте отмечено несколько мест.";
+	text[0] = "Some places are marked on the map.";
 	text[5] = NAME_Value;
 	count[5] = value;
 	inv_rotz = 180;

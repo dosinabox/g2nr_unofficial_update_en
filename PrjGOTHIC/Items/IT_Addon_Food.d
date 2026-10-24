@@ -169,9 +169,9 @@ instance ItFo_Addon_SchnellerHering(C_Item)
 	on_state[0] = UseSchnellerHering;
 	scemeName = "POTIONFAST";
 	description = name;
-//	text[1] = "Выглядит подозрительно!";
-//	text[2] = "Эффект неизвестен.";
-//	text[3] = "Возможны побочные эффекты.";
+//	text[1] = "Looks dangerous!";
+//	text[2] = "Effects unknown.";
+//	text[3] = "Probable side-effects.";
 	text[0] = PRINT_Speed;
 	text[1] = NAME_Duration;
 	count[1] = Time_SchnellerHering / 60000;

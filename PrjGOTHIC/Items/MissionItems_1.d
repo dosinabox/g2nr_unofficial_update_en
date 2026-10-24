@@ -425,7 +425,7 @@ func void UseHalvorMessage()
 
 instance ItMw_AlriksSword_MIS(C_Item)
 {
-	name = "Меч Альрика";
+	name = "Alrik's Sword";
 	mainflag = ITEM_KAT_NF;
 	flags = ITEM_MISSION | ITEM_SWD;
 	material = MAT_METAL;
@@ -851,15 +851,15 @@ instance ItKe_Bandit(C_Item)
 
 instance ItMi_BaltramPaket(C_Item)
 {
-	name = "Пакет для Бальтрама";
+	name = "Package for Baltram";
 	mainflag = ITEM_KAT_NONE;
 	flags = 0;
 	value = 200;
 	visual = "ItMi_Packet.3ds";
 	material = MAT_LEATHER;
 	description = name;
-	text[0] = "Тяжелый пакет с различными";
-	text[1] = "товарами с фермы Акила.";
+	text[0] = "A heavy package of";
+	text[1] = "good things.";
 	text[5] = NAME_Value;
 	count[5] = value;
 };

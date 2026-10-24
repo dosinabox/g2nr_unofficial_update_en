@@ -59,7 +59,7 @@ instance ItKe_MonastarySecretLibrary_MIS(C_Item)
 	visual = "ItKe_Key_04.3ds";
 	material = MAT_METAL;
 	description = name;
-	text[0] = "из книги 'Чертоги Ирдората'.";
+	text[0] = "From the book 'The Halls of Irdorath'.";
 	inv_rotz = -45;
 	inv_rotx = -25;
 	inv_roty = 0;
@@ -68,7 +68,7 @@ instance ItKe_MonastarySecretLibrary_MIS(C_Item)
 
 instance ItWr_HallsOfIrdorath_MIS(C_Item)
 {
-	name = "Чертоги Ирдората";
+	name = "The Halls of Irdorath";
 	mainflag = ITEM_KAT_DOCS;
 	flags = ITEM_MISSION;
 	value = 0;
@@ -107,7 +107,7 @@ func void Use_HallsOfIrdorath()
 
 instance ItWr_HallsOfIrdorath_Open_MIS(C_Item)
 {
-	name = "Чертоги Ирдората";
+	name = "The Halls of Irdorath";
 	mainflag = ITEM_KAT_DOCS;
 	flags = ITEM_MISSION;
 	value = 0;
@@ -152,7 +152,7 @@ func void Use_HallsOfIrdorath_Open()
 
 instance ItWr_XardasSeamapBook_MIS(C_Item)
 {
-	name = "Пыльная книга";
+	name = "Dusty Book";
 	mainflag = ITEM_KAT_DOCS;
 	flags = ITEM_MISSION;
 	value = 0;
@@ -208,7 +208,7 @@ func void Use_XardasSeamapBook_MIS()
 
 instance ItWr_UseLampIdiot_MIS(C_Item)
 {
-	name = "Помятая записка";
+	name = "Crumpled Letter";
 	mainflag = ITEM_KAT_DOCS;
 	flags = ITEM_MISSION;
 	value = 0;
@@ -217,7 +217,7 @@ instance ItWr_UseLampIdiot_MIS(C_Item)
 	on_state[0] = UseItWr_UseLampIdiot_MIS;
 	scemeName = "MAP";
 	description = name;
-	text[0] = "из книги 'Чертоги Ирдората'.";
+	text[0] = "From the book 'The Halls of Irdorath'.";
 	inv_rotz = 180;
 	inv_rotx = 90;
 	inv_roty = 180;
@@ -295,7 +295,7 @@ func void Use_Seamap_Irdorath()
 
 instance ItWr_ForgedShipLetter_MIS(C_Item)
 {
-	name = "Корабельное свидетельство";
+	name = "Ship Bill";
 	mainflag = ITEM_KAT_DOCS;
 	flags = ITEM_MISSION;
 	value = 0;
@@ -304,8 +304,8 @@ instance ItWr_ForgedShipLetter_MIS(C_Item)
 	on_state[0] = UseItWr_ForgedShipLetter_MIS;
 	scemeName = "MAP";
 	description = name;
-	text[0] = "Письмо о подтверждении полномочий";
-	text[1] = "на распоряжение кораблем паладинов.";
+	text[0] = "Letter of Authorization";
+	text[1] = "for the paladins' ship.";
 };
 
 
@@ -376,7 +376,7 @@ instance ItPo_PotionOfDeath_01_MIS(C_Item)
 	scemeName = "POTIONFAST";
 	wear = WEAR_EFFECT;
 	effect = "SPELLFX_ITEMGLIMMER";
-	description = "Слезы Инноса";
+	description = "The Tears of Innos";
 	text[1] = PRINT_UnknownEffect;
 };
 
@@ -421,9 +421,9 @@ instance ItPo_PotionOfDeath_02_MIS(C_Item)
 	scemeName = "POTIONFAST";
 	wear = WEAR_EFFECT;
 	effect = "SPELLFX_ITEMGLIMMER";
-	description = "Слезы Инноса";
-	text[0] = "Это зелье наделяет магов Огня особыми способностями.";
-	text[1] = "Любой другой принявший его, найдет свою смерть.";
+	description = "The Tears of Innos";
+	text[0] = "The potion lends Fire Mages special powers.";
+	text[1] = "Any other user will find his death in it.";
 };
 
 instance ItAm_AmulettOfDeath_MIS(C_Item)
@@ -439,8 +439,8 @@ instance ItAm_AmulettOfDeath_MIS(C_Item)
 	on_unequip = UnEquip_ItAm_AmulettOfDeath_MIS;
 	wear = WEAR_EFFECT;
 	effect = "SPELLFX_ITEMGLIMMER";
-	description = "Божественная аура Инноса";
-	text[0] = "Этот амулет защищает владельца от всех форм урона.";
+	description = "The divine aura of Innos.";
+	text[0] = "This amulet protects the bearer from all forms of damage.";
 	text[1] = NAME_Prot_Edge;
 	count[1] = AM_AmulettOfDeathProt;
 	text[2] = NAME_Prot_Point;

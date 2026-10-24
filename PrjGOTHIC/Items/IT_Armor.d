@@ -211,7 +211,7 @@ instance ITAR_Barkeeper(C_Item)
 
 instance ITAR_VLK_L(C_Item)
 {
-	name = "Простой городской костюм";
+	name = "Simple Citizen's Clothing";
 	mainflag = ITEM_KAT_ARMOR;
 	flags = 0;
 	protection[PROT_EDGE] = 10;
@@ -241,7 +241,7 @@ instance ITAR_VLK_L(C_Item)
 
 instance ITAR_VLK_M(C_Item)
 {
-	name = "Хороший городской костюм";
+	name = "Decent Citizen's Clothing";
 	mainflag = ITEM_KAT_ARMOR;
 	flags = 0;
 	protection[PROT_EDGE] = 15;
@@ -271,7 +271,7 @@ instance ITAR_VLK_M(C_Item)
 
 instance ITAR_VLK_H(C_Item)
 {
-	name = "Добротный городской костюм";
+	name = "Fine Citizen's Clothing";
 	mainflag = ITEM_KAT_ARMOR;
 	flags = 0;
 	protection[PROT_EDGE] = 15;
@@ -508,7 +508,7 @@ instance ITAR_PAL_H(C_Item)
 
 instance ITAR_BAU_L(C_Item)
 {
-	name = "Рабочая одежда";
+	name = "Worker's Clothing";
 	mainflag = ITEM_KAT_ARMOR;
 	flags = 0;
 	protection[PROT_EDGE] = 15;
@@ -540,7 +540,7 @@ instance ITAR_BAU_L(C_Item)
 
 instance ITAR_BAU_M(C_Item)
 {
-	name = "Крестьянский костюм";
+	name = "Farmer's Clothing";
 	mainflag = ITEM_KAT_ARMOR;
 	flags = 0;
 	protection[PROT_EDGE] = 15;
@@ -1359,7 +1359,7 @@ instance ITAR_Slave(C_Item)
 
 instance ITAR_Beggar(C_Item)
 {
-	name = "Грязная накидка";
+	name = "Dirty Cape";
 	mainflag = ITEM_KAT_ARMOR;
 	flags = 0;
 	protection[PROT_EDGE] = 20;

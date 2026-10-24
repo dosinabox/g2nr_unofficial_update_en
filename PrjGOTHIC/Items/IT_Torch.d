@@ -23,12 +23,12 @@ instance ItLsTorchBurning(C_Item)
 	visual = "ITLSTORCHBURNING.ZEN";
 	material = MAT_WOOD;
 	description = name;
-	text[0] = "Горящий факел.";
+	text[0] = "Burning Torch.";
 };
 
 instance ItLsTorchBurned(C_Item)
 {
-	name = "Сгоревший факел";
+	name = "Burned Torch";
 	mainflag = ITEM_KAT_NONE;
 	flags = ITEM_MULTI;
 	value = 0;

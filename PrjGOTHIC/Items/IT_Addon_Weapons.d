@@ -1,7 +1,7 @@
 
 instance ItMw_Addon_Knife01(C_Item)
 {
-	name = "Волчий нож";
+	name = "Wolf Knife";
 	mainflag = ITEM_KAT_NF;
 	flags = ITEM_SWD;
 	material = MAT_METAL;
@@ -27,7 +27,7 @@ instance ItMw_Addon_Knife01(C_Item)
 
 instance ItMw_Addon_Stab01(C_Item)
 {
-	name = "Посох мага Огня";
+	name = "Magician's Wand";
 	mainflag = ITEM_KAT_NF;
 	flags = ITEM_2HD_AXE;
 	material = MAT_WOOD;
@@ -54,7 +54,7 @@ instance ItMw_Addon_Stab01(C_Item)
 
 instance ItMw_Addon_Stab02(C_Item)
 {
-	name = "Магический посох";
+	name = "Magic wand";
 	mainflag = ITEM_KAT_NF;
 	flags = ITEM_2HD_AXE;
 	material = MAT_WOOD;
@@ -95,7 +95,7 @@ func void UnEquip_Zauberstab()
 
 instance ItMw_Addon_Stab03(C_Item)
 {
-	name = "Посох мага Воды";
+	name = "Wand of Water";
 	mainflag = ITEM_KAT_NF;
 	flags = ITEM_2HD_AXE;
 	material = MAT_WOOD;
@@ -122,7 +122,7 @@ instance ItMw_Addon_Stab03(C_Item)
 
 instance ItMw_Addon_Stab04(C_Item)
 {
-	name = "Посох Ультара";
+	name = "Ulthar's Wand";
 	mainflag = ITEM_KAT_NF;
 	flags = ITEM_2HD_AXE;
 	material = MAT_WOOD;
@@ -137,7 +137,7 @@ instance ItMw_Addon_Stab04(C_Item)
 	visual = "ItMw_MageStaff_Ball_2H_01.3DS";
 	effect = "SPELLFX_MAGESTAFF4";
 	description = name;
-	text[0] = "Ультар наделил этот посох магической силой.";
+	text[0] = "Ulthar enchanted this wand.";
 	text[2] = NAME_Damage;
 	count[2] = damageTotal;
 	text[3] = NAME_Str_needed;
@@ -150,7 +150,7 @@ instance ItMw_Addon_Stab04(C_Item)
 
 instance ItMw_Addon_Stab05(C_Item)
 {
-	name = "Тайфун";
+	name = "Typhoon";
 	mainflag = ITEM_KAT_NF;
 	flags = ITEM_2HD_AXE;
 	material = MAT_WOOD;
@@ -177,7 +177,7 @@ instance ItMw_Addon_Stab05(C_Item)
 
 instance ItMw_Addon_Hacker_1H_01(C_Item)
 {
-	name = "Мачете";
+	name = "Machete";
 	mainflag = ITEM_KAT_NF;
 	flags = ITEM_SWD;
 	material = MAT_METAL;
@@ -203,7 +203,7 @@ instance ItMw_Addon_Hacker_1H_01(C_Item)
 
 instance ItMw_Addon_Hacker_1H_02(C_Item)
 {
-	name = "Старое мачете";
+	name = "Old Machete";
 	mainflag = ITEM_KAT_NF;
 	flags = ITEM_SWD;
 	material = MAT_METAL;
@@ -229,7 +229,7 @@ instance ItMw_Addon_Hacker_1H_02(C_Item)
 
 instance ItMw_Addon_Hacker_2H_01(C_Item)
 {
-	name = "Гигантское мачете";
+	name = "Giant Machete";
 	mainflag = ITEM_KAT_NF;
 	flags = ITEM_2HD_SWD;
 	material = MAT_METAL;
@@ -255,7 +255,7 @@ instance ItMw_Addon_Hacker_2H_01(C_Item)
 
 instance ItMw_Addon_Hacker_2H_02(C_Item)
 {
-	name = "Старое гигантское мачете";
+	name = "Old Giant Machete";
 	mainflag = ITEM_KAT_NF;
 	flags = ITEM_2HD_SWD;
 	material = MAT_METAL;
@@ -281,7 +281,7 @@ instance ItMw_Addon_Hacker_2H_02(C_Item)
 
 instance ItMw_Addon_Keule_1H_01(C_Item)
 {
-	name = "Дубинка ветра";
+	name = "Wind Cudgel";
 	mainflag = ITEM_KAT_NF;
 	flags = ITEM_AXE;
 	material = MAT_WOOD;
@@ -307,7 +307,7 @@ instance ItMw_Addon_Keule_1H_01(C_Item)
 
 instance ItMw_Addon_Keule_2H_01(C_Item)
 {
-	name = "Дубинка бури";
+	name = "Storm Cudgel";
 	mainflag = ITEM_KAT_NF;
 	flags = ITEM_2HD_AXE;
 	material = MAT_WOOD;
@@ -333,7 +333,7 @@ instance ItMw_Addon_Keule_2H_01(C_Item)
 
 instance ItMw_1H_PIR_Dagger(C_Item)
 {
-	name = "Хороший кинжал";
+	name = "Good Dagger";
 	mainflag = ITEM_KAT_NF;
 	flags = ITEM_SWD;
 	material = MAT_METAL;

@@ -167,7 +167,7 @@ instance ItMi_Saw(C_Item)
 
 instance ItMiSwordRaw(C_Item)
 {
-	name = "Сырая сталь";
+	name = "Raw Steel";
 	mainflag = ITEM_KAT_NONE;
 	flags = ITEM_MULTI;
 	value = Value_SwordRaw;
@@ -180,7 +180,7 @@ instance ItMiSwordRaw(C_Item)
 
 instance ItMiSwordRawHot(C_Item)
 {
-	name = "Раскаленная сталь";
+	name = "Red Hot Steel";
 	mainflag = ITEM_KAT_NONE;
 	flags = ITEM_MULTI;
 	value = Value_SwordRawHot;
@@ -193,7 +193,7 @@ instance ItMiSwordRawHot(C_Item)
 
 instance ItMiSwordBladeHot(C_Item)
 {
-	name = "Раскаленный клинок";
+	name = "Red Hot Blade";
 	mainflag = ITEM_KAT_NONE;
 	flags = ITEM_MULTI;
 	value = Value_SwordBladeHot;
@@ -206,7 +206,7 @@ instance ItMiSwordBladeHot(C_Item)
 
 instance ItMiSwordBlade(C_Item)
 {
-	name = "Клинок";
+	name = "Blade";
 	mainflag = ITEM_KAT_NONE;
 	flags = ITEM_MULTI;
 	value = Value_SwordBlade;
@@ -780,7 +780,7 @@ instance ItMi_HonigTabak(C_Item)
 	visual = "ItMi_TabakPocket.3ds";
 	material = MAT_LEATHER;
 	description = name;
-	text[0] = "Сладкий яблочный табак.";
+	text[0] = "Sweet apple tobacco";
 	text[5] = NAME_Value;
 	count[5] = value;
 	inv_zbias = 190;

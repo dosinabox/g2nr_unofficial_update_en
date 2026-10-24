@@ -1,7 +1,7 @@
 
 instance ItWr_Addon_Hinweis_02(C_Item)
 {
-	name = "Важное сообщение";
+	name = "Important message";
 	mainflag = ITEM_KAT_DOCS;
 	flags = ITEM_MISSION;
 	visual = "ItWr_Scroll_01.3DS";
@@ -9,7 +9,7 @@ instance ItWr_Addon_Hinweis_02(C_Item)
 	on_state[0] = Use_Hinweis_02;
 	scemeName = "MAP";
 	description = name;
-	text[0] = "из таверны в бандитском лагере.";
+	text[0] = "From the tavern in the bandit camp";
 	inv_rotz = 180;
 	inv_rotx = 90;
 	inv_roty = 180;
@@ -39,7 +39,7 @@ func void Use_Hinweis_02()
 
 instance ItWr_Addon_Health_04(C_Item)
 {
-	name = "Рецепт зелья чистого здоровья";
+	name = "Pure Healing Recipe";
 	mainflag = ITEM_KAT_DOCS;
 	flags = 0;
 	value = 1000;
@@ -48,8 +48,8 @@ instance ItWr_Addon_Health_04(C_Item)
 	on_state[0] = Use_Heilrezept_04;
 	scemeName = "MAP";
 	description = name;
-	text[0] = "Для создания этого сильного зелья";
-	text[1] = "необходимо знание рецепта лечебного эликсира.";
+	text[0] = "To make a powerful potion";
+	text[1] = "knowledge of elixirs of healing is required for use.";
 	text[5] = NAME_Value;
 	count[5] = value;
 };
@@ -85,7 +85,7 @@ func void Use_Heilrezept_04()
 
 instance ItWr_Addon_Mana_04(C_Item)
 {
-	name = "Рецепт зелья чистой маны";
+	name = "Pure Mana Recipe";
 	mainflag = ITEM_KAT_DOCS;
 	flags = 0;
 	value = 1500;
@@ -94,8 +94,8 @@ instance ItWr_Addon_Mana_04(C_Item)
 	on_state[0] = Use_Manarezept_04;
 	scemeName = "MAP";
 	description = name;
-	text[0] = "Для создания этого сильного зелья";
-	text[1] = "необходимо знание рецепта эликсира маны.";
+	text[0] = "To make a powerful potion";
+	text[1] = "knowledge of mana elixirs is required for use.";
 	text[5] = NAME_Value;
 	count[5] = value;
 };
@@ -131,7 +131,7 @@ func void Use_Manarezept_04()
 
 instance ItWr_Addon_Hinweis_01(C_Item)
 {
-	name = "Важное сообщение";
+	name = "Important hint";
 	mainflag = ITEM_KAT_DOCS;
 	flags = ITEM_MISSION;
 	visual = "ItWr_Scroll_01.3DS";
@@ -139,7 +139,7 @@ instance ItWr_Addon_Hinweis_01(C_Item)
 	on_state[0] = Use_Hinweis_01;
 	scemeName = "MAP";
 	description = name;
-	text[0] = "прикрепленное к хижине в болотах.";
+	text[0] = "Hanging on a hut in the swamp.";
 	inv_rotz = 180;
 	inv_rotx = 90;
 	inv_roty = 180;
@@ -169,7 +169,7 @@ func void Use_Hinweis_01()
 
 instance ItWr_Addon_William_01(C_Item)
 {
-	name = "Записка";
+	name = "Note";
 	mainflag = ITEM_KAT_DOCS;
 	flags = ITEM_MISSION;
 	visual = "ItWr_Scroll_01.3DS";
@@ -177,7 +177,7 @@ instance ItWr_Addon_William_01(C_Item)
 	on_state[0] = Use_William_01;
 	scemeName = "MAP";
 	description = name;
-	text[0] = "Найдена на теле рыбака Вильяма.";
+	text[0] = "The fisherman William had this on him.";
 	inv_rotz = 180;
 	inv_rotx = 90;
 	inv_roty = 180;
@@ -218,7 +218,7 @@ func void Use_William_01()
 
 instance ItWr_Addon_MCELIXIER_01(C_Item)
 {
-	name = "Рецепт эликсира изменения сознания";
+	name = "Recipe for Potion of Mental Alteration";
 	mainflag = ITEM_KAT_DOCS;
 	flags = ITEM_MISSION;
 	value = 250;
@@ -227,7 +227,7 @@ instance ItWr_Addon_MCELIXIER_01(C_Item)
 	on_state[0] = Use_MCELIXIER_01;
 	scemeName = "MAP";
 	description = name;
-	text[0] = "Это зелье помогает восстановить память.";
+	text[0] = "This potion helps restore lost memories.";
 	text[5] = NAME_Value;
 	count[5] = value;
 };
@@ -263,7 +263,7 @@ func void Use_MCELIXIER_01()
 
 instance ItWr_Addon_Pirates_01(C_Item)
 {
-	name = "Сальная записка";
+	name = "Greasy note";
 	mainflag = ITEM_KAT_DOCS;
 	flags = ITEM_MISSION;
 	visual = "ItWr_Scroll_01.3DS";
@@ -271,7 +271,7 @@ instance ItWr_Addon_Pirates_01(C_Item)
 	on_state[0] = Use_Pirates_01;
 	scemeName = "MAP";
 	description = name;
-	text[0] = "Найдена в кармане Ангуса.";
+	text[0] = "Angus had this note in his pocket.";
 	inv_rotz = 180;
 	inv_rotx = 90;
 	inv_roty = 180;
@@ -301,7 +301,7 @@ func void Use_Pirates_01()
 
 instance ItWr_Addon_Joint_01(C_Item)
 {
-	name = "Рецепт 'Зеленого послушника'";
+	name = "Recipe for 'Green Novice'";
 	mainflag = ITEM_KAT_DOCS;
 	flags = ITEM_MISSION;
 	value = 250;
@@ -310,7 +310,7 @@ instance ItWr_Addon_Joint_01(C_Item)
 	on_state[0] = Use_Joint_Rezept_01;
 	scemeName = "MAP";
 	description = name;
-	text[0] = "Записка из сундука Фортуно.";
+	text[0] = "From Fortuno's chest.";
 	text[5] = NAME_Value;
 	count[5] = value;
 };
@@ -346,7 +346,7 @@ func void Use_Joint_Rezept_01()
 
 instance ItWr_Addon_Lou_Rezept(C_Item)
 {
-	name = "Рецепт 'Молота Лу'";
+	name = "Recipe for 'Lou's Hammer'";
 	mainflag = ITEM_KAT_DOCS;
 	flags = 0;
 	value = 70;
@@ -396,7 +396,7 @@ func void UseLouRezept()
 
 instance ItWr_Addon_Lou_Rezept2(C_Item)
 {
-	name = "Рецепт двойного 'Молота Лу'";
+	name = "Recipe for 'Lou's Double Hammer'";
 	mainflag = ITEM_KAT_DOCS;
 	flags = 0;
 	value = 140;
@@ -441,7 +441,7 @@ func void UseLouRezept2()
 
 instance ItWr_Addon_Piratentod(C_Item)
 {
-	name = "Рецепт 'Быстрой селедки'";
+	name = "Recipe for 'Hasty Herring'";
 	mainflag = ITEM_KAT_DOCS;
 	flags = 0;
 	value = 250;

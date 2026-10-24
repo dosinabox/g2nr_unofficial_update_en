@@ -67,7 +67,7 @@ instance ItMi_InnosEye_Discharged_MIS(C_Item)
 	material = MAT_METAL;
 	description = name;
 	on_equip = Equip_ItMi_InnosEye_Discharged_MIS;
-	text[0] = "Глаз потух и не сияет.";
+	text[0] = "The Eye is faded and does not shine.";
 	inv_zbias = INVCAM_ENTF_AMULETTE_STANDARD;
 };
 
@@ -141,7 +141,7 @@ func void Use_PermissionToWearInnosEye()
 
 instance ItWr_XardasBookForPyrokar_MIS(C_Item)
 {
-	name = "Чертоги Ирдората";
+	name = "The Halls of Irdorath";
 	mainflag = ITEM_KAT_DOCS;
 	flags = ITEM_MISSION;
 	value = 0;
@@ -179,7 +179,7 @@ instance ItKe_CHEST_SEKOB_XARDASBOOK_MIS(C_Item)
 
 instance ItWr_CorneliusTagebuch_MIS(C_Item)
 {
-	name = "Дневник Корнелиуса";
+	name = "Cornelius' Diary";
 	mainflag = ITEM_KAT_DOCS;
 	flags = ITEM_MISSION;
 	value = 0;
@@ -220,7 +220,7 @@ func void UseCorneliusTagebuch()
 
 instance ItWr_DementorObsessionBook_MIS(C_Item)
 {
-	name = "Альманах Одержимых";
+	name = "Almanac of the Possessed";
 	mainflag = ITEM_KAT_DOCS;
 	flags = ITEM_MULTI | ITEM_MISSION;
 	value = 0;
@@ -598,8 +598,8 @@ instance ItKe_IgarazChest_MIS(C_Item)
 	visual = "ItKe_Key_03.3ds";
 	material = MAT_METAL;
 	description = name;
-	text[0] = "Это ключ от сундука,";
-	text[1] = "принадлежащего Игарацу.";
+	text[0] = "The key to a chest";
+	text[1] = "belonging to Igaraz";
 	inv_rotz = -45;
 	inv_rotx = -25;
 	inv_roty = 0;
@@ -608,7 +608,7 @@ instance ItKe_IgarazChest_MIS(C_Item)
 
 instance ItWr_Astronomy_MIS(C_Item)
 {
-	name = "Божественная сила звезд";
+	name = "The Divine Power of the Stars";
 	mainflag = ITEM_KAT_DOCS;
 	//flags = ITEM_MISSION;
 	flags = 0;
@@ -698,7 +698,7 @@ instance ItSe_GolemChest_MIS(C_Item)
 	on_state[0] = Use_GolemChest;
 	description = name;
 	text[0] = PRINT_Pocket_50;
-	text[1] = "Кажется, внутри позванивает что-то еще.";
+	text[1] = "It contains something else inside.";
 	text[5] = NAME_Value;
 	count[5] = value;
 };
@@ -794,7 +794,7 @@ instance ItSe_DiegosTreasure_MIS(C_Item)
 	on_state[0] = Use_DiegosTreasure;
 	description = name;
 	text[0] = PRINT_Pocket_MIS;
-	text[1] = "с именем 'Диего'.";
+	text[1] = "It's full of gold!";
 	text[2] = "Внутри целая куча золота!";
 	text[5] = NAME_Value;
 	count[5] = value;
@@ -810,7 +810,7 @@ func void Use_DiegosTreasure()
 
 instance ItMi_UltharsHolyWater_MIS(C_Item)
 {
-	name = "Святая вода Ультара";
+	name = "Ulthar's Holy Water";
 	mainflag = ITEM_KAT_NONE;
 	flags = ITEM_MISSION | ITEM_MULTI;
 	value = Value_HolyWater;
@@ -824,7 +824,7 @@ instance ItMi_UltharsHolyWater_MIS(C_Item)
 
 instance ItWr_MinenAnteil_MIS(C_Item)
 {
-	name = "Акция рудника Хориниса";
+	name = "Khorinis Ore Mine Share";
 	mainflag = ITEM_KAT_DOCS;
 	flags = ITEM_MISSION | ITEM_MULTI;
 	value = 50;
@@ -885,8 +885,8 @@ instance ItAm_Prot_BlackEye_MIS(C_Item)
 	material = MAT_METAL;
 	wear = WEAR_EFFECT;
 	effect = "SPELLFX_ITEMGLIMMER";
-	description = "Амулет вызова душ";
-	text[2] = "Защита от сглаза.";
+	description = "Soul Summoning Amulet";
+	text[2] = "Protection from the Black Look.";
 	text[5] = NAME_Value;
 	count[5] = value;
 	inv_zbias = INVCAM_ENTF_AMULETTE_STANDARD;
@@ -894,14 +894,14 @@ instance ItAm_Prot_BlackEye_MIS(C_Item)
 
 instance ItMi_KarrasBlessedStone_MIS(C_Item)
 {
-	name = "Камень";
+	name = "Stone";
 	mainflag = ITEM_KAT_NONE;
 	flags = ITEM_MISSION | ITEM_MULTI;
 	value = 0;
 	visual = "ItMi_KarrasBlessedStone.3ds";
 	visual_skin = 0;
 	material = MAT_STONE;
-	description = "Камень из благословенной земли";
+	description = "Stone from Blessed Soil";
 	inv_zbias = 190;
 };
 
@@ -1019,7 +1019,7 @@ func void Use_Map_NewWorld_Shrine_MIS()
 
 instance ItWr_VinosKellergeister_MIS(C_Item)
 {
-	name = "Дух вина";
+	name = "The Spirit of the Wine";
 	mainflag = ITEM_KAT_DOCS;
 	flags = ITEM_MISSION;
 	value = 0;

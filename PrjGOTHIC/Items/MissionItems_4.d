@@ -26,7 +26,7 @@ instance ItAm_Mana_Angar_MIS(C_Item)
 
 instance ItMw_1H_FerrosSword_MIS(C_Item)
 {
-	name = "Ìוק Ôוננמסא";
+	name = "Fero's Sword";
 	mainflag = ITEM_KAT_NF;
 	flags = ITEM_SWD | ITEM_MISSION;
 	material = MAT_METAL;

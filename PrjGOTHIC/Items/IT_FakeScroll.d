@@ -16,7 +16,7 @@ instance FakeScroll(C_Item)
 
 instance FakeHeroFace(C_Item)
 {
-	name = "Объявление о розыске";
+	name = "Wanted Note";
 	mainflag = ITEM_KAT_DOCS;
 	flags = 0;
 	value = 0;
@@ -31,7 +31,7 @@ instance FakeHeroFace(C_Item)
 
 instance FakeMap(C_Item)
 {
-	name = "Карта";
+	name = "Map";
 	mainflag = ITEM_KAT_DOCS;
 	flags = 0;
 	value = 0;
@@ -46,7 +46,7 @@ instance FakeMap(C_Item)
 
 instance OpenBook1(C_Item)
 {
-	name = "Открытая книга 1";
+	name = "Open Book 1";
 	mainflag = ITEM_KAT_DOCS;
 	flags = 0;
 	value = 0;

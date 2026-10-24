@@ -1,7 +1,7 @@
 
 instance ItMw_1H_VLK_Dagger(C_Item)
 {
-	name = "Кинжал";
+	name = "Dagger";
 	mainflag = ITEM_KAT_NF;
 	flags = ITEM_SWD;
 	material = MAT_METAL;
@@ -47,7 +47,7 @@ instance ItMw_1H_Mace_L_01(C_Item)
 
 instance ItMw_1H_BAU_Axe(C_Item)
 {
-	name = "Серп";
+	name = "Sickle";
 	mainflag = ITEM_KAT_NF;
 	flags = ITEM_AXE;
 	material = MAT_METAL;
@@ -70,7 +70,7 @@ instance ItMw_1H_BAU_Axe(C_Item)
 
 instance ItMw_1H_VLK_Mace(C_Item)
 {
-	name = "Трость";
+	name = "Walking Stick";
 	mainflag = ITEM_KAT_NF;
 	flags = ITEM_AXE;
 	material = MAT_WOOD;
@@ -116,7 +116,7 @@ instance ItMw_1H_Mace_L_03(C_Item)
 
 instance ItMw_1H_BAU_Mace(C_Item)
 {
-	name = "Тяжелый сук";
+	name = "Heavy Branch";
 	mainflag = ITEM_KAT_NF;
 	flags = ITEM_AXE;
 	material = MAT_WOOD;
@@ -139,7 +139,7 @@ instance ItMw_1H_BAU_Mace(C_Item)
 
 instance ItMw_1H_VLK_Axe(C_Item)
 {
-	name = "Легкий топор";
+	name = "Axe";
 	mainflag = ITEM_KAT_NF;
 	flags = ITEM_AXE;
 	material = MAT_WOOD;
@@ -323,7 +323,7 @@ instance ItMw_BattleSense(C_Item)
 
 instance ItMw_1H_VLK_Sword(C_Item)
 {
-	name = "Шпага";
+	name = "Sword";
 	mainflag = ITEM_KAT_NF;
 	flags = ITEM_SWD;
 	material = MAT_METAL;
@@ -349,7 +349,7 @@ instance ItMw_1H_VLK_Sword(C_Item)
 
 instance ItMw_1H_NOV_Mace(C_Item)
 {
-	name = "Боевой посох";
+	name = "Fighting Pike";
 	mainflag = ITEM_KAT_NF;
 	flags = ITEM_2HD_AXE;
 	material = MAT_WOOD;
@@ -372,7 +372,7 @@ instance ItMw_1H_NOV_Mace(C_Item)
 
 instance ItMw_2H_BAU_Axe(C_Item)
 {
-	name = "Топор дровосека";
+	name = "Woodcutter's Axe";
 	mainflag = ITEM_KAT_NF;
 	flags = ITEM_2HD_AXE;
 	material = MAT_WOOD;
@@ -418,7 +418,7 @@ instance ItMw_2H_Axe_L_01(C_Item)
 
 instance ItMw_1H_MISC_Sword(C_Item)
 {
-	name = "Ржавый меч";
+	name = "Rusty Sword";
 	mainflag = ITEM_KAT_NF;
 	flags = ITEM_SWD;
 	material = MAT_METAL;
@@ -441,7 +441,7 @@ instance ItMw_1H_MISC_Sword(C_Item)
 
 instance ItMw_1H_OLD_Sword(C_Item)
 {
-	name = "Старый меч";
+	name = "Old Sword";
 	mainflag = ITEM_KAT_NF;
 	flags = ITEM_SWD;
 	material = MAT_METAL;
@@ -481,7 +481,7 @@ instance ItMw_TrainSword(C_Item)
 
 instance ItMw_1H_MISC_Axe(C_Item)
 {
-	name = "Ржавый топор";
+	name = "Rusty Axe";
 	mainflag = ITEM_KAT_NF;
 	flags = ITEM_2HD_AXE;
 	material = MAT_WOOD;
@@ -527,7 +527,7 @@ instance ItMw_2H_Sword_M_01(C_Item)
 
 instance ItMw_1H_MIL_Sword(C_Item)
 {
-	name = "Широкий меч";
+	name = "Rough Broadsword";
 	mainflag = ITEM_KAT_NF;
 	flags = ITEM_SWD;
 	material = MAT_METAL;
@@ -550,7 +550,7 @@ instance ItMw_1H_MIL_Sword(C_Item)
 
 instance ItMw_1H_SLD_Axe(C_Item)
 {
-	name = "Грубый тесак";
+	name = "Rough Hatchet";
 	mainflag = ITEM_KAT_NF;
 	flags = ITEM_AXE;
 	material = MAT_WOOD;
@@ -573,7 +573,7 @@ instance ItMw_1H_SLD_Axe(C_Item)
 
 instance ItMw_1H_SLD_Sword(C_Item)
 {
-	name = "Грубый меч";
+	name = "Rough Sword";
 	mainflag = ITEM_KAT_NF;
 	flags = ITEM_SWD;
 	material = MAT_METAL;
@@ -596,7 +596,7 @@ instance ItMw_1H_SLD_Sword(C_Item)
 
 instance ItMw_2H_SLD_Axe(C_Item)
 {
-	name = "Грубый боевой топор";
+	name = "Rough War Axe";
 	mainflag = ITEM_KAT_NF;
 	flags = ITEM_2HD_AXE;
 	material = MAT_WOOD;
@@ -619,7 +619,7 @@ instance ItMw_2H_SLD_Axe(C_Item)
 
 instance ItMw_2H_SLD_Sword(C_Item)
 {
-	name = "Грубый двуручный меч";
+	name = "Rough Two-Hander";
 	mainflag = ITEM_KAT_NF;
 	flags = ITEM_2HD_SWD;
 	material = MAT_METAL;
@@ -642,7 +642,7 @@ instance ItMw_2H_SLD_Sword(C_Item)
 
 instance ItMw_1H_PAL_Sword(C_Item)
 {
-	name = "Меч паладина";
+	name = "Paladin's Sword";
 	mainflag = ITEM_KAT_NF;
 	flags = ITEM_SWD;
 	material = MAT_METAL;
@@ -665,7 +665,7 @@ instance ItMw_1H_PAL_Sword(C_Item)
 
 instance ItMw_2H_PAL_Sword(C_Item)
 {
-	name = "Двуручный меч паладина";
+	name = "Paladin's Two-Hander";
 	mainflag = ITEM_KAT_NF;
 	flags = ITEM_2HD_SWD;
 	material = MAT_METAL;

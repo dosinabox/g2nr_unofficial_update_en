@@ -39,7 +39,7 @@ instance ItBe_Addon_Leather_01(C_Item)
 	material = MAT_LEATHER;
 	on_equip = Equip_ItBe_Addon_Leather_01;
 	on_unequip = UnEquip_ItBe_Addon_Leather_01;
-	description = "Кожаный пояс";
+	description = "Leather Belt";
 	text[1] = NAME_Prot_Edge;
 	count[1] = Belt_Prot_01;
 	text[2] = NAME_Prot_Point;
@@ -95,7 +95,7 @@ instance ItBe_Addon_SLD_01(C_Item)
 	material = MAT_LEATHER;
 	on_equip = Equip_ItBe_Addon_SLD_01;
 	on_unequip = UnEquip_ItBe_Addon_SLD_01;
-	description = "Пояс наемника";
+	description = "Mercenary's Belt";
 	text[1] = NAME_Prot_Edge;
 	count[1] = Belt_Prot_01;
 	text[2] = NAME_Prot_Point;
@@ -145,7 +145,7 @@ instance ItBe_Addon_NOV_01(C_Item)
 	material = MAT_LEATHER;
 	on_equip = Equip_ItBe_Addon_NOV_01;
 	on_unequip = UnEquip_ItBe_Addon_NOV_01;
-	description = "Кушак готовности";
+	description = "Sash of Preparedness";
 	text[1] = NAME_Prot_Edge;
 	count[1] = Belt_Prot_01;
 	text[2] = NAME_Prot_Point;
@@ -195,7 +195,7 @@ instance ItBe_Addon_MIL_01(C_Item)
 	material = MAT_LEATHER;
 	on_equip = Equip_ItBe_Addon_MIL_01;
 	on_unequip = UnEquip_ItBe_Addon_MIL_01;
-	description = "Пояс ополчения";
+	description = "Militia Belt";
 	text[1] = NAME_Prot_Edge;
 	count[1] = Belt_Prot_01;
 	text[2] = NAME_Prot_Point;
@@ -245,7 +245,7 @@ instance ItBe_Addon_KDF_01(C_Item)
 	material = MAT_LEATHER;
 	on_equip = Equip_ItBe_Addon_KDF_01;
 	on_unequip = UnEquip_ItBe_Addon_KDF_01;
-	description = "Кушак огня";
+	description = "Sash of Fire";
 	text[1] = NAME_Prot_Edge;
 	count[1] = Belt_Prot_01;
 	text[2] = NAME_Prot_Point;
@@ -295,7 +295,7 @@ instance ItBe_Addon_MC(C_Item)
 	material = MAT_WOOD;
 	on_equip = Equip_ItBe_Addon_MC;
 	on_unequip = UnEquip_ItBe_Addon_MC;
-	description = "Пояс из панциря краулера";
+	description = "Minecrawler Belt";
 	text[1] = NAME_Prot_Edge;
 	count[1] = Belt_Prot_01;
 	text[2] = NAME_Prot_Point;

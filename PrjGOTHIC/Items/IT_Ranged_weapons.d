@@ -28,7 +28,7 @@ instance ItRw_Bolt(C_Item)
 
 instance ItRw_MIL_Crossbow(C_Item)
 {
-	name = "Арбалет ополчения";
+	name = "Militia Crossbow";
 	mainflag = ITEM_KAT_FF;
 	flags = ITEM_CROSSBOW;
 	material = MAT_WOOD;
@@ -50,7 +50,7 @@ instance ItRw_MIL_Crossbow(C_Item)
 
 instance ItRw_SLD_Bow(C_Item)
 {
-	name = "Лук наемника";
+	name = "Mercenary Bow";
 	mainflag = ITEM_KAT_FF;
 	flags = ITEM_BOW;
 	material = MAT_WOOD;

@@ -118,15 +118,15 @@ instance ItKe_OC_Store(C_Item)
 
 instance ItKe_ErzBaronFlur(C_Item)
 {
-	name = "Ключ от первой двери";
+	name = "Key for the first door";
 	mainflag = ITEM_KAT_KEYS;
 	flags = 0;
 	value = 0;
 	visual = "ItKe_Key_02.3ds";
 	material = MAT_METAL;
 	description = name;
-	text[0] = "На нем выгравировано имя:";
-	text[1] = "Гомез.";
+	text[0] = "There is a name engraved on it:";
+	text[1] = "'Gomez'";
 	inv_rotz = -45;
 	inv_rotx = -25;
 	inv_roty = 0;
@@ -135,15 +135,15 @@ instance ItKe_ErzBaronFlur(C_Item)
 
 instance ItKe_ErzBaronRaum(C_Item)
 {
-	name = "Ключ от второй двери";
+	name = "Key for the second door";
 	mainflag = ITEM_KAT_KEYS;
 	flags = 0;
 	value = 0;
 	visual = "ItKe_Key_03.3ds";
 	material = MAT_METAL;
 	description = name;
-	text[0] = "На нем выгравировано имя:";
-	text[1] = "Гомез.";
+	text[0] = "There is a name engraved on it:";
+	text[1] = "'Gomez'";
 	inv_rotz = -45;
 	inv_rotx = -25;
 	inv_roty = 0;
