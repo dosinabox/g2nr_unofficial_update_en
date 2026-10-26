@@ -17,7 +17,7 @@ instance DIA_MIL_304_Torwache_WASMACHSTDU(C_Info)
 	condition = DIA_MIL_304_Torwache_WASMACHSTDU_Condition;
 	information = DIA_MIL_304_Torwache_WASMACHSTDU_Info;
 	permanent = TRUE;
-	description = "Как дела?";
+	description = "How's it going?";
 };
 
 

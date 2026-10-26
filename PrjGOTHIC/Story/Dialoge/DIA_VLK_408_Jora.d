@@ -141,11 +141,11 @@ func int DIA_Jora_Bestohlen_Condition()
 {
 	if(JoraToldAboutRobbery == FALSE)
 	{
-		DIA_Jora_Bestohlen.description = "Как дела?";
+		DIA_Jora_Bestohlen.description = "How's it going?";
 	}
 	else
 	{
-		DIA_Jora_Bestohlen.description = "Кто-то обокрал тебя?";
+		DIA_Jora_Bestohlen.description = "Somebody stole from you?";
 	};
 	return TRUE;
 };

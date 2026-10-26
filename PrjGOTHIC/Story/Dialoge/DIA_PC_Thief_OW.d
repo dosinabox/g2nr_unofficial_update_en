@@ -60,7 +60,7 @@ instance DIA_DiegoOW_Beweise(C_Info)
 	nr = 2;
 	condition = DIA_DiegoOW_Beweise_Condition;
 	information = DIA_DiegoOW_Beweise_Info;
-	description = "Послушай, мне нужны доказательства.";
+	description = "Listen, I need this proof.";
 };
 
 
@@ -118,7 +118,7 @@ instance DIA_DiegoOW_Mine(C_Info)
 	nr = 3;
 	condition = DIA_DiegoOW_Mine_Condition;
 	information = DIA_DiegoOW_Mine_Info;
-	description = "А какое ты имеешь отношение к руде?";
+	description = "How did you come by the ore?";
 };
 
 
@@ -146,7 +146,7 @@ instance DIA_DiegoOW_Ritter(C_Info)
 	nr = 4;
 	condition = DIA_DiegoOW_Ritter_Condition;
 	information = DIA_DiegoOW_Ritter_Info;
-	description = "А что насчет этих двух мертвых рыцарей перед твоим укрытием?";
+	description = "What about the two dead knights in front of your hideout?";
 };
 
 
@@ -234,7 +234,7 @@ instance DIA_DiegoOW_Teach(C_Info)
 	condition = DIA_DiegoOW_Teach_Condition;
 	information = DIA_DiegoOW_Teach_Info;
 	permanent = TRUE;
-	description = "Ты можешь научить меня чему-нибудь?";
+	description = "Can you teach me something?";
 };
 
 
@@ -616,8 +616,8 @@ func void DIA_Addon_ThiefOW_TooFar_Info()
 	};
 	Diego_TooFarComment = TRUE;
 	Info_ClearChoices(DIA_Addon_ThiefOW_TooFar);
-	Info_AddChoice(DIA_Addon_ThiefOW_TooFar,"Подожди здесь!",DIA_Addon_ThiefOW_GoHome_Info);
-	Info_AddChoice(DIA_Addon_ThiefOW_TooFar,"Пойдем со мной.",DIA_Addon_ThiefOW_ComeOn_Info);
+	Info_AddChoice(DIA_Addon_ThiefOW_TooFar,"Wait here!",DIA_Addon_ThiefOW_GoHome_Info);
+	Info_AddChoice(DIA_Addon_ThiefOW_TooFar,"Come with me.",DIA_Addon_ThiefOW_ComeOn_Info);
 };
 
 func void B_Diego_WirSindDa()

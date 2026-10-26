@@ -145,7 +145,7 @@ func void DIA_Jesper_Bezahlen_Info()
 			AI_Output(self,other,"DIA_Jesper_Bezahlen_09_02");	//You want to learn how to move without making a sound? That'll cost you 100 gold pieces.
 			Info_ClearChoices(DIA_Jesper_Bezahlen);
 			Info_AddChoice(DIA_Jesper_Bezahlen,"Maybe later... (BACK)",DIA_Jesper_Bezahlen_Spaeter);
-			Info_AddChoice(DIA_Jesper_Bezahlen,B_BuildPriceString("Хорошо, я хочу научиться красться.",100),DIA_Jesper_Bezahlen_Okay);
+			Info_AddChoice(DIA_Jesper_Bezahlen,B_BuildPriceString("OK, I want to learn how to sneak.",100),DIA_Jesper_Bezahlen_Okay);
 		};
 	}
 	else

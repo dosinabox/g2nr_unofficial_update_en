@@ -271,8 +271,8 @@ func void DIA_Addon_Finn_ein_Info()
 			Finn_Gratulation = TRUE;
 		};
 	};
-	concatText = ConcatStrings("Навык рудокопа: ",IntToString(Hero_HackChance));
-	concatText = ConcatStrings(concatText," процентов");
+	concatText = ConcatStrings("Gold mining: ",IntToString(Hero_HackChance));
+	concatText = ConcatStrings(concatText," percent");
 	PrintScreen(concatText,-1,-1,FONT_ScreenSmall,2);
 };
 

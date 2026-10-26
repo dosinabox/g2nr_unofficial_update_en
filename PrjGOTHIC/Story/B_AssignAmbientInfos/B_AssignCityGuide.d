@@ -4,33 +4,33 @@ func void B_AddCityGuideChoices()
 	Info_ClearChoices(DIA_CityGuide);
 	if(!C_IsQuarterNearest(self,Q_UNTERSTADT))
 	{
-		Info_AddChoice(DIA_CityGuide,"Как мне попасть в нижнюю часть города?",DIA_CityGuide_Unterstadt);
+		Info_AddChoice(DIA_CityGuide,"How do I get to the lower part of town?",DIA_CityGuide_Unterstadt);
 	};
 	if(!C_IsQuarterNearest(self,Q_OBERSTADT))
 	{
-		Info_AddChoice(DIA_CityGuide,"Как мне попасть в верхний квартал?",DIA_CityGuide_Oberstadt);
+		Info_AddChoice(DIA_CityGuide,"How do I get to the upper quarter?",DIA_CityGuide_Oberstadt);
 	};
 	if(!C_IsQuarterNearest(self,Q_TEMPEL))
 	{
-		Info_AddChoice(DIA_CityGuide,"Я ищу храм.",DIA_CityGuide_Tempel);
+		Info_AddChoice(DIA_CityGuide,"I'm looking for the temple.",DIA_CityGuide_Tempel);
 	};
 	if(!C_IsQuarterNearest(self,Q_MARKT))
 	{
-		Info_AddChoice(DIA_CityGuide,"Где находится рыночная площадь?",DIA_CityGuide_Markt);
+		Info_AddChoice(DIA_CityGuide,"Where's the marketplace?",DIA_CityGuide_Markt);
 	};
 	if(!C_IsQuarterNearest(self,Q_GALGEN))
 	{
-		Info_AddChoice(DIA_CityGuide,"Как мне попасть на площадь Правосудия?",DIA_CityGuide_Galgen);
+		Info_AddChoice(DIA_CityGuide,"How do I get to the gallows square?",DIA_CityGuide_Galgen);
 	};
 	if(!C_IsQuarterNearest(self,Q_KASERNE))
 	{
-		Info_AddChoice(DIA_CityGuide,"Где находятся казармы?",DIA_CityGuide_Kaserne);
+		Info_AddChoice(DIA_CityGuide,"Where's the barracks?",DIA_CityGuide_Kaserne);
 	};
 	if(!C_IsQuarterNearest(self,Q_HAFEN))
 	{
-		Info_AddChoice(DIA_CityGuide,"Где находится портовый квартал?",DIA_CityGuide_Hafen);
+		Info_AddChoice(DIA_CityGuide,"Where's the harbor district?",DIA_CityGuide_Hafen);
 	};
-	Info_AddChoice(DIA_CityGuide,"Спасибо. Именно это я и хотел узнать!",DIA_CityGuide_Back);
+	Info_AddChoice(DIA_CityGuide,"Thanks - that was all I wanted to know!",DIA_CityGuide_Back);
 };
 
 
@@ -40,7 +40,7 @@ instance DIA_CityGuide(C_Info)
 	condition = DIA_CityGuide_Condition;
 	information = DIA_CityGuide_Info;
 	permanent = TRUE;
-	description = "Что ты можешь рассказать мне об этом квартале?";
+	description = "What can you tell me about this area?";
 };
 
 

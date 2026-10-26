@@ -155,7 +155,7 @@ instance DIA_MIL_325_Miliz_Pass(C_Info)
 	nr = 5;
 	condition = DIA_MIL_325_Miliz_Pass_Condition;
 	information = DIA_MIL_325_Miliz_Pass_Info;
-	description = "Я состою в королевской армии. Я хочу взять снаряжение!";
+	description = "I belong to the royal army. I want to equip myself!";
 };
 
 
@@ -172,8 +172,8 @@ func void DIA_MIL_325_Miliz_Pass_Info()
 	AI_Output(other,self,"DIA_MIL_325_Miliz_Pass_15_00");	//I belong to the royal army. I want to equip myself!
 	AI_Output(self,other,"DIA_MIL_325_Miliz_Pass_12_01");	//Do you have an order for that?
 	Info_ClearChoices(DIA_MIL_325_Miliz_Pass);
-	Info_AddChoice(DIA_MIL_325_Miliz_Pass,"Нет.",DIA_MIL_325_Miliz_Pass_No);
-	Info_AddChoice(DIA_MIL_325_Miliz_Pass,"Конечно.",DIA_MIL_325_Miliz_Pass_Yes);
+	Info_AddChoice(DIA_MIL_325_Miliz_Pass,"No.",DIA_MIL_325_Miliz_Pass_No);
+	Info_AddChoice(DIA_MIL_325_Miliz_Pass,"Sure.",DIA_MIL_325_Miliz_Pass_Yes);
 };
 
 func void DIA_MIL_325_Miliz_Pass_Yes()
@@ -196,7 +196,7 @@ instance DIA_MIL_325_Miliz_PassAsMage(C_Info)
 	nr = 5;
 	condition = DIA_MIL_325_Miliz_PassAsMage_Condition;
 	information = DIA_MIL_325_Miliz_PassAsMage_Info;
-	description = "Я маг Огня.";
+	description = "I am a Fire Magician.";
 };
 
 
@@ -222,7 +222,7 @@ instance DIA_MIL_325_Miliz_PERM(C_Info)
 	condition = DIA_MIL_325_Miliz_PERM_Condition;
 	information = DIA_MIL_325_Miliz_PERM_Info;
 	permanent = TRUE;
-	description = "Почему никому нельзя входить на этот склад?";
+	description = "Why can't anyone enter the storeroom?";
 };
 
 

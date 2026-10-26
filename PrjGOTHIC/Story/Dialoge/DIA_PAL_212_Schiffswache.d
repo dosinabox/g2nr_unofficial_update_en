@@ -16,7 +16,7 @@ instance DIA_PAL_212_Schiffswache_WERSEIDIHR(C_Info)
 	nr = 1;
 	condition = DIA_PAL_212_Schiffswache_WERSEIDIHR_Condition;
 	information = DIA_PAL_212_Schiffswache_WERSEIDIHR_Info;
-	description = "Кто вы?";
+	description = "Who are you?";
 };
 
 
@@ -41,7 +41,7 @@ instance DIA_PAL_212_Schiffswache_WASMACHSTDU2(C_Info)
 	nr = 2;
 	condition = DIA_PAL_212_Schiffswache_WASMACHSTDU2_Condition;
 	information = DIA_PAL_212_Schiffswache_WASMACHSTDU2_Info;
-	description = "Что вы делаете здесь?";
+	description = "What are you doing here?";
 };
 
 

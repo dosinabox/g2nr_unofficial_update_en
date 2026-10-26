@@ -338,7 +338,7 @@ func int DIA_Addon_Daron_GuildHelp_Condition()
 	{
 		if(other.guild == GIL_NOV)
 		{
-			DIA_Addon_Daron_GuildHelp.description = "” теб€ есть какое-нибудь задание дл€ мен€?";
+			DIA_Addon_Daron_GuildHelp.description = "Do you have an assignment for me?";
 			return TRUE;
 		}
 		else if(other.guild != GIL_NONE)
@@ -349,7 +349,7 @@ func int DIA_Addon_Daron_GuildHelp_Condition()
 	}
 	else if(MIS_Addon_Vatras_Go2Daron == LOG_RUNNING)
 	{
-		DIA_Addon_Daron_GuildHelp.description = "я слышал, у вас пропала ценна€ статуэтка.";
+		DIA_Addon_Daron_GuildHelp.description = "I've heard rumors about a statuette...";
 		return TRUE;
 	};
 };

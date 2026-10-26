@@ -42,7 +42,7 @@ instance DIA_RodDJG_BOOTS(C_Info)
 	nr = 10;
 	condition = DIA_RodDJG_BOOTS_Condition;
 	information = DIA_RodDJG_BOOTS_Info;
-	description = "Где ты взял эти сапоги?";
+	description = "Where did you get those boots?";
 };
 
 
@@ -68,7 +68,7 @@ instance DIA_RodDJG_WhyWait(C_Info)
 	nr = 2;
 	condition = DIA_RodDJG_WhyWait_Condition;
 	information = DIA_RodDJG_WhyWait_Info;
-	description = "Чего ты ждешь?";
+	description = "What are you waiting for?";
 };
 
 
@@ -204,7 +204,7 @@ instance DIA_RodDJG_WhatNext(C_Info)
 	condition = DIA_RodDJG_WhatNext_Condition;
 	information = DIA_RodDJG_WhatNext_Info;
 	permanent = TRUE;
-	description = "И что ты собираешься делать дальше?";
+	description = "And what are you going to do now?";
 };
 
 

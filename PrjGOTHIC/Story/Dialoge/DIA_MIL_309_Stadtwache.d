@@ -17,7 +17,7 @@ instance DIA_MIL_309_Stadtwache_Hallo(C_Info)
 	condition = DIA_MIL_309_Stadtwache_Hallo_Condition;
 	information = DIA_MIL_309_Stadtwache_Hallo_Info;
 	permanent = TRUE;
-	description = "В чем дело?";
+	description = "What's the matter?";
 };
 
 

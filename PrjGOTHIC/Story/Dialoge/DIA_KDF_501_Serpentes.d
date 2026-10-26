@@ -507,11 +507,11 @@ func int DIA_Serpentes_MinenAnteileBringen_Condition()
 	{
 		if(Npc_HasItems(other,ItWr_MinenAnteil_MIS) > 1)
 		{
-			DIA_Serpentes_MinenAnteileBringen.description = "Я смог найти несколько акций шахт.";
+			DIA_Serpentes_MinenAnteileBringen.description = "I've been able to retrieve a few mining shares.";
 		}
 		else
 		{
-			DIA_Serpentes_MinenAnteileBringen.description = "Я смог найти акции шахт.";
+			DIA_Serpentes_MinenAnteileBringen.description = "I've been able to retrieve a mining share.";
 		};
 		return TRUE;
 	};

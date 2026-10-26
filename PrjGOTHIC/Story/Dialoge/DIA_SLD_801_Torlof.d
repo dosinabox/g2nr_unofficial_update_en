@@ -978,7 +978,7 @@ instance DIA_Torlof_DMTSuccess(C_Info)
 	nr = 30;
 	condition = DIA_Torlof_DMTSuccess_Condition;
 	information = DIA_Torlof_DMTSuccess_Info;
-	description = "Люди с гор в черных рясах больше не будут беспокоить нас.";
+	description = "The black-hooded men in the mountains are no longer with us.";
 };
 
 

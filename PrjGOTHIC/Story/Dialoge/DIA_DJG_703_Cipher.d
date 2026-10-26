@@ -347,6 +347,6 @@ instance DIA_Cipher_DarDieb_OW(C_Info)
 	nr = 801;
 	condition = DIA_Cipher_DarDieb_Condition;
 	information = DIA_Cipher_DarDieb_Info;
-	description = "Я знаю, кто взял твою траву.";
+	description = "I know who took your weed.";
 };
 

@@ -310,33 +310,33 @@ func void PC_Goldhacken_Addon_Chance_Info()
 	var string concatText;
 	if(Hero_HackChance < 20)
 	{
-		concatText = ConcatStrings("Полный новичок (",IntToString(Hero_HackChance));
+		concatText = ConcatStrings("an absolute beginner (",IntToString(Hero_HackChance));
 	}
 	else if(Hero_HackChance < 40)
 	{
-		concatText = ConcatStrings("Вполне сносный работник (",IntToString(Hero_HackChance));
+		concatText = ConcatStrings("a quite passable scraper (",IntToString(Hero_HackChance));
 	}
 	else if(Hero_HackChance < 55)
 	{
-		concatText = ConcatStrings("Опытный золотоискатель (",IntToString(Hero_HackChance));
+		concatText = ConcatStrings("an experienced gold scraper (",IntToString(Hero_HackChance));
 	}
 	else if(Hero_HackChance < 75)
 	{
-		concatText = ConcatStrings("Настоящий рудокоп (",IntToString(Hero_HackChance));
+		concatText = ConcatStrings("a genuine digger (",IntToString(Hero_HackChance));
 	}
 	else if(Hero_HackChance < 90)
 	{
-		concatText = ConcatStrings("Чертовски хороший рудокоп (",IntToString(Hero_HackChance));
+		concatText = ConcatStrings("a damned good digger (",IntToString(Hero_HackChance));
 	}
 	else if(Hero_HackChance < 98)
 	{
-		concatText = ConcatStrings("Великий рудокоп (",IntToString(Hero_HackChance));
+		concatText = ConcatStrings("a master digger (",IntToString(Hero_HackChance));
 	}
 	else
 	{
-		concatText = ConcatStrings("Гуру среди рудокопов (",IntToString(Hero_HackChance));
+		concatText = ConcatStrings("a guru among diggers (",IntToString(Hero_HackChance));
 	};
-	concatText = ConcatStrings(concatText," процентов)");
+	concatText = ConcatStrings(concatText," percent)");
 	AI_PrintScreen(concatText,-1,34,FONT_ScreenSmall,2);
 };
 

@@ -517,7 +517,7 @@ func void DIA_Cassia_BevorLernen_Info()
 		};
 		if(Cassia_TeachDEX == FALSE)
 		{
-			Info_AddChoice(DIA_Cassia_BevorLernen,B_BuildPriceString("Я хочу стать более ловким.",100),DIA_Cassia_BevorLernen_DEX);
+			Info_AddChoice(DIA_Cassia_BevorLernen,B_BuildPriceString("I want to become more dexterous.",100),DIA_Cassia_BevorLernen_DEX);
 		};
 	};
 };

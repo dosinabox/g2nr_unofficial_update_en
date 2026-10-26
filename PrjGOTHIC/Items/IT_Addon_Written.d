@@ -32,7 +32,7 @@ func void Use_Hinweis_02()
 	Doc_PrintLine(nDocID,0,"");
 	Doc_PrintLines(nDocID,0,"Кто найдет его, сможет забрать вещи Лу.");
 	Doc_PrintLine(nDocID,0,"");
-	Doc_PrintLine(nDocID,0,"Снаф");
+	Doc_PrintLine(nDocID,0,"Snaf");
 	Doc_Show(nDocID);
 };
 
@@ -193,7 +193,7 @@ func void Use_William_01()
 	Doc_SetMargins(nDocID,-1,50,50,50,50,1);
 	Doc_PrintLine(nDocID,0,"");
 	Doc_PrintLine(nDocID,0,"");
-	Doc_PrintLine(nDocID,0,"Вильям,");
+	Doc_PrintLine(nDocID,0,"William, ");
 	Doc_PrintLines(nDocID,0,"В полнолуние я отвлеку стражу.");
 	Doc_PrintLines(nDocID,0,"Постарайся выбраться отсюда, но будь осторожен!");
 	Doc_PrintLines(nDocID,0,"Если ты пойдешь по дороге, ты сможешь выйти из болот.");
@@ -285,7 +285,7 @@ func void Use_Pirates_01()
 	Doc_SetPage(nDocID,0,"letters.TGA",0);
 	Doc_SetFont(nDocID,0,FONT_BookHeadline);
 	Doc_SetMargins(nDocID,-1,50,50,50,50,1);
-	Doc_PrintLine(nDocID,0,"Пираты,");
+	Doc_PrintLine(nDocID,0,"Pirates, ");
 	Doc_SetFont(nDocID,0,FONT_Book);
 	Doc_PrintLine(nDocID,0,"");
 	Doc_PrintLine(nDocID,0,"");
@@ -293,8 +293,8 @@ func void Use_Pirates_01()
 	Doc_PrintLines(nDocID,0,"Затем принесите ее в вашу пещеру. Я встречу вас там.");
 	Doc_PrintLines(nDocID,0,"Я заплачу за эту посылку двойную цену.");
 	Doc_PrintLine(nDocID,0,"");
-	Doc_PrintLines(nDocID,0,"До встречи.");
-	Doc_PrintLine(nDocID,0,"Том");
+	Doc_PrintLines(nDocID,0,"See you.");
+	Doc_PrintLine(nDocID,0,"Tom");
 	Doc_Show(nDocID);
 };
 
@@ -323,7 +323,7 @@ func void Use_Joint_Rezept_01()
 	Doc_SetPage(nDocID,0,"letters.TGA",0);
 	Doc_SetFont(nDocID,0,FONT_BookHeadline);
 	Doc_SetMargins(nDocID,-1,50,50,50,50,1);
-	Doc_PrintLine(nDocID,0,"Зеленый послушник");
+	Doc_PrintLine(nDocID,0,"Green Novice");
 	Doc_SetFont(nDocID,0,FONT_Book);
 	Doc_PrintLine(nDocID,0,"");
 	Doc_PrintLines(nDocID,0,"(...) Косяки здесь довольно хороши, но в Болотном Лагере они получались все же лучше.");
@@ -368,7 +368,7 @@ func void UseLouRezept()
 	Doc_SetPage(nDocID,0,"letters.TGA",0);
 	Doc_SetFont(nDocID,0,FONT_BookHeadline);
 	Doc_SetMargins(nDocID,-1,50,50,50,50,1);
-	Doc_PrintLine(nDocID,0,"Молот Лу");
+	Doc_PrintLine(nDocID,0,"Lou's Hammer");
 	Doc_SetFont(nDocID,0,FONT_Book);
 	Doc_PrintLine(nDocID,0,"");
 	Doc_PrintLine(nDocID,0,"Ингредиенты для приготовления Молота:");
@@ -463,7 +463,7 @@ func void UseRezeptPiratentod()
 	Doc_SetPage(nDocID,0,"letters.TGA",0);
 	Doc_SetFont(nDocID,0,FONT_BookHeadline);
 	Doc_SetMargins(nDocID,-1,50,50,50,50,1);
-	Doc_PrintLine(nDocID,0,"Быстрая селедка");
+	Doc_PrintLine(nDocID,0,"Hasty Herring");
 	Doc_SetFont(nDocID,0,FONT_Book);
 	Doc_PrintLine(nDocID,0,"");
 	Doc_PrintLine(nDocID,0,"Пойло для настоящих мужчин");

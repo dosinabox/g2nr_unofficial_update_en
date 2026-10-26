@@ -28,9 +28,9 @@ func void DIA_Brahim_EXIT_Info()
 		Brahim_ToldAboutOldMap = TRUE;
 		Info_ClearChoices(DIA_Brahim_EXIT);
 		Info_AddChoice(DIA_Brahim_EXIT,Dialog_Back,DIA_Brahim_EXIT_BACK);
-		Info_AddChoice(DIA_Brahim_EXIT,"Где ты взял эту карту?",DIA_Brahim_EXIT_WhereGetIt);
-		Info_AddChoice(DIA_Brahim_EXIT,"Что это за карта?",DIA_Brahim_EXIT_Content);
-		Info_AddChoice(DIA_Brahim_EXIT,"Почему ты не оставил ее себе?",DIA_Brahim_EXIT_KeepIt);
+		Info_AddChoice(DIA_Brahim_EXIT,"Where did you get that document?",DIA_Brahim_EXIT_WhereGetIt);
+		Info_AddChoice(DIA_Brahim_EXIT,"What kind of document is that?",DIA_Brahim_EXIT_Content);
+		Info_AddChoice(DIA_Brahim_EXIT,"Why don't you keep it for yourself?",DIA_Brahim_EXIT_KeepIt);
 	}
 	else
 	{

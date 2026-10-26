@@ -304,7 +304,7 @@ instance DIA_Buster_OtherSLD(C_Info)
 	nr = 1;
 	condition = DIA_Buster_OtherSLD_Condition;
 	information = DIA_Buster_OtherSLD_Info;
-	description = "Я хочу узнать больше о наемниках и этой местности.";
+	description = "I want to find out more about the mercenaries and this region.";
 };
 
 
@@ -667,7 +667,7 @@ func void DIA_Buster_TeachTrophyShadowbeast_Info()
 	};
 	Info_ClearChoices(DIA_Buster_TeachTrophyShadowbeast);
 	Info_AddChoice(DIA_Buster_TeachTrophyShadowbeast,"I'll get back to you about that.",DIA_Buster_TeachTrophyShadowbeast_back);
-	Info_AddChoice(DIA_Buster_TeachTrophyShadowbeast,B_BuildLearnString("Научи меня.",B_GetLearnCostTalent(other,NPC_TALENT_TAKEANIMALTROPHY,TROPHY_ShadowHorn)),DIA_Buster_TeachTrophyShadowbeast_teach);
+	Info_AddChoice(DIA_Buster_TeachTrophyShadowbeast,B_BuildLearnString("Teach me.",B_GetLearnCostTalent(other,NPC_TALENT_TAKEANIMALTROPHY,TROPHY_ShadowHorn)),DIA_Buster_TeachTrophyShadowbeast_teach);
 };
 
 
@@ -715,12 +715,12 @@ func int DIA_Buster_BringTrophyShadowbeast_Condition()
 	{
 		if(Npc_HasItems(other,ItAt_ShadowHorn) > 1)
 		{
-			DIA_Buster_BringTrophyShadowbeast.description = "Я принес рога мракорисов для твоего торговца.";
+			DIA_Buster_BringTrophyShadowbeast.description = "I've got some more shadowbeast horns for your merchant.";
 			return TRUE;
 		};
 		if(Npc_HasItems(other,ItAt_ShadowHorn) == 1)
 		{
-			DIA_Buster_BringTrophyShadowbeast.description = "Я принес тебе рог мракориса.";
+			DIA_Buster_BringTrophyShadowbeast.description = "I've got a shadowbeast horn for you.";
 			return TRUE;
 		};
 	};

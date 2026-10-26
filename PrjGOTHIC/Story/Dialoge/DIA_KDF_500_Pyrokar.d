@@ -1291,12 +1291,12 @@ func int DIA_Pyrokar_FOUNDINNOSEYE_Condition()
 	{
 		if(MIS_SCKnowsInnosEyeIsBroken == TRUE)
 		{
-			DIA_Pyrokar_FOUNDINNOSEYE.description = "Глаз Инноса поврежден.";
+			DIA_Pyrokar_FOUNDINNOSEYE.description = "The Eye of Innos is broken.";
 			return TRUE;
 		};
 		if(Npc_HasItems(other,ItMi_InnosEye_Broken_MIS))
 		{
-			DIA_Pyrokar_FOUNDINNOSEYE.description = "Я нашел Глаз Инноса. Он поврежден.";
+			DIA_Pyrokar_FOUNDINNOSEYE.description = "I have found the Eye of Innos. It's broken.";
 			return TRUE;
 		};
 	};

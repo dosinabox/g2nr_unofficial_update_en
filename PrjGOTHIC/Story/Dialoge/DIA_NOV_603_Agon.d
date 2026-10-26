@@ -169,11 +169,11 @@ func int DIA_Agon_GetHerb_Condition()
 	{
 		if(Npc_GetDistToWP(self,"NW_MONASTERY_HERB_05") > 600)
 		{
-			DIA_Agon_GetHerb.description = "Чем вы здесь занимаетесь?";
+			DIA_Agon_GetHerb.description = "What have you done here up to now?";
 		}
 		else
 		{
-			DIA_Agon_GetHerb.description = "Что ты выращиваешь здесь?";
+			DIA_Agon_GetHerb.description = "What are you planting here?";
 		};
 		return TRUE;
 	};

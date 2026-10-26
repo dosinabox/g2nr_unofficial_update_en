@@ -825,7 +825,7 @@ instance DIA_Karras_ItAm_Prot_BlackEye_MIS(C_Info)
 	condition = DIA_Karras_ItAm_Prot_BlackEye_MIS_Condition;
 	information = DIA_Karras_ItAm_Prot_BlackEye_MIS_Info;
 	permanent = TRUE;
-	description = "“ак как насчет защитного амулета, что ты обещал мне?";
+	description = "So what about the protective amulet you promised me?";
 };
 
 

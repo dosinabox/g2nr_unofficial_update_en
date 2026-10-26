@@ -159,7 +159,7 @@ func void DIA_Addon_Bromor_LuciaGold_Info()
 	Info_AddChoice(DIA_Addon_Bromor_LuciaGold,"Here's your dish.",DIA_Addon_Bromor_LuciaGold_einfachgeben);
 	if(DIA_Addon_Bromor_LuciaGold_Lucia_OneTime == FALSE)
 	{
-		Info_AddChoice(DIA_Addon_Bromor_LuciaGold,"Тебе не интересно, что случилось с Люсией?",DIA_Addon_Bromor_LuciaGold_Lucia);
+		Info_AddChoice(DIA_Addon_Bromor_LuciaGold,"Don't you want to know what became of Lucia?",DIA_Addon_Bromor_LuciaGold_Lucia);
 	};
 };
 
@@ -197,7 +197,7 @@ func void DIA_Addon_Bromor_LuciaGold_lohn()
 	Info_ClearChoices(DIA_Addon_Bromor_LuciaGold);
 	if(DIA_Addon_Bromor_LuciaGold_Lucia_OneTime == FALSE)
 	{
-		Info_AddChoice(DIA_Addon_Bromor_LuciaGold,"Тебе не интересно, что случилось с Люсией?",DIA_Addon_Bromor_LuciaGold_Lucia);
+		Info_AddChoice(DIA_Addon_Bromor_LuciaGold,"Don't you want to know what became of Lucia?",DIA_Addon_Bromor_LuciaGold_Lucia);
 	};
 	Info_AddChoice(DIA_Addon_Bromor_LuciaGold,"That's not enough.",DIA_Addon_Bromor_LuciaGold_mehr);
 	Info_AddChoice(DIA_Addon_Bromor_LuciaGold,"Agreed. Here's your dish.",DIA_Addon_Bromor_LuciaGold_geben);
@@ -254,7 +254,7 @@ instance DIA_Bromor_Pay(C_Info)
 	condition = DIA_Bromor_Pay_Condition;
 	information = DIA_Bromor_Pay_Info;
 	permanent = TRUE;
-	description = B_BuildPriceString("Я хочу развлечься.",50);
+	description = B_BuildPriceString("I want to have some fun.",50);
 };
 
 

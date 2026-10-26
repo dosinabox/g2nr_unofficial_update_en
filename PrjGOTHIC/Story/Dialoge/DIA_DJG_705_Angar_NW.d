@@ -169,11 +169,11 @@ func int DIA_Angar_NW_StillNeedYou_Condition()
 	{
 		if(Angar_WasOnBoard == TRUE)
 		{
-			DIA_Angar_NW_StillNeedYou.description = "Возвращайся на борт.";
+			DIA_Angar_NW_StillNeedYou.description = "Come back on board.";
 		}
 		else
 		{
-			DIA_Angar_NW_StillNeedYou.description = "Ты нужен мне.";
+			DIA_Angar_NW_StillNeedYou.description = "I need you.";
 		};
 		return TRUE;
 	};
@@ -201,7 +201,7 @@ instance DIA_Angar_NW_WHEREAMULETT(C_Info)
 	nr = 7;
 	condition = DIA_Angar_NW_WHEREAMULETT_Condition;
 	information = DIA_Angar_NW_WHEREAMULETT_Info;
-	description = "А где именно ты потерял свой амулет?";
+	description = "Where exactly did you lose your amulet?";
 };
 
 

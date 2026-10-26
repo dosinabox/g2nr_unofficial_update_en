@@ -485,7 +485,7 @@ func void DIA_Addon_AlligatorJack_TheHunt_Info()
 	Wld_InsertNpc(Waran,"ADW_ENTRANCE_2_VALLEY_10");
 	Info_ClearChoices(DIA_Addon_AlligatorJack_TheHunt);
 	Info_AddChoice(DIA_Addon_AlligatorJack_TheHunt,"What IS there in the canyon?",DIA_Addon_AlligatorJack_TheHunt_Enough);
-	Info_AddChoice(DIA_Addon_AlligatorJack_TheHunt,"ћне нужно идти.",DIA_Addon_AlligatorJack_TheHunt_Stop);
+	Info_AddChoice(DIA_Addon_AlligatorJack_TheHunt,"I need to get going.",DIA_Addon_AlligatorJack_TheHunt_Stop);
 	Info_AddChoice(DIA_Addon_AlligatorJack_TheHunt,"Fine, let's go.",DIA_Addon_AlligatorJack_TheHunt_Running);
 };
 

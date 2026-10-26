@@ -38,7 +38,7 @@ instance DIA_1051_Wegelagerer_Hello(C_Info)
 	nr = 1;
 	condition = DIA_1051_Wegelagerer_Hello_Condition;
 	information = DIA_1051_Wegelagerer_Hello_Info;
-	description = "Что вы делаете здесь?";
+	description = "What are you doing here?";
 };
 
 

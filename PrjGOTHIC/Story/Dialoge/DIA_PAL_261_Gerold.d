@@ -181,13 +181,13 @@ func void DIA_Gerold_Stuff_Info()
 	if(Npc_HasItems(other,ItFo_Honey) && Npc_HasItems(other,ItFo_Bread) && Npc_HasItems(other,ItFo_Wine) && Npc_HasItems(other,ItFo_Sausage))
 	{
 		Npc_RemoveInvItem(other,ItFo_Honey);
-		AI_PrintScreen("Мед отдан",-1,34,FONT_ScreenSmall,2);
+		AI_PrintScreen("Honey given",-1,34,FONT_ScreenSmall,2);
 		Npc_RemoveInvItem(other,ItFo_Bread);
-		AI_PrintScreen("Хлеб отдан",-1,37,FONT_ScreenSmall,2);
+		AI_PrintScreen("Bread given",-1,37,FONT_ScreenSmall,2);
 		Npc_RemoveInvItem(other,ItFo_Wine);
-		AI_PrintScreen("Вино отдано",-1,40,FONT_ScreenSmall,2);
+		AI_PrintScreen("Wine given",-1,40,FONT_ScreenSmall,2);
 		Npc_RemoveInvItem(other,ItFo_Sausage);
-		AI_PrintScreen("Колбаса отдана",-1,43,FONT_ScreenSmall,2);
+		AI_PrintScreen("Sausage given",-1,43,FONT_ScreenSmall,2);
 		AI_Output(self,other,"DIA_Gerold_Stuff_12_01");	//Good, give me the grub. Do you have the message?
 		AI_Output(other,self,"DIA_Gerold_Stuff_15_02");	//Yes, here. Remember, it's for Gorn.
 		B_GiveInvItems(other,self,ItWr_LetterForGorn_MIS,1);

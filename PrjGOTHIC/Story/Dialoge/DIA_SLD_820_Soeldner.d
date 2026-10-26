@@ -43,10 +43,10 @@ func void DIA_SLD_820_Halt_Info()
 	AI_Output(other,self,"DIA_SLD_820_Halt_15_04");	//I want to talk to Lee!
 	AI_Output(self,other,"DIA_SLD_820_Halt_07_05");	//What do you want from him?
 	Info_ClearChoices(DIA_SLD_820_Halt);
-	Info_AddChoice(DIA_SLD_820_Halt,"Он и я давние знакомые...",DIA_SLD_820_Halt_KenneLee);
+	Info_AddChoice(DIA_SLD_820_Halt,"He and I go way back ...",DIA_SLD_820_Halt_KenneLee);
 	if(other.guild == GIL_NONE)
 	{
-		Info_AddChoice(DIA_SLD_820_Halt,"Я хочу присоединиться к наемникам!",DIA_SLD_820_Halt_WannaJoin);
+		Info_AddChoice(DIA_SLD_820_Halt,"I want to join the mercenaries!",DIA_SLD_820_Halt_WannaJoin);
 	};
 };
 
@@ -80,7 +80,7 @@ instance DIA_SLD_820_PERM(C_Info)
 	condition = DIA_SLD_820_PERM_Condition;
 	information = DIA_SLD_820_PERM_Info;
 	permanent = TRUE;
-	description = "Как дела?";
+	description = "How's it going?";
 };
 
 

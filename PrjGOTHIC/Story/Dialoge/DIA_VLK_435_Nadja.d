@@ -117,7 +117,7 @@ func int DIA_Addon_Nadja_LuciaInfo_Condition()
 			};
 			if((SC_HearedAboutMissingPeople == TRUE) && (SCKnowsMissingPeopleAreInAddonWorld == FALSE))
 			{
-				DIA_Addon_Nadja_LuciaInfo.description = "Я только хотел задать тебе пару вопросов о пропавших людях.";
+				DIA_Addon_Nadja_LuciaInfo.description = "I just want to ask you a few questions about those missing people.";
 				return TRUE;
 			};
 		};
@@ -141,7 +141,7 @@ func void DIA_Addon_Nadja_LuciaInfo_Info()
 	LuciaMentionedInKhorinis = TRUE;
 	Info_ClearChoices(DIA_Addon_Nadja_LuciaInfo);
 	Info_AddChoice(DIA_Addon_Nadja_LuciaInfo,"Where did she disappear to?",DIA_Addon_Nadja_LuciaInfo_wo);
-	Info_AddChoice(DIA_Addon_Nadja_LuciaInfo,"Рассказывай.",DIA_Addon_Nadja_LuciaInfo_Lucia);
+	Info_AddChoice(DIA_Addon_Nadja_LuciaInfo,"Tell me about Lucia.",DIA_Addon_Nadja_LuciaInfo_Lucia);
 };
 
 func void DIA_Addon_Nadja_LuciaInfo_Lucia()
@@ -409,7 +409,7 @@ instance DIA_Nadja_WANT_HERB(C_Info)
 	condition = DIA_Nadja_WANT_HERB_Condition;
 	information = DIA_Nadja_WANT_HERB_Info;
 	permanent = TRUE;
-	description = B_BuildPriceString("А теперь скажи мне, где можно купить травки.",50);
+	description = B_BuildPriceString("Now tell me where I can buy weed.",50);
 };
 
 

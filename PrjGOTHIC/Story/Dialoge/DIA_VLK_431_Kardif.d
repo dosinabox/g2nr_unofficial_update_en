@@ -178,22 +178,22 @@ func void B_BuildInfoDialog_Kardif()
 	Info_AddChoice(DIA_Kardif_TradeInfo,Dialog_Back,DIA_Kardif_TradeInfo_Back);
 	if((MIS_Andre_REDLIGHT == LOG_RUNNING) && (Knows_Borka_Dealer == FALSE) && (DIA_Kardif_DOPE_perm == FALSE))
 	{
-		Info_AddChoice(DIA_Kardif_TradeInfo,"Где мне здесь купить травки?",DIA_Kardif_DOPE_Info);
+		Info_AddChoice(DIA_Kardif_TradeInfo,"Where can I buy weed here?",DIA_Kardif_DOPE_Info);
 	};
 	if(Mob_HasItems("CHEST_ANDRE_WAREHOUSE_PACKET",ItMi_HerbPaket) && (DIA_Kardif_Paket_perm == FALSE))
 	{
 		if((MIS_Andre_WAREHOUSE == LOG_RUNNING) || (Dar_Dieb == TRUE))
 		{
-			Info_AddChoice(DIA_Kardif_TradeInfo,"Ты что-нибудь слышал о тюке болотной травы?",DIA_Kardif_Paket_Info);
+			Info_AddChoice(DIA_Kardif_TradeInfo,"What do you know about a package of swampweed?",DIA_Kardif_Paket_Info);
 		};
 	};
 	if(DIA_Kardif_Lernen_permanent == FALSE)
 	{
-		Info_AddChoice(DIA_Kardif_TradeInfo,"А у кого здесь можно поучиться чему-нибудь?",DIA_Kardif_Lernen_Info);
+		Info_AddChoice(DIA_Kardif_TradeInfo,"Who can teach me something here?",DIA_Kardif_Lernen_Info);
 	};
 	if(DIA_Kardif_Arbeit_permanent == FALSE)
 	{
-		Info_AddChoice(DIA_Kardif_TradeInfo,"Где я могу найти работу?",DIA_Kardif_Arbeit_Info);
+		Info_AddChoice(DIA_Kardif_TradeInfo,"Where can I find work?",DIA_Kardif_Arbeit_Info);
 	}
 	else if(DIA_Kardif_Diebeswerk_permanent == FALSE)
 	{
@@ -201,7 +201,7 @@ func void B_BuildInfoDialog_Kardif()
 	}
 	else if(DIA_Kardif_Diebeswerk2_permanent == FALSE)
 	{
-		Info_AddChoice(DIA_Kardif_TradeInfo,"Есть что-нибудь 'особенное' для меня?",DIA_Kardif_Diebeswerk2_Info);
+		Info_AddChoice(DIA_Kardif_TradeInfo,"Got anything 'special' for me to do?",DIA_Kardif_Diebeswerk2_Info);
 	};
 	if(DIA_Kardif_Buerger_permanent == FALSE)
 	{
@@ -209,17 +209,17 @@ func void B_BuildInfoDialog_Kardif()
 	}
 	else if((DIA_Kardif_Lehmar_permanent == FALSE) && (SchuldBuchNamesKnown == FALSE))
 	{
-		Info_AddChoice(DIA_Kardif_TradeInfo,"Кто должен Лемару?",DIA_Kardif_Lehmar_Info);
+		Info_AddChoice(DIA_Kardif_TradeInfo,"Who's in debt to Lehmar?",DIA_Kardif_Lehmar_Info);
 	};
 	if((DIA_Addon_Kardif_MissingPeople_permanent == FALSE) && (SC_HearedAboutMissingPeople == TRUE))
 	{
-		Info_AddChoice(DIA_Kardif_TradeInfo,"Что ты знаешь о пропавших горожанах?",DIA_Addon_Kardif_MissingPeople_Info);
+		Info_AddChoice(DIA_Kardif_TradeInfo,"What do you know about the missing citizens?",DIA_Addon_Kardif_MissingPeople_Info);
 	};
 	if(Npc_KnowsInfo(other,DIA_Kardif_SENDATTILA) && !Npc_IsDead(Attila) && (DIA_Kardif_Kerl_permanent == FALSE))
 	{
 		if(Attila.aivar[AIV_TalkedToPlayer] == FALSE)
 		{
-			Info_AddChoice(DIA_Kardif_TradeInfo,"Как выглядел этот парень?",DIA_Kardif_Kerl_Info);
+			Info_AddChoice(DIA_Kardif_TradeInfo,"What did the guy look like?",DIA_Kardif_Kerl_Info);
 		};
 	};
 };

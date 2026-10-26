@@ -40,7 +40,7 @@ func void UsePaladinLetter()
 	Doc_PrintLine(nDocID,0,"");
 	Doc_PrintLine(nDocID,0,"Да поможет нам Иннос.");
 	Doc_PrintLine(nDocID,0,"");
-	Doc_PrintLine(nDocID,0,"Гаронд");
+	Doc_PrintLine(nDocID,0,"Garond");
 	Doc_Show(nDocID);
 };
 
@@ -79,7 +79,7 @@ func void UseLetterForGorn()
 	Doc_PrintLines(nDocID,0,"Так что если у тебя есть где-то припрятанное золотишко, самое время сказать об этом.");
 	Doc_PrintLine(nDocID,0,"");
 	Doc_PrintLine(nDocID,0,"");
-	Doc_PrintLine(nDocID,0,"Милтен");
+	Doc_PrintLine(nDocID,0,"Milten");
 	Doc_Show(nDocID);
 };
 
@@ -210,7 +210,7 @@ func void UseItwr_Silvestro()
 	Doc_PrintLine(nDocID,0,"");
 	Doc_PrintLine(nDocID,0,"Да здравствует король.");
 	Doc_PrintLine(nDocID,0,"");
-	Doc_PrintLine(nDocID,0,"Сильвестро");
+	Doc_PrintLine(nDocID,0,"Silvestro");
 	Doc_Show(nDocID);
 	if((MIS_ScoutMine == LOG_RUNNING) && (Log_Silvestro_Ore == FALSE))
 	{
@@ -544,7 +544,7 @@ func void UseKDWLetter()
 	Doc_PrintLine(nDocID,0,"");
 	Doc_PrintLine(nDocID,0,"");
 	Doc_PrintLines(nDocID,0,"Да пребудет с нами Аданос.");
-	Doc_PrintLine(nDocID,0,"Сатурас");
+	Doc_PrintLine(nDocID,0,"Saturas");
 	Doc_Show(nDocID);
 };
 
@@ -597,7 +597,7 @@ instance ItRi_HP_01_Tengron(C_Item)
 	on_unequip = UnEquip_ItRi_Hp_01;
 	wear = WEAR_EFFECT;
 	effect = "SPELLFX_ITEMGLIMMER";
-	description = "Кольцо жизни";
+	description = "Ring of Life";
 	text[0] = "Tengron's ring.";
 	text[2] = NAME_Bonus_HpMax;
 	count[2] = Ri_Hp;

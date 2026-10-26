@@ -2160,11 +2160,11 @@ func int DIA_Addon_Vatras_AddonSolved_Condition()
 	{
 		if(Npc_KnowsInfo(other,DIA_Addon_Vatras_AbloesePre))
 		{
-			DIA_Addon_Vatras_AddonSolved.description = "Я нашел тебе смену.";
+			DIA_Addon_Vatras_AddonSolved.description = "Someone's here to relieve you.";
 		}
 		else
 		{
-			DIA_Addon_Vatras_AddonSolved.description = "Я вернулся.";
+			DIA_Addon_Vatras_AddonSolved.description = "I'm back.";
 		};
 		return TRUE;
 	};

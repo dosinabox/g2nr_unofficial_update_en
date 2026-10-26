@@ -79,7 +79,7 @@ instance DIA_Addon_Patrick_Ready(C_Info)
 	nr = 2;
 	condition = DIA_Addon_Patrick_Ready_Condition;
 	information = DIA_Addon_Patrick_Ready_Info;
-	description = "Все хорошо. Вы можете идти.";
+	description = "All's well, you can make yourselves scarce.";
 };
 
 

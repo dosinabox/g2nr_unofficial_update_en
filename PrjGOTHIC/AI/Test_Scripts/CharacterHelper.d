@@ -499,15 +499,15 @@ func void CH_Guild_Info()
 {
 	Info_ClearChoices(CH_Guild);
 	Info_AddChoice(CH_Guild,Dialog_Back,CH_Guild_BACK);
-	Info_AddChoice(CH_Guild,"Нет гильдии",CH_Guild_NONE);
+	Info_AddChoice(CH_Guild,"Guildless",CH_Guild_NONE);
 	Info_AddChoice(CH_Guild,"Псевдопират",CH_Guild_PIR);
 	Info_AddChoice(CH_Guild,"Псевдобандит",CH_Guild_BDT);
-	Info_AddChoice(CH_Guild,"Охотник на драконов",CH_Guild_DJG);
-	Info_AddChoice(CH_Guild,"Наемник",CH_Guild_SLD);
-	Info_AddChoice(CH_Guild,"Паладин",CH_Guild_PAL);
+	Info_AddChoice(CH_Guild,"Dragon Hunter",CH_Guild_DJG);
+	Info_AddChoice(CH_Guild,"Mercenary",CH_Guild_SLD);
+	Info_AddChoice(CH_Guild,"Paladin",CH_Guild_PAL);
 	Info_AddChoice(CH_Guild,"Ополченец",CH_Guild_MIL);
 	Info_AddChoice(CH_Guild,"Маг Огня",CH_Guild_KDF);
-	Info_AddChoice(CH_Guild,"Послушник",CH_Guild_NOV);
+	Info_AddChoice(CH_Guild,"Novice",CH_Guild_NOV);
 };
 
 func void CH_Guild_BACK()

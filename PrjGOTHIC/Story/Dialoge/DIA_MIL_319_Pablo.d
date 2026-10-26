@@ -82,11 +82,11 @@ func int DIA_Pablo_Banditen_Condition()
 {
 	if(Npc_KnowsInfo(other,DIA_Pablo_WANTED))
 	{
-		DIA_Pablo_Banditen.description = "Что ты знаешь об этих бандитах?";
+		DIA_Pablo_Banditen.description = "What do you know about the bandits?";
 	}
 	else
 	{
-		DIA_Pablo_Banditen.description = "Что ты знаешь о бандитах?";
+		DIA_Pablo_Banditen.description = "What do you know about the bandits?";
 	};
 	return TRUE;
 };

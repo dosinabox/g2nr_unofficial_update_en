@@ -36,11 +36,11 @@ func void DIA_Hagen_PayForCrimesLater()
 func void DIA_Hagen_BuildCrimesDialog()
 {
 	Info_ClearChoices(DIA_Hagen_PMSchulden);
-	Info_AddChoice(DIA_Hagen_PMSchulden,"У меня нет столько золота!",DIA_Hagen_PMSchulden_PayForCrimesLater);
+	Info_AddChoice(DIA_Hagen_PMSchulden,"I haven't got enough gold!",DIA_Hagen_PMSchulden_PayForCrimesLater);
 	Info_AddChoice(DIA_Hagen_PMSchulden,"How much was that again?",DIA_Hagen_PMSchulden_HowMuchAgain);
 	if(Npc_HasItems(other,ItMi_Gold) >= Hagen_Schulden)
 	{
-		Info_AddChoice(DIA_Hagen_PMSchulden,"Я хочу заплатить штраф!",DIA_Hagen_PMSchulden_PayForCrimesNow);
+		Info_AddChoice(DIA_Hagen_PMSchulden,"I want to pay the penalty!",DIA_Hagen_PMSchulden_PayForCrimesNow);
 	};
 };
 
@@ -241,10 +241,10 @@ func void DIA_Hagen_PETZMASTER_Info()
 	};
 	B_Say_Gold(self,other,Hagen_Schulden);
 	Info_ClearChoices(DIA_Hagen_PETZMASTER);
-	Info_AddChoice(DIA_Hagen_PETZMASTER,"У меня нет столько золота!",DIA_Hagen_PETZMASTER_PayForCrimesLater);
+	Info_AddChoice(DIA_Hagen_PETZMASTER,"I haven't got enough gold!",DIA_Hagen_PETZMASTER_PayForCrimesLater);
 	if(Npc_HasItems(other,ItMi_Gold) >= Hagen_Schulden)
 	{
-		Info_AddChoice(DIA_Hagen_PETZMASTER,"Я хочу заплатить штраф!",DIA_Hagen_PETZMASTER_PayForCrimesNow);
+		Info_AddChoice(DIA_Hagen_PETZMASTER,"I want to pay the penalty!",DIA_Hagen_PETZMASTER_PayForCrimesNow);
 	};
 };
 
@@ -883,12 +883,12 @@ func int DIA_Lord_Hagen_EyeBroken_Condition()
 	{
 		if(MIS_SCKnowsInnosEyeIsBroken == TRUE)
 		{
-			DIA_Lord_Hagen_EyeBroken.description = "Глаз Инноса поврежден.";
+			DIA_Lord_Hagen_EyeBroken.description = "The Eye of Innos is broken.";
 			return TRUE;
 		};
 		if(Npc_HasItems(other,ItMi_InnosEye_Broken_MIS))
 		{
-			DIA_Lord_Hagen_EyeBroken.description = "Глаз у меня, но он поврежден.";
+			DIA_Lord_Hagen_EyeBroken.description = "I have the Eye - it is broken.";
 			return TRUE;
 		};
 	};

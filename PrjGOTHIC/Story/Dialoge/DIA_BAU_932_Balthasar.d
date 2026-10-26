@@ -161,12 +161,12 @@ func int DIA_Balthasar_WOBENGAR_Condition()
 	};
 	if(Npc_KnowsInfo(other,DIA_Balthasar_AERGERMITNACHBARN))
 	{
-		DIA_Balthasar_WOBENGAR.description = "Как я могу попасть на эти высокогорные пастбища и ферму Бенгара?";
+		DIA_Balthasar_WOBENGAR.description = "Where can I find the high pastures and Bengar's farm?";
 		return TRUE;
 	};
 	if(Npc_KnowsInfo(other,DIA_Rosi_BENGAR))
 	{
-		DIA_Balthasar_WOBENGAR.description = "Как мне попасть на ферму Бенгара?";
+		DIA_Balthasar_WOBENGAR.description = "How can I get to Bengar's farm?";
 		return TRUE;
 	};
 };

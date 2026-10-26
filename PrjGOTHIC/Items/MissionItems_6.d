@@ -73,7 +73,7 @@ instance ItWr_Krypta_Garon(C_Item)
 	on_state[0] = Use_Krypta_Garon;
 	scemeName = "MAP";
 	description = name;
-	text[0] = "написанное тр€сущейс€ рукой.";
+	text[0] = "in shaky handwriting.";
 };
 
 
@@ -232,7 +232,7 @@ func void Use_RezeptFuerMegaTrank()
 	Doc_PrintLine(nDocID,0,"");
 	Doc_PrintLine(nDocID,0,NAME_MegaDrink);
 	Doc_PrintLine(nDocID,0,"");
-	Doc_PrintLines(nDocID,0,"10 драконьих €иц, одна истерта€ в порошок черна€ жемчужина и щепотка серы.");
+	Doc_PrintLines(nDocID,0,"10 dragon eggs, one powderized black pearl and a pinch of sulfur.");
 	Doc_PrintLines(nDocID,0,"Ёту смесь нужно довести до кипени€, посто€нно помешива€, и пропустить через дистилл€тор.");
 	Doc_PrintLines(nDocID,0,"ѕолучившийс€ эликсир нужно использовать с осторожностью. ќн обладает сильными побочными эффектами и может отрицательно повли€ть на ману.");
 	Doc_Show(nDocID);

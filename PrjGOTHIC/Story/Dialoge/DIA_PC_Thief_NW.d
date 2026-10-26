@@ -670,11 +670,11 @@ func int DIA_DiegoNW_StillNeedYou_Condition()
 	{
 		if(Diego_WasOnBoard == TRUE)
 		{
-			DIA_DiegoNW_StillNeedYou.description = "Возвращайся. Я хочу, чтобы ты сопровождал меня.";
+			DIA_DiegoNW_StillNeedYou.description = "Come back. I want you to accompany me.";
 		}
 		else
 		{
-			DIA_DiegoNW_StillNeedYou.description = "Мне не помешала бы твоя помощь.";
+			DIA_DiegoNW_StillNeedYou.description = "I could use some help.";
 		};
 		return TRUE;
 	};

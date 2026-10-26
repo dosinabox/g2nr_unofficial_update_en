@@ -356,7 +356,7 @@ func int DIA_Fester_PERMPruegel_Condition()
 	{
 		if((Fester_FightOnce == TRUE) || (self.aivar[AIV_LastFightAgainstPlayer] == FIGHT_LOST))
 		{
-			DIA_Fester_PERMPruegel.description = "Я думаю, тебе не помешает еще одна трепка.";
+			DIA_Fester_PERMPruegel.description = "I think your hide could do with another tanning.";
 		}
 		else
 		{

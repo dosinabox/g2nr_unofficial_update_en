@@ -126,7 +126,7 @@ instance DIA_PAL_213_Schiffswache_GoOnBoard(C_Info)
 	nr = 5;
 	condition = DIA_PAL_213_Schiffswache_GoOnBoard_Condition;
 	information = DIA_PAL_213_Schiffswache_GoOnBoard_Info;
-	description = "я хочу попасть на борт корабл€.";
+	description = "I want to get aboard the ship.";
 };
 
 
@@ -180,7 +180,7 @@ instance DIA_PAL_213_Schiffswache_IAmKDF2(C_Info)
 	nr = 6;
 	condition = DIA_PAL_213_Schiffswache_IAmKDF2_Condition;
 	information = DIA_PAL_213_Schiffswache_IAmKDF2_Info;
-	description = "„то будет, если € взойду на борт?";
+	description = "What happens if I go aboard?";
 };
 
 
@@ -232,7 +232,7 @@ instance DIA_PAL_213_Schiffswache_IAmKDF4(C_Info)
 	nr = 6;
 	condition = DIA_PAL_213_Schiffswache_IAmKDF4_Condition;
 	information = DIA_PAL_213_Schiffswache_IAmKDF4_Info;
-	description = "“огда € сейчас взойду на борт.";
+	description = "I will go aboard now.";
 };
 
 
@@ -257,7 +257,7 @@ instance DIA_PAL_213_Schiffswache_IAmKDF5(C_Info)
 	nr = 6;
 	condition = DIA_PAL_213_Schiffswache_IAmKDF5_Condition;
 	information = DIA_PAL_213_Schiffswache_IAmKDF5_Info;
-	description = "ѕриказы лорда ’агена касаютс€ и мен€ тоже?";
+	description = "Do Lord Hagen's orders include me, too?";
 };
 
 
@@ -284,7 +284,7 @@ instance DIA_PAL_213_Schiffswache_IAmKDF6(C_Info)
 	nr = 6;
 	condition = DIA_PAL_213_Schiffswache_IAmKDF6_Condition;
 	information = DIA_PAL_213_Schiffswache_IAmKDF6_Info;
-	description = "¬ последний раз: позволь мне взойти на корабль!";
+	description = "For the last time: Let me board the ship!";
 };
 
 
@@ -310,7 +310,7 @@ instance DIA_PAL_213_Schiffswache_IAmPAL(C_Info)
 	nr = 6;
 	condition = DIA_PAL_213_Schiffswache_IAmPAL_Condition;
 	information = DIA_PAL_213_Schiffswache_IAmPAL_Info;
-	description = "“ы не довер€ешь мне, рыцарь?";
+	description = "Do you not trust me, knight?";
 };
 
 
@@ -335,7 +335,7 @@ instance DIA_PAL_213_Schiffswache_IAmPAL2(C_Info)
 	nr = 6;
 	condition = DIA_PAL_213_Schiffswache_IAmPAL2_Condition;
 	information = DIA_PAL_213_Schiffswache_IAmPAL2_Info;
-	description = "“огда ты должен знать, кто из нас выше званием.";
+	description = "Then you shall know which of us has the higher rank.";
 };
 
 
@@ -360,7 +360,7 @@ instance DIA_PAL_213_Schiffswache_IAmPAL3(C_Info)
 	nr = 6;
 	condition = DIA_PAL_213_Schiffswache_IAmPAL3_Condition;
 	information = DIA_PAL_213_Schiffswache_IAmPAL3_Info;
-	description = "» € приказываю тебе пропустить мен€ на этот корабль.";
+	description = "I hereby command you to grant me access to this ship.";
 };
 
 
@@ -386,7 +386,7 @@ instance DIA_PAL_213_Schiffswache_IAmDJG(C_Info)
 	nr = 6;
 	condition = DIA_PAL_213_Schiffswache_IAmDJG_Condition;
 	information = DIA_PAL_213_Schiffswache_IAmDJG_Info;
-	description = "ј этот вопрос нельз€ как-нибудь решить?";
+	description = "Is there nothing to be done about that?";
 };
 
 
@@ -411,7 +411,7 @@ instance DIA_PAL_213_Schiffswache_IAmDJG2(C_Info)
 	nr = 6;
 	condition = DIA_PAL_213_Schiffswache_IAmDJG2_Condition;
 	information = DIA_PAL_213_Schiffswache_IAmDJG2_Info;
-	description = "я могу дать тебе денег. «а то, что ты будешь смотреть в другую сторону.";
+	description = "I could give you money. For looking the other way.";
 };
 
 
@@ -436,7 +436,7 @@ instance DIA_PAL_213_Schiffswache_IAmDJG3(C_Info)
 	nr = 6;
 	condition = DIA_PAL_213_Schiffswache_IAmDJG3_Condition;
 	information = DIA_PAL_213_Schiffswache_IAmDJG3_Info;
-	description = "” мен€ письменное разрешение. я уполномочен взойти на этот корабль.";
+	description = "I have a written authorization. I am permitted to board the ship.";
 };
 
 

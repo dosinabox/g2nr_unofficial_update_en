@@ -9,9 +9,9 @@ func void Use_Bookstand_01_S1()
 		Doc_SetPage(nDocID,1,"Book_Mage_R.tga",0);
 		Doc_SetFont(nDocID,-1,FONT_Book);
 		Doc_SetMargins(nDocID,0,275,20,30,20,1);
-		Doc_PrintLine(nDocID,0,"»спытание ќгнем");
+		Doc_PrintLine(nDocID,0,"The Test of Fire");
 		Doc_PrintLine(nDocID,0,"");
-		Doc_PrintLines(nDocID,0,"’от€ послушник может чувствовать себ€ готовым пройти »спытание ћагией, из этого не следует, что он об€зательно будет выбран. ≈сли, однако, он прин€л это решение после зрелого размышлени€ и если он настаивает на своем решении, он наделен правом требовать прохождени€ этого »спытани€, и ни один маг не может отказать ему в этом. Ќо послушник об€зан не только пройти »спытание ћагией, но также найти просвещение через огонь.");
+		Doc_PrintLines(nDocID,0,"Though a novice may feel ready to submit to the Test of Magic, he may not necessarily be chosen. If, however, he has given his decision ample consideration and if he insists, he is accorded the right to demand the Test and no magician may deny it to him. But not only must he pass the Test of Magic, he must also find enlightenment through the fire. If he insists before the High Council, he shall be submitted to the TEST OF FIRE.");
 		Doc_SetMargins(nDocID,-1,30,20,275,20,1);
 		Doc_PrintLine(nDocID,1,"");
 		Doc_PrintLine(nDocID,1,"");
@@ -67,7 +67,7 @@ func void Use_FINALDRAGONEQUIPMENT_S1()
 		else if(self.guild == GIL_PAL)
 		{
 			Doc_SetMargins(nDocID,-1,30,20,275,20,1);
-			Doc_PrintLines(nDocID,1,"„тобы достичь секретного места, необходимо создать руну телепортации. ƒл€ этого необходим чистый рунный камень и небольша€ бутылочка св€той воды. ѕри помощи этой руны можно телепортироватьс€ в комнату.");
+			Doc_PrintLines(nDocID,1,"You have to create a teleportation rune to reach the secret place. For that you need a blank runestone and a small bottle of holy water. You can use the rune to teleport into the room.");
 			Doc_PrintLines(nDocID,1,"“еперь € уверен, что это —лезы »нноса - то, что древние паладины использовали в давно забытом ритуале 'ќсв€щение ћеча'. Ёто значит, что при помощи обнаруженного мною флакона можно придать дополнительную силу осв€щаемому оружию.");
 			Doc_Show(nDocID);
 			PAL_KnowsAbout_FINAL_BLESSING = TRUE;
@@ -83,12 +83,12 @@ func void Use_FINALDRAGONEQUIPMENT_S1()
 		else
 		{
 			Doc_SetMargins(nDocID,-1,30,20,275,20,1);
-			Doc_PrintLines(nDocID,1,"ќружие повелител€ драконов.");
-			Doc_PrintLines(nDocID,1,"„тобы сделать доспехи из чешуи дракона максимально прочными, чешуйки можно покрыть рудой, добытой в долине на острове  аринис.");
+			Doc_PrintLines(nDocID,1,"From: Weapons of the dragon lord.");
+			Doc_PrintLines(nDocID,1,"To make an armor of dragon scales as hard as possible, the scales may be coated with the ore mined in the valley on the isle of Karynis.");
 			Doc_PrintLine(nDocID,1,"");
 			Doc_PrintLines(nDocID,1,"„тобы изготовить меч, достойный повелител€ драконов, этот меч должен быть закален в драконьей крови. 5 мензурок крови могут придать стали непревзойденную остроту и прочность.");
 			Doc_PrintLine(nDocID,1,"");
-			Doc_PrintLines(nDocID,1,"ѕримечание: ' аринис' веро€тно соответствует нынешнему названию '’оринис'.");
+			Doc_PrintLines(nDocID,1,"Note: 'Karynis' probably refers to what is now known as Khorinis.");
 			Doc_Show(nDocID);
 			PlayerGetsFinalDJGArmor = TRUE;
 			if(FinalDragonEquipment_Once == FALSE)

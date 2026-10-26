@@ -132,7 +132,7 @@ func void DIA_Kjorn_BuyInfos_GiveMoney()
 	B_GiveInvItems(other,self,ItMi_Gold,50);
 	AI_Output(other,self,"DIA_Kjorn_BuyInfos_GiveMoney_15_01");	//Now tell me...
 	Info_ClearChoices(DIA_Kjorn_BuyInfos);
-	Info_AddChoice(DIA_Kjorn_BuyInfos,"Знаешь, верни мне мои деньги, я передумал.",DIA_Kjorn_BuyInfos_Back);
+	Info_AddChoice(DIA_Kjorn_BuyInfos,"You know, just give me back my money, I changed my mind.",DIA_Kjorn_BuyInfos_Back);
 	if(KjornToldDragon == 0)
 	{
 		Info_AddChoice(DIA_Kjorn_BuyInfos,"... about the dragons.",DIA_Kjorn_BuyInfos_Dragon1);

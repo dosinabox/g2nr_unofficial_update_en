@@ -73,7 +73,7 @@ const string MOBNAME_GRAVETEAM_02 = "Oelk - 'NOOOOOOOOO'";
 const string MOBNAME_GRAVETEAM_03 = "Hodges - 'Everything will be fine'";
 const string MOBNAME_GRAVETEAM_04 = "Hosh - 'What a shit'";
 const string MOBNAME_GRAVETEAM_05 = "Chase - 'Whaddaya make of that?'";
-const string MOBNAME_GRAVETEAM_06 = "Бьорн - 'Мы выступаем!'";
+const string MOBNAME_GRAVETEAM_06 = "Bjцrn - 'We're going for it!'";
 const string MOBNAME_GRAVETEAM_07 = "Michael - 'Just resting my eyes...'";
 const string MOBNAME_GRAVETEAM_08 = "Kairo - 'Just a sec!'";
 const string MOBNAME_GRAVETEAM_09 = "Uncle Cruncle - 'Finally he found the scorpion man'";
@@ -132,69 +132,69 @@ const string MOBNAME_ADDON_TELEPORT_05 = "To Canyon";
 
 const string TXT_GUILDS[GIL_MAX] =
 {
-	"Нет гильдии",
-	"Паладин",
+	"Guildless",
+	"Paladin",
 	"Ополченец",
 	"Горожанин",
 	"Маг Огня",
-	"Послушник",
-	"Охотник на драконов",
-	"Наемник",
-	"Крестьянин",
-	"Бандит",
-	"Каторжник",
-	"Ищущий",
-	"Бродяга",
-	"Пират",
+	"Novice",
+	"Dragon Hunter",
+	"Mercenary",
+	"Farmer",
+	"Bandit",
+	"Convict",
+	"Seeker",
+	"Tramp",
+	"Pirate",
 	"Маг Воды",
 	"GIL_PUBLIC",
 	"GIL_SEPERATOR_HUM",
-	"Мясной жук",
-	"Овца",
-	"Гоблин",
-	"Скелет гоблина",
+	"Meatbug",
+	"Sheep",
+	"Goblin",
+	"Goblin Skeleton",
 	"Вызванный скелет гоблина",
-	"Падальщик",
-	"Гигантская крыса",
-	"Полевой хищник",
-	"Кровавая муха",
-	"Ящер",
-	"Волк",
-	"Вызванный волк",
-	"Краулер",
-	"Луркер",
-	"Скелет",
-	"Вызванный скелет",
-	"Скелет-маг",
-	"Зомби",
-	"Снеппер",
-	"Мракорис",
-	"Скелет мракориса",
-	"Гарпия",
-	"Каменный голем",
-	"Огненный голем",
-	"Ледяной голем",
-	"Вызванный голем",
-	"Демон",
-	"Вызванный демон",
-	"Тролль",
-	"Болотная акула",
-	"Дракон",
-	"Крысокрот",
-	"Аллигатор",
-	"Болотный голем",
+	"Scavenger",
+	"Giant Rat",
+	"Field Raider",
+	"Bloodfly",
+	"Lizard",
+	"Wolf",
+	"Summoned Wolf",
+	"Minecrawler",
+	"Lurker",
+	"Skeleton",
+	"Summoned Skeleton",
+	"Skeleton Mage",
+	"Zombie",
+	"Snapper",
+	"Shadowbeast",
+	"Shadowbeast Skeleton",
+	"Harpy",
+	"Stone Golem",
+	"Fire Golem",
+	"Ice Golem",
+	"Summoned Golem",
+	"Demon",
+	"Summoned Demon",
+	"Troll",
+	"Swampshark",
+	"Dragon",
+	"Molerat",
+	"Alligator",
+	"Swamp Golem",
 	"Каменный страж",
-	"Огненный дьявол",
+	"Fire Devil",
 	"Блуждающий огонек",
 	"Вызванный страж",
-	"Вызванный зомби",
+	"Summoned Zombie",
 	"GIL_EMPTY_B",
 	"GIL_EMPTY_C",
 	"GIL_SEPERATOR_ORC",
-	"Орк",
+	"Orc",
 	"Дружественный орк",
-	"Орк-нежить",
-	"Человек-ящер",
+	"Undead Orc",
+	"Lizard Man",
 	"GIL_EMPTY_X",
 	"GIL_EMPTY_Y",
 	"GIL_EMPTY_Z"
@@ -202,94 +202,94 @@ const string TXT_GUILDS[GIL_MAX] =
 
 const string TXT_SPELLS[MAX_SPELL] =
 {
-	"Святой свет",
-	"Малое исцеление",
-	"Святая стрела",
-	"Среднее исцеление",
+	"Holy Light",
+	"Lesser Healing",
+	"Holy Arrow",
+	"Medium Healing",
 	"Изгнание Зла",
-	"Большое исцеление",
+	"Greater Healing",
 	"Уничтожение Зла",
 	"Секретный телепорт",
-	"Телепорт в порт",
-	"Телепорт в монастырь",
-	"Телепорт к лендлорду",
-	"Телепорт к Ксардасу",
+	"Teleport to Harbor City",
+	"Teleport to Monastery",
+	"Teleport to Landlord",
+	"Teleport to Xardas",
 	"Телепорт к проходу Хориниса",
 	"Телепорт к проходу Долины Рудников",
-	"Телепорт в замок",
+	"Teleport to Castle",
 	"Телепорт в старую демоническую башню",
-	"Телепорт к таверне",
+	"Teleport to Tavern",
 	"Телепорт к Кругу Солнца",
-	"Свет",
-	"Огненная стрела",
-	"Ледяная стрела",
-	"Лечение легких ранений",
+	"Light",
+	"Fire Arrow",
+	"Ice Arrow",
+	"Heal Light Wounds",
 	"Вызов скелета гоблина",
-	"Огненный шар",
-	"Малая молния",
-	"Вызов волка",
-	"Кулак ветра",
-	"Сон",
-	"Лечение средних ранений",
-	"Молния",
-	"Большой огненный шар",
+	"Fireball",
+	"Small Lightning",
+	"Summon Wolf",
+	"Wind Fist",
+	"Sleep",
+	"Heal Medium Wounds",
+	"Lightning",
+	"Large Fireball",
 	"Вызов скелета",
-	"Страх",
-	"Ледяной блок",
-	"Шаровая молния",
+	"Fear",
+	"Ice Block",
+	"Ball Lightning",
 	"Вызов голема",
-	"Уничтожение нежити",
-	"Большая огненная буря",
-	"Малая огненная буря",
-	"Ледяная волна",
-	"Вызов демона",
-	"Лечение тяжелых ранений",
-	"Огненный дождь",
-	"Дыхание смерти",
-	"Волна смерти",
+	"Destroy Undead",
+	"Large Fire Storm",
+	"Small Fire Storm",
+	"Ice Wave",
+	"Summon Demon",
+	"Heal Heavy Wounds",
+	"Fire Rain",
+	"Breath of Death",
+	"Wave of Death",
 	"Армия Тьмы",
 	"Уменьшение монстра",
-	"Превращение в овцу",
-	"Превращение в падальщика",
-	"Превращение в гигантскую крысу",
-	"Превращение в полевого хищника",
-	"Превращение в волка",
-	"Превращение в ящера",
-	"Превращение в снеппера",
-	"Превращение в варга",
-	"Превращение в огненного ящера",
-	"Превращение в луркера",
-	"Превращение в мракориса",
-	"Превращение в драконьего снеппера",
-	"Забвение",
+	"Transform into Sheep",
+	"Transform into Scavenger",
+	"Transform into Giant Rat",
+	"Transform into Field Raider",
+	"Transform into Wolf",
+	"Transform into Lizard",
+	"Transform into Snapper",
+	"Transform into Warg",
+	"Transform into Fire Lizard",
+	"Transform into Lurker",
+	"Transform into Shadowbeast",
+	"Transform into Dragon Snapper",
+	"Oblivion",
 	"Святой удар",
-	"Стрела смерти",
-	"Шар смерти",
-	"Стрела сотрясения",
+	"Deathbolt",
+	"Deathball",
+	"Concussionbolt",
 	"Телепорт зодчих",
 	"TXT_SPL_RESERVED_65",
 	"TXT_SPL_RESERVED_66",
 	"TXT_SPL_RESERVED_67",
 	"TXT_SPL_RESERVED_68",
 	"TXT_SPL_RESERVED_69",
-	"Буря",
-	"Смерч",
-	"Кулак воды",
-	"Ледяное копье",
-	"Надувание людей",
-	"Гейзер",
-	"Водопад",
+	"Storm",
+	"Dust Devil",
+	"Waterfist",
+	"Ice Lance",
+	"Inflate People",
+	"Geyser",
+	"Water Wall",
 	"TXT_SPL_RESERVED_77",
 	"TXT_SPL_RESERVED_78",
 	"TXT_SPL_RESERVED_79",
-	"Нашествие насекомых",
-	"Рой насекомых",
-	"Корень-ловушка",
-	"Землетрясение",
+	"Insect Plague",
+	"Insect Swarm",
+	"Root Snare",
+	"Earthquake",
 	"Вызов стража",
-	"Гнев Белиара",
-	"Кража энергии",
-	"Крик смерти",
+	"Beliar's Wrath",
+	"Steal Energy",
+	"Cry of the Dead",
 	"Вызов зомби",
 	"Вызов Мада",
 	"TXT_SPL_RESERVED_90",
@@ -408,22 +408,22 @@ const string NAME_SPL_SummonMud = "Summon Mud";
 const string TXT_TALENTS[NPC_TALENT_MAX] =
 {
 	"",
-	"Одноручное",
-	"Двуручное",
-	"Лук",
-	"Арбалет",
+	"One-Handed",
+	"Two-Handed",
+	"Bow",
+	"Crossbow",
 	"Взлом замков",
 	"",
 	"Круг магии",
 	"Подкрадывание",
 	"Регенерация",
 	"",
-	"Акробатика",
+	"Acrobatics",
 	"Карманная кража",
-	"Кузнечное дело",
-	"Создание рун",
-	"Алхимия",
-	"Снятие шкур",
+	"Forging",
+	"Create Runes",
+	"Alchemy",
+	"Skinning",
 	"Языки зодчих",
 	"Способности огонька",
 	"Снятие трофеев",
@@ -434,10 +434,10 @@ const string TXT_TALENTS[NPC_TALENT_MAX] =
 const string TXT_TALENTS_SKILLS[NPC_TALENT_MAX] =
 {
 	"",
-	"Новичок|Боец|Мастер",
-	"Новичок|Боец|Мастер",
-	"Новичок|Стрелок|Мастер",
-	"Новичок|Стрелок|Мастер",
+	"Rookie|Fighter|Master",
+	"Rookie|Fighter|Master",
+	"Rookie|Marksman|Master",
+	"Rookie|Marksman|Master",
 	"Не обучен|Обучен",
 	"",
 	"Не обучен|Первый|Второй|Третий|Четвертый|Пятый|Шестой",
@@ -460,14 +460,14 @@ const string TXT_TALENTS_SKILLS[NPC_TALENT_MAX] =
 const string TXT_INV_CAT[INV_CAT_MAX] =
 {
 	"",
-	"Оружие",
-	"Доспехи",
-	"Магия",
-	"Артефакты",
-	"Еда",
-	"Зелья",
-	"Документы",
-	"Разное"
+	"Weapons",
+	"Armor",
+	"Magic",
+	"Artifacts",
+	"Food",
+	"Potions",
+	"Documents",
+	"Miscellaneous"
 };
 
 const string NAME_Paladin = "Paladin";
@@ -489,7 +489,7 @@ const string NAME_Soeldner = "Mercenary";
 const string NAME_Bauer = "Farmer";
 const string NAME_Baeuerin = "Farmer";
 const string NAME_Bandit = "Bandit";
-//const string NAME_Halsabschneider = "Головорез";
+//const string NAME_Halsabschneider = "Cutthroat";
 const string NAME_Out = "Roamer";
 const string NAME_Straefling = "Convict";
 const string NAME_Waffenknecht = "Man-at-Arms";
@@ -558,7 +558,7 @@ const string NAME_Dex_needed = "Dexterity required:";
 const string NAME_MaxMana_needed = "Max mana required:";
 const string NAME_Mana_needed = "Mana required:";
 const string NAME_Unknown_needed = "Requirements unknown";
-//const string NAME_Spell_Load = "Заклинание заряда";
+//const string NAME_Spell_Load = "Boostable spell";
 //const string NAME_Spell_Invest = "Заклинание покрова";
 //const string NAME_Dam_Edge = "Урон оружием:";
 //const string NAME_Dam_Point = "Урон стрелами:";
@@ -592,8 +592,8 @@ const string NAME_Bonus_Str = "Strength bonus:";
 const string NAME_OneHanded = "One-Handed Weapon";
 const string NAME_TwoHanded = "Two-Handed Weapon";
 const string NAME_TwoHandedManaBonus = "Two-Handed Weapon, max mana bonus:";
-const string NAME_Bow = "Лук";
-const string NAME_CrossBow = "Арбалет";
+const string NAME_Bow = "Bow";
+const string NAME_CrossBow = "Crossbow";
 //const string NAME_HealingPerMana = "Healing per Mana";
 const string NAME_HealingPerCast = "Healing:";
 const string NAME_Addon_NostalgieBonus = "Nostalgia Bonus:";
@@ -643,9 +643,9 @@ const string NAME_Skill_PickLock = "Open Locks";
 const string NAME_Skill_Acrobat = "Acrobatics";
 const string NAME_Skill_Smith = "Forge Weaponns";
 const string NAME_Skill_Alchemy = "Alchemy";
-const string NAME_Skill_MagicCircles = "Круги магии";
-const string NAME_Skill_Runes = "Создание рун";
-const string NAME_Skill_PalRunes = "Руны паладинов";
+const string NAME_Skill_MagicCircles = "Circles of Magic";
+const string NAME_Skill_Runes = "Create Runes";
+const string NAME_Skill_PalRunes = "Paladin Runes";
 const string NAME_ItMw_Banditenaxt = "Bandit Axe";
 const string PRINT_ItemGiven = " given";
 const string PRINT_ItemTaken = " received";
@@ -786,11 +786,11 @@ const string PRINT_IrdorathBookHiddenKey = "There's a key hidden in the cover of
 const string PRINT_FishLetter = "There's a note hidden inside the fish.";
 const string Print_InnoseyeGiven = "Eye of Innos given";
 const string Print_InnosEyeGet = "Eye of Innos received";
-//const string PRINT_GotFourItems = "Получено 4 предмета";
+//const string PRINT_GotFourItems = "4 items received";
 const string PRINT_OrcEliteRingEquip = "You feel weakened.";
 const string PRINT_SCIsObsessed = "You feel stifled!";
 const string PRINT_ClearSCObsession = "You feel released!";
-//const string PRINT_NumberLeft = " осталось";
+//const string PRINT_NumberLeft = " left";
 const string PRINT_BloodLeft = "Blood vials left: ";
 const string PRINT_MinenAnteilLeft = "Mining shares left: ";
 const string PRINT_AllMinenAnteil = "All mining shares collected!";
@@ -811,18 +811,18 @@ const string PRINT_Smith_1H_Special_04 = " (4 ore, 5 dragon blood)";
 const string PRINT_Smith_2H_Special_04 = " (5 ore, 5 dragon blood)";
 const string PRINT_Smith_Streitaxt1 = " (1 ore, 3 teeth, 1 additional steel billet)";
 const string NAME_MageScroll = "Scroll";
-//const string PRINT_FoundRing = "Найдено кольцо";
-//const string PRINT_FoundAmulett = "Найден амулет";
-//const string PRINT_FoundScroll = "Найден свиток с заклинанием";
-//const string PRINT_FoundPotion = "Найдено зелье";
-//const string PRINT_FoundMap = "Найдена карта";
+//const string PRINT_FoundRing = "Ring found";
+//const string PRINT_FoundAmulett = "Amulet found";
+//const string PRINT_FoundScroll = "Spell scroll found";
+//const string PRINT_FoundPotion = "Potion found";
+//const string PRINT_FoundMap = "Map found";
 //const string PRINT_FoundGold10 = "Найдено 10 золотых";
 //const string PRINT_FoundGold25 = "Найдено 25 золотых";
 //const string PRINT_FoundGold50 = "Найдено 50 золотых";
 //const string PRINT_FoundGold100 = "Найдено 100 золотых";
 //const string PRINT_FoundRuneBlank = "Найден рунный камень";
-//const string PRINT_FoundOreNugget = "Найден кусок руды";
-//const string PRINT_FoundLockpick = "Найдена отмычка";
+//const string PRINT_FoundOreNugget = "Lump of ore found";
+//const string PRINT_FoundLockpick = "Lockpick found";
 const string PRINT_HannasBeutel = "A small key and some lockpicks...";
 const string PRINT_GotPlants = "Some herbs found";
 const string PRINT_GivePlants = "Травы отданы";

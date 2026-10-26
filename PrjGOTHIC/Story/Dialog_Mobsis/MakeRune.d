@@ -391,7 +391,7 @@ instance PC_Circle_Special(C_Info)
 	condition = PC_Circle_Special_Condition;
 	information = PC_Circle_Special_Info;
 	permanent = TRUE;
-	description = "Секрет библиотеки!";
+	description = "The secret of the library!";
 };
 
 

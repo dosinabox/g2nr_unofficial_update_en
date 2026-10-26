@@ -138,7 +138,7 @@ func void UseEinhandBuch()
 	Doc_SetPage(nDocID,1,"Book_Red_R.tga",0);
 	Doc_SetMargins(nDocID,0,275,20,30,20,1);
 	Doc_SetFont(nDocID,0,FONT_BookHeadline);
-	Doc_PrintLines(nDocID,0,"Южное искусство обороны");
+	Doc_PrintLines(nDocID,0,"Southern Defense Art");
 	Doc_SetFont(nDocID,0,FONT_Book);
 	Doc_PrintLine(nDocID,0,"");
 	Doc_PrintLines(nDocID,0,"Южане меньше полагаются на грубую физическую силу, нежели северяне, и отдают предпочтение ловкости. В горячем климате своей родины они предпочитают носить легкие доспехи, позволяющие свободно двигаться. Таким образом, южане разработали стиль боя, фундаментально отличающийся от привычного нам.");
@@ -186,7 +186,7 @@ func void UseZweihandBuch()
 	Doc_SetMargins(nDocID,0,275,20,30,20,1);
 	Doc_SetFont(nDocID,0,FONT_BookHeadline);
 	Doc_PrintLine(nDocID,0,"");
-	Doc_PrintLines(nDocID,0,"Двойные блоки");
+	Doc_PrintLines(nDocID,0,"Double Blocks");
 	Doc_SetFont(nDocID,0,FONT_Book);
 	Doc_PrintLine(nDocID,0,"");
 	Doc_PrintLine(nDocID,0,"");

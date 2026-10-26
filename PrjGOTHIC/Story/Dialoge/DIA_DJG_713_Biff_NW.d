@@ -17,7 +17,7 @@ instance DIA_Biff_NW_Hafen(C_Info)
 	condition = DIA_Biff_NW_Hafen_Condition;
 	information = DIA_Biff_NW_Hafen_Info;
 	permanent = TRUE;
-	description = "Хорошо. Осталось недолго.";
+	description = "OK. Not much longer now.";
 };
 
 

@@ -113,11 +113,11 @@ func int DIA_Addon_Carlos_PERM_Condition()
 {
 	if(Npc_IsDead(Franco))
 	{
-		DIA_Addon_Carlos_PERM.description = "И как тебе нравится быть командиром у охотников?";
+		DIA_Addon_Carlos_PERM.description = "And what's it like leading the hunters?";
 	}
 	else
 	{
-		DIA_Addon_Carlos_PERM.description = "Как дела?";
+		DIA_Addon_Carlos_PERM.description = "How's it going?";
 	};
 	return TRUE;
 };

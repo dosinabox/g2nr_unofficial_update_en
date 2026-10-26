@@ -171,7 +171,7 @@ instance DIA_Carl_bezahlen(C_Info)
 	condition = DIA_Carl_bezahlen_Condition;
 	information = DIA_Carl_bezahlen_Info;
 	permanent = TRUE;
-	description = B_BuildPriceString("Я хочу потренироваться с тобой.",50);
+	description = B_BuildPriceString("I want to train with you.",50);
 };
 
 

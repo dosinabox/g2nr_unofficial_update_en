@@ -56,7 +56,7 @@ instance DIA_Myxir_Teach(C_Info)
 	condition = DIA_Myxir_Teach_Condition;
 	information = DIA_Myxir_Teach_Info;
 	permanent = TRUE;
-	description = "Научи меня этому языку.";
+	description = "Teach me that language.";
 };
 
 

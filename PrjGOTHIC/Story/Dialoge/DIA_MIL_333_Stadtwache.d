@@ -186,7 +186,7 @@ instance DIA_MIL_333_Stadtwache_Bribe(C_Info)
 	condition = DIA_MIL_333_Stadtwache_Bribe_Condition;
 	information = DIA_MIL_333_Stadtwache_Bribe_Info;
 	permanent = TRUE;
-	description = "Вот 100 золотых. Позволь мне пройти!";
+	description = "Here's 100 gold pieces. Let me pass!";
 };
 
 

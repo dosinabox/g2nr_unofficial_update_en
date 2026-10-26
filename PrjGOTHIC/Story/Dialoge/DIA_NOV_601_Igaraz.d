@@ -73,7 +73,7 @@ instance DIA_Igaraz_NotWork(C_Info)
 	nr = 3;
 	condition = DIA_Igaraz_NotWork_Condition;
 	information = DIA_Igaraz_NotWork_Info;
-	description = "Почему ты не работаешь?";
+	description = "Why aren't you working?";
 };
 
 
@@ -103,7 +103,7 @@ instance DIA_Igaraz_Choosen(C_Info)
 	condition = DIA_Igaraz_Choosen_Condition;
 	information = DIA_Igaraz_Choosen_Info;
 	permanent = TRUE;
-	description = "Кто такие Избранные?";
+	description = "Who are the Chosen?";
 };
 
 
@@ -125,8 +125,8 @@ func void DIA_Igaraz_Choosen_Info()
 	AI_Output(self,other,"DIA_Igaranz_Choosen_13_02");	//He who passes it is accepted into the ranks of the Magicians of Fire.
 	Info_ClearChoices(DIA_Igaraz_Choosen);
 	Info_AddChoice(DIA_Igaraz_Choosen,Dialog_Back,DIA_Igaraz_Choosen_back);
-	Info_AddChoice(DIA_Igaraz_Choosen,"Что такое Испытание Магией?",DIA_Igaraz_Choosen_TestOfMagic);
-	Info_AddChoice(DIA_Igaraz_Choosen,"Как я могу стать Избранным?",DIA_Igaraz_Choosen_HowChoosen);
+	Info_AddChoice(DIA_Igaraz_Choosen,"What is the Test of Magic?",DIA_Igaraz_Choosen_TestOfMagic);
+	Info_AddChoice(DIA_Igaraz_Choosen,"How can I be chosen?",DIA_Igaraz_Choosen_HowChoosen);
 };
 
 func void DIA_Igaraz_Choosen_back()
@@ -155,7 +155,7 @@ instance DIA_Igaraz_StudyInnos(C_Info)
 	nr = 2;
 	condition = DIA_Igaraz_StudyInnos_Condition;
 	information = DIA_Igaraz_StudyInnos_Info;
-	description = "Как я могу начать изучать писания?";
+	description = "How can I study the scriptures?";
 };
 
 
@@ -389,7 +389,7 @@ instance DIA_Igaraz_TalkAboutBabo(C_Info)
 	nr = 31;
 	condition = DIA_Igaraz_TalkAboutBabo_Condition;
 	information = DIA_Igaraz_TalkAboutBabo_Info;
-	description = "Нам нужно поговорить о Бабо.";
+	description = "We need to talk about Babo.";
 };
 
 
@@ -441,7 +441,7 @@ instance DIA_Igaraz_WhereDocs(C_Info)
 	nr = 31;
 	condition = DIA_Igaraz_WhereDocs_Condition;
 	information = DIA_Igaraz_WhereDocs_Info;
-	description = "Где эти бумаги?";
+	description = "Where have you got the papers?";
 };
 
 
@@ -475,7 +475,7 @@ instance DIA_Igaraz_BabosJob(C_Info)
 	nr = 31;
 	condition = DIA_Igaraz_BabosJob_Condition;
 	information = DIA_Igaraz_BabosJob_Info;
-	description = "Что Бабо должен делать для тебя?";
+	description = "What was Babo supposed to do for you?";
 };
 
 
@@ -503,7 +503,7 @@ instance DIA_Igaraz_Price(C_Info)
 	nr = 31;
 	condition = DIA_Igaraz_Price_Condition;
 	information = DIA_Igaraz_Price_Info;
-	description = "Сколько ты хочешь за эти бумаги?";
+	description = "How much do you want for the papers?";
 };
 
 
@@ -531,7 +531,7 @@ instance DIA_Igaraz_BuyIt(C_Info)
 	condition = DIA_Igaraz_BuyIt_Condition;
 	information = DIA_Igaraz_BuyIt_Info;
 	permanent = TRUE;
-	description = "Я хочу купить эти бумаги.";
+	description = "I want to buy those papers.";
 };
 
 
@@ -578,7 +578,7 @@ instance DIA_Igaraz_Perm(C_Info)
 	nr = 2;
 	condition = DIA_Igaraz_Perm_Condition;
 	information = DIA_Igaraz_Perm_Info;
-	description = "У тебя есть что-нибудь интересное для меня?";
+	description = "Have you got anything interesting for me?";
 };
 
 

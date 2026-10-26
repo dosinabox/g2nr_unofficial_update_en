@@ -180,7 +180,7 @@ instance DIA_Borka_SECOND_CHANCE(C_Info)
 	condition = DIA_Borka_SECOND_CHANCE_Condition;
 	information = DIA_Borka_SECOND_CHANCE_Info;
 	permanent = TRUE;
-	description = B_BuildPriceString("Договорились. Вот твое золото.",50);
+	description = B_BuildPriceString("Let's make a deal. Here's the gold.",50);
 };
 
 

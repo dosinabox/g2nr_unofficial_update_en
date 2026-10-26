@@ -17,7 +17,7 @@ instance DIA_NONE_101_Mario_Job(C_Info)
 	condition = DIA_NONE_101_Mario_Job_Condition;
 	information = DIA_NONE_101_Mario_Job_Info;
 	permanent = TRUE;
-	description = "Что ты делаешь здесь?";
+	description = "What are you doing here?";
 };
 
 
@@ -70,7 +70,7 @@ instance DIA_NONE_101_Mario_WhyNeedYou(C_Info)
 	nr = 5;
 	condition = DIA_NONE_101_Mario_WhyNeedYou_Condition;
 	information = DIA_NONE_101_Mario_WhyNeedYou_Info;
-	description = "Почему я должен брать тебя?";
+	description = "Why would I take you along?";
 };
 
 
@@ -100,7 +100,7 @@ instance DIA_NONE_101_Mario_WhyHere(C_Info)
 	nr = 7;
 	condition = DIA_NONE_101_Mario_WhyHere_Condition;
 	information = DIA_NONE_101_Mario_WhyHere_Info;
-	description = "А что ты делаешь здесь?";
+	description = "Why are you here, then?";
 };
 
 
@@ -126,7 +126,7 @@ instance DIA_NONE_101_Mario_Abilities(C_Info)
 	nr = 8;
 	condition = DIA_NONE_101_Mario_Abilities_Condition;
 	information = DIA_NONE_101_Mario_Abilities_Info;
-	description = "Что ты можешь делать?";
+	description = "What can you do?";
 };
 
 
@@ -153,7 +153,7 @@ instance DIA_NONE_101_Mario_YourPrice(C_Info)
 	nr = 9;
 	condition = DIA_NONE_101_Mario_YourPrice_Condition;
 	information = DIA_NONE_101_Mario_YourPrice_Info;
-	description = "Что ты за это хочешь?";
+	description = "What are you asking?";
 };
 
 
@@ -179,7 +179,7 @@ instance DIA_NONE_101_Mario_CouldBeDangerous(C_Info)
 	nr = 10;
 	condition = DIA_NONE_101_Mario_CouldBeDangerous_Condition;
 	information = DIA_NONE_101_Mario_CouldBeDangerous_Info;
-	description = "Путешествие может быть опасным.";
+	description = "The journey may be perilous.";
 };
 
 
@@ -206,7 +206,7 @@ instance DIA_NONE_101_Mario_DontNeedYou(C_Info)
 	nr = 13;
 	condition = DIA_NONE_101_Mario_DontNeedYou_Condition;
 	information = DIA_NONE_101_Mario_DontNeedYou_Info;
-	description = "Ты не нужен мне.";
+	description = "I have no use for you.";
 };
 
 
@@ -233,7 +233,7 @@ instance DIA_NONE_101_Mario_NeedGoodMen(C_Info)
 	nr = 2;
 	condition = DIA_NONE_101_Mario_NeedGoodMen_Condition;
 	information = DIA_NONE_101_Mario_NeedGoodMen_Info;
-	description = "Я всегда найду место для хороших людей.";
+	description = "I can always use good people.";
 };
 
 

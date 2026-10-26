@@ -129,7 +129,7 @@ func void DIA_Addon_Elvrich_WhatExactly_Info()
 	AI_Output(self,other,"DIA_Addon_Elvrich_WhatExactly_04_04");	//I put up a fight, of course, but to no avail. There were just too many of them. You didn't happen to see them?
 	LuciaMentionedInKhorinis = TRUE;
 	Info_ClearChoices(DIA_Addon_Elvrich_WhatExactly);
-	Info_AddChoice(DIA_Addon_Elvrich_WhatExactly,"Расскажи мне о Люсии.",DIA_Addon_Elvrich_WhatExactly_Lucia);
+	Info_AddChoice(DIA_Addon_Elvrich_WhatExactly,"Tell me about Lucia.",DIA_Addon_Elvrich_WhatExactly_Lucia);
 	Info_AddChoice(DIA_Addon_Elvrich_WhatExactly,"What did the bandits want with you?",DIA_Addon_Elvrich_WhatExactly_Want);
 };
 
@@ -187,7 +187,7 @@ func void DIA_Addon_Elvrich_WhatExactly_pirat()
 	Info_AddChoice(DIA_Addon_Elvrich_WhatExactly,Dialog_Back,DIA_Addon_Elvrich_WhatExactly_Back);
 	if(Elvrich_AskedLucia == FALSE)
 	{
-		Info_AddChoice(DIA_Addon_Elvrich_WhatExactly,"Расскажи мне о Люсии.",DIA_Addon_Elvrich_WhatExactly_Lucia);
+		Info_AddChoice(DIA_Addon_Elvrich_WhatExactly,"Tell me about Lucia.",DIA_Addon_Elvrich_WhatExactly_Lucia);
 	};
 	if(Elvrich_AskedPirates == FALSE)
 	{

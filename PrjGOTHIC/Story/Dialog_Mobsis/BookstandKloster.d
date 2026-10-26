@@ -10,7 +10,7 @@ func void Use_Bookstand_Kreise_01_S1()
 		Doc_SetFont(nDocID,-1,FONT_Book);
 		Doc_SetMargins(nDocID,0,275,20,30,20,1);
 		Doc_PrintLine(nDocID,0,"");
-		Doc_PrintLine(nDocID,0,"ПЕРВЫЙ КРУГ");
+		Doc_PrintLine(nDocID,0,"THE FIRST CIRCLE");
 		Doc_PrintLine(nDocID,0,"");
 		Doc_PrintLines(nDocID,0,"Руны первого круга и ингредиенты для их создания.");
 		Doc_PrintLine(nDocID,0,"");
@@ -52,7 +52,7 @@ func void Use_Bookstand_Kreise_02_S1()
 		Doc_SetFont(nDocID,-1,FONT_Book);
 		Doc_SetMargins(nDocID,0,275,20,30,20,1);
 		Doc_PrintLine(nDocID,0,"");
-		Doc_PrintLine(nDocID,0,"ВТОРОЙ КРУГ");
+		Doc_PrintLine(nDocID,0,"THE SECOND CIRCLE");
 		Doc_PrintLine(nDocID,0,"");
 		Doc_PrintLines(nDocID,0,"Руны второго круга и ингредиенты для их создания.");
 		Doc_PrintLine(nDocID,0,"");
@@ -94,7 +94,7 @@ func void Use_Bookstand_Kreise_03_S1()
 		Doc_SetFont(nDocID,-1,FONT_Book);
 		Doc_SetMargins(nDocID,0,275,20,30,20,1);
 		Doc_PrintLine(nDocID,0,"");
-		Doc_PrintLine(nDocID,0,"ТРЕТИЙ КРУГ");
+		Doc_PrintLine(nDocID,0,"THE THIRD CIRCLE");
 		Doc_PrintLine(nDocID,0,"");
 		Doc_PrintLines(nDocID,0,"Руны третьего круга и ингредиенты для их создания.");
 		Doc_PrintLine(nDocID,0,"");
@@ -141,7 +141,7 @@ func void Use_Bookstand_Kreise_04_S1()
 		Doc_SetFont(nDocID,-1,FONT_Book);
 		Doc_SetMargins(nDocID,0,275,20,30,20,1);
 		Doc_PrintLine(nDocID,0,"");
-		Doc_PrintLine(nDocID,0,"ЧЕТВЕРТЫЙ КРУГ");
+		Doc_PrintLine(nDocID,0,"THE FOURTH CIRCLE");
 		Doc_PrintLine(nDocID,0,"");
 		Doc_PrintLines(nDocID,0,"Руны четвертого круга и ингредиенты для их создания.");
 		Doc_PrintLine(nDocID,0,"");
@@ -182,7 +182,7 @@ func void Use_Bookstand_Kreise_05_S1()
 		Doc_SetFont(nDocID,-1,FONT_Book);
 		Doc_SetMargins(nDocID,0,275,20,30,20,1);
 		Doc_PrintLine(nDocID,0,"");
-		Doc_PrintLine(nDocID,0,"ПЯТЫЙ КРУГ");
+		Doc_PrintLine(nDocID,0,"THE FIFTH CIRCLE");
 		Doc_PrintLine(nDocID,0,"");
 		Doc_PrintLines(nDocID,0,"Руны пятого круга и ингредиенты для их создания.");
 		Doc_PrintLine(nDocID,0,"");
@@ -227,7 +227,7 @@ func void Use_Bookstand_Kreise_06_S1()
 		Doc_SetFont(nDocID,-1,FONT_Book);
 		Doc_SetMargins(nDocID,0,275,20,30,20,1);
 		Doc_PrintLine(nDocID,0,"");
-		Doc_PrintLine(nDocID,0,"ШЕСТОЙ КРУГ");
+		Doc_PrintLine(nDocID,0,"THE SIXTH CIRCLE");
 		Doc_PrintLine(nDocID,0,"");
 		Doc_PrintLines(nDocID,0,"Руны шестого круга и ингредиенты для их создания.");
 		Doc_PrintLine(nDocID,0,"");

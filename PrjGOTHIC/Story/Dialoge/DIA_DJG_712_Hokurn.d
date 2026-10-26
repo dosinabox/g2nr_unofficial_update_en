@@ -609,7 +609,7 @@ func void DIA_Hokurn_WhereDragon_Info()
 	Info_AddChoice(DIA_Hokurn_WhereDragon,"I'd be willing to pay you for that information.",DIA_Hokurn_WhereDragon_Gold);
 	if((Hokurn_WineComment == TRUE) && (Npc_HasItems(other,ItFo_Wine) || Npc_HasItems(other,ItFo_DarkWine)))
 	{
-		Info_AddChoice(DIA_Hokurn_WhereDragon,"Вот твое вино.",DIA_Hokurn_WhereDragon_GiveDrink);
+		Info_AddChoice(DIA_Hokurn_WhereDragon,"Here's your wine.",DIA_Hokurn_WhereDragon_GiveDrink);
 	}
 	else if(Npc_HasItems(other,ItFo_Booze))
 	{

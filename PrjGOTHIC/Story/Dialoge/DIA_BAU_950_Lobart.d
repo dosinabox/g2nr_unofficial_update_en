@@ -420,7 +420,7 @@ instance DIA_Lobart_SLDInfo(C_Info)
 	nr = 1;
 	condition = DIA_Lobart_SLDInfo_Condition;
 	information = DIA_Lobart_SLDInfo_Info;
-	description = "А кто эти наемники, которых нанял Онар?";
+	description = "Who are those mercenaries that Onar hired?";
 };
 
 

@@ -196,7 +196,7 @@ instance DIA_MIL_310_Stadtwache_Bribe(C_Info)
 	condition = DIA_MIL_310_Stadtwache_Bribe_Condition;
 	information = DIA_MIL_310_Stadtwache_Bribe_Info;
 	permanent = TRUE;
-	description = "Вот 100 золотых. Позволь мне пройти!";
+	description = "Here's 100 gold pieces. Let me pass!";
 };
 
 
@@ -235,7 +235,7 @@ instance DIA_MIL_310_Stadtwache_Passierschein(C_Info)
 	nr = 4;
 	condition = DIA_MIL_310_Stadtwache_Passierschein_Condition;
 	information = DIA_MIL_310_Stadtwache_Passierschein_Info;
-	description = "У меня есть пропуск!";
+	description = "I've got a pass!";
 };
 
 
@@ -278,7 +278,7 @@ instance DIA_MIL_310_Stadtwache_ZumSchmied(C_Info)
 	nr = 3;
 	condition = DIA_MIL_310_Stadtwache_ZumSchmied_Condition;
 	information = DIA_MIL_310_Stadtwache_ZumSchmied_Info;
-	description = "Я хочу увидеться с кузнецом. Он должен починить кое-какую утварь.";
+	description = "I want to see the blacksmith. To have some tools repaired.";
 };
 
 
@@ -381,7 +381,7 @@ instance DIA_Addon_MIL_310_Stadtwache_Constantino(C_Info)
 	condition = DIA_Addon_MIL_310_Stadtwache_Constantino_Condition;
 	information = DIA_Addon_MIL_310_Stadtwache_Constantino_Info;
 	permanent = TRUE;
-	description = "Я принес травы для алхимика Константино.";
+	description = "I brought some herbs for Constantino the alchemist.";
 };
 
 
@@ -433,7 +433,7 @@ instance DIA_MIL_310_Stadtwache_MilizWerden(C_Info)
 	nr = 2;
 	condition = DIA_MIL_310_Stadtwache_MilizWerden_Condition;
 	information = DIA_MIL_310_Stadtwache_MilizWerden_Info;
-	description = "Я пришел, чтобы вступить в ополчение!";
+	description = "I've come to join the militia!";
 };
 
 
@@ -459,7 +459,7 @@ instance DIA_MIL_310_Stadtwache_Paladine(C_Info)
 	nr = 1;
 	condition = DIA_MIL_310_Stadtwache_Paladine_Condition;
 	information = DIA_MIL_310_Stadtwache_Paladine_Info;
-	description = "Мне нужно увидеть главу паладинов! У меня важное сообщение для него!";
+	description = "I need to see the leader of the paladins! I've got an important message for him!";
 };
 
 
@@ -477,9 +477,9 @@ func void DIA_MIL_310_Stadtwache_Paladine_Info()
 	AI_Output(self,other,"DIA_MIL_310_Stadtwache_Paladine_07_01");	//Oh? And what important message might that be?
 	MIL_310_Scheisse_erzaehlt = TRUE;
 	Info_ClearChoices(DIA_MIL_310_Stadtwache_Paladine);
-	Info_AddChoice(DIA_MIL_310_Stadtwache_Paladine,"Город скоро подвергнется нападению!",DIA_MIL_310_Stadtwache_Paladine_AttackSoon);
+	Info_AddChoice(DIA_MIL_310_Stadtwache_Paladine,"The city will soon be under attack!",DIA_MIL_310_Stadtwache_Paladine_AttackSoon);
 	Info_AddChoice(DIA_MIL_310_Stadtwache_Paladine,"Силы Зла собираются в Долине Хориниса!",DIA_MIL_310_Stadtwache_Paladine_EvilArmy);
-	Info_AddChoice(DIA_MIL_310_Stadtwache_Paladine,"Я пришел, чтобы получить Глаз Инноса!",DIA_MIL_310_Stadtwache_Paladine_EyeInnos);
+	Info_AddChoice(DIA_MIL_310_Stadtwache_Paladine,"I have come to get the Eye of Innos!",DIA_MIL_310_Stadtwache_Paladine_EyeInnos);
 };
 
 func void DIA_MIL_310_Stadtwache_Paladine_EyeInnos()
@@ -501,9 +501,9 @@ func void DIA_MIL_310_Stadtwache_Paladine_EvilArmy()
 	AI_Output(other,self,"DIA_MIL_310_Stadtwache_Paladine_EvilArmy_15_00");	//The hosts of evil are camped in the valley of Khorinis!
 	AI_Output(self,other,"DIA_MIL_310_Stadtwache_Paladine_EvilArmy_07_01");	//In the Valley of Mines? You come from there? Have you seen the army?
 	Info_ClearChoices(DIA_MIL_310_Stadtwache_Paladine);
-	Info_AddChoice(DIA_MIL_310_Stadtwache_Paladine,"Нет, но меня послал человек, который видел их.",DIA_MIL_310_Stadtwache_Paladine_NoSomeone);
-	Info_AddChoice(DIA_MIL_310_Stadtwache_Paladine,"Нет. Но я знаю, что ее ведут драконы!",DIA_MIL_310_Stadtwache_Paladine_NoDragons);
-	Info_AddChoice(DIA_MIL_310_Stadtwache_Paladine,"Да. Я был в долине Хориниса. Я видел там гигантских драконов!",DIA_MIL_310_Stadtwache_Paladine_YesDragons);
+	Info_AddChoice(DIA_MIL_310_Stadtwache_Paladine,"No - but I've been sent by someone who saw them.",DIA_MIL_310_Stadtwache_Paladine_NoSomeone);
+	Info_AddChoice(DIA_MIL_310_Stadtwache_Paladine,"No. But I know that it's led by dragons!",DIA_MIL_310_Stadtwache_Paladine_NoDragons);
+	Info_AddChoice(DIA_MIL_310_Stadtwache_Paladine,"Yes. I was in the valley of Khorinis. I saw some gigantic dragons!",DIA_MIL_310_Stadtwache_Paladine_YesDragons);
 };
 
 func void DIA_MIL_310_Stadtwache_Paladine_AttackSoon()
@@ -511,9 +511,9 @@ func void DIA_MIL_310_Stadtwache_Paladine_AttackSoon()
 	AI_Output(other,self,"DIA_MIL_310_Stadtwache_Paladine_AttackSoon_15_00");	//The city will soon be under attack!
 	AI_Output(self,other,"DIA_MIL_310_Stadtwache_Paladine_AttackSoon_07_01");	//What? By whom? The orcs? Have you seen our army?
 	Info_ClearChoices(DIA_MIL_310_Stadtwache_Paladine);
-	Info_AddChoice(DIA_MIL_310_Stadtwache_Paladine,"Нет, но меня послал человек, который видел их.",DIA_MIL_310_Stadtwache_Paladine_NoSomeone);
-	Info_AddChoice(DIA_MIL_310_Stadtwache_Paladine,"Нет. Но я знаю, что ее ведут драконы!",DIA_MIL_310_Stadtwache_Paladine_NoDragons);
-	Info_AddChoice(DIA_MIL_310_Stadtwache_Paladine,"Да. Я был в долине Хориниса. Я видел там гигантских драконов!",DIA_MIL_310_Stadtwache_Paladine_YesDragons);
+	Info_AddChoice(DIA_MIL_310_Stadtwache_Paladine,"No - but I've been sent by someone who saw them.",DIA_MIL_310_Stadtwache_Paladine_NoSomeone);
+	Info_AddChoice(DIA_MIL_310_Stadtwache_Paladine,"No. But I know that it's led by dragons!",DIA_MIL_310_Stadtwache_Paladine_NoDragons);
+	Info_AddChoice(DIA_MIL_310_Stadtwache_Paladine,"Yes. I was in the valley of Khorinis. I saw some gigantic dragons!",DIA_MIL_310_Stadtwache_Paladine_YesDragons);
 };
 
 func void DIA_MIL_310_Stadtwache_Paladine_NoDragons()
@@ -531,9 +531,9 @@ func void DIA_MIL_310_Stadtwache_Paladine_NoSomeone()
 	AI_Output(other,self,"DIA_MIL_310_Stadtwache_Paladine_NoSomeone_15_00");	//No - but I've been sent by someone who saw them.
 	AI_Output(self,other,"DIA_MIL_310_Stadtwache_Paladine_NoSomeone_07_01");	//(distrustful) WHO sent you?
 	Info_ClearChoices(DIA_MIL_310_Stadtwache_Paladine);
-	Info_AddChoice(DIA_MIL_310_Stadtwache_Paladine,"Я не вправе рассказывать тебе об этом.",DIA_MIL_310_Stadtwache_Paladine_CantTellYou);
-	Info_AddChoice(DIA_MIL_310_Stadtwache_Paladine,"Паладин.",DIA_MIL_310_Stadtwache_Paladine_APaladin);
-	Info_AddChoice(DIA_MIL_310_Stadtwache_Paladine,"Маг.",DIA_MIL_310_Stadtwache_Paladine_AMage);
+	Info_AddChoice(DIA_MIL_310_Stadtwache_Paladine,"I don't have permission to tell you that.",DIA_MIL_310_Stadtwache_Paladine_CantTellYou);
+	Info_AddChoice(DIA_MIL_310_Stadtwache_Paladine,"A paladin.",DIA_MIL_310_Stadtwache_Paladine_APaladin);
+	Info_AddChoice(DIA_MIL_310_Stadtwache_Paladine,"A magician.",DIA_MIL_310_Stadtwache_Paladine_AMage);
 };
 
 func void DIA_MIL_310_Stadtwache_Paladine_YesDragons()
@@ -553,7 +553,7 @@ func void DIA_MIL_310_Stadtwache_Paladine_AMage()
 	AI_Output(other,self,"DIA_MIL_310_Stadtwache_Paladine_AMage_15_04");	//Not this magician.
 	AI_Output(self,other,"DIA_MIL_310_Stadtwache_Paladine_AMage_07_05");	//I don't believe you. If you're really a messenger, then spit out your news or clear off!
 	Info_ClearChoices(DIA_MIL_310_Stadtwache_Paladine);
-	Info_AddChoice(DIA_MIL_310_Stadtwache_Paladine,"Я могу передать это сообщение только паладинам!",DIA_MIL_310_Stadtwache_Paladine_OnlyPaladins);
+	Info_AddChoice(DIA_MIL_310_Stadtwache_Paladine,"I can only give this message to the paladins!",DIA_MIL_310_Stadtwache_Paladine_OnlyPaladins);
 	Info_AddChoice(DIA_MIL_310_Stadtwache_Paladine,"Армию Зла возглавляют драконы!",DIA_MIL_310_Stadtwache_Paladine_DepecheDragons);
 };
 
@@ -563,7 +563,7 @@ func void DIA_MIL_310_Stadtwache_Paladine_APaladin()
 	AI_Output(self,other,"DIA_MIL_310_Stadtwache_Paladine_APaladin_07_01");	//Hm, that could be - the paladins hold the pass to the Valley of Mines.
 	AI_Output(self,other,"DIA_MIL_310_Stadtwache_Paladine_APaladin_07_02");	//Give me your message and I'll report you.
 	Info_ClearChoices(DIA_MIL_310_Stadtwache_Paladine);
-	Info_AddChoice(DIA_MIL_310_Stadtwache_Paladine,"Я могу передать это сообщение только паладинам!",DIA_MIL_310_Stadtwache_Paladine_OnlyPaladins);
+	Info_AddChoice(DIA_MIL_310_Stadtwache_Paladine,"I can only give this message to the paladins!",DIA_MIL_310_Stadtwache_Paladine_OnlyPaladins);
 	Info_AddChoice(DIA_MIL_310_Stadtwache_Paladine,"Армию Зла возглавляют драконы!",DIA_MIL_310_Stadtwache_Paladine_DepecheDragons);
 };
 
@@ -592,7 +592,7 @@ func void DIA_MIL_310_Stadtwache_Paladine_OnlyPaladins()
 	AI_Output(self,other,"DIA_MIL_310_Stadtwache_Paladine_OnlyPaladins_07_02");	//Like hell will I let you see Lord Hagen if I can't be sure that you won't waste his valuable time.
 	Player_KnowsLordHagen = TRUE;
 	Info_ClearChoices(DIA_MIL_310_Stadtwache_Paladine);
-	Info_AddChoice(DIA_MIL_310_Stadtwache_Paladine,"Нет. Это сообщение предназначено ТОЛЬКО паладинам.",DIA_MIL_310_Stadtwache_Paladine_Only2);
+	Info_AddChoice(DIA_MIL_310_Stadtwache_Paladine,"No. The message is for the paladins ONLY.",DIA_MIL_310_Stadtwache_Paladine_Only2);
 	Info_AddChoice(DIA_MIL_310_Stadtwache_Paladine,"Армию Зла возглавляют драконы!",DIA_MIL_310_Stadtwache_Paladine_DepecheDragons);
 };
 

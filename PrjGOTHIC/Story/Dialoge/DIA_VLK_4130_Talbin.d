@@ -557,7 +557,7 @@ func void DIA_Talbin_WOHIN_Info()
 	{
 		AI_Output(self,other,"DIA_Talbin_WOHIN_07_01");	//Take me across the pass. Please!!
 		Info_ClearChoices(DIA_Talbin_WOHIN);
-		Info_AddChoice(DIA_Talbin_WOHIN,"У меня нет времени на тебя.",DIA_Talbin_WOHIN_schwein);
+		Info_AddChoice(DIA_Talbin_WOHIN,"I don't have time for you.",DIA_Talbin_WOHIN_schwein);
 		Info_AddChoice(DIA_Talbin_WOHIN,"Just go ahead and cross.",DIA_Talbin_WOHIN_durch);
 		Info_AddChoice(DIA_Talbin_WOHIN,"All right.",DIA_Talbin_WOHIN_ok);
 	}

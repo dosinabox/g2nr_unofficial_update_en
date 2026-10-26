@@ -282,7 +282,7 @@ instance ItMi_IELaute(C_Item)
 
 instance ItMi_Addon_Fisk_Paket(C_Item)
 {
-	name = "Звенящий пакет";
+	name = "Jingling package";
 	mainflag = ITEM_KAT_NONE;
 	flags = ITEM_MISSION;
 	value = 300;

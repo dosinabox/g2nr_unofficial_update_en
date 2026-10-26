@@ -777,7 +777,7 @@ func void Use_DiegosLetter_MIS()
 	Doc_PrintLines(nDocID,0,"Я пришел за тем, что принадлежит мне по праву.");
 	Doc_PrintLines(nDocID,0,"Твой единственный шанс остаться в живых - это уносить ноги поскорее и оставить свой бизнес мне. Тогда мы будем квиты.");
 	Doc_PrintLine(nDocID,0,"");
-	Doc_PrintLine(nDocID,0,"Диего");
+	Doc_PrintLine(nDocID,0,"Diego");
 	Doc_Show(nDocID);
 };
 
@@ -974,7 +974,7 @@ func void Use_MorgahardTip()
 	Doc_PrintLine(nDocID,0,"");
 	Doc_PrintLines(nDocID,0,"Я ухожу. Надеюсь, мы встретимся опять, когда все немного успокоится.");
 	Doc_PrintLines(nDocID,0,"Не волнуйтесь, парни. В крайнем случае, я попрошу Онара помочь.");
-	Doc_PrintLines(nDocID,0,"Все будет хорошо.");
+	Doc_PrintLines(nDocID,0,"It'll be all right.");
 	Doc_PrintLine(nDocID,0,"");
 	Doc_PrintLine(nDocID,0,"");
 	Doc_PrintLine(nDocID,0,"                     М.");

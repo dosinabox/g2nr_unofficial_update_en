@@ -572,7 +572,7 @@ func int DIA_Bengar_BALTHASARDARFAUFWEIDE_Condition()
 	{
 		if(Bengar_MilSuccess == TRUE)
 		{
-			DIA_Bengar_BALTHASARDARFAUFWEIDE.description = "Ополчение ушло, и Бальтазар может опять использовать твои пастбища.";
+			DIA_Bengar_BALTHASARDARFAUFWEIDE.description = "The militia are gone, and Balthasar can use your land again.";
 			return TRUE;
 		};
 		if(Npc_KnowsInfo(other,DIA_Bengar_SLDDA) || Npc_KnowsInfo(other,DIA_Bengar_MALAKWIEDERDA) || Npc_KnowsInfo(other,DIA_Addon_Bengar_ReturnPardos))

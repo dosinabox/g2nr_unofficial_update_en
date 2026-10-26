@@ -464,11 +464,11 @@ func int DIA_Thekla_PERM_Condition()
 {
 	if(!TheklaStewsGiven())
 	{
-		DIA_Thekla_PERM.description = "Я голоден!";
+		DIA_Thekla_PERM.description = "I'm hungry!";
 	}
 	else
 	{
-		DIA_Thekla_PERM.description = "Ты мне не дашь еще своей похлебки?";
+		DIA_Thekla_PERM.description = "Can I have some more of your stew?";
 	};
 	return TRUE;
 };

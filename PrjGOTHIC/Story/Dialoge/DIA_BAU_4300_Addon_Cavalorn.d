@@ -86,11 +86,11 @@ func int DIA_Addon_Cavalorn_HALLO_Condition()
 {
 	if(Npc_GetDistToWP(self,"NW_XARDAS_GOBBO_01") < 1000)
 	{
-		DIA_Addon_Cavalorn_HALLO.description = "Проблемы?";
+		DIA_Addon_Cavalorn_HALLO.description = "Trouble?";
 	}
 	else
 	{
-		DIA_Addon_Cavalorn_HALLO.description = "Привет!";
+		DIA_Addon_Cavalorn_HALLO.description = "Hello!";
 	};
 	return TRUE;
 };

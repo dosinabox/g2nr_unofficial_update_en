@@ -294,7 +294,7 @@ func void DIA_Engor_BRINGMEAT_Info()
 			Engor_Meat_Counter += Npc_HasItems(other,ItFoMuttonRaw);
 			B_RemoveEveryInvItem(other,ItFoMuttonRaw);
 		};
-		ConcatRaw = ConcatStrings(ConcatRaw," кусков сырого мяса отдано");
+		ConcatRaw = ConcatStrings(ConcatRaw," Raw Meat given");
 		AI_PrintScreen(ConcatRaw,-1,info_ypos,FONT_ScreenSmall,3);
 		info_ypos += 3;
 	};
@@ -314,7 +314,7 @@ func void DIA_Engor_BRINGMEAT_Info()
 			Engor_Meat_Counter += Npc_HasItems(other,ItFoMutton);
 			B_RemoveEveryInvItem(other,ItFoMutton);
 		};
-		ConcatMutton = ConcatStrings(ConcatMutton," кусков жареного мяса отдано");
+		ConcatMutton = ConcatStrings(ConcatMutton," Fried Meat given");
 		AI_PrintScreen(ConcatMutton,-1,info_ypos,FONT_ScreenSmall,3);
 		info_ypos += 3;
 	};
@@ -334,7 +334,7 @@ func void DIA_Engor_BRINGMEAT_Info()
 			Engor_Meat_Counter += Npc_HasItems(other,ItFo_Bacon);
 			B_RemoveEveryInvItem(other,ItFo_Bacon);
 		};
-		ConcatBacon = ConcatStrings(ConcatBacon," окороков отдано");
+		ConcatBacon = ConcatStrings(ConcatBacon," Ham given");
 		AI_PrintScreen(ConcatBacon,-1,info_ypos,FONT_ScreenSmall,3);
 		info_ypos += 3;
 	};
@@ -354,7 +354,7 @@ func void DIA_Engor_BRINGMEAT_Info()
 			Engor_Meat_Counter += Npc_HasItems(other,ItFo_Sausage);
 			B_RemoveEveryInvItem(other,ItFo_Sausage);
 		};
-		ConcatSausage = ConcatStrings(ConcatSausage," колбас отдано");
+		ConcatSausage = ConcatStrings(ConcatSausage," Sausages given");
 		AI_PrintScreen(ConcatSausage,-1,info_ypos,FONT_ScreenSmall,3);
 		info_ypos += 3;
 	};
@@ -389,7 +389,7 @@ func void DIA_Engor_BRINGMEAT_Info()
 	{
 		AI_Output(self,other,"DIA_Engor_BRINGMEAT_13_01");	//That's not bad for starters, but I need more.
 		GesamtFleisch = IntToString(Engor_Meat_Counter);
-		GesamtFleisch = ConcatStrings("Всего отдано мяса: ",GesamtFleisch);
+		GesamtFleisch = ConcatStrings("Total Meat given: ",GesamtFleisch);
 		AI_PrintScreen(GesamtFleisch,-1,info_ypos,FONT_ScreenSmall,3);
 	}
 	else

@@ -30,10 +30,10 @@ func void Use_SaturasFirstMessage()
 	Doc_PrintLines(nDocID,0,"Полагаю, что наши исследования вскорости принесут новые результаты.");
 	Doc_PrintLines(nDocID,0,"Найденный нами орнамент имеет гораздо большее значение, чем мы думали. Похоже, что это артефакт-ключ. Увы, у нас только часть его. Мы должны заняться им.");
 	Doc_PrintLines(nDocID,0,"Отправь одного из членов Кольца Воды, чтобы он вернул нам орнамент. Если возможно, не посылай Кавалорна.");
-	Doc_PrintLines(nDocID,0,"Он и так достаточно потрудился, доставляя тебе это письмо.");
+	Doc_PrintLines(nDocID,0,"I have assigned him to deliver this letter to you. I think that is enough for him to do. ");
 	Doc_PrintLines(nDocID,0,"Надеюсь, то, что мы делаем - правильно.");
 	Doc_PrintLine(nDocID,0,"");
-	Doc_PrintLine(nDocID,0,"Сатурас");
+	Doc_PrintLine(nDocID,0,"Saturas");
 	Doc_Show(nDocID);
 	if(SaturasFirstMessageOpened == FALSE)
 	{
@@ -615,7 +615,7 @@ func void Use_Vatras2Saturas_FindRaven()
 	Doc_PrintLines(nDocID,0,"И еще одно. Я посылаю тебе помощника. Это тот, кто передаст тебе это сообщение. В его глазах есть нечто особенное... Я не уверен, но, возможно, это ОН. Хотя мы представляли его по-другому.");
 	Doc_PrintLines(nDocID,0,"Проверь его. Думаю, что я прав.");
 	Doc_PrintLine(nDocID,0,"");
-	Doc_PrintLine(nDocID,0,"Ватрас");
+	Doc_PrintLine(nDocID,0,"Vatras");
 	Doc_Show(nDocID);
 	Vatras2Saturas_FindRaven_Open = TRUE;
 };

@@ -213,7 +213,7 @@ func void DIA_Dyrian_Scroll_How()
 	AI_Output(self,other,"DIA_Dyrian_Scroll_How_13_02");	//And if you really pass the test of Fire, then you could fix it so that I can stay in the monastery.
 	if(!Npc_KnowsInfo(other,DIA_Dyrian_WhatDone))
 	{
-		Info_AddChoice(DIA_Dyrian_Scroll,"Расскажи мне, что произошло.",DIA_Dyrian_WhatDone_Info);
+		Info_AddChoice(DIA_Dyrian_Scroll,"Tell me what happened.",DIA_Dyrian_WhatDone_Info);
 	};
 	Info_AddChoice(DIA_Dyrian_Scroll,"All right, give me the spell scroll.",DIA_Dyrian_Scroll_Yes);
 };

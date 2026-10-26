@@ -109,11 +109,11 @@ func int DIA_Gunnar_Everywhere_Condition()
 	{
 		if(Gunnar_ToldAboutSLD == TRUE)
 		{
-			DIA_Gunnar_Everywhere.description = "Наемники приходят отовсюду?";
+			DIA_Gunnar_Everywhere.description = "The mercenaries came from everywhere?";
 		}
 		else
 		{
-			DIA_Gunnar_Everywhere.description = "Что ты знаешь о наемниках?";
+			DIA_Gunnar_Everywhere.description = "What do you know about the mercenaries?";
 		};
 		return TRUE;
 	};

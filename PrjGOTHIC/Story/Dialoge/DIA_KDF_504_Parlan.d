@@ -70,11 +70,11 @@ func void DIA_Parlan_PayForCrimesLater()
 func void DIA_Parlan_BuildCrimesDialog()
 {
 	Info_ClearChoices(DIA_Parlan_PMSchulden);
-	Info_AddChoice(DIA_Parlan_PMSchulden,"У меня недостаточно золота!",DIA_Parlan_PMSchulden_PayForCrimesLater);
+	Info_AddChoice(DIA_Parlan_PMSchulden,"I haven't got enough gold!",DIA_Parlan_PMSchulden_PayForCrimesLater);
 	Info_AddChoice(DIA_Parlan_PMSchulden,"How much was that again?",DIA_Parlan_PMSchulden_HowMuchAgain);
 	if(Npc_HasItems(other,ItMi_Gold) >= Parlan_Schulden)
 	{
-		Info_AddChoice(DIA_Parlan_PMSchulden,"Я хочу заплатить штраф!",DIA_Parlan_PMSchulden_PayForCrimesNow);
+		Info_AddChoice(DIA_Parlan_PMSchulden,"I want to pay the penalty!",DIA_Parlan_PMSchulden_PayForCrimesNow);
 	};
 };
 
@@ -285,10 +285,10 @@ func void DIA_Parlan_PETZMASTER_Info()
 	};
 	B_Say_Gold(self,other,Parlan_Schulden);
 	Info_ClearChoices(DIA_Parlan_PETZMASTER);
-	Info_AddChoice(DIA_Parlan_PETZMASTER,"У меня недостаточно золота!",DIA_Parlan_PETZMASTER_PayForCrimesLater);
+	Info_AddChoice(DIA_Parlan_PETZMASTER,"I haven't got enough gold!",DIA_Parlan_PETZMASTER_PayForCrimesLater);
 	if(Npc_HasItems(other,ItMi_Gold) >= Parlan_Schulden)
 	{
-		Info_AddChoice(DIA_Parlan_PETZMASTER,"Я хочу заплатить штраф!",DIA_Parlan_PETZMASTER_PayForCrimesNow);
+		Info_AddChoice(DIA_Parlan_PETZMASTER,"I want to pay the penalty!",DIA_Parlan_PETZMASTER_PayForCrimesNow);
 	};
 };
 

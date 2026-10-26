@@ -153,7 +153,7 @@ instance DIA_MIL_305_Torwache_MESSAGE(C_Info)
 	nr = 1;
 	condition = DIA_MIL_305_Torwache_MESSAGE_Condition;
 	information = DIA_MIL_305_Torwache_MESSAGE_Info;
-	description = "У меня важное сообщение для лорда Хагена.";
+	description = "I carry an important message for Lord Hagen.";
 };
 
 
@@ -191,7 +191,7 @@ instance DIA_MIL_305_Torwache_Ausnahme(C_Info)
 	condition = DIA_MIL_305_Torwache_Ausnahme_Condition;
 	information = DIA_MIL_305_Torwache_Ausnahme_Info;
 	permanent = TRUE;
-	description = "А может сделать для меня исключение?";
+	description = "Couldn't we make an exception?";
 };
 
 
@@ -229,7 +229,7 @@ instance DIA_MIL_305_Torwache_PassAsCitizen(C_Info)
 	condition = DIA_MIL_305_Torwache_PassAsCitizen_Condition;
 	information = DIA_MIL_305_Torwache_PassAsCitizen_Info;
 	permanent = TRUE;
-	description = "Я уважаемый гражданин Хориниса! Позволь мне пройти!";
+	description = "I'm a respected citizen of Khorinis! Let me pass!";
 };
 
 
@@ -307,7 +307,7 @@ instance DIA_MIL_305_Torwache_PassAsMIL(C_Info)
 	condition = DIA_MIL_305_Torwache_PassAsMIL_Condition;
 	information = DIA_MIL_305_Torwache_PassAsMIL_Info;
 	permanent = TRUE;
-	description = "Я состою в ополчении - дай мне пройти!";
+	description = "I belong to the militia - let me pass!";
 };
 
 
@@ -343,7 +343,7 @@ instance DIA_MIL_305_Torwache_PassAsMage(C_Info)
 	condition = DIA_MIL_305_Torwache_PassAsMage_Condition;
 	information = DIA_MIL_305_Torwache_PassAsMage_Info;
 	permanent = TRUE;
-	description = "Ты смеешь стоять на пути представителя Инноса?";
+	description = "You dare stand in the way of a representative of Innos?";
 };
 
 
@@ -380,7 +380,7 @@ instance DIA_MIL_305_Torwache_PassAsSLD(C_Info)
 	condition = DIA_MIL_305_Torwache_PassAsSLD_Condition;
 	information = DIA_MIL_305_Torwache_PassAsSLD_Info;
 	permanent = TRUE;
-	description = "У меня важное сообщение для лорда Хагена!";
+	description = "I carry an important message for Lord Hagen!";
 };
 
 
@@ -427,7 +427,7 @@ instance DIA_MIL_305_Torwache_PERM(C_Info)
 	condition = DIA_MIL_305_Torwache_PERM_Condition;
 	information = DIA_MIL_305_Torwache_PERM_Info;
 	permanent = TRUE;
-	description = "Как дела?";
+	description = "How's it going?";
 };
 
 

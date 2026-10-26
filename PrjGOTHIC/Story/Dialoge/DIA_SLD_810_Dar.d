@@ -257,7 +257,7 @@ instance DIA_Dar_PilzTabak(C_Info)
 	nr = 6;
 	condition = DIA_Dar_PilzTabak_Condition;
 	information = DIA_Dar_PilzTabak_Info;
-	description = "“ы когда-нибудь пробовал грибной табак?";
+	description = "Have you ever tried shroom tobacco?";
 };
 
 

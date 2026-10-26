@@ -245,7 +245,7 @@ instance DIA_PAL_205_Torwache_PassAsMIL(C_Info)
 	condition = DIA_PAL_205_Torwache_PassAsMIL_Condition;
 	information = DIA_PAL_205_Torwache_PassAsMIL_Info;
 	permanent = TRUE;
-	description = "Я состою в ополчении.";
+	description = "I am a member of the militia.";
 };
 
 

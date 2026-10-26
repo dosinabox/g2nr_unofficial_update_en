@@ -130,7 +130,7 @@ instance DIA_Addon_Franco_Tot(C_Info)
 	nr = 5;
 	condition = DIA_Addon_Franco_Tot_Condition;
 	information = DIA_Addon_Franco_Tot_Info;
-	description = "Логан мертв.";
+	description = "Logan is dead.";
 };
 
 
@@ -195,7 +195,7 @@ instance DIA_Addon_Franco_MIS2(C_Info)
 	nr = 7;
 	condition = DIA_Addon_Franco_MIS2_Condition;
 	information = DIA_Addon_Franco_MIS2_Info;
-	description = "Теперь я могу пройти в лагерь?";
+	description = "So can I go to the camp now?";
 };
 
 
@@ -313,7 +313,7 @@ instance DIA_Addon_Franco_Tafel(C_Info)
 	nr = 10;
 	condition = DIA_Addon_Franco_Tafel_Condition;
 	information = DIA_Addon_Franco_Tafel_Info;
-	description = "Вот твоя каменная табличка.";
+	description = "Here's the stone tablet.";
 };
 
 

@@ -201,7 +201,7 @@ instance DIA_Addon_Samuel_Grog(C_Info)
 	condition = DIA_Addon_Samuel_Grog_Condition;
 	information = DIA_Addon_Samuel_Grog_Info;
 	permanent = TRUE;
-	description = B_BuildPriceString("Я пришел за своей порцией грога.",Value_Grog);
+	description = B_BuildPriceString("I've come to get my ration of grog.",Value_Grog);
 };
 
 
@@ -250,7 +250,7 @@ instance DIA_Addon_Samuel_Rum(C_Info)
 	condition = DIA_Addon_Samuel_Rum_Condition;
 	information = DIA_Addon_Samuel_Rum_Info;
 	permanent = TRUE;
-	description = B_BuildPriceString("Дай мне рома!",Value_Rum);
+	description = B_BuildPriceString("Give me rum!",Value_Rum);
 };
 
 
@@ -299,9 +299,9 @@ func void B_BuildSamuelDrinksDialog()
 	};
 	if(Samuel_Knows_LousHammer == TRUE)
 	{
-		Info_AddChoice(DIA_Addon_Samuel_Stronger,B_BuildPriceString("Молот Лу",Value_LousHammer),DIA_Addon_Samuel_Stronger_LousHammer);
+		Info_AddChoice(DIA_Addon_Samuel_Stronger,B_BuildPriceString("Lou's Hammer",Value_LousHammer),DIA_Addon_Samuel_Stronger_LousHammer);
 	};
-	Info_AddChoice(DIA_Addon_Samuel_Stronger,B_BuildPriceString("Быстрая селедка",Value_SchnellerHering),DIA_Addon_Samuel_Stronger_SchnellerHering);
+	Info_AddChoice(DIA_Addon_Samuel_Stronger,B_BuildPriceString("Hasty Herring",Value_SchnellerHering),DIA_Addon_Samuel_Stronger_SchnellerHering);
 };
 
 var int Samuel_Stronger_Varianz;

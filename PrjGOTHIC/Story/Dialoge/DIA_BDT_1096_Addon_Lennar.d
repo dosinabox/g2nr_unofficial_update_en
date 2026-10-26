@@ -181,7 +181,7 @@ instance DIA_Addon_Lennar_Train(C_Info)
 	condition = DIA_Addon_Lennar_Train_Condition;
 	information = DIA_Addon_Lennar_Train_Info;
 	permanent = TRUE;
-	description = B_BuildPriceString("Я готов учиться добыче золота!",50);
+	description = B_BuildPriceString("Teach me something about gold mining!",50);
 };
 
 

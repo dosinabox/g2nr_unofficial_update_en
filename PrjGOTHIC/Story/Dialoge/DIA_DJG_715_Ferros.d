@@ -203,7 +203,7 @@ func void DIA_DJG_715_Ferros_FerrosAnySword_Silverblade()
 {
 	B_Ferros_FerrosAnySword_Give();
 	Info_ClearChoices(DIA_DJG_715_Ferros_FerrosAnySword);
-	Info_AddChoice(DIA_DJG_715_Ferros_FerrosAnySword,"Нет, он нужен мне самому.",DIA_DJG_715_Ferros_FerrosAnySword_No);
+	Info_AddChoice(DIA_DJG_715_Ferros_FerrosAnySword,"No, I need it myself.",DIA_DJG_715_Ferros_FerrosAnySword_No);
 	Info_AddChoice(DIA_DJG_715_Ferros_FerrosAnySword,"Yes, take it.",DIA_DJG_715_Ferros_FerrosAnySword_Silverblade_Yes);
 };
 
@@ -211,7 +211,7 @@ func void DIA_DJG_715_Ferros_FerrosAnySword_Oreblade()
 {
 	B_Ferros_FerrosAnySword_Give();
 	Info_ClearChoices(DIA_DJG_715_Ferros_FerrosAnySword);
-	Info_AddChoice(DIA_DJG_715_Ferros_FerrosAnySword,"Нет, он нужен мне самому.",DIA_DJG_715_Ferros_FerrosAnySword_No);
+	Info_AddChoice(DIA_DJG_715_Ferros_FerrosAnySword,"No, I need it myself.",DIA_DJG_715_Ferros_FerrosAnySword_No);
 	Info_AddChoice(DIA_DJG_715_Ferros_FerrosAnySword,"Yes, take it.",DIA_DJG_715_Ferros_FerrosAnySword_Oreblade_Yes);
 };
 

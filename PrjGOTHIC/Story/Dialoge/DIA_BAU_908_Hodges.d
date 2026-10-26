@@ -87,7 +87,7 @@ instance DIA_Hodges_AboutSLD(C_Info)
 	nr = 2;
 	condition = DIA_Hodges_AboutSLD_Condition;
 	information = DIA_Hodges_AboutSLD_Info;
-	description = "А что насчет наемников?";
+	description = "What about the mercenaries?";
 };
 
 

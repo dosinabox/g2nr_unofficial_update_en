@@ -28,7 +28,7 @@ instance DIA_MIL_332_Stadtwache_PERM(C_Info)
 	condition = DIA_MIL_332_Stadtwache_PERM_Condition;
 	information = DIA_MIL_332_Stadtwache_PERM_Info;
 	permanent = TRUE;
-	description = "Как дела?";
+	description = "How's it going?";
 };
 
 

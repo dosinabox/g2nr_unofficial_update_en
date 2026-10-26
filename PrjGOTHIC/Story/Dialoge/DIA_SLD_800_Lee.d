@@ -85,11 +85,11 @@ func void DIA_Lee_PayForCrimesLater()
 func void DIA_Lee_BuildCrimesDialog()
 {
 	Info_ClearChoices(DIA_Lee_PMSchulden);
-	Info_AddChoice(DIA_Lee_PMSchulden,"У меня нет столько золота!",DIA_Lee_PMSchulden_PayForCrimesLater);
+	Info_AddChoice(DIA_Lee_PMSchulden,"I haven't got enough gold!",DIA_Lee_PMSchulden_PayForCrimesLater);
 	Info_AddChoice(DIA_Lee_PMSchulden,"How much was that again?",DIA_Lee_PMSchulden_HowMuchAgain);
 	if(Npc_HasItems(other,ItMi_Gold) >= Lee_Schulden)
 	{
-		Info_AddChoice(DIA_Lee_PMSchulden,"Я хочу заплатить штраф!",DIA_Lee_PMSchulden_PayForCrimesNow);
+		Info_AddChoice(DIA_Lee_PMSchulden,"I want to pay the penalty!",DIA_Lee_PMSchulden_PayForCrimesNow);
 	};
 };
 
@@ -303,10 +303,10 @@ func void DIA_Lee_PETZMASTER_Info()
 	};
 	B_Say_Gold(self,other,Lee_Schulden);
 	Info_ClearChoices(DIA_Lee_PETZMASTER);
-	Info_AddChoice(DIA_Lee_PETZMASTER,"У меня нет столько золота!",DIA_Lee_PETZMASTER_PayForCrimesLater);
+	Info_AddChoice(DIA_Lee_PETZMASTER,"I haven't got enough gold!",DIA_Lee_PETZMASTER_PayForCrimesLater);
 	if(Npc_HasItems(other,ItMi_Gold) >= Lee_Schulden)
 	{
-		Info_AddChoice(DIA_Lee_PETZMASTER,"Я хочу заплатить штраф!",DIA_Lee_PETZMASTER_PayForCrimesNow);
+		Info_AddChoice(DIA_Lee_PETZMASTER,"I want to pay the penalty!",DIA_Lee_PETZMASTER_PayForCrimesNow);
 	};
 };
 
@@ -515,7 +515,7 @@ instance DIA_Lee_OtherSLD(C_Info)
 	nr = 7;
 	condition = DIA_Lee_OtherSLD_Condition;
 	information = DIA_Lee_OtherSLD_Info;
-	description = "Как мне убедить наемников проголосовать за меня?";
+	description = "How can I convince the mercenaries to vote me in?";
 };
 
 

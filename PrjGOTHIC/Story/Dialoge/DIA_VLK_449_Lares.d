@@ -1342,7 +1342,7 @@ instance DIA_Lares_AboutSLD(C_Info)
 	condition = DIA_Lares_AboutSLD_Condition;
 	information = DIA_Lares_AboutSLD_Info;
 	permanent = TRUE;
-	description = "Расскажи мне о Ли и наемниках...";
+	description = "Tell me more about Lee and his mercenaries ...";
 };
 
 
@@ -1360,11 +1360,11 @@ func void DIA_Lares_AboutSLD_Info()
 	AI_Output(self,other,"DIA_ADDON_Lares_AboutSLD_09_01");	//What do you want to know?
 	Info_ClearChoices(DIA_Lares_AboutSLD);
 	Info_AddChoice(DIA_Lares_AboutSLD,Dialog_Back,DIA_Lares_AboutSLD_BACK);
-	Info_AddChoice(DIA_Lares_AboutSLD,"А почему ТЫ не с Ли и наемниками?",DIA_Lares_AboutSLD_WhyNotYou);
-	Info_AddChoice(DIA_Lares_AboutSLD,"Расскажи мне подробнее о наемниках.",DIA_Lares_AboutSLD_SLD);
+	Info_AddChoice(DIA_Lares_AboutSLD,"Why aren't YOU with Lee and his mercenaries?",DIA_Lares_AboutSLD_WhyNotYou);
+	Info_AddChoice(DIA_Lares_AboutSLD,"Tell me more about Lee and his mercenaries...",DIA_Lares_AboutSLD_SLD);
 	if(Lares_WayToOnar == FALSE)
 	{
-		Info_AddChoice(DIA_Lares_AboutSLD,"Как мне найти ферму лендлорда?",DIA_Lares_AboutSLD_WayToOnar);
+		Info_AddChoice(DIA_Lares_AboutSLD,"How do I find the landowner's farm?",DIA_Lares_AboutSLD_WayToOnar);
 	};
 };
 
@@ -1387,7 +1387,7 @@ func void DIA_Lares_AboutSLD_WhyNotYou()
 	AI_Output(self,other,"DIA_Lares_WhyInCity_09_01");	//But I am! Just not on the farm.
 	AI_Output(self,other,"DIA_Lares_WhyInCity_09_02");	//You could say I'm our outpost in the city. We don't want the ship to sail without us.
 	Lares_WorkForLee = TRUE;
-	Info_AddChoice(DIA_Lares_AboutSLD,"О каком корабле ты говоришь?",DIA_Lares_AboutSLD_Schiff);
+	Info_AddChoice(DIA_Lares_AboutSLD,"What ship were you talking about?",DIA_Lares_AboutSLD_Schiff);
 };
 
 func void DIA_Lares_AboutSLD_Schiff()
@@ -1746,8 +1746,8 @@ func void DIA_Lares_GoNow_Maya()
 		{
 			DIA_Addon_Lares_InfoOutsideTheCity1();
 			Info_ClearChoices(DIA_Lares_GoNow);
-			Info_AddChoice(DIA_Lares_GoNow,"Конечно.",DIA_Lares_GoNow_Maya_ja);
-			Info_AddChoice(DIA_Lares_GoNow,"Сатурас? Кто это такой?",DIA_Lares_GoNow_Maya_wer);
+			Info_AddChoice(DIA_Lares_GoNow,"Sure.",DIA_Lares_GoNow_Maya_ja);
+			Info_AddChoice(DIA_Lares_GoNow,"Saturas? Who is that?",DIA_Lares_GoNow_Maya_wer);
 		}
 		else
 		{
@@ -2383,7 +2383,7 @@ instance DIA_Addon_Lares_ErolProblem(C_Info)
 	nr = 5;
 	condition = DIA_Addon_Lares_ErolProblem_Condition;
 	information = DIA_Addon_Lares_ErolProblem_Info;
-	description = "У этого парня проблемы с бандитами.";
+	description = "That fellow over there has problems with bandits.";
 };
 
 

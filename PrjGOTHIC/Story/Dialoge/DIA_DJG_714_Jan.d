@@ -51,7 +51,7 @@ instance DIA_Jan_Dragons(C_Info)
 	nr = 4;
 	condition = DIA_Jan_Dragons_Condition;
 	information = DIA_Jan_Dragons_Info;
-	description = "Ты забыл о драконах!";
+	description = "You forgot about the dragons!";
 };
 
 
@@ -76,8 +76,8 @@ func void DIA_Jan_Dragons_Info()
 	};
 	Info_ClearChoices(DIA_Jan_Dragons);
 	Info_AddChoice(DIA_Jan_Dragons,Dialog_Ende_v2,DIA_Jan_Dragons_ShitHappen);
-	Info_AddChoice(DIA_Jan_Dragons,"А что мне будет, если я помогу тебе?",DIA_Jan_Dragons_Reward);
-	Info_AddChoice(DIA_Jan_Dragons,"Я попробую помочь тебе.",DIA_Jan_Dragons_HelpYou);
+	Info_AddChoice(DIA_Jan_Dragons,"What's in it for me if I help you?",DIA_Jan_Dragons_Reward);
+	Info_AddChoice(DIA_Jan_Dragons,"I'll try to help you.",DIA_Jan_Dragons_HelpYou);
 };
 
 func void DIA_Jan_Dragons_HelpYou()
@@ -130,7 +130,7 @@ instance DIA_Jan_Home(C_Info)
 	nr = 4;
 	condition = DIA_Jan_Home_Condition;
 	information = DIA_Jan_Home_Info;
-	description = "Откуда ты пришел?";
+	description = "Where do you come from?";
 };
 
 
@@ -157,7 +157,7 @@ instance DIA_Jan_OldCamp(C_Info)
 	condition = DIA_Jan_OldCamp_Condition;
 	information = DIA_Jan_OldCamp_Info;
 	permanent = TRUE;
-	description = "А что произошло в замке?";
+	description = "What all happened in the castle?";
 };
 
 
@@ -182,7 +182,7 @@ instance DIA_Jan_Parcival(C_Info)
 	nr = 4;
 	condition = DIA_Jan_Parcival_Condition;
 	information = DIA_Jan_Parcival_Info;
-	description = "Я поговорил с Парсивалем.";
+	description = "I talked to Parcival.";
 };
 
 
@@ -217,7 +217,7 @@ instance DIA_Jan_JanIsSmith(C_Info)
 	nr = 4;
 	condition = DIA_Jan_JanIsSmith_Condition;
 	information = DIA_Jan_JanIsSmith_Info;
-	description = "Берись за молот, для тебя есть работа.";
+	description = "Go get your hammer, there's work for you.";
 };
 
 
@@ -248,7 +248,7 @@ instance DIA_Jan_SellWeapons(C_Info)
 	nr = 4;
 	condition = DIA_Jan_SellWeapons_Condition;
 	information = DIA_Jan_SellWeapons_Info;
-	description = "Ты продаешь оружие?";
+	description = "Are you selling any weapons?";
 };
 
 
@@ -283,7 +283,7 @@ instance DIA_Jan_Training_Talente(C_Info)
 	condition = DIA_Jan_Training_Talente_Condition;
 	information = DIA_Jan_Training_Talente_Info;
 	permanent = TRUE;
-	description = "Обучи меня кузнечному делу.";
+	description = "Teach me how to be a smith.";
 };
 
 
@@ -377,7 +377,7 @@ instance DIA_Jan_SellArmor(C_Info)
 	condition = DIA_Jan_SellArmor_Condition;
 	information = DIA_Jan_SellArmor_Info;
 	permanent = TRUE;
-	description = "Могу я купить у тебя доспехи?";
+	description = "Can I buy some armor from you?";
 };
 
 
@@ -404,8 +404,8 @@ func void DIA_Jan_SellArmor_Info()
 	{
 		AI_Output(self,other,"DIA_Jan_SellArmor_10_03");	//If I had any, I'd sell it to you. Unfortunately, I don't have any.
 		Info_ClearChoices(DIA_Jan_SellArmor);
-		Info_AddChoice(DIA_Jan_SellArmor,"Думаю, ничего не получится.",DIA_Jan_SellArmor_Sorry);
-		Info_AddChoice(DIA_Jan_SellArmor,"Ты можешь изготовить что-нибудь для меня?",DIA_Jan_SellArmor_BuildOne);
+		Info_AddChoice(DIA_Jan_SellArmor,"I guess there's nothing to be done.",DIA_Jan_SellArmor_Sorry);
+		Info_AddChoice(DIA_Jan_SellArmor,"Can you make one for me, then?",DIA_Jan_SellArmor_BuildOne);
 	}
 	else
 	{
@@ -442,7 +442,7 @@ instance DIA_Jan_Dragonscales(C_Info)
 	condition = DIA_Jan_Dragonscales_Condition;
 	information = DIA_Jan_Dragonscales_Info;
 	permanent = TRUE;
-	description = "Я принес драконьи чешуйки.";
+	description = "I've got the dragon scales for you.";
 };
 
 
@@ -490,7 +490,7 @@ instance DIA_Jan_ArmorReady(C_Info)
 	condition = DIA_Jan_ArmorReady_Condition;
 	information = DIA_Jan_ArmorReady_Info;
 	permanent = TRUE;
-	description = "Доспехи готовы?";
+	description = "Is the armor ready?";
 };
 
 
@@ -584,15 +584,15 @@ func int DIA_Jan_DragonPlettBericht_Condition()
 	{
 		if(MIS_KilledDragons == 1)
 		{
-			DIA_Jan_DragonPlettBericht.description = "Я убил дракона.";
+			DIA_Jan_DragonPlettBericht.description = "I've killed a dragon.";
 		}
 		else if((MIS_KilledDragons == 2) || (MIS_KilledDragons == 3))
 		{
-			DIA_Jan_DragonPlettBericht.description = "Я убил несколько драконов.";
+			DIA_Jan_DragonPlettBericht.description = "I've killed a few dragons.";
 		}
 		else
 		{
-			DIA_Jan_DragonPlettBericht.description = "Я убил всех драконов.";
+			DIA_Jan_DragonPlettBericht.description = "I've killed all the dragons.";
 		};
 		return TRUE;
 	};

@@ -13,16 +13,16 @@ func void Use_BookstandHistory1_S1()
 		Doc_SetPage(nDocID,1,"Book_Red_R.tga",0);
 		Doc_SetFont(nDocID,-1,FONT_Book);
 		Doc_SetMargins(nDocID,0,275,20,30,20,1);
-		Doc_PrintLine(nDocID,0,"Путь воина");
+		Doc_PrintLine(nDocID,0,"The Way of Battle");
 		Doc_PrintLine(nDocID,0,"");
 		Doc_PrintLine(nDocID,0,"");
-		Doc_PrintLines(nDocID,0,"Лучшая защита - это хорошее нападение, по крайней мере, когда дело касается зверей. Бесполезно парировать атаки зверей или монстров.");
-		Doc_PrintLines(nDocID,0,"Лучше всего держать врага на расстоянии при помощи точных, выверенных ударов, а затем нанести неожиданную комбинационную атаку.");
+		Doc_PrintLines(nDocID,0,"The best defense is a good offense, at least against anything non-human. It's useless to parry animals' or monsters' attacks.");
+		Doc_PrintLines(nDocID,0,"It's better to keep the foe at bay with well-aimed blows and then launch a surprise combination attack.");
 		Doc_SetMargins(nDocID,-1,30,20,275,20,1);
 		Doc_PrintLine(nDocID,1,"");
 		Doc_PrintLine(nDocID,1,"");
 		Doc_PrintLine(nDocID,1,"");
-		Doc_PrintLines(nDocID,1,"Конечно, только опытные бойцы могут пользоваться комбинациями. Если вы станете мастером боя, вы даже сможете использовать несколько комбинаций.");
+		Doc_PrintLines(nDocID,1,"Of course, only experienced fighters can combine their moves. If you become a master in the art of battle, you can even use several combinations.");
 		Doc_Show(nDocID);
 		if(History_1_permanent == FALSE)
 		{
@@ -42,9 +42,9 @@ func void Use_BookstandHistory2_S1()
 		Doc_SetPage(nDocID,1,"Book_Red_R.tga",0);
 		Doc_SetFont(nDocID,-1,FONT_Book);
 		Doc_SetMargins(nDocID,0,275,20,30,20,1);
-		Doc_PrintLine(nDocID,0,"Остров");
+		Doc_PrintLine(nDocID,0,"The Island");
 		Doc_PrintLine(nDocID,0,"");
-		Doc_PrintLines(nDocID,0,"Портовый город Хоринис находится на острове у побережья королевства Миртана.");
+		Doc_PrintLines(nDocID,0,"The harbor city of Khorinis lies on an island off the coast of the Kingdom Myrtana.");
 		Doc_PrintLines(nDocID,0,"Этот остров известен, прежде всего, своей Долиной Рудников. О ней ходят разные слухи, много лет она была закрыта магическим барьером и служила тюрьмой для всех осужденных королевства.");
 		Doc_PrintLines(nDocID,0,"Таким образом, эта долина стала тюремной колонией, где каторжники глубоко под землей добывали магическую руду.");
 		Doc_SetMargins(nDocID,-1,30,20,275,20,1);
@@ -69,9 +69,9 @@ func void Use_BookstandHistory3_S1()
 		Doc_SetPage(nDocID,1,"Book_Red_R.tga",0);
 		Doc_SetFont(nDocID,-1,FONT_Book);
 		Doc_SetMargins(nDocID,0,275,20,30,20,1);
-		Doc_PrintLine(nDocID,0,"Закон на острове");
+		Doc_PrintLine(nDocID,0,"The Law of the Island");
 		Doc_PrintLine(nDocID,0,"");
-		Doc_PrintLines(nDocID,0,"Когда люди живут вместе, приходится искать способы поддержания мира - будь это монастырь, город или ферма лендлорда.");
+		Doc_PrintLines(nDocID,0,"Wherever men come together, ways must be found to keep the peace - be it in the monastery, the city or on the landowner's farm.");
 		Doc_PrintLines(nDocID,0,"Любое преступление против сообщества подлежит наказанию. Сообщество запрещает нападать на других, а также ввязываться в уже идущую схватку.");
 		Doc_PrintLines(nDocID,0,"Воровство также подлежит наказанию. Кроме того, под защитой закона также находятся священные животные - овцы.");
 		Doc_SetMargins(nDocID,-1,30,20,275,20,1);

@@ -391,7 +391,7 @@ instance DIA_Abuyin_Zukunft(C_Info)
 	condition = DIA_Abuyin_Zukunft_Condition;
 	information = DIA_Abuyin_Zukunft_Info;
 	permanent = TRUE;
-	description = B_BuildPriceString("Расскажи мне о будущем.",25);
+	description = B_BuildPriceString("Tell me about the future.",25);
 };
 
 
@@ -511,7 +511,7 @@ instance DIA_Abuyin_Zukunft2(C_Info)
 	condition = DIA_Abuyin_Zukunft2_Condition;
 	information = DIA_Abuyin_Zukunft2_Info;
 	permanent = TRUE;
-	description = B_BuildPriceString("Расскажи мне о будущем.",100);
+	description = B_BuildPriceString("Tell me about the future.",100);
 };
 
 
@@ -581,7 +581,7 @@ instance DIA_Abuyin_Zukunft3(C_Info)
 	condition = DIA_Abuyin_Zukunft3_Condition;
 	information = DIA_Abuyin_Zukunft3_Info;
 	permanent = TRUE;
-	description = B_BuildPriceString("Расскажи мне о будущем.",250);
+	description = B_BuildPriceString("Tell me about the future.",250);
 };
 
 
@@ -651,7 +651,7 @@ instance DIA_Abuyin_Zukunft4(C_Info)
 	condition = DIA_Abuyin_Zukunft4_Condition;
 	information = DIA_Abuyin_Zukunft4_Info;
 	permanent = TRUE;
-	description = B_BuildPriceString("Расскажи мне о будущем.",500);
+	description = B_BuildPriceString("Tell me about the future.",500);
 };
 
 
@@ -721,7 +721,7 @@ instance DIA_Abuyin_Zukunft5(C_Info)
 	condition = DIA_Abuyin_Zukunft5_Condition;
 	information = DIA_Abuyin_Zukunft5_Info;
 	permanent = TRUE;
-	description = B_BuildPriceString("Расскажи мне о будущем.",1000);
+	description = B_BuildPriceString("Tell me about the future.",1000);
 };
 
 

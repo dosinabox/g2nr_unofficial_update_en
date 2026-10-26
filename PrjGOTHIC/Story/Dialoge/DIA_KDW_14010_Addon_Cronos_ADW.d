@@ -54,11 +54,11 @@ func int DIA_Addon_Cronos_WaechterADW_Condition()
 {
 	if(!Npc_KnowsInfo(other,DIA_Addon_Cronos_Waechter))
 	{
-		DIA_Addon_Cronos_WaechterADW.description = "–асскажи мне о каменных стражах.";
+		DIA_Addon_Cronos_WaechterADW.description = "Tell me more about these stone sentinels.";
 	}
 	else
 	{
-		DIA_Addon_Cronos_WaechterADW.description = "≈сть какие-нибудь новые сведени€ о каменных стражах?";
+		DIA_Addon_Cronos_WaechterADW.description = "Is there anything new about the stone sentinels?";
 	};
 	return TRUE;
 };

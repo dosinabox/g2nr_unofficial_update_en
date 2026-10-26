@@ -394,7 +394,7 @@ func int DIA_Till_PERMKAP1_Condition()
 		{
 			if((MIS_BringRosiBackToSekob != LOG_SUCCESS) && (Rosi_FleeFromSekob_Kap5 == TRUE))
 			{
-				DIA_Till_PERMKAP1.description = "А до дома-то далеко, а? Папочка не сможет помочь тебе здесь.";
+				DIA_Till_PERMKAP1.description = "Far away from home, are you? Daddy won't be able to help you here.";
 			}
 			else
 			{
@@ -403,7 +403,7 @@ func int DIA_Till_PERMKAP1_Condition()
 		}
 		else if(self.aivar[AIV_LastFightAgainstPlayer] == FIGHT_LOST)
 		{
-			DIA_Till_PERMKAP1.description = "Может, тебе стоит питаться получше, чтобы ты вырос большим и сильным.";
+			DIA_Till_PERMKAP1.description = "Maybe you should eat more so you'll grow big and strong.";
 		}
 		else if(Till_HatSeinGeldBehalten == TRUE)
 		{
@@ -411,7 +411,7 @@ func int DIA_Till_PERMKAP1_Condition()
 		}
 		else
 		{
-			DIA_Till_PERMKAP1.description = "Тебе сегодня никто еще не бил в морду?";
+			DIA_Till_PERMKAP1.description = "Has anyone blown your nose for you today?";
 		};
 		return TRUE;
 	};

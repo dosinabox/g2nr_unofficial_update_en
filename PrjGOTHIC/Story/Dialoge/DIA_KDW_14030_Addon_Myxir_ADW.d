@@ -51,7 +51,7 @@ func void DIA_Addon_Myxir_ADWHello_Info()
 	Info_AddChoice(DIA_Addon_Myxir_ADWHello,"The undead that I know never had much to say.",DIA_Addon_Myxir_ADWHello_Watt);
 	if(Myxir_Addon_TeachPlayer == FALSE)
 	{
-		Info_AddChoice(DIA_Addon_Myxir_ADWHello,"Ты можешь научить меня языку зодчих?",B_Myxir_WillYouTeachMe);
+		Info_AddChoice(DIA_Addon_Myxir_ADWHello,"Can you teach me to read the language?",B_Myxir_WillYouTeachMe);
 	};
 };
 

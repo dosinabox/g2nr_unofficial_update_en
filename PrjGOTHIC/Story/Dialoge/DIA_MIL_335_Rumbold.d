@@ -38,11 +38,11 @@ func int DIA_Rumbold_PrePerm_Condition()
 	{
 		if((Kapitel >= 3) || Npc_IsDead(Rick))
 		{
-			DIA_Rumbold_PrePerm.description = "Как дела?";
+			DIA_Rumbold_PrePerm.description = "How's it going?";
 		}
 		else
 		{
-			DIA_Rumbold_PrePerm.description = "Что вы делаете здесь?";
+			DIA_Rumbold_PrePerm.description = "What are you doing here?";
 		};
 		return TRUE;
 	};

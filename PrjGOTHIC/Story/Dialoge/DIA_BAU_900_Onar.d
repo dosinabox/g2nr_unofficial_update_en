@@ -126,7 +126,7 @@ instance DIA_Onar_WorkAsSLD(C_Info)
 	nr = 2;
 	condition = DIA_Onar_WorkAsSLD_Condition;
 	information = DIA_Onar_WorkAsSLD_Info;
-	description = "Я хочу поработать здесь в качестве наемника!";
+	description = "I want to work here as a mercenary!";
 };
 
 

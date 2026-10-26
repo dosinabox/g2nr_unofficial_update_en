@@ -155,11 +155,11 @@ func int DIA_GornNW_nach_DJG_StillNeedYou_Condition()
 	{
 		if(Gorn_WasOnBoard == TRUE)
 		{
-			DIA_GornNW_nach_DJG_StillNeedYou.description = "Возвращайся. Ты нужен мне.";
+			DIA_GornNW_nach_DJG_StillNeedYou.description = "Come back. I need you.";
 		}
 		else
 		{
-			DIA_GornNW_nach_DJG_StillNeedYou.description = "Мне не помешала бы твоя помощь.";
+			DIA_GornNW_nach_DJG_StillNeedYou.description = "I could use some help.";
 		};
 		return TRUE;
 	};
