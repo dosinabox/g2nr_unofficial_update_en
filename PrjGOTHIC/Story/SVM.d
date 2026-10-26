@@ -435,7 +435,7 @@ instance SVM_1(C_SVM)
 
 instance SVM_2(C_SVM)
 {
-	//звуки есть в файлах, но нет персонажей с голосом 2
+	//no characters with voice 2
 	//Dead = "SVM_2_Dead";	//Аааааа!
 	//Aargh_1 = "SVM_2_Aargh_1";	//Аааааа!
 	//Aargh_2 = "SVM_2_Aargh_2";	//Аааааа!
@@ -2723,7 +2723,7 @@ instance SVM_15(C_SVM)
 	neveropen = "SVM_15_NEVEROPEN";	//I'll never be able to open this thing!
 	missingitem = "SVM_15_MISSINGITEM";	//What with?
 	dontknow = "SVM_15_DONTKNOW";	//Hmm... No...
-//	SC_CantUseItem = "SVM_15_DONTKNOW";	//Хм... Нет...
+//	SC_CantUseItem = "SVM_15_DONTKNOW";	//Hmm... No...
 	nothingtoget = "SVM_15_NOTHINGTOGET";	//Nothing to be had there...
 	nothingtoget02 = "SVM_15_NOTHINGTOGET02";	//Nothing there...
 	nothingtoget03 = "SVM_15_NOTHINGTOGET03";	//Nothing to plunder...
@@ -2734,7 +2734,6 @@ instance SVM_15(C_SVM)
 	Awake = "SVM_15_Awake";	//(wakes up)
 	irdoraththereyouare = "SVM_15_IRDORATHTHEREYOUARE";	//Mmh. So that's where you're hiding out. Damn far away. Mmh. I'll need a ship to get there.
 	healshrine = "SVM_15_HEALSHRINE";	//Innos, grant me your aid and purify this shrine.
-//	heallastshrine = "SVM_15_HEALLASTSHRINE";	//Иннос, даруй мне свою помощь и все такое... Вот так. Надеюсь, это было в последний раз.
 	heallastshrine = "SVM_15_HEALLASTSHRINE";	//Innos, grant me your aid and all that... There. That ought to be the last time.
 	scopensirdorathbook = "SVM_15_SCOPENSIRDORATHBOOK";	//XARAK BENDARDO! Ah. The book's open. There's a letter and a key hidden inside.
 	scopenslastdoor = "SVM_15_SCOPENSLASTDOOR";	//HADOSH EMEM KADAR! Open!
@@ -2745,9 +2744,9 @@ instance SVM_15(C_SVM)
 	foundtreasure = "SVM_15_Addon_FOUNDTREASURE";	//Ah. I think I've found something.
 	cantunderstandthis = "SVM_15_Addon_CANTUNDERSTANDTHIS";	//I don't understand...
 	cantreadthis = "SVM_15_Addon_CANTREADTHIS";	//I can't read that!
-//	stoneplate_1 = "SVM_15_Addon_STONEPLATE_1";	//АХАНТАР!
-//	stoneplate_2 = "SVM_15_Addon_STONEPLATE_2";	//ДЖЕР-ЭДРА!
-//	stoneplate_3 = "SVM_15_Addon_STONEPLATE_3";	//УРИЗЕЛЬ РАТИС!
+//	stoneplate_1 = "SVM_15_Addon_STONEPLATE_1";	//AKHANTAR!
+//	stoneplate_2 = "SVM_15_Addon_STONEPLATE_2";	//JHERHEDRA!
+//	stoneplate_3 = "SVM_15_Addon_STONEPLATE_3";	//URIZIEL RATIS!
 	cough = "SVM_15_Addon_COUGH";	//(cough) Oh, man. Brrr!!
 	hui = "SVM_15_Addon_HUI";	//Oh oh oh!
 	attentat_addon_description = "SVM_15_ATTENTAT_ADDON_DESCRIPTION";	//What do you know about the attempt on Esteban's life?

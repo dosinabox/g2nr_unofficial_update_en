@@ -286,7 +286,7 @@ var C_Npc Torlof_DI;
 
 func void B_InitNpc_NW()
 {
-	//Хоринис
+	//Khorinis
 	BanditGuard = Hlp_GetNpc(BDT_1064_Bandit_L);
 	Cavalorn = Hlp_GetNpc(BAU_4300_Addon_Cavalorn);
 	Greg_NW = Hlp_GetNpc(PIR_1300_Addon_Greg_NW);
@@ -313,7 +313,7 @@ func void B_InitNpc_NW()
 	BDT_1051 = Hlp_GetNpc(BDT_1051_Wegelagerer);
 	BDT_1052 = Hlp_GetNpc(BDT_1052_Wegelagerer);
 	MalethsBandit = Hlp_GetNpc(BDT_1024_MalethsBandit);
-	//ферма Онара
+	//Onar's farm
 	Lee = Hlp_GetNpc(SLD_800_Lee);
 	Torlof = Hlp_GetNpc(SLD_801_Torlof);
 	Buster = Hlp_GetNpc(SLD_802_Buster);
@@ -338,7 +338,7 @@ func void B_InitNpc_NW()
 	GornNW_nach_DJG = Hlp_GetNpc(PC_Fighter_NW_nach_DJG);
 	SLD_815 = Hlp_GetNpc(SLD_815_Soeldner);
 	SLD_817 = Hlp_GetNpc(SLD_817_Soeldner);
-	//ферма Акила
+	//Akil's farm
 	Akil = Hlp_GetNpc(BAU_940_Akil);
 	Kati = Hlp_GetNpc(BAU_941_Kati);
 	Randolph = Hlp_GetNpc(BAU_942_Randolph);
@@ -346,7 +346,7 @@ func void B_InitNpc_NW()
 	Egill = Hlp_GetNpc(BAU_945_Egill);
 	Alvares = Hlp_GetNpc(SLD_840_Alvares);
 	Engardo = Hlp_GetNpc(SLD_841_Engardo);
-	//ферма Бенгара
+	//Bengar's farm
 	Bengar = Hlp_GetNpc(BAU_960_Bengar);
 	Malak = Hlp_GetNpc(BAU_963_Malak);
 	Rumbold = Hlp_GetNpc(MIL_335_Rumbold);
@@ -364,13 +364,13 @@ func void B_InitNpc_NW()
 	Babera = Hlp_GetNpc(BAU_934_Babera);
 	SekobsBauer1 = Hlp_GetNpc(BAU_937_Bauer);
 	SekobsBauer2 = Hlp_GetNpc(BAU_938_Bauer);
-	//ферма Лобарта
+	//Lobart's farm
 	Lobart = Hlp_GetNpc(BAU_950_Lobart);
 	Hilda = Hlp_GetNpc(BAU_951_Hilda);
 	Vino = Hlp_GetNpc(BAU_952_Vino);
 	LobartsBauer1 = Hlp_GetNpc(BAU_955_Bauer);
 	LobartsBauer2 = Hlp_GetNpc(BAU_953_Bauer);
-	//город
+	//city
 	Martin = Hlp_GetNpc(MIL_350_Addon_Martin);
 	Vatras = Hlp_GetNpc(VLK_439_Vatras);
 	Pablo = Hlp_GetNpc(MIL_319_Pablo);
@@ -412,7 +412,7 @@ func void B_InitNpc_NW()
 	Meldor = Hlp_GetNpc(VLK_415_Meldor);
 	Ulf = Hlp_GetNpc(NOV_602_Ulf);
 	DiegoNW = Hlp_GetNpc(PC_Thief_NW);
-	//верхний квартал
+	//upper quarter
 	Gerbrandt = Hlp_GetNpc(VLK_403_Gerbrandt);
 	GerbrandtsFrau = Hlp_GetNpc(VLK_497_Buergerin);
 	Richter = Hlp_GetNpc(VLK_402_Richter);
@@ -421,12 +421,12 @@ func void B_InitNpc_NW()
 	Valentino = Hlp_GetNpc(VLK_421_Valentino);
 	Lothar = Hlp_GetNpc(PAL_203_Lothar);
 	Girion = Hlp_GetNpc(PAL_207_Girion);
-	//ратуша
+	//city hall
 	LordHagen = Hlp_GetNpc(PAL_200_Hagen);
 	Ingmar = Hlp_GetNpc(PAL_201_Ingmar);
 	Albrecht = Hlp_GetNpc(PAL_202_Albrecht);
 	Cornelius = Hlp_GetNpc(VLK_401_Cornelius);
-	//воры
+	//thieves
 	Cassia = Hlp_GetNpc(VLK_447_Cassia);
 	Jesper = Hlp_GetNpc(VLK_446_Jesper);
 	Ramirez = Hlp_GetNpc(VLK_445_Ramirez);
@@ -434,20 +434,20 @@ func void B_InitNpc_NW()
 	Halvor = Hlp_GetNpc(VLK_469_Halvor);
 	Rengaru = Hlp_GetNpc(VLK_492_Rengaru);
 	Attila = Hlp_GetNpc(VLK_494_Attila);
-	//спасенные рабы
+	//rescued slaves
 	Patrick_NW = Hlp_GetNpc(STRF_1123_Addon_Patrick_NW);
 	Tonak_NW = Hlp_GetNpc(STRF_1125_Addon_Tonak_NW);
 	Telbor_NW = Hlp_GetNpc(STRF_1126_Addon_Telbor_NW);
 	Monty_NW = Hlp_GetNpc(STRF_1124_Addon_Monty_NW);
 	Pardos_NW = Hlp_GetNpc(STRF_1127_Addon_Pardos_NW);
-	//маги Воды
+	//Water magicians
 	Saturas_NW = Hlp_GetNpc(KDW_1400_Addon_Saturas_NW);
 	Nefarius_NW = Hlp_GetNpc(KDW_1402_Addon_Nefarius_NW);
 	Cronos_NW = Hlp_GetNpc(KDW_1401_Addon_Cronos_NW);
 	Myxir_NW = Hlp_GetNpc(KDW_1403_Addon_Myxir_NW);
 	Riordian_NW = Hlp_GetNpc(KDW_1404_Addon_Riordian_NW);
 	Merdarion_NW = Hlp_GetNpc(KDW_1405_Addon_Merdarion_NW);
-	//ищущие
+	//seekers
 	DMT_1202 = Hlp_GetNpc(DMT_1202_Dementor);
 	DMT_1204 = Hlp_GetNpc(DMT_1204_Dementor);
 	DMT_1206 = Hlp_GetNpc(DMT_1206_Dementor);
@@ -459,7 +459,7 @@ func void B_InitNpc_NW()
 	DMT_Vino2 = Hlp_GetNpc(DMT_DementorSpeakerVino2);
 	DMT_Vino3 = Hlp_GetNpc(DMT_DementorSpeakerVino3);
 	DMT_Vino4 = Hlp_GetNpc(DMT_DementorSpeakerVino4);
-	//монастырь
+	//monastery
 	Pyrokar = Hlp_GetNpc(KDF_500_Pyrokar);
 	Karras = Hlp_GetNpc(KDF_503_Karras);
 	Gorax = Hlp_GetNpc(KDF_508_Gorax);
@@ -480,13 +480,13 @@ func void B_InitNpc_NW()
 
 func void B_InitNpc_ADW()
 {
-	//Яркендар
+	//Jharkendar
 	Quarhodron = Hlp_GetNpc(NONE_ADDON_111_Quarhodron);
 	Rhademes = Hlp_GetNpc(NONE_ADDON_112_Rhademes);
 	TowerBandit1 = Hlp_GetNpc(BDT_10100_Addon_TowerBandit);
 	TowerBandit2 = Hlp_GetNpc(BDT_10101_Addon_TowerBandit);
 	TowerBandit3 = Hlp_GetNpc(BDT_10102_Addon_TowerBandit);
-	//бандиты
+	//bandits
 	Raven = Hlp_GetNpc(BDT_1090_Addon_Raven);
 	Logan = Hlp_GetNpc(BDT_1072_Addon_Logan);
 	Ramon = Hlp_GetNpc(BDT_1071_Addon_Ramon);
@@ -507,13 +507,13 @@ func void B_InitNpc_ADW()
 	EstebanGuard2 = Hlp_GetNpc(BDT_10005_Addon_Wache_02);
 	GoldmineGuard = Hlp_GetNpc(BDT_1088_Addon_Torwache);
 	PrisonGuard = Hlp_GetNpc(BDT_10023_Addon_Wache);
-	//рабы
+	//slaves
 	Patrick = Hlp_GetNpc(STRF_1118_Addon_Patrick);
 	Tonak = Hlp_GetNpc(STRF_1120_Addon_Tonak);
 	Telbor = Hlp_GetNpc(STRF_1121_Addon_Telbor);
 	Monty = Hlp_GetNpc(STRF_1119_Addon_Monty);
 	Pardos = Hlp_GetNpc(STRF_1122_Addon_Pardos);
-	//пираты
+	//pirates
 	Morgan = Hlp_GetNpc(PIR_1353_Addon_Morgan);
 	Samuel = Hlp_GetNpc(PIR_1351_Addon_Samuel);
 	Henry = Hlp_GetNpc(PIR_1354_Addon_Henry);
@@ -530,10 +530,10 @@ func void B_InitNpc_ADW()
 	BenchPirate = Hlp_GetNpc(PIR_1363_Addon_Pirat);
 	SawPirate = Hlp_GetNpc(PIR_1361_Addon_Pirat);
 	HammerPirate = Hlp_GetNpc(PIR_1360_Addon_Pirat);
-	//маги Воды
+	//Water magicians
 	Cronos_ADW = Hlp_GetNpc(KDW_14010_Addon_Cronos_ADW);
 	Nefarius_ADW = Hlp_GetNpc(KDW_14020_Addon_Nefarius_ADW);
-	//трупы
+	//corpses
 	Angus = Hlp_GetNpc(PIR_1370_Addon_Angus);
 	Lance = Hlp_GetNpc(NONE_ADDON_114_Lance_ADW);
 	William = Hlp_GetNpc(VLK_4304_Addon_William);
@@ -541,18 +541,18 @@ func void B_InitNpc_ADW()
 
 func void B_InitNpc_OW()
 {
-	//Долина Рудников
+	//Valley of Mines
 	Hosh_Pak = Hlp_GetNpc(OrcShaman_Hosh_Pak);
 	Kervo = Hlp_GetNpc(STRF_1116_Kervo);
 	Geppert = Hlp_GetNpc(STRF_1115_Geppert);
 	Jergan = Hlp_GetNpc(VLK_4110_Jergan);
 	DJG_Angar = Hlp_GetNpc(DJG_705_Angar);
-	//драконы
+	//dragons
 	SwampDragon = Hlp_GetNpc(Dragon_Swamp);
 	RockDragon = Hlp_GetNpc(Dragon_Rock);
 	FireDragon = Hlp_GetNpc(Dragon_Fire);
 	IceDragon = Hlp_GetNpc(Dragon_Ice);
-	//охотники на драконов
+	//dragon hunters
 	DJG_Sylvio = Hlp_GetNpc(DJG_700_Sylvio);
 	DJG_Bullco = Hlp_GetNpc(DJG_701_Bullco);
 	DJG_Rod = Hlp_GetNpc(DJG_702_Rod);
@@ -563,12 +563,12 @@ func void B_InitNpc_OW()
 	Kurgan = Hlp_GetNpc(DJG_708_Kurgan);
 	Kjorn = Hlp_GetNpc(DJG_710_Kjorn);
 	Godar = Hlp_GetNpc(DJG_711_Godar);
-	//шахта Фаджета
+	//Fajeth's mine
 	Fajeth = Hlp_GetNpc(PAL_281_Fajeth);
 	Bilgot = Hlp_GetNpc(VLK_4120_Bilgot);
 	Fed = Hlp_GetNpc(STRF_1106_Fed);
 	Tengron = Hlp_GetNpc(PAL_280_Tengron);
-	//замок
+	//castle
 	Parlaf = Hlp_GetNpc(VLK_4107_Parlaf);
 	Garond = Hlp_GetNpc(PAL_250_Garond);
 	Oric = Hlp_GetNpc(PAL_251_Oric);
@@ -584,7 +584,7 @@ func void B_InitNpc_OW()
 	Engor = Hlp_GetNpc(VLK_4108_Engor);
 	Marcos_Guard1 = Hlp_GetNpc(PAL_253_Wache);
 	Marcos_Guard2 = Hlp_GetNpc(PAL_257_Ritter);
-	//трупы
+	//corpses
 	DeadSengrath = Hlp_GetNpc(PAL_275_DeadSengrath);
 	Den = Hlp_GetNpc(VLK_4112_Den);
 	Olav = Hlp_GetNpc(VLK_4152_Olav);
@@ -593,11 +593,11 @@ func void B_InitNpc_OW()
 
 func void B_InitNpc_DI()
 {
-	//Ирдорат
+	//Irdorath
 	Pedro_DI = Hlp_GetNpc(NOV_600_Pedro_DI);
 	Archol = Hlp_GetNpc(Skeleton_Lord_Archol);
 	AntiPaladin_DI = Hlp_GetNpc(OrkElite_AntiPaladinOrkOberst_DI);
-	//команда корабля
+	//ship crew
 	Gorn_DI = Hlp_GetNpc(PC_Fighter_DI);
 	Lester_DI = Hlp_GetNpc(PC_Psionic_DI);
 	Milten_DI = Hlp_GetNpc(PC_Mage_DI);
@@ -608,7 +608,7 @@ func void B_InitNpc_DI()
 	Mario_DI = Hlp_GetNpc(NONE_101_Mario_DI);
 	Angar_DI = Hlp_GetNpc(DJG_705_Angar_DI);
 	Biff_DI = Hlp_GetNpc(DJG_713_Biff_DI);
-	//капитаны
+	//captains
 	Jack_DI = Hlp_GetNpc(VLK_444_Jack_DI);
 	Torlof_DI = Hlp_GetNpc(SLD_801_Torlof_DI);
 };

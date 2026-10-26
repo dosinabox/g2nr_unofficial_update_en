@@ -29,12 +29,11 @@ func void B_Say_GuildGreetings(var C_Npc slf,var C_Npc oth)
 		B_Say_Overlay(slf,oth,"DIA_Bartok_Angekommen_04_02");
 		return;
 	};
-	/*if(C_IsNpc(slf,STRF_1107_Straefling))
+	if(C_IsNpc(slf,STRF_1107_Straefling))
 	{
-		//не озвучено в русской версии
-		B_Say_Overlay(slf,oth,"Hackebeil_01_00");
+		B_Say_Overlay(slf,oth,"Hackebeil");
 		return;
-	};*/
+	};
 	if((slf.guild == GIL_KDW) && (CurrentLevel == NEWWORLD_ZEN))
 	{
 		return;

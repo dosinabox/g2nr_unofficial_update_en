@@ -414,8 +414,8 @@ func void UseHalvorMessage()
 	Doc_PrintLine(nDocID,0,"");
 	Doc_PrintLines(nDocID,0,"    Keep your heads low, guys!");
 	Doc_PrintLines(nDocID,0,"    The militia's getting suspicious.");
-	Doc_PrintLines(nDocID,0,"    Ќе предпринимайте ничего,");
-	Doc_PrintLines(nDocID,0,"    пока € не дам знать о себе!");
+	Doc_PrintLines(nDocID,0,"    Don't do anything until");
+	Doc_PrintLines(nDocID,0,"    you hear from me again!");
 	Doc_PrintLine(nDocID,0,"");
 	Doc_PrintLine(nDocID,0,"    Halvor");
 	Doc_Show(nDocID);
@@ -787,11 +787,11 @@ func void UseBanditLetter()
 	Doc_PrintLines(nDocID,0,"Keep an eye on him.");
 	Doc_PrintLines(nDocID,0,"    It's possible the guy we're looking for");
 	Doc_PrintLines(nDocID,0,"will contact him.");
-	Doc_PrintLines(nDocID,0,"    тридцать золотых самородков.");
-	Doc_PrintLines(nDocID,0,"я дам еще тридцать любому,");
+	Doc_PrintLines(nDocID,0,"    With this letter I'm sending you");
+	Doc_PrintLines(nDocID,0,"thirty pieces of gold.");
 	Doc_PrintLines(nDocID,0,"    I will give another thirty to anyone");
-	Doc_PrintLine(nDocID,0,"");
-	Doc_PrintLines(nDocID,0,"who kills the man.");
+	Doc_PrintLine(nDocID,0,"who kills the man.");
+	Doc_PrintLines(nDocID,0,"");
 	Doc_PrintLines(nDocID,0,"    Bring his head to the old mine near the landowner.");
 	Doc_PrintLine(nDocID,0,"");
 	Doc_PrintLine(nDocID,0,"...D.");
@@ -800,7 +800,7 @@ func void UseBanditLetter()
 	{
 		Log_CreateTopic(TOPIC_Bandits,LOG_MISSION);
 		Log_SetTopicStatus(TOPIC_Bandits,LOG_RUNNING);
-		B_LogEntry_Instant(TOPIC_Bandits,"«а мной охот€тс€ бандиты. »нтересно, что все это значит.");
+		B_LogEntry_Instant(TOPIC_Bandits,"Bandits are hunting me. I wonder what this all means.");
 		MIS_Steckbriefe = LOG_RUNNING;
 	};
 };

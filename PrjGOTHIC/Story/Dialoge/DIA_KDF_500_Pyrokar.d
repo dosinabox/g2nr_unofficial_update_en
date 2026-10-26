@@ -1639,7 +1639,7 @@ func void DIA_Pyrokar_BUCHDERBESSENEN_Info()
 		AI_Output(self,other,"DIA_Pyrokar_BUCHDERBESSENEN_11_11");	//Do not make the mistake to try and destroy them yourself. You are not yet ready to withstand their power.
 		B_LogEntry(TOPIC_DEMENTOREN,"Pyrokar wants to render the Almanacs of the Possessed harmless. He has given me a list of all those the Seekers plan to possess. There may be more names on Pyrokar's list later on.");
 	};
-	AI_Output(self,other,"DIA_Pyrokar_BUCHDERBESSENEN_11_12");	//Do not get to close to the Seekers, or they will take possession of you.
+	AI_Output(self,other,"DIA_Pyrokar_BUCHDERBESSENEN_11_12");	//Do not get too close to the Seekers, or they will take possession of you.
 	AI_Output(self,other,"DIA_Pyrokar_BUCHDERBESSENEN_11_13");	//If you still find yourself unable to resist their call, come back to me as fast as you can.
 	AI_Output(self,other,"DIA_Pyrokar_BUCHDERBESSENEN_11_14");	//Only here in the monastery can your soul be saved.
 	if(!Npc_IsDead(Karras) && (other.guild == GIL_KDF))
@@ -2163,7 +2163,7 @@ instance DIA_Pyrokar_AmulettofDeath(C_Info)
 	condition = DIA_Pyrokar_AmulettofDeath_Condition;
 	information = DIA_Pyrokar_AmulettofDeath_Info;
 	permanent = TRUE;
-	description = "The prophesy mentions the sacred Aura of Innos.";
+	description = "The prophecy mentions the sacred Aura of Innos.";
 };
 
 
@@ -2177,7 +2177,7 @@ func int DIA_Pyrokar_AmulettofDeath_Condition()
 
 func void DIA_Pyrokar_AmulettofDeath_Info()
 {
-	AI_Output(other,self,"DIA_Pyrokar_AmulettofDeath_15_00");	//The prophesy mentions the sacred Aura of Innos.
+	AI_Output(other,self,"DIA_Pyrokar_AmulettofDeath_15_00");	//The prophecy mentions the sacred Aura of Innos.
 	AI_Output(self,other,"DIA_Pyrokar_AmulettofDeath_11_01");	//The Aura of Innos is an amulet which only the greatest magicians of an era are destined to wear.
 	Info_ClearChoices(DIA_Pyrokar_AmulettofDeath);
 	Info_AddChoice(DIA_Pyrokar_AmulettofDeath,Dialog_Back,DIA_Pyrokar_AmulettofDeath_Back);

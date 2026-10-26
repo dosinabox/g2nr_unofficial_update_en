@@ -101,7 +101,7 @@ func void DIA_Harad_Taugenichts_Info()
 	MIS_Harad_Orc = LOG_RUNNING;
 	Log_CreateTopic(TOPIC_HaradOrk,LOG_MISSION);
 	Log_SetTopicStatus(TOPIC_HaradOrk,LOG_RUNNING);
-	B_LogEntry(TOPIC_HaradOrk,"An orc has been sited outside the city. The smith Harad wants me to kill it. An orc weapon will be evidence enough.");
+	B_LogEntry(TOPIC_HaradOrk,"An orc has been sighted outside the city. The smith Harad wants me to kill it. An orc weapon will be evidence enough.");
 };
 
 

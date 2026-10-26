@@ -1,6 +1,6 @@
 
 func void B_RefreshArmor()
 {
-	//вызывается движком в 00:00 каждый день и при каждом переходе в другой мир
+	//called by engine at 00:00 every day and on every world change
 };
 

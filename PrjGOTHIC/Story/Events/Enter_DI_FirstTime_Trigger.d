@@ -50,7 +50,7 @@ func void Enter_DI_FirstTime_Trigger()
 		{
 			if(player.guild == GIL_KDF)
 			{
-				Log_AddEntry(TOPIC_MyCrew,"Милтен может помочь мне с повышением маны и созданием новых рун.");
+				Log_AddEntry(TOPIC_MyCrew,"With Milten I can increase my mana and learn new magic formulas.");
 			}
 			else
 			{
@@ -73,7 +73,7 @@ func void Enter_DI_FirstTime_Trigger()
 		{
 			if(player.guild == GIL_KDF)
 			{
-				Log_AddEntry(TOPIC_MyCrew,"Ватрас удалился в каюту магов. Он может лечить меня и знает множество рецептов приготовления зелий. Также с его помощью я смогу повысить свой Круг магии.");
+				Log_AddEntry(TOPIC_MyCrew,"Vatras has retired into the Magicians' cabin. He can heal me and teach me a lot about brewing potions. He can increase my Magic Circle as well.");
 			}
 			else
 			{
@@ -82,7 +82,7 @@ func void Enter_DI_FirstTime_Trigger()
 		};
 		if(Bennet_IsOnBoard == LOG_SUCCESS)
 		{
-			Log_AddEntry(TOPIC_MyCrew,"Беннет обучит меня кузнечному делу, если я захочу. Также он может помочь мне повысить мою силу.");
+			Log_AddEntry(TOPIC_MyCrew,"Bennet will teach me to forge if I want him to. He can also increase my strength.");
 		};
 		if(Diego_IsOnBoard == LOG_SUCCESS)
 		{
@@ -90,7 +90,7 @@ func void Enter_DI_FirstTime_Trigger()
 		};
 		if(Gorn_IsOnBoard == LOG_SUCCESS)
 		{
-			Log_AddEntry(TOPIC_MyCrew,"Горн ни разу не прилег за время нашего путешествия. Он будет присматривать за кораблем. Я думаю, корабль будет в надежных руках. Также Горн может помочь мне научиться лучше владеть двуручным оружием.");
+			Log_AddEntry(TOPIC_MyCrew,"Gorn has not slept on our trip at all. He will look after the ship. I think it will be in good hands with him. He can also help me improve my abilities with two-handed weapons.");
 		};
 		if(Lares_IsOnBoard == LOG_SUCCESS)
 		{
