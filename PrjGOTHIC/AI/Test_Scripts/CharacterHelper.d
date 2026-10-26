@@ -420,7 +420,7 @@ func void CH_RESET_Ok()
 	PLAYER_TALENT_WISPDETECTOR[WISPSKILL_MAGIC] = FALSE;
 	PLAYER_TALENT_WISPDETECTOR[WISPSKILL_FOOD] = FALSE;
 	PLAYER_TALENT_WISPDETECTOR[WISPSKILL_POTIONS] = FALSE;
-	PrintScreen("Восстановлен исходный PC_Hero",-1,-1,FONT_Screen,2);
+	PrintScreen("Original PC_Hero restored",-1,-1,FONT_Screen,2);
 	Info_ClearChoices(CH_RESET);
 };
 
@@ -3844,12 +3844,12 @@ func void CH_Overlay_Info()
 	Info_AddChoice(CH_Overlay,"Woman",CH_Overlay_Babe);
 	Info_AddChoice(CH_Overlay,"Mage",CH_Overlay_Mage);
 	Info_AddChoice(CH_Overlay,"Soldier",CH_Overlay_Militia);
-	Info_AddChoice(CH_Overlay,"Испуганный",CH_Overlay_Flee);
+	Info_AddChoice(CH_Overlay,"Scared",CH_Overlay_Flee);
 	Info_AddChoice(CH_Overlay,"Arrogant",CH_Overlay_Arrogance);
 	Info_AddChoice(CH_Overlay,"Relaxed",CH_Overlay_Relaxed);
 	Info_AddChoice(CH_Overlay,"Tired",CH_Overlay_Tired);
-	Info_AddChoice(CH_Overlay,"Пьяный",CH_Overlay_Drunken);
-	Info_AddChoice(CH_Overlay,"Спринтер",CH_Overlay_Sprint);
+	Info_AddChoice(CH_Overlay,"Drunken",CH_Overlay_Drunken);
+	Info_AddChoice(CH_Overlay,"Sprint",CH_Overlay_Sprint);
 	Info_AddChoice(CH_Overlay,"Regular",CH_Overlay_Clear);
 };
 

@@ -122,7 +122,7 @@ func void DIA_Ignaz_teilnehmen_Info()
 	Log_CreateTopic(TOPIC_Ignaz,LOG_MISSION);
 	Log_SetTopicStatus(TOPIC_Ignaz,LOG_RUNNING);
 	B_LogEntry(TOPIC_Ignaz,"I'm to test a new spell for Ignaz. It's an Oblivion spell. When anyone gets angry about a fight or for some other reason, he won't want to speak to me any more. This would be an ideal point to cast this spell.");
-	Log_AddEntry(TOPIC_Ignaz,"Подопытный также забудет доложить о произошедшем властям, но не должно быть ни одного свидетеля нашей драки или ссоры. Думаю, нет смысла испытывать заклинание в портовом квартале: драки там - привычное дело.");
+	Log_AddEntry(TOPIC_Ignaz,"This is the ideal opportunity for testing that spell. Then he'll forget he reported the matter too. I don't think anyone in the harbor district will get cross if I knock him down.");
 	AI_StopProcessInfos(self);
 };
 

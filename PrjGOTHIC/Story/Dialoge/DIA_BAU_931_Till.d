@@ -398,7 +398,7 @@ func int DIA_Till_PERMKAP1_Condition()
 			}
 			else
 			{
-				DIA_Till_PERMKAP1.description = "Ты, трус, радуйся, если я оставлю тебя в живых.";
+				DIA_Till_PERMKAP1.description = "You loser, count yourself lucky if I let you keep your life.";
 			};
 		}
 		else if(self.aivar[AIV_LastFightAgainstPlayer] == FIGHT_LOST)
@@ -407,7 +407,7 @@ func int DIA_Till_PERMKAP1_Condition()
 		}
 		else if(Till_HatSeinGeldBehalten == TRUE)
 		{
-			DIA_Till_PERMKAP1.description = "Ах ты, жалкий маленький...";
+			DIA_Till_PERMKAP1.description = "You miserable little...";
 		}
 		else
 		{

@@ -314,7 +314,7 @@ func void Use_MartinMilizEmpfehlung_Addon()
 	Doc_PrintLine(nDocID,0,"");
 	Doc_PrintLine(nDocID,0,"");
 	Doc_PrintLine(nDocID,0,"");
-	Doc_PrintLine(nDocID,0,"Уважаемый лорд Андрэ!");
+	Doc_PrintLine(nDocID,0,"Honored Lord Andre");
 	Doc_PrintLine(nDocID,0,"");
 	Doc_PrintLines(nDocID,0,"With this letter I send a new recruit for our militia to you.");
 	Doc_PrintLines(nDocID,0,"He has already been of service to me in some difficult and important matters.");
@@ -370,11 +370,11 @@ func void Use_RavensKidnapperMission_Addon()
 	{
 		if(SC_HearedAboutMissingPeople == TRUE)
 		{
-			B_LogEntry_Instant(TOPIC_Addon_WhoStolePeople,"Теперь у меня есть письменные доказательства того, что Ворон, бывший рудный барон, стоит за похищениями граждан Хориниса. Убежище Ворона находится где-то за горами на северо-востоке.");
+			B_LogEntry_Instant(TOPIC_Addon_WhoStolePeople,"Now I have it in writing. Raven, the former ore baron, is behind the kidnapping of the citizens of Khorinis. Raven's hideout is somewhere behind the mountains in the northeast of Khorinis.");
 		};
 		if(MIS_Addon_Vatras_WhereAreMissingPeople == LOG_RUNNING)
 		{
-			Log_AddEntry(TOPIC_Addon_WhoStolePeople,"Я должен показать этот документ Ватрасу.");
+			Log_AddEntry(TOPIC_Addon_WhoStolePeople,"Vatras should see this document.");
 		};
 		SCKnowsMissingPeopleAreInAddonWorld = TRUE;
 	};
@@ -844,8 +844,7 @@ func void Use_Addon_Stone_01()
 	Doc_PrintLine(nDocID,0,"");
 	if(C_SCHasStPlSkill(LANGUAGE_1))
 	{
-//		Doc_PrintLines(nDocID,0,"We, the last three leaders of the Council of Five, have provided the chambers of the temple with traps and hidden the entrance so that the sword will never again see the light of day.");
-		Doc_PrintLines(nDocID,0,"Мы, последние трое из Совета Пяти, установили в храме ловушки и спрятали вход, чтобы меч больше никогда не увидел свет.");
+		Doc_PrintLines(nDocID,0,"We, the last three leaders of the Council of Five, have provided the chambers of the temple with traps and hidden the entrance so that the sword will never again see the light of day.");
 	}
 	else
 	{
@@ -884,7 +883,7 @@ func void Use_Addon_Stone_02()
 	Doc_PrintLine(nDocID,0,"");
 	if(C_SCHasStPlSkill(LANGUAGE_1))
 	{
-		Doc_PrintLines(nDocID,0,"Внешние ворота с помощью КАРДИМОНА закрыл КУАРХОДРОН. Этот ритуал стал для них смертельным.");
+		Doc_PrintLines(nDocID,0,"It was also Quarhodron who sealed the outer gate of the temple with the help of KHARDIMON. Neither of them survived the ritual.");
 		Doc_PrintLine(nDocID,0,"");
 		Doc_PrintLines(nDocID,0,"Only I remain to tell the tale.");
 		Doc_PrintLine(nDocID,0,"");
@@ -931,7 +930,7 @@ func void Use_Addon_Stone_03()
 	Doc_PrintLine(nDocID,0,"");
 	if(C_SCHasStPlSkill(LANGUAGE_1))
 	{
-		Doc_PrintLines(nDocID,0,"КАРДИМОН создал вторую ловушку. Лишь тот, кто следует по пути света до самого конца, достигнет третьего зала.");
+		Doc_PrintLines(nDocID,0,"KHARDIMON devised the second trap. And only he who follows the way of Light to the end will reach the third chamber.");
 	}
 	else
 	{
@@ -1059,11 +1058,11 @@ func void FrancisChest()
 	CreateInvItems(hero,ItMi_GoldCup,1);
 	CreateInvItems(hero,ItMi_SilverNecklace,1);
 	CreateInvItems(hero,ItSe_Addon_EmptyFrancisChest,1);
-	AI_PrintScreen("Книга платежей получено",-1,49,FONT_ScreenSmall,4);
-	AI_PrintScreen("Хороший кинжал получено",-1,40,FONT_ScreenSmall,4);
-	AI_PrintScreen("153 золотых получено",-1,52,FONT_ScreenSmall,4);
-	AI_PrintScreen("Золотой кубок получено",-1,43,FONT_ScreenSmall,4);
-	AI_PrintScreen("Серебряное ожерелье получено",-1,46,FONT_ScreenSmall,4);
+	AI_PrintScreen("Received: Paybook",-1,49,FONT_ScreenSmall,4);
+	AI_PrintScreen("Received: Good Dagger",-1,40,FONT_ScreenSmall,4);
+	AI_PrintScreen("Received: 153 gold",-1,52,FONT_ScreenSmall,4);
+	AI_PrintScreen("Received: Gold Chalice",-1,43,FONT_ScreenSmall,4);
+	AI_PrintScreen("Received: Silver Necklace",-1,46,FONT_ScreenSmall,4);
 	Snd_Play("GELDBEUTEL");
 };
 
@@ -1104,9 +1103,9 @@ func void UseFrancisAbrechnung_MIS()
 	Doc_SetMargins(nDocID,0,275,20,30,20,1);
 	Doc_SetFont(nDocID,0,FONT_Book);
 	Doc_PrintLine(nDocID,0,"");
-	Doc_PrintLine(nDocID,0,"Торг. корабль 'Русалка'");
+	Doc_PrintLine(nDocID,0,"Merchantman 'Mermaid'");
 	Doc_PrintLine(nDocID,0,"");
-	Doc_PrintLine(nDocID,0,"Общая добыча: 15560 зол.");
+	Doc_PrintLine(nDocID,0,"Total booty: 14560 gold.");
 	Doc_PrintLine(nDocID,0,"-----------------------");
 	Doc_PrintLine(nDocID,0,"");
 	Doc_PrintLine(nDocID,0,"Crew: 9840");
@@ -1117,9 +1116,9 @@ func void UseFrancisAbrechnung_MIS()
 	Doc_PrintLine(nDocID,0,"Personal share: 2220");
 	Doc_PrintLine(nDocID,0,"");
 	Doc_PrintLine(nDocID,0,"");
-	Doc_PrintLine(nDocID,0,"Торг. корабль 'Мириам'");
+	Doc_PrintLine(nDocID,0,"Merchant vessel 'Miriam'");
 	Doc_PrintLine(nDocID,0,"");
-	Doc_PrintLine(nDocID,0,"Общая добыча: 4390 зол.");
+	Doc_PrintLine(nDocID,0,"Total booty: 4890 gold.");
 	Doc_PrintLine(nDocID,0,"-----------------------");
 	Doc_PrintLine(nDocID,0,"");
 	Doc_PrintLine(nDocID,0,"Crew: 2390");
@@ -1131,9 +1130,9 @@ func void UseFrancisAbrechnung_MIS()
 	Doc_SetMargins(nDocID,-1,30,20,275,20,1);
 	Doc_SetFont(nDocID,1,FONT_Book);
 	Doc_PrintLine(nDocID,1,"");
-	Doc_PrintLine(nDocID,1,"Торг. корабль 'Нико'");
+	Doc_PrintLine(nDocID,1,"Merchant ship 'Nico'");
 	Doc_PrintLine(nDocID,1,"");
-	Doc_PrintLine(nDocID,1,"Общая добыча: 9970 зол.");
+	Doc_PrintLine(nDocID,1,"Total booty: 9970.");
 	Doc_PrintLine(nDocID,1,"----------------------");
 	Doc_PrintLine(nDocID,1,"");
 	Doc_PrintLine(nDocID,1,"Crew: 5610");
@@ -1144,9 +1143,9 @@ func void UseFrancisAbrechnung_MIS()
 	Doc_PrintLine(nDocID,1,"Personal share: 1860");
 	Doc_PrintLine(nDocID,1,"");
 	Doc_PrintLine(nDocID,1,"");
-	Doc_PrintLine(nDocID,1,"Торг. корабль 'Мария'");
+	Doc_PrintLine(nDocID,1,"Merchantman 'Maria'");
 	Doc_PrintLine(nDocID,1,"");
-	Doc_PrintLine(nDocID,1,"Общая добыча: 7851 зол.");
+	Doc_PrintLine(nDocID,1,"Total booty: 7851 gold.");
 	Doc_PrintLine(nDocID,1,"----------------------");
 	Doc_PrintLine(nDocID,1,"");
 	Doc_PrintLine(nDocID,1,"Crew: 4400");
@@ -1262,7 +1261,7 @@ func void Use_TempelTorKey()
 	Doc_PrintLine(nDocID,0,"");
 	Doc_PrintLine(nDocID,0,"");
 	Doc_PrintLine(nDocID,0,"");
-	Doc_PrintLine(nDocID,0,"  Джер-эдра Ахантар");
+	Doc_PrintLine(nDocID,0,"  Jhehedra Akhantar");
 	Doc_Show(nDocID);
 };
 

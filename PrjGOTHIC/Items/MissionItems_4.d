@@ -59,7 +59,7 @@ instance ItMi_KerolothsGeldbeutel_MIS(C_Item)
 	on_state[0] = UseKerolothsGeldbeutel;
 	description = name;
 	text[0] = PRINT_Pocket_MIS;
-	text[1] = "с именем 'Керолот'.";
+	text[1] = "with the name 'Keroloths'.";
 	text[2] = PRINT_Pocket_300;
 	text[5] = NAME_Value;
 	count[5] = value;

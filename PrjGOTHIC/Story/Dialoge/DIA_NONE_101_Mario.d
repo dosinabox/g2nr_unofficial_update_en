@@ -60,7 +60,7 @@ func void DIA_NONE_101_Mario_YouNeedMe_Info()
 	AI_Output(self,other,"DIA_NONE_101_Mario_YouNeedMe_07_00");	//I've heard that you're looking for people for your ship?
 	AI_Output(other,self,"DIA_NONE_101_Mario_YouNeedMe_15_01");	//And?
 	AI_Output(self,other,"DIA_NONE_101_Mario_YouNeedMe_07_02");	//I'm in!
-	B_LogEntry(TOPIC_Crew,"Некто Марио заговорил со мной в портовой таверне. Он вызвался плыть на корабле.");
+	B_LogEntry(TOPIC_Crew,"Mario, a former marine, spoke to me in the harbor pub. He wants to come on the ship.");
 };
 
 
@@ -90,7 +90,7 @@ func void DIA_NONE_101_Mario_WhyNeedYou_Info()
 	AI_Output(self,other,"DIA_NONE_101_Mario_WhyNeedYou_07_03");	//I've served as a marine on the King Rhobar and the Pride of Myrtana.
 	AI_Output(self,other,"DIA_NONE_101_Mario_WhyNeedYou_07_04");	//In the Battle of the Eastern Archipelago, I single-handedly sent two dozen orcs back to Beliar's realm.
 	AI_Output(self,other,"DIA_NONE_101_Mario_WhyNeedYou_07_05");	//Unfortunately, there were too few of us after our flagship sank, and we were forced to retreat.
-	B_LogEntry(TOPIC_Crew,"Марио - бывший моряк королевского флота.");
+	B_LogEntry(TOPIC_Crew,"Mario claims he's a former sailor from the royal navy.");
 };
 
 

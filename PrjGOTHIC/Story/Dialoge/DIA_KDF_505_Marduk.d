@@ -172,7 +172,7 @@ func void DIA_Marduk_BEFORETEACH_Info()
 		if(other.guild == GIL_NOV)
 		{
 			Log_CreateTopic(TOPIC_KlosterTeacher,LOG_NOTE);
-			B_LogEntry(TOPIC_KlosterTeacher,"Брат Мардук может посвятить меня в тайны льда и грома. Но для этого я должен быть магом Огня.");
+			B_LogEntry(TOPIC_KlosterTeacher,"Brother Marduk can introduce me into arcana of ice and lightning. For that I need to become a Magician of Fire first.");
 		};
 	}
 	else if(!Npc_KnowsInfo(other,DIA_Pyrokar_Lernen))

@@ -368,7 +368,7 @@ func void DIA_Serpentes_MinenAnteile_Info()
 	{
 		AI_Output(self,other,"DIA_Serpentes_MinenAnteile_10_05");	//A mercenary for hire of your stripe could be of use to us in this matter.
 		Info_ClearChoices(DIA_Serpentes_MinenAnteile);
-		Info_AddChoice(DIA_Serpentes_MinenAnteile,"Найди себе другого мальчика на побегушках, старик!",DIA_Serpentes_MinenAnteile_nein_sld);
+		Info_AddChoice(DIA_Serpentes_MinenAnteile,"Go find yourself another errand boy, old man.",DIA_Serpentes_MinenAnteile_nein_sld);
 		Info_AddChoice(DIA_Serpentes_MinenAnteile,"Whom should I kill?",DIA_Serpentes_MinenAnteile_KillSLD);
 	};
 };

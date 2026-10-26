@@ -36,7 +36,7 @@ func void DIA_Babo_Hello_Info()
 	AI_Output(other,self,"DIA_Babo_Hello_15_03");	//Not so far.
 	AI_Output(self,other,"DIA_Babo_Hello_03_04");	//Then take this one. We novices all carry a staff as a sign of our ability to defend ourselves. Can you fight?
 	CreateInvItem(other,ItMw_1H_NOV_Mace);
-	AI_PrintScreen("Боевой посох получено",-1,YPOS_ItemTaken,FONT_ScreenSmall,2);
+	AI_PrintScreen("Received: Fighting Pike",-1,YPOS_ItemTaken,FONT_ScreenSmall,2);
 	AI_Output(other,self,"DIA_Babo_Hello_15_05");	//Well, I've wielded a weapon or two...
 	AI_Output(self,other,"DIA_Babo_Hello_03_06");	//If you want, I can teach you something. However, I have a request...
 };

@@ -794,8 +794,8 @@ instance ItSe_DiegosTreasure_MIS(C_Item)
 	on_state[0] = Use_DiegosTreasure;
 	description = name;
 	text[0] = PRINT_Pocket_MIS;
-	text[1] = "It's full of gold!";
-	text[2] = "Внутри целая куча золота!";
+	text[1] = "with the name 'Diego'.";
+	text[2] = "It's full of gold!";
 	text[5] = NAME_Value;
 	count[5] = value;
 };

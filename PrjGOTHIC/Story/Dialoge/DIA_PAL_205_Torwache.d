@@ -315,7 +315,7 @@ instance DIA_PAL_205_Torwache_PassAsSLD(C_Info)
 	condition = DIA_PAL_205_Torwache_PassAsSLD_Condition;
 	information = DIA_PAL_205_Torwache_PassAsSLD_Info;
 	permanent = TRUE;
-	description = "ƒай мне пройти, € несу послание от наемников.";
+	description = "Let me through, I bear a message from the mercenaries.";
 };
 
 

@@ -343,7 +343,7 @@ func int DIA_Addon_Daron_GuildHelp_Condition()
 		}
 		else if(other.guild != GIL_NONE)
 		{
-			DIA_Addon_Daron_GuildHelp.description = "У тебя такой расстроенный вид...";
+			DIA_Addon_Daron_GuildHelp.description = "You're pulling such a long face.";
 			return TRUE;
 		};
 	}

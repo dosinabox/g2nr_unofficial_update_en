@@ -162,7 +162,7 @@ instance ItMi_GornsTreasure_MIS(C_Item)
 	on_state[0] = UseGornsTreasure;
 	description = name;
 	text[0] = PRINT_Pocket_MIS;
-	text[1] = "с именем 'Горн'.";
+	text[1] = "with the name 'Gorn'.";
 	text[2] = PRINT_Pocket_300;
 	text[5] = NAME_Value;
 	count[5] = value;
@@ -205,7 +205,7 @@ func void UseItwr_Silvestro()
 	Doc_PrintLine(nDocID,0,"");
 	Doc_PrintLines(nDocID,0,"Another day of scraping awaits. Today we intend to break through the wall and dig deeper into the rock.");
 	Doc_PrintLines(nDocID,0,"I've got a bad feeling about this, so I'm going to have the ore hidden away.");
-	Doc_PrintLines(nDocID,0,"Диего единственный из нас, кто хорошо ориентируется здесь. Я вынужден доверять ему. Он перенесет ящики в безопасное место - но я не позволю ему пойти одному.");
+	Doc_PrintLines(nDocID,0,"Diego's the only one of us who knows his way round here. I have to trust him. He'll take the chests to safety - but I'm not letting him go alone.");
 	Doc_PrintLines(nDocID,0,"The ore must be protected at all costs, so I'm sending two knights to go with Diego.");
 	Doc_PrintLine(nDocID,0,"");
 	Doc_PrintLine(nDocID,0,"Long live the King.");
@@ -214,7 +214,7 @@ func void UseItwr_Silvestro()
 	Doc_Show(nDocID);
 	if((MIS_ScoutMine == LOG_RUNNING) && (Log_Silvestro_Ore == FALSE))
 	{
-		B_LogEntry_Instant(TOPIC_ScoutMine,"Диего переправил в безопасное место руду, добытую старателями Сильвестро. Через некоторое время на шахту напали краулеры. Никто не выжил.");
+		B_LogEntry_Instant(TOPIC_ScoutMine,"Diego transported Silvestro's ore to safety. After a while the mine was swarmed with minecrawlers. Nobody survived.");
 		Log_Silvestro_Ore = TRUE;
 	};
 	Silvestro_Ore = TRUE;
@@ -247,7 +247,7 @@ instance ItSe_Olav(C_Item)
 	on_state[0] = UseOlav;
 	description = name;
 	text[0] = PRINT_Pocket_MIS;
-	text[1] = "с именем 'Олав'.";
+	text[1] = "with the name 'Olav'.";
 	text[2] = PRINT_Pocket_25;
 	text[5] = NAME_Value;
 	count[5] = value;

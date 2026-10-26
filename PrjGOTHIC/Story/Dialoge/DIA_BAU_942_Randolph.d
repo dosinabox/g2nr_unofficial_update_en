@@ -260,7 +260,7 @@ func void DIA_Randolph_GEGENWEN_Info()
 	AI_Output(self,other,"DIA_Randolph_GEGENWEN_06_04");	//Somebody ought to sneak some plain water into his chest. Then he could lace my beer all he wants.
 	AI_Output(self,other,"DIA_Randolph_GEGENWEN_06_05");	//If only I had enough money to compete against him one more time.
 	B_LogEntry(TOPIC_Wettsaufen,"The bet's on. I should watch this.");
-	Log_AddEntry(TOPIC_Wettsaufen,"–эндольф подозревает –ухара в жульничестве в сост€зании 'кто кого перепьет'. –эндольф хотел бы подменить бутылку джина в сундуке –ухара на бутылку с водой.");
+	Log_AddEntry(TOPIC_Wettsaufen,"Randolph suspects Rukhar of cheating in the drinking contest. Randolph would like to swap the gin bottle in Rukhar's chest for a bottle of water.");
 };
 
 

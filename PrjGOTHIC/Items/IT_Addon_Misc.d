@@ -114,7 +114,7 @@ instance ItSe_Addon_CavalornsBeutel(C_Item)
 	on_state[0] = Use_CavalornsBeutel;
 	description = name;
 	text[0] = PRINT_Pocket_MIS;
-	text[1] = "the name 'Cavalorn'";
+	text[1] = "with the name 'Cavalorn'.";
 	text[2] = "There is 1 lump of ore inside.";
 	text[5] = NAME_Value;
 	count[5] = value;

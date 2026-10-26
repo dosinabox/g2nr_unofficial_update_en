@@ -50,8 +50,8 @@ func void Use_XardasErmahnungFuerIdioten()
 	Doc_PrintLine(nDocID,0,"");
 	Doc_PrintLine(nDocID,0,"");
 	Doc_PrintLine(nDocID,0,"");
-	Doc_PrintLines(nDocID,0,"My young prot?g?, you disappoint me greatly. How could you leave on the ship and not take the Eye of Innos?");
-	Doc_PrintLines(nDocID,0,"Мне остается только надеяться, что у твоей халатности есть пределы. В противном случае тебе никогда не удастся избавить мир от Зла и мне придется лично казнить тебя за твою тупость.");
+	Doc_PrintLines(nDocID,0,"My young protйgй, you disappoint me greatly. How could you leave on the ship and not take the Eye of Innos?");
+	Doc_PrintLines(nDocID,0,"I can only hope that there are limits to your negligence. Otherwise you will never rid the world of Evil and I will be forced to personally execute you for your stupidity.");
 	Doc_PrintLine(nDocID,0,"");
 	Doc_PrintLine(nDocID,0,"");
 	Doc_PrintLine(nDocID,0,"");
@@ -73,7 +73,7 @@ instance ItWr_Krypta_Garon(C_Item)
 	on_state[0] = Use_Krypta_Garon;
 	scemeName = "MAP";
 	description = name;
-	text[0] = "in shaky handwriting.";
+	text[0] = "In shaky handwriting.";
 };
 
 
@@ -86,10 +86,10 @@ func void Use_Krypta_Garon()
 	Doc_SetMargins(nDocID,-1,50,50,50,50,1);
 	Doc_PrintLine(nDocID,0,"");
 	Doc_PrintLines(nDocID,0,"I have failed. In vain I have tried to keep Inubis on the path of Good.");
-	Doc_PrintLines(nDocID,0,"Сначала мне показалось, что я уже мертв. Но кое-какая сила все еще осталась в старых костях Ивана.");
+	Doc_PrintLines(nDocID,0,"At first I believed I was dead. But there is strength left yet in Ivan's old bones.");
 	Doc_PrintLines(nDocID,0,"Inubis has arisen from the dead. Banished by the ancient order of the paladins, he now seeks revenge for his curse.");
-	Doc_PrintLines(nDocID,0,"Вместе с ним многие из его последователей. Я не могу понять, как такой предводитель, как Инубис, мог стать таким Злом.");
-	Doc_PrintLines(nDocID,0,"Я нашел его могилу в этом склепе. Но я не уверен, удастся ли мне сообщить о своей находке. Поэтому я пишу эти строки и надеюсь, что кто-нибудь найдет их.");
+	Doc_PrintLines(nDocID,0,"Many of his followers are with him. I have no idea how a warlord like Inubis could become so evil.");
+	Doc_PrintLines(nDocID,0,"I found his tomb in this crypt. But I am uncertain whether I will ever be able to report my find. Therefore I write these lines and hope that they may be found.");
 	Doc_PrintLines(nDocID,0,"Be warned. A mighty enemy is reaching out for the souls of the just. Inubis will not be the last.");
 	Doc_PrintLine(nDocID,0,"");
 	Doc_PrintLine(nDocID,0,"May Innos save your souls.");
@@ -182,7 +182,7 @@ func void Use_ItWr_LastDoorToUndeadDrgDI_MIS()
 		}
 		else
 		{
-			B_LogEntry_Instant(TOPIC_HallenVonIrdorath,"Свиток черного мага содержит слова КАДОШ ЭМЕМ КАДАР. Это похоже на какую-то магическую формулу, но для чего она используется?");
+			B_LogEntry_Instant(TOPIC_HallenVonIrdorath,"The black magician's scroll contained the words KHADOSH EMEM KADAR. It sounds like some kind of magic formula, but what is it used for?");
 		};
 		Read_LastDoorToUndeadDrgDI_MIS = TRUE;
 	};
@@ -228,7 +228,7 @@ func void Use_RezeptFuerMegaTrank()
 	Doc_SetFont(nDocID,0,FONT_Book);
 	Doc_PrintLine(nDocID,0,"");
 	Doc_PrintLines(nDocID,0,"I have revived an ancient art. I fear Feodaron would not be impressed with my achievement.");
-	Doc_PrintLines(nDocID,0,"Это, попросту говоря, означает, что я должен превратить весь его выводок в зелье. Если бы только он не сидел на своих яйцах все время как курица, я бы попытался.");
+	Doc_PrintLines(nDocID,0,"It means, quite simply, that I would have to mix his entire brood in my laboratory into a potion. If only he didn't sit on his eggs like some chicken all the time, I'd have tried it out. But he still inspires me with some respect.");
 	Doc_PrintLine(nDocID,0,"");
 	Doc_PrintLine(nDocID,0,NAME_MegaDrink);
 	Doc_PrintLine(nDocID,0,"");
@@ -240,7 +240,7 @@ func void Use_RezeptFuerMegaTrank()
 	{
 		if(Npc_GetTalentSkill(self,NPC_TALENT_ALCHEMY) && (PLAYER_TALENT_ALCHEMY[POTION_MegaDrink] == FALSE))
 		{
-			B_LogEntry_Instant(TOPIC_TalentAlchemy,"Ингредиенты для 'ЭМБАРЛА ФИРГАСТО': 10 драконьих яиц, 1 черная жемчужина и 1 сера.");
+			B_LogEntry_Instant(TOPIC_TalentAlchemy,"Ingredients for 'EMBARLA FIGASTRO': 10 Dragon Eggs, 1 Black Pearl and 1 Sulfur.");
 			PLAYER_TALENT_ALCHEMY[POTION_MegaDrink] = TRUE;
 		};
 		Opened_MegaDrink = TRUE;
@@ -282,11 +282,11 @@ func void Use_Diary_BlackNovice()
 	Doc_PrintLine(nDocID,1,"");
 	Doc_PrintLines(nDocID,1,"I'd have sneaked into the great Hall ages ago. I can hardly wait to see the Master. I wonder if they'll let me see him once I'm one of them.");
 	Doc_PrintLine(nDocID,1,"");
-	Doc_PrintLines(nDocID,1,"Вчера я попытал счастья. Но потерпел неудачу в двух камерах с рычагами еще до того, как смог нажать три переключателя в западном крыле в правильном порядке. Этот пес закрыл камеры! Завтра я попытаюсь стащить у него ключ...");
+	Doc_PrintLines(nDocID,1,"I tried my luck yesterday. But I failed the two lever chambers before I could even press the three switches in the west wing in the right order. That dog locked the chambers! Tomorrow I'm going to try and get the key off him...");
 	Doc_Show(nDocID);
 	if(Use_Diary_BlackNovice_Once == FALSE)
 	{
-		B_LogEntry_Instant(TOPIC_HallenVonIrdorath,"В дневнике послушника черного мага упоминаются камеры с рычагами, ключник, комбинации переключателей и много чего еще. Я должен запомнить это, никогда не знаешь заранее, что пригодится, а что нет.");
+		B_LogEntry_Instant(TOPIC_HallenVonIrdorath,"The diary of the novice black magician talks about lever chambers, key masters, switch combinations and other things. I should keep that in the back of my mind, it could be useful later.");
 		Use_Diary_BlackNovice_Once = TRUE;
 	};
 };

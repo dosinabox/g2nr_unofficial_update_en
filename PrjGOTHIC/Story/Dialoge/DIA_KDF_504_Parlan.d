@@ -624,7 +624,7 @@ func void DIA_Parlan_Aufgabe_Info()
 	MIS_ParlanFegen = LOG_RUNNING;
 	Log_CreateTopic(TOPIC_ParlanFegen,LOG_MISSION);
 	Log_SetTopicStatus(TOPIC_ParlanFegen,LOG_RUNNING);
-	B_LogEntry(TOPIC_ParlanFegen,"Мастер Парлан хочет, чтобы я подмел четыре кельи послушников. Это займет целую вечность.");
+	B_LogEntry(TOPIC_ParlanFegen,"Master Parlan wants me to sweep the four novices' chambers. That'll take ages.");
 };
 
 

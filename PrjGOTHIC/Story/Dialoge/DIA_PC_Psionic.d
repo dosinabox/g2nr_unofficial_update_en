@@ -492,7 +492,7 @@ func void DIA_Lester_KnowWhereEnemy_Info()
 	AI_Output(self,other,"DIA_Lester_KnowWhereEnemy_13_03");	//I can't explain it, but I know that I'll only learn the answer if I come along with you.
 	if(SCToldLesterHeKnowWhereEnemy == FALSE)
 	{
-		B_LogEntry(TOPIC_Crew,"Лестер может обладать ценной информацией.");
+		B_LogEntry(TOPIC_Crew,"Lester may have some useful information.");
 		SCToldLesterHeKnowWhereEnemy = TRUE;
 	};
 	if(Crewmember_Count >= Max_Crew)

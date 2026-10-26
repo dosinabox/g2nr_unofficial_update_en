@@ -389,7 +389,7 @@ instance PC_ItPo_Mana_01(C_Info)
 	condition = PC_ItPo_Mana_01_Condition;
 	information = PC_ItPo_Mana_01_Info;
 	permanent = TRUE;
-	description = ConcatStrings(NAME_Mana_Essenz," (2 огненные крапивы, 1 луговой горец)");
+	description = ConcatStrings(NAME_Mana_Essenz," (2 fire nettles, 1 meadow knotweed)");
 };
 
 
@@ -427,7 +427,7 @@ instance PC_ItPo_Mana_02(C_Info)
 	condition = PC_ItPo_Mana_02_Condition;
 	information = PC_ItPo_Mana_02_Info;
 	permanent = TRUE;
-	description = ConcatStrings(NAME_Mana_Extrakt," (2 огненные травы, 1 луговой горец)");
+	description = ConcatStrings(NAME_Mana_Extrakt," (2 fireweeds, 1 meadow knotweed)");
 };
 
 
@@ -465,7 +465,7 @@ instance PC_ItPo_Mana_03(C_Info)
 	condition = PC_ItPo_Mana_03_Condition;
 	information = PC_ItPo_Mana_03_Info;
 	permanent = TRUE;
-	description = ConcatStrings(NAME_Mana_Elixier," (2 огненных корня, 1 луговой горец)");
+	description = ConcatStrings(NAME_Mana_Elixier," (2 fire roots, 1 meadow knotweed)");
 };
 
 
@@ -503,7 +503,7 @@ instance PC_ItPo_Mana_04(C_Info)
 	condition = PC_ItPo_Mana_04_Condition;
 	information = PC_ItPo_Mana_04_Info;
 	permanent = TRUE;
-	description = ConcatStrings(NAME_Mana_Full," (3 эссенции маны, 1 луговой горец)");
+	description = ConcatStrings(NAME_Mana_Full," (3 Mana essences, 1 meadow knotweed)");
 };
 
 
@@ -606,7 +606,7 @@ instance PC_ItPo_Health_01(C_Info)
 	condition = PC_ItPo_Health_01_Condition;
 	information = PC_ItPo_Health_01_Info;
 	permanent = TRUE;
-	description = ConcatStrings(NAME_HP_Essenz," (2 лечебные травы, 1 луговой горец)");
+	description = ConcatStrings(NAME_HP_Essenz," (2 healing plants, 1 meadow knotweed)");
 };
 
 
@@ -644,7 +644,7 @@ instance PC_ItPo_Health_02(C_Info)
 	condition = PC_ItPo_Health_02_Condition;
 	information = PC_ItPo_Health_02_Info;
 	permanent = TRUE;
-	description = ConcatStrings(NAME_HP_Extrakt," (2 лечебных растения, 1 луговой горец)");
+	description = ConcatStrings(NAME_HP_Extrakt," (2 healing herbs, 1 meadow knotweed)");
 };
 
 
@@ -682,7 +682,7 @@ instance PC_ItPo_Health_03(C_Info)
 	condition = PC_ItPo_Health_03_Condition;
 	information = PC_ItPo_Health_03_Info;
 	permanent = TRUE;
-	description = ConcatStrings(NAME_HP_Elixier," (2 лечебных корня, 1 луговой горец)");
+	description = ConcatStrings(NAME_HP_Elixier," (2 healing roots, 1 meadow knotweed)");
 };
 
 
@@ -720,7 +720,7 @@ instance PC_ItPo_Health_04(C_Info)
 	condition = PC_ItPo_Health_04_Condition;
 	information = PC_ItPo_Health_04_Info;
 	permanent = TRUE;
-	description = ConcatStrings(NAME_HP_Full," (3 лечебные эссенции, 1 луговой горец)");
+	description = ConcatStrings(NAME_HP_Full," (3 essences of healing, 1 meadow knotweed)");
 };
 
 
@@ -843,7 +843,7 @@ instance PC_ItPo_Perm_Health(C_Info)
 	condition = PC_ItPo_Perm_Health_Condition;
 	information = PC_ItPo_Perm_Health_Info;
 	permanent = TRUE;
-	description = ConcatStrings(NAME_HPMax_Elixier," (1 лечебный корень, 1 царский щавель)");
+	description = ConcatStrings(NAME_HPMax_Elixier," (1 healing root, 1 king's sorrel)");
 };
 
 
@@ -882,7 +882,7 @@ instance PC_ItPo_Perm_Mana(C_Info)
 	condition = PC_ItPo_Perm_Mana_Condition;
 	information = PC_ItPo_Perm_Mana_Info;
 	permanent = TRUE;
-	description = ConcatStrings(NAME_ManaMax_Elixier," (1 огненный корень, 1 царский щавель)");
+	description = ConcatStrings(NAME_ManaMax_Elixier," (1 fire root, 1 king's sorrel)");
 };
 
 
@@ -921,7 +921,7 @@ instance PC_ItPo_Perm_MushroomMana(C_Info)
 	condition = PC_ItPo_Perm_MushroomMana_Condition;
 	information = PC_ItPo_Perm_MushroomMana_Info;
 	permanent = TRUE;
-	description = ConcatStrings(NAME_MushroomMana," (50 черных грибов, 1 луговая ягода)");
+	description = ConcatStrings(NAME_MushroomMana," (50 dark mushrooms, 1 meadow berry)");
 };
 
 
@@ -999,7 +999,7 @@ instance PC_ItPo_Dex(C_Info)
 	condition = PC_ItPo_Dex_Condition;
 	information = PC_ItPo_Dex_Info;
 	permanent = TRUE;
-	description = ConcatStrings(NAME_DEX_Elixier," (1 гоблинская ягода, 1 царский щавель)");
+	description = ConcatStrings(NAME_DEX_Elixier," (1 goblin berry, 1 king's sorrel)");
 };
 
 
@@ -1039,7 +1039,7 @@ instance PC_ItPo_Strg(C_Info)
 	condition = PC_ItPo_Strg_Condition;
 	information = PC_ItPo_Strg_Info;
 	permanent = TRUE;
-	description = ConcatStrings(NAME_STR_Elixier," (1 драконий корень, 1 царский щавель)");
+	description = ConcatStrings(NAME_STR_Elixier," (1 dragonroot, 1 king's sorrel)");
 };
 
 
@@ -1079,7 +1079,7 @@ instance PC_ItPo_Speed(C_Info)
 	condition = PC_ItPo_Speed_Condition;
 	information = PC_ItPo_Speed_Info;
 	permanent = TRUE;
-	description = ConcatStrings(NAME_Speed_Elixier," (1 снеппер-трава, 1 луговой горец)");
+	description = ConcatStrings(NAME_Speed_Elixier," (1 snapperweed, 1 meadow knotweed)");
 };
 
 
@@ -1117,7 +1117,7 @@ instance PC_ItPo_Addon_Geist(C_Info)
 	condition = PC_ItPo_Addon_Geist_Condition;
 	information = PC_ItPo_Addon_Geist_Info;
 	permanent = TRUE;
-	description = ConcatStrings(NAME_Geist," (2 жала кровавой мухи, 1 экстракт маны, 1 лечебная эссенция, 1 красный жгучий перец)");
+	description = ConcatStrings(NAME_Geist," (2 bloodfly stings, 1 mana extract, 1 healing essence and 1 red pepper)");
 };
 
 
@@ -1164,7 +1164,7 @@ instance PC_ItPo_MegaDrink(C_Info)
 	condition = PC_ItPo_MegaDrink_Condition;
 	information = PC_ItPo_MegaDrink_Info;
 	permanent = TRUE;
-	description = ConcatStrings(NAME_MegaDrink," (10 драконьих яиц, 1 черная жемчужина, 1 сера)");
+	description = ConcatStrings(NAME_MegaDrink," (10 dragon eggs, 1 black pearl, 1 sulfur)");
 };
 
 

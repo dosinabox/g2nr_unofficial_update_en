@@ -918,7 +918,7 @@ func void DIA_Addon_Vatras_CloseMeeting_Info()
 	Log_CreateTopic(TOPIC_Addon_Sklaven,LOG_MISSION);
 	Log_SetTopicStatus(TOPIC_Addon_Sklaven,LOG_RUNNING);
 	B_LogEntries(TOPIC_Addon_Sklaven,"I am to find out why Raven captured the citizens of Khorinis.");
-	B_LogNextEntry(TOPIC_Addon_KDW,"Ватрас дал мне письмо для Сатураса. Я должен присоединиться к магам Воды и пройти через портал в неизвестную часть Хориниса, чтобы найти бывшего рудного барона Ворона.");
+	B_LogNextEntry(TOPIC_Addon_KDW,"Vatras gave me a letter to take to Saturas. I am supposed to go through the portal with the other Water Mages and follow the trail of the former ore baron Raven.");
 	SC_KnowsPortal = TRUE;
 	RangerMeetingRunning = LOG_SUCCESS;
 	B_SchlussMitRangerMeeting();
