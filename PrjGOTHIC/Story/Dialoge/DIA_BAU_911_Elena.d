@@ -132,7 +132,7 @@ func void B_Elena_Trade()
 	if(Elena_Trade == FALSE)
 	{
 		Log_CreateTopic(TOPIC_SoldierTrader,LOG_NOTE);
-		B_LogEntry(TOPIC_SoldierTrader,"Елена продает товары на ферме Онара.");
+		B_LogEntry(TOPIC_SoldierTrader,"Elena sells goods on Onar's farm.");
 		Elena_Trade = TRUE;
 	};
 };

@@ -143,7 +143,7 @@ func void DIA_NONE_101_Mario_Abilities_Info()
 	AI_Output(other,self,"DIA_NONE_101_Mario_Abilities_15_00");	//What can you do?
 	AI_Output(self,other,"DIA_NONE_101_Mario_Abilities_07_01");	//I'm trained for boarding and close combat, plus I'm a passable shot with the ship's cannon.
 	AI_Output(self,other,"DIA_NONE_101_Mario_Abilities_07_02");	//I bet there's a thing or two that I can teach you on the trip.
-	B_LogEntry(TOPIC_Crew,"Марио, похоже, собаку съел в том, что касается морских боев. Возможно, он сможет научить меня кое-чему.");
+	B_LogEntry(TOPIC_Crew,"Mario seems to be a dab hand at naval warfare. He may be able to teach me a thing or two.");
 };
 
 

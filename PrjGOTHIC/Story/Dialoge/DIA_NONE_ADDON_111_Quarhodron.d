@@ -366,8 +366,8 @@ func void DIA_Addon_Quarhodron_GibMirKey_Info()
 	AI_Output(self,other,"DIA_Addon_Quarhodron_GibMirKey_11_11");	//(already half dead) My strength is failing. Farewell. We shall meet again in the realm of the dead.
 	Log_CreateTopic(TOPIC_Addon_Kammern,LOG_MISSION);
 	Log_SetTopicStatus(TOPIC_Addon_Kammern,LOG_RUNNING);
-	B_LogEntries(TOPIC_Addon_Kammern,"Куарходрон сказал, что я должен быть осторожнее в 'Залах Аданоса'. Я должен выяснить, что он имел в виду, если не хочу попасть в ловушку.");
-	B_LogNextEntry(TOPIC_Addon_Quarhodron,"Куарходрон дал мне каменную табличку, которая откроет мне вход в храм Аданоса.");
+	B_LogEntries(TOPIC_Addon_Kammern,"Quarhodron mentioned the 'Chambers of Adanos' and said that I should beware of them. I really have to find out what he meant if I don't want to run into a trap in the temple of Adanos.");
+	B_LogNextEntry(TOPIC_Addon_Quarhodron,"Quarhodron gave me a stone tablet that I can use to open the entrance to the temple of Adanos.");
 	Ghost_SCKnowsHow2GetInAdanosTempel = TRUE;
 	STORYPOINT_ADDON[SP_A4] = TRUE;
 	CurrentAddonStoryPoint = SP_A4;

@@ -84,7 +84,7 @@ func int B_TeachPlayerTalentRunes(var C_Npc slf,var C_Npc oth,var int spell)
 	{
 		Npc_SetTalentSkill(oth,NPC_TALENT_RUNES,1);
 		Log_CreateTopic(TOPIC_TalentRunes,LOG_NOTE);
-		Log_AddEntry(TOPIC_TalentRunes,"Чтобы создать руну, мне нужен свиток с заклинанием и определенные ингредиенты. При помощи этих ингредиентов и чистого рунного камня я могу создать руну на рунном столе.");
+		Log_AddEntry(TOPIC_TalentRunes,"To create a rune I need the scroll for the spell and certain ingredients for each rune. Using those ingredients and a blank runestone I can create the desired rune at a rune table.");
 	};
 	if(spell == SPL_Light)
 	{

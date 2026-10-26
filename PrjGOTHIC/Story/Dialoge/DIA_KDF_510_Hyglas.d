@@ -97,7 +97,7 @@ func void DIA_Hyglas_JOB_Info()
 		if(!Npc_KnowsInfo(other,DIA_Pyrokar_Lernen))
 		{
 			Log_CreateTopic(TOPIC_KlosterTeacher,LOG_NOTE);
-			B_LogEntry(TOPIC_KlosterTeacher,"Брат Хиглас может посвятить меня в тайны огня.");
+			B_LogEntry(TOPIC_KlosterTeacher,"Brother Hyglas can teach me the mysteries of the fire.");
 		};
 	};
 };

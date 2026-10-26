@@ -215,7 +215,7 @@ func void DIA_Addon_Thorus_Rein_Info()
 	MIS_Send_Buddler = LOG_RUNNING;
 	Log_CreateTopic(TOPIC_Addon_Buddler,LOG_MISSION);
 	Log_SetTopicStatus(TOPIC_Addon_Buddler,LOG_RUNNING);
-	B_LogEntry(TOPIC_Addon_Buddler,"Я занял место Эстебана, и теперь мне нужно послать в шахту трех шахтеров.");
+	B_LogEntry(TOPIC_Addon_Buddler,"Since I have taken over Esteban's job, I'm supposed to send three diggers to the mine.");
 };
 
 
@@ -425,11 +425,11 @@ func void DIA_Addon_Thorus_Answer_Info()
 	B_LogEntry(TOPIC_Addon_Sklaven,"Since the 'slave guard' is finished, Patrick can now leave with his boys.");
 	if(!Npc_IsDead(PrisonGuard))
 	{
-		Log_AddEntry(TOPIC_Addon_Sklaven,"Нужно снова поговорить с охранником рабов. После этого Патрик и его люди смогут уйти.");
+		Log_AddEntry(TOPIC_Addon_Sklaven,"Now I'll talk to the 'slave guard' again, then Patrick and his boys can take off.");
 	}
 	else
 	{
-		Log_AddEntry(TOPIC_Addon_Sklaven,"С охранником покончено. Теперь Патрик с людьми может отправляться.");
+		Log_AddEntry(TOPIC_Addon_Sklaven,"Since the 'slave guard' is finished, Patrick can now leave with his boys.");
 	};
 };
 

@@ -314,7 +314,7 @@ func void B_Addon_Finn_TellAll()
 	AI_Output(self,other,"DIA_Addon_Finn_TellAll_07_03");	//Usually, he's ALWAYS there. VERY suspicious if you ask me.
 	if(Finn_TellAll == FALSE)
 	{
-		B_LogEntry(TOPIC_Addon_Esteban,"‘инн сказал, что ’уно не присутствовал при атаке.");
+		B_LogEntry(TOPIC_Addon_Esteban,"Finn says that Huno was not present during the attack.");
 		Finn_TellAll = TRUE;
 	};
 };

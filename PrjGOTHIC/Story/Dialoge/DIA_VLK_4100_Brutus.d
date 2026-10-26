@@ -160,7 +160,7 @@ func void DIA_Brutus_Kasse_Info()
 	AI_Output(self,other,"DIA_Brutus_Kasse_06_09");	//If you bring me back the gold, you can keep the jewels, and I'll train you.
 	Log_CreateTopic(TOPIC_BrutusKasse,LOG_MISSION);
 	Log_SetTopicStatus(TOPIC_BrutusKasse,LOG_RUNNING);
-	B_LogEntry(TOPIC_BrutusKasse,"Партнер Брутуса Ден скрылся с 200 золотыми монетами и кое-какими драгоценностями. Если я верну ему 200 золотых монет, он поможет мне стать сильнее.");
+	B_LogEntry(TOPIC_BrutusKasse,"Brutus' partner Den made off with 200 in gold and some jewelry. If I bring him 200 pieces of gold, he'll help me become stronger.");
 };
 
 

@@ -603,7 +603,7 @@ func void DIA_Matteo_WoAlsLehrling_Info()
 	Log_CreateTopic(TOPIC_Lehrling,LOG_MISSION);
 	Log_SetTopicStatus(TOPIC_Lehrling,LOG_RUNNING);
 	B_LogEntry(TOPIC_Lehrling,"I can only get the masters' approval if I can prove myself to them.");
-	Log_AddEntry(TOPIC_Lehrling,"Прежде чем я стану учеником, я должен получить одобрение других мастеров.");
+	Log_AddEntry(TOPIC_Lehrling,"Before I can become an apprentice, I have to get the approval of the other masters.");
 };
 
 

@@ -1441,14 +1441,14 @@ func void DIA_Bennet_DRACHENEIER_ok()
 		if(!Npc_IsDead(Brahim))
 		{
 			AI_Output(self,other,"DIA_Bennet_DRACHENEIER_ok_06_08");	//But first you need to get a map of the caves from a cartographer in town. It would be a pity if you couldn't find them all.
-			Log_AddEntry(TOPIC_DRACHENEIER,"я должен купить карту пещер у картографа в городе, чтобы быть уверенным, что € не пропущу часть €иц.");
+			Log_AddEntry(TOPIC_DRACHENEIER,"I should get a map of the caves from a cartographer in the city, just to make sure I don't miss any eggs.");
 		}
 		else
 		{
 			AI_Output(self,other,"DIA_Bennet_DRACHENEIER_ok_06_07");	//Here. Take this map. It'll help you find the caves.
 			CreateInvItems(self,ItWr_Map_Caves_MIS,1);
 			B_GiveInvItems(self,other,ItWr_Map_Caves_MIS,1);
-			Log_AddEntry(TOPIC_DRACHENEIER,"ќн дал мне карту пещер, возможно, она поможет мне.");
+			Log_AddEntry(TOPIC_DRACHENEIER,"He's given me a cave map to help me.");
 		};
 	};
 	Info_ClearChoices(DIA_Bennet_DRACHENEIER);
@@ -1563,7 +1563,7 @@ func void DIA_Bennet_KnowWhereEnemy_Info()
 	AI_Output(self,other,"DIA_Bennet_KnowWhereEnemy_06_03");	//Better than Onar's farm. Boy, even hell can't be THAT bad. Count me in.
 	if(SCToldBennetHeKnowWhereEnemy == FALSE)
 	{
-		B_LogEntry(TOPIC_Crew,"Ѕеннет готов отправл€тьс€ немедленно.  узнец он непревзойденный. я уверен, что смогу многому научитьс€ у него.");
+		B_LogEntry(TOPIC_Crew,"Bennet could leave at once. His skill as a smith is unrivalled. I'm sure I could learn a few things from him.");
 		SCToldBennetHeKnowWhereEnemy = TRUE;
 	};
 	if(Crewmember_Count >= Max_Crew)

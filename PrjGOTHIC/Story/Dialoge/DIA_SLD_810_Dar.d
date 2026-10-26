@@ -185,7 +185,7 @@ func void DIA_Dar_WoPaket_Info()
 		AI_Output(other,self,"DIA_Dar_WoPaket_15_03");	//Could it be that you need another thrashing?
 		AI_Output(self,other,"DIA_Dar_WoPaket_03_04");	//Honest, man, I was totally stoned. I don't have the slightest idea what the guy looked like.
 		AI_Output(self,other,"DIA_Dar_WoPaket_03_05");	//It was at the harbor near the boat-builders'. That's all I can remember.
-		B_LogEntry(TOPIC_CipherPaket,"Дар признал, что украл тюк с травой. Он продал ее в портовом квартале Хориниса, около кораблестроителей.");
+		B_LogEntry(TOPIC_CipherPaket,"Dar's admitted he stole the package of weed. He sold it in the harbor district of Khorinis, near the boat-builder's.");
 		Dar_Dieb = TRUE;
 	}
 	else

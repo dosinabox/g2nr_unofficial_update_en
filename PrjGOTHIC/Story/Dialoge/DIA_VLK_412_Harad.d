@@ -469,7 +469,7 @@ func void DIA_Harad_LEHRLING_OK()
 	Log_CreateTopic(TOPIC_Bonus,LOG_NOTE);
 	if((other.guild == GIL_NONE) || (other.guild == GIL_NOV))
 	{
-		B_LogEntries(TOPIC_Bonus,"Гарад принял меня в ученики. Теперь я смогу попасть в верхний квартал.");
+		B_LogEntries(TOPIC_Bonus,"Harad has accepted me as his apprentice. I now have access to the upper quarter.");
 	}
 	else
 	{
@@ -479,7 +479,7 @@ func void DIA_Harad_LEHRLING_OK()
 	if(other.attribute[ATR_STRENGTH] < (T_MED - 30))
 	{
 		AI_Output(self,other,"DIA_Harad_LEHRLING_OK_12_04");	//Besides that, it's time you got a bit stronger. You're wasting away before my very eyes!
-		B_LogNextEntry(TOPIC_CityTeacher,"Гарад может обучить меня кузнечному делу. Также он может помочь мне стать сильнее.");
+		B_LogNextEntry(TOPIC_CityTeacher,"Harad can teach me the art of smithery. He can also help me become stronger.");
 	}
 	else
 	{
@@ -675,7 +675,7 @@ func void DIA_Harad_Aufgaben_Info()
 	AI_Output(self,other,"DIA_Harad_Aufgaben_12_05");	//Furthermore, I'll teach you everything you need to know to make a plain sword.
 	AI_Output(self,other,"DIA_Harad_Aufgaben_12_06");	//Making magic blades is only something for experienced smiths - and you're a long way from that ...
 	AI_Output(self,other,"DIA_Harad_Aufgaben_12_07");	//If you need a place to sleep, you can bunk down somewhere in my house. Everything clear so far?
-	B_LogEntry(TOPIC_Bonus,"Гарад будет покупать оружие, выкованное мной, по хорошей цене.");
+	B_LogEntry(TOPIC_Bonus,"Harad will buy the weapons I forge for a good price.");
 };
 
 

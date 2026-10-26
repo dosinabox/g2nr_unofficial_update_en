@@ -1256,12 +1256,12 @@ func void DIA_Lord_Hagen_ANTIPALADINE_Info()
 			AI_Output(self,other,"DIA_Lord_Hagen_ANTIPALADINE_04_12");	//If they lose their leaders, their morale will sink as well.
 			AI_Output(self,other,"DIA_Lord_Hagen_ANTIPALADINE_04_13");	//You have a new assignment, knight. Go and kill the orc leaders you can find here in the area.
 			AI_Output(self,other,"DIA_Lord_Hagen_ANTIPALADINE_04_14");	//Bring me their rings. That will be a tough blow to the orcs.
-			Log_AddEntry(TOPIC_OrcElite,"Я смог принести Хагену кольцо предводителя орков в качестве доказательства. Он хочет, чтобы я принес ему все кольца предводителей, которые я найду.");
+			Log_AddEntry(TOPIC_OrcElite,"I was able to bring Hagen a ring of the orcish warlord as proof. He wants me to bring all the ones to him I can find.");
 			if(!Npc_IsDead(Ingmar) && (MIS_KillOrkOberst == FALSE))
 			{
 				AI_Output(self,other,"DIA_Lord_Hagen_ANTIPALADINE_04_15");	//Ask Ingmar about this. He can give you a few tactical hints for fighting the orc leaders.
 				AI_Output(self,other,"DIA_Lord_Hagen_ANTIPALADINE_04_16");	//The orcs' elite warriors are his specialty. He has often had to deal with them.
-				Log_AddEntry(TOPIC_OrcElite,"Ингмар очень много знает об элитных воинах орков.");
+				Log_AddEntry(TOPIC_OrcElite,"The orcish elite warriors are Ingmar's specialty.");
 			};
 		}
 		else
@@ -1280,7 +1280,7 @@ func void DIA_Lord_Hagen_ANTIPALADINE_Info()
 		AI_Output(self,other,"DIA_Lord_Hagen_ANTIPALADINE_04_18");	//I need more tangible evidence if I am to respond to this.
 		if(Hagen_KnowsOrcElite == FALSE)
 		{
-			Log_AddEntry(TOPIC_OrcElite,"Хаген отказывается верить мне. Он требует доказательств того, что элитные воины орков нападают на цивилизованные земли. Ну, меня бы удивило, если бы он повел себя по-другому.");
+			Log_AddEntry(TOPIC_OrcElite,"Hagen is unwilling to believe me. He demands evidence that the elite warriors are attacking the civilized lands. Well, it would have surprised me if he hadn't.");
 		};
 	};
 	Hagen_KnowsOrcElite = TRUE;

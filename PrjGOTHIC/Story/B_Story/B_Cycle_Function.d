@@ -25,12 +25,12 @@ func void B_Cycle_Function()
 				{
 					if(Pedro_Traitor == TRUE)
 					{
-						B_LogEntries_Instant(TOPIC_INNOSEYE,"Эти жуткие ребята действуют мне на нервы. Они испортили Глаз Инноса. И теперь я не знаю, как мне починить его.");
-						B_LogNextEntry_Instant(TOPIC_TraitorPedro,"Я нашел Глаз Инноса. Но что-то нигде не видно Педро. Эти черные маги в сговоре с ним.");
+						B_LogEntries_Instant(TOPIC_INNOSEYE,"Those sinister guys are getting on my nerves. They destroyed the Eye of Innos. I've no idea how I'm supposed to fix it.");
+						B_LogNextEntry_Instant(TOPIC_TraitorPedro,"I found the Eye of Innos. But there hasn't been a trace of Pedro anywhere so far. Those black magicians are in cahoots with him.");
 					}
 					else
 					{
-						B_LogEntry_Instant(TOPIC_INNOSEYE,"Эти жуткие ребята действуют мне на нервы. Они испортили Глаз Инноса. И теперь я не знаю, как мне починить его.");
+						B_LogEntry_Instant(TOPIC_INNOSEYE,"Those sinister guys are getting on my nerves. They destroyed the Eye of Innos. I've no idea how I'm supposed to fix it.");
 					};
 					B_GivePlayerXP(XP_SCKnowsInnosEyeIsBroken);
 					MIS_SCKnowsInnosEyeIsBroken = TRUE;

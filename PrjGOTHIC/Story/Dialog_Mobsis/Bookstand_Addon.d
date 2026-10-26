@@ -19,7 +19,7 @@ func void Use_Bookstand_Addon_BL_S1()
 		Doc_PrintLine(nDocID,0,"");
 		Doc_PrintLines(nDocID,0,"All guards: 9 gold nuggets received");
 		Doc_SetMargins(nDocID,-1,30,20,275,20,1);
-		Doc_PrintLine(nDocID,1,"Лагерь:");
+		Doc_PrintLine(nDocID,1,"Camp:");
 		Doc_PrintLine(nDocID,1,"");
 		Doc_PrintLines(nDocID,1,"Raven's guards: 25 gold pieces");
 		Doc_PrintLine(nDocID,1,"");
@@ -60,10 +60,10 @@ func void Use_BookstandMaya()
 		Doc_SetMargins(nDocID,-1,30,20,275,20,1);
 		Doc_PrintLine(nDocID,1,"");
 		Doc_PrintLine(nDocID,1,"");
-		Doc_PrintLines(nDocID,1,"КАСТА ВОИНОВ уничтожена гневом Аданоса. Сердце принца-воина разбито.");
+		Doc_PrintLines(nDocID,1,"The WARRIOR CASTE has been destroyed by the wrath of Adanos. The heart of the old warrior prince is broken.");
 		Doc_PrintLine(nDocID,1,"");
 		Doc_PrintLine(nDocID,1,"");
-		Doc_PrintLines(nDocID,1,"Только оставшиеся ЖРЕЦЫ вселяют в нас надежду и постоянно проповедуют о возрождении нашего когда-то великого города.");
+		Doc_PrintLines(nDocID,1,"Only the remaining PRIESTS raise hopes and preach constantly of the rebirth of our once magnificent city.");
 		Doc_PrintLine(nDocID,1,"");
 		Doc_PrintLine(nDocID,1,"");
 		Doc_PrintLines(nDocID,1,"However, we SCHOLARS know the bitter truth. JHARKENDAR has fallen and will fade in the river of time.");
@@ -107,7 +107,7 @@ func void Use_BookstandMaya()
 		Doc_PrintLines(nDocID,0,"The Council of Five was to determine his successor. However, the warrior caste denied the council a choice.");
 		Doc_SetMargins(nDocID,-1,30,20,275,20,1);
 		Doc_PrintLine(nDocID,1,"");
-		Doc_PrintLines(nDocID,1,"Воины больше не прислушивались к Совету Пяти, и их новым лидером был выбран его сын РАДЕМЕС.");
+		Doc_PrintLines(nDocID,1,"The warriors would no longer submit to the Council of Five and selected his son RHADEMES as their new leader.");
 		Doc_PrintLine(nDocID,1,"");
 		Doc_PrintLines(nDocID,1,"Out of pride and confidence in his own flesh and blood, QUARHODRON decided to give in to them.");
 		Doc_PrintLine(nDocID,1,"");
@@ -118,12 +118,12 @@ func void Use_BookstandMaya()
 		Doc_PrintLine(nDocID,0,"");
 		Doc_PrintLines(nDocID,0,"RHADEMES was weak. The will of the sword overcame him and made him its tool.");
 		Doc_PrintLine(nDocID,0,"");
-		Doc_PrintLines(nDocID,0,"Даже целители не смогли облегчить боль и страдания, которые он принес своему народу, ослепленный мечом.");
+		Doc_PrintLines(nDocID,0,"Not even the healers could alleviate the suffering and the atrocities he brought upon our people in his blindness.");
 		Doc_PrintLine(nDocID,0,"");
 		Doc_PrintLine(nDocID,0,"");
 		Doc_PrintLines(nDocID,0,"The sword quickly recognized that the people were too weak to thwart its plans.");
 		Doc_PrintLine(nDocID,0,"");
-		Doc_PrintLines(nDocID,0,"Только сила наших предков еще могла противостоять ему.");
+		Doc_PrintLines(nDocID,0,"Only the power of our ancestors could still withstand it.");
 		Doc_PrintLine(nDocID,0,"");
 		Doc_SetMargins(nDocID,-1,30,20,275,20,1);
 		Doc_PrintLine(nDocID,1,"");

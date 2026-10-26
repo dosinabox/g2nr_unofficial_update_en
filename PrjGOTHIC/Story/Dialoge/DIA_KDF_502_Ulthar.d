@@ -278,9 +278,9 @@ func void DIA_Ulthar_SCHREINEVERGIFTET_Info()
 	Log_SetTopicStatus(TOPIC_Ulthar_HeileSchreine_PAL,LOG_RUNNING);
 	if(!Npc_HasItems(other,ItWr_Map_Shrine_MIS) && !Npc_IsDead(Gorax) && (Gorax_Trade == FALSE))
 	{
-		B_LogEntries(TOPIC_Ulthar_HeileSchreine_PAL,"Ультар дал мне задание очистить при помощи святой воды все алтари, оскверненные врагом.");
+		B_LogEntries(TOPIC_Ulthar_HeileSchreine_PAL,"Ulthar has given me the task to purify all the shrines the enemy has desecrated with his holy water.");
 		Log_CreateTopic(TOPIC_KlosterTrader,LOG_NOTE);
-		B_LogNextEntry(TOPIC_KlosterTrader,"Мастер Горакс в монастыре может предоставить мне все, что мне нужно.");
+		B_LogNextEntry(TOPIC_KlosterTrader,"Master Gorax can supply me with everything I need at the monastery.");
 		Gorax_Trade = TRUE;
 	}
 	else

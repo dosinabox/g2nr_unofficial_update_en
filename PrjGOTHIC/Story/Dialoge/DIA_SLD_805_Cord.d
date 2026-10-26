@@ -480,8 +480,8 @@ func void B_Cord_IDoItForYou_Dexter()
 	AI_Output(self,other,"Dia_Addon_Cord_IDoItForYou_Dexter_14_04");	//But you can handle that.
 	Log_CreateTopic(TOPIC_Addon_MissingPeople,LOG_MISSION);
 	Log_SetTopicStatus(TOPIC_Addon_MissingPeople,LOG_RUNNING);
-	B_LogEntries(TOPIC_Addon_MissingPeople,"Наемник Корд ищет своего приятеля Патрика.");
-	B_LogNextEntry(TOPIC_Addon_RangerHelpSLD,"Главаря бандитов зовут Декстер.");
+	B_LogEntries(TOPIC_Addon_MissingPeople,"Cord the mercenary is looking for his buddy Patrick.");
+	B_LogNextEntry(TOPIC_Addon_RangerHelpSLD,"The leader of the bandits is named Dexter.");
 	MIS_Addon_Cord_Look4Patrick = LOG_RUNNING;
 	Ranger_SCKnowsDexter = TRUE;
 	Info_ClearChoices(DIA_Addon_Cord_RangerHelp2GetSLD);

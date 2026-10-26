@@ -177,7 +177,7 @@ func void DIA_Biff_WASHIERIMTAL_Info()
 	AI_Output(self,other,"DIA_Biff_WASHIERIMTAL_07_02");	//Enough to spend the rest of my life frequenting every tavern and cathouse in the country.
 	if(MIS_SCKnowsWayToIrdorath == TRUE)
 	{
-		B_LogEntry(TOPIC_Crew,"Охотник на драконов Бифф - типичный наемник. Если я заплачу ему, он будет сражаться вместе со мной.");
+		B_LogEntry(TOPIC_Crew,"The Dragon Hunter Biff is a typical mercenary. If I pay him, he'll fight for me.");
 	}
 	else
 	{
@@ -890,7 +890,7 @@ func void DIA_Biff_KnowWhereEnemy_Yes()
 	AI_Output(self,other,"DIA_Biff_KnowWhereEnemy_Yes_07_03");	//If that's the case, I'm in. Where are we going?
 	AI_Output(other,self,"DIA_Biff_KnowWhereEnemy_Yes_15_04");	//But first we need to get you out of the Valley of Mines.
 	AI_Output(self,other,"DIA_Biff_KnowWhereEnemy_Yes_07_05");	//No problem. I'm on my way. Meet me at the pass.
-	B_LogEntry(TOPIC_Crew,"Перспектива разбогатеть убедила Биффа присоединиться ко мне. Пока он получает достаточно золота, я могу рассчитывать на него.");
+	B_LogEntry(TOPIC_Crew,"The prospect of rich pickings has persuaded Biff to accompany me. As long as he gets enough gold, I can count on him.");
 	Biff_FollowsThroughPass = LOG_RUNNING;
 	B_JoinShip(self);
 };

@@ -867,8 +867,8 @@ func void DIA_Addon_Lares_YourMission_Info()
 			AI_Output(self,other,"DIA_Addon_Lares_YourMission_09_12");	//Tell him to see to it that somebody else takes over here at the harbor.
 			Log_CreateTopic(TOPIC_Addon_BringRangerToLares,LOG_MISSION);
 			Log_SetTopicStatus(TOPIC_Addon_BringRangerToLares,LOG_RUNNING);
-			B_LogEntries(TOPIC_Addon_BringRangerToLares,"Ларес хочет покинуть гавань. Я должен пройтись по рынку, надев аквамариновое кольцо, и попробовать найти кого-то, кто займет место Лареса.");
-			B_LogNextEntry(TOPIC_Addon_RingOfWater,"Ларес дал мне аквамариновое кольцо - тайный знак Кольца Воды. Если я буду его носить, другие члены Кольца Воды смогут мне открыться.");
+			B_LogEntries(TOPIC_Addon_BringRangerToLares,"Lares cannot leave the harbor. I am to show myself in the marketplace wearing his aquamarine ring to try and find someone who can take over his job.");
+			B_LogNextEntry(TOPIC_Addon_RingOfWater,"Lares gave me his aquamarine ring - the secret sign of the 'Ring'. When I wear it, the other members of the 'Ring' will reveal themselves to me.");
 			MIS_Lares_BringRangerToMe = LOG_RUNNING;
 		}
 		else

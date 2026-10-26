@@ -320,11 +320,11 @@ func void DIA_Garond_NeedProof_Info()
 		Jergan.aivar[AIV_IgnoresFakeGuild] = FALSE;
 		Jergan.aivar[AIV_IgnoresArmor] = FALSE;
 	};
-	B_LogEntries(TOPIC_MISOLDWORLD,"Прежде чем командующий Гаронд отправит меня назад, он хочет, чтобы я разыскал три группы старателей и сообщил ему, сколько руды удалось им добыть.");
+	B_LogEntries(TOPIC_MISOLDWORLD,"Before Commander Garond sends me back, he wants me to seek out the three scraper troops and tell him how much ore they have stacked away.");
 	Log_CreateTopic(TOPIC_ScoutMine,LOG_MISSION);
 	Log_SetTopicStatus(TOPIC_ScoutMine,LOG_RUNNING);
-	B_LogNextEntry(TOPIC_ScoutMine,"Командующий Гаронд дал мне поручение. Он отправил три группы старателей добывать магическую руду. И до сих пор они не вернулись.");
-	Log_AddEntry(TOPIC_ScoutMine,"Я должен найти эти три группы старателей и выяснить, сколько руды удалось им добыть.");
+	B_LogNextEntry(TOPIC_ScoutMine,"Commander Garond has given me an assignment. He's sent three troops of scrapers out to look for magic ore. They haven't brought any back so far.");
+	Log_AddEntry(TOPIC_ScoutMine,"I've got to find the three scraper troops and find out how much ore they've got stacked away.");
 	if((Silvestro_Ore == TRUE) && (Log_Silvestro_Ore == FALSE))
 	{
 		Log_AddEntry(TOPIC_ScoutMine,"Диего переправил в безопасное место руду, добытую старателями Сильвестро.");
@@ -617,7 +617,7 @@ func void DIA_Garond_Success_Info()
 	CreateInvItems(self,ItWr_PaladinLetter_MIS,1);
 	B_GiveInvItems(self,other,ItWr_PaladinLetter_MIS,1);
 	KnowsPaladins_Ore = TRUE;
-	B_LogEntry(TOPIC_MISOLDWORLD,"Командующий Гаронд дал мне письмо. Его должно быть достаточно для подтверждения моих слов. Я могу отнести его лорду Хагену.");
+	B_LogEntry(TOPIC_MISOLDWORLD,"Commander Garond has given me a letter. That should be evidence enough. I can take it back to Lord Hagen.");
 	MIS_ScoutMine = LOG_SUCCESS;
 	B_GivePlayerXP(XP_ScoutMine);
 	MIS_ReadyForChapter3 = TRUE;

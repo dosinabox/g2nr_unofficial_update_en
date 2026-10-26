@@ -71,7 +71,7 @@ func void DIA_Babo_Anliegen_Info()
 		MIS_Babo_Training = LOG_RUNNING;
 		Log_CreateTopic(TOPIC_BaboTrain,LOG_MISSION);
 		Log_SetTopicStatus(TOPIC_BaboTrain,LOG_RUNNING);
-		B_LogEntry(TOPIC_BaboTrain,"Если я смогу убедить паладина Сержио немного потренироваться с Бабо, он научит меня искусству обращения с двуручным оружием.");
+		B_LogEntry(TOPIC_BaboTrain,"If I can persuade the paladin Sergio to practice a bit of fighting with Babo, he'll train me to fight with two-handed weapons.");
 	}
 	else
 	{
@@ -88,7 +88,7 @@ func void B_BaboIsTeacher()
 	{
 		AI_Output(self,other,"DIA_Babo_Sergio_03_02");	//If you want, I'll also show you the secrets of combat.
 		Log_CreateTopic(TOPIC_KlosterTeacher,LOG_NOTE);
-		B_LogEntry(TOPIC_KlosterTeacher,"Бабо может обучить меня искусству обращения с двуручным оружием.");
+		B_LogEntry(TOPIC_KlosterTeacher,"Babo can train me in two-handed combat.");
 		Babo_TeachPlayer = TRUE;
 	};
 };
@@ -437,7 +437,7 @@ func void DIA_Babo_Windfaust_Info()
 	{
 		AI_Output(other,self,"DIA_Babo_Windfaust_15_02");	//Here's the spell scroll you wanted.
 		AI_Output(self,other,"DIA_Babo_Windfaust_03_03");	//That's good. Then I'll help you clean the chambers.
-		B_LogEntry(TOPIC_ParlanFegen,"Бабо поможет мне подмести кельи послушников.");
+		B_LogEntry(TOPIC_ParlanFegen,"Babo will help me sweep the novices' chambers now.");
 		NOV_Helfer += 1;
 		DIA_Babo_Windfaust_permanent = TRUE;
 		B_GivePlayerXP(XP_Feger);
@@ -697,7 +697,7 @@ func void DIA_Babo_Kap3_Unhappy_Yes()
 	MIS_BabosDocs = LOG_RUNNING;
 	Log_CreateTopic(TOPIC_BabosDocs,LOG_MISSION);
 	Log_SetTopicStatus(TOPIC_BabosDocs,LOG_RUNNING);
-	B_LogEntry(TOPIC_BabosDocs,"Игарац шантажирует послушника Бабо какими-то документами.");
+	B_LogEntry(TOPIC_BabosDocs,"Igaraz is blackmailing the novice Babo about some documents.");
 	Info_ClearChoices(DIA_Babo_Kap3_Unhappy);
 };
 

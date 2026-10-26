@@ -49,11 +49,11 @@ func void DIA_Addon_Franco_HI_Info()
 	AI_Output(self,other,"DIA_Addon_Franco_HI_08_03");	//So, if you do a good job out here, I'll take you into the camp.
 	Log_CreateTopic(TOPIC_Addon_Franco,LOG_MISSION);
 	Log_SetTopicStatus(TOPIC_Addon_Franco,LOG_RUNNING);
-	B_LogEntry(TOPIC_Addon_Franco,"Если я выполню задания Франко, он впустит меня в лагерь.");
+	B_LogEntry(TOPIC_Addon_Franco,"If I do a good job for Franco, he will get me into the camp.");
 	if(Ramon_News == FALSE)
 	{
 		AI_Output(self,other,"DIA_Addon_Franco_HI_08_04");	//Ramon, the gatekeeper, will tell you if they need new people in the camp. Talk to him.
-		Log_AddEntry(TOPIC_Addon_Franco,"Я должен спросить Рамона, нужны ли в лагере еще люди.");
+		Log_AddEntry(TOPIC_Addon_Franco,"I'm supposed to ask Ramon the gatekeeper if they need new people in the camp.");
 	};
 };
 
@@ -85,7 +85,7 @@ func void DIA_Addon_Franco_Hai_Info()
 	AI_Output(other,self,"DIA_Addon_Franco_Hai_15_04");	//I've done a lot, only YOU don't know about it.
 	AI_Output(self,other,"DIA_Addon_Franco_Hai_08_05");	//Okay, you want a chance? You'll get your chance. Move your butt to Logan. The swampsharks are breathing down his neck.
 	AI_Output(self,other,"DIA_Addon_Franco_Hai_08_06");	//Help him finish off the beasts and you're as good as in the camp.
-	B_LogEntry(TOPIC_Addon_Franco,"Франко хочет, чтобы я помог Логану.");
+	B_LogEntry(TOPIC_Addon_Franco,"Franco wants me to help Logan before he sends me to the camp.");
 };
 
 
@@ -185,7 +185,7 @@ func void DIA_Addon_Franco_HaiSuccess_Info()
 	};
 	AI_Output(self,other,"DIA_Addon_Franco_HaiSuccess_08_02");	//Okay, so you fought the swampsharks - you're useful - at least more so than most of the guys here.
 	B_GivePlayerXP(XP_Addon_HlpLogan);
-	B_LogEntry(TOPIC_Addon_Franco,"Одной помощи Логану оказалось недостаточно для того, чтобы попасть в лагерь.");
+	B_LogEntry(TOPIC_Addon_Franco,"Helping Logan wasn't enough for Franco to send me into the camp.");
 };
 
 
@@ -217,8 +217,8 @@ func void DIA_Addon_Franco_MIS2_Info()
 	MIS_HlpEdgor = LOG_RUNNING;
 	Log_CreateTopic(TOPIC_Addon_Stoneplate,LOG_MISSION);
 	Log_SetTopicStatus(TOPIC_Addon_Stoneplate,LOG_RUNNING);
-	B_LogEntries(TOPIC_Addon_Stoneplate,"Франко нужна каменная табличка, которую должен был принести ему Эдгор. Теперь это моя забота.");
-	B_LogNextEntry(TOPIC_Addon_Franco,"Франко хочет, чтобы я помог Эдгору.");
+	B_LogEntries(TOPIC_Addon_Stoneplate,"Franco wants a stone tablet that Edgor was supposed to bring him. Now I am supposed to take care of it.");
+	B_LogNextEntry(TOPIC_Addon_Franco,"Franco wants me to help Edgor before he sends me to the camp.");
 };
 
 
@@ -335,7 +335,7 @@ func void DIA_Addon_Franco_Tafel_Info()
 	AI_Output(self,other,"DIA_Addon_Franco_Tafel_08_01");	//Good, very good. Raven will be pleased with you.
 	MIS_HlpEdgor = LOG_SUCCESS;
 	B_GivePlayerXP(XP_Addon_HlpEdgor);
-	B_LogEntry(TOPIC_Addon_Franco,"Я принес Франко его каменную табличку.");
+	B_LogEntry(TOPIC_Addon_Franco,"I brought Franco the stone tablet that he wanted.");
 };
 
 
@@ -373,7 +373,7 @@ func void DIA_Addon_Franco_JemandAnderen_Info()
 	};
 	AI_Output(self,other,"DIA_Addon_Franco_JemandAnderen_08_03");	//And at the moment, there's no need for another man in the camp.
 	AI_Output(self,other,"DIA_Addon_Franco_JemandAnderen_08_04");	//Besides, I can really use you here, (grins) now that Logan isn't here any more.
-	B_LogEntry(TOPIC_Addon_Franco,"Франко не пускает меня в лагерь. Думаю, придется с ним разобраться...");
+	B_LogEntry(TOPIC_Addon_Franco,"Franco won't send me to the camp. I think I will have to take care of the Franco problem...");
 };
 
 

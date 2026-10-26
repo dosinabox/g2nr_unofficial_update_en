@@ -242,7 +242,7 @@ func void Player_Hotkey_Lame_Potion()
 			}
 			else
 			{
-				Print("Нет зелий маны!");
+				Print("No mana potions available!");
 			};
 		}
 		else
@@ -316,7 +316,7 @@ func void Player_Hotkey_Lame_Heal()
 			}
 			else
 			{
-				Print("Нет лечебных зелий!");
+				Print("No healing potions available!");
 			};
 		}
 		else

@@ -32,7 +32,7 @@ func void DIA_Addon_Scatty_Hi_Info()
 	AI_Output(self,other,"DIA_Addon_Scatty_Hi_01_02");	//Raven has no more use for the slaves, that's why they're mining gold now. On Bloodwyn's orders.
 	AI_Output(self,other,"DIA_Addon_Scatty_Hi_01_03");	//And the diggers are taking it easy. (mumbles) Diggers who take it easy aren't good for business.
 	Log_CreateTopic(TOPIC_Addon_BDT_Trader,LOG_NOTE);
-	B_LogEntry(TOPIC_Addon_BDT_Trader,"Скатти продает различные товары.");
+	B_LogEntry(TOPIC_Addon_BDT_Trader,"Scatty sells a variety of goods.");
 };
 
 
@@ -159,7 +159,7 @@ func void DIA_Addon_Scatty_Trinken_Info()
 		if(!Npc_KnowsInfo(other,DIA_Addon_Lucia_was))
 		{
 			Log_CreateTopic(TOPIC_Addon_BDT_Trader,LOG_NOTE);
-			B_LogEntry(TOPIC_Addon_BDT_Trader,"У Люсии я могу купить выпивку.");
+			B_LogEntry(TOPIC_Addon_BDT_Trader,"I can get booze from Lucia.");
 		};
 	};
 };

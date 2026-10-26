@@ -772,7 +772,7 @@ func void DIA_Lobart_BUGDEAD_Info()
 	MIS_LobartKillBugs = LOG_SUCCESS;
 	MIS_AndreHelpLobart = LOG_SUCCESS;
 	B_CheckLog();
-	Log_AddEntry(TOPIC_Feldraeuber,"Поля Лобарта очищены от полевых хищников. Я уничтожил их всех.");
+	Log_AddEntry(TOPIC_Feldraeuber,"Lobart's rid of the field raiders. I've removed them all.");
 };
 
 

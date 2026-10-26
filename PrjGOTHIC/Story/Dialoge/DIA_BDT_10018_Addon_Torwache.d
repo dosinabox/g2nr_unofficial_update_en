@@ -70,7 +70,7 @@ func void DIA_Addon_BDT_10018_Torwache_FirstWarn_Info()
 		MIS_BloodwynRaus = LOG_RUNNING;
 		Log_CreateTopic(TOPIC_Addon_Tempel,LOG_MISSION);
 		Log_SetTopicStatus(TOPIC_Addon_Tempel,LOG_RUNNING);
-		B_LogEntry(TOPIC_Addon_Tempel,"Охранник у ворот не пропустит меня в храм. Я должен найти способ попасть внутрь.");
+		B_LogEntry(TOPIC_Addon_Tempel,"The gatekeeper in front of the temple won't let me in. I'll have to find a way to get inside.");
 	}
 	else
 	{
@@ -182,7 +182,7 @@ func void DIA_Addon_10018_Torwache_Hi_Info()
 {
 	AI_Output(other,self,"DIA_Addon_BDT_10018_Torwache_Hi_15_00");	//It is damned important that I get to him.
 	AI_Output(self,other,"DIA_Addon_BDT_10018_Torwache_Hi_04_01");	//No. It isn't. Only Bloodwyn has permission to stay in there.
-	B_LogEntry(TOPIC_Addon_Tempel,"В храм позволено заходить только Бладвину. Возможно, я смогу попасть туда через него.");
+	B_LogEntry(TOPIC_Addon_Tempel,"Only Bloodwyn is allowed to stay in the temple. Maybe I can get into the temple through him.");
 };
 
 
@@ -269,7 +269,7 @@ func void DIA_Addon_10018_Torwache_Drin_Info()
 	AI_Output(self,other,"DIA_Addon_BDT_10018_Torwache_Drin_04_01");	//Ha! Do you seriously believe I'd do that?
 	AI_Output(self,other,"DIA_Addon_BDT_10018_Torwache_Drin_04_02");	//Maybe you're an important man in the camp now. But your power ends RIGHT HERE. Got it?
 	AI_Output(self,other,"DIA_Addon_BDT_10018_Torwache_Drin_04_03");	//So go to the mine and dig for gold or do something else - but don't stand in the way here!
-	B_LogEntry(TOPIC_Addon_Tempel,"Бладвин находится в храме. Но это мне ничего не дает. Возможно, мне стоит наведаться в шахту.");
+	B_LogEntry(TOPIC_Addon_Tempel,"Bloodwyn is in the temple. But I'm not getting anywhere here. Maybe I should have a look around in the mine.");
 };
 
 

@@ -161,7 +161,7 @@ func void DIA_Addon_Logan_HI_Info()
 	AI_Output(self,other,"DIA_Addon_Logan_HI_10_04");	//The swampsharks are coming a little too close for me - high time to finish off a few of them.
 	Log_CreateTopic(TOPIC_Addon_Logan,LOG_MISSION);
 	Log_SetTopicStatus(TOPIC_Addon_Logan,LOG_RUNNING);
-	B_LogEntry(TOPIC_Addon_Logan,"Логан хочет, чтобы я отправился с ним на охоту на болотных акул.");
+	B_LogEntry(TOPIC_Addon_Logan,"Logan wants me to hunt swamp sharks with him.");
 };
 
 
@@ -296,7 +296,7 @@ func void DIA_Addon_Logan_tot_Info()
 	self.aivar[AIV_PARTYMEMBER] = FALSE;
 	MIS_HlpLogan = LOG_SUCCESS;
 	B_CheckLog();
-	B_LogEntry(TOPIC_Addon_Franco,"Я помог Логану. Посмотрим, что скажет на это Франко.");
+	B_LogEntry(TOPIC_Addon_Franco,"I have helped Logan. We'll see what Franco says about that.");
 	AI_StopProcessInfos(self);
 	Npc_ExchangeRoutine(self,"START");
 };

@@ -71,13 +71,13 @@ func void DIA_Neoras_Arbeit_Info()
 	MIS_NeorasRezept = LOG_RUNNING;
 	Log_CreateTopic(TOPIC_NeorasPflanzen,LOG_MISSION);
 	Log_SetTopicStatus(TOPIC_NeorasPflanzen,LOG_RUNNING);
-	B_LogEntries(TOPIC_NeorasPflanzen,"Я должен принести семь кустов огненной крапивы мастеру Неорасу, алхимику.");
+	B_LogEntries(TOPIC_NeorasPflanzen,"I'm to take seven fire nettles to Master Neoras, the alchemist.");
 	Log_CreateTopic(TOPIC_NeorasRezept,LOG_MISSION);
 	Log_SetTopicStatus(TOPIC_NeorasRezept,LOG_RUNNING);
-	B_LogNextEntry(TOPIC_NeorasRezept,"Мастеру Неорасу не хватает рецепта для приготовления зелий маны.");
+	B_LogNextEntry(TOPIC_NeorasRezept,"Master Neoras is missing a recipe for brewing mana potions.");
 	if(MIS_Opolos_Rezept == LOG_RUNNING)
 	{
-		Log_AddEntry(TOPIC_NeorasRezept,"Это, должно быть, рецепт, на который так хочет взглянуть Ополос.");
+		Log_AddEntry(TOPIC_NeorasRezept,"That must be the recipe Opolos wants to take a look at.");
 	};
 };
 
@@ -310,7 +310,7 @@ func void DIA_Neoras_BrewPotion_Info()
 		if(Gorax_Trade == FALSE)
 		{
 			Log_CreateTopic(TOPIC_KlosterTrader,LOG_NOTE);
-			B_LogEntry(TOPIC_KlosterTrader,"Мастер Горакс в монастыре может предоставить мне все, что мне нужно.");
+			B_LogEntry(TOPIC_KlosterTrader,"Master Gorax can supply me with everything I need at the monastery.");
 			Gorax_Trade = TRUE;
 		};
 	}

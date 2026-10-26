@@ -176,7 +176,7 @@ func void DIA_Gorax_Aufgabe_Info()
 	MIS_GoraxEssen = LOG_RUNNING;
 	Log_CreateTopic(TOPIC_GoraxEssen,LOG_MISSION);
 	Log_SetTopicStatus(TOPIC_GoraxEssen,LOG_RUNNING);
-	B_LogEntry(TOPIC_GoraxEssen,"Мастер Горакс хочет, чтобы я разделил баранью колбасу из кладовой поровну среди послушников. Кроме меня, в монастыре есть еще тринадцать послушников.");
+	B_LogEntry(TOPIC_GoraxEssen,"Master Gorax wants me to share the mutton sausages from the larder out equally among the novices. Apart from me, there are thirteen more novices in the monastery.");
 };
 
 
@@ -259,7 +259,7 @@ func void DIA_Gorax_Aufgabe2_Info()
 	MIS_GoraxWein = LOG_RUNNING;
 	Log_CreateTopic(TOPIC_GoraxWein,LOG_MISSION);
 	Log_SetTopicStatus(TOPIC_GoraxWein,LOG_RUNNING);
-	B_LogEntry(TOPIC_GoraxWein,"Мастер Горакс хочет, чтобы я доставил Орлану, хозяину трактира, двенадцать бутылок вина. Они стоят 240 золотых монет.");
+	B_LogEntry(TOPIC_GoraxWein,"Master Gorax wants me to take Orlan, the landlord of the inn, twelve bottles of wine. The price is 240 pieces of gold.");
 };
 
 
@@ -385,7 +385,7 @@ func void DIA_Gorax_JOB_Info()
 	if(Gorax_Trade == FALSE)
 	{
 		Log_CreateTopic(TOPIC_KlosterTrader,LOG_NOTE);
-		B_LogEntry(TOPIC_KlosterTrader,"Мастер Горакс в монастыре может предоставить мне все, что мне нужно.");
+		B_LogEntry(TOPIC_KlosterTrader,"Master Gorax can supply me with everything I need at the monastery.");
 		Gorax_Trade = TRUE;
 	};
 };

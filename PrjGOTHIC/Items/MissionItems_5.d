@@ -28,15 +28,15 @@ func void Use_XardasLetterToOpenBook()
 	Doc_SetMargins(nDocID,-1,50,50,50,50,1);
 	Doc_PrintLine(nDocID,0,"");
 	Doc_PrintLines(nDocID,0,"Я полагал, что один из драконов в Долине Рудников являлся источником Зла.");
-	Doc_PrintLines(nDocID,0,"Я ошибался.");
+	Doc_PrintLines(nDocID,0,"I was wrong.");
 	Doc_PrintLines(nDocID,0,"Если все прошло так, как я предполагаю, ты сейчас должен искать Чертоги Ирдората.");
 	Doc_PrintLines(nDocID,0,"В книге, что ты отдал Пирокару, содержатся все необходимые тебе подсказки.");
 	Doc_PrintLines(nDocID,0,"Я должен был догадаться, почему Ищущие так хотели заполучить ее.");
-	Doc_PrintLines(nDocID,0,"Ты должен вернуть ее себе!");
+	Doc_PrintLines(nDocID,0,"You must get it back!");
 	Doc_PrintLines(nDocID,0,"Эту книгу открывают слова 'ХАРАК БЕНДАРО'. Никому не говори об этом!");
-	Doc_PrintLines(nDocID,0,"А меня сейчас ждут более важные дела.");
-	Doc_PrintLines(nDocID,0,"Я не смогу помочь тебе в твоей последней задаче. Только ты можешь уничтожить источник Зла.");
-	Doc_PrintLines(nDocID,0,"Мы еще встретимся!");
+	Doc_PrintLines(nDocID,0,"I will attend to more important things now.");
+	Doc_PrintLines(nDocID,0,"I can't help you with your last task. Only you can defeat the source of Evil.");
+	Doc_PrintLines(nDocID,0,"We shall meet again!");
 	Doc_PrintLine(nDocID,0,"");
 	Doc_PrintLine(nDocID,0,"");
 	Doc_PrintLine(nDocID,0,"");
@@ -44,7 +44,7 @@ func void Use_XardasLetterToOpenBook()
 	Doc_Show(nDocID);
 	if(MIS_Xardas_SCCanOpenIrdorathBook == FALSE)
 	{
-		B_LogEntry_Instant(TOPIC_BuchHallenVonIrdorath,"В этом письме Ксардас сообщил мне слова, открывающие книгу ЧЕРТОГИ ИРДОРАТА.");
+		B_LogEntry_Instant(TOPIC_BuchHallenVonIrdorath,"In his letter, Xardas informed me what words to speak to open the book THE HALLS OF IRDORATH.");
 		MIS_Xardas_SCCanOpenIrdorathBook = TRUE;
 	};
 };
@@ -92,7 +92,7 @@ func void Use_HallsOfIrdorath()
 		CreateInvItems(self,ItWr_UseLampIdiot_MIS,1);
 		Print(PRINT_IrdorathBookHiddenKey);
 		ItWr_HallsOfIrdorathIsOpen = TRUE;
-		B_LogEntry_Instant(TOPIC_BuchHallenVonIrdorath,"Я смог открыть книгу Ксардаса. В ней находилось секретное сообщение и странный ключ. Кто знает, что еще смогу найти я в монастырских подвалах.");
+		B_LogEntry_Instant(TOPIC_BuchHallenVonIrdorath,"I was able to open Xardas' book. It contained a secret message and a strange key. Who knows what else I might find in the monastery's cellar.");
 		B_GivePlayerXP(XP_HallsOfIrdorathIsOpen);
 	}
 	else
@@ -129,7 +129,7 @@ func void Use_HallsOfIrdorath_Open()
 	Doc_SetFont(nDocID,0,FONT_Book);
 	Doc_PrintLine(nDocID,0,"");
 	Doc_PrintLine(nDocID,0,"");
-	Doc_PrintLines(nDocID,0,"... и я закрыл вход в библиотеку секретной дверью, чтобы защитить мои записи о храмах Белиара.");
+	Doc_PrintLines(nDocID,0,"... and so I concealed the entrance to the library behind a secret door, to protect my records of Beliar's temples.");
 	Doc_PrintLines(nDocID,0,"Если бы мои братья узнали об этих записях, эти идиоты, вероятно, уничтожили бы их.");
 	Doc_SetMargins(nDocID,-1,30,20,275,20,1);
 	Doc_SetFont(nDocID,1,FONT_Book);
@@ -140,11 +140,11 @@ func void Use_HallsOfIrdorath_Open()
 	Doc_PrintLines(nDocID,1,"На всякий случай, я вызвал нескольких слуг охранять эту библиотеку.");
 	Doc_PrintLine(nDocID,1,"");
 	Doc_PrintLine(nDocID,1,"");
-	Doc_PrintLines(nDocID,1,"Этот ключ открывает последнюю дверь.");
+	Doc_PrintLines(nDocID,1,"The key opens the last door.");
 	Doc_Show(nDocID);
 	if(ItWr_SCReadsHallsOfIrdorath == FALSE)
 	{
-		B_LogEntry_Instant(TOPIC_BuchHallenVonIrdorath,"Я прочел книгу Ксардаса. В ней упоминается секретная библиотека. Она должна быть где-то здесь, в подвалах монастыря.");
+		B_LogEntry_Instant(TOPIC_BuchHallenVonIrdorath,"I have read Xardas' book. It mentions a secret library. It must be somewhere here in the cellar of the monastery.");
 		ItWr_SCReadsHallsOfIrdorath = TRUE;
 	};
 };
@@ -179,10 +179,10 @@ func void Use_XardasSeamapBook_MIS()
 	Doc_PrintLine(nDocID,0,"");
 	if(self.guild == GIL_PAL)
 	{
-		Doc_PrintLines(nDocID,0,"... Чем они сильнее, тем, похоже, для него выше их ценность как слуг-нежити. Эти обращенные паладины очень сильны, и с ними очень тяжело справиться. Один из них попал в мои руки. Мне остается только надеяться, что другие не почувствуют его присутствие здесь ...");
+		Doc_PrintLines(nDocID,0,"... The stronger they are, the more valuable they seem to be to him as undead servants. These converted paladins are very hard for any warrior to defeat. One of them has fallen into my hands. I only hope the others won't notice his presence down here ...");
 		Doc_SetMargins(nDocID,-1,30,20,275,20,1);
 		Doc_SetFont(nDocID,1,FONT_Book);
-		Doc_PrintLines(nDocID,1,"... Обращенный паладин, похоже, ни на что не реагирует. Я запер его доспехи и остальные его вещи в задней комнате. Дверь в нее можно открыть только изнутри. Я создал руну телепортации, позволяющую переместиться туда. Инструкции по пользованию ей находятся в альманахе, где Избранный сможет найти их ...");
+		Doc_PrintLines(nDocID,1,"...the converted paladin no longer seems to react to any stimuli. I have stored his armor and the rest of his belongings in the back room. The door can only be opened from inside. I have built a teleport rune to get into the room. I have placed the instructions for it in the almanac so that the One can find them...");
 	}
 	else if(self.guild == GIL_KDF)
 	{
@@ -191,14 +191,14 @@ func void Use_XardasSeamapBook_MIS()
 		Doc_SetFont(nDocID,1,FONT_Book);
 		Doc_PrintLines(nDocID,1,"Я полагаю, что Избранный будет выходцем из наших рядов, поэтому я записал в этом альманахе инструкции для него.");
 		Doc_PrintLine(nDocID,1,"");
-		Doc_PrintLines(nDocID,1,"... Теперь я уверен. Мы не можем противиться судьбе. Как только Белиар почувствует, что достаточно силен, он поднимется и попытается взять бразды правления миром в свои руки. Я должен найти Избранного, иначе нам всем конец.");
+		Doc_PrintLines(nDocID,1,"... I am now certain. We cannot stay the hand of fate. As soon as Beliar feels strong enough, he will arise and seek to rule the world. I must find the One, else we are all doomed.");
 	}
 	else if(self.guild == GIL_DJG)
 	{
-		Doc_PrintLines(nDocID,0,"... И будет война, война за судьбу мира. Похоже, только я один могу интерпретировать эти знамения. Все вокруг меня, похоже, игнорируют их. Избранный придет, и его пришествие возвестит о начале войны. Эта война стара как сам мир, но ее конец, похоже, уже близок.");
+		Doc_PrintLines(nDocID,0,"... There will be war, a war for the fate of the world. I seem to be the only one capable of interpreting the signs. All around me seem to ignore them. The One will come, and his coming will herald the beginning of the war. It is a war as old as time itself, but the end appears to be coming into view.");
 		Doc_SetMargins(nDocID,-1,30,20,275,20,1);
 		Doc_SetFont(nDocID,1,FONT_Book);
-		Doc_PrintLines(nDocID,1,"Я же не буду сидеть, сложа руки и наблюдать за тем, как другие берут судьбу мира в свои руки.");
+		Doc_PrintLines(nDocID,1,"I will not stand idly by and watch as others take the fate of the world into their hands.");
 		Doc_PrintLine(nDocID,1,"");
 		Doc_PrintLines(nDocID,1,"... Я изучал древние письмена и нашел в них, как создать легендарное оружие древних Повелителей Драконов. Однако, я понятия не имею, как раздобыть необходимые ингредиенты. Я записал рецепт в альманахе, так, на всякий случай. Кто знает, какие ужасы принесет с собой будущее - может быть, даже драконов.");
 	};
@@ -317,7 +317,7 @@ func void UseItWr_ForgedShipLetter_MIS()
 	Doc_SetFont(nDocID,-1,FONT_BookHeadline);
 	Doc_SetMargins(nDocID,-1,50,50,50,50,1);
 	Doc_PrintLine(nDocID,0,"");
-	Doc_PrintLines(nDocID,0,"Предоставление полномочий");
+	Doc_PrintLines(nDocID,0,"Letter of Authorization");
 	Doc_PrintLine(nDocID,0,"");
 	Doc_PrintLine(nDocID,0,"");
 	Doc_PrintLine(nDocID,0,"");

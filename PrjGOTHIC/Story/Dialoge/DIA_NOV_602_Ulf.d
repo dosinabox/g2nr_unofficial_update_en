@@ -211,7 +211,7 @@ func void DIA_Ulf_Schaf_Info()
 {
 	AI_Output(other,self,"DIA_Ulf_Schaf_15_00");	//Where can I find a sheep?
 	AI_Output(self,other,"DIA_Ulf_Schaf_03_01");	//From the farmers, of course. But you won't get one for nothing.
-	B_LogEntry(TOPIC_Kloster,"Я могу раздобыть овцу у фермеров.");
+	B_LogEntry(TOPIC_Kloster,"I can get a sheep from the farmers.");
 };
 
 

@@ -22,14 +22,14 @@ func void Use_SaturasFirstMessage()
 	Doc_SetFont(nDocID,-1,FONT_Book);
 	Doc_SetMargins(nDocID,-1,50,50,50,50,1);
 	Doc_PrintLine(nDocID,0,"");
-	Doc_PrintLine(nDocID,0,"Дорогой Ватрас,");
-	Doc_PrintLines(nDocID,0,"Мы нашли портал. Ты был прав.");
-	Doc_PrintLines(nDocID,0,"Похоже, что это действительно были последователи Аданоса. Я прошу тебя проверить это еще раз, пользуясь моими записями.");
-	Doc_PrintLines(nDocID,0,"Эти любопытные каменные создания не появлялись уже несколько дней.");
-	Doc_PrintLines(nDocID,0,"Однако земля продолжает трястись безо всякой видимой причины.");
-	Doc_PrintLines(nDocID,0,"Полагаю, что наши исследования вскорости принесут новые результаты.");
-	Doc_PrintLines(nDocID,0,"Найденный нами орнамент имеет гораздо большее значение, чем мы думали. Похоже, что это артефакт-ключ. Увы, у нас только часть его. Мы должны заняться им.");
-	Doc_PrintLines(nDocID,0,"Отправь одного из членов Кольца Воды, чтобы он вернул нам орнамент. Если возможно, не посылай Кавалорна.");
+	Doc_PrintLine(nDocID,0,"Dear Vatras,");
+	Doc_PrintLines(nDocID,0,"We have adanced to the portal. You were correct.");
+	Doc_PrintLines(nDocID,0,"It indeed appears that they were believers in Adanos. I ask you to verify this once again with the help of my notes.");
+	Doc_PrintLines(nDocID,0,"We have not spotted any of those curious stone beings for days.");
+	Doc_PrintLines(nDocID,0,"Nevertheless, the earth continues to quake for no apparent reason.");
+	Doc_PrintLines(nDocID,0,"I suspect that our studies will soon bring us more enlightenment.");
+	Doc_PrintLines(nDocID,0,"The ornament which we found has a far more important significance than we first thought. It seems to be a crucial key artifact. Alas, it is not complete. We must study it further.");
+	Doc_PrintLines(nDocID,0,"Dispatch one of our children from the 'Ring of Water' to bring it back to us. If possible, do not send Cavalorn.");
 	Doc_PrintLines(nDocID,0,"I have assigned him to deliver this letter to you. I think that is enough for him to do. ");
 	Doc_PrintLines(nDocID,0,"Надеюсь, то, что мы делаем - правильно.");
 	Doc_PrintLine(nDocID,0,"");
@@ -316,10 +316,10 @@ func void Use_MartinMilizEmpfehlung_Addon()
 	Doc_PrintLine(nDocID,0,"");
 	Doc_PrintLine(nDocID,0,"Уважаемый лорд Андрэ!");
 	Doc_PrintLine(nDocID,0,"");
-	Doc_PrintLines(nDocID,0,"С этим письмом я отправляю вам нового рекрута для ополчения.");
-	Doc_PrintLines(nDocID,0,"Он уже помог мне в одном важном и непростом деле.");
-	Doc_PrintLines(nDocID,0,"Я уверен, что он достоин защищать короля и спокойствие граждан этого города.");
-	Doc_PrintLine(nDocID,0,"Иннос, храни короля!");
+	Doc_PrintLines(nDocID,0,"With this letter I send a new recruit for our militia to you.");
+	Doc_PrintLines(nDocID,0,"He has already been of service to me in some difficult and important matters.");
+	Doc_PrintLines(nDocID,0,"I am sure that he is very well suited to protect the King and the welfare of the citizens of this city.");
+	Doc_PrintLine(nDocID,0,"Innos bless the King.");
 	Doc_PrintLine(nDocID,0,"");
 	Doc_PrintLine(nDocID,0,"     Интендант Мартин");
 	Doc_Show(nDocID);
@@ -353,14 +353,14 @@ func void Use_RavensKidnapperMission_Addon()
 	Doc_SetFont(nDocID,-1,FONT_Book);
 	Doc_SetMargins(nDocID,-1,50,50,50,50,1);
 	Doc_PrintLine(nDocID,0,"");
-	Doc_PrintLine(nDocID,0,"Декстер, ублюдок!");
+	Doc_PrintLine(nDocID,0,"Dexter, you bastard!");
 	Doc_PrintLine(nDocID,0,"");
-	Doc_PrintLines(nDocID,0,"Когда я еще был рудным бароном, ты не был настолько ненадежен.");
-	Doc_PrintLines(nDocID,0,"Если ты в ближайшее время не пришлешь мне новую партию похищенных людей, то у нас начнутся серьезные проблемы с ребятами.");
-	Doc_PrintLines(nDocID,0,"Мне нужны новые рабы, или ребята взбунтуются. Думаю, мне не нужно объяснять тебе, что это означает.");
-	Doc_PrintLines(nDocID,0,"Уже скоро я попаду в храм. Меньше всего мне сейчас нужны эти проблемы.");
-	Doc_PrintLines(nDocID,0,"И еще одно:");
-	Doc_PrintLines(nDocID,0,"Рано или поздно нам придется найти путь через северо-восточные горы. Если мы не будем платить пиратам, они перестанут заниматься нашими перевозками.");
+	Doc_PrintLines(nDocID,0,"You weren't so unreliable when I was still an ore baron.");
+	Doc_PrintLines(nDocID,0,"If you can't manage to kidnap more citizens from the city and send them to me, then we will soon have a serious problem with the boys in our hideout.");
+	Doc_PrintLines(nDocID,0,"I need more slaves here or the boys will start a revolt. And I don't have to tell you what that means, do I?");
+	Doc_PrintLines(nDocID,0,"I am about to get inside the temple. With that, I can't afford disturbances of this sort.");
+	Doc_PrintLines(nDocID,0,"And one more problem:");
+	Doc_PrintLines(nDocID,0,"Sooner or later we have to find a way over the high mountains in the northeast of Khorinis. The pirates won't handle the transport much longer if we don't pay them any more.");
 	Doc_PrintLine(nDocID,0,"");
 	Doc_PrintLine(nDocID,0,"     Ворон");
 	Doc_Show(nDocID);
@@ -413,8 +413,8 @@ func void Use_VatrasKDFEmpfehlung_Addon()
 	Doc_PrintLine(nDocID,0,"");
 	Doc_PrintLines(nDocID,0,"Братья Огня!");
 	Doc_PrintLine(nDocID,0,"");
-	Doc_PrintLines(nDocID,0,"Мне стало известно, что за вход в ваш монастырь вы требуете плату.");
-	Doc_PrintLines(nDocID,0,"С этим письмом я направляю вам молодого человека, который страстно желает присоединиться к вам.");
+	Doc_PrintLines(nDocID,0,"It has just been reported to me that you require a tribute for admission into your realm.");
+	Doc_PrintLines(nDocID,0,"I send along with this letter a devout man who wishes to become a novice in your ranks.");
 	Doc_PrintLine(nDocID,0,"");
 	Doc_PrintLine(nDocID,0,"     Ватрас");
 	Doc_Show(nDocID);
@@ -463,11 +463,11 @@ func void Use_LuciasLoveLetter_Addon()
 	Doc_PrintLine(nDocID,0,"");
 	Doc_PrintLine(nDocID,0,"");
 	Doc_PrintLine(nDocID,0,"");
-	Doc_PrintLines(nDocID,0,"Дорогой Элврих!");
+	Doc_PrintLines(nDocID,0,"Dearest Elvrich");
 	Doc_PrintLine(nDocID,0,"");
-	Doc_PrintLines(nDocID,0,"Я не могу найти слова, чтобы выразить свое сожаление.");
-	Doc_PrintLines(nDocID,0,"Я знаю, что ты не поймешь меня, но я пришла к выводу, что и для нас обоих будет лучше, если ты найдешь себе более достойную девушку, чем я.");
-	Doc_PrintLines(nDocID,0,"Я не вернусь оттуда, куда я сейчас направляюсь. Забудь меня. Такому честному парню, как ты, не нужна проститутка. Прощай!");
+	Doc_PrintLines(nDocID,0,"I cannot find the words to describe how sorry I am.");
+	Doc_PrintLines(nDocID,0,"I know that you will not understand but I have come to the conclusion that it is better for both of us if you find a more respectable girl than I am.");
+	Doc_PrintLines(nDocID,0,"I won't be coming back from where I am going now. Forget me. A wench like me isn't right for an upright fellow like you. Farewell.");
 	Doc_PrintLine(nDocID,0,"");
 	Doc_PrintLine(nDocID,0,"     Люсия");
 	Doc_Show(nDocID);
@@ -475,13 +475,13 @@ func void Use_LuciasLoveLetter_Addon()
 	{
 		if(MIS_LookingForLucia == LOG_RUNNING)
 		{
-			Log_AddEntry(TOPIC_Addon_Lucia,"Люсия написала Элвриху прощальное письмо. Оно должно его заинтересовать.");
+			Log_AddEntry(TOPIC_Addon_Lucia,"Lucia wrote a farewell letter to Elvrich. That should interest him.");
 		};
 		if(Elvrich_IsDead == FALSE)
 		{
 			Log_CreateTopic(TOPIC_Addon_LuciasLetter,LOG_MISSION);
 			Log_SetTopicStatus(TOPIC_Addon_LuciasLetter,LOG_RUNNING);
-			B_LogEntry_Instant(TOPIC_Addon_LuciasLetter,"Люсия написала Элвриху прощальное письмо. Оно должно его заинтересовать.");
+			B_LogEntry_Instant(TOPIC_Addon_LuciasLetter,"Lucia wrote a farewell letter to Elvrich. That should interest him.");
 		};
 		MIS_LuciasLetter = LOG_RUNNING;
 	};
@@ -565,19 +565,19 @@ func void Use_ItWr_Addon_BanditTrader()
 	Doc_SetMargins(nDocID,-1,50,50,50,50,1);
 	Doc_PrintLine(nDocID,0,"");
 	Doc_PrintLine(nDocID,0,"");
-	Doc_PrintLines(nDocID,0,"15 коротких мечей");
+	Doc_PrintLines(nDocID,0,"15 short swords");
 	Doc_PrintLines(nDocID,0,"20 шпаг");
-	Doc_PrintLines(nDocID,0,"25 буханок хлеба");
-	Doc_PrintLines(nDocID,0,"15 бутылок вина");
+	Doc_PrintLines(nDocID,0,"25 loaves of bread");
+	Doc_PrintLines(nDocID,0,"15 bottles of wine");
 	Doc_PrintLine(nDocID,0,"");
-	Doc_PrintLines(nDocID,0,"Это был последний раз.");
-	Doc_PrintLines(nDocID,0,"Все становится слишком опасным.");
+	Doc_PrintLines(nDocID,0,"That was the last time.");
+	Doc_PrintLines(nDocID,0,"This thing is getting too hot");
 	Doc_PrintLine(nDocID,0,"");
-	Doc_PrintLine(nDocID,0,"ФЕРНАНДО");
+	Doc_PrintLine(nDocID,0,"FERNANDO");
 	Doc_Show(nDocID);
 	if((MIS_Vatras_FindTheBanditTrader != FALSE) && (Use_ItWr_Addon_BanditTrader_OneTime == FALSE))
 	{
-		B_LogEntry_Instant(TOPIC_Addon_Bandittrader,"Я нашел документ, доказывающий, что Фернандо является поставщиком оружия, которого я ищу.");
+		B_LogEntry_Instant(TOPIC_Addon_Bandittrader,"I found a document that can prove that Fernando is the weapons dealer I am looking for.");
 		Use_ItWr_Addon_BanditTrader_OneTime = TRUE;
 	};
 	BanditTrader_Lieferung_Gelesen = TRUE;
@@ -607,13 +607,13 @@ func void Use_Vatras2Saturas_FindRaven()
 	Doc_SetFont(nDocID,-1,FONT_Book);
 	Doc_SetMargins(nDocID,-1,50,50,50,50,1);
 	Doc_PrintLine(nDocID,0,"");
-	Doc_PrintLine(nDocID,0,"Дорогой Сатурас!");
+	Doc_PrintLine(nDocID,0,"Dear Saturas");
 	Doc_PrintLine(nDocID,0,"");
-	Doc_PrintLines(nDocID,0,"Надеюсь, что скоро твоя цель будет достигнута. В городе ситуация, похоже, налаживается. Но я боюсь, что это обманчивое ощущение. Поторопись! Ты нужен мне здесь.");
-	Doc_PrintLines(nDocID,0,"Я изучил твои записи и могу подтвердить твои подозрения. Это действительно были последователи Аданоса. Будь осторожен и не дай лжепророкам ослепить себя.");
-	Doc_PrintLines(nDocID,0,"Пропавших жителей Хориниса отправили к бывшему рудному барону Ворону. Он находится там, куда должен вести портал.");
-	Doc_PrintLines(nDocID,0,"И еще одно. Я посылаю тебе помощника. Это тот, кто передаст тебе это сообщение. В его глазах есть нечто особенное... Я не уверен, но, возможно, это ОН. Хотя мы представляли его по-другому.");
-	Doc_PrintLines(nDocID,0,"Проверь его. Думаю, что я прав.");
+	Doc_PrintLines(nDocID,0,"I hope that you will soon reach your goal. Our situation here in the city appears to have relaxed somewhat at the moment. But I fear that the quiet is deceptive. You should hurry. I need you here.");
+	Doc_PrintLines(nDocID,0,"I have studied your records and can confirm your suspicion. The writing does indeed point to an Adanos-worshipping culture. Be careful and do not allow yourselves to be blinded by false prophets.");
+	Doc_PrintLines(nDocID,0,"The missing citizens of Khorinis were dragged by the former ore baron Raven to the region where the portal obviously leads.");
+	Doc_PrintLines(nDocID,0,"One more thing: I have sent you help. The bearer of this message is somebody very special. He has such a remarkable gleam in his eyes. I am not certain, but it could be HE, even if we had imagined him differently.");
+	Doc_PrintLines(nDocID,0,"Test him. I think I am right.");
 	Doc_PrintLine(nDocID,0,"");
 	Doc_PrintLine(nDocID,0,"Vatras");
 	Doc_Show(nDocID);
@@ -799,13 +799,13 @@ func void Use_StonePlateCommon()
 		Doc_SetFont(nDocID,-1,FONT_Book);
 		Doc_SetMargins(nDocID,-1,70,50,90,50,1);
 		Doc_PrintLine(nDocID,0,"");
-		Doc_PrintLines(nDocID,0,"Каста воинов навлекла на нас божественный гнев.");
+		Doc_PrintLines(nDocID,0,"The caste of the warriors called down the wrath of our god.");
 		Doc_PrintLine(nDocID,0,"");
-		Doc_PrintLines(nDocID,0,"РАДЕМЕС, потомок Куарходрона, был изгнан. Но его злая сила действовала на нас даже из места его изгнания.");
+		Doc_PrintLines(nDocID,0,"RHADEMES, the successor of Quarhodron, was banished. But his evil power reached us even from the place of his exile.");
 		Doc_PrintLine(nDocID,0,"");
-		Doc_PrintLines(nDocID,0,"Мы были беззащитны перед ней.");
+		Doc_PrintLines(nDocID,0,"We were powerless against it.");
 		Doc_PrintLine(nDocID,0,"");
-		Doc_PrintLines(nDocID,0,"Гнев АДАНОСА обрушился на ЯРКЕНДАР!");
+		Doc_PrintLines(nDocID,0,"ADANOS' wrath struck JHERENDAR!");
 	}
 	else
 	{
@@ -844,7 +844,7 @@ func void Use_Addon_Stone_01()
 	Doc_PrintLine(nDocID,0,"");
 	if(C_SCHasStPlSkill(LANGUAGE_1))
 	{
-//		Doc_PrintLines(nDocID,0,"Мы, последние трое из Совета Пяти, установили в храме ловушки и спрятали вход, чтобы меч больше никогда не покинул храм.");
+//		Doc_PrintLines(nDocID,0,"We, the last three leaders of the Council of Five, have provided the chambers of the temple with traps and hidden the entrance so that the sword will never again see the light of day.");
 		Doc_PrintLines(nDocID,0,"Мы, последние трое из Совета Пяти, установили в храме ловушки и спрятали вход, чтобы меч больше никогда не увидел свет.");
 	}
 	else
@@ -886,9 +886,9 @@ func void Use_Addon_Stone_02()
 	{
 		Doc_PrintLines(nDocID,0,"Внешние ворота с помощью КАРДИМОНА закрыл КУАРХОДРОН. Этот ритуал стал для них смертельным.");
 		Doc_PrintLine(nDocID,0,"");
-		Doc_PrintLines(nDocID,0,"Рассказать о происшедшем могу только я.");
+		Doc_PrintLines(nDocID,0,"Only I remain to tell the tale.");
 		Doc_PrintLine(nDocID,0,"");
-		Doc_PrintLines(nDocID,0,"Надеюсь, что РАДЕМЕС останется гнить в храме навеки!");
+		Doc_PrintLines(nDocID,0,"I hope that RHADEMES rots for eternity in the temple!");
 	}
 	else
 	{
@@ -970,7 +970,7 @@ func void Use_Addon_Stone_04()
 	Doc_PrintLine(nDocID,0,"");
 	if(C_SCHasStPlSkill(LANGUAGE_1))
 	{
-		Doc_PrintLines(nDocID,0,"Третью ловушку создал КУАРХОДРОН. Лишь он знает, как открыть вход.");
+		Doc_PrintLines(nDocID,0,"The third trap was built by QUARHODRON and only he knows how to open the portal.");
 		SC_KnowsRhademesTrapDetails = TRUE;
 	}
 	else
@@ -1010,7 +1010,7 @@ func void Use_Addon_Stone_05()
 	Doc_PrintLine(nDocID,0,"");
 	if(C_SCHasStPlSkill(LANGUAGE_1))
 	{
-		Doc_PrintLines(nDocID,0,"Я, тот, кто был против решения Совета Трех, создал первую ловушку. Лишь я знаю правильную дверь.");
+		Doc_PrintLines(nDocID,0,"I, who was against the decision of the Three, built the first trap. And only I know the correct doorway.");
 	}
 	else
 	{
@@ -1109,12 +1109,12 @@ func void UseFrancisAbrechnung_MIS()
 	Doc_PrintLine(nDocID,0,"Общая добыча: 15560 зол.");
 	Doc_PrintLine(nDocID,0,"-----------------------");
 	Doc_PrintLine(nDocID,0,"");
-	Doc_PrintLine(nDocID,0,"Команда: 9840");
-	Doc_PrintLine(nDocID,0,"Офицеры: 2500");
-	Doc_PrintLine(nDocID,0,"Капитан: 1000");
+	Doc_PrintLine(nDocID,0,"Crew: 9840");
+	Doc_PrintLine(nDocID,0,"Officers: 2500");
+	Doc_PrintLine(nDocID,0,"Captain: 1000");
 	Doc_PrintLine(nDocID,0,"-----------------------");
 	Doc_PrintLine(nDocID,0,"");
-	Doc_PrintLine(nDocID,0,"Личная доля: 2220");
+	Doc_PrintLine(nDocID,0,"Personal share: 2220");
 	Doc_PrintLine(nDocID,0,"");
 	Doc_PrintLine(nDocID,0,"");
 	Doc_PrintLine(nDocID,0,"Торг. корабль 'Мириам'");
@@ -1122,12 +1122,12 @@ func void UseFrancisAbrechnung_MIS()
 	Doc_PrintLine(nDocID,0,"Общая добыча: 4390 зол.");
 	Doc_PrintLine(nDocID,0,"-----------------------");
 	Doc_PrintLine(nDocID,0,"");
-	Doc_PrintLine(nDocID,0,"Команда: 2390");
-	Doc_PrintLine(nDocID,0,"Офицеры: 500");
-	Doc_PrintLine(nDocID,0,"Капитан: 500");
+	Doc_PrintLine(nDocID,0,"Crew: 2390");
+	Doc_PrintLine(nDocID,0,"Officers: 500");
+	Doc_PrintLine(nDocID,0,"Captain: 500");
 	Doc_PrintLine(nDocID,0,"----------------------");
 	Doc_PrintLine(nDocID,0,"");
-	Doc_PrintLine(nDocID,0,"Личная доля: 1000");
+	Doc_PrintLine(nDocID,0,"Personal share: 1000");
 	Doc_SetMargins(nDocID,-1,30,20,275,20,1);
 	Doc_SetFont(nDocID,1,FONT_Book);
 	Doc_PrintLine(nDocID,1,"");
@@ -1136,12 +1136,12 @@ func void UseFrancisAbrechnung_MIS()
 	Doc_PrintLine(nDocID,1,"Общая добыча: 9970 зол.");
 	Doc_PrintLine(nDocID,1,"----------------------");
 	Doc_PrintLine(nDocID,1,"");
-	Doc_PrintLine(nDocID,1,"Команда: 5610");
-	Doc_PrintLine(nDocID,1,"Офицеры: 1500");
-	Doc_PrintLine(nDocID,1,"Капитан: 1000");
+	Doc_PrintLine(nDocID,1,"Crew: 5610");
+	Doc_PrintLine(nDocID,1,"Officers: 1500");
+	Doc_PrintLine(nDocID,1,"Captain: 1000");
 	Doc_PrintLine(nDocID,1,"----------------------");
 	Doc_PrintLine(nDocID,1,"");
-	Doc_PrintLine(nDocID,1,"Личная доля: 1860");
+	Doc_PrintLine(nDocID,1,"Personal share: 1860");
 	Doc_PrintLine(nDocID,1,"");
 	Doc_PrintLine(nDocID,1,"");
 	Doc_PrintLine(nDocID,1,"Торг. корабль 'Мария'");
@@ -1149,12 +1149,12 @@ func void UseFrancisAbrechnung_MIS()
 	Doc_PrintLine(nDocID,1,"Общая добыча: 7851 зол.");
 	Doc_PrintLine(nDocID,1,"----------------------");
 	Doc_PrintLine(nDocID,1,"");
-	Doc_PrintLine(nDocID,1,"Команда: 4400");
-	Doc_PrintLine(nDocID,1,"Офицеры: 750");
-	Doc_PrintLine(nDocID,1,"Капитан: 1000");
+	Doc_PrintLine(nDocID,1,"Crew: 4400");
+	Doc_PrintLine(nDocID,1,"Officers: 750");
+	Doc_PrintLine(nDocID,1,"Captain: 1000");
 	Doc_PrintLine(nDocID,1,"----------------------");
 	Doc_PrintLine(nDocID,1,"");
-	Doc_PrintLine(nDocID,1,"Личная доля: 1701");
+	Doc_PrintLine(nDocID,1,"Personal share: 1701");
 	Doc_Show(nDocID);
 	if(Francis_HasProof == FALSE)
 	{
@@ -1189,16 +1189,16 @@ func void UseGregsLogbuch()
 	Doc_SetPage(nDocID,1,"Book_Brown_R.tga",0);
 	Doc_SetMargins(nDocID,0,275,20,30,20,1);
 	Doc_SetFont(nDocID,0,FONT_Book);
-	Doc_PrintLines(nDocID,0,"Я по горло сыт этим пляжем! Везде песок. Я не могу спокойно спать - все чешется. Мне уже не терпится забрать у Ворона золото за пленников и снова выйти в море. Надо поговорить с этим надутым болваном.");
+	Doc_PrintLines(nDocID,0,"I've seen more than enough of this beach. Sand everywhere. I can't even sleep right any more because everything itches. It's time that Raven forked over the gold for the prisoners and we put to sea again. I'll have to have a word with the puffed-up jerk.");
 	Doc_PrintLine(nDocID,0,"");
-	Doc_PrintLines(nDocID,0,"Да как он смеет?! Его чертов помощник прогнал меня. Но он меня плохо знает! Я собственными руками отправлю этого лизоблюда Бладвина на корм рыбам.");
-	Doc_PrintLines(nDocID,0,"Если он не расплатится, я буду очень сердит.");
+	Doc_PrintLines(nDocID,0,"How dare that ass? He made his stinking henchmen at the gate send me away. He'll have me to reckon with! I'll turn his bootlicker Bloodwyn into fish food with my own hands.");
+	Doc_PrintLines(nDocID,0,"If he doesn't pay soon, I'll have to get tough.");
 	Doc_SetMargins(nDocID,-1,30,20,275,20,1);
 	Doc_SetFont(nDocID,1,FONT_Book);
-	Doc_PrintLines(nDocID,1,"Эти бандиты совсем обнаглели! Они до сих пор не заплатили за последнюю партию. Но у нас пока недостаточно информации. Нужно выяснить, что задумал Ворон.");
+	Doc_PrintLines(nDocID,1,"The bandits are getting brazen. They still haven't paid for the last delivery. We just don't have enough information. I have to find out what Raven wants here.");
 	Doc_PrintLine(nDocID,1,"");
-	Doc_PrintLines(nDocID,1,"Я перевезу основную часть команды на материк. Они будут охранять руду. В лагере останется Фрэнсис с небольшой группой людей.");
-	Doc_PrintLines(nDocID,1,"Времени терять нельзя. Я отдал доспехи Бонесу. Он проберется в лагерь бандитов и узнает, что планирует Ворон.");
+	Doc_PrintLines(nDocID,1,"I'll take the majority of the crew to the mainland and secure the ore. Francis will stay behind with a few people and fortify the camp.");
+	Doc_PrintLines(nDocID,1,"So the time doesn't go to waste, I gave Bones the armor. He'll sneak into the bandit camp for me and find out what Raven is planning there.");
 	Doc_Show(nDocID);
 	Greg_GaveArmorToBones = TRUE;
 };

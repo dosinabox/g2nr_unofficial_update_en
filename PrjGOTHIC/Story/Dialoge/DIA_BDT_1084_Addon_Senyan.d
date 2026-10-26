@@ -50,7 +50,7 @@ func void B_Senyan_Erpressung()
 	AI_Output(self,other,"DIA_Addon_Senyan_Erpressung_12_04");	//Go to Esteban and talk to him. Afterwards we'll talk again.
 	Log_CreateTopic(TOPIC_Addon_Senyan,LOG_MISSION);
 	Log_SetTopicStatus(TOPIC_Addon_Senyan,LOG_RUNNING);
-	B_LogEntry(TOPIC_Addon_Senyan,"Сеньян узнал меня. Ему известно, кто я такой. Он хочет использовать меня для каких-то своих целей. Но сначала я должен поговорить с Эстебаном.");
+	B_LogEntry(TOPIC_Addon_Senyan,"Senyan has recognized me. He knows who I am. He wants to use that for his own plans. He has something in mind and wants me to talk to Esteban first.");
 	AI_StopProcessInfos(self);
 };
 
@@ -232,7 +232,7 @@ func void DIA_Addon_Senyan_Attentat_JA()
 	AI_Output(self,other,"DIA_Addon_Senyan_Attentat_JA_12_02");	//(curtly) When you find out who the guy is - we'll kill the tick together. And now beat it!
 	MIS_Senyan_Erpressung = LOG_RUNNING;
 	Info_ClearChoices(DIA_Addon_Senyan_Attentat);
-	B_LogEntry(TOPIC_Addon_Senyan,"Сеньян хочет, чтобы я нашел виновного и убил его. После этого я получу свою награду.");
+	B_LogEntry(TOPIC_Addon_Senyan,"Senyan wants me to find the person responsible and kill him. Then he will pocket the reward.");
 };
 
 

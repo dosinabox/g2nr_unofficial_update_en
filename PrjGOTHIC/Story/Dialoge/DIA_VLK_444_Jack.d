@@ -269,7 +269,7 @@ func void DIA_Jack_BEMYCAPTAIN_seaman()
 	AI_Output(self,other,"DIA_Jack_BEMYCAPTAIN_seaman_14_01");	//Shiver me timbers. What are you planning to do, matey? You're not fixing to board the King's war galley, are you?
 	AI_Output(other,self,"DIA_Jack_BEMYCAPTAIN_seaman_15_02");	//Who knows?
 	AI_Output(self,other,"DIA_Jack_BEMYCAPTAIN_seaman_14_03");	//(laughs) That would be something. Oh well. But I can't give up my lighthouse just like that. Mmh. What shall we do about that?
-	B_LogEntry(TOPIC_Captain,"Джек, старый морской волк из гавани, мог бы стать хорошим капитаном. Но сначала я должен найти кого-нибудь, кто посторожит его маяк.");
+	B_LogEntry(TOPIC_Captain,"Jack, the old sailor from the harbor, would make a good captain. But first I'd have to find someone to guard his lighthouse.");
 	Info_ClearChoices(DIA_Jack_BEMYCAPTAIN);
 	Info_AddChoice(DIA_Jack_BEMYCAPTAIN,"Never mind. It was just an idea.",DIA_Jack_BEMYCAPTAIN_no);
 	Info_AddChoice(DIA_Jack_BEMYCAPTAIN,"What if I brought you someone...?",DIA_Jack_BEMYCAPTAIN_seaman_NewOfficer);

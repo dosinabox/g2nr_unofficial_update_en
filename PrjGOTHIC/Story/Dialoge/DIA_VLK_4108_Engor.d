@@ -207,7 +207,7 @@ func void DIA_Engor_HELP_YES()
 	Log_CreateTopic(TOPIC_BringMeat,LOG_MISSION);
 	Log_SetTopicStatus(TOPIC_BringMeat,LOG_RUNNING);
 	B_LogEntry(TOPIC_BringMeat,"Engor needs two dozen chunks of meat to supply the men with.");
-	Log_AddEntry(TOPIC_BringMeat,"Неважно, что это будет - колбаса, окорок, сырое или жареное мясо. Что угодно, лишь бы это можно было жевать.");
+	Log_AddEntry(TOPIC_BringMeat,"It doesn't matter whether it's sausages, ham, fried meat or raw meat. Just as long as the boys get something decent to bite.");
 	MIS_Engor_BringMeat = LOG_RUNNING;
 	AI_StopProcessInfos(self);
 };
@@ -398,7 +398,7 @@ func void DIA_Engor_BRINGMEAT_Info()
 		AI_Output(self,other,"DIA_Engor_BRINGMEAT_13_03");	//But don't get the idea that I'll give you anything for free now!
 		MIS_Engor_BringMeat = LOG_SUCCESS;
 		B_GivePlayerXP(XP_BringMeat);
-		Log_AddEntry(TOPIC_BringMeat,"Энгор получил свое мясо. Он разделит его между защитниками замка.");
+		Log_AddEntry(TOPIC_BringMeat,"Engor's got the meat. He'll make sure it's shared out among the men.");
 	};
 };
 

@@ -401,7 +401,7 @@ func void DIA_Kardif_Lernen_Info()
 			Log_CreateTopic(TOPIC_CityTeacher,LOG_NOTE);
 			if(Kardif_Log_Carl == TRUE)
 			{
-				B_LogEntries(TOPIC_CityTeacher,"Карл, кузнец в портовом квартале, может сделать меня сильнее.");
+				B_LogEntries(TOPIC_CityTeacher,"Carl, the smith in the harbor district, can help me become stronger.");
 			};
 			if(Kardif_Log_Alrik == TRUE)
 			{
@@ -409,16 +409,16 @@ func void DIA_Kardif_Lernen_Info()
 			};
 			if(Kardif_Log_Lares == TRUE)
 			{
-				B_LogEntries(TOPIC_CityTeacher,"Ларес может помочь мне повысить мою ловкость и силу.");
+				B_LogEntries(TOPIC_CityTeacher,"Lares can help me become stronger and more dextrous.");
 			};
 			if(Kardif_Log_Ignaz == TRUE)
 			{
-				B_LogEntries(TOPIC_CityTeacher,"Игнац может показать мне рецепты приготовления зелий. Он живет в портовом квартале.");
+				B_LogEntries(TOPIC_CityTeacher,"Ignaz can show me some recipes for brewing potions. He lives in the harbor district.");
 			};
 			if(Kardif_Log_Brahim == TRUE)
 			{
 				Log_CreateTopic(TOPIC_CityTrader,LOG_NOTE);
-				B_LogNextEntry(TOPIC_CityTrader,"Ибрагим рисует карты и продает их в гавани.");
+				B_LogNextEntry(TOPIC_CityTrader,"Brahim draws and sells maps near the harbor.");
 				Brahim_Trade = TRUE;
 			};
 		}

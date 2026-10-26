@@ -27,7 +27,7 @@ func int B_TeachMagicCircle(var C_Npc slf,var C_Npc oth,var int circle)
 	if(!Npc_GetTalentSkill(oth,NPC_TALENT_MAGE))
 	{
 		Log_CreateTopic(TOPIC_TalentMagicCircle,LOG_NOTE);
-		Log_AddEntry(TOPIC_TalentMagicCircle,"Магические руны, к которым я имею доступ, подразделяются по кругам. Я не могу использовать заклинание, требующее более высокого круга, нежели изученный мной.");
+		Log_AddEntry(TOPIC_TalentMagicCircle,"The magic runes I have access to are divided into Circles. I can't use a spell that requires a higher Circle than the ones I've mastered.");
 	};
 	Npc_SetTalentSkill(oth,NPC_TALENT_MAGE,circle);
 	if(circle == 1)

@@ -127,7 +127,7 @@ func void DIA_Sergio_Aufgabe_Info()
 		MIS_IsgarothWolf = LOG_RUNNING;
 		Log_CreateTopic(TOPIC_IsgarothWolf,LOG_MISSION);
 		Log_SetTopicStatus(TOPIC_IsgarothWolf,LOG_RUNNING);
-		B_LogEntry(TOPIC_IsgarothWolf,"Мастеру Исгароту необходима помощь в часовне. Я должен найти его.");
+		B_LogEntry(TOPIC_IsgarothWolf,"Master Isgaroth needs help at the shrine. I should look him up.");
 		Wld_InsertNpc(BlackWolf,"NW_PATH_TO_MONASTER_AREA_01");
 	};
 };

@@ -211,8 +211,8 @@ func void DIA_Rethon_ANGST_woSylvio()
 	AI_Output(self,other,"DIA_Rethon_ANGST_woSylvio_12_02");	//You should have seen the gleam in Sylvio's eye when he heard that. One guess where he went.
 	if(MIS_AllDragonsDead == FALSE)
 	{
-		B_LogEntries(TOPIC_DRACHENJAGD,"Охотник на драконов Ретон бормотал что-то о ледяном драконе.");
-		B_LogNextEntry(TOPIC_Dragonhunter,"Сильвио был в замке, а затем отправился на поиски ледяного дракона.");
+		B_LogEntries(TOPIC_DRACHENJAGD,"Rethon the Dragon Hunter mumbled something about an ice dragon.");
+		B_LogNextEntry(TOPIC_Dragonhunter,"Sylvio was in the castle and then set off to find an ice dragon.");
 	};
 };
 

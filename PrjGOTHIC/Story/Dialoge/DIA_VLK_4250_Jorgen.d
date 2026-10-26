@@ -264,7 +264,7 @@ func void DIA_Jorgen_BEMYCAPTAIN_Info()
 		AI_Output(self,other,"DIA_Jorgen_BEMYCAPTAIN_07_01");	//You're not having me on, mate? If what you say is really true, I'm definitely in on it.
 		AI_Output(self,other,"DIA_Jorgen_BEMYCAPTAIN_07_02");	//Errh... there's only a minor problem. I ate those novices out of half their larder.
 		AI_Output(self,other,"DIA_Jorgen_BEMYCAPTAIN_07_03");	//They're hopping mad, those fellows. I don't think that head magician will let me leave here just like that.
-		B_LogEntry(TOPIC_Captain,"Йорген готов стать моим капитаном, но я сначала должен оплатить его долг перед монастырем.");
+		B_LogEntry(TOPIC_Captain,"Jorgen is willing to be my captain, but I'd have to pay his debts at the monastery first.");
 		DIA_Jorgen_BEMYCAPTAIN_OneTime = TRUE;
 	};
 	AI_Output(self,other,"DIA_Jorgen_BEMYCAPTAIN_07_04");	//First, I have to work off my debt with Pyrokar. I'm sorry.

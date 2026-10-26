@@ -80,7 +80,7 @@ func void DIA_Addon_Ramon_FirstWarn_Info()
 		AI_Output(self,other,"DIA_Addon_Ramon_FirstWarn_07_18");	//So tell Franco that Thorus wants a new man. Got it?
 		Log_CreateTopic(TOPIC_Addon_Franco,LOG_MISSION);
 		Log_SetTopicStatus(TOPIC_Addon_Franco,LOG_RUNNING);
-		B_LogEntry(TOPIC_Addon_Franco,"Торусу нужен еще один человек. Это может заинтересовать Франко.");
+		B_LogEntry(TOPIC_Addon_Franco,"Thorus needs a new man for the camp. Franco will be interested.");
 		Info_ClearChoices(DIA_Addon_Ramon_FirstWarn);
 		Info_AddChoice(DIA_Addon_Ramon_FirstWarn,"Thorus? THE Thorus?",DIA_Addon_Ramon_FirstWarn_YES);
 		Info_AddChoice(DIA_Addon_Ramon_FirstWarn,"Thorus? Never heard of him...",DIA_Addon_Ramon_FirstWarn_NO);

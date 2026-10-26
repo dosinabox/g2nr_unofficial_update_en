@@ -288,7 +288,7 @@ func void DIA_Halvor_Zeichen_Info()
 	AI_Output(self,other,"DIA_Halvor_Zeichen_06_00");	//I see. You haven't come just to buy fish.
 	AI_Output(self,other,"DIA_Halvor_Zeichen_06_01");	//(quietly) I'll make you an offer. If you have any silver plates or chalices - I'll take them for a good price.
 	CreateInvItems(self,ItKe_Lockpick,20);
-	B_LogEntry(TOPIC_Diebesgilde,"Халвор купит серебряные тарелки и кубки по очень хорошей цене.");
+	B_LogEntry(TOPIC_Diebesgilde,"Halvor will buy silver plates and chalices for a better price than any other merchant.");
 	self.aivar[AIV_IGNORE_Theft] = TRUE;
 };
 

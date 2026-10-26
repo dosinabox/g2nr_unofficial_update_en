@@ -378,7 +378,7 @@ func void DIA_Rod_Wette_Info()
 	AI_Output(self,other,"DIA_Rod_Wette_06_02");	//Well, you look like a poor sucker. Let's make it 30 gold pieces! Do you even have that much?
 	if(Rod_Gold == FALSE)
 	{
-		B_LogEntry(TOPIC_RodWette,"Род ставит 30 золотых монет на то, что я не смогу удержать его меч.");
+		B_LogEntry(TOPIC_RodWette,"Rod's wagering 30 pieces of gold that I can't hold up his sword.");
 		Rod_Gold = TRUE;
 	};
 	Info_ClearChoices(DIA_Rod_Wette);

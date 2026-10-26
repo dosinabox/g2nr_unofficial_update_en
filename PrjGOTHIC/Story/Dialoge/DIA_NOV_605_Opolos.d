@@ -129,7 +129,7 @@ func void B_Opolos_TeachSTR()
 	{
 		Opolos_TeachSTR = TRUE;
 		Log_CreateTopic(TOPIC_KlosterTeacher,LOG_NOTE);
-		B_LogEntry(TOPIC_KlosterTeacher,"Ополос может помочь мне стать сильнее.");
+		B_LogEntry(TOPIC_KlosterTeacher,"Opolos can help me to become stronger.");
 	};
 };
 

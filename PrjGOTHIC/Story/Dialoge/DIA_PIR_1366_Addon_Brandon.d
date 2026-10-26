@@ -184,7 +184,7 @@ func void DIA_Addon_Brandon_SchnellerHering_Info()
 	B_GiveInvItems(other,self,ItFo_Addon_SchnellerHering,1);
 	B_UseItem(self,ItFo_Addon_SchnellerHering);
 	AI_Output(self,other,"DIA_Addon_Brandon_GiveGrog_04_01");	//Ahh! Down the hatch like liquid fire!
-	B_LogEntries(TOPIC_Addon_BrandonBooze,"Я отдал Брэндону его ужасное пойло. Теперь он готов учить меня.");
+	B_LogEntries(TOPIC_Addon_BrandonBooze,"I have given Brandon that awful rotgut. Now he is ready to train me.");
 	Log_CreateTopic(TOPIC_Addon_PIR_Teacher,LOG_NOTE);
 	B_LogNextEntry(TOPIC_Addon_PIR_Teacher,Log_Text_Addon_BrandonTeach);
 	MIS_Brandon_BringHering = LOG_SUCCESS;

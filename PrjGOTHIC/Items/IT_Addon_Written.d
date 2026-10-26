@@ -25,12 +25,12 @@ func void Use_Hinweis_02()
 	Doc_SetMargins(nDocID,-1,50,50,50,50,1);
 	Doc_PrintLine(nDocID,0,"");
 	Doc_PrintLine(nDocID,0,"");
-	Doc_PrintLine(nDocID,0,"Парни,");
+	Doc_PrintLine(nDocID,0,"Hey people,");
 	Doc_PrintLine(nDocID,0,"");
-	Doc_PrintLines(nDocID,0,"Лу пропал в болотах. Вероятно, его съели болотные акулы.");
-	Doc_PrintLines(nDocID,0,"Но что еще хуже - ключ от двери пропал вместе с ним.");
+	Doc_PrintLines(nDocID,0,"Lou has disappeared in the swamp. He's probably been eaten by swampsharks.");
+	Doc_PrintLines(nDocID,0,"Even worse - the key to the door disappeared with him.");
 	Doc_PrintLine(nDocID,0,"");
-	Doc_PrintLines(nDocID,0,"Кто найдет его, сможет забрать вещи Лу.");
+	Doc_PrintLines(nDocID,0,"Find it and you can keep Lou's stuff.");
 	Doc_PrintLine(nDocID,0,"");
 	Doc_PrintLine(nDocID,0,"Snaf");
 	Doc_Show(nDocID);
@@ -64,13 +64,13 @@ func void Use_Heilrezept_04()
 	Doc_SetMargins(nDocID,-1,50,50,50,50,1);
 	Doc_PrintLine(nDocID,0,"");
 	Doc_PrintLine(nDocID,0,"");
-	Doc_PrintLines(nDocID,0,"Создание лечебного зелья:");
+	Doc_PrintLines(nDocID,0,"Creating a healing potion:");
 	Doc_PrintLine(nDocID,0,"");
-	Doc_PrintLines(nDocID,0,"Необходим один луговой горец и три лечебные эссенции.");
-	Doc_PrintLines(nDocID,0,"Перемешать и варить согласно рецепту лечебного эликсира.");
+	Doc_PrintLines(nDocID,0,"One meadow knotweed and three essences of healing are required.");
+	Doc_PrintLines(nDocID,0,"Pour together and brew according to the recipe for healing elixirs.");
 	Doc_PrintLine(nDocID,0,"");
 	Doc_PrintLine(nDocID,0,"");
-	Doc_PrintLines(nDocID,0,"Это зелье может создать только алхимик, знающий рецепт лечебного эликсира.");
+	Doc_PrintLines(nDocID,0,"This potion can only be created by alchemists who know the recipe for healing elixirs.");
 	Doc_Show(nDocID);
 	if(Npc_IsPlayer(self))
 	{
@@ -110,13 +110,13 @@ func void Use_Manarezept_04()
 	Doc_SetMargins(nDocID,-1,50,50,50,50,1);
 	Doc_PrintLine(nDocID,0,"");
 	Doc_PrintLine(nDocID,0,"");
-	Doc_PrintLines(nDocID,0,"Создание зелья маны:");
+	Doc_PrintLines(nDocID,0,"Creating a mana potion:");
 	Doc_PrintLine(nDocID,0,"");
-	Doc_PrintLines(nDocID,0,"Необходим один луговой горец и три эссенции маны.");
-	Doc_PrintLines(nDocID,0,"Перемешать и варить согласно рецепту эликсира маны.");
+	Doc_PrintLines(nDocID,0,"One meadow knotweed and three essences of magical power are required.");
+	Doc_PrintLines(nDocID,0,"Pour together and brew according to the recipe for mana elixirs.");
 	Doc_PrintLine(nDocID,0,"");
 	Doc_PrintLine(nDocID,0,"");
-	Doc_PrintLines(nDocID,0,"Это зелье может создать только алхимик, знающий рецепт эликсира маны.");
+	Doc_PrintLines(nDocID,0,"This potion can only be created by alchemists who know the recipe for mana elixirs.");
 	Doc_Show(nDocID);
 	if(Npc_IsPlayer(self))
 	{
@@ -155,14 +155,14 @@ func void Use_Hinweis_01()
 	Doc_SetMargins(nDocID,-1,50,50,50,50,1);
 	Doc_PrintLine(nDocID,0,"");
 	Doc_PrintLine(nDocID,0,"");
-	Doc_PrintLine(nDocID,0,"Парни,");
-	Doc_PrintLines(nDocID,0,"В этих сундуках находится неприкосновенный запас.");
-	Doc_PrintLines(nDocID,0,"Он предназначен ДЛЯ ВСЕХ. Но воспользоваться им можно только в случае крайней необходимости");
-	Doc_PrintLines(nDocID,0,"и в разумных пределах.");
-	Doc_PrintLines(nDocID,0,"Надеюсь, все будут придерживаться этого правила.");
+	Doc_PrintLine(nDocID,0,"Hey people,");
+	Doc_PrintLines(nDocID,0,"The stuff in the chests is for emergencies.");
+	Doc_PrintLines(nDocID,0,"And it's for EVERYONE. So only take something if you need it.");
+	Doc_PrintLines(nDocID,0,"And only take as much as you need.");
+	Doc_PrintLines(nDocID,0,"If everybody sticks to this, it will work.");
 	Doc_PrintLine(nDocID,0,"");
 	Doc_PrintLine(nDocID,0,"");
-	Doc_PrintLine(nDocID,0,"Флетчер");
+	Doc_PrintLine(nDocID,0,"Fletcher");
 	Doc_Show(nDocID);
 };
 
@@ -194,11 +194,11 @@ func void Use_William_01()
 	Doc_PrintLine(nDocID,0,"");
 	Doc_PrintLine(nDocID,0,"");
 	Doc_PrintLine(nDocID,0,"William, ");
-	Doc_PrintLines(nDocID,0,"В полнолуние я отвлеку стражу.");
-	Doc_PrintLines(nDocID,0,"Постарайся выбраться отсюда, но будь осторожен!");
-	Doc_PrintLines(nDocID,0,"Если ты пойдешь по дороге, ты сможешь выйти из болот.");
-	Doc_PrintLines(nDocID,0,"Лагерь пиратов находится по другую сторону долины на западе.");
-	Doc_PrintLines(nDocID,0,"Оттуда ты сможешь вернуться домой на корабле.");
+	Doc_PrintLines(nDocID,0,"When the moon is full, the watch will be distracted.");
+	Doc_PrintLines(nDocID,0,"Sneak out - but be careful!");
+	Doc_PrintLines(nDocID,0,"If you follow the log road, you can leave the swamp.");
+	Doc_PrintLines(nDocID,0,"The pirate camp is on the other side of the valley far to the west.");
+	Doc_PrintLines(nDocID,0,"From there it should be easy to get away with the boat.");
 	Doc_PrintLine(nDocID,0,"");
 	Doc_PrintLine(nDocID,0,"");
 	Doc_PrintLine(nDocID,0,"Желаю удачи.");
@@ -243,11 +243,11 @@ func void Use_MCELIXIER_01()
 	Doc_PrintLine(nDocID,0,"");
 	Doc_PrintLine(nDocID,0,NAME_Geist);
 	Doc_PrintLine(nDocID,0,"");
-	Doc_PrintLines(nDocID,0,"Для создания этого эликсира необходим секрет из жал двух кровавых мух.");
-	Doc_PrintLines(nDocID,0,"К нему нужно добавить один экстракт маны и одну лечебную эссенцию.");
-	Doc_PrintLines(nDocID,0,"Перемешать, вскипятить и добавить красный жгучий перец.");
+	Doc_PrintLines(nDocID,0,"The secretion from two bloodfly stingers is required to create this potion.");
+	Doc_PrintLines(nDocID,0,"Add to that one mana extract and one essence of healing.");
+	Doc_PrintLines(nDocID,0,"Finally, stir a bag of red tear-pepper into the boiling decoction.");
 	Doc_PrintLine(nDocID,0,"");
-	Doc_PrintLines(nDocID,0,"Это зелье может приготовить только опытный алхимик, владеющий навыком экстрагирования секрета из жал кровавых мух.");
+	Doc_PrintLines(nDocID,0,"Only an expert alchemist who knows how to extract the secretion from the stingers should try this potion.");
 	Doc_Show(nDocID);
 	if(Npc_IsPlayer(self))
 	{
@@ -289,9 +289,9 @@ func void Use_Pirates_01()
 	Doc_SetFont(nDocID,0,FONT_Book);
 	Doc_PrintLine(nDocID,0,"");
 	Doc_PrintLine(nDocID,0,"");
-	Doc_PrintLines(nDocID,0,"Получите последнюю посылку, предназначенную для нас.");
-	Doc_PrintLines(nDocID,0,"Затем принесите ее в вашу пещеру. Я встречу вас там.");
-	Doc_PrintLines(nDocID,0,"Я заплачу за эту посылку двойную цену.");
+	Doc_PrintLines(nDocID,0,"Get the last delivery meant for us.");
+	Doc_PrintLines(nDocID,0,"Then bring it to your cave. We'll meet there.");
+	Doc_PrintLines(nDocID,0,"I will pay double the value in gold.");
 	Doc_PrintLine(nDocID,0,"");
 	Doc_PrintLines(nDocID,0,"See you.");
 	Doc_PrintLine(nDocID,0,"Tom");
@@ -371,11 +371,11 @@ func void UseLouRezept()
 	Doc_PrintLine(nDocID,0,"Lou's Hammer");
 	Doc_SetFont(nDocID,0,FONT_Book);
 	Doc_PrintLine(nDocID,0,"");
-	Doc_PrintLine(nDocID,0,"Ингредиенты для приготовления Молота:");
+	Doc_PrintLine(nDocID,0,"Ingredients for brewing a Hammer:");
 	Doc_PrintLine(nDocID,0,"");
-	Doc_PrintLines(nDocID,0,"Возьмите бутылку воды, две репы и немного болотной травы.");
-	Doc_PrintLines(nDocID,0,"Добавьте перемолотый зуб болотной акулы.");
-	Doc_PrintLines(nDocID,0,"Поместите все в бутылку, добавьте рома и вскипятите.");
+	Doc_PrintLines(nDocID,0,"Take a water bottle, two turnips and a decent portion of swampweed.");
+	Doc_PrintLines(nDocID,0,"Add the ground teeth of a swampshark.");
+	Doc_PrintLines(nDocID,0,"Put it all in the bottle and boil with a shot of rum.");
 	Doc_PrintLine(nDocID,0,"");
 	Doc_PrintLine(nDocID,0,"Ваше здоровье.");
 	Doc_PrintLine(nDocID,0,"");
@@ -423,7 +423,7 @@ func void UseLouRezept2()
 	Doc_PrintLine(nDocID,0,"");
 	Doc_PrintLines(nDocID,0,"Возьмите старый добрый 'Молот Лу' и перегоните его еще раз.");
 	Doc_PrintLine(nDocID,0,"");
-	Doc_PrintLines(nDocID,0,"Этот напиток способен приготовить только очень опытный винокур.");
+	Doc_PrintLines(nDocID,0,"This mixture should only be made by experienced boozemakers.");
 	Doc_PrintLine(nDocID,0,"");
 	Doc_PrintLines(nDocID,0,"Если за это возьмется дилетант, он рискует ослепнуть и даже лишиться жизни.");
 	Doc_Show(nDocID);
@@ -466,12 +466,12 @@ func void UseRezeptPiratentod()
 	Doc_PrintLine(nDocID,0,"Hasty Herring");
 	Doc_SetFont(nDocID,0,FONT_Book);
 	Doc_PrintLine(nDocID,0,"");
-	Doc_PrintLine(nDocID,0,"Пойло для настоящих мужчин");
+	Doc_PrintLine(nDocID,0,"Small pick-me-up for real men");
 	Doc_PrintLine(nDocID,0,"");
-	Doc_PrintLines(nDocID,0,"Как всегда, необходима бутылка воды. Добавьте немного рома и свежую рыбу.");
+	Doc_PrintLines(nDocID,0,"As usual, you need a water bottle. Fill this with a measure of rum and add a fresh fish.");
 	Doc_PrintLines(nDocID,0,"Как только жидкость станет желтой, выньте рыбу и добавьте пучок свежесорванной снеппер-травы.");
 	Doc_PrintLine(nDocID,0,"");
-	Doc_PrintLines(nDocID,0,"Осторожно! Это пойло обладает очень сильным эффектом.");
+	Doc_PrintLines(nDocID,0,"Careful. The stuff has a powerful kick.");
 	Doc_Show(nDocID);
 	if(Npc_IsPlayer(self))
 	{
@@ -603,13 +603,13 @@ func void UseAxtAnleitung()
 	Doc_PrintLine(nDocID,0,NAME_ItMw_Banditenaxt);
 	Doc_SetFont(nDocID,0,FONT_Book);
 	Doc_PrintLine(nDocID,0,"");
-	Doc_PrintLines(nDocID,0,"Этот топор может выковать любой, знакомый с основами кузнечного дела.");
+	Doc_PrintLines(nDocID,0,"Anyone who knows the basics of forging can make a special axe.");
 	Doc_PrintLines(nDocID,0,"Необходимы два куска раскаленной сырой стали, один кусок руды и три зуба волка, снеппера или подобного им зверя.");
 	Doc_PrintLine(nDocID,0,"");
 	Doc_PrintLines(nDocID,0,"Перекуйте на наковальне руду и зубы вместе со сталью.");
 	Doc_PrintLine(nDocID,0,"");
 	Doc_PrintLine(nDocID,0,"");
-	Doc_PrintLines(nDocID,0,"Такой топор очень легок и наносит значительный урон.");
+	Doc_PrintLines(nDocID,0,"An axe like this is very easy to use and does significant damage.");
 	Doc_Show(nDocID);
 	if(Npc_IsPlayer(self))
 	{

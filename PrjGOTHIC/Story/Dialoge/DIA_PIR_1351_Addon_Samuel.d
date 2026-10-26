@@ -295,7 +295,7 @@ func void B_BuildSamuelDrinksDialog()
 	Info_AddChoice(DIA_Addon_Samuel_Stronger,Dialog_Back,DIA_Addon_Samuel_Stronger_Back);
 	if(Samuel_Knows_SchlafHammer == TRUE)
 	{
-		Info_AddChoice(DIA_Addon_Samuel_Stronger,B_BuildPriceString("Двойной Молот Лу",Value_SchlafHammer),DIA_Addon_Samuel_Stronger_LousDoubleHammer);
+		Info_AddChoice(DIA_Addon_Samuel_Stronger,B_BuildPriceString("Lou's Double Hammer",Value_SchlafHammer),DIA_Addon_Samuel_Stronger_LousDoubleHammer);
 	};
 	if(Samuel_Knows_LousHammer == TRUE)
 	{

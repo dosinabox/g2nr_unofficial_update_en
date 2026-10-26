@@ -163,7 +163,7 @@ func void DIA_Bilgot_KNOWSLEADSNAPPER_Info()
 	B_LogEntries(TOPIC_FajethKillSnapper,"Билгот рассказал мне о вожаке стаи снепперов. Он должен быть у старой сторожевой башни.");
 	Log_CreateTopic(TOPIC_BilgotEscort,LOG_MISSION);
 	Log_SetTopicStatus(TOPIC_BilgotEscort,LOG_RUNNING);
-	B_LogNextEntry(TOPIC_BilgotEscort,"Билгот хочет, чтобы я вывел его из долины.");
+	B_LogNextEntry(TOPIC_BilgotEscort,"Bilgot wants me to get him out of the valley.");
 };
 
 

@@ -381,7 +381,7 @@ func void DIA_Addon_Greg_BanditArmor_Info()
 		B_LogEntries(TOPIC_Addon_BDTRuestung,"я разобралс€ с бритвозубами дл€ √рега и теперь могу забрать доспехи у Ѕонеса.");
 		Log_CreateTopic(TOPIC_Addon_ScoutBandits,LOG_MISSION);
 		Log_SetTopicStatus(TOPIC_Addon_ScoutBandits,LOG_RUNNING);
-		B_LogNextEntry(TOPIC_Addon_ScoutBandits,"я должен узнать, дл€ чего бандиты пришли в долину, и сообщить √регу.");
+		B_LogNextEntry(TOPIC_Addon_ScoutBandits,"I'm supposed to find out for Greg why the bandits came to this valley in the first place.");
 		MIS_Greg_ScoutBandits = LOG_RUNNING;
 	};
 };

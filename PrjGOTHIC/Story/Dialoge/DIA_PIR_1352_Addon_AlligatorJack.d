@@ -606,7 +606,7 @@ func void DIA_Addon_AlligatorJack_HuntEnd_Info()
 	Log_CreateTopic(TOPIC_Addon_BringMeat,LOG_MISSION);
 	Log_SetTopicStatus(TOPIC_Addon_BringMeat,LOG_RUNNING);
 	B_LogEntry(TOPIC_Addon_BringMeat,"Alligator Jack gave me 10 pieces of meat. I'm supposed to take them to Morgan.");
-	Log_AddEntry(TOPIC_Addon_RatHunt,"Охота была удачной. Мы убили несколько болотных крыс.");
+	Log_AddEntry(TOPIC_Addon_RatHunt,"The hunt was successful. We caught several swamp rats.");
 	MIS_KrokoJagd = LOG_SUCCESS;
 	if(AlligatorJack_KrokosKilled > 0)
 	{

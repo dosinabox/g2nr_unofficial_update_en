@@ -250,7 +250,7 @@ func void DIA_1013_BANDIT_NAME_Info()
 	{
 		Log_CreateTopic(TOPIC_Bandits,LOG_MISSION);
 		Log_SetTopicStatus(TOPIC_Bandits,LOG_RUNNING);
-		B_LogEntry(TOPIC_Bandits,"За мной охотятся бандиты. У них есть листок с моим изображением. Интересно, что все это значит.");
+		B_LogEntry(TOPIC_Bandits,"Some bandits are after me. They've got a wanted note. I wonder what's behind it all.");
 		MIS_Steckbriefe = LOG_RUNNING;
 	};
 };
@@ -283,7 +283,7 @@ func void DIA_1013_BANDIT_DEXTER_Info()
 	AI_Output(self,other,"DIA_1013_BANDIT_DEXTER_01_04");	//There's a watch tower up there, and a few mines. He has his hideout somewhere nearby.
 	if(MIS_Steckbriefe != LOG_SUCCESS)
 	{
-		B_LogEntry(TOPIC_Bandits,"Главаря бандитов зовут Декстер. Он скрывается в шахте около поместья лендлорда.");
+		B_LogEntry(TOPIC_Bandits,"The bandits' leader is Dexter. He's hiding out in a mine near the landowner's.");
 	};
 	if(B_GiveInvItems(other,self,ItMi_Gold,10))
 	{

@@ -37,8 +37,8 @@ func void DIA_Parcival_Schurfer_Info()
 	AI_Output(self,other,"DIA_Parcival_Schurfer_13_04");	//The other two groups set out together.
 	AI_Output(self,other,"DIA_Parcival_Schurfer_13_05");	//Jergan, one of our scouts, has reported that they set up camp near a large tower.
 	B_LogEntry(TOPIC_ScoutMine,"It would seem wiser not to take a direct route to the scrapers. I should avoid woods and orcs in particular.");
-	Log_AddEntry(TOPIC_ScoutMine,"Группа Маркоса пошла по направлению к старой шахте. Их разведчиком был рудокоп Гримс.");
-	Log_AddEntry(TOPIC_ScoutMine,"Другие две группы вышли вместе. Они разбили лагерь неподалеку от большой башни.");
+	Log_AddEntry(TOPIC_ScoutMine,"Marcos' group went towards what used to be the old mine. Their scout is the digger Grimes.");
+	Log_AddEntry(TOPIC_ScoutMine,"The other two groups set out together. They've set up camp near a large tower.");
 };
 
 

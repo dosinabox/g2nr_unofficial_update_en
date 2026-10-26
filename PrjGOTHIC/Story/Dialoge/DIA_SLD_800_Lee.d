@@ -1733,7 +1733,7 @@ func void DIA_Lee_GetShip_Info()
 	else if((other.guild == GIL_SLD) || (other.guild == GIL_DJG))
 	{
 		AI_Output(self,other,"DIA_Lee_GetShip_04_05");	//I have a forged letter of authorization here. With that the ship's guards will let you pass.
-		B_LogEntry(TOPIC_Ship,"Ох, старина Ли! Он раздобыл поддельное письмо, которое позволит мне попасть на корабль паладинов.");
+		B_LogEntry(TOPIC_Ship,"Good old Lee. He's got a forged letter that will enable me to board the paladins' ship.");
 	};
 	AI_Output(self,other,"DIA_Lee_GetShip_04_06");	//But that isn't everything. To navigate the ship, you need a captain, a crew and so on.
 	AI_Output(self,other,"DIA_Lee_GetShip_04_07");	//There's a whole string of requirements involved.
@@ -1752,7 +1752,7 @@ func void DIA_Lee_GetShip_torlof()
 	AI_Output(self,other,"DIA_Lee_GetShip_torlof_04_01");	//As far as I know, Torlof used to go to sea. He knows what's what.
 	if(!Npc_KnowsInfo(other,DIA_Torlof_BEMYCAPTAIN))
 	{
-		B_LogEntry(TOPIC_Captain,"Торлоф - старый морской волк. Возможно, он захочет стать моим капитаном.");
+		B_LogEntry(TOPIC_Captain,"Torlof is an old sailor, maybe he wants to be my captain.");
 	};
 	TorlofIsSailor = TRUE;
 };
@@ -1764,7 +1764,7 @@ func void DIA_Lee_GetShip_crew()
 	AI_Output(self,other,"DIA_Lee_GetShip_crew_04_02");	//If you need a smith in your crew, you should ask Bennet. He is certainly the best you'll find.
 	if(SCToldBennetHeKnowWhereEnemy == FALSE)
 	{
-		B_LogEntry(TOPIC_Crew,"Что касается моей команды, здесь Ли мало чем может помочь мне. Но все же он дал совет - набирать только людей, которым я могу доверять. Я, пожалуй, спрошу Беннета, может быть, ему это будет интересно.");
+		B_LogEntry(TOPIC_Crew,"As for my crew, there wasn't much Lee could do for me there. But he did say I should only take people I can trust. Also, I'm to ask Bennet, he might be interested.");
 	}
 	else
 	{

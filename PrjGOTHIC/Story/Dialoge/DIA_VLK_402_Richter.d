@@ -286,7 +286,7 @@ func void DIA_Richter_PermissionForShip_Info()
 	AI_Output(self,other,"DIA_Richter_PermissionForShip_10_07");	//Here's your authorization. Now leave. I shall deal with you later.
 	CreateInvItems(self,ItWr_ForgedShipLetter_MIS,1);
 	B_GiveInvItems(self,other,ItWr_ForgedShipLetter_MIS,1);
-	B_LogEntry(TOPIC_Ship,"Письмо о подтверждении полномочий должно позволить без проблем завладеть кораблем. Интересно, что скажет на это Ли.");
+	B_LogEntry(TOPIC_Ship,"The letter of authorization should make it easy as winking to get possession of the ship. I wonder what Lee will say.");
 	MIS_RichtersPermissionForShip = LOG_SUCCESS;
 	B_GivePlayerXP(XP_RichtersPermissionForShip);
 };

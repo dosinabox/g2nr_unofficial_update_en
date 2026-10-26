@@ -140,7 +140,7 @@ func void DIA_Addon_Nefarius_SCbringOrnaments_Info()
 	Log_CreateTopic(TOPIC_Addon_Ornament,LOG_MISSION);
 	Log_SetTopicStatus(TOPIC_Addon_Ornament,LOG_RUNNING);
 	B_LogEntry(TOPIC_Addon_Ornament,"The ornamental ring has been put back together. I am to get it from Saturas.");
-	Log_AddEntry(TOPIC_Addon_Ornament,"Нефариус хочет активировать портал при помощи украшенного кольца. Ему все еще не хватает трех частей этого кольца. Я должен найти их. Он дал мне карту, на которой отмечены места, где я должен искать фрагменты.");
+	Log_AddEntry(TOPIC_Addon_Ornament,"Nefarius wants to activate the portal mechanism using an ornamental ring. He is still missing three fragments of the ring. I am supposed to get them for him. He gave me a map with the places where I should look for the fragments marked.");
 	SC_KnowsPortal = TRUE;
 	if((Kapitel >= 3) && (other.guild == GIL_KDF) && (Vino_isAlive_Kap3 == TRUE) && !C_VinoDementorsDead())
 	{

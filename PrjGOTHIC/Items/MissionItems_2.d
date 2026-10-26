@@ -33,12 +33,12 @@ func void UsePaladinLetter()
 	Doc_SetFont(nDocID,-1,FONT_Book);
 	Doc_SetMargins(nDocID,-1,50,50,50,50,1);
 	Doc_PrintLine(nDocID,0,"");
-	Doc_PrintLine(nDocID,0,"Лорд Хаген!");
+	Doc_PrintLine(nDocID,0,"Lord Hagen!");
 	Doc_PrintLine(nDocID,0,"");
 	Doc_PrintLines(nDocID,0,"Экспедиция в Долину Рудников завершилась провалом. Мы понесли огромные потери. Те, кому удалось выжить, заперты в замке, окруженном орками.");
-	Doc_PrintLines(nDocID,0,"Мы неоднократно подвергались нападению драконов. Они опустошили земли вокруг замка. Надеюсь, с помощью Инноса мы сможем продержаться до прибытия подкрепления. Сами прорвать кольцо мы не сможем.");
+	Doc_PrintLines(nDocID,0,"We have been attacked by dragons many times. They have devastated the lands around the castle. With Innos' help we shall prevail until reinforcements arrive. A sortie is impossible.");
 	Doc_PrintLine(nDocID,0,"");
-	Doc_PrintLine(nDocID,0,"Да поможет нам Иннос.");
+	Doc_PrintLine(nDocID,0,"May Innos keep us all.");
 	Doc_PrintLine(nDocID,0,"");
 	Doc_PrintLine(nDocID,0,"Garond");
 	Doc_Show(nDocID);
@@ -73,10 +73,10 @@ func void UseLetterForGorn()
 	Doc_PrintLine(nDocID,0,"");
 	Doc_PrintLine(nDocID,0,"");
 	Doc_PrintLine(nDocID,0,"");
-	Doc_PrintLine(nDocID,0,"Горн!");
+	Doc_PrintLine(nDocID,0,"Gorn!");
 	Doc_PrintLine(nDocID,0,"");
-	Doc_PrintLines(nDocID,0,"Гаронд согласился освободить тебя - за 1000 золотых.");
-	Doc_PrintLines(nDocID,0,"Так что если у тебя есть где-то припрятанное золотишко, самое время сказать об этом.");
+	Doc_PrintLines(nDocID,0,"Garond has agreed to set you free - for 1000 pieces of gold.");
+	Doc_PrintLines(nDocID,0,"So, if you have any gold stacked away somewhere, now would be a good time to reveal it.");
 	Doc_PrintLine(nDocID,0,"");
 	Doc_PrintLine(nDocID,0,"");
 	Doc_PrintLine(nDocID,0,"Milten");
@@ -201,14 +201,14 @@ func void UseItwr_Silvestro()
 	Doc_SetFont(nDocID,-1,FONT_Book);
 	Doc_SetMargins(nDocID,-1,50,50,50,50,1);
 	Doc_PrintLine(nDocID,0,"");
-	Doc_PrintLine(nDocID,0,"От королевского паладина Сильвестро");
+	Doc_PrintLine(nDocID,0,"From the King's paladin Silvestro");
 	Doc_PrintLine(nDocID,0,"");
-	Doc_PrintLines(nDocID,0,"Нас ждет еще один день раскопок. Сегодня мы собираемся пробиться через стену и углубиться дальше в скалу.");
-	Doc_PrintLines(nDocID,0,"У меня нехорошие предчувствия, поэтому я намереваюсь спрятать руду.");
+	Doc_PrintLines(nDocID,0,"Another day of scraping awaits. Today we intend to break through the wall and dig deeper into the rock.");
+	Doc_PrintLines(nDocID,0,"I've got a bad feeling about this, so I'm going to have the ore hidden away.");
 	Doc_PrintLines(nDocID,0,"Диего единственный из нас, кто хорошо ориентируется здесь. Я вынужден доверять ему. Он перенесет ящики в безопасное место - но я не позволю ему пойти одному.");
-	Doc_PrintLines(nDocID,0,"Эту руду нужно сохранить во что бы то ни стало, поэтому я отправляю с Диего двух рыцарей.");
+	Doc_PrintLines(nDocID,0,"The ore must be protected at all costs, so I'm sending two knights to go with Diego.");
 	Doc_PrintLine(nDocID,0,"");
-	Doc_PrintLine(nDocID,0,"Да здравствует король.");
+	Doc_PrintLine(nDocID,0,"Long live the King.");
 	Doc_PrintLine(nDocID,0,"");
 	Doc_PrintLine(nDocID,0,"Silvestro");
 	Doc_Show(nDocID);
@@ -348,14 +348,14 @@ func void UseBloodMIS()
 	Doc_SetMargins(nDocID,-1,50,50,50,50,1);
 	Doc_PrintLine(nDocID,0,"");
 	Doc_PrintLine(nDocID,0,"");
-	Doc_PrintLines(nDocID,0,"Жало кровавых мух содержит смертельный яд, и ни один человек в здравом уме не возьмет его в руки.");
-	Doc_PrintLines(nDocID,0,"Если только он не владеет искусством извлечения жала и его обработки.");
-	Doc_PrintLines(nDocID,0,"Жало необходимо аккуратно разрезать острым ножом от кончика до основания.");
-	Doc_PrintLines(nDocID,0,"Верхний слой удаляется. Затем разрезается ткань вокруг желез.");
+	Doc_PrintLines(nDocID,0,"The stinger of a bloodfly contains a deadly venom that no person of sane mind would ever take.");
+	Doc_PrintLines(nDocID,0,"Unless he knows the art of removing the stinger and the following rule.");
+	Doc_PrintLines(nDocID,0,"The stinger is cut open tidily by running a sharp blade from the tip to the shaft.");
+	Doc_PrintLines(nDocID,0,"The upper skin layer is removed. The exposed tissue is cut open around the glands.");
 	Doc_PrintLines(nDocID,0,"Выделяющаяся при разрезе жидкость обладает лечебными свойствами.");
 	Doc_PrintLines(nDocID,0,"Однако, со временем человеческий организм становится невосприимчивым к этой лечебной субстанции.");
 	Doc_PrintLine(nDocID,0,"");
-	Doc_PrintLine(nDocID,0,"Дамарок");
+	Doc_PrintLine(nDocID,0,"Damarok");
 	Doc_Show(nDocID);
 	if(Knows_Bloodfly == FALSE)
 	{
@@ -395,8 +395,8 @@ func void UsePfandbrief()
 	Doc_PrintLines(nDocID,0,"Залог: Орнаментированный золотой кубок из коллекции кровавых кубков.");
 	Doc_PrintLine(nDocID,0,"");
 	Doc_PrintLine(nDocID,0,"Подписали:");
-	Doc_PrintLine(nDocID,0,"Лютеро, торговец");
-	Doc_PrintLine(nDocID,0,"Лемар, ростовщик");
+	Doc_PrintLine(nDocID,0,"Lutero, merchant");
+	Doc_PrintLine(nDocID,0,"Lehmar, pawnbroker");
 	Doc_Show(nDocID);
 };
 
@@ -495,7 +495,7 @@ func void UseManowar()
 	Doc_SetFont(nDocID,-1,FONT_Book);
 	Doc_SetMargins(nDocID,-1,50,50,50,50,1);
 	Doc_PrintLine(nDocID,0,"");
-	Doc_PrintLines(nDocID,0,"Клич Доминика");
+	Doc_PrintLines(nDocID,0,"Dominique's Cry");
 	Doc_PrintLine(nDocID,0,"");
 	Doc_PrintLines(nDocID,0,"Мы заслужим Его уважение");
 	Doc_PrintLines(nDocID,0,"Иннос всегда со мной и моими братьями");
@@ -539,11 +539,11 @@ func void UseKDWLetter()
 	Doc_SetMargins(nDocID,-1,50,50,50,50,1);
 	Doc_PrintLine(nDocID,0,"");
 	Doc_PrintLine(nDocID,0,"");
-	Doc_PrintLines(nDocID,0,"Мы покинули лагерь. Теперь, когда Барьер пал, мы отправимся на поиски центра разрушения. Возможно, там мы найдем ответы на вопросы, которые мы задавали столько долгих лет. Одному Аданосу ведомо, куда приведет нас наш путь.");
+	Doc_PrintLines(nDocID,0,"We have left the camp. Now that the Barrier has fallen, we will seek out the center of the destruction. Maybe we will find there the answers we have sought for so many years. Adanos alone knows where our journey will take us.");
 	Doc_PrintLine(nDocID,0,"");
 	Doc_PrintLine(nDocID,0,"");
 	Doc_PrintLine(nDocID,0,"");
-	Doc_PrintLines(nDocID,0,"Да пребудет с нами Аданос.");
+	Doc_PrintLines(nDocID,0,"Adanos is with us.");
 	Doc_PrintLine(nDocID,0,"Saturas");
 	Doc_Show(nDocID);
 };
@@ -574,8 +574,8 @@ func void UseGilbertLetter()
 	Doc_PrintLine(nDocID,0,"");
 	Doc_PrintLine(nDocID,0,"");
 	Doc_PrintLine(nDocID,0,"");
-	Doc_PrintLines(nDocID,0,"С меня хватит. Я устал прятаться здесь. И если слухи верны - Барьер, наконец, пал.");
-	Doc_PrintLines(nDocID,0,"Вряд ли кто-то будет искать меня сейчас. Меня уже достала эта пещера и вся эта чертова долина. Пришло время возвращаться домой.");
+	Doc_PrintLines(nDocID,0,"I'm fed up. I've been hiding here long enough. And if I heard rightly, the Barrier's finally fallen.");
+	Doc_PrintLines(nDocID,0,"It seems unlikely anyone will look for me now. I've had enough of this cave and the whole damn valley. It's time I went home.");
 	Doc_PrintLine(nDocID,0,"");
 	Doc_PrintLine(nDocID,0,"");
 	Doc_PrintLine(nDocID,0,"");

@@ -50,7 +50,7 @@ func void Use_XardasErmahnungFuerIdioten()
 	Doc_PrintLine(nDocID,0,"");
 	Doc_PrintLine(nDocID,0,"");
 	Doc_PrintLine(nDocID,0,"");
-	Doc_PrintLines(nDocID,0,"Мой юный протеже, ты очень разочаровал меня. Как ты мог отплыть на корабле и не взять Глаз Инноса?");
+	Doc_PrintLines(nDocID,0,"My young prot?g?, you disappoint me greatly. How could you leave on the ship and not take the Eye of Innos?");
 	Doc_PrintLines(nDocID,0,"Мне остается только надеяться, что у твоей халатности есть пределы. В противном случае тебе никогда не удастся избавить мир от Зла и мне придется лично казнить тебя за твою тупость.");
 	Doc_PrintLine(nDocID,0,"");
 	Doc_PrintLine(nDocID,0,"");
@@ -85,14 +85,14 @@ func void Use_Krypta_Garon()
 	Doc_SetFont(nDocID,-1,FONT_Book);
 	Doc_SetMargins(nDocID,-1,50,50,50,50,1);
 	Doc_PrintLine(nDocID,0,"");
-	Doc_PrintLines(nDocID,0,"Все пошло прахом. Я тщетно пытался удержать Инубиса на пути добра.");
+	Doc_PrintLines(nDocID,0,"I have failed. In vain I have tried to keep Inubis on the path of Good.");
 	Doc_PrintLines(nDocID,0,"Сначала мне показалось, что я уже мертв. Но кое-какая сила все еще осталась в старых костях Ивана.");
-	Doc_PrintLines(nDocID,0,"Инубис восстал из мертвых. Изгнанный древним орденом паладинов, теперь он ищет отмщения за свое проклятие.");
+	Doc_PrintLines(nDocID,0,"Inubis has arisen from the dead. Banished by the ancient order of the paladins, he now seeks revenge for his curse.");
 	Doc_PrintLines(nDocID,0,"Вместе с ним многие из его последователей. Я не могу понять, как такой предводитель, как Инубис, мог стать таким Злом.");
 	Doc_PrintLines(nDocID,0,"Я нашел его могилу в этом склепе. Но я не уверен, удастся ли мне сообщить о своей находке. Поэтому я пишу эти строки и надеюсь, что кто-нибудь найдет их.");
-	Doc_PrintLines(nDocID,0,"Знайте. Грозный враг пытается дотянуться до праведных душ. Инубис будет не последним.");
+	Doc_PrintLines(nDocID,0,"Be warned. A mighty enemy is reaching out for the souls of the just. Inubis will not be the last.");
 	Doc_PrintLine(nDocID,0,"");
-	Doc_PrintLine(nDocID,0,"Да спасет Иннос ваши души.");
+	Doc_PrintLine(nDocID,0,"May Innos save your souls.");
 	Doc_PrintLine(nDocID,0,"");
 	Doc_PrintLine(nDocID,0,"                                 Иван");
 	Doc_Show(nDocID);
@@ -167,18 +167,18 @@ func void Use_ItWr_LastDoorToUndeadDrgDI_MIS()
 	Doc_SetMargins(nDocID,-1,50,50,50,50,1);
 	Doc_PrintLine(nDocID,0,"");
 	Doc_PrintLine(nDocID,0,"");
-	Doc_PrintLines(nDocID,0,"КАДОШ");
+	Doc_PrintLines(nDocID,0,"KHADOSH");
 	Doc_PrintLine(nDocID,0,"");
-	Doc_PrintLines(nDocID,0,"ЭМЕМ КАДАР");
+	Doc_PrintLines(nDocID,0,"EMEM KADAR");
 	Doc_PrintLine(nDocID,0,"");
 	Doc_PrintLine(nDocID,0,"");
-	Doc_PrintLines(nDocID,0,"Глаз Силы освещает твой путь.");
+	Doc_PrintLines(nDocID,0,"The Eye of Power illuminate your path.");
 	Doc_Show(nDocID);
 	if(Read_LastDoorToUndeadDrgDI_MIS == FALSE)
 	{
 		if(!Npc_HasItems(hero,ItMi_PowerEye))
 		{
-			B_LogEntry_Instant(TOPIC_HallenVonIrdorath,"Свиток черного мага содержит слова КАДОШ ЭМЕМ КАДАР. Это похоже на какую-то магическую формулу, но для чего она используется - и что такое Глаз Силы?");
+			B_LogEntry_Instant(TOPIC_HallenVonIrdorath,"The black magician's scroll contained the words KHADOSH EMEM KADAR. It sounds like some kind of magic formula, but what is it used for - and what is the Eye of Power?");
 		}
 		else
 		{
@@ -227,14 +227,14 @@ func void Use_RezeptFuerMegaTrank()
 	Doc_SetMargins(nDocID,-1,50,50,50,50,1);
 	Doc_SetFont(nDocID,0,FONT_Book);
 	Doc_PrintLine(nDocID,0,"");
-	Doc_PrintLines(nDocID,0,"Я вернул к жизни древнее искусство. Боюсь, правда, Феодарон не оценит мои достижения.");
+	Doc_PrintLines(nDocID,0,"I have revived an ancient art. I fear Feodaron would not be impressed with my achievement.");
 	Doc_PrintLines(nDocID,0,"Это, попросту говоря, означает, что я должен превратить весь его выводок в зелье. Если бы только он не сидел на своих яйцах все время как курица, я бы попытался.");
 	Doc_PrintLine(nDocID,0,"");
 	Doc_PrintLine(nDocID,0,NAME_MegaDrink);
 	Doc_PrintLine(nDocID,0,"");
 	Doc_PrintLines(nDocID,0,"10 dragon eggs, one powderized black pearl and a pinch of sulfur.");
-	Doc_PrintLines(nDocID,0,"Эту смесь нужно довести до кипения, постоянно помешивая, и пропустить через дистиллятор.");
-	Doc_PrintLines(nDocID,0,"Получившийся эликсир нужно использовать с осторожностью. Он обладает сильными побочными эффектами и может отрицательно повлиять на ману.");
+	Doc_PrintLines(nDocID,0,"The emulsion is brought to the boil and must be stirred constantly as it passes through the distiller.");
+	Doc_PrintLines(nDocID,0,"The elixir must be used with care. It has strong side effects and can upset the entire mana system.");
 	Doc_Show(nDocID);
 	if(Npc_IsPlayer(self))
 	{
@@ -274,13 +274,13 @@ func void Use_Diary_BlackNovice()
 	Doc_SetMargins(nDocID,0,275,20,30,20,1);
 	Doc_SetFont(nDocID,0,FONT_Book);
 	Doc_PrintLine(nDocID,0,"");
-	Doc_PrintLines(nDocID,0,"Я жду посвящения вот уже 36 дней. Я начинаю сомневаться, что меня вообще посвятят. Но я сделал все, что они просили. Я прислуживал им как мальчик на побегушках.");
-	Doc_PrintLines(nDocID,0,"Ключник приказал мне закрыть решетку. Я еще не сделал этого. Если все и дальше будет идти в том же духе, любой сможет запросто пройти через ворота.");
-	Doc_PrintLines(nDocID,0,"Как жаль, что я не помню комбинацию.");
+	Doc_PrintLines(nDocID,0,"I've been waiting to be called up for 36 days now. I'm beginning to doubt they'll take me on. But I've done all they asked me to. I've fetched and carried for them like some old housemaid.");
+	Doc_PrintLines(nDocID,0,"The key master instructed me to seal the bars. I still haven't gotten around to it. If things go on this way, anyone might just stroll in through the gate.");
+	Doc_PrintLines(nDocID,0,"It's a shame I can't remember the combinations.");
 	Doc_SetMargins(nDocID,-1,30,20,275,20,1);
 	Doc_SetFont(nDocID,1,FONT_Book);
 	Doc_PrintLine(nDocID,1,"");
-	Doc_PrintLines(nDocID,1,"Я проник в большой зал уже давным-давно. Я не могу дождаться, когда увижу Мастера. Интересно, позволят ли мне видеть его, когда я стану одним из них.");
+	Doc_PrintLines(nDocID,1,"I'd have sneaked into the great Hall ages ago. I can hardly wait to see the Master. I wonder if they'll let me see him once I'm one of them.");
 	Doc_PrintLine(nDocID,1,"");
 	Doc_PrintLines(nDocID,1,"Вчера я попытал счастья. Но потерпел неудачу в двух камерах с рычагами еще до того, как смог нажать три переключателя в западном крыле в правильном порядке. Этот пес закрыл камеры! Завтра я попытаюсь стащить у него ключ...");
 	Doc_Show(nDocID);
@@ -323,8 +323,8 @@ func void Use_ZugBruecke()
 	Doc_SetFont(nDocID,0,FONT_Book);
 	Doc_PrintLine(nDocID,0,"");
 	Doc_PrintLine(nDocID,0,"");
-	Doc_PrintLines(nDocID,0,"Меня не интересует, сможете вы пересечь мост с другой стороны или нет. Если вам интересно мое мнение - вы все заслуживаете гореть в аду.");
-	Doc_PrintLines(nDocID,0,"Я собираюсь оставить мост поднятым до тех пор, пока я нахожусь здесь. И если я замечу, что кто-то пытается нажать переключатели при помощи лука и стрелы, я лично вздерну этого идиота на ближайшем дереве!");
+	Doc_PrintLines(nDocID,0,"I don't care if you can cross the bridge from the other side or not. If I had any say, you'd all rot in hell.");
+	Doc_PrintLines(nDocID,0,"I'm gonna leave the bridge drawn in as long as I'm in my domain. And if I catch one more person trying to hit the switches with a bow and arrow to get over, I will personally hang the idiot from the nearest tree!");
 	Doc_PrintLine(nDocID,0,"");
 	Doc_PrintLine(nDocID,0,"");
 	Doc_PrintLine(nDocID,0,"");

@@ -18,7 +18,7 @@ func void Use_Bookstand_01_S1()
 		Doc_PrintLines(nDocID,1,"Это Испытание должно позволять дать оценку мудрости, силе и ловкости послушника. Следовательно, он должен пройти три испытания, каждое из которых дается ему одним из магов Высшего Совета, прежде чем ему будет позволено принять Клятву Огня и присоединиться к Соглашению Огня.");
 		Doc_PrintLine(nDocID,1,"");
 		Doc_PrintLine(nDocID,1,"");
-		Doc_PrintLines(nDocID,1,"Такова воля Инноса и так тому и быть.");
+		Doc_PrintLines(nDocID,1,"Such is the will of Innos and so it shall be done.");
 		Doc_PrintLine(nDocID,1,"");
 		Doc_PrintLine(nDocID,1,"");
 		Doc_PrintLine(nDocID,1,"");
@@ -29,7 +29,7 @@ func void Use_Bookstand_01_S1()
 			Knows_Fire_Contest = TRUE;
 			Log_CreateTopic(TOPIC_FireContest,LOG_MISSION);
 			Log_SetTopicStatus(TOPIC_FireContest,LOG_RUNNING);
-			B_LogEntry_Instant(TOPIC_FireContest,"Будучи послушником, я имею право требовать прохождения Испытания Огнем. Каждый из трех магов Высшего Совета должен дать мне задание. Если я пройду эти испытания, я буду принят в Круг Огня.");
+			B_LogEntry_Instant(TOPIC_FireContest,"As a novice, I have a right to demand the Test of Fire. This entails each of the three magicians from the High Council setting me a test. If I pass these trials, I will be accepted into the Circle of Fire.");
 		};
 	};
 };
@@ -76,7 +76,7 @@ func void Use_FINALDRAGONEQUIPMENT_S1()
 				PLAYER_TALENT_RUNES[SPL_PalTeleportSecret] = TRUE;
 				PrintScreen(PRINT_LearnPalTeleportSecret,-1,-1,FONT_Screen,4);
 				Log_CreateTopic(TOPIC_TalentRunes,LOG_NOTE);
-				B_LogEntry_Instant(TOPIC_TalentRunes,"Для создания руны необходимы специфические ингредиенты. При помощи этих ингредиентов и чистого рунного камня, можно создать руну на рунном столе.");
+				B_LogEntry_Instant(TOPIC_TalentRunes,"To create a rune I need certain ingredients for each one. Using those ingredients and a blank runestone I can create the desired rune at a rune table.");
 				Log_AddEntry(TOPIC_TalentRunes,"Ингредиенты для руны 'Секретный телепорт': 1 святая вода.");
 			};
 		}

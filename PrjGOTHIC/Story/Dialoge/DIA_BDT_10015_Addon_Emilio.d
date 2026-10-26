@@ -173,7 +173,7 @@ func void DIA_Addon_Emilio_Senyan_Info()
 	AI_Output(self,other,"DIA_Addon_BDT_10015_Emilio_Senyan_10_05");	//Quite the opposite. (snidely) The bastard worked for Esteban.
 	if(MIS_Judas == LOG_RUNNING)
 	{
-		B_LogEntry(TOPIC_Addon_Esteban,"Ёмилио не на стороне Ёстебана.");
+		B_LogEntry(TOPIC_Addon_Esteban,"Emilio is not on Esteban's side.");
 	};
 };
 
@@ -237,7 +237,7 @@ func void DIA_Addon_Emilio_VonEmilio_Info()
 	};
 	if(MIS_Judas == LOG_RUNNING)
 	{
-		B_LogEntry(TOPIC_Addon_Esteban,"Ёмилио думает, что Ћеннар - идиот.");
+		B_LogEntry(TOPIC_Addon_Esteban,"Emilio thinks that Lennar is an idiot.");
 	};
 	AI_StopProcessInfos(self);
 };
@@ -277,7 +277,7 @@ func void DIA_Addon_Emilio_HilfMir_Info()
 	AI_Output(self,other,"DIA_Addon_Emilio_HilfMir_10_05");	//Huno... go to Huno. He must know something about this business.
 	if(MIS_Judas == LOG_RUNNING)
 	{
-		B_LogEntry(TOPIC_Addon_Esteban,"Ёмилио наконец назвал им€: ’уно.");
+		B_LogEntry(TOPIC_Addon_Esteban,"Emilio has finally coughed up a name: Huno.");
 	};
 	Emilio_TellAll = TRUE;
 };

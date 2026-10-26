@@ -220,7 +220,7 @@ func void DIA_Maleth_ToTheCity_Info()
 	if(VisibleGuild(other) != GIL_BAU)
 	{
 		AI_Output(self,other,"DIA_Maleth_ToTheCity_08_06");	//But that won't do you any good. You don't look like a farmer.
-		Log_AddEntry(TOPIC_City," онечно, € должен быть похож на фермера.");
+		Log_AddEntry(TOPIC_City,"Of course, I'd have to look like a farmer first.");
 	};
 	AI_Output(other,self,"DIA_Maleth_ToTheCity_15_07");	//I see.
 };

@@ -118,13 +118,13 @@ func void DIA_Addon_Saturas_ADWStart_wastun2()
 	MIS_Addon_Saturas_GoToRaven = LOG_RUNNING;
 	Log_CreateTopic(TOPIC_Addon_RavenKDW,LOG_MISSION);
 	Log_SetTopicStatus(TOPIC_Addon_RavenKDW,LOG_RUNNING);
-	B_LogEntries(TOPIC_Addon_RavenKDW,"Ворон оскверняет святой храм Аданоса. Я должен остановить его, даже если мне придется его убить.");
+	B_LogEntries(TOPIC_Addon_RavenKDW,"Raven is desecrating the holy temple of Adanos. I must stop him. Even if it means that I have to kill him.");
 	Log_CreateTopic(TOPIC_Addon_Sklaven,LOG_MISSION);
 	Log_SetTopicStatus(TOPIC_Addon_Sklaven,LOG_RUNNING);
-	B_LogNextEntry(TOPIC_Addon_Sklaven,"Сатурас хочет, чтобы я освободил рабов.");
+	B_LogNextEntry(TOPIC_Addon_Sklaven,"Saturas wants me to free the slaves.");
 	Log_CreateTopic(TOPIC_Addon_Relicts,LOG_MISSION);
 	Log_SetTopicStatus(TOPIC_Addon_Relicts,LOG_RUNNING);
-	B_LogNextEntry(TOPIC_Addon_Relicts,"Сатурас хочет, чтобы я приносил ему все, что поможет узнать новую информацию о зодчих.");
+	B_LogNextEntry(TOPIC_Addon_Relicts,"Saturas wants me to bring him anything that could provide more information about the old people of the builders.");
 	Info_AddChoice(DIA_Addon_Saturas_ADWStart,"I'll get going then.",DIA_Addon_Saturas_ADWStart_back);
 };
 

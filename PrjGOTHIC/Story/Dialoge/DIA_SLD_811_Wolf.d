@@ -636,7 +636,7 @@ func void DIA_Wolf_SHIP_Info()
 	else
 	{
 		AI_Output(self,other,"DIA_Wolf_SHIP_08_02");	//Yeah, sure. Let's get out of here. I could be a big help to you defending your ship. Where are we going?
-		B_LogEntry(TOPIC_Crew,"Вольфу надоел этот остров, и он готов на все, чтобы убраться отсюда. Он хороший боец.");
+		B_LogEntry(TOPIC_Crew,"Wolf's had enough of this island and he's willing to do anything to get out. He's a good fighter.");
 	};
 };
 

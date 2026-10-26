@@ -153,7 +153,7 @@ func void B_GetGoldNugget(var int count)
 	Snd_Play("GELDBEUTEL");
 	if(count == 1)
 	{
-		AI_PrintScreen("Добыт 1 золотой самородок!",-1,-1,FONT_ScreenSmall,1);
+		AI_PrintScreen("1 gold nugget mined!",-1,-1,FONT_ScreenSmall,1);
 	}
 	else
 	{
@@ -226,7 +226,7 @@ func void PC_Goldhacken_Addon_Hour_Info()
 		}
 		else
 		{
-			AI_PrintScreen("Золотые осколки разлетаются во все стороны...",-1,53,FONT_ScreenSmall,1);
+			AI_PrintScreen("Gold splinters fly everywhere...",-1,53,FONT_ScreenSmall,1);
 			Truemmer_Count += 1;
 		};
 	}
@@ -263,7 +263,7 @@ func void PC_Goldhacken_Addon_TSchlag_Info()
 	TruemmerChance = Hlp_Random(100);
 	if(TruemmerChance < 5)
 	{
-		AI_PrintScreen("Ничего...",-1,53,FONT_ScreenSmall,1);
+		AI_PrintScreen("Nothing...",-1,53,FONT_ScreenSmall,1);
 	}
 	else
 	{

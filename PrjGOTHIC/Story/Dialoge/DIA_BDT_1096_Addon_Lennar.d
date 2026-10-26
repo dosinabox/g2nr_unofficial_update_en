@@ -76,7 +76,7 @@ func void DIA_Addon_Lennar_Attentat_Info()
 	AI_Output(self,other,"DIA_Addon_Lennar_ATTENTAT_01_05");	//(slyly) But since the attack, he's been sitting on his bench, not budging an inch.
 	AI_Output(self,other,"DIA_Addon_Lennar_ATTENTAT_01_06");	//(realizing) It's obvious! To get into the mine, he has to have a red stone from Esteban.
 	AI_Output(self,other,"DIA_Addon_Lennar_ATTENTAT_01_07");	//(conspiratorially) I bet he doesn't dare look him in the eye.
-	B_LogEntry(TOPIC_Addon_Esteban,"Ћеннар подозревает Ёмилио, потому что он больше не ходит к Ёстебану.");
+	B_LogEntry(TOPIC_Addon_Esteban,"Lennar suspects Emilio because he no longer goes to Esteban.");
 };
 
 

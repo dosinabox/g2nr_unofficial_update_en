@@ -94,7 +94,7 @@ func void DIA_VLK_6_LOCATION_Info()
 	if(Brahim_Trade == FALSE)
 	{
 		Log_CreateTopic(TOPIC_CityTrader,LOG_NOTE);
-		B_LogEntry(TOPIC_CityTrader,"Ибрагим рисует карты и продает их в гавани.");
+		B_LogEntry(TOPIC_CityTrader,"Brahim draws and sells maps near the harbor.");
 		Brahim_Trade = TRUE;
 	};
 };

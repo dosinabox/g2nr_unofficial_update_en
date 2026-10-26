@@ -105,7 +105,7 @@ func void DIA_Isgaroth_Wolf_Info()
 {
 	AI_Output(other,self,"DIA_Isgaroth_Wolf_15_00");	//Sergio sent me. I have taken over his task. So, what is it?
 	AI_Output(self,other,"DIA_Isgaroth_Wolf_01_01");	//A dark wolf has been roaming the area recently. Track it down and kill it.
-	B_LogEntry(TOPIC_IsgarothWolf,"Около алтаря бродит черный волк. Я должен найти его и убить.");
+	B_LogEntry(TOPIC_IsgarothWolf,"There's a dark wolf roaming around the shrine. I should find him and kill him.");
 };
 
 
@@ -174,7 +174,7 @@ func void DIA_Isgaroth_Job_Info()
 	AI_Output(self,other,"DIA_Isgaroth_Job_01_03");	//People come to me in order to pray to Innos and be blessed.
 	AI_Output(self,other,"DIA_Isgaroth_Job_01_04");	//And for a small donation, you can get many useful things from me.
 	Log_CreateTopic(TOPIC_KlosterTrader,LOG_NOTE);
-	B_LogEntry(TOPIC_KlosterTrader,"Мастер Исгарот продает полезные магические предметы в часовне неподалеку от монастыря.");
+	B_LogEntry(TOPIC_KlosterTrader,"Master Isgaroth trades useful magic objects at the shrine in front of the monastery.");
 };
 
 
@@ -212,7 +212,7 @@ func void B_KlosterTributInfo()
 	{
 		Log_CreateTopic(TOPIC_Kloster,LOG_MISSION);
 		Log_SetTopicStatus(TOPIC_Kloster,LOG_RUNNING);
-		B_LogEntry(TOPIC_Kloster,"Чтобы стать послушником монастыря Инноса, мне нужна овца и 1000 золотых монет.");
+		B_LogEntry(TOPIC_Kloster,"To become a novice at the monastery of Innos, I need a sheep and 1000 pieces of gold.");
 		SC_KnowsKlosterTribut = TRUE;
 	};
 };

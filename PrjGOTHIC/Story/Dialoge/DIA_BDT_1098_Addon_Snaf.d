@@ -91,7 +91,7 @@ func void DIA_Addon_Snaf_Cook_YES()
 	Info_ClearChoices(DIA_Addon_Snaf_Cook);
 	Log_CreateTopic(TOPIC_Addon_Hammer,LOG_MISSION);
 	Log_SetTopicStatus(TOPIC_Addon_Hammer,LOG_RUNNING);
-	B_LogEntry(TOPIC_Addon_Hammer,"Снафу нужен ингредиент для соуса. Он дал мне рецепт напитка 'Молот', который я могу приготовить на алхимическом столе.");
+	B_LogEntry(TOPIC_Addon_Hammer,"Snaf needs booze for his sauce. He gave me the recipe for a Hammer booze that I can brew on the laboratory table.");
 };
 
 

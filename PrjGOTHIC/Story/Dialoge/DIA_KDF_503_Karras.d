@@ -121,7 +121,7 @@ func void DIA_Karras_Aufgabe_Info()
 	MIS_KarrasVergessen = LOG_RUNNING;
 	Log_CreateTopic(TOPIC_KarrasCharm,LOG_MISSION);
 	Log_SetTopicStatus(TOPIC_KarrasCharm,LOG_RUNNING);
-	B_LogEntry(TOPIC_KarrasCharm,"Мастер Каррас отправил меня в город. Он хочет, чтобы я принес ему три свитка с заклинаниями, которые изготавливает и продает Игнац.");
+	B_LogEntry(TOPIC_KarrasCharm,"Master Karras has sent me to the city. He wants me to get him three of the spell scrolls Ignaz makes and sells.");
 	B_GiveInvItems(self,other,ItMi_Gold,150);
 	if(!Npc_IsDead(Ignaz))
 	{
@@ -214,7 +214,7 @@ func void DIA_Karras_JOB_Info()
 			{
 				B_LogEntries(TOPIC_KlosterTrader,"Брат Каррас из монастыря может продать мне свитки с заклинаниями.");
 				Log_CreateTopic(TOPIC_KlosterTeacher,LOG_NOTE);
-				B_LogNextEntry(TOPIC_KlosterTeacher,"Брат Каррас обучает формулам вызова.");
+				B_LogNextEntry(TOPIC_KlosterTeacher,"Brother Karras teaches formulas for invocations and summonings.");
 			};
 		};
 	};

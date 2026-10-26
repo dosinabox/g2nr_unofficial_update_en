@@ -76,7 +76,7 @@ func void DIA_GornNW_nach_DJG_KnowWhereEnemy_Info()
 	AI_Output(self,other,"DIA_GornNW_nach_DJG_KnowWhereEnemy_12_03");	//(laughs) Sure. Right away. Just tell me what to do.
 	if(SCToldGornHeKnowWhereEnemy == FALSE)
 	{
-		B_LogEntry(TOPIC_Crew,"√орн был готов на все, когда € рассказал ему об острове. ≈сли мне понадобитс€ его топор, € могу вз€ть его с собой.");
+		B_LogEntry(TOPIC_Crew,"Gorn was all for it when I told him about the island. If I need an axe, I should take him along.");
 		SCToldGornHeKnowWhereEnemy = TRUE;
 	};
 	if(Crewmember_Count >= Max_Crew)

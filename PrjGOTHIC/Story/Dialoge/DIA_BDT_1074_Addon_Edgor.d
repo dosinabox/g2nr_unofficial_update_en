@@ -114,7 +114,7 @@ func void DIA_Addon_Edgor_MIS2_Info()
 	AI_Output(self,other,"DIA_Addon_Edgor_MIS2_06_01");	//Man, I haven't even looked for it. All I know is it's supposed to be in this old building deep in the swamp.
 	AI_Output(self,other,"DIA_Addon_Edgor_MIS2_06_02");	//And my inner voice tells me, 'Edgor, stay far away from old buildings deep in the swamp.'
 	AI_Output(self,other,"DIA_Addon_Edgor_MIS2_06_03");	//I certainly won't risk my ass for that bum Franco!
-	B_LogEntry(TOPIC_Addon_Stoneplate,"Эдгор не собирается искать каменную табличку. Он говорит, что она находится в каком-то старом строении на болотах.");
+	B_LogEntry(TOPIC_Addon_Stoneplate,"Edgor will never set out to look for the stone tablet. He says it is somewhere in an old building in the swamp.");
 };
 
 

@@ -30,7 +30,7 @@ func void Use_BookstandAnimals1_S1()
 		Doc_PrintLine(nDocID,1,"");
 		Doc_PrintLine(nDocID,1,"");
 		Doc_PrintLine(nDocID,1,"Extract Claws");
-		Doc_PrintLines(nDocID,1,"Это искусство применимо ко всем типам ящеров, снепперам, луркерам и мракорисам.");
+		Doc_PrintLines(nDocID,1,"An art to be used on all kinds of lizards, snappers, lurkers and shadowbeats.");
 		Doc_Show(nDocID);
 		if(Animals_1_permanent == FALSE)
 		{
@@ -62,7 +62,7 @@ func void Use_BookstandAnimals2_S1()
 		Doc_PrintLine(nDocID,1,"");
 		Doc_PrintLines(nDocID,1,"Полевые хищники и краулеры атакуют при помощи мандибул. Мандибулы краулеров особенно ценятся, так как они содержат железы, повышающие магическую силу.");
 		Doc_PrintLines(nDocID,1,"However, it should be used sparingly, as the human body ceases to react to it over time.");
-		Doc_PrintLines(nDocID,1,"Панцири краулеров также весьма популярны. Из них можно изготавливать доспехи.");
+		Doc_PrintLines(nDocID,1,"Minecrawler plates are also popular. They can be used to make armor.");
 		Doc_Show(nDocID);
 		if(Animals_2_permanent == FALSE)
 		{

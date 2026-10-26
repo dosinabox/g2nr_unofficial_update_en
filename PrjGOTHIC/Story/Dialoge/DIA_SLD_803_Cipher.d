@@ -63,11 +63,11 @@ func void DIA_Cipher_TradeWhat_Info()
 	B_LogEntries(TOPIC_SoldierTrader,"Сифер - торговец на ферме Онара.");
 	Log_CreateTopic(TOPIC_CipherPaket,LOG_MISSION);
 	Log_SetTopicStatus(TOPIC_CipherPaket,LOG_RUNNING);
-	B_LogNextEntry(TOPIC_CipherPaket,"Наемник Сифер потерял тюк болотной травы.");
+	B_LogNextEntry(TOPIC_CipherPaket,"The mercenary Cipher has lost a package of swampweed.");
 	if(!Npc_IsDead(Bodo))
 	{
 		AI_Output(self,other,"DIA_Cipher_TradeWhat_07_05");	//I'm pretty sure it was that Bodo. He bunks in the same room as me, and he always grins at me like such an idiot...
-		Log_AddEntry(TOPIC_CipherPaket,"Он подозревает, что его украл Бодо.");
+		Log_AddEntry(TOPIC_CipherPaket,"He suspects Bodo of stealing it.");
 	};
 	MIS_Cipher_Paket = LOG_RUNNING;
 };

@@ -13,7 +13,7 @@ func void B_Parlan_LEARN()
 {
 	AI_Output(self,other,"DIA_Parlan_LEARN_05_02");	//But I can show you how to increase your magic power.
 	Log_CreateTopic(TOPIC_KlosterTeacher,LOG_NOTE);
-	B_LogEntry(TOPIC_KlosterTeacher,"Мастер Парлан может помочь мне повысить мою магическую энергию.");
+	B_LogEntry(TOPIC_KlosterTeacher,"Master Parlan can help me to improve my magic powers.");
 };
 
 instance DIA_Parlan_EXIT(C_Info)
@@ -510,7 +510,7 @@ func void DIA_Parlan_WORK_Info()
 		AI_Output(self,other,"DIA_Parlan_WORK_05_04");	//I will oversee your work, and when you have fulfilled your duties adequately, you will receive permission to enter the library to study the word of Innos.
 		DIA_Parlan_WORK_perm = TRUE;
 		MIS_KlosterArbeit = LOG_RUNNING;
-		B_LogEntry(TOPIC_Gemeinschaft,"Если я выполню все задания магов, мне будет даровано право посещать библиотеку.");
+		B_LogEntry(TOPIC_Gemeinschaft,"If I complete the tasks for the mages, I will be granted permission to study in the library.");
 	};
 };
 
@@ -949,7 +949,7 @@ func void DIA_Parlan_CIRCLE3_Info()
 			AI_Output(self,other,"DIA_Parlan_TECH_CIRCLE3_05_01");	//Yes, the time has come. Enter now the third Circle of Magic. New spells await you.
 			AI_Output(self,other,"DIA_Parlan_TECH_CIRCLE3_05_02");	//You will need them, for Evil draws nigh and it can be thwarted only with the power of Innos.
 			AI_Output(self,other,"DIA_Parlan_TECH_CIRCLE3_05_03");	//I have now taught you all of the Circles that I can pass on. Karas will instruct you in the higher Circles.
-			B_LogEntry(TOPIC_KlosterTeacher,"Брат Парлан обучил меня первым трем Кругам. Брат Каррас поможет мне изучить следующие Круги.");
+			B_LogEntry(TOPIC_KlosterTeacher,"Brother Parlan has taught me the first three Circles. Brother Karras will help me into the next Circles.");
 		};
 	}
 	else

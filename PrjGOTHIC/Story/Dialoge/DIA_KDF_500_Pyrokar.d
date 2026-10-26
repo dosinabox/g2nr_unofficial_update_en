@@ -247,7 +247,7 @@ func void DIA_Pyrokar_TEST_Info()
 	AI_Output(self,other,"DIA_Pyrokar_TEST_11_05");	//(curtly) But enough of that! Hear the words of the test: 'Follow the signs of Innos and bring us what the believer finds behind the path.'
 	AI_Output(self,other,"DIA_Pyrokar_TEST_11_06");	//You are going to need this key.
 	AI_Output(self,other,"DIA_Pyrokar_TEST_11_07");	//That is all we have to say to you.
-	Log_AddEntry(TOPIC_Schnitzeljagd,"Я должен следовать знакам Инноса и 'принести то, что верующий находит в конце пути'. Также он дал мне ключ.");
+	Log_AddEntry(TOPIC_Schnitzeljagd,"I'm to follow the signs of Innos and 'bring what the believer finds behind the path'. He gave me a key too.");
 	CreateInvItems(self,ItKe_MagicChest,1);
 	B_GiveInvItems(self,other,ItKe_MagicChest,1);
 	if(!Npc_IsDead(Igaraz))
@@ -620,17 +620,17 @@ func void DIA_Pyrokar_Lernen_Info()
 	if(!Npc_KnowsInfo(other,DIA_Karras_JOB))
 	{
 		Log_CreateTopic(TOPIC_KlosterTeacher,LOG_NOTE);
-		B_LogEntry(TOPIC_KlosterTeacher,"Брат Каррас обучает формулам вызова.");
+		B_LogEntry(TOPIC_KlosterTeacher,"Brother Karras teaches formulas for invocations and summonings.");
 	};
 	if(!Npc_KnowsInfo(other,DIA_Hyglas_JOB))
 	{
 		Log_CreateTopic(TOPIC_KlosterTeacher,LOG_NOTE);
-		B_LogEntry(TOPIC_KlosterTeacher,"Брат Хиглас может посвятить меня в тайны огня.");
+		B_LogEntry(TOPIC_KlosterTeacher,"Brother Hyglas can teach me the mysteries of the fire.");
 	};
 	if(!Npc_KnowsInfo(other,DIA_Marduk_BEFORETEACH))
 	{
 		Log_CreateTopic(TOPIC_KlosterTeacher,LOG_NOTE);
-		B_LogEntry(TOPIC_KlosterTeacher,"Брат Мардук может посвятить меня в тайны льда и грома.");
+		B_LogEntry(TOPIC_KlosterTeacher,"Brother Marduk can teach me the powers of ice and thunder.");
 	};
 };
 
@@ -1156,7 +1156,7 @@ func void DIA_Pyrokar_BACKFROMOW_Info()
 		{
 			AI_Output(self,other,"DIA_Pyrokar_BACKFROMOW_11_09");	//I have asked Karras to look into this matter. He will certainly win some further insights soon which can make us see clearer.
 			PyrokarToldKarrasToResearchDMT = TRUE;
-			Log_AddEntry(TOPIC_DEMENTOREN,"Пирокар приказал Каррасу ликвидировать угрозу, исходящую от Ищущих.");
+			Log_AddEntry(TOPIC_DEMENTOREN,"Pyrokar has instructed Karras to deal with the threat of the Seekers.");
 		};
 	};
 	AI_Output(self,other,"DIA_Pyrokar_Add_11_00");	//Here - this rune will bring you directly back to the monastery if you need our help.
@@ -1240,7 +1240,7 @@ func void DIA_Pyrokar_GIVEINNOSEYE_wer()
 	AI_Output(self,other,"DIA_Pyrokar_GIVEINNOSEYE_wer_11_07");	//Pedro has forced his way into our most sacred halls, and stolen the Eye.
 	AI_Output(self,other,"DIA_Pyrokar_GIVEINNOSEYE_wer_11_08");	//I fear that he simply spent too much time by himself, outside of the gates and thus beyond the protective walls of the monastery, exposed to all lurking dangers.
 	Pedro_Traitor = TRUE;
-	B_LogEntries(TOPIC_INNOSEYE,"Невероятно. Хотя я ожидал чего-то подобного. Я опоздал, эти тупицы из монастыря позволили какому-то послушнику украсть Глаз, и теперь мне придется гнаться за предателем Педро и надеяться, что он еще не продал Глаз кому-нибудь.");
+	B_LogEntries(TOPIC_INNOSEYE,"Great. I might have known. I'm too late, those numskulls at the monastery let some novice steal the Eye from them, and now I can go running after the traitor Pedro and just hope he doesn't go and sell it to someone.");
 	Log_CreateTopic(TOPIC_TraitorPedro,LOG_MISSION);
 	Log_SetTopicStatus(TOPIC_TraitorPedro,LOG_RUNNING);
 	B_LogNextEntry(TOPIC_TraitorPedro,"Предатель Педро украл Глаз Инноса из монастыря. Как я понимаю, маги Огня теперь из кожи вон лезут, чтобы найти этого предателя.");
@@ -1647,7 +1647,7 @@ func void DIA_Pyrokar_BUCHDERBESSENEN_Info()
 		AI_Output(other,self,"DIA_Pyrokar_BUCHDERBESSENEN_15_15");	//Is there no protection against their mental attacks?
 		AI_Output(self,other,"DIA_Pyrokar_BUCHDERBESSENEN_11_16");	//That is possible. Karras could know something about that.
 		Pyrokar_AskKarrasAboutDMTAmulett = TRUE;
-		Log_AddEntry(TOPIC_DEMENTOREN,"Каррас должен помочь мне найти защиту от ментальных атак Ищущих.");
+		Log_AddEntry(TOPIC_DEMENTOREN,"Karras is supposed to help me find a protection against the Seekers' mental assaults.");
 	};
 };
 

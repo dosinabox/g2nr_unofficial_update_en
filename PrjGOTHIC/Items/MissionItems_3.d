@@ -127,12 +127,12 @@ func void Use_PermissionToWearInnosEye()
 	Doc_PrintLine(nDocID,0,"");
 	Doc_PrintLine(nDocID,0,"");
 	Doc_PrintLine(nDocID,0,"");
-	Doc_PrintLines(nDocID,0,"Предъявителю этого документа даровано право входа в священные залы монастыря.");
-	Doc_PrintLines(nDocID,0,"Его пожелания, касательно владения Глазом Инноса должны выполняться немедленно.");
-	Doc_PrintLines(nDocID,0,"Вышеуказанное следует считать действительным вследствие силы моей позиции в качестве властителя этого острова и представителя короля, а также учитывая договор о разделении церкви Инноса во 2 году от Огня.");
+	Doc_PrintLines(nDocID,0,"The bearer of this note is to be granted entry into the sacred halls of the monastery.");
+	Doc_PrintLines(nDocID,0,"His wishes regarding the possession of the Eye of Innos are to be fulfilled immediately.");
+	Doc_PrintLines(nDocID,0,"These orders are to be regarded as valid through the strength of my position as lord of the island and representative of the King, as well as through the treaty of the division of the Church of Innos in year 2 of the Fire.");
 	Doc_PrintLines(nDocID,0,"Я не буду давать никаких дальнейших объяснений и ожидаю неукоснительного выполнения моих указаний.");
 	Doc_PrintLine(nDocID,0,"");
-	Doc_PrintLine(nDocID,0,"Да хранит Иннос короля.");
+	Doc_PrintLine(nDocID,0,"Innos bless the King.");
 	Doc_PrintLine(nDocID,0,"");
 	Doc_PrintLine(nDocID,0,"        Лорд Хаген");
 	Doc_Show(nDocID);
@@ -200,19 +200,19 @@ func void UseCorneliusTagebuch()
 	Doc_SetFont(nDocID,-1,FONT_Book);
 	Doc_SetMargins(nDocID,0,275,20,30,20,1);
 	Doc_PrintLine(nDocID,0,"");
-	Doc_PrintLines(nDocID,0,"Если Лариус будет продолжать в том же духе, мне придется начать подыскивать себе другое место.");
+	Doc_PrintLines(nDocID,0,"If Larius keeps on like that, I'm going to look out for another position.");
 	Doc_PrintLine(nDocID,0,"");
 	Doc_PrintLines(nDocID,0,"Что-то странное произошло со мной прошлой ночью. Мне нанес визит один из этих парней в черных капюшонах, о которых ходит столько слухов последнее время. Я не очень-то испугался, даже несмотря на то, что, как говорят, они - само Зло. Эти люди прямо-таки источают силу. Но голос был спокойным и располагающим к себе.");
 	Doc_SetMargins(nDocID,-1,30,20,275,20,1);
 	Doc_PrintLine(nDocID,1,"");
 	Doc_PrintLines(nDocID,1,"Он предложил мне 20000 золотых за то, чтобы один из наемников был осужден. Он сказал, что я пойму, что он имел в виду, когда это произойдет.");
-	Doc_PrintLines(nDocID,1,"Конечно же, я согласился. Эти наемники все равно не заслуживают лучшей участи. Если бы не они, у меня все было бы хорошо. И это золото позволит мне спокойно встретить старость.");
+	Doc_PrintLines(nDocID,1,"Of course I agreed right away, those mercenaries don't deserve any better anyway. If it weren't for them everything would be just fine for me here. And the gold will let me settle down to a comfortable retirement.");
 	Doc_PrintLine(nDocID,1,"");
 	Doc_PrintLines(nDocID,1,"Это произошло - один из наемников был арестован. Сдержать мое слово будет просто.");
 	Doc_Show(nDocID);
 	if(Cornelius_IsLiar == FALSE)
 	{
-		B_LogEntry_Instant(TOPIC_RescueBennet,"Этот дневник - доказательство, необходимое для подтверждения невиновности Беннета.");
+		B_LogEntry_Instant(TOPIC_RescueBennet,"The diary is the evidence I need to prove Bennet's innocence.");
 		Cornelius_IsLiar = TRUE;
 	};
 };
@@ -274,7 +274,7 @@ func void Use_DementorObsessionBook()
 			};
 			if(Fernando_isAlive_Kap3 == TRUE)
 			{
-				Doc_PrintLine(nDocID,1,"ФЕРНАНДО");
+				Doc_PrintLine(nDocID,1,"FERNANDO");
 			};
 			if(Malak_isAlive_Kap3 == TRUE)
 			{
@@ -284,7 +284,7 @@ func void Use_DementorObsessionBook()
 			if(Bromor_isAlive_Kap3 == TRUE)
 			{
 				Doc_PrintLine(nDocID,1,"");
-				Doc_PrintLine(nDocID,1,"БРОМОР");
+				Doc_PrintLine(nDocID,1,"BROMOR");
 			};
 		};
 		if(Kapitel >= 4)
@@ -307,7 +307,7 @@ func void Use_DementorObsessionBook()
 			if(Sekob_isAlive_Kap5 == TRUE)
 			{
 				Doc_PrintLine(nDocID,1,"");
-				Doc_PrintLine(nDocID,1,"СЕКОБ");
+				Doc_PrintLine(nDocID,1,"SEKOB");
 			};
 			Doc_PrintLine(nDocID,1,"");
 			Doc_PrintLine(nDocID,1,"");
@@ -349,7 +349,7 @@ func void Use_PyrokarsObsessionList()
 	Doc_SetPage(nDocID,0,"letters.TGA",0);
 	Doc_SetFont(nDocID,0,FONT_BookHeadline);
 	Doc_SetMargins(nDocID,-1,50,50,50,50,1);
-	Doc_PrintLine(nDocID,0,"Одержимые");
+	Doc_PrintLine(nDocID,0,"The Possessed");
 	Doc_SetFont(nDocID,0,FONT_Book);
 	if(Kapitel >= 3)
 	{
@@ -357,22 +357,22 @@ func void Use_PyrokarsObsessionList()
 		if(Fernando_isAlive_Kap3 == TRUE)
 		{
 			Doc_PrintLine(nDocID,0,"");
-			Doc_PrintLine(nDocID,0,"ФЕРНАНДО");
+			Doc_PrintLine(nDocID,0,"FERNANDO");
 		};
 		if(Vino_isAlive_Kap3 == TRUE)
 		{
 			Doc_PrintLine(nDocID,0,"");
-			Doc_PrintLine(nDocID,0,"ВИНО");
+			Doc_PrintLine(nDocID,0,"VINO");
 		};
 		if(Malak_isAlive_Kap3 == TRUE)
 		{
 			Doc_PrintLine(nDocID,0,"");
-			Doc_PrintLine(nDocID,0,"МАЛАК");
+			Doc_PrintLine(nDocID,0,"MALAK");
 		};
 		if(Bromor_isAlive_Kap3 == TRUE)
 		{
 			Doc_PrintLine(nDocID,0,"");
-			Doc_PrintLine(nDocID,0,"БРОМОР");
+			Doc_PrintLine(nDocID,0,"BROMOR");
 		};
 	};
 	if(Kapitel >= 4)
@@ -380,7 +380,7 @@ func void Use_PyrokarsObsessionList()
 		if(Engrom_isAlive_Kap4 == TRUE)
 		{
 			Doc_PrintLine(nDocID,0,"");
-			Doc_PrintLine(nDocID,0,"ЭНГРОМ");
+			Doc_PrintLine(nDocID,0,"ENGROM");
 		};
 		if(Randolph_isAlive_preKap4 == TRUE)
 		{
@@ -393,12 +393,12 @@ func void Use_PyrokarsObsessionList()
 		if(Sekob_isAlive_Kap5 == TRUE)
 		{
 			Doc_PrintLine(nDocID,0,"");
-			Doc_PrintLine(nDocID,0,"СЕКОБ");
+			Doc_PrintLine(nDocID,0,"SEKOB");
 		};
 		if(Brutus_isAlive_preKap5 == TRUE)
 		{
 			Doc_PrintLine(nDocID,0,"");
-			Doc_PrintLine(nDocID,0,"БРУТУС");
+			Doc_PrintLine(nDocID,0,"BRUTUS");
 		};
 	};
 	if((Kapitel == 6) && (Mario_IsOnBoard == LOG_SUCCESS) && (OrkSturmDI == TRUE))
@@ -525,12 +525,12 @@ func void Use_BabosLetter()
 	Doc_SetPage(nDocID,0,"letters.TGA",0);
 	Doc_SetFont(nDocID,-1,FONT_Book);
 	Doc_SetMargins(nDocID,-1,50,50,50,50,1);
-	Doc_PrintLine(nDocID,0,"Дорогой Бабо,");
+	Doc_PrintLine(nDocID,0,"Dear Babo,");
 	Doc_PrintLine(nDocID,0,"");
 	Doc_PrintLines(nDocID,0,"Ты, наверняка, задаешься вопросом, как мы смогли написать тебе это письмо. Мы отнесли все наши сбережения мастеру Марласу и попросили его написать эти строчки. Мы желаем тебе всего наилучшего и посылаем тебе рисунок в качестве прощального дара, чтобы ты всегда помнил о нас во время долгих ночей в монастыре.");
 	Doc_PrintLines(nDocID,0,"Удачи. Надеемся, тебе понравится этот рисунок.");
 	Doc_PrintLine(nDocID,0,"");
-	Doc_PrintLine(nDocID,0,"Фехт и Бонка");
+	Doc_PrintLine(nDocID,0,"Feht and Bonka");
 	Doc_Show(nDocID);
 };
 
@@ -634,12 +634,12 @@ func void Use_Astronomy()
 	Doc_SetFont(nDocID,-1,FONT_Book);
 	Doc_SetMargins(nDocID,0,275,20,30,20,1);
 	Doc_PrintLine(nDocID,0,"");
-	Doc_PrintLines(nDocID,0,"... но когда сила быка объединяется с началом воина, нужно опасаться грядущих событий.");
-	Doc_PrintLines(nDocID,0,"Высвободившаяся сила быка и настойчивость воина могут нарушить древний баланс сил. Космическая граница между измерениями становится слабой - столь слабой, что теневые твари Белиара получают возможность проникнуть в наш мир.");
+	Doc_PrintLines(nDocID,0,"... but when the strength of an ox is combined with the principles of a warrior, then beware of the events that may come to pass.");
+	Doc_PrintLines(nDocID,0,"The unbound strength of the ox and the perseverance of the warrior can topple the ancient balance of the powers. The cosmic boundary between the dimensions grows weak - so weak that it becomes easy for the shadow creatures of Beliar to enter our world.");
 	Doc_SetMargins(nDocID,-1,30,20,275,20,1);
 	Doc_PrintLine(nDocID,1,"");
 	Doc_PrintLines(nDocID,1,"Что может произойти вследствие этого, известно нам из истории войн древних времен, когда связь между мирами была еще сильна. Эти отродья Зла несли смерть и разрушения нашему миру, и благодаря Избранному и Инносу мир был избавлен от этого Зла.");
-	Doc_PrintLines(nDocID,1,"Если такая угроза когда-либо возникнет опять, то да поможет нам Иннос, ибо мир не видел Избранного Инноса уже многие сотни лет.");
+	Doc_PrintLines(nDocID,1,"If such a threat should ever exist again, then may Innos protect us, for there has not been another Chosen of Innos for over a hundred years.");
 	Doc_Show(nDocID);
 	if(Astronomy_Once == FALSE)
 	{
@@ -770,11 +770,11 @@ func void Use_DiegosLetter_MIS()
 	Doc_SetPage(nDocID,0,"letters.TGA",0);
 	Doc_SetFont(nDocID,-1,FONT_Book);
 	Doc_SetMargins(nDocID,-1,50,50,50,50,1);
-	Doc_PrintLine(nDocID,0,"Гербрандт,");
-	Doc_PrintLines(nDocID,0,"Знаешь, тебе стоило убить меня.");
+	Doc_PrintLine(nDocID,0,"Gerbrandt,");
+	Doc_PrintLines(nDocID,0,"You know, you should have killed me.");
 	Doc_PrintLines(nDocID,0,"Я вернулся в город и ищу тебя. И когда я найду тебя, то вспорю твое жирное брюхо. Ты хорошо меня знаешь, так что не надейся, меня так легко не обвести вокруг пальца.");
-	Doc_PrintLines(nDocID,0,"Полагаю, что когда ты засунул меня за Барьер, ты и не думал, что я могу вернуться. Что ж, ты ошибался.");
-	Doc_PrintLines(nDocID,0,"Я пришел за тем, что принадлежит мне по праву.");
+	Doc_PrintLines(nDocID,0,"I guess when you had me thrown in the Barrier, you never dreamed I might come back. Well, you were wrong.");
+	Doc_PrintLines(nDocID,0,"I've come for what's owed to me.");
 	Doc_PrintLines(nDocID,0,"Твой единственный шанс остаться в живых - это уносить ноги поскорее и оставить свой бизнес мне. Тогда мы будем квиты.");
 	Doc_PrintLine(nDocID,0,"");
 	Doc_PrintLine(nDocID,0,"Diego");
@@ -845,14 +845,14 @@ func void Use_MinenAnteil_MIS()
 	Doc_SetPage(nDocID,0,"letters.TGA",0);
 	Doc_SetFont(nDocID,0,FONT_BookHeadline);
 	Doc_SetMargins(nDocID,-1,50,50,50,50,1);
-	Doc_PrintLine(nDocID,0,"Акция рудника");
+	Doc_PrintLine(nDocID,0,"Ore Mine Share");
 	Doc_SetFont(nDocID,0,FONT_Book);
 	Doc_PrintLine(nDocID,0,"");
-	Doc_PrintLines(nDocID,0,"Согласно королевскому свидетельству о собственности, предъявителю этого документа дается право на проведение горных работ в королевских землях.");
-	Doc_PrintLines(nDocID,0,"Вышеуказанные горные работы должны быть ограничены пространством в один римлот.");
-	Doc_PrintLines(nDocID,0,"Согласно закону о горнодобывающих работах, римлот составляет 16 шагов в горизонтальном измерении и 3 шага по вертикали.");
-	Doc_PrintLines(nDocID,0,"Королевский проспектор имеет право на свободный доступ к местам производства работ.");
-	Doc_PrintLines(nDocID,0,"Если арендатор не в состоянии платить ренту, все права на землю возвращаются к королевству.");
+	Doc_PrintLines(nDocID,0,"By the King's Bill of Property gained from Royal Lands, the bearer of this document is granted prospecting rights on the King's land.");
+	Doc_PrintLines(nDocID,0,"He must limit his scraping to the area of one small royal realmlot.");
+	Doc_PrintLines(nDocID,0,"According to the Bill of Scrapeland Size, small royal realmlots measure 16 paces in horizontal and 3 paces in vertical extension.");
+	Doc_PrintLines(nDocID,0,"The Prospector of the Realm is unbound by any duties of free access and protection of scraping cells.");
+	Doc_PrintLines(nDocID,0,"If the tenant is unable to pay the rent due, all rights to the land are returned to the Realm.");
 	Doc_PrintLine(nDocID,0,"                                Подпись:");
 	Doc_PrintLine(nDocID,0,"");
 	Doc_PrintLine(nDocID,0,"      Королевский проспектор,");
@@ -927,11 +927,11 @@ func void Use_RichterKomproBrief()
 	Doc_SetMargins(nDocID,-1,50,50,50,50,1);
 	Doc_SetFont(nDocID,0,FONT_Book);
 	Doc_PrintLine(nDocID,0,"");
-	Doc_PrintLines(nDocID,0,"Моргахард, ты, никчемный сукин сын. Выполни мой приказ, или мне придется заняться своими прямыми обязанностями и арестовать вас всех.");
-	Doc_PrintLines(nDocID,0,"Все должно быть сделано завтра ночью. Лариус становится подозрительным.");
-	Doc_PrintLines(nDocID,0,"Если мы не вытянем деньги из его карманов сейчас, может стать слишком поздно. Я устрою так, что ты встретишь его сегодня вечером на рыночной площади.");
-	Doc_PrintLines(nDocID,0,"Но не привлекай к себе внимания, или ополченцы скрутят тебя, и глазом моргнуть не успеешь.");
-	Doc_PrintLines(nDocID,0,"Кстати: если он ненароком скончается при этом, я не огорчусь.");
+	Doc_PrintLines(nDocID,0,"Morgahard, you good-for-nothing wretch. Carry out my orders, or I'll have to change my tune and arrest the lot of you.");
+	Doc_PrintLines(nDocID,0,"It's gotta happen tomorrow night. Larius is getting suspicious.");
+	Doc_PrintLines(nDocID,0,"If we don't drag the money out of his pockets now, it may be too late. I'll make sure you meet him on the marketplace this evening.");
+	Doc_PrintLines(nDocID,0,"But don't make a show of it, or you'll have the militia down on you before you know what's happening.");
+	Doc_PrintLines(nDocID,0,"By the way: If he happens to peg out in the process, that's fine by me.");
 	Doc_PrintLine(nDocID,0,"");
 	Doc_PrintLine(nDocID,0,"          Главный судья и");
 	Doc_PrintLine(nDocID,0,"          королевский секретарь");
@@ -972,8 +972,8 @@ func void Use_MorgahardTip()
 	Doc_PrintLine(nDocID,0,"");
 	Doc_PrintLine(nDocID,0,"");
 	Doc_PrintLine(nDocID,0,"");
-	Doc_PrintLines(nDocID,0,"Я ухожу. Надеюсь, мы встретимся опять, когда все немного успокоится.");
-	Doc_PrintLines(nDocID,0,"Не волнуйтесь, парни. В крайнем случае, я попрошу Онара помочь.");
+	Doc_PrintLines(nDocID,0,"I've gone on ahead. I hope we'll all meet again when things have calmed down a mite.");
+	Doc_PrintLines(nDocID,0,"Don't worry, boys. If all else fails, I'll ask Onar to see to it for us.");
 	Doc_PrintLines(nDocID,0,"It'll be all right.");
 	Doc_PrintLine(nDocID,0,"");
 	Doc_PrintLine(nDocID,0,"");
@@ -1039,21 +1039,21 @@ func void Use_VinosKellergeister_MIS()
 	Doc_SetPage(nDocID,1,"Book_Red_R.tga",0);
 	Doc_SetMargins(nDocID,0,275,20,30,20,1);
 	Doc_SetFont(nDocID,0,FONT_BookHeadline);
-	Doc_PrintLines(nDocID,0,"Сила винограда");
+	Doc_PrintLines(nDocID,0,"Power of the Grape");
 	Doc_PrintLine(nDocID,0,"");
 	Doc_SetFont(nDocID,0,FONT_Book);
 	Doc_PrintLine(nDocID,0,"");
-	Doc_PrintLines(nDocID,0,"... Я уже многое перепробовал, но этот плод, что был привезен мне из-за границы на прошлой неделе, превзошел все ожидания ...");
+	Doc_PrintLines(nDocID,0,"... I've tried a lot in my time, but this fruit that was brought to me from abroad last week has exceeded all expectations ...");
 	Doc_PrintLine(nDocID,0,"");
 	Doc_PrintLine(nDocID,0,"");
-	Doc_PrintLines(nDocID,0,"... сок этого винограда несравним с тем, что можно найти в этой части страны ...");
+	Doc_PrintLines(nDocID,0,"... the juice of this grape is fruitier than any you'll find in this part of the country ...");
 	Doc_PrintLine(nDocID,0,"");
 	Doc_SetMargins(nDocID,-1,30,20,275,20,1);
 	Doc_SetFont(nDocID,1,FONT_Book);
 	Doc_PrintLine(nDocID,1,"");
-	Doc_PrintLines(nDocID,1,"... пока все хорошо. Но мне все же не по себе от мысли, что может произойти, если меня застанут за моими секретными экспериментами. Не представляю, что будет делать ополчение, если они найдут меня здесь. Они могут даже засунуть меня за Барьер ...");
+	Doc_PrintLines(nDocID,1,"... so far so good. But it still makes me nervous to think what might happen if I'm caught in my secret still. I've no idea what the militia will do to me if they find me here. They might even throw me through the Barrier ...");
 	Doc_PrintLine(nDocID,1,"");
-	Doc_PrintLines(nDocID,1,"... Они стали подозрительными. Мне лучше оставить это занятие, пока все не успокоится немного, я вернусь к своей работе, когда буду уверен, что никто мной больше не интересуется ...");
+	Doc_PrintLines(nDocID,1,"... They've gotten suspicious. I'm going to go and leave all this until things have calmed down a bit and get back to work when I can be sure they're not onto me any more ...");
 	Doc_Show(nDocID);
 };
 

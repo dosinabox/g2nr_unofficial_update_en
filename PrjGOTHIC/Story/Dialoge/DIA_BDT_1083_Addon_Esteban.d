@@ -157,7 +157,7 @@ func void DIA_Addon_Esteban_MIS_Info()
 	MIS_Judas = LOG_RUNNING;
 	Log_CreateTopic(TOPIC_Addon_Esteban,LOG_MISSION);
 	Log_SetTopicStatus(TOPIC_Addon_Esteban,LOG_RUNNING);
-	B_LogEntry(TOPIC_Addon_Esteban,"На жизнь Эстебана было совершено покушение. Я должен выяснить, кто за этим стоит.");
+	B_LogEntry(TOPIC_Addon_Esteban,"There was an attempt on Esteban's life. I'm supposed to find out who is behind it.");
 };
 
 
@@ -185,7 +185,7 @@ func void DIA_Addon_Esteban_Kerl_Info()
 	AI_Output(self,other,"DIA_Addon_Esteban_Kerl_07_01");	//Everyone here in the camp knows about it. So you're playing with all your cards on the table.
 	AI_Output(self,other,"DIA_Addon_Esteban_Kerl_07_02");	//Try to find out who is on my side and who isn't and don't let the boys make a fool of you!
 	AI_Output(self,other,"DIA_Addon_Esteban_Kerl_07_03");	//Talk to Snaf. That fat cook picks up a lot.
-	B_LogEntry(TOPIC_Addon_Esteban,"Чтобы найти виновного, я должен поговорить с людьми в лагере и выяснить, на чьей они стороне. Снаф может мне помочь - ему многое известно.");
+	B_LogEntry(TOPIC_Addon_Esteban,"In order to find the person responsible, I should talk to all the people in camp and find out whose side they are on. Snaf is a good place to go because he hears a lot.");
 };
 
 

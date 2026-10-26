@@ -111,7 +111,7 @@ func void DIA_Tengron_News_Yes()
 	MIS_TengronRing = LOG_RUNNING;
 	Log_CreateTopic(TOPIC_TengronRing,LOG_MISSION);
 	Log_SetTopicStatus(TOPIC_TengronRing,LOG_RUNNING);
-	B_LogEntry(TOPIC_TengronRing,"Тенгрон дал мне кольцо, которое я должен передать Удару в замке.");
+	B_LogEntry(TOPIC_TengronRing,"Tengron gave me a ring that I'm to give Udar in the castle.");
 	Info_ClearChoices(DIA_Tengron_News);
 };
 

@@ -13,7 +13,7 @@ func void EVT_Ornament_Switch_BigFarm_01_Func()
 		Wld_PlayEffect("spellFX_LIGHTSTAR_RingRitual",ItMi_OrnamentEffekt_BIGFARM_Addon,ItMi_OrnamentEffekt_BIGFARM_Addon,0,0,0,FALSE);
 		Log_CreateTopic(TOPIC_Addon_Ornament,LOG_MISSION);
 		Log_SetTopicStatus(TOPIC_Addon_Ornament,LOG_RUNNING);
-		B_LogEntry_Instant(TOPIC_Addon_Ornament,"Я активировал механизм круга камней, находящегося неподалеку от фермы Секоба. Раздался грохот, а потом появился каменный страж, который попытался меня убить.");
+		B_LogEntry_Instant(TOPIC_Addon_Ornament,"I activated the mechanism of the stone circle near Sekob's farm. There was a big bang, and a stone sentinel tried to kill me.");
 		Ornament_Switched_Bigfarm = TRUE;
 	};
 };
@@ -25,7 +25,7 @@ func void EVT_Ornament_Switch_Farm_01_Func()
 		Wld_PlayEffect("FX_EarthQuake",hero,hero,0,0,0,FALSE);
 		Log_CreateTopic(TOPIC_Addon_Ornament,LOG_MISSION);
 		Log_SetTopicStatus(TOPIC_Addon_Ornament,LOG_RUNNING);
-		B_LogEntry_Instant(TOPIC_Addon_Ornament,"Я активировал механизм круга камней, находящегося неподалеку от фермы Лобарта. Земля затряслась, но ничего не произошло.");
+		B_LogEntry_Instant(TOPIC_Addon_Ornament,"I activated the mechanism of the stone circle near Lobart's farm. There was a tremor, but nothing else happened.");
 		Ornament_Switched_Farm = TRUE;
 	};
 };
@@ -44,7 +44,7 @@ func void EVT_Ornament_Switch_Forest_01_Func()
 		Wld_PlayEffect("spellFX_LIGHTSTAR_RingRitual",ItMi_OrnamentEffekt_FOREST_Addon,ItMi_OrnamentEffekt_FOREST_Addon,0,0,0,FALSE);
 		Log_CreateTopic(TOPIC_Addon_Ornament,LOG_MISSION);
 		Log_SetTopicStatus(TOPIC_Addon_Ornament,LOG_RUNNING);
-		B_LogEntry_Instant(TOPIC_Addon_Ornament,"Я активировал механизм круга камней, находящегося в лесу на севере. Появился огромный каменный страж в очень дурном настроении.");
+		B_LogEntry_Instant(TOPIC_Addon_Ornament,"I activated the mechanism of the stone circle in the northern forest. A large stone sentinel appeared. He was in a rotten mood.");
 		Ornament_Switched_Forest = TRUE;
 	};
 };

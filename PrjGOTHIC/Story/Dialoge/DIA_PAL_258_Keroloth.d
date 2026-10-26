@@ -79,9 +79,9 @@ func void DIA_Keroloth_WantTeach_Info()
 		if(!Npc_KnowsInfo(other,DIA_Sengrath_Perm) && !Npc_KnowsInfo(other,DIA_Garond_Equipment) && !Npc_KnowsInfo(other,DIA_Tandor_Hallo) && !Npc_KnowsInfo(other,DIA_Dobar_Waffe))
 		{
 			Log_CreateTopic(TOPIC_Teacher_OC,LOG_NOTE);
-			B_LogEntries(TOPIC_Teacher_OC,"Керолот тренирует мечников в замке.");
+			B_LogEntries(TOPIC_Teacher_OC,"Keroloth trains swordfighters at the castle.");
 			Log_CreateTopic(TOPIC_Trader_OC,LOG_NOTE);
-			B_LogNextEntry(TOPIC_Trader_OC,"Тандор продает оружие в замке.");
+			B_LogNextEntry(TOPIC_Trader_OC,"Tandor trades in weapons at the castle.");
 		}
 		else
 		{

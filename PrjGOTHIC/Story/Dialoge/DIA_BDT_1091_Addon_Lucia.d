@@ -62,7 +62,7 @@ func void DIA_Addon_Lucia_was_Info()
 	if(!Npc_KnowsInfo(other,DIA_Addon_Scatty_Trinken))
 	{
 		Log_CreateTopic(TOPIC_Addon_BDT_Trader,LOG_NOTE);
-		B_LogEntry(TOPIC_Addon_BDT_Trader,"У Люсии я могу купить выпивку.");
+		B_LogEntry(TOPIC_Addon_BDT_Trader,"I can get booze from Lucia.");
 	};
 };
 
@@ -328,7 +328,7 @@ func void DIA_Addon_Lucia_lernen_Info()
 	AI_Output(other,self,"DIA_Addon_Lucia_lernen_15_00");	//Can you teach me something?
 	AI_Output(self,other,"DIA_Addon_Lucia_lernen_16_01");	//(laughs) Only too gladly. You can train your DEXTERITY with me.
 	Log_CreateTopic(TOPIC_Addon_BDT_Teacher,LOG_NOTE);
-	B_LogEntry(TOPIC_Addon_BDT_Teacher,"Люсия может помочь мне стать более ловким.");
+	B_LogEntry(TOPIC_Addon_BDT_Teacher,"Lucia can help me train my dexterity.");
 };
 
 

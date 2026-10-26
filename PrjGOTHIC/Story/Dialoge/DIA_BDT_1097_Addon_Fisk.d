@@ -7,7 +7,7 @@ func void B_Fisk_Trade()
 	{
 		AI_Output(self,other,"DIA_Addon_Fisk_Hi_12_01");	//My hut is right behind Esteban. So if you need anything, come on by.
 		Log_CreateTopic(TOPIC_Addon_BDT_Trader,LOG_NOTE);
-		B_LogEntry(TOPIC_Addon_BDT_Trader,"Фиск продает самые разные товары.");
+		B_LogEntry(TOPIC_Addon_BDT_Trader,"Fisk deals in all sorts of wares.");
 		Fisk_Trade = TRUE;
 	};
 };
@@ -432,7 +432,7 @@ func void DIA_Addon_Fisk_Meeting_Info()
 	AI_Output(self,other,"DIA_Addon_Fisk_Meeting_12_01");	//Yes. Esteban is in the way of my business.
 	AI_Output(self,other,"DIA_Addon_Fisk_Meeting_12_02");	//He won't let any of the bandits who work for me into the mine. He's making sure that EVERYONE works for him - and only for him.
 	AI_Output(self,other,"DIA_Addon_Fisk_Meeting_12_03");	//That way, he can pocket a percentage of every deal and control the whole camp.
-	B_LogEntry(TOPIC_Addon_Esteban,"Нападение на Эстебана заказал Фиск.");
+	B_LogEntry(TOPIC_Addon_Esteban,"Fisk contracted the attack on Esteban.");
 	MIS_Judas = LOG_SUCCESS;
 	B_CheckLog();
 	Info_ClearChoices(DIA_Addon_Fisk_Meeting);

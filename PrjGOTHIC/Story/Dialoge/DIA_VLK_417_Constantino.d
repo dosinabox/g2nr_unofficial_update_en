@@ -620,7 +620,7 @@ func void DIA_Constantino_LEHRLING_Yes()
 	Log_CreateTopic(TOPIC_Bonus,LOG_NOTE);
 	if((other.guild == GIL_NONE) || (other.guild == GIL_NOV))
 	{
-		B_LogEntry(TOPIC_Bonus," онстантино прин€л мен€ в ученики. “еперь € смогу попасть в верхний квартал.");
+		B_LogEntry(TOPIC_Bonus,"Constantino has accepted me as his apprentice. I now have access to the upper quarter.");
 	}
 	else
 	{
@@ -766,7 +766,7 @@ func void DIA_Constantino_Mushrooms_Info()
 	AI_Output(self,other,"DIA_Constantino_Mushrooms_10_01");	//I shall buy everything you bring me - and I'll pay the usual price.
 	AI_Output(self,other,"DIA_Constantino_Mushrooms_10_02");	//For mushrooms, however, I shall pay you a special price.
 	MIS_Constantino_Mushrooms = LOG_RUNNING;
-	B_LogEntry(TOPIC_Bonus,"я могу продавать грибы  онстантино по очень хорошей цене.");
+	B_LogEntry(TOPIC_Bonus,"I can sell mushrooms to Constantino for an especially good price.");
 };
 
 

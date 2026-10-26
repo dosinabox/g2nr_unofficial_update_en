@@ -39,7 +39,7 @@ func int B_TeachPlayerTalentTakeAnimalTrophy(var C_Npc slf,var C_Npc oth,var int
 	};
 	oth.lp -= kosten;
 	Log_CreateTopic(TOPIC_TalentAnimalTrophy,LOG_NOTE);
-	Log_AddEntry(TOPIC_TalentAnimalTrophy,"Теперь я могу:");
+	Log_AddEntry(TOPIC_TalentAnimalTrophy,"Now I can:");
 	if(trophy == TROPHY_Fur)
 	{
 		PLAYER_TALENT_TAKEANIMALTROPHY[TROPHY_Fur] = TRUE;

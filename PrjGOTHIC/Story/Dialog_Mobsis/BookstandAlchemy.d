@@ -36,7 +36,7 @@ func void Use_BookstandALCHEMY1_S1()
 		Doc_PrintLines(nDocID,1,"To brew any healing potions or potions to strengthen magic power, you need a special ingredient and a plant:");
 		Doc_PrintLine(nDocID,1,"Meadow Knotweed");
 		Doc_PrintLine(nDocID,1,"");
-		Doc_PrintLines(nDocID,1,"Чтобы сварить зелье, оказывающее перманентное воздействие на тело или дух, необходимо определенное растение:");
+		Doc_PrintLines(nDocID,1,"To brew any potions that effect permanent changes to the body or spirit, you need a certain plant:");
 		Doc_PrintLines(nDocID,1,"King's Sorrel");
 		Doc_Show(nDocID);
 		if(ALchemy_1_permanent == FALSE)
@@ -80,7 +80,7 @@ func void Use_BookstandALCHEMY2_S1()
 		Doc_PrintLines(nDocID,1,"To brew any healing potions or potions to strengthen magic power, you need a special ingredient and a plant:");
 		Doc_PrintLine(nDocID,1,"Meadow Knotweed");
 		Doc_PrintLine(nDocID,1,"");
-		Doc_PrintLines(nDocID,1,"Чтобы сварить зелье, оказывающее перманентное воздействие на тело или дух, необходимо определенное растение:");
+		Doc_PrintLines(nDocID,1,"To brew any potions that effect permanent changes to the body or spirit, you need a certain plant:");
 		Doc_PrintLines(nDocID,1,"King's Sorrel");
 		Doc_Show(nDocID);
 		if(ALchemy_2_permanent == FALSE)

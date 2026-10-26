@@ -57,7 +57,7 @@ func void DIA_Marduk_Arbeit_Info()
 	MIS_MardukBeten = LOG_RUNNING;
 	Log_CreateTopic(TOPIC_MardukBeten,LOG_MISSION);
 	Log_SetTopicStatus(TOPIC_MardukBeten,LOG_RUNNING);
-	B_LogEntry(TOPIC_MardukBeten,"У мастера Мардука нет заданий для меня. Он сказал, что мне лучше пойти помолиться за паладинов.");
+	B_LogEntry(TOPIC_MardukBeten,"Master Marduk hasn't got any assignments for me. He told me I'd do better to say a prayer for the paladins.");
 };
 
 
@@ -178,7 +178,7 @@ func void DIA_Marduk_BEFORETEACH_Info()
 	else if(!Npc_KnowsInfo(other,DIA_Pyrokar_Lernen))
 	{
 		Log_CreateTopic(TOPIC_KlosterTeacher,LOG_NOTE);
-		B_LogEntry(TOPIC_KlosterTeacher,"Брат Мардук может посвятить меня в тайны льда и грома.");
+		B_LogEntry(TOPIC_KlosterTeacher,"Brother Marduk can teach me the powers of ice and thunder.");
 	};
 };
 

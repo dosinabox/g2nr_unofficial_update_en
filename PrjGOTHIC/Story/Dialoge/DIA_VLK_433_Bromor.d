@@ -79,12 +79,12 @@ func void DIA_Addon_Bromor_MissingPeople_Info()
 		Log_CreateTopic(TOPIC_Addon_MissingPeople,LOG_MISSION);
 		Log_SetTopicStatus(TOPIC_Addon_MissingPeople,LOG_RUNNING);
 	};
-	B_LogEntries(TOPIC_Addon_MissingPeople,"Шлюха по имени Люсия пропала из борделя в гавани.");
+	B_LogEntries(TOPIC_Addon_MissingPeople,"A whore named Lucia has disappeared from the brothel down by the harbor.");
 	if(MIS_LookingForLucia == FALSE)
 	{
 		Log_CreateTopic(TOPIC_Addon_Lucia,LOG_MISSION);
 		Log_SetTopicStatus(TOPIC_Addon_Lucia,LOG_RUNNING);
-		B_LogNextEntry(TOPIC_Addon_Lucia,"Шлюха по имени Люсия пропала из борделя в гавани.");
+		B_LogNextEntry(TOPIC_Addon_Lucia,"A whore named Lucia has disappeared from the brothel down by the harbor.");
 		MIS_LookingForLucia = LOG_RUNNING;
 	};
 };

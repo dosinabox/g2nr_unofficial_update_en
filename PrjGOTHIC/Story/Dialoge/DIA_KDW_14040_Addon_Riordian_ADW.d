@@ -244,9 +244,9 @@ func void B_WhereAreHousesOfRulers()
 	{
 		AI_Output(self,other,"DIA_Addon_Riordian_WhereAreHouses_10_06");	//I hope that helps you.
 		B_LogEntry(TOPIC_Addon_HousesOfRulers,"The mansion of the scholars is a large library. It must be somewhere in the north.");
-		Log_AddEntry(TOPIC_Addon_HousesOfRulers,"Замок воинов - это окруженная скалами крепость на востоке.");
-		Log_AddEntry(TOPIC_Addon_HousesOfRulers,"Замки жрецов и стражей мертвых находятся недалеко друг от друга. Я смогу найти их на юго-западе.");
-		Log_AddEntry(TOPIC_Addon_HousesOfRulers,"Дворец-госпиталь целителей находится на юго-востоке.");
+		Log_AddEntry(TOPIC_Addon_HousesOfRulers,"The mansion of the warriors was a fortress surrounded by cliffs in the east.");
+		Log_AddEntry(TOPIC_Addon_HousesOfRulers,"The priests and guardians of the dead had their quarters close to each other. I should be able to find them in the southwest.");
+		Log_AddEntry(TOPIC_Addon_HousesOfRulers,"The healers had their house of convalescence in the southeast.");
 		B_WhereAreHousesOfRulersOneTime = TRUE;
 	};
 };

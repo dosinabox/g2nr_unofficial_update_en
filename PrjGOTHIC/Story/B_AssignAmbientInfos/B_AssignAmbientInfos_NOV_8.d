@@ -56,7 +56,7 @@ func void DIA_NOV_8_Fegen_Info()
 		{
 			AI_Output(self,other,"DIA_NOV_8_Fegen_08_01");	//Oh, man. You just got here and you let them make you do the sweeping already?
 			AI_Output(self,other,"DIA_NOV_8_Fegen_08_02");	//Console yourself, it was exactly the same with me when I first got here. And that's why I'm going to help you. It would be ridiculous if we couldn't handle it.
-			B_LogEntry(TOPIC_ParlanFegen,"Я нашел послушника, желающего помочь мне подметать комнаты.");
+			B_LogEntry(TOPIC_ParlanFegen,"I've found a novice willing to help me sweep the chambers.");
 			NOV_Helfer += 1;
 			Feger3_Permanent = TRUE;
 			B_GivePlayerXP(XP_Feger);

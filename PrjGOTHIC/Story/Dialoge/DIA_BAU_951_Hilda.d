@@ -94,7 +94,7 @@ func void DIA_Hilda_WasZuEssen_Info()
 					Hilda_Stew_Day = Wld_GetDay();
 					Hilda_FirstStewGiven = TRUE;
 					Log_CreateTopic(TOPIC_Bonus,LOG_NOTE);
-					B_LogEntry(TOPIC_Bonus,"Я могу получать тарелку тушеной репы у Хильды каждый день.");
+					B_LogEntry(TOPIC_Bonus,"I can get some turnip stew from Hilda every day.");
 				}
 				else if(Hilda_Stew_Day != Wld_GetDay())
 				{

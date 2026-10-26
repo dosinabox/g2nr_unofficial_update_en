@@ -1124,7 +1124,7 @@ func void DIA_Torlof_BEMYCAPTAIN3_Info()
 	if(Torlof_PaidToBeCaptain_Log_OneTime == FALSE)
 	{
 		AI_Output(self,other,"DIA_Torlof_BEMYCAPTAIN3_01_01");	//Oh, yeah. You wanted to go to an island. Mmh. I'll make you a suggestion.
-		B_LogEntry(TOPIC_Captain,"Торлоф теперь готов командовать кораблем. Правда, он хочет получить за эту работу 2500 золотых монет.");
+		B_LogEntry(TOPIC_Captain,"Torlof is now willing to command the ship. Unfortunately, he wants a reward of 2500 pieces of gold.");
 		Torlof_PaidToBeCaptain_Log_OneTime = TRUE;
 	};
 	AI_Output(self,other,"DIA_Torlof_BEMYCAPTAIN3_01_02");	//You pay me 2500 gold coins and I'll captain your ship.
@@ -1149,7 +1149,7 @@ func void DIA_Torlof_BEMYCAPTAIN3_ok()
 	{
 		AI_Output(self,other,"DIA_Torlof_BEMYCAPTAIN3_ok_01_01");	//Wonderful. Now you just have to tell me exactly what I'm supposed to do.
 		Torlof_PaidToBeCaptain = TRUE;
-		B_LogEntry(TOPIC_Captain,"После того, как Торлоф получил 2500 золотых монет, он, наконец, готов идти со мной.");
+		B_LogEntry(TOPIC_Captain,"Now that I've given him 2500 pieces of gold, Torlof is prepared to come with me at last.");
 	}
 	else
 	{

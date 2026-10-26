@@ -182,7 +182,7 @@ func void DIA_Addon_Miguel_Fortuno_Info()
 	B_GiveInvItems(self,other,ItWr_Addon_MCELIXIER_01,1);
 	AI_Output(self,other,"DIA_Addon_Miguel_Fortuno_11_06");	//If something goes wrong in the brewing or one of the ingredients isn't right, the potion will be deadly.
 	AI_Output(other,self,"DIA_Addon_Miguel_Fortuno_15_07");	//I'll be careful.
-	B_LogEntry(TOPIC_Addon_Fortuno,"Мигель дал мне рецепт зелья, которое вернет Фортуно память. Но я должен быть уверен во всех ингредиентах, иначе у меня получится смертельный яд.");
+	B_LogEntry(TOPIC_Addon_Fortuno,"Miguel has given me a recipe for a potion. I can use it to help Fortuno remember. I should only brew the potion when I am familiar with all of the ingredients. Otherwise it is deadly.");
 };
 
 
@@ -210,7 +210,7 @@ func void DIA_Addon_Miguel_BRAU_Info()
 	AI_Output(self,other,"DIA_Addon_Miguel_BRAU_11_01");	//No time. I am here to get gold. And as long as I can't get into the camp, I make a living by selling my herbs.
 	AI_Output(self,other,"DIA_Addon_Miguel_BRAU_11_02");	//But if you need a few potions, I still have some.
 	Log_CreateTopic(TOPIC_Addon_BDT_Trader,LOG_NOTE);
-	B_LogEntry(TOPIC_Addon_BDT_Trader,"У Мигеля я могу покупать зелья и травы.");
+	B_LogEntry(TOPIC_Addon_BDT_Trader,"I can buy potions and plants from Miguel.");
 };
 
 

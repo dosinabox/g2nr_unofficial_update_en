@@ -61,7 +61,7 @@ func void DIA_NOV_3_Fegen_Info()
 				AI_Output(self,other,"DIA_NOV_3_Fegen_03_01");	//No one has agreed to help you so far, huh? I'll help you only if you find at least one other person to join in.
 				if(Feger1_Once == FALSE)
 				{
-					B_LogEntry(TOPIC_ParlanFegen,"ѕослушник, подметающий погреб, поможет мне, если € смогу найти еще одного послушника, готового помочь подмести комнаты.");
+					B_LogEntry(TOPIC_ParlanFegen,"The novice sweeping the cellar will help me if I can find another novice prepared to lend a hand with sweeping the chambers.");
 					Feger1_Once = TRUE;
 				};
 			}
@@ -91,7 +91,7 @@ func void DIA_NOV_3_Fegen_Info()
 			AI_Output(self,other,"DIA_NOV_3_Fegen_03_09");	//I only need 50 gold pieces because I still have to pay Parlan.
 			if(Feger2_Once == FALSE)
 			{
-				B_LogEntry(TOPIC_ParlanFegen,"ѕослушник у церкви поможет мне, если € дам ему 50 золотых монет.");
+				B_LogEntry(TOPIC_ParlanFegen,"The novice outside the church will help me if I give him 50 pieces of gold.");
 				Feger2_Once = TRUE;
 			};
 			Info_ClearChoices(DIA_NOV_3_Fegen);
@@ -123,7 +123,7 @@ func void DIA_NOV_3_Fegen_Ja()
 	AI_Output(other,self,"DIA_NOV_3_Fegen_Ja_15_00");	//All right. I'll pay.
 	B_GiveInvItems(other,self,ItMi_Gold,50);
 	AI_Output(self,other,"DIA_NOV_3_Fegen_Ja_03_01");	//Good, then I'll get started.
-	B_LogEntry(TOPIC_ParlanFegen,"ѕослушник у церкви поможет мне подметать комнаты.");
+	B_LogEntry(TOPIC_ParlanFegen,"The novice from the cellar will help me sweep the chambers now.");
 	NOV_Helfer += 1;
 	B_GivePlayerXP(XP_Feger);
 	Feger2_Permanent = TRUE;

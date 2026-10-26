@@ -171,7 +171,7 @@ func void DIA_Addon_Owen_MalcomStunt_Info()
 		Log_CreateTopic(TOPIC_Addon_MalcomsStunt,LOG_MISSION);
 		Log_SetTopicStatus(TOPIC_Addon_MalcomsStunt,LOG_RUNNING);
 		B_LogEntry(TOPIC_Addon_MalcomsStunt,"I have given Owen the news about Malcom's death. He took it very calmly.");
-		Log_AddEntry(TOPIC_Addon_MalcomsStunt,"Оуэн сказал мне, что на дне ямы вода, и сначала упавший туда Мальком был жив. Но через некоторое время шум в яме стих.");
+		Log_AddEntry(TOPIC_Addon_MalcomsStunt,"Owen said that there is water down there and that Malcom was alive at first. But after a while everything was quiet.");
 	};
 	MIS_Owen_FindMalcom = LOG_RUNNING;
 };

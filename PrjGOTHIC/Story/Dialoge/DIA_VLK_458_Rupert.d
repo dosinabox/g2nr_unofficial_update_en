@@ -99,7 +99,7 @@ func void DIA_Rupert_HelpMeIntoOV_Info()
 	Log_CreateTopic(TOPIC_OV,LOG_MISSION);
 	Log_SetTopicStatus(TOPIC_OV,LOG_RUNNING);
 	B_LogEntry(TOPIC_OV,"I should try to start work as an apprentice for one of the master craftsmen.");
-	Log_AddEntry(TOPIC_OV,"Торговец Маттео - один из влиятельных граждан нижней части города.");
+	Log_AddEntry(TOPIC_OV,"The merchant Matteo is one of the influential citizens of the lower part of town.");
 };
 
 

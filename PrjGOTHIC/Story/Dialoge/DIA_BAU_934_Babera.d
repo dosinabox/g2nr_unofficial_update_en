@@ -144,8 +144,8 @@ func void DIA_Babera_Rosi_Info()
 	AI_Output(self,other,"DIA_Babera_Rosi_16_01");	//She couldn't stand it here any longer and went north, into the woods.
 	Log_CreateTopic(TOPIC_RosisFlucht,LOG_MISSION);
 	Log_SetTopicStatus(TOPIC_RosisFlucht,LOG_RUNNING);
-	B_LogEntries(TOPIC_RosisFlucht,"Рози сбежала с фермы Секоба. Бабера говорит, что она направилась на север, в лес.");
-	B_LogNextEntry(TOPIC_BringRosiBackToSekob,"Рози сбежала с фермы Секоба. Бабера говорит, что она направилась на север, в лес.");
+	B_LogEntries(TOPIC_RosisFlucht,"Rosi has run away from Sekob's farm. Babera says she left the farm and went towards the north, into the woods.");
+	B_LogNextEntry(TOPIC_BringRosiBackToSekob,"Rosi has run away from Sekob's farm. Babera says she left the farm and went towards the north, into the woods.");
 };
 
 

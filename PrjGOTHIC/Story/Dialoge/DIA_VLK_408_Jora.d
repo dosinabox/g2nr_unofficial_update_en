@@ -256,7 +256,7 @@ func void DIA_Jora_HolDeinGold_DoIt()
 	MIS_Jora_Dieb = LOG_RUNNING;
 	Log_CreateTopic(TOPIC_JoraDieb,LOG_MISSION);
 	Log_SetTopicStatus(TOPIC_JoraDieb,LOG_RUNNING);
-	B_LogEntries(TOPIC_JoraDieb,"Ренгару ограбил торговца Джору. Если я поймаю его, мне за это полагается награда.");
+	B_LogEntries(TOPIC_JoraDieb,"Rengaru robbed the merchant Jora. If I catch up with him, there may be a reward to collect.");
 	MIS_Jora_Gold = LOG_RUNNING;
 	Log_CreateTopic(TOPIC_Jora,LOG_MISSION);
 	Log_SetTopicStatus(TOPIC_Jora,LOG_RUNNING);

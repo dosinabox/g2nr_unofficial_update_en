@@ -360,7 +360,7 @@ func void DIA_Ramirez_Sextant_Info()
 	AI_Output(self,other,"DIA_Ramirez_Sextant_14_03");	//A sextant. Bring me a sextant - I'll pay you a good price for it.
 	Log_CreateTopic(TOPIC_RamirezSextant,LOG_MISSION);
 	Log_SetTopicStatus(TOPIC_RamirezSextant,LOG_RUNNING);
-	B_LogEntry(TOPIC_RamirezSextant,"–амирез хочет, чтобы € принес ему секстант.");
+	B_LogEntry(TOPIC_RamirezSextant,"Ramirez wants me to bring him a sextant.");
 	MIS_RamirezSextant = LOG_RUNNING;
 };
 

@@ -108,8 +108,8 @@ func void DIA_Addon_Garaz_Bloodwyn_Info()
 	AI_Output(self,other,"DIA_Addon_Garaz_Bloodwyn_08_05");	//Just stay out of his way and don't provoke him - unless you want him to get furious and lose control...
 	if(MIS_BloodwynRaus == LOG_RUNNING)
 	{
-		B_LogEntry(TOPIC_Addon_Tempel,"Если Бладвин узнает, что в шахте была открыта новая золотая жила, он наверняка покинет храм.");
-		Log_AddEntry(TOPIC_Addon_Tempel,"Когда Бладвин рассержен, он теряет над собой контроль. Это может мне помочь.");
+		B_LogEntry(TOPIC_Addon_Tempel,"Bloodwyn will definitely leave the temple when he finds out that a new gold vein has been found in the mine.");
+		Log_AddEntry(TOPIC_Addon_Tempel,"When Bloodwyn is annoyed, he loses control. That will certainly be useful to me.");
 	};
 };
 

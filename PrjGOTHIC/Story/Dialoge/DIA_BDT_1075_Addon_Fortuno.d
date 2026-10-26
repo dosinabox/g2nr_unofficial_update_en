@@ -151,7 +151,7 @@ func void DIA_Addon_Fortuno_FREE_Info()
 	AI_Output(other,self,"DIA_Addon_Fortuno_FREE_15_03");	//Do YOU remember anything about that?
 	AI_Output(self,other,"DIA_Addon_Fortuno_FREE_13_04");	//No, I'm afraid this knowledge vanished with the gurus...
 	AI_Output(other,self,"DIA_Addon_Fortuno_FREE_15_05");	//Damn. Well - if there is a way to free your spirit, I'll find it.
-	B_LogEntry(TOPIC_Addon_Fortuno,"Разум Фортуно прояснился, но он все еще ничего не помнит.");
+	B_LogEntry(TOPIC_Addon_Fortuno,"Fortuno has regained his senses, but he still remembers nothing.");
 	Wld_InsertNpc(Bloodfly,"ADW_PATH_TO_BL_09");
 	Wld_InsertNpc(Bloodfly,"ADW_PATH_TO_BL_10");
 	Wld_InsertNpc(Bloodfly,"ADW_PATH_TO_BL_10");
@@ -344,8 +344,8 @@ func void DIA_Addon_Fortuno_more_Info()
 	AI_Output(self,other,"DIA_Addon_Fortuno_more_13_15");	//He put a spell of forgetfulness on me and... and you have freed me.
 	MIS_Fortuno_Delusion = LOG_SUCCESS;
 	B_LogEntry(TOPIC_Addon_RavenKDW,"Raven wants to recover a powerful artifact from the temple of Adanos.");
-	Log_AddEntry(TOPIC_Addon_RavenKDW,"Ворону зачем-то понадобилась гробница жреца древней религии, которую он раскопал в шахте.");
-	Log_AddEntry(TOPIC_Addon_RavenKDW,"Ворон считает, что для осуществления его планов ему необходимы каменные таблички.");
+	Log_AddEntry(TOPIC_Addon_RavenKDW,"For some reason Raven has had the tomb of a priest of the old culture excavated in the mine.");
+	Log_AddEntry(TOPIC_Addon_RavenKDW,"Raven believes that some stone tablets will help him with his plans.");
 	Npc_ExchangeRoutine(self,"START");
 	B_StartOtherRoutine(BDT_10006_Addon_Bandit,"FORTUNO");
 	B_StartOtherRoutine(BDT_10010_Addon_Bandit,"FORTUNO");

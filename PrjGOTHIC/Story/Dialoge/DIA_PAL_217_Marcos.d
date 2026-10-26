@@ -117,10 +117,10 @@ func void DIA_Marcos_Garond_Info()
 	AI_Output(self,other,"DIA_Marcos_Garond_04_04");	//Tell him that I will guard the ore with my life. But I don't know how long it will be before the orcs find me here.
 	AI_Output(self,other,"DIA_Marcos_Garond_04_05");	//Tell him to send me some support.
 	AI_Output(other,self,"DIA_Marcos_Garond_15_06");	//I'll let him know.
-	B_LogEntries(TOPIC_ScoutMine,"Паладин Маркос охраняет ЧЕТЫРЕ ящика в небольшой долине.");
+	B_LogEntries(TOPIC_ScoutMine,"Paladin Marcos guards FOUR crates of ore in a small valley.");
 	Log_CreateTopic(TOPIC_MarcosJungs,LOG_MISSION);
 	Log_SetTopicStatus(TOPIC_MarcosJungs,LOG_RUNNING);
-	B_LogNextEntry(TOPIC_MarcosJungs,"Маркос хочет, чтобы Гаронд послал ему подмогу.");
+	B_LogNextEntry(TOPIC_MarcosJungs,"Marcos wants Garond to send him some help.");
 	MIS_Marcos_Jungs = LOG_RUNNING;
 	Marcos_Ore = TRUE;
 	self.flags = 0;

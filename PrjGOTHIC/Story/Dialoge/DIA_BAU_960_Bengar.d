@@ -669,7 +669,7 @@ func void DIA_Bengar_ALLEIN_Info()
 		};
 		if(!Npc_KnowsInfo(other,DIA_Malak_FLEEFROMPASS))
 		{
-			B_LogEntries(TOPIC_BengarMALAK,"Ѕенгар осталс€ один на своей ферме. ћалак ушел и увел с собой всех остальных. Ѕенгар думает, что они направились в горы.");
+			B_LogEntries(TOPIC_BengarMALAK,"Bengar's alone on his farm. His pal Malak has gone and taken all the others with him. Bengar thinks he's fled to the mountains.");
 		}
 		else
 		{

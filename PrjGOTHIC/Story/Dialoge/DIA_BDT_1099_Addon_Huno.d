@@ -75,7 +75,7 @@ func void DIA_Addon_Huno_Hi_Info()
 	AI_Output(other,self,"DIA_Addon_Huno_Hi_15_02");	//Steel? No, I think you're confusing me with...
 	AI_Output(self,other,"DIA_Addon_Huno_Hi_06_03");	//Hm... somehow you seem familiar. Do we know each other from somewhere?
 	Log_CreateTopic(TOPIC_Addon_BDT_Trader,LOG_NOTE);
-	B_LogEntry(TOPIC_Addon_BDT_Trader,"’уно продает издели€ из металла.");
+	B_LogEntry(TOPIC_Addon_BDT_Trader,"Huno deals in smithy equipment.");
 	Info_ClearChoices(DIA_Addon_Huno_Hi);
 	Info_AddChoice(DIA_Addon_Huno_Hi,"Sure, from the Old Camp.",DIA_Addon_Huno_Hi_JA);
 	Info_AddChoice(DIA_Addon_Huno_Hi,"I wouldn't know where from.",DIA_Addon_Huno_Hi_NO);
@@ -290,7 +290,7 @@ func void DIA_Addon_Huno_SomeThings_Info()
 			AI_PlayAni(self,"T_SEARCH");
 			AI_Output(self,other,"DIA_Addon_Huno_SomeThings_06_10");	//What's that supposed to mean, hm?
 			Huno_SomeThings_PERM = TRUE;
-			B_LogEntry(TOPIC_Addon_Esteban,"ѕохоже, € вз€л ’уно за задницу.");
+			B_LogEntry(TOPIC_Addon_Esteban,"It looks like I have Huno by the balls.");
 			Info_ClearChoices(DIA_Addon_Huno_SomeThings);
 			Info_AddChoice(DIA_Addon_Huno_SomeThings,"I want to join forces with the assassin!",DIA_Addon_Huno_SomeThings_Contra);
 			Info_AddChoice(DIA_Addon_Huno_SomeThings,"If you were behind the attack, you'll pay for it!",DIA_Addon_Huno_SomeThings_Pro);
@@ -336,7 +336,7 @@ func void DIA_Addon_Huno_SomeThings_Contra()
 	Huno_Angepisst = FALSE;
 	Log_CreateTopic(TOPIC_Addon_Huno,LOG_MISSION);
 	Log_SetTopicStatus(TOPIC_Addon_Huno,LOG_RUNNING);
-	B_LogEntry(TOPIC_Addon_Huno,"’уно ждет посылку со сталью, которую ему должны были доставить от пиратов. ќн думает, что ее украл дл€ Ёстебана человек по имени ’уан. ќн пр€четс€ на болотах.");
+	B_LogEntry(TOPIC_Addon_Huno,"Huno is waiting for a delivery of steel from the pirates. He thinks that a guy named Juan stole it for Esteban. He is hiding somewhere in the swamp.");
 	Info_ClearChoices(DIA_Addon_Huno_SomeThings);
 	Info_AddChoice(DIA_Addon_Huno_SomeThings,"First tell me who is behind the attack!",DIA_Addon_Huno_SomeThings_TellMeNow);
 	Info_AddChoice(DIA_Addon_Huno_SomeThings,"Okay, I'll do it for you!",DIA_Addon_Huno_SomeThings_Mission);
@@ -358,7 +358,7 @@ func void DIA_Addon_Huno_SomeThings_TellMeNow()
 	AI_Output(other,self,"DIA_Addon_Huno_SomeThings_TellMeNow_15_03");	//Who I talk to is your choice.
 	AI_Output(self,other,"DIA_Addon_Huno_SomeThings_TellMeNow_06_04");	//(sighs) All right. I'll get you together with the perpetrator. But it happens the way I say, got it?
 	AI_Output(self,other,"DIA_Addon_Huno_SomeThings_TellMeNow_06_05");	//Go to the bar and talk to the barkeeper. You'll learn everything else from him.
-	B_LogEntry(TOPIC_Addon_Esteban,"’уно сказал, что € должен поговорить со —нафом.");
+	B_LogEntry(TOPIC_Addon_Esteban,"Huno told me I should talk to Snaf.");
 	Huno_zuSnaf = TRUE;
 	Info_ClearChoices(DIA_Addon_Huno_SomeThings);
 	AI_StopProcessInfos(self);
@@ -404,7 +404,7 @@ func void DIA_Addon_Huno_Paket_Info()
 	{
 		AI_Output(other,self,"DIA_Addon_Huno_Paket_15_06");	//Now, what about our agreement?
 		AI_Output(self,other,"DIA_Addon_Huno_Paket_06_07");	//The man you want to talk to is waiting for you in the bar. Talk to the barkeeper.
-		B_LogEntry(TOPIC_Addon_Esteban,"’уно сказал, что € должен поговорить со —нафом.");
+		B_LogEntry(TOPIC_Addon_Esteban,"Huno told me I should talk to Snaf.");
 		Huno_zuSnaf = TRUE;
 	};
 	MIS_Huno_Stahl = LOG_SUCCESS;

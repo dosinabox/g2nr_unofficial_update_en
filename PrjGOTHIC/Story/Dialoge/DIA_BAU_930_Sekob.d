@@ -516,7 +516,7 @@ func void DIA_Sekob_PERM_Info()
 				MIS_BringRosiBackToSekob = LOG_RUNNING;
 				Log_CreateTopic(TOPIC_BringRosiBackToSekob,LOG_MISSION);
 				Log_SetTopicStatus(TOPIC_BringRosiBackToSekob,LOG_RUNNING);
-				B_LogEntry(TOPIC_BringRosiBackToSekob,"Жена Секоба Рози пропала. Секоб хочет, чтобы она вернулась.");
+				B_LogEntry(TOPIC_BringRosiBackToSekob,"Sekob's wife Rosi has vanished. Sekob wants her back.");
 			};
 		}
 		else

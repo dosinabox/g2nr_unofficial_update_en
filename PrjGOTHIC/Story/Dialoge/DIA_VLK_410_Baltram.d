@@ -198,7 +198,7 @@ func void DIA_Baltram_Trick_Info()
 	MIS_Baltram_ScoutAkil = LOG_RUNNING;
 	Log_CreateTopic(TOPIC_Baltram,LOG_MISSION);
 	Log_SetTopicStatus(TOPIC_Baltram,LOG_RUNNING);
-	B_LogEntries(TOPIC_Baltram,"Если я принесу Бальтраму его посылку, он заплатит мне 50 золотых монет.");
+	B_LogEntries(TOPIC_Baltram,"If I bring Baltram his delivery, he'll pay me 50 pieces of gold.");
 	B_LogNextEntry(TOPIC_Nagur,"Бальтрам нанял меня в качестве мальчика на побегушках. Теперь я должен доставить ему посылку с фермы Акила.");
 };
 

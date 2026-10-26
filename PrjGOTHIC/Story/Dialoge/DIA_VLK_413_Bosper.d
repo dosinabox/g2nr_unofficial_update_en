@@ -329,7 +329,7 @@ func void DIA_Bosper_LEHRLING_OK()
 	Log_CreateTopic(TOPIC_Bonus,LOG_NOTE);
 	if((other.guild == GIL_NONE) || (other.guild == GIL_NOV))
 	{
-		B_LogEntry(TOPIC_Bonus,"Ѕоспер прин€л мен€ в ученики. “еперь € смогу попасть в верхний квартал.");
+		B_LogEntry(TOPIC_Bonus,"Bosper has accepted me as his apprentice. I now have access to the upper quarter.");
 	}
 	else
 	{
@@ -488,7 +488,7 @@ func void DIA_Bosper_Job_Info()
 	{
 		AI_Output(self,other,"DIA_Bosper_Job_11_01");	//I will teach you how to skin an animal, and you will bring me - let's say - half a dozen wolf skins.
 		Log_CreateTopic(TOPIC_CityTeacher,LOG_NOTE);
-		B_LogEntries(TOPIC_CityTeacher,"Ѕоспер может обучить мен€ снимать шкуры с животных.");
+		B_LogEntries(TOPIC_CityTeacher,"Bosper can teach me to skin animals.");
 		B_LogNextEntry(TOPIC_BosperWolf,"я должен принести Ѕосперу шесть волчьих шкур. “огда € смогу либо работать на него, либо получу его одобрение на работу с другими мастерами. Ќо сначала € должен попросить его обучить мен€ снимать шкуры с животных.");
 	}
 	else
@@ -584,7 +584,7 @@ func void DIA_Bosper_TeachFUR_Info()
 		if(MIS_Bosper_WolfFurs == LOG_RUNNING)
 		{
 			AI_Output(self,other,"DIA_Bosper_TeachFUR_11_03");	//Bring me the wolf skins and we shall see ...
-			Log_AddEntry(TOPIC_BosperWolf,"Ѕоспер научил мен€ снимать шкуры с животных.");
+			Log_AddEntry(TOPIC_BosperWolf,"Bosper has taught me to skin animals.");
 		};
 	};
 };
@@ -847,7 +847,7 @@ func void DIA_Bosper_Aufgaben_Info()
 		AI_Output(other,self,"DIA_Bosper_Aufgaben_15_04");	//And where am I supposed to sleep?
 		AI_Output(self,other,"DIA_Bosper_Aufgaben_11_05");	//I don't have any room for you here. They're bound to have a bed for you in the hotel at the marketplace.
 	};
-	B_LogEntry(TOPIC_Bonus,"Ѕоспер готов платить очень хорошую цену за шкуры животных.");
+	B_LogEntry(TOPIC_Bonus,"Bosper will pay an extremely good price for animal hides.");
 };
 
 

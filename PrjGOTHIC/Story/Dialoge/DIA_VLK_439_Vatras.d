@@ -442,8 +442,8 @@ func void DIA_Addon_Vatras_Bandittrader_Info()
 	MIS_Vatras_FindTheBanditTrader = LOG_RUNNING;
 	Log_CreateTopic(TOPIC_Addon_Bandittrader,LOG_MISSION);
 	Log_SetTopicStatus(TOPIC_Addon_Bandittrader,LOG_RUNNING);
-	B_LogEntries(TOPIC_Addon_Bandittrader,"Некий торговец из Хориниса поставляет бандитам оружие. Ватрас хочет, чтобы я вывел его на чистую воду.");
-	B_LogNextEntry(TOPIC_Addon_RingOfWater,"Кольцо Воды занимается проблемой бандитов в Хоринисе.");
+	B_LogEntries(TOPIC_Addon_Bandittrader,"There is a weapons dealer in Khorinis who is supporting the bandits. Vatras wants me to investigate the matter.");
+	B_LogNextEntry(TOPIC_Addon_RingOfWater,"The 'Ring of Water' is taking care of the bandit problem in Khorinis.");
 };
 
 
@@ -756,7 +756,7 @@ func void DIA_Addon_Vatras_HowToJoin_WhatsGreat()
 	AI_Output(self,other,"DIA_Addon_Vatras_HowToJoin_WhatsGreat_05_07");	//I consider it a matter of utmost importance!
 	AI_Output(self,other,"DIA_Addon_Vatras_HowToJoin_WhatsGreat_05_08");	//Talk to Lord Hagen.
 	Player_KnowsLordHagen = TRUE;
-	Log_AddEntry(TOPIC_Addon_RingOfWater,"Ватрас хочет, чтобы я передал лорду Хагену важное сообщение.");
+	Log_AddEntry(TOPIC_Addon_RingOfWater,"Vatras wants me to take an important message to Lord Hagen.");
 	Info_ClearChoices(DIA_Addon_Vatras_HowToJoin);
 };
 
@@ -917,7 +917,7 @@ func void DIA_Addon_Vatras_CloseMeeting_Info()
 	AI_Output(self,other,"DIA_Addon_Vatras_CloseMeeting_05_06");	//May Adanos guide you.
 	Log_CreateTopic(TOPIC_Addon_Sklaven,LOG_MISSION);
 	Log_SetTopicStatus(TOPIC_Addon_Sklaven,LOG_RUNNING);
-	B_LogEntries(TOPIC_Addon_Sklaven,"Я должен узнать, с какой целью Ворон похищает жителей Хориниса.");
+	B_LogEntries(TOPIC_Addon_Sklaven,"I am to find out why Raven captured the citizens of Khorinis.");
 	B_LogNextEntry(TOPIC_Addon_KDW,"Ватрас дал мне письмо для Сатураса. Я должен присоединиться к магам Воды и пройти через портал в неизвестную часть Хориниса, чтобы найти бывшего рудного барона Ворона.");
 	SC_KnowsPortal = TRUE;
 	RangerMeetingRunning = LOG_SUCCESS;
@@ -1262,7 +1262,7 @@ func void DIA_Addon_Vatras_WISP_Info()
 	AI_Output(self,other,"DIA_Addon_Vatras_Waffen_WISP_05_05");	//It can help you find things that normally elude the naked eye.
 	AI_Output(self,other,"DIA_Addon_Vatras_Waffen_WISP_05_06");	//You summon it by simply wearing the amulet.
 	AI_Output(self,other,"DIA_Addon_Vatras_Waffen_WISP_05_07");	//If it loses its power or you cannot find it, simply put on the amulet again, and it will reappear.
-	B_LogEntries(TOPIC_Addon_Bandittrader,"Ватрас дал мне амулет ищущего блуждающего огонька, который поможет мне в поисках торговца оружием.");
+	B_LogEntries(TOPIC_Addon_Bandittrader,"Vatras gave me an 'amulet of the searching will-o'-the-wisp' to help me in my search for the weapons dealer.");
 	Log_CreateTopic(TOPIC_WispDetector,LOG_NOTE);
 	B_LogNextEntry(TOPIC_WispDetector,LogText_Addon_WispLearned);
 	Log_AddEntry(TOPIC_WispDetector,LogText_Addon_WispLearned_NF);
@@ -2646,7 +2646,7 @@ func void DIA_Vatras_KnowWhereEnemy_Info()
 	AI_Output(self,other,"DIA_Vatras_KnowWhereEnemy_05_03");	//I have thought long about this and have never been so sure of my business, my friend.
 	if(SCToldVatrasHeKnowWhereEnemy == FALSE)
 	{
-		B_LogEntry(TOPIC_Crew,"Как это ни странно, Ватрас предложил мне сопровождать меня в моем путешествии. Человек, обладающий его навыками и опытом, может оказаться очень полезным для меня.");
+		B_LogEntry(TOPIC_Crew,"Surprisingly, Vatras has offered to accompany me on my journey. A man of his skill and experience could be very valuable to me.");
 		SCToldVatrasHeKnowWhereEnemy = TRUE;
 	};
 	if(Crewmember_Count >= Max_Crew)

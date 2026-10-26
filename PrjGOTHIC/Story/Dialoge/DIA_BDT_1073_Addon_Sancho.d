@@ -67,7 +67,7 @@ func void DIA_Addon_Sancho_Lager_Info()
 		AI_Output(self,other,"DIA_Addon_Sancho_Lager_06_03");	//He expects all the new boys to slave away out here for a while first!
 		Log_CreateTopic(TOPIC_Addon_Franco,LOG_MISSION);
 		Log_SetTopicStatus(TOPIC_Addon_Franco,LOG_RUNNING);
-		B_LogEntry(TOPIC_Addon_Franco,"Прежде чем попасть в шахту, все новички должны поработать на болоте.");
+		B_LogEntry(TOPIC_Addon_Franco,"All the new people have to work in the swamp before they gain access to the mine.");
 	};
 };
 
@@ -97,7 +97,7 @@ func void DIA_Addon_Sancho_Mine_Info()
 	AI_Output(self,other,"DIA_Addon_Sancho_Mine_06_02");	//He decides who's the next to go in.
 	AI_Output(self,other,"DIA_Addon_Sancho_Mine_06_03");	//But he'll only let you in if you don't goldbrick out here.
 	AI_Output(self,other,"DIA_Addon_Sancho_Mine_06_04");	//So go to him and let him give you a job!
-	B_LogEntry(TOPIC_Addon_Franco,"Франко решает, кто попадет в лагерь. Также он занимается распределением заданий.");
+	B_LogEntry(TOPIC_Addon_Franco,"FRANCO decides who gets into the camp. He also hands out the assignments.");
 };
 
 
@@ -127,7 +127,7 @@ func void DIA_Addon_Sancho_Franco_Info()
 	AI_Output(other,self,"DIA_Addon_Sancho_Franco_15_00");	//Where do I find this Franco?
 	AI_Output(self,other,"DIA_Addon_Sancho_Franco_06_01");	//He mostly hangs out in the court in front of the camp.
 	AI_Output(self,other,"DIA_Addon_Sancho_Franco_06_02");	//Get in good with him or you'll wind up with a crappy job like me!
-	B_LogEntry(TOPIC_Addon_Franco,"Франко можно найти перед лагерем.");
+	B_LogEntry(TOPIC_Addon_Franco,"Franco hangs out in the yard in front of the camp.");
 };
 
 

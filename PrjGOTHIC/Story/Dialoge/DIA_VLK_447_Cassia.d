@@ -241,11 +241,11 @@ func void DIA_Cassia_Lernen_Info()
 		};
 		if(!Npc_GetTalentSkill(other,NPC_TALENT_PICKLOCK))
 		{
-			Log_AddEntry(TOPIC_CityTeacher,"Рамирез может обучить меня пользоваться отмычками.");
+			Log_AddEntry(TOPIC_CityTeacher,"Ramirez can teach me to pick locks.");
 		};
 		if(!Npc_GetTalentSkill(other,NPC_TALENT_SNEAK))
 		{
-			Log_AddEntry(TOPIC_CityTeacher,"Джеспер может обучить меня красться.");
+			Log_AddEntry(TOPIC_CityTeacher,"Jesper can teach me to sneak.");
 		};
 	};
 };
@@ -340,7 +340,7 @@ func void DIA_Cassia_beweisen_Info()
 		DIA_Cassia_beweisen_permanent = TRUE;
 		Log_CreateTopic(TOPIC_CassiaRing,LOG_MISSION);
 		Log_SetTopicStatus(TOPIC_CassiaRing,LOG_RUNNING);
-		B_LogEntry(TOPIC_CassiaRing,"Кассия хочет, чтобы я принес ей кольцо Константино.");
+		B_LogEntry(TOPIC_CassiaRing,"Cassia wants me to bring her Constantino's ring.");
 	};
 };
 
@@ -354,7 +354,7 @@ func void B_AgreedToJoinThiefs()
 		Log_CreateTopic(TOPIC_CityTeacher,LOG_NOTE);
 		if(!Npc_GetTalentSkill(other,NPC_TALENT_PICKPOCKET))
 		{
-			B_LogNextEntry(TOPIC_CityTeacher,"Кассия может обучить меня карманному воровству и помочь мне стать более ловким.");
+			B_LogNextEntry(TOPIC_CityTeacher,"Cassia can teach me pickpocketing and help me to become more dexterous.");
 		}
 		else
 		{
@@ -362,11 +362,11 @@ func void B_AgreedToJoinThiefs()
 		};
 		if(!Npc_GetTalentSkill(other,NPC_TALENT_PICKLOCK))
 		{
-			Log_AddEntry(TOPIC_CityTeacher,"Рамирез может обучить меня пользоваться отмычками.");
+			Log_AddEntry(TOPIC_CityTeacher,"Ramirez can teach me to pick locks.");
 		};
 		if(!Npc_GetTalentSkill(other,NPC_TALENT_SNEAK))
 		{
-			Log_AddEntry(TOPIC_CityTeacher,"Джеспер может обучить меня красться.");
+			Log_AddEntry(TOPIC_CityTeacher,"Jesper can teach me to sneak.");
 		};
 	};
 	if((other.guild == GIL_NONE) || (other.guild == GIL_NOV))
@@ -681,8 +681,8 @@ func void DIA_Cassia_Aufnahme_Info()
 	MIS_CassiaRing = LOG_SUCCESS;
 	B_GivePlayerXP(XP_CassiaRing);
 	Knows_SecretSign = TRUE;
-	B_LogEntry(TOPIC_Diebesgilde,"Я был принят в гильдию воров.");
-	Log_AddEntry(TOPIC_Diebesgilde,"Я знаю знак воров. Если я покажу его нужным людям, они поймут, что я один из них.");
+	B_LogEntry(TOPIC_Diebesgilde,"I have been accepted into the thieves' guild.");
+	Log_AddEntry(TOPIC_Diebesgilde,"I know the thieves' sign. If I demonstrate it to the right people, they'll know I'm one of them.");
 };
 
 
@@ -763,7 +763,7 @@ func void DIA_Cassia_Blutkelche_Info()
 		DIA_Cassia_Blutkelche_permanent = TRUE;
 		Log_CreateTopic(TOPIC_CassiaKelche,LOG_MISSION);
 		Log_SetTopicStatus(TOPIC_CassiaKelche,LOG_RUNNING);
-		B_LogEntry(TOPIC_CassiaKelche,"Кассия хочет, чтобы я принес ей шесть кровавых кубков. По-видимому, они находятся в городе.");
+		B_LogEntry(TOPIC_CassiaKelche,"Cassia wants me to bring her the six Blood Chalices. Apparently, they're all in the city.");
 	};
 };
 

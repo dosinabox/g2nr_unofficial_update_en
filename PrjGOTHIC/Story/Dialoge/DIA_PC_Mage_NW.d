@@ -520,7 +520,7 @@ func void DIA_MiltenNW_KnowWhereEnemy_Info()
 		AI_Output(self,other,"DIA_MiltenNW_KnowWhereEnemy_03_02");	//Have you talked to Diego about it? I think he would want to accompany you.
 		if(SCToldDiegoHeKnowWhereEnemy == FALSE)
 		{
-			B_LogEntry(TOPIC_Crew,"Диего может оказаться полезным. Он никогда подолгу не задерживается на одном месте.");
+			B_LogEntry(TOPIC_Crew,"Diego could be a great help. He's never stayed in one place long.");
 			SCToldDiegoHeKnowWhereEnemy = TRUE;
 		};
 	};
@@ -529,7 +529,7 @@ func void DIA_MiltenNW_KnowWhereEnemy_Info()
 		AI_Output(self,other,"DIA_MiltenNW_KnowWhereEnemy_03_03");	//What about Gorn? Talk to him. I heard that he has returned from the Valley of Mines.
 		if(SCToldGornHeKnowWhereEnemy == FALSE)
 		{
-			B_LogEntry(TOPIC_Crew,"Горн, определенно, может оказаться полезным. Никогда не помешает иметь на своей стороне такого закаленного бойца. Возможно, он сможет тренировать меня.");
+			B_LogEntry(TOPIC_Crew,"Gorn would certainly be a great help. It can't hurt to have a good fighter at one's side. Maybe he can train me.");
 			SCToldGornHeKnowWhereEnemy = TRUE;
 		};
 	};
@@ -560,7 +560,7 @@ func void DIA_MiltenNW_KnowWhereEnemy_Info()
 	AI_Output(self,other,"DIA_MiltenNW_KnowWhereEnemy_03_05");	//I also know my role in all this. I can increase your mana and be helpful in constructing runes once we face the enemy. When do we start?
 	if(SCToldMiltenHeKnowWhereEnemy == FALSE)
 	{
-		B_LogEntry(TOPIC_Crew,"Если Милтен отправится в путь со мной, он может научить меня создавать руны и повысить мою ману.");
+		B_LogEntry(TOPIC_Crew,"If Milten comes with me, he can teach me to create runes and increase my mana.");
 		SCToldMiltenHeKnowWhereEnemy = TRUE;
 	};
 	if(Crewmember_Count >= Max_Crew)
@@ -618,7 +618,7 @@ func void DIA_MiltenNW_WhereCaptain_Info()
 	AI_Output(self,other,"DIA_MiltenNW_WhereCaptain_03_01");	//Ask Jorgen. He's a sailor, after all. He should still be in the monastery.
 	AI_Output(self,other,"DIA_MiltenNW_WhereCaptain_03_02");	//But if he can't help you, you'll have to look for someone on the farms or in the city who can navigate your ship.
 	AI_Output(self,other,"DIA_MiltenNW_WhereCaptain_03_03");	//The best thing to do is talk to Lee or go to the harbor of Khorinis. I can't think of anything better at the moment.
-	B_LogEntry(TOPIC_Captain,"Возможно, стоит взять с собой Йоргена в качестве капитана. Он все еще должен быть в монастыре. Хотя, кроме него есть и другие кандидаты на фермах и в городе. Возможно, мне стоит поговорить с Ли или поспрашивать в гавани.");
+	B_LogEntry(TOPIC_Captain,"I might be able to take Jorgen on as captain. He should still be in the monastery. Other than that, there must be other candidates on the farms or in the city. Maybe I should talk to Lee or ask around at the harbor.");
 };
 
 

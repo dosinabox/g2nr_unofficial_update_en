@@ -12,7 +12,7 @@ func void Bookstand_Milten_03_S1()
 		Doc_PrintLine(nDocID,0,"");
 		Doc_PrintLines(nDocID,0,"It's late.");
 		Doc_PrintLines(nDocID,0,"Обрушение старой шахты вызвало сильное недовольство рудных баронов.");
-		Doc_PrintLines(nDocID,0,"Гомез похож на пороховую бочку, которая вот-вот взорвется.");
+		Doc_PrintLines(nDocID,0,"Gomez is like a powder keg about to explode.");
 		Doc_PrintLine(nDocID,0,"");
 		Doc_PrintLine(nDocID,0,"Corristo");
 		Doc_PrintLine(nDocID,0,"");
@@ -48,9 +48,9 @@ func void Bookstand_Milten_02_S1()
 		Doc_PrintLine(nDocID,0,"");
 		Doc_SetMargins(nDocID,-1,30,20,275,20,1);
 		Doc_PrintLine(nDocID,1,"");
-		Doc_PrintLines(nDocID,1,"Старатели ушли вчера. Они взяли с собой Диего - не удивлюсь, если он сбежит.");
-		Doc_PrintLines(nDocID,1,"Не думаю, что ему понравится махать киркой.");
-		Doc_PrintLines(nDocID,1,"Ну, а я использую свободное время для более углубленного изучения алхимии.");
+		Doc_PrintLines(nDocID,1,"The scrapers left yesterday. They took Diego with them - wouldn't surprise me if he did a runner.");
+		Doc_PrintLines(nDocID,1,"He's not likely to swing a pickaxe anyhow.");
+		Doc_PrintLines(nDocID,1,"Well, I'll use the time to learn a bit about the art of alchemy.");
 		Doc_PrintLine(nDocID,1,"");
 		Doc_PrintLine(nDocID,1,"Milten");
 		Doc_Show(nDocID);
@@ -94,7 +94,7 @@ func void Bookstand_Engor_01_S1()
 		Doc_PrintLine(nDocID,0,"");
 		Doc_PrintLines(nDocID,0,"8 crates of rusty iron");
 		Doc_PrintLine(nDocID,0,"");
-		Doc_PrintLines(nDocID,0,"4 ящика с разбитыми доспехами");
+		Doc_PrintLines(nDocID,0,"4 crates of broken armor");
 		Doc_PrintLine(nDocID,0,"");
 		Doc_PrintLines(nDocID,0,"5 crates of (stinking) leather and pelts");
 		Doc_PrintLine(nDocID,0,"");
@@ -109,7 +109,7 @@ func void Bookstand_Engor_01_S1()
 		Doc_PrintLine(nDocID,1,"");
 		Doc_PrintLines(nDocID,1,"1 crate of rusty razor blades");
 		Doc_PrintLine(nDocID,1,"");
-		Doc_PrintLines(nDocID,1,"4 ящика с разбитой посудой");
+		Doc_PrintLines(nDocID,1,"4 crates of broken crockery");
 		Doc_PrintLine(nDocID,1,"");
 		Doc_PrintLines(nDocID,1,"56 water barrels");
 		Doc_PrintLine(nDocID,1,"");
