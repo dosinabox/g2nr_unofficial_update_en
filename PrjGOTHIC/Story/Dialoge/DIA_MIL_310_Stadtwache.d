@@ -478,7 +478,7 @@ func void DIA_MIL_310_Stadtwache_Paladine_Info()
 	MIL_310_Scheisse_erzaehlt = TRUE;
 	Info_ClearChoices(DIA_MIL_310_Stadtwache_Paladine);
 	Info_AddChoice(DIA_MIL_310_Stadtwache_Paladine,"The city will soon be under attack!",DIA_MIL_310_Stadtwache_Paladine_AttackSoon);
-	Info_AddChoice(DIA_MIL_310_Stadtwache_Paladine,"—илы «ла собираютс€ в ƒолине ’ориниса!",DIA_MIL_310_Stadtwache_Paladine_EvilArmy);
+	Info_AddChoice(DIA_MIL_310_Stadtwache_Paladine,"The hosts of evil are camped in the valley of Khorinis!",DIA_MIL_310_Stadtwache_Paladine_EvilArmy);
 	Info_AddChoice(DIA_MIL_310_Stadtwache_Paladine,"I have come to get the Eye of Innos!",DIA_MIL_310_Stadtwache_Paladine_EyeInnos);
 };
 
@@ -554,7 +554,7 @@ func void DIA_MIL_310_Stadtwache_Paladine_AMage()
 	AI_Output(self,other,"DIA_MIL_310_Stadtwache_Paladine_AMage_07_05");	//I don't believe you. If you're really a messenger, then spit out your news or clear off!
 	Info_ClearChoices(DIA_MIL_310_Stadtwache_Paladine);
 	Info_AddChoice(DIA_MIL_310_Stadtwache_Paladine,"I can only give this message to the paladins!",DIA_MIL_310_Stadtwache_Paladine_OnlyPaladins);
-	Info_AddChoice(DIA_MIL_310_Stadtwache_Paladine,"јрмию «ла возглавл€ют драконы!",DIA_MIL_310_Stadtwache_Paladine_DepecheDragons);
+	Info_AddChoice(DIA_MIL_310_Stadtwache_Paladine,"The army of evil is led by dragons!",DIA_MIL_310_Stadtwache_Paladine_DepecheDragons);
 };
 
 func void DIA_MIL_310_Stadtwache_Paladine_APaladin()
@@ -564,7 +564,7 @@ func void DIA_MIL_310_Stadtwache_Paladine_APaladin()
 	AI_Output(self,other,"DIA_MIL_310_Stadtwache_Paladine_APaladin_07_02");	//Give me your message and I'll report you.
 	Info_ClearChoices(DIA_MIL_310_Stadtwache_Paladine);
 	Info_AddChoice(DIA_MIL_310_Stadtwache_Paladine,"I can only give this message to the paladins!",DIA_MIL_310_Stadtwache_Paladine_OnlyPaladins);
-	Info_AddChoice(DIA_MIL_310_Stadtwache_Paladine,"јрмию «ла возглавл€ют драконы!",DIA_MIL_310_Stadtwache_Paladine_DepecheDragons);
+	Info_AddChoice(DIA_MIL_310_Stadtwache_Paladine,"The army of evil is led by dragons!",DIA_MIL_310_Stadtwache_Paladine_DepecheDragons);
 };
 
 func void DIA_MIL_310_Stadtwache_Paladine_CantTellYou()
@@ -593,7 +593,7 @@ func void DIA_MIL_310_Stadtwache_Paladine_OnlyPaladins()
 	Player_KnowsLordHagen = TRUE;
 	Info_ClearChoices(DIA_MIL_310_Stadtwache_Paladine);
 	Info_AddChoice(DIA_MIL_310_Stadtwache_Paladine,"No. The message is for the paladins ONLY.",DIA_MIL_310_Stadtwache_Paladine_Only2);
-	Info_AddChoice(DIA_MIL_310_Stadtwache_Paladine,"јрмию «ла возглавл€ют драконы!",DIA_MIL_310_Stadtwache_Paladine_DepecheDragons);
+	Info_AddChoice(DIA_MIL_310_Stadtwache_Paladine,"The army of evil is led by dragons!",DIA_MIL_310_Stadtwache_Paladine_DepecheDragons);
 };
 
 func void DIA_MIL_310_Stadtwache_Paladine_Only2()

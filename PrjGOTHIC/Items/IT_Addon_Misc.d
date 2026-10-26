@@ -132,7 +132,7 @@ func void Use_CavalornsBeutel()
 	};
 	if(MIS_Addon_Cavalorn_TheHut == LOG_RUNNING)
 	{
-		B_LogEntry_Instant(TOPIC_Addon_CavalornTheHut,"Я нашел мешочек с куском руды около хижины Кавалорна в Долине Рудников. Его, должно быть, забыл там старый пройдоха Кавалорн.");
+		B_LogEntry_Instant(TOPIC_Addon_CavalornTheHut,"I found a bag with one lump of ore near Cavalorn's hut in the Valley of mines. That old rogue Cavalorn must have forgotten it here.");
 	};
 	SC_OpenedCavalornsBeutel = TRUE;
 };

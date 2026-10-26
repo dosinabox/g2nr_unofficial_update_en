@@ -1243,7 +1243,7 @@ func void DIA_Pyrokar_GIVEINNOSEYE_wer()
 	B_LogEntries(TOPIC_INNOSEYE,"Great. I might have known. I'm too late, those numskulls at the monastery let some novice steal the Eye from them, and now I can go running after the traitor Pedro and just hope he doesn't go and sell it to someone.");
 	Log_CreateTopic(TOPIC_TraitorPedro,LOG_MISSION);
 	Log_SetTopicStatus(TOPIC_TraitorPedro,LOG_RUNNING);
-	B_LogNextEntry(TOPIC_TraitorPedro,"Предатель Педро украл Глаз Инноса из монастыря. Как я понимаю, маги Огня теперь из кожи вон лезут, чтобы найти этого предателя.");
+	B_LogNextEntry(TOPIC_TraitorPedro,"The traitor Pedro stole the Eye of Innos from the monastery. I reckon the Fire Magicians would be only too happy to get their hands on him.");
 };
 
 

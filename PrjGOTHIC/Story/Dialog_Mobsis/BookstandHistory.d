@@ -45,11 +45,11 @@ func void Use_BookstandHistory2_S1()
 		Doc_PrintLine(nDocID,0,"The Island");
 		Doc_PrintLine(nDocID,0,"");
 		Doc_PrintLines(nDocID,0,"The harbor city of Khorinis lies on an island off the coast of the Kingdom Myrtana.");
-		Doc_PrintLines(nDocID,0,"Этот остров известен, прежде всего, своей Долиной Рудников. О ней ходят разные слухи, много лет она была закрыта магическим барьером и служила тюрьмой для всех осужденных королевства.");
+		Doc_PrintLines(nDocID,0,"The island owes much of its fame to the Valley of Mines. Its reputation is dubious, as for many years a magic barrier spanned the entire valley, which served as a prison for all convicts of the Realm.");
 		Doc_PrintLines(nDocID,0,"Thus the valley became a prison colony where the convicts mined the magic ore far below the ground.");
 		Doc_SetMargins(nDocID,-1,30,20,275,20,1);
 		Doc_PrintLines(nDocID,1,"Неподалеку от Хориниса находятся несколько ферм, где крестьяне на плодородной почве выращивают пшеницу и репу, а также разводят овец. Уже многие поколения самая большая ферма принадлежит лендлорду, который сдает в аренду прилежащие земли другим фермерам.");
-		Doc_PrintLines(nDocID,1,"В центре острова находится древний монастырь Инноса, возглавляемый магами Огня. Они проводят там исследования в области магии и алхимии, а также делают неплохое вино.");
+		Doc_PrintLines(nDocID,1,"On the middle of the island is an ancient monastery of Innos, led by the Magicians of Fire. There they conduct research of magic and alchemy and press wine.");
 		Doc_Show(nDocID);
 		if(History_2_permanent == FALSE)
 		{

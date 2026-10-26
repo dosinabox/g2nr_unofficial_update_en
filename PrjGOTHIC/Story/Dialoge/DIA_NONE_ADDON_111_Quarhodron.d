@@ -128,7 +128,7 @@ func void B_Quarhodron_TestFailed()
 
 func void B_Quarhodron_Fragen_Choices()
 {
-	Log_AddEntry(TOPIC_Addon_Quarhodron," --- ВОПРОСЫ КУАРХОДРОНА ---");
+	Log_AddEntry(TOPIC_Addon_Quarhodron," --- QUARHODRON'S QUESTIONS ---");
 	if(Quarhodrons_NextQuestion == Quarhodron_AlleFragenGestellt)
 	{
 		B_Quarhodron_TestFailed();
@@ -155,37 +155,37 @@ func void B_Quarhodron_Fragen_Choices()
 		if(Quarhodrons_NextQuestion == 7)
 		{
 			AI_Output(self,other,"DIA_Addon_Quarhodron_Fragen_Choices_11_04");	//Who sealed the portal to guard the world from Evil?
-			Log_AddEntry(TOPIC_Addon_Quarhodron," --- Кто закрыл портал и защитил мир от Зла? ---");
+			Log_AddEntry(TOPIC_Addon_Quarhodron," --- Who closed the portal to protect the world from Evil? ---");
 			Quarhodrons_NextQuestion = Quarhodron_AlleFragenGestellt;
 		}
 		else if(Quarhodrons_NextQuestion == 6)
 		{
 			AI_Output(self,other,"DIA_Addon_Quarhodron_Fragen_Choices_11_05");	//Who alleviates suffering and attends to the ill?
-			Log_AddEntry(TOPIC_Addon_Quarhodron," --- Кто в Яркендаре ухаживает за больными и облегчает их страдания? ---");
+			Log_AddEntry(TOPIC_Addon_Quarhodron," --- Who alleviates suffering and cares for the sick in Jharkendar? ---");
 			Quarhodrons_NextQuestion = 7;
 		}
 		else if(Quarhodrons_NextQuestion == 5)
 		{
 			AI_Output(self,other,"DIA_Addon_Quarhodron_Fragen_Choices_11_06");	//Who has the final word in the Council of Five?
-			Log_AddEntry(TOPIC_Addon_Quarhodron," --- Кто имеет последнее слово в Совете Пяти? ---");
+			Log_AddEntry(TOPIC_Addon_Quarhodron," --- Who has the last word in the Council of Five? ---");
 			Quarhodrons_NextQuestion = 6;
 		}
 		else if(Quarhodrons_NextQuestion == 4)
 		{
 			AI_Output(self,other,"DIA_Addon_Quarhodron_Fragen_Choices_11_07");	//Who brought the Evil upon us?
-			Log_AddEntry(TOPIC_Addon_Quarhodron," --- Кто виновен в несчастьях, постигших жителей Яркендара? ---");
+			Log_AddEntry(TOPIC_Addon_Quarhodron," --- Who is to blame for the evil that befell the people of Jharkendar? ---");
 			Quarhodrons_NextQuestion = 5;
 		}
 		else if(Quarhodrons_NextQuestion == 3)
 		{
 			AI_Output(self,other,"DIA_Addon_Quarhodron_Fragen_Choices_11_08");	//Who can give me a direct order?
-			Log_AddEntry(TOPIC_Addon_Quarhodron," --- Кто может дать Куарходрону прямой приказ? ---");
+			Log_AddEntry(TOPIC_Addon_Quarhodron," --- Who can give Quarhodron a direct order? ---");
 			Quarhodrons_NextQuestion = 4;
 		}
 		else if(Quarhodrons_NextQuestion == 2)
 		{
 			AI_Output(self,other,"DIA_Addon_Quarhodron_Fragen_Choices_11_09");	//Who once protected the people of Jharkendar from enemy attacks?
-			Log_AddEntry(TOPIC_Addon_Quarhodron," --- Кто защищал Яркендар от врагов? ---");
+			Log_AddEntry(TOPIC_Addon_Quarhodron," --- Who once protected the people of Jharkendar from enemy attacks? ---");
 			Quarhodrons_NextQuestion = 3;
 		};
 		Info_ClearChoices(DIA_Addon_Quarhodron_Fragen);

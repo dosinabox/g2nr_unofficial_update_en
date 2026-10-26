@@ -134,7 +134,7 @@ func void Use_PermissionToWearInnosEye()
 	Doc_PrintLine(nDocID,0,"");
 	Doc_PrintLine(nDocID,0,"Innos bless the King.");
 	Doc_PrintLine(nDocID,0,"");
-	Doc_PrintLine(nDocID,0,"        Лорд Хаген");
+	Doc_PrintLine(nDocID,0,"        Lord Hagen");
 	Doc_Show(nDocID);
 };
 
@@ -270,7 +270,7 @@ func void Use_DementorObsessionBook()
 		{
 			if(Vino_isAlive_Kap3 == TRUE)
 			{
-				Doc_PrintLine(nDocID,1,"           ВИНО");
+				Doc_PrintLine(nDocID,1,"           Wine");
 			};
 			if(Fernando_isAlive_Kap3 == TRUE)
 			{
@@ -279,7 +279,7 @@ func void Use_DementorObsessionBook()
 			if(Malak_isAlive_Kap3 == TRUE)
 			{
 				Doc_PrintLine(nDocID,1,"");
-				Doc_PrintLine(nDocID,1,"        МАЛАК");
+				Doc_PrintLine(nDocID,1,"        Malak");
 			};
 			if(Bromor_isAlive_Kap3 == TRUE)
 			{
@@ -291,7 +291,7 @@ func void Use_DementorObsessionBook()
 		{
 			if(Engrom_isAlive_Kap4 == TRUE)
 			{
-				Doc_PrintLine(nDocID,1,"    ЭНГРОМ");
+				Doc_PrintLine(nDocID,1,"    Engrom");
 				Doc_PrintLine(nDocID,1,"");
 			};
 			if(Randolph_isAlive_preKap4 == TRUE)
@@ -314,14 +314,14 @@ func void Use_DementorObsessionBook()
 			if(Brutus_isAlive_preKap5 == TRUE)
 			{
 				Doc_PrintLine(nDocID,1,"");
-				Doc_PrintLine(nDocID,1,"            БРУТУС");
+				Doc_PrintLine(nDocID,1,"            Brutus");
 			};
 			Doc_PrintLine(nDocID,1,"");
 		};
 		if((Kapitel == 6) && (Mario_IsOnBoard == LOG_SUCCESS) && (OrkSturmDI == TRUE))
 		{
 			Doc_PrintLine(nDocID,1,"");
-			Doc_PrintLine(nDocID,1,"МАРИО");
+			Doc_PrintLine(nDocID,1,"Mario");
 		};
 		Doc_Show(nDocID);
 	};
@@ -404,7 +404,7 @@ func void Use_PyrokarsObsessionList()
 	if((Kapitel == 6) && (Mario_IsOnBoard == LOG_SUCCESS) && (OrkSturmDI == TRUE))
 	{
 		Doc_PrintLine(nDocID,0,"");
-		Doc_PrintLine(nDocID,0,"МАРИО");
+		Doc_PrintLine(nDocID,0,"Mario");
 	};
 	Doc_Show(nDocID);
 };
@@ -638,7 +638,7 @@ func void Use_Astronomy()
 	Doc_PrintLines(nDocID,0,"The unbound strength of the ox and the perseverance of the warrior can topple the ancient balance of the powers. The cosmic boundary between the dimensions grows weak - so weak that it becomes easy for the shadow creatures of Beliar to enter our world.");
 	Doc_SetMargins(nDocID,-1,30,20,275,20,1);
 	Doc_PrintLine(nDocID,1,"");
-	Doc_PrintLines(nDocID,1,"Что может произойти вследствие этого, известно нам из истории войн древних времен, когда связь между мирами была еще сильна. Эти отродья Зла несли смерть и разрушения нашему миру, и благодаря Избранному и Инносу мир был избавлен от этого Зла.");
+	Doc_PrintLines(nDocID,1,"What would ensue from this is shown to us by the wars of ancient times, when the link between the worlds was still strong. The henchmen of Evil brought death and destruction to the world, and only the help of Innos and the Chosen One could ward off Evil from mankind.");
 	Doc_PrintLines(nDocID,1,"If such a threat should ever exist again, then may Innos protect us, for there has not been another Chosen of Innos for over a hundred years.");
 	Doc_Show(nDocID);
 	if(Astronomy_Once == FALSE)
@@ -856,7 +856,7 @@ func void Use_MinenAnteil_MIS()
 	Doc_PrintLine(nDocID,0,"                                Подпись:");
 	Doc_PrintLine(nDocID,0,"");
 	Doc_PrintLine(nDocID,0,"      Королевский проспектор,");
-	Doc_PrintLine(nDocID,0,"                Саландрил");
+	Doc_PrintLine(nDocID,0,"                Salandril");
 	Doc_Show(nDocID);
 	if(SC_KnowsProspektorSalandril == FALSE)
 	{
@@ -933,8 +933,8 @@ func void Use_RichterKomproBrief()
 	Doc_PrintLines(nDocID,0,"But don't make a show of it, or you'll have the militia down on you before you know what's happening.");
 	Doc_PrintLines(nDocID,0,"By the way: If he happens to peg out in the process, that's fine by me.");
 	Doc_PrintLine(nDocID,0,"");
-	Doc_PrintLine(nDocID,0,"          Главный судья и");
-	Doc_PrintLine(nDocID,0,"          королевский секретарь");
+	Doc_PrintLine(nDocID,0,"          Chief Judge and");
+	Doc_PrintLine(nDocID,0,"          King's Secretary");
 	Doc_Show(nDocID);
 	if(SCKnowsRichterKomproBrief == FALSE)
 	{
@@ -977,7 +977,7 @@ func void Use_MorgahardTip()
 	Doc_PrintLines(nDocID,0,"It'll be all right.");
 	Doc_PrintLine(nDocID,0,"");
 	Doc_PrintLine(nDocID,0,"");
-	Doc_PrintLine(nDocID,0,"                     М.");
+	Doc_PrintLine(nDocID,0,"                     M.");
 	Doc_Show(nDocID);
 };
 

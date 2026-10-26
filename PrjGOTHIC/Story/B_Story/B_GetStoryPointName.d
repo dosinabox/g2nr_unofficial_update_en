@@ -32,7 +32,7 @@ func string B_GetStoryPointName(var int mainStoryPoint)
 	}
 	else if(mainStoryPoint == SP_C1_P2)
 	{
-		text = ConcatStrings(text,"верхний квартал");
+		text = ConcatStrings(text,"To Upper Quarter");
 	}
 	else if(mainStoryPoint == SP_C1_P3)
 	{
@@ -72,7 +72,7 @@ func string B_GetStoryPointName(var int mainStoryPoint)
 	}
 	else if(mainStoryPoint == SP_C5_P2)
 	{
-		text = ConcatStrings(text,"найдена карта");
+		text = ConcatStrings(text,"Map found");
 	}
 	else if(mainStoryPoint == SP_C5_P3)
 	{

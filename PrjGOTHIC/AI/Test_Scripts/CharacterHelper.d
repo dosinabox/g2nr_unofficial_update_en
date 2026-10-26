@@ -506,7 +506,7 @@ func void CH_Guild_Info()
 	Info_AddChoice(CH_Guild,"Mercenary",CH_Guild_SLD);
 	Info_AddChoice(CH_Guild,"Paladin",CH_Guild_PAL);
 	Info_AddChoice(CH_Guild,"Ополченец",CH_Guild_MIL);
-	Info_AddChoice(CH_Guild,"Маг Огня",CH_Guild_KDF);
+	Info_AddChoice(CH_Guild,"Magician of Fire",CH_Guild_KDF);
 	Info_AddChoice(CH_Guild,"Novice",CH_Guild_NOV);
 };
 

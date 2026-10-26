@@ -21,15 +21,15 @@ func string B_BuildPickpocketString()
 	Npc_GetInvItem(self,self.aivar[AIV_ItemToSteal]);
 	if(Hlp_StrCmp(item.name,NAME_Amulett))
 	{
-		text = ConcatStrings(text,"амулет");
+		text = ConcatStrings(text,"Amulet");
 	}
 	else if(Hlp_StrCmp(item.name,NAME_Key) || (self.aivar[AIV_HiddenTradeItem] != 0))
 	{
-		text = ConcatStrings(text,"ключ");
+		text = ConcatStrings(text,"Key");
 	}
 	else if(Hlp_StrCmp(item.name,NAME_Trank))
 	{
-		text = ConcatStrings(text,"зелье");
+		text = ConcatStrings(text,"Potion");
 	}
 	else if(Hlp_StrCmp(item.name,NAME_InnosStatue))
 	{
@@ -37,11 +37,11 @@ func string B_BuildPickpocketString()
 	}
 	else if(Hlp_StrCmp(item.name,NAME_Spruchrolle))
 	{
-		text = ConcatStrings(text,"свиток");
+		text = ConcatStrings(text,"Scroll");
 	}
 	else if(Hlp_IsItem(item,ItMi_Nugget))
 	{
-		text = ConcatStrings(text,"кусок руды");
+		text = ConcatStrings(text,"Lump of Ore");
 	}
 	else if(Hlp_IsItem(item,ItWr_Map_OldWorld))
 	{
@@ -61,7 +61,7 @@ func string B_BuildPickpocketString()
 	}
 	else if(Hlp_IsItem(item,ItMi_SilverRing))
 	{
-		text = ConcatStrings(text,"кольцо");
+		text = ConcatStrings(text,"Ring");
 	}
 	else
 	{

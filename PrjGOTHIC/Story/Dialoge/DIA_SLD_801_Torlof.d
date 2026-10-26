@@ -1064,7 +1064,7 @@ func void DIA_Torlof_BEMYCAPTAIN_Info()
 	AI_Output(self,other,"DIA_Torlof_BEMYCAPTAIN_01_05");	//Besides which, I already have other worries. The paladins haven't pulled out of the city as expected.
 	AI_Output(self,other,"DIA_Torlof_BEMYCAPTAIN_01_06");	//Something serious will have to happen to get them to clear the field.
 	AI_Output(self,other,"DIA_Torlof_BEMYCAPTAIN_01_07");	//Go to the castle in the Valley of Mines. Steal the key for the main gate from the gate guard and open it. The orcs will take care of the rest!
-	B_LogEntry(TOPIC_Captain,"Прежде чем Торлоф согласится занять пост капитана, я должен заставить паладинов покинуть город. Он говорит, что нужно устроить инцидент в замке в Долине Рудников. Он хочет, чтобы я украл ключ от главных ворот у стражника и впустил орков в замок. Он надеется, что это заставит паладинов покинуть город, чтобы помочь своим товарищам.");
+	B_LogEntry(TOPIC_Captain,"Before Torlof will accept the post of captain, I must get the paladins to leave the city. He said to arrange an incident in the castle in the Valley of Mines. He wants me to steal the key to the main gate from the gate guard and let the orcs into the castle. He hopes that will make the paladins leave the city to help their comrades.");
 };
 
 

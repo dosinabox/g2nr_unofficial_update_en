@@ -127,7 +127,7 @@ func void Use_BookstandMaya()
 		Doc_PrintLine(nDocID,0,"");
 		Doc_SetMargins(nDocID,-1,30,20,275,20,1);
 		Doc_PrintLine(nDocID,1,"");
-		Doc_PrintLines(nDocID,1,"Но так как РАДЕМЕС изгнал или убил всех стражей мертвых, он лишил нас надежды избавления от этого Зла.");
+		Doc_PrintLines(nDocID,1,"And so it had RHADEMES banish or execute all of the guardians of the dead, thus shattering all hope of release from this Evil.");
 		Doc_PrintLine(nDocID,1,"");
 		Doc_PrintLines(nDocID,1,"Thus, not a single guardian of the dead was left when the remaining four disempowered leaders of our people made the bitter decision to surrender JHARKENDAR.");
 		Doc_PrintLine(nDocID,1,"");

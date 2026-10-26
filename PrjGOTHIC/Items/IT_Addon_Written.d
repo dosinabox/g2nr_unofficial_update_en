@@ -326,7 +326,7 @@ func void Use_Joint_Rezept_01()
 	Doc_PrintLine(nDocID,0,"Green Novice");
 	Doc_SetFont(nDocID,0,FONT_Book);
 	Doc_PrintLine(nDocID,0,"");
-	Doc_PrintLines(nDocID,0,"(...) Косяки здесь довольно хороши, но в Болотном Лагере они получались все же лучше.");
+	Doc_PrintLines(nDocID,0,"(...) The reefers roll really well, but what we had in the Swamp Camp was of a whole different caliber.");
 	Doc_PrintLine(nDocID,0,"");
 	Doc_PrintLines(nDocID,0,"Если я возьму эссенцию двух болотных трав и добавлю луговой горец, получится косяк с эффектом 'Зеленого послушника'.");
 	Doc_PrintLine(nDocID,0,"");

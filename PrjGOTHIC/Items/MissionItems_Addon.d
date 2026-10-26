@@ -41,16 +41,16 @@ func void Use_SaturasFirstMessage()
 		Log_SetTopicStatus(TOPIC_Addon_KDW,LOG_RUNNING);
 		if(SC_KnowsRanger == FALSE)
 		{
-			B_LogEntries_Instant(TOPIC_Addon_KDW,"Я забрал у бандита письмо, которое Кавалорн должен был доставить магу Воды Ватрасу. Теперь это моя задача.");
+			B_LogEntries_Instant(TOPIC_Addon_KDW,"I took a message that Cavalorn was supposed to deliver to the Water Mage Vatras from a bandit. Now it is my task.");
 			Log_CreateTopic(TOPIC_Addon_RingOfWater,LOG_MISSION);
 			Log_SetTopicStatus(TOPIC_Addon_RingOfWater,LOG_RUNNING);
-			B_LogNextEntry_Instant(TOPIC_Addon_RingOfWater,"Существует какое-то сообщество, которое называется 'Кольцо Воды'. Похоже, что управляют им маги Воды.");
+			B_LogNextEntry_Instant(TOPIC_Addon_RingOfWater,"There is a community that calls itself the 'Ring of Water'. The Water Mages seem to be the commanders of this community.");
 			Log_AddEntry(TOPIC_Addon_RingOfWater,"Кавалорн принадлежит к 'Кольцу Воды'.");
 			SC_KnowsRanger = TRUE;
 		}
 		else
 		{
-			B_LogEntry_Instant(TOPIC_Addon_KDW,"Я забрал у бандита письмо, которое Кавалорн должен был доставить магу Воды Ватрасу. Теперь это моя задача.");
+			B_LogEntry_Instant(TOPIC_Addon_KDW,"I took a message that Cavalorn was supposed to deliver to the Water Mage Vatras from a bandit. Now it is my task.");
 		};
 		SaturasFirstMessageOpened = TRUE;
 	};
@@ -321,7 +321,7 @@ func void Use_MartinMilizEmpfehlung_Addon()
 	Doc_PrintLines(nDocID,0,"I am sure that he is very well suited to protect the King and the welfare of the citizens of this city.");
 	Doc_PrintLine(nDocID,0,"Innos bless the King.");
 	Doc_PrintLine(nDocID,0,"");
-	Doc_PrintLine(nDocID,0,"     Интендант Мартин");
+	Doc_PrintLine(nDocID,0,"     Provisions Master Martin");
 	Doc_Show(nDocID);
 };
 
@@ -362,7 +362,7 @@ func void Use_RavensKidnapperMission_Addon()
 	Doc_PrintLines(nDocID,0,"And one more problem:");
 	Doc_PrintLines(nDocID,0,"Sooner or later we have to find a way over the high mountains in the northeast of Khorinis. The pirates won't handle the transport much longer if we don't pay them any more.");
 	Doc_PrintLine(nDocID,0,"");
-	Doc_PrintLine(nDocID,0,"     Ворон");
+	Doc_PrintLine(nDocID,0,"     Raven");
 	Doc_Show(nDocID);
 	STORYPOINT_ADDON[SP_A1] = TRUE;
 	CurrentAddonStoryPoint = SP_A1;
@@ -411,12 +411,12 @@ func void Use_VatrasKDFEmpfehlung_Addon()
 	Doc_PrintLine(nDocID,0,"");
 	Doc_PrintLine(nDocID,0,"");
 	Doc_PrintLine(nDocID,0,"");
-	Doc_PrintLines(nDocID,0,"Братья Огня!");
+	Doc_PrintLines(nDocID,0,"Brothers of the Fire");
 	Doc_PrintLine(nDocID,0,"");
 	Doc_PrintLines(nDocID,0,"It has just been reported to me that you require a tribute for admission into your realm.");
 	Doc_PrintLines(nDocID,0,"I send along with this letter a devout man who wishes to become a novice in your ranks.");
 	Doc_PrintLine(nDocID,0,"");
-	Doc_PrintLine(nDocID,0,"     Ватрас");
+	Doc_PrintLine(nDocID,0,"     Vatras");
 	Doc_Show(nDocID);
 };
 
@@ -469,7 +469,7 @@ func void Use_LuciasLoveLetter_Addon()
 	Doc_PrintLines(nDocID,0,"I know that you will not understand but I have come to the conclusion that it is better for both of us if you find a more respectable girl than I am.");
 	Doc_PrintLines(nDocID,0,"I won't be coming back from where I am going now. Forget me. A wench like me isn't right for an upright fellow like you. Farewell.");
 	Doc_PrintLine(nDocID,0,"");
-	Doc_PrintLine(nDocID,0,"     Люсия");
+	Doc_PrintLine(nDocID,0,"     Lucia");
 	Doc_Show(nDocID);
 	if(MIS_LuciasLetter == FALSE)
 	{

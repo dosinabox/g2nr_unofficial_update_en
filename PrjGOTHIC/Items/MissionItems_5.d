@@ -27,7 +27,7 @@ func void Use_XardasLetterToOpenBook()
 	Doc_SetFont(nDocID,-1,FONT_Book);
 	Doc_SetMargins(nDocID,-1,50,50,50,50,1);
 	Doc_PrintLine(nDocID,0,"");
-	Doc_PrintLines(nDocID,0,"Я полагал, что один из драконов в Долине Рудников являлся источником Зла.");
+	Doc_PrintLines(nDocID,0,"I suspected one of the dragons in the Valley of Mines was the source of Evil.");
 	Doc_PrintLines(nDocID,0,"I was wrong.");
 	Doc_PrintLines(nDocID,0,"Если все прошло так, как я предполагаю, ты сейчас должен искать Чертоги Ирдората.");
 	Doc_PrintLines(nDocID,0,"В книге, что ты отдал Пирокару, содержатся все необходимые тебе подсказки.");
@@ -40,7 +40,7 @@ func void Use_XardasLetterToOpenBook()
 	Doc_PrintLine(nDocID,0,"");
 	Doc_PrintLine(nDocID,0,"");
 	Doc_PrintLine(nDocID,0,"");
-	Doc_PrintLine(nDocID,0,"                             Ксардас");
+	Doc_PrintLine(nDocID,0,"                             Xardas");
 	Doc_Show(nDocID);
 	if(MIS_Xardas_SCCanOpenIrdorathBook == FALSE)
 	{
@@ -236,7 +236,7 @@ func void UseItWr_UseLampIdiot_MIS()
 	Doc_PrintLine(nDocID,0,"");
 	Doc_PrintLine(nDocID,0,"");
 	Doc_PrintLine(nDocID,0,"");
-	Doc_PrintLine(nDocID,0,"               Лампа несет свет");
+	Doc_PrintLine(nDocID,0,"               The lamp carries light");
 	Doc_PrintLine(nDocID,0,"               нижним уровням.");
 	Doc_Show(nDocID);
 };
@@ -327,7 +327,7 @@ func void UseItWr_ForgedShipLetter_MIS()
 	Doc_PrintLine(nDocID,0,"");
 	Doc_PrintLine(nDocID,0,"");
 	Doc_PrintLine(nDocID,0,"");
-	Doc_PrintLine(nDocID,0,"    Королевская печать");
+	Doc_PrintLine(nDocID,0,"    Royal Seal");
 	Doc_Show(nDocID);
 };
 

@@ -91,7 +91,7 @@ func void DIA_Angar_NW_KnowWhereEnemy_Info()
 	AI_Output(self,other,"DIA_Angar_NW_KnowWhereEnemy_04_01");	//The farther I get from the Valley of Mines, the better. When do we go?
 	if(SCToldAngarHeKnowWhereEnemy == FALSE)
 	{
-		B_LogEntry(TOPIC_Crew,"Ангар будет рад каждой миле, что разделяет его и Долину Рудников. Он предложил присоединиться ко мне и путешествовать вместе.");
+		B_LogEntry(TOPIC_Crew,"Angar's grateful for every mile he can put between himself and the Valley of Mines. He's offered to come with me on my journey.");
 		SCToldAngarHeKnowWhereEnemy = TRUE;
 	};
 	if(Crewmember_Count >= Max_Crew)

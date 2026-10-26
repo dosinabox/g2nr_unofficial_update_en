@@ -13,7 +13,7 @@ func void EVT_TeleportStation_Func()
 			{
 				Log_CreateTopic(TOPIC_Addon_TeleportsNW,LOG_MISSION);
 				Log_SetTopicStatus(TOPIC_Addon_TeleportsNW,LOG_RUNNING);
-				B_LogEntry_Instant(TOPIC_Addon_TeleportsNW,"Телепорт в пещере к востоку от города ведет к таверне 'Мертвая гарпия'.");
+				B_LogEntry_Instant(TOPIC_Addon_TeleportsNW,"The teleporter stone in the cave east of the seaport leads to the 'Dead Harpy' tavern.");
 				SCUsed_NW_TELEPORTSTATION_CITY = TRUE;
 			};
 		}
@@ -24,7 +24,7 @@ func void EVT_TeleportStation_Func()
 			{
 				Log_CreateTopic(TOPIC_Addon_TeleportsNW,LOG_MISSION);
 				Log_SetTopicStatus(TOPIC_Addon_TeleportsNW,LOG_RUNNING);
-				B_LogEntry_Instant(TOPIC_Addon_TeleportsNW,"Телепорт у таверны 'Мертвая гарпия' ведет к порталу таинственных зодчих.");
+				B_LogEntry_Instant(TOPIC_Addon_TeleportsNW,"The teleporter stone near the 'Dead Harpy' tavern leads to the portal of the mysterious builders.");
 				SCUsed_NW_TELEPORTSTATION_TAVERNE = TRUE;
 			};
 		}

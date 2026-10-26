@@ -39,7 +39,7 @@ func void DIA_Addon_Fortuno_Hi_Info()
 		MIS_Fortuno_Delusion = LOG_RUNNING;
 		Log_CreateTopic(TOPIC_Addon_Fortuno,LOG_MISSION);
 		Log_SetTopicStatus(TOPIC_Addon_Fortuno,LOG_RUNNING);
-		B_LogEntry(TOPIC_Addon_Fortuno,"Фортуно сошел с ума. Ему нужен 'Зеленый послушник'.");
+		B_LogEntry(TOPIC_Addon_Fortuno,"Fortuno is out of his mind. He is looking for a 'green novice'");
 	};
 	AI_Output(self,other,"DIA_Addon_Fortuno_Hi_13_03");	//Green... green novice... I cannot find it...
 	Info_ClearChoices(DIA_Addon_Fortuno_Hi);

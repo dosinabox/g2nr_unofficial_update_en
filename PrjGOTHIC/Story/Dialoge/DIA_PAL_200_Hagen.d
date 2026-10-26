@@ -478,7 +478,7 @@ func void DIA_Lord_Hagen_Pass_Info()
 	MIS_OLDWORLD = LOG_RUNNING;
 	Log_CreateTopic(TOPIC_MISOLDWORLD,LOG_MISSION);
 	Log_SetTopicStatus(TOPIC_MISOLDWORLD,LOG_RUNNING);
-	B_LogEntry(TOPIC_MISOLDWORLD,"Лорд Хаген хочет, чтобы я принес ему доказательства существования армии Зла. Я должен отправиться в Долину Рудников и поговорить с командующим Гарондом.");
+	B_LogEntry(TOPIC_MISOLDWORLD,"Lord Hagen wants me to bring him proof of the army of Evil. I'm going to head for the Valley of Mines and talk to Commander Garond there.");
 	if((Fernando_Betrayal == FALSE) && (Fernando_ImKnast == FALSE))
 	{
 		B_StartOtherRoutine(Fernando,"WAIT");

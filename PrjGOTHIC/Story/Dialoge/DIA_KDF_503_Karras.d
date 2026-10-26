@@ -199,7 +199,7 @@ func void DIA_Karras_JOB_Info()
 		{
 			AI_Output(self,other,"DIA_Karras_JOB_10_06");	//But I only make them available to members of the Order.
 			Log_CreateTopic(TOPIC_KlosterTrader,LOG_NOTE);
-			B_LogEntries(TOPIC_KlosterTrader,"Мастер Каррас из монастыря может продать мне свитки с заклинаниями. Но для этого я должен быть магом Огня.");
+			B_LogEntries(TOPIC_KlosterTrader,"Master Karras can supply me with spell scrolls at the monastery. But for that I need to be a Magician of Fire.");
 			Log_CreateTopic(TOPIC_KlosterTeacher,LOG_NOTE);
 			B_LogNextEntry(TOPIC_KlosterTeacher,"Мастер Каррас обучает формулам вызова. Но для этого я должен быть магом Огня.");
 		}

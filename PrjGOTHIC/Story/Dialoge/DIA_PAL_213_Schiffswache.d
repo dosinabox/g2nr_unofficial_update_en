@@ -153,7 +153,7 @@ instance DIA_PAL_213_Schiffswache_IAmKDF(C_Info)
 	nr = 6;
 	condition = DIA_PAL_213_Schiffswache_IAmKDF_Condition;
 	information = DIA_PAL_213_Schiffswache_IAmKDF_Info;
-	description = "Ты сомневаешься в намерениях мага Огня?";
+	description = "You question the wish of a Fire Magician?";
 };
 
 
@@ -205,7 +205,7 @@ instance DIA_PAL_213_Schiffswache_IAmKDF3(C_Info)
 	nr = 6;
 	condition = DIA_PAL_213_Schiffswache_IAmKDF3_Condition;
 	information = DIA_PAL_213_Schiffswache_IAmKDF3_Info;
-	description = "Ты осмелишься атаковать мага Огня?";
+	description = "You would attack a Fire Magician?";
 };
 
 

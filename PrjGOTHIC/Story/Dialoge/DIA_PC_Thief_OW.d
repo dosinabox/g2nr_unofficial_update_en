@@ -169,7 +169,7 @@ instance DIA_DiegoOW_Perm(C_Info)
 	nr = 5;
 	condition = DIA_DiegoOW_Perm_Condition;
 	information = DIA_DiegoOW_Perm_Info;
-	description = "Что мне нужно знать о Долине?";
+	description = "What do I need to know about the valley?";
 };
 
 
@@ -193,7 +193,7 @@ instance DIA_DiegoOW_Gorn(C_Info)
 	nr = 6;
 	condition = DIA_DiegoOW_Gorn_Condition;
 	information = DIA_DiegoOW_Gorn_Info;
-	description = "Я хочу купить свободу Горну, но Гаронд просит за это 1000 золотых.";
+	description = "I want to buy Gorn his freedom, but Garond is asking 1000 pieces of gold.";
 };
 
 

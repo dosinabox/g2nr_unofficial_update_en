@@ -57,7 +57,7 @@ func void Use_XardasErmahnungFuerIdioten()
 	Doc_PrintLine(nDocID,0,"");
 	Doc_PrintLine(nDocID,0,"");
 	Doc_PrintLine(nDocID,0,"");
-	Doc_PrintLine(nDocID,0,"                      Ксардас");
+	Doc_PrintLine(nDocID,0,"                      Xardas");
 	Doc_Show(nDocID);
 };
 
@@ -94,7 +94,7 @@ func void Use_Krypta_Garon()
 	Doc_PrintLine(nDocID,0,"");
 	Doc_PrintLine(nDocID,0,"May Innos save your souls.");
 	Doc_PrintLine(nDocID,0,"");
-	Doc_PrintLine(nDocID,0,"                                 Иван");
+	Doc_PrintLine(nDocID,0,"                                 Ivan");
 	Doc_Show(nDocID);
 };
 
@@ -318,7 +318,7 @@ func void Use_ZugBruecke()
 	Doc_SetFont(nDocID,0,FONT_BookHeadline);
 	Doc_PrintLine(nDocID,0,"");
 	Doc_PrintLine(nDocID,0,"");
-	Doc_PrintLine(nDocID,0,"   Последнее предупреждение!");
+	Doc_PrintLine(nDocID,0,"   Last warning!");
 	Doc_SetMargins(nDocID,-1,50,50,70,50,1);
 	Doc_SetFont(nDocID,0,FONT_Book);
 	Doc_PrintLine(nDocID,0,"");
@@ -328,7 +328,7 @@ func void Use_ZugBruecke()
 	Doc_PrintLine(nDocID,0,"");
 	Doc_PrintLine(nDocID,0,"");
 	Doc_PrintLine(nDocID,0,"");
-	Doc_PrintLine(nDocID,0,"                      Архол");
+	Doc_PrintLine(nDocID,0,"                      Archol");
 	Doc_Show(nDocID);
 };
 
