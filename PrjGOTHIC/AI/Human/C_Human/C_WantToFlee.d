@@ -9,19 +9,19 @@ func int C_WantToFlee(var C_Npc slf)
 			{
 				if((slf.fight_tactic == FAI_HUMAN_COWARD) && (slf.attribute[ATR_HITPOINTS] < (slf.attribute[ATR_HITPOINTS_MAX] / 2)))
 				{
-					return TRUE;	// ...убегает трус!
+					return TRUE;
 				};
 				if((slf.fight_tactic == FAI_HUMAN_NORMAL) && (slf.attribute[ATR_HITPOINTS] < (slf.attribute[ATR_HITPOINTS_MAX] / 4)))
 				{
-					return TRUE;	// ...убегает обычный боец!
+					return TRUE;
 				};
 				if((slf.aivar[AIV_MagicUser] == MAGIC_ALWAYS) && (slf.attribute[ATR_MANA] < (slf.attribute[ATR_MANA_MAX] / 5)))
 				{
-					return TRUE;	// ...убегает маг!
+					return TRUE;
 				};
 				if(Npc_IsInFightMode(slf,FMODE_FAR) && (slf.attribute[ATR_HITPOINTS] < (slf.attribute[ATR_HITPOINTS_MAX] / 3)))
 				{
-					return TRUE;	// ...убегает стрелок!
+					return TRUE;
 				};
 			};
 		}
@@ -29,28 +29,28 @@ func int C_WantToFlee(var C_Npc slf)
 		{
 			if(slf.guild == GIL_SHEEP)
 			{
-				return TRUE;	// ...убегает овца!
+				return TRUE;
 			};
 			if(slf.attribute[ATR_HITPOINTS] < (slf.attribute[ATR_HITPOINTS_MAX] / 2))
 			{
 				if((slf.fight_tactic == FAI_SCAVENGER) && (slf.aivar[AIV_MM_REAL_ID] != ID_ORCBITER))
 				{
-					return TRUE;	// ...убегает падальщик!
+					return TRUE;
 				};
 				if(slf.fight_tactic == FAI_GIANT_RAT)
 				{
-					return TRUE;	// ...убегает крыса!
+					return TRUE;
 				};
 				if(slf.fight_tactic == FAI_MOLERAT)
 				{
-					return TRUE;	// ...убегает крысокрот!
+					return TRUE;
 				};
 			};
 			if(slf.attribute[ATR_HITPOINTS] < slf.attribute[ATR_HITPOINTS_MAX])
 			{
 				if(slf.fight_tactic == FAI_MONSTER_COWARD)
 				{
-					return TRUE;	// ...убегает трусливый раненый зверь!
+					return TRUE;
 				};
 			};
 		};
@@ -59,7 +59,7 @@ func int C_WantToFlee(var C_Npc slf)
 	{
 		if(slf.guild == GIL_SHEEP)
 		{
-			return TRUE;	// ...убегает только овца!
+			return TRUE;
 		};
 	};
 	return FALSE;

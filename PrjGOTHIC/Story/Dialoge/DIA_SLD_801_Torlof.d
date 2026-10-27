@@ -964,11 +964,11 @@ func void DIA_Torlof_DEMENTOREN_Info()
 	TorlofIsSailor = TRUE;
 	AI_Output(self,other,"DIA_Torlof_DEMENTOREN_01_03");	//They went in the direction of the bandit camp in the mountains at the southern end of the valley.
 	AI_Output(self,other,"DIA_Torlof_DEMENTOREN_01_04");	//Maybe you should go there to check on those guys, and do away with them!
-	Wld_InsertNpc(CastlemineDMT,"FP_STAND_DEMENTOR_KDF_12");
 	Log_CreateTopic(TOPIC_Torlof_DMT,LOG_MISSION);
 	Log_SetTopicStatus(TOPIC_Torlof_DMT,LOG_RUNNING);
-	B_LogEntry(TOPIC_Torlof_DMT,"В южной части долины, в горах, в бандитском лагере, похоже, появились эти люди в черных рясах. Они очень беспокоят Торлофа. Я должен решить эту проблему для него.");
+	B_LogEntry(TOPIC_Torlof_DMT,"There are supposed to be some of those black-hooded guys at the bandits' camp in the mountains in the south of the valley. They give Torlof heartburn. I'm to solve that problem for him.");
 	MIS_Torlof_DMT = LOG_RUNNING;
+	Wld_InsertNpc(CastlemineDMT,"FP_STAND_DEMENTOR_KDF_12");
 };
 
 

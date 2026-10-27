@@ -8,7 +8,7 @@ func int C_WantToRansack(var C_Npc slf,var C_Npc oth)
 			return TRUE;
 		};
 	};
-	if(!C_NpcIsDown(oth)) //не использовать для зверей!
+	if(!C_NpcIsDown(oth)) //don't use for animals!
 	{
 		return FALSE;
 	};

@@ -348,7 +348,7 @@ func void DIA_Cassia_beweisen_Info()
 func void B_AgreedToJoinThiefs()
 {
 	Log_CreateTopic(TOPIC_Diebesgilde,LOG_NOTE);
-	B_LogEntries(TOPIC_Diebesgilde,"я согласилс€ работать с городской гильдией воров. “еперь мне предстоит испытание.");
+	B_LogEntries(TOPIC_Diebesgilde,"I have agreed to work for the local thieves guild. I need to pass a test to be accepted.");
 	if(Npc_KnowsInfo(other,DIA_Cassia_Lernen))
 	{
 		Log_CreateTopic(TOPIC_CityTeacher,LOG_NOTE);
@@ -358,7 +358,7 @@ func void B_AgreedToJoinThiefs()
 		}
 		else
 		{
-			B_LogNextEntry(TOPIC_CityTeacher," асси€ может помочь мне стать более ловким.");
+			B_LogNextEntry(TOPIC_CityTeacher,"Cassia can help me to become more dexterous.");
 		};
 		if(!Npc_GetTalentSkill(other,NPC_TALENT_PICKLOCK))
 		{

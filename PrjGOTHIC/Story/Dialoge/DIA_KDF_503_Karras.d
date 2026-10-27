@@ -371,7 +371,7 @@ instance DIA_Karras_CIRCLE4(C_Info)
 	condition = DIA_Karras_CIRCLE4_Condition;
 	information = DIA_Karras_CIRCLE4_Info;
 	permanent = TRUE;
-//	description = B_BuildLearnString("Я хочу изучить четвертый Круг Магии",B_GetLearnCostTalent(other,NPC_TALENT_MAGE,4));
+//	description = B_BuildLearnString("I want to learn the fourth Circle of Magic",B_GetLearnCostTalent(other,NPC_TALENT_MAGE,4));
 	description = B_BuildLearnString(NAME_Circle_4,B_GetLearnCostTalent(other,NPC_TALENT_MAGE,4));
 };
 
@@ -409,7 +409,7 @@ instance DIA_Karras_CIRCLE5(C_Info)
 	condition = DIA_Karras_CIRCLE5_Condition;
 	information = DIA_Karras_CIRCLE5_Info;
 	permanent = TRUE;
-//	description = B_BuildLearnString("Я хочу изучить пятый Круг Магии",B_GetLearnCostTalent(other,NPC_TALENT_MAGE,5));
+//	description = B_BuildLearnString("I want to learn the fifth Circle of Magic",B_GetLearnCostTalent(other,NPC_TALENT_MAGE,5));
 	description = B_BuildLearnString(NAME_Circle_5,B_GetLearnCostTalent(other,NPC_TALENT_MAGE,5));
 };
 
@@ -432,7 +432,7 @@ func void DIA_Karras_CIRCLE5_Info()
 			AI_Output(self,other,"DIA_Karras_CIRCLE5_10_01");	//Then enter now into the fifth circle of magic. You will command mightier magic than ever before.
 			AI_Output(self,other,"DIA_Karras_CIRCLE5_10_02");	//Use its power wisely, Brother - for the darkness is still strong and so are your enemies.
 			AI_Output(self,other,"DIA_Karras_CIRCLE5_10_03");	//I cannot accompany you into the sixth and highest Circle of magic. Pyrokar himself will ordain you when the time comes.
-			B_LogEntry(TOPIC_KlosterTeacher,"Мастер Пирокар посвятит меня в шестой круг магии.");
+			B_LogEntry(TOPIC_KlosterTeacher,"Master Pyrokar will ordain me to the 6th Circle of Magic.");
 		};
 	}
 	else

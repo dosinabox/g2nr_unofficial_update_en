@@ -44,7 +44,7 @@ func void DIA_Schwarzmagier_HELLO_wer()
 
 func void DIA_Schwarzmagier_HELLO_hinterTor()
 {
-	AI_Output(other,self,"DIA_Schwarzmagier_HELLO_hinterTor_15_00_add");	//ј что скрываетс€ за этой закрытой дверью, вон там?
+	AI_Output(other,self,"DIA_Schwarzmagier_HELLO_hinterTor_15_00");	//What's hidden behind that huge portal over there?
 	AI_Output(self,other,"DIA_Schwarzmagier_HELLO_hinterTor_09_01");	//(laughs) My lord's chambers remain inaccessible to you. I shall give you no opportunity to open the gate.
 };
 

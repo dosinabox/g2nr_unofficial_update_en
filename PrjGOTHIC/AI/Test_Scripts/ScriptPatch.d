@@ -90,7 +90,7 @@ func void B_Build_Settings_Diag()
 		}
 		else
 		{
-			Info_AddChoice(StoryHelper_PatchSettings,"Enable Lehmar's book buyback from Thorben and Coragon",StoryHelper_LehmarBook);
+			Info_AddChoice(StoryHelper_PatchSettings,"Disable Lehmar's book buyback from Thorben and Coragon",StoryHelper_LehmarBook);
 		};
 	};
 	if(Dont_Fix_Unlim == FALSE)
@@ -99,7 +99,7 @@ func void B_Build_Settings_Diag()
 	}
 	else
 	{
-		Info_AddChoice(StoryHelper_PatchSettings,"Enable infinite steel and flasks from traders",StoryHelper_Unlimfix);
+		Info_AddChoice(StoryHelper_PatchSettings,"Disable infinite steel and flasks from traders",StoryHelper_Unlimfix);
 	};
 	if(NpcWantToFlee == FALSE)
 	{
@@ -115,7 +115,7 @@ func void B_Build_Settings_Diag()
 	}
 	else
 	{
-		Info_AddChoice(StoryHelper_PatchSettings,"Enable random Goblin Berries from dead paladins",StoryHelper_GoblinBerries);
+		Info_AddChoice(StoryHelper_PatchSettings,"Disable random Goblin Berries from dead paladins",StoryHelper_GoblinBerries);
 	};
 	if(RandomPepper == FALSE)
 	{
@@ -131,7 +131,7 @@ func void B_Build_Settings_Diag()
 	}
 	else
 	{
-		Info_AddChoice(StoryHelper_PatchSettings,"Enable infinite apples from unconscious NPCs",StoryHelper_Apples);
+		Info_AddChoice(StoryHelper_PatchSettings,"Disable infinite apples from unconscious NPCs",StoryHelper_Apples);
 	};
 	if(XP_Static == FALSE)
 	{
@@ -155,11 +155,11 @@ func void B_Build_Settings_Diag()
 	}
 	else
 	{
-		Info_AddChoice(StoryHelper_PatchSettings,"Disable XP from infinite summoned skeletons",StoryHelper_Skeletons);
+		Info_AddChoice(StoryHelper_PatchSettings,"Enable XP from infinite summoned skeletons",StoryHelper_Skeletons);
 	};
 	if(NewLogDisabled == FALSE)
 	{
-		Info_AddChoice(StoryHelper_PatchSettings,"Enable quests titles when updating diary",StoryHelper_Log);
+		Info_AddChoice(StoryHelper_PatchSettings,"Disable quests titles when updating diary",StoryHelper_Log);
 	}
 	else
 	{
@@ -173,7 +173,7 @@ func void B_Build_Settings_Diag()
 		}
 		else
 		{
-			Info_AddChoice(StoryHelper_PatchSettings,"Enable ignore bonuses when learning attributes",StoryHelper_Bonuses);
+			Info_AddChoice(StoryHelper_PatchSettings,"Disable ignore bonuses when learning attributes",StoryHelper_Bonuses);
 		};
 		if(HonestLearnCostEnabled == FALSE)
 		{
@@ -189,7 +189,7 @@ func void B_Build_Settings_Diag()
 		}
 		else
 		{
-			Info_AddChoice(StoryHelper_PatchSettings,"Enable arrows and bolts daily traders limit",StoryHelper_LimitedAmmo);
+			Info_AddChoice(StoryHelper_PatchSettings,"Disable arrows and bolts daily traders limit",StoryHelper_LimitedAmmo);
 		};
 		if(PremiumTeachersEnabled == FALSE)
 		{

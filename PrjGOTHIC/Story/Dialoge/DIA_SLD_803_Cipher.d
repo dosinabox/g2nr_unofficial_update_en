@@ -192,7 +192,7 @@ func void DIA_Cipher_YesJoin_Info()
 		MIS_Cipher_BringWeed = LOG_RUNNING;
 		Log_CreateTopic(TOPIC_CipherHerb,LOG_MISSION);
 		Log_SetTopicStatus(TOPIC_CipherHerb,LOG_RUNNING);
-		B_LogEntry(TOPIC_CipherHerb,"Сифер проголосует за меня, если я принесу ему несколько косяков болотной травы.");
+		B_LogEntry(TOPIC_CipherHerb,"Cipher will give me his vote if I bring him some stalks of swampweed.");
 	};
 };
 

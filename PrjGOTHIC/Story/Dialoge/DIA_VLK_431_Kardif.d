@@ -197,7 +197,7 @@ func void B_BuildInfoDialog_Kardif()
 	}
 	else if(DIA_Kardif_Diebeswerk_permanent == FALSE)
 	{
-		Info_AddChoice(DIA_Kardif_TradeInfo,"А нет ли здесь какой-нибудь 'особой' работы?",DIA_Kardif_Diebeswerk_Info);
+		Info_AddChoice(DIA_Kardif_TradeInfo,"Is there any 'special' work to be had around here where I could make some quick money?",DIA_Kardif_Diebeswerk_Info);
 	}
 	else if(DIA_Kardif_Diebeswerk2_permanent == FALSE)
 	{
@@ -394,7 +394,7 @@ func void DIA_Kardif_Lernen_Info()
 		}
 		else
 		{
-			AI_Output(self,other,"DIA_Kardif_Lernen_14_07_add");	//Просто осмотрись в портовом районе, ты обязательно найдешь их.
+			AI_Output(self,other,"DIA_Kardif_Lernen_14_07_add");	//Just look around the harbor district, and you're bound to find them.
 		};
 		if((Kardif_Log_Carl == TRUE) || (Kardif_Log_Alrik == TRUE) || (Kardif_Log_Lares == TRUE) || (Kardif_Log_Ignaz == TRUE))
 		{
@@ -405,7 +405,7 @@ func void DIA_Kardif_Lernen_Info()
 			};
 			if(Kardif_Log_Alrik == TRUE)
 			{
-				B_LogEntries(TOPIC_CityTeacher,"Альрик из портового квартала опытен в боевых искусствах.");
+				B_LogEntries(TOPIC_CityTeacher,"Alrik can train me to fight with one-handed weapons. He hangs round behind the storehouse in the harbor district.");
 			};
 			if(Kardif_Log_Lares == TRUE)
 			{
@@ -582,10 +582,9 @@ func int DIA_Kardif_SENDATTILA_Condition()
 func void DIA_Kardif_SENDATTILA_Info()
 {
 	AI_Output(self,other,"DIA_Kardif_SENDATTILA_14_00");	//Hey you, come over here. I've got something for you.
-	AI_Output(self,other,"DIA_Kardif_SENDATTILA_14_01_add");	//Один парень очень хочет поговорить с тобой. За рыбной лавкой Халвора.
-//	AI_Output(self,other,"DIA_Kardif_SENDATTILA_14_01");	//There was a fellow here who insisted on talking to you.
-//	AI_Output(self,other,"DIA_Kardif_SENDATTILA_14_02");	//Since you weren't here, he told me to give you a message.
-//	AI_Output(self,other,"DIA_Kardif_SENDATTILA_14_03");	//He wants to meet you. Behind Halvor's fish shop.
+	AI_Output(self,other,"DIA_Kardif_SENDATTILA_14_01");	//There was a fellow here who insisted on talking to you.
+	AI_Output(self,other,"DIA_Kardif_SENDATTILA_14_02");	//Since you weren't here, he told me to give you a message.
+	AI_Output(self,other,"DIA_Kardif_SENDATTILA_14_03");	//He wants to meet you. Behind Halvor's fish shop.
 	if(Kardif_Deal > 0)
 	{
 		AI_Output(self,other,"DIA_Kardif_SENDATTILA_14_04");	//This piece of information is free - but that's an exception, kid! Anything beyond that will cost you.

@@ -110,14 +110,7 @@ func void B_Alrik_Again()
 		AI_Standup(self);
 		B_TurnToNpc(self,other);
 	};
-	if(C_DaysSinceEvent(Alrik_ArenaKampfVerloren_Day,2))
-	{
-		AI_Output(self,other,"DIA_Alrik_Add_09_03");	//How's it going? Do you want to go up against me again? I think I've gotten better in the meantime ...
-	}
-	else
-	{
-		AI_Output(self,other,"DIA_Alrik_Add_09_03_add");	//“ы хочешь сразитьс€ со мной еще раз? я думаю, € стал лучше...
-	};
+	AI_Output(self,other,"DIA_Alrik_Add_09_03");	//How's it going? Do you want to go up against me again? I think I've gotten better in the meantime ...
 	B_AddFightSkill(self,NPC_TALENT_1H,20);
 	self.aivar[AIV_VictoryXPGiven] = FALSE;
 };
@@ -499,7 +492,7 @@ func void DIA_Alrik_WerSchwert_Info()
 	}
 	else
 	{
-		AI_Output(self,other,"DIA_Alrik_WerSchwert_09_04_add");	//Ёто старый меч, он вр€д ли много за него запросит.
+		AI_Output(self,other,"DIA_Alrik_WerSchwert_09_04_add");	//It's an old sword. He won't want much for it.
 	};
 	if(Alrik_Sword_Once == TRUE)
 	{

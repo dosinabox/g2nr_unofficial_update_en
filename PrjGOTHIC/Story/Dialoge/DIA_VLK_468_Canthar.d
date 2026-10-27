@@ -404,13 +404,13 @@ func void DIA_Canthar_PAYPRICEINCITY_Ok()
 	Log_SetTopicStatus(TOPIC_Canthar,LOG_RUNNING);
 	if(Canthar_Gefallen == TRUE)
 	{
-		B_LogEntry(TOPIC_Canthar,"Canthar has promised to give me a weapon in return for doing him a favor.");
+		B_LogEntry(TOPIC_Canthar,"Canthar wants me to do him the favor I still owe him.");
 	}
 	else
 	{
 		B_LogEntry(TOPIC_Canthar,"Canthar has promised to give me a weapon in return for doing him a favor.");
 	};
-	Log_AddEntry(TOPIC_Canthar,"Я должен подложить письмо торговке Саре, которое даст повод подозревать ее в том, что она продает оружие Онару. Затем я должен пойти к лорду Андрэ и настучать на нее.");
+	Log_AddEntry(TOPIC_Canthar,"I'm to foist a letter on the merchant Sarah, which will make it look like she's been selling weapons to Onar. Then I'm to go to Lord Andre and rat on her.");
 	Info_ClearChoices(DIA_Canthar_PAYPRICEINCITY);
 };
 

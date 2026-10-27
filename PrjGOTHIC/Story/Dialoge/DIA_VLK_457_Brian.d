@@ -234,7 +234,7 @@ func void DIA_Brian_WASKAUFEN_Info()
 		else
 		{
 			Log_CreateTopic(TOPIC_OutTrader,LOG_NOTE);
-			B_LogEntry(TOPIC_OutTrader,"Брайан, бывший подмастерье Гарада, продает стальные заготовки в маяке неподалеку от города.");
+			B_LogEntry(TOPIC_OutTrader,"Brian sells steel billets in the lighthouse.");
 		};
 		Brian_Trade_Einmal = TRUE;
 	};

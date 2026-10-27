@@ -2666,7 +2666,7 @@ func void DIA_Lares_KnowWhereEnemy_Info()
 	AI_Output(self,other,"DIA_Lares_KnowWhereEnemy_09_05");	//Couldn't you use a teacher for dexterity or combat with one-handed weapons on your journey?
 	if(SCToldLaresHeKnowWhereEnemy == FALSE)
 	{
-		B_LogEntry(TOPIC_Crew,"Если я возьму с собой Лареса, то он сможет помочь мне с одноручным оружием и повысить мою ловкость.");
+		B_LogEntry(TOPIC_Crew,"If I take Lares with me, he will be able to teach me one-handed fight and increase my dexterity.");
 		SCToldLaresHeKnowWhereEnemy = TRUE;
 	};
 	if(Crewmember_Count >= Max_Crew)

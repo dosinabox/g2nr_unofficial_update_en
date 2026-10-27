@@ -280,7 +280,7 @@ instance Gold(C_Item)
 func void UseGold()
 {
 	B_PlayerFindItem(ItMi_Gold,1000);
-	PrintScreen("Наказание за читерство",-1,50,FONT_Screen,2);
+	PrintScreen("Malus for cheating!",-1,50,FONT_Screen,2);
 	B_GivePlayerXP(XP_EXPLOITBONUS);
 };
 
@@ -314,6 +314,6 @@ func void UseHelmets()
 	CreateInvItem(self,ItHe_PAL_H);
 	CreateInvItem(self,ItHe_OHT);
 	CreateInvItem(self,ItHe_DHT);
-	Print("Найдено много разных доспехов и шлемов!");
+	Print("I've got a bunch of armors and helmets!");
 };
 

@@ -181,7 +181,7 @@ func void DIA_Nagur_Auftrag_Info()
 		}
 		else
 		{
-			AI_Output(self,other,"DIA_Nagur_Auftrag_08_03_add");	//Вернее, у него БЫЛ посыльный. И им будешь ты.
+			AI_Output(self,other,"DIA_Nagur_Auftrag_08_03_add");	//That is, he HAD a messenger. And that will be you.
 		};
 		AI_Output(self,other,"DIA_Nagur_Auftrag_08_04");	//Your job is to get hired by Baltram and fetch the delivery from Akil.
 		AI_Output(self,other,"DIA_Nagur_Auftrag_08_05");	//You bring it to me and then I'll sell it to an interested customer. He'll fork over a tidy little sum for it.
@@ -224,7 +224,7 @@ func void DIA_Nagur_Auftrag_Wann()
 	}
 	else
 	{
-		AI_Output(self,other,"DIA_Nagur_Auftrag_Wann_08_01_add");	//Ты можешь сделать это прямо сейчас.
+		AI_Output(self,other,"DIA_Nagur_Auftrag_Wann_08_01_add");	//You can go right away.
 	};
 };
 
@@ -237,7 +237,7 @@ func void DIA_Nagur_Auftrag_Okay()
 	}
 	else
 	{
-		AI_Output(self,other,"DIA_Nagur_Auftrag_Okay_08_01_add");	//Отлично. Тогда за дело.
+		AI_Output(self,other,"DIA_Nagur_Auftrag_Okay_08_01_add");	//Good, then get on your way.
 	};
 	MIS_Nagur_Bote = LOG_RUNNING;
 	Log_CreateTopic(TOPIC_Nagur,LOG_MISSION);

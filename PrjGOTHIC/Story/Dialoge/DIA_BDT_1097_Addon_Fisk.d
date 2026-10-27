@@ -172,19 +172,19 @@ func void DIA_Addon_Fisk_Lieferung_Info()
 	Log_SetTopicStatus(TOPIC_Addon_Fisk,LOG_RUNNING);
 	if(MIS_Addon_Bill_SearchAngusMurder == LOG_RUNNING)
 	{
-		B_LogEntries(TOPIC_Addon_Fisk,"Человек по имени Хуан украл у Фиска посылку - пакет с отмычками. Он прячется где-то на болоте.");
+		B_LogEntries(TOPIC_Addon_Fisk,"A fellow named Juan stole the delivery (a package of lock picks) from Fisk. He is hiding somewhere in the swamp.");
 		if(SC_Knows_JuanMurderedAngus == TRUE)
 		{
-			B_LogNextEntry(TOPIC_Addon_KillJuan,"Парень по имени Хуан украл посылку для Фиска, сорвав сделку пиратов и бандитов. Он прячется где-то на болоте.");
+			B_LogNextEntry(TOPIC_Addon_KillJuan,"A fellow named Juan stole the delivery (a package of lock picks) from Fisk, breaking the deal between bandits and pirates. He is hiding somewhere in the swamp.");
 		}
 		else
 		{
-			B_LogNextEntry(TOPIC_Addon_KillJuan,"Парень по имени Хуан украл посылку для Фиска, сорвав сделку пиратов и бандитов. Он прячется где-то на болоте. Возможно, он причастен к убийству Ангуса и Хэнка.");
+			B_LogNextEntry(TOPIC_Addon_KillJuan,"A fellow named Juan stole the delivery (a package of lock picks) from Fisk, breaking the deal between bandits and pirates. He is hiding somewhere in the swamp. He may be responsible for the death of Angus and Hank.");
 		};
 	}
 	else
 	{
-		B_LogEntry(TOPIC_Addon_Fisk,"Человек по имени Хуан украл у Фиска посылку - пакет с отмычками. Он прячется где-то на болоте.");
+		B_LogEntry(TOPIC_Addon_Fisk,"A fellow named Juan stole the delivery (a package of lock picks) from Fisk. He is hiding somewhere in the swamp.");
 	};
 };
 

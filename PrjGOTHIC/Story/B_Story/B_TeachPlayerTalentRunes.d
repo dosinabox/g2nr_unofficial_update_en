@@ -2,7 +2,7 @@
 func string B_BuildRunesIngredientsText(var string spell,var string ingredients)
 {
 	var string text;
-	text = ConcatStrings("Ингредиенты для руны '",spell);
+	text = ConcatStrings("Ingredients for the rune '",spell);
 	text = ConcatStrings(text,"': ");
 	text = ConcatStrings(text,ingredients);
 	return text;
@@ -90,169 +90,169 @@ func int B_TeachPlayerTalentRunes(var C_Npc slf,var C_Npc oth,var int spell)
 	{
 		PLAYER_TALENT_RUNES[SPL_Light] = TRUE;
 		B_CreateScrollForTrading(ItSc_Light);
-		B_LogEntry(TOPIC_TalentRunes,B_BuildRunesIngredientsText(NAME_SPL_LIGHT,"1 золотая монета."));
+		B_LogEntry(TOPIC_TalentRunes,B_BuildRunesIngredientsText(NAME_SPL_LIGHT,"1 Gold Coin."));
 	}
 	else if(spell == SPL_Firebolt)
 	{
 		PLAYER_TALENT_RUNES[SPL_Firebolt] = TRUE;
 		B_CreateScrollForTrading(ItSc_Firebolt);
-		B_LogEntry(TOPIC_TalentRunes,B_BuildRunesIngredientsText(NAME_SPL_Firebolt,"1 сера."));
+		B_LogEntry(TOPIC_TalentRunes,B_BuildRunesIngredientsText(NAME_SPL_Firebolt,"1 Sulfur."));
 	}
 	else if(spell == SPL_Icebolt)
 	{
 		PLAYER_TALENT_RUNES[SPL_Icebolt] = TRUE;
 		B_CreateScrollForTrading(ItSc_Icebolt);
-		B_LogEntry(TOPIC_TalentRunes,B_BuildRunesIngredientsText(NAME_SPL_Icebolt,"1 ледяной кварц."));
+		B_LogEntry(TOPIC_TalentRunes,B_BuildRunesIngredientsText(NAME_SPL_Icebolt,"1 Glacier Quartz."));
 	}
 	else if(spell == SPL_LightHeal)
 	{
 		PLAYER_TALENT_RUNES[SPL_LightHeal] = TRUE;
 		B_CreateScrollForTrading(ItSc_LightHeal);
-		B_LogEntry(TOPIC_TalentRunes,B_BuildRunesIngredientsText(NAME_SPL_LightHeal,"1 лечебная трава."));
+		B_LogEntry(TOPIC_TalentRunes,B_BuildRunesIngredientsText(NAME_SPL_LightHeal,"1 Healing Herb."));
 	}
 	else if(spell == SPL_SummonGoblinSkeleton)
 	{
 		PLAYER_TALENT_RUNES[SPL_SummonGoblinSkeleton] = TRUE;
 		B_CreateScrollForTrading(ItSc_SumGobSkel);
-		B_LogEntry(TOPIC_TalentRunes,B_BuildRunesIngredientsText(NAME_SPL_SummonGoblinSkeleton,"1 кость гоблина."));
+		B_LogEntry(TOPIC_TalentRunes,B_BuildRunesIngredientsText(NAME_SPL_SummonGoblinSkeleton,"1 Goblin Bone."));
 	}
 	else if(spell == SPL_InstantFireball)
 	{
 		PLAYER_TALENT_RUNES[SPL_InstantFireball] = TRUE;
 		B_CreateScrollForTrading(ItSc_InstantFireball);
-		B_LogEntry(TOPIC_TalentRunes,B_BuildRunesIngredientsText(NAME_SPL_InstantFireball,"1 смола."));
+		B_LogEntry(TOPIC_TalentRunes,B_BuildRunesIngredientsText(NAME_SPL_InstantFireball,"1 Pitch."));
 	}
 	else if(spell == SPL_Zap)
 	{
 		PLAYER_TALENT_RUNES[SPL_Zap] = TRUE;
 		B_CreateScrollForTrading(ItSc_Zap);
-		B_LogEntry(TOPIC_TalentRunes,B_BuildRunesIngredientsText(NAME_SPL_Zap,"1 горный хрусталь."));
+		B_LogEntry(TOPIC_TalentRunes,B_BuildRunesIngredientsText(NAME_SPL_Zap,"1 Rock Crystal."));
 	}
 	else if(spell == SPL_SummonWolf)
 	{
 		PLAYER_TALENT_RUNES[SPL_SummonWolf] = TRUE;
 		B_CreateScrollForTrading(ItSc_SumWolf);
-		B_LogEntry(TOPIC_TalentRunes,B_BuildRunesIngredientsText(NAME_SPL_SummonWolf,"1 шкура волка."));
+		B_LogEntry(TOPIC_TalentRunes,B_BuildRunesIngredientsText(NAME_SPL_SummonWolf,"1 Wolf Skin."));
 	}
 	else if(spell == SPL_WindFist)
 	{
 		PLAYER_TALENT_RUNES[SPL_WindFist] = TRUE;
 		B_CreateScrollForTrading(ItSc_Windfist);
-		B_LogEntry(TOPIC_TalentRunes,B_BuildRunesIngredientsText(NAME_SPL_WINDFIST,"1 уголь."));
+		B_LogEntry(TOPIC_TalentRunes,B_BuildRunesIngredientsText(NAME_SPL_WINDFIST,"1 Coal."));
 	}
 	else if(spell == SPL_Sleep)
 	{
 		PLAYER_TALENT_RUNES[SPL_Sleep] = TRUE;
 		B_CreateScrollForTrading(ItSc_Sleep);
-		B_LogEntry(TOPIC_TalentRunes,B_BuildRunesIngredientsText(NAME_SPL_Sleep,"1 болотная трава."));
+		B_LogEntry(TOPIC_TalentRunes,B_BuildRunesIngredientsText(NAME_SPL_Sleep,"1 Swampweed."));
 	}
 	else if(spell == SPL_MediumHeal)
 	{
 		PLAYER_TALENT_RUNES[SPL_MediumHeal] = TRUE;
 		B_CreateScrollForTrading(ItSc_MediumHeal);
-		B_LogEntry(TOPIC_TalentRunes,B_BuildRunesIngredientsText(NAME_SPL_MediumHeal,"1 лечебное растение."));
+		B_LogEntry(TOPIC_TalentRunes,B_BuildRunesIngredientsText(NAME_SPL_MediumHeal,"1 Healing Plant."));
 	}
 	else if(spell == SPL_LightningFlash)
 	{
 		PLAYER_TALENT_RUNES[SPL_LightningFlash] = TRUE;
 		B_CreateScrollForTrading(ItSc_LightningFlash);
-		B_LogEntry(TOPIC_TalentRunes,B_BuildRunesIngredientsText(NAME_SPL_LightningFlash,"1 горный хрусталь и 1 ледяной кварц."));
+		B_LogEntry(TOPIC_TalentRunes,B_BuildRunesIngredientsText(NAME_SPL_LightningFlash,"1 Rock Crystal and 1 Glacier Quartz."));
 	}
 	else if(spell == SPL_ChargeFireball)
 	{
 		PLAYER_TALENT_RUNES[SPL_ChargeFireball] = TRUE;
 		B_CreateScrollForTrading(ItSc_ChargeFireBall);
-		B_LogEntry(TOPIC_TalentRunes,B_BuildRunesIngredientsText(NAME_SPL_ChargeFireball,"1 сера и 1 смола."));
+		B_LogEntry(TOPIC_TalentRunes,B_BuildRunesIngredientsText(NAME_SPL_ChargeFireball,"1 Sulfur and 1 Pitch."));
 	}
 	else if(spell == SPL_SummonSkeleton)
 	{
 		PLAYER_TALENT_RUNES[SPL_SummonSkeleton] = TRUE;
 		B_CreateScrollForTrading(ItSc_SumSkel);
-		B_LogEntry(TOPIC_TalentRunes,B_BuildRunesIngredientsText(NAME_SPL_SummonSkeleton,"1 кость скелета."));
+		B_LogEntry(TOPIC_TalentRunes,B_BuildRunesIngredientsText(NAME_SPL_SummonSkeleton,"1 Skeleton Bone."));
 	}
 	else if(spell == SPL_Fear)
 	{
 		PLAYER_TALENT_RUNES[SPL_Fear] = TRUE;
 		B_CreateScrollForTrading(ItSc_Fear);
-		B_LogEntry(TOPIC_TalentRunes,B_BuildRunesIngredientsText(NAME_SPL_Fear,"1 черная жемчужина."));
+		B_LogEntry(TOPIC_TalentRunes,B_BuildRunesIngredientsText(NAME_SPL_Fear,"1 Black Pearl."));
 	}
 	else if(spell == SPL_IceCube)
 	{
 		PLAYER_TALENT_RUNES[SPL_IceCube] = TRUE;
 		B_CreateScrollForTrading(ItSc_IceCube);
-		B_LogEntry(TOPIC_TalentRunes,B_BuildRunesIngredientsText(NAME_SPL_IceCube,"1 ледяной кварц и 1 аквамарин."));
+		B_LogEntry(TOPIC_TalentRunes,B_BuildRunesIngredientsText(NAME_SPL_IceCube,"1 Glacier Quartz and 1 Aquamarine."));
 	}
 	else if(spell == SPL_ChargeZap)
 	{
 		PLAYER_TALENT_RUNES[SPL_ChargeZap] = TRUE;
 		B_CreateScrollForTrading(ItSc_ThunderBall);
-		B_LogEntry(TOPIC_TalentRunes,B_BuildRunesIngredientsText(NAME_SPL_ChargeZap,"1 сера и 1 горный хрусталь."));
+		B_LogEntry(TOPIC_TalentRunes,B_BuildRunesIngredientsText(NAME_SPL_ChargeZap,"1 Sulfur and 1 Rock Crystal."));
 	}
 	else if(spell == SPL_SummonGolem)
 	{
 		PLAYER_TALENT_RUNES[SPL_SummonGolem] = TRUE;
 		B_CreateScrollForTrading(ItSc_SumGol);
-		B_LogEntry(TOPIC_TalentRunes,B_BuildRunesIngredientsText(NAME_SPL_SummonGolem,"1 сердце каменного голема."));
+		B_LogEntry(TOPIC_TalentRunes,B_BuildRunesIngredientsText(NAME_SPL_SummonGolem,"1 Heart of a Stone Golem."));
 	}
 	else if(spell == SPL_DestroyUndead)
 	{
 		PLAYER_TALENT_RUNES[SPL_DestroyUndead] = TRUE;
 		B_CreateScrollForTrading(ItSc_HarmUndead);
-		B_LogEntry(TOPIC_TalentRunes,B_BuildRunesIngredientsText(NAME_SPL_DestroyUndead,"1 святая вода."));
+		B_LogEntry(TOPIC_TalentRunes,B_BuildRunesIngredientsText(NAME_SPL_DestroyUndead,"1 Holy Water."));
 	}
 	else if(spell == SPL_Pyrokinesis)
 	{
 		PLAYER_TALENT_RUNES[SPL_Pyrokinesis] = TRUE;
 		B_CreateScrollForTrading(ItSc_Pyrokinesis);
-		B_LogEntry(TOPIC_TalentRunes,B_BuildRunesIngredientsText(NAME_SPL_Pyrokinesis,"1 сера и 1 язык огненного ящера."));
+		B_LogEntry(TOPIC_TalentRunes,B_BuildRunesIngredientsText(NAME_SPL_Pyrokinesis,"1 Sulfur and 1 Tongue of Fire."));
 	}
 	else if(spell == SPL_Firestorm)
 	{
 		PLAYER_TALENT_RUNES[SPL_Firestorm] = TRUE;
 		B_CreateScrollForTrading(ItSc_Firestorm);
-		B_LogEntry(TOPIC_TalentRunes,B_BuildRunesIngredientsText(NAME_SPL_Firestorm,"1 сера и 1 смола."));
+		B_LogEntry(TOPIC_TalentRunes,B_BuildRunesIngredientsText(NAME_SPL_Firestorm,"1 Sulfur and 1 pitch."));
 	}
 	else if(spell == SPL_IceWave)
 	{
 		PLAYER_TALENT_RUNES[SPL_IceWave] = TRUE;
 		B_CreateScrollForTrading(ItSc_IceWave);
-		B_LogEntry(TOPIC_TalentRunes,B_BuildRunesIngredientsText(NAME_SPL_IceWave,"1 ледяной кварц и 1 аквамарин."));
+		B_LogEntry(TOPIC_TalentRunes,B_BuildRunesIngredientsText(NAME_SPL_IceWave,"1 Glacier Quartz and 1 Aquamarine."));
 	}
 	else if(spell == SPL_SummonDemon)
 	{
 		PLAYER_TALENT_RUNES[SPL_SummonDemon] = TRUE;
 		B_CreateScrollForTrading(ItSc_SumDemon);
-		B_LogEntry(TOPIC_TalentRunes,B_BuildRunesIngredientsText(NAME_SPL_SummonDemon,"1 сердце демона."));
+		B_LogEntry(TOPIC_TalentRunes,B_BuildRunesIngredientsText(NAME_SPL_SummonDemon,"1 Demon Heart."));
 	}
 	else if(spell == SPL_FullHeal)
 	{
 		PLAYER_TALENT_RUNES[SPL_FullHeal] = TRUE;
 		B_CreateScrollForTrading(ItSc_FullHeal);
-		B_LogEntry(TOPIC_TalentRunes,B_BuildRunesIngredientsText(NAME_SPL_FullHeal,"1 лечебный корень."));
+		B_LogEntry(TOPIC_TalentRunes,B_BuildRunesIngredientsText(NAME_SPL_FullHeal,"1 Healing Root."));
 	}
 	else if(spell == SPL_Firerain)
 	{
 		PLAYER_TALENT_RUNES[SPL_Firerain] = TRUE;
 		B_CreateScrollForTrading(ItSc_Firerain);
-		B_LogEntry(TOPIC_TalentRunes,B_BuildRunesIngredientsText(NAME_SPL_Firerain,"1 смола, 1 сера и 1 язык огненного ящера."));
+		B_LogEntry(TOPIC_TalentRunes,B_BuildRunesIngredientsText(NAME_SPL_Firerain,"1 Pitch, 1 Sulfur and 1 Tongue of Fire."));
 	}
 	else if(spell == SPL_BreathOfDeath)
 	{
 		PLAYER_TALENT_RUNES[SPL_BreathOfDeath] = TRUE;
 		B_CreateScrollForTrading(ItSc_BreathOfDeath);
-		B_LogEntry(TOPIC_TalentRunes,B_BuildRunesIngredientsText(NAME_SPL_BreathOfDeath,"1 уголь и 1 черная жемчужина."));
+		B_LogEntry(TOPIC_TalentRunes,B_BuildRunesIngredientsText(NAME_SPL_BreathOfDeath,"1 Coal и 1 Black Pearl."));
 	}
 	else if(spell == SPL_MassDeath)
 	{
 		PLAYER_TALENT_RUNES[SPL_MassDeath] = TRUE;
 		B_CreateScrollForTrading(ItSc_MassDeath);
-		B_LogEntry(TOPIC_TalentRunes,B_BuildRunesIngredientsText(NAME_SPL_MassDeath,"1 кость скелета и 1 черная жемчужина."));
+		B_LogEntry(TOPIC_TalentRunes,B_BuildRunesIngredientsText(NAME_SPL_MassDeath,"1 Skeleton Bone and 1 Black Pearl."));
 	}
 	else if(spell == SPL_ArmyOfDarkness)
 	{
 		PLAYER_TALENT_RUNES[SPL_ArmyOfDarkness] = TRUE;
 		B_CreateScrollForTrading(ItSc_ArmyOfDarkness);
-		B_LogEntry(TOPIC_TalentRunes,B_BuildRunesIngredientsText(NAME_SPL_ArmyOfDarkness,"1 кость скелета, 1 черная жемчужина, 1 сердце каменного голема и 1 сердце демона."));
+		B_LogEntry(TOPIC_TalentRunes,B_BuildRunesIngredientsText(NAME_SPL_ArmyOfDarkness,"1 Skeletonbone and 1 Black Pearl, 1 Heart of a Stone Golem and 1 Demon Hear."));
 	}
 	else if(spell == SPL_Shrink)
 	{
@@ -265,42 +265,42 @@ func int B_TeachPlayerTalentRunes(var C_Npc slf,var C_Npc oth,var int spell)
 				CreateInvItems(Constantino,ItAt_GoblinBone,1);
 			};
 		};
-		B_LogEntry(TOPIC_TalentRunes,B_BuildRunesIngredientsText(NAME_SPL_Shrink,"1 кость гоблина и 1 клык тролля."));
+		B_LogEntry(TOPIC_TalentRunes,B_BuildRunesIngredientsText(NAME_SPL_Shrink,"1 Goblinbone and 1 Trolltooth."));
 	}
 	else if(spell == SPL_Whirlwind)
 	{
 		PLAYER_TALENT_RUNES[SPL_Whirlwind] = TRUE;
 		B_CreateScrollForTrading(ItSc_Whirlwind);
-		B_LogEntry(TOPIC_TalentRunes,B_BuildRunesIngredientsText(NAME_SPL_Whirlwind,"1 крыло кровавой мухи."));
+		B_LogEntry(TOPIC_TalentRunes,B_BuildRunesIngredientsText(NAME_SPL_Whirlwind,"1 wing from a Bloodfly."));
 	}
 	else if(spell == SPL_WaterFist)
 	{
 		PLAYER_TALENT_RUNES[SPL_WaterFist] = TRUE;
 		B_CreateScrollForTrading(ItSc_Waterfist);
-		B_LogEntry(TOPIC_TalentRunes,B_BuildRunesIngredientsText(NAME_SPL_WaterFist,"1 аквамарин и 1 горный хрусталь."));
+		B_LogEntry(TOPIC_TalentRunes,B_BuildRunesIngredientsText(NAME_SPL_WaterFist,"1 Aquamarine and 1 Rock Crystal."));
 	}
 	else if(spell == SPL_IceLance)
 	{
 		PLAYER_TALENT_RUNES[SPL_IceLance] = TRUE;
 		B_CreateScrollForTrading(ItSc_Icelance);
-		B_LogEntry(TOPIC_TalentRunes,B_BuildRunesIngredientsText(NAME_SPL_IceLance,"1 ледяной кварц."));
+		B_LogEntry(TOPIC_TalentRunes,B_BuildRunesIngredientsText(NAME_SPL_IceLance,"1 Glacier Quartz."));
 	}
 	else if(spell == SPL_Geyser)
 	{
 		PLAYER_TALENT_RUNES[SPL_Geyser] = TRUE;
 		B_CreateScrollForTrading(ItSc_Geyser);
-		B_LogEntry(TOPIC_TalentRunes,B_BuildRunesIngredientsText(NAME_SPL_Geyser,"1 аквамарин."));
+		B_LogEntry(TOPIC_TalentRunes,B_BuildRunesIngredientsText(NAME_SPL_Geyser,"1 Aquamarine."));
 	}
 	else if(spell == SPL_Thunderstorm)
 	{
 		PLAYER_TALENT_RUNES[SPL_Thunderstorm] = TRUE;
 		B_CreateScrollForTrading(ItSc_Thunderstorm);
-		B_LogEntry(TOPIC_TalentRunes,B_BuildRunesIngredientsText(NAME_SPL_Thunderstorm,"1 ледяной кварц и 1 крыло кровавой мухи."));
+		B_LogEntry(TOPIC_TalentRunes,B_BuildRunesIngredientsText(NAME_SPL_Thunderstorm,"1 Glacier Quartz and 1 wing from a Bloodfly."));
 	}
 	else if(spell == SPL_MasterOfDisaster)
 	{
 		PLAYER_TALENT_RUNES[SPL_MasterOfDisaster] = TRUE;
-		B_LogEntry(TOPIC_TalentRunes,B_BuildRunesIngredientsText(NAME_SPL_MasterOfDisaster,"1 святая вода. Свиток не нужен."));
+		B_LogEntry(TOPIC_TalentRunes,B_BuildRunesIngredientsText(NAME_SPL_MasterOfDisaster,"1 holy water. No scroll."));
 	};
 	PrintScreen(PRINT_LearnRunes,-1,-1,FONT_Screen,2);
 	return TRUE;

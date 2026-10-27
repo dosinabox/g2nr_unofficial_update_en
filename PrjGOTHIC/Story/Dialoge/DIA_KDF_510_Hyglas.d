@@ -128,7 +128,7 @@ func void DIA_Hyglas_CONTEST_Info()
 	AI_Output(other,self,"DIA_Hyglas_CONTEST_15_02");	//I don't know how else I could do it.
 	AI_Output(self,other,"DIA_Hyglas_CONTEST_14_03");	//Hmm ...
 	AI_Output(self,other,"DIA_Hyglas_CONTEST_14_04");	//All right, I shall teach you the formula. But first you need to find all the necessary ingredients.
-	B_LogEntry(TOPIC_Rune,"I have created a Fire Arrow rune.");
+	B_LogEntry(TOPIC_Rune,"Hyglas is willing to teach me the formula for the Fire Arrow rune once I've got all the ingredients.");
 };
 
 
@@ -141,7 +141,7 @@ instance DIA_Hyglas_TALENT_FIREBOLT(C_Info)
 	condition = DIA_Hyglas_TALENT_FIREBOLT_Condition;
 	information = DIA_Hyglas_TALENT_FIREBOLT_Info;
 	permanent = TRUE;
-	description = B_BuildLearnString("Руна огненной стрелы",B_GetLearnCostTalent(other,NPC_TALENT_RUNES,SPL_Firebolt));
+	description = B_BuildLearnString("Fire arrow rune",B_GetLearnCostTalent(other,NPC_TALENT_RUNES,SPL_Firebolt));
 };
 
 
@@ -170,19 +170,19 @@ func void DIA_Hyglas_TALENT_FIREBOLT_Info()
 		AI_Output(self,other,"DIA_Hyglas_CONTEST_14_04");	//All right, I shall teach you the formula. But first you need to find all the necessary ingredients.
 		if(!Npc_HasItems(other,ItSc_Firebolt) && (Firebolt_Scroll_Once == FALSE))
 		{
-			B_LogEntry(TOPIC_Rune,"I have created a Fire Arrow rune.");
+			B_LogEntry(TOPIC_Rune,"I don't have a fire arrow scroll, Hyglas will not teach me until I get one.");
 			if(!Npc_IsDead(Gorax))
 			{
 				if(!Npc_HasItems(Gorax,ItSc_Firebolt))
 				{
 					CreateInvItem(Gorax,ItSc_Firebolt);
 				};
-				Log_AddEntry(TOPIC_Rune,"Возможно, я смогу купить такой свиток у Горакса.");
+				Log_AddEntry(TOPIC_Rune,"I can probably but the scroll from Gorax.");
 			}
 			else
 			{
 				Wld_InsertItem(ItSc_Firebolt,"FP_ITEM_KLOSTER_01");
-				Log_AddEntry(TOPIC_Rune,"Похоже, что мне придется искать этот свиток по всему монастырю.");
+				Log_AddEntry(TOPIC_Rune,"It looks like I will have to scour the entire monastery for this scroll.");
 			};
 			Firebolt_Scroll_Once = TRUE;
 		};

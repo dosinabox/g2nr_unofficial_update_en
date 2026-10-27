@@ -20,47 +20,47 @@ func void DIA_BDT_1024_MalethsBandit_EXIT_Info()
 	AI_StopProcessInfos(self);
 	B_Attack(self,other,AR_SuddenEnemyInferno,1);
 	self.aivar[AIV_IgnoresArmor] = TRUE;
-	//глава 1
-	if(!Npc_IsDead(BDT_1001_Bandit_L)) //уникальный в мире
+	//chapter 1
+	if(!Npc_IsDead(BDT_1001_Bandit_L)) //unique in world
 	{
 		BDT_1001_Bandit_L.aivar[AIV_IgnoresArmor] = TRUE;
 		B_Attack(BDT_1001_Bandit_L,other,AR_SuddenEnemyInferno,1);
 	};
-	if(!Npc_IsDead(BDT_1017_Bandit_L)) //уникальный неиспользуемый
+	if(!Npc_IsDead(BDT_1017_Bandit_L)) //unique unused
 	{
 		BDT_1017_Bandit_L.aivar[AIV_IgnoresArmor] = TRUE;
 		B_Attack(BDT_1017_Bandit_L,other,AR_SuddenEnemyInferno,1);
 	};
-	if(!Npc_IsDead(BDT_1012_Bandit_L)) //новый
+	if(!Npc_IsDead(BDT_1012_Bandit_L)) //new
 	{
 		BDT_1012_Bandit_L.aivar[AIV_IgnoresArmor] = TRUE;
 		B_Attack(BDT_1012_Bandit_L,other,AR_SuddenEnemyInferno,1);
 	};
-	if(!Npc_IsDead(BDT_1018_Bandit_L)) //новый
+	if(!Npc_IsDead(BDT_1018_Bandit_L)) //new
 	{
 		BDT_1018_Bandit_L.aivar[AIV_IgnoresArmor] = TRUE;
 		B_Attack(BDT_1018_Bandit_L,other,AR_SuddenEnemyInferno,1);
 	};
-	//глава 3
-	if(!Npc_IsDead(BDT_1004_Bandit_M)) //уникальный в мире
+	//chapter 3
+	if(!Npc_IsDead(BDT_1004_Bandit_M)) //unique in world
 	{
 		BDT_1004_Bandit_M.aivar[AIV_IgnoresArmor] = TRUE;
 		B_Attack(BDT_1004_Bandit_M,other,AR_SuddenEnemyInferno,1);
 	};
-	if(!Npc_IsDead(BDT_1006_Bandit_H)) //уникальный в мире
+	if(!Npc_IsDead(BDT_1006_Bandit_H)) //unique in world
 	{
 		BDT_1006_Bandit_H.aivar[AIV_IgnoresArmor] = TRUE;
 	};
-	if(!Npc_IsDead(BDT_1007_Bandit_H)) //уникальный в мире
+	if(!Npc_IsDead(BDT_1007_Bandit_H)) //unique in world
 	{
 		BDT_1007_Bandit_H.aivar[AIV_IgnoresArmor] = TRUE;
 	};
-	if(!Npc_IsDead(BDT_1008_Bandit_H)) //уникальный в мире
+	if(!Npc_IsDead(BDT_1008_Bandit_H)) //unique in world
 	{
 		BDT_1008_Bandit_H.aivar[AIV_IgnoresArmor] = TRUE;
 		B_Attack(BDT_1008_Bandit_H,other,AR_SuddenEnemyInferno,1);
 	};
-	if(!Npc_IsDead(BDT_1016_Bandit_M)) //уникальный неиспользуемый
+	if(!Npc_IsDead(BDT_1016_Bandit_M)) //unique unused
 	{
 		BDT_1016_Bandit_M.aivar[AIV_IgnoresArmor] = TRUE;
 		B_Attack(BDT_1016_Bandit_M,other,AR_SuddenEnemyInferno,1);
