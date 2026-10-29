@@ -170,7 +170,7 @@ func void DIA_MiltenOW_Wo_Info()
 	}
 	else
 	{
-		AI_Output(self,other,"DIA_MiltenOW_Wo_Forget_03_02_add");	//Диего прикрепили к отряду старателей.
+		AI_Output(self,other,"DIA_MiltenOW_Wo_Forget_03_02_add");	//They assigned Diego to a troop of scrapers.
 	};
 	if(MIS_SearchForDiego == FALSE)
 	{

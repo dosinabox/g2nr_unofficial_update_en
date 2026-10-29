@@ -352,8 +352,8 @@ func void UseBloodMIS()
 	Doc_PrintLines(nDocID,0,"Unless he knows the art of removing the stinger and the following rule.");
 	Doc_PrintLines(nDocID,0,"The stinger is cut open tidily by running a sharp blade from the tip to the shaft.");
 	Doc_PrintLines(nDocID,0,"The upper skin layer is removed. The exposed tissue is cut open around the glands.");
-	Doc_PrintLines(nDocID,0,"Выделяющаяся при разрезе жидкость обладает лечебными свойствами.");
-	Doc_PrintLines(nDocID,0,"Однако, со временем человеческий организм становится невосприимчивым к этой лечебной субстанции.");
+	Doc_PrintLines(nDocID,0,"The special juice of the tissue has healing properties.");
+	Doc_PrintLines(nDocID,0,"However, the human body grows immune to the healing potion in time.");
 	Doc_PrintLine(nDocID,0,"");
 	Doc_PrintLine(nDocID,0,"Damarok");
 	Doc_Show(nDocID);
@@ -390,11 +390,14 @@ func void UsePfandbrief()
 	Doc_SetFont(nDocID,-1,FONT_Book);
 	Doc_SetMargins(nDocID,-1,50,50,50,50,1);
 	Doc_PrintLine(nDocID,0,"");
-	Doc_PrintLines(nDocID,0,"В качестве гарантии погашения долга принимается залог, стоимость которого равна сумме долга.");
+	Doc_PrintLine(nDocID,0,"For payment of outstanding debts a");
+	Doc_PrintLine(nDocID,0,"pawned item shall be accepted, whose value");
+	Doc_PrintLine(nDocID,0,"equals that of the debts.");
 	Doc_PrintLine(nDocID,0,"");
-	Doc_PrintLines(nDocID,0,"Залог: Орнаментированный золотой кубок из коллекции кровавых кубков.");
+	Doc_PrintLine(nDocID,0,"Pawned: A decorated gold chalice");
+	Doc_PrintLines(nDocID,0,"of the Blood Chalice collection");
 	Doc_PrintLine(nDocID,0,"");
-	Doc_PrintLine(nDocID,0,"Подписали:");
+	Doc_PrintLine(nDocID,0,"signed:");
 	Doc_PrintLine(nDocID,0,"Lutero, merchant");
 	Doc_PrintLine(nDocID,0,"Lehmar, pawnbroker");
 	Doc_Show(nDocID);
@@ -497,15 +500,15 @@ func void UseManowar()
 	Doc_PrintLine(nDocID,0,"");
 	Doc_PrintLines(nDocID,0,"Dominique's Cry");
 	Doc_PrintLine(nDocID,0,"");
-	Doc_PrintLines(nDocID,0,"Мы заслужим Его уважение");
-	Doc_PrintLines(nDocID,0,"Иннос всегда со мной и моими братьями");
-	Doc_PrintLines(nDocID,0,"Я убью всех, кто встанет на моем пути");
-	Doc_PrintLines(nDocID,0,"ибо в моем сердце горит Его огонь");
-	Doc_PrintLines(nDocID,0,"Мой клинок служит только Ему");
-	Doc_PrintLines(nDocID,0,"Его имя всегда у меня на устах");
-	Doc_PrintLines(nDocID,0,"Любой, кто противостоит мне");
-	Doc_PrintLines(nDocID,0,"падет от моей руки");
-	Doc_PrintLines(nDocID,0,"ведь я воин Инноса");
+	Doc_PrintLines(nDocID,0,"We shall reap His glory.");
+	Doc_PrintLines(nDocID,0,"Innos stands by me and my brothers.");
+	Doc_PrintLines(nDocID,0,"I will slay all who would stop me like sheep");
+	Doc_PrintLines(nDocID,0,"for He is the fire inside my heart.");
+	Doc_PrintLines(nDocID,0,"My blade serves Him alone.");
+	Doc_PrintLines(nDocID,0,"On this day His name will echo forth.");
+	Doc_PrintLines(nDocID,0,"Any man who opposes me");
+	Doc_PrintLines(nDocID,0,"will die at my hand");
+	Doc_PrintLines(nDocID,0,"for I am a warrior of Innos.");
 	Doc_Show(nDocID);
 	if(Manowar_Once == FALSE)
 	{

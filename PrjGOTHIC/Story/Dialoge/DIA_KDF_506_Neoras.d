@@ -439,7 +439,7 @@ func void DIA_Neoras_BrewForMe_Mana()
 
 func void DIA_Neoras_BrewForMe_Health()
 {
-	AI_Output(other,self,"DIA_Neoras_BrewForMe_Health_15_00");	//Свари мне лечебный экстракт.
+	AI_Output(other,self,"DIA_Neoras_BrewForMe_Health_15_00");	//Brew me an extract of healing.
 	if((Npc_HasItems(other,ItPl_Health_Herb_02) >= 2) && Npc_HasItems(other,ItPl_Temp_Herb) && (Npc_HasItems(other,ItMi_Gold) >= 10))
 	{
 		AI_Output(self,other,"DIA_Neoras_BrewForMe_Health_01_01");	//All right, do you have the ingredients and the gold?

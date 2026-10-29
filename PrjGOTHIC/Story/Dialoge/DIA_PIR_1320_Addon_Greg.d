@@ -59,7 +59,7 @@ func void B_UseRakeBilanz()
 {
 	if(Greg_NoHelpInNW >= 2)
 	{
-		AI_Output(self,other,"DIA_Addon_Greg_UseRakeBilanz_01_00_add");	//И не думай, что я забыл!
+		AI_Output(self,other,"DIA_Addon_Greg_UseRakeBilanz_01_00_add");	//And don't think I've forgotten!
 	}
 	else if((MIS_Addon_Greg_RakeCave == LOG_RUNNING) || (MIS_Addon_Greg_RakeCave == LOG_FAILED))
 	{

@@ -641,7 +641,7 @@ const string NAME_Skill_Sneak = "Sneaking";
 const string NAME_Skill_PickPocket = "Pickpocket";
 const string NAME_Skill_PickLock = "Open Locks";
 const string NAME_Skill_Acrobat = "Acrobatics";
-const string NAME_Skill_Smith = "Forge Weaponns";
+const string NAME_Skill_Smith = "Forge Weapons";
 const string NAME_Skill_Alchemy = "Alchemy";
 const string NAME_Skill_MagicCircles = "Circles of Magic";
 const string NAME_Skill_Runes = "Create Runes";
@@ -852,7 +852,7 @@ var string TEXT_LousHammer_Setting;
 var string TEXT_Zeitspalt_Setting;
 var string TEXT_MegaDrink_Setting_Desc;
 var string TEXT_MegaDrink_Setting;
-const string TEXT_MegaDrink_Setting_Desc_Print = "Increase of dominating atribute.";
+const string TEXT_MegaDrink_Setting_Desc_Print = "Increase of dominating attribute.";
 const string TEXT_MegaDrink_Setting_Print = "Strength and dexterity increase:";
 const string Pickpocket_20 = "(It would be child's play to steal his purse.)";
 const string Pickpocket_40 = "(It would be simple to steal his purse.)";
@@ -960,7 +960,7 @@ const string PRINT_PickPocketFailed = " - pickpocket failed!";
 const string PRINT_PickPocketSuccess = " - pickpocket successful!";
 
 const string PRINT_RequiresAlchemyTalent = "This potion requires elementary knowledge of alchemy.";
-const string PRINT_KnowsBloodfly = "Now I know what needs to be done in order to extract the healing secretion from the sting of the bloodlfy.";
+const string PRINT_KnowsBloodfly = "Now I know what needs to be done in order to extract the healing secretion from the sting of the bloodfly.";
 
 const string NAME_2H_Rod = "Rod's Two-Hander";
 const string NAME_InnosEye = "Eye of Innos";

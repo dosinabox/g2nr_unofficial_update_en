@@ -263,7 +263,7 @@ instance DIA_Carl_RepairNecklace(C_Info)
 	nr = 8;
 	condition = DIA_Carl_RepairNecklace_Condition;
 	information = DIA_Carl_RepairNecklace_Info;
-	description = "Can you repair jewlery?";
+	description = "Can you repair jewelry?";
 };
 
 

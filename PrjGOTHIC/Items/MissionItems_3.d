@@ -130,7 +130,7 @@ func void Use_PermissionToWearInnosEye()
 	Doc_PrintLines(nDocID,0,"The bearer of this note is to be granted entry into the sacred halls of the monastery.");
 	Doc_PrintLines(nDocID,0,"His wishes regarding the possession of the Eye of Innos are to be fulfilled immediately.");
 	Doc_PrintLines(nDocID,0,"These orders are to be regarded as valid through the strength of my position as lord of the island and representative of the King, as well as through the treaty of the division of the Church of Innos in year 2 of the Fire.");
-	Doc_PrintLines(nDocID,0,"Я не буду давать никаких дальнейших объяснений и ожидаю неукоснительного выполнения моих указаний.");
+	Doc_PrintLines(nDocID,0,"I will make no further statements to this end and expect my instructions to be abided by.");
 	Doc_PrintLine(nDocID,0,"");
 	Doc_PrintLine(nDocID,0,"Innos bless the King.");
 	Doc_PrintLine(nDocID,0,"");
@@ -202,13 +202,13 @@ func void UseCorneliusTagebuch()
 	Doc_PrintLine(nDocID,0,"");
 	Doc_PrintLines(nDocID,0,"If Larius keeps on like that, I'm going to look out for another position.");
 	Doc_PrintLine(nDocID,0,"");
-	Doc_PrintLines(nDocID,0,"Что-то странное произошло со мной прошлой ночью. Мне нанес визит один из этих парней в черных капюшонах, о которых ходит столько слухов последнее время. Я не очень-то испугался, даже несмотря на то, что, как говорят, они - само Зло. Эти люди прямо-таки источают силу. Но голос был спокойным и располагающим к себе.");
+	Doc_PrintLines(nDocID,0,"Something strange happened to me last night. I was visited in my home by one of those guys in black hoods we hear so much about lately. I wasn't really nervous, even though they're supposed to be so evil. You could almost feel the power those men have. But the voice was calm and kind of made you want to trust the guy.");
 	Doc_SetMargins(nDocID,-1,30,20,275,20,1);
 	Doc_PrintLine(nDocID,1,"");
-	Doc_PrintLines(nDocID,1,"Он предложил мне 20000 золотых за то, чтобы один из наемников был осужден. Он сказал, что я пойму, что он имел в виду, когда это произойдет.");
+	Doc_PrintLines(nDocID,1,"He offered me 20,000 pieces of gold to make sure one of the mercenary's gets convicted. He said I'd know what he meant when it happened.");
 	Doc_PrintLines(nDocID,1,"Of course I agreed right away, those mercenaries don't deserve any better anyway. If it weren't for them everything would be just fine for me here. And the gold will let me settle down to a comfortable retirement.");
 	Doc_PrintLine(nDocID,1,"");
-	Doc_PrintLines(nDocID,1,"Это произошло - один из наемников был арестован. Сдержать мое слово будет просто.");
+	Doc_PrintLines(nDocID,1,"It's happened, they've arrested one of those mercenaries. It should be easy to keep my word.");
 	Doc_Show(nDocID);
 	if(Cornelius_IsLiar == FALSE)
 	{
@@ -527,8 +527,8 @@ func void Use_BabosLetter()
 	Doc_SetMargins(nDocID,-1,50,50,50,50,1);
 	Doc_PrintLine(nDocID,0,"Dear Babo,");
 	Doc_PrintLine(nDocID,0,"");
-	Doc_PrintLines(nDocID,0,"Ты, наверняка, задаешься вопросом, как мы смогли написать тебе это письмо. Мы отнесли все наши сбережения мастеру Марласу и попросили его написать эти строчки. Мы желаем тебе всего наилучшего и посылаем тебе рисунок в качестве прощального дара, чтобы ты всегда помнил о нас во время долгих ночей в монастыре.");
-	Doc_PrintLines(nDocID,0,"Удачи. Надеемся, тебе понравится этот рисунок.");
+	Doc_PrintLines(nDocID,0,"No doubt you're wondering how we came to write you this letter. We took all our savings to Master Marlas and asked him to write these lines for you. We wish you all the best for the future and are sending you a picture as a farewell gift, so that you'll always remember us during those long nights at the monastery.");
+	Doc_PrintLines(nDocID,0,"Good luck. Hope you like the picture.");
 	Doc_PrintLine(nDocID,0,"");
 	Doc_PrintLine(nDocID,0,"Feht and Bonka");
 	Doc_Show(nDocID);
@@ -772,10 +772,10 @@ func void Use_DiegosLetter_MIS()
 	Doc_SetMargins(nDocID,-1,50,50,50,50,1);
 	Doc_PrintLine(nDocID,0,"Gerbrandt,");
 	Doc_PrintLines(nDocID,0,"You know, you should have killed me.");
-	Doc_PrintLines(nDocID,0,"Я вернулся в город и ищу тебя. И когда я найду тебя, то вспорю твое жирное брюхо. Ты хорошо меня знаешь, так что не надейся, меня так легко не обвести вокруг пальца.");
+	Doc_PrintLines(nDocID,0,"I'm back in town and looking for you. And when I find you, I'm gonna slice you like a pudding. You've known me long enough to be sure I won't be fooled lightly.");
 	Doc_PrintLines(nDocID,0,"I guess when you had me thrown in the Barrier, you never dreamed I might come back. Well, you were wrong.");
 	Doc_PrintLines(nDocID,0,"I've come for what's owed to me.");
-	Doc_PrintLines(nDocID,0,"Твой единственный шанс остаться в живых - это уносить ноги поскорее и оставить свой бизнес мне. Тогда мы будем квиты.");
+	Doc_PrintLines(nDocID,0,"Your only chance to stay alive is to beat it fast and leave your business to me. That'd make us quits.");
 	Doc_PrintLine(nDocID,0,"");
 	Doc_PrintLine(nDocID,0,"Diego");
 	Doc_Show(nDocID);
@@ -853,20 +853,20 @@ func void Use_MinenAnteil_MIS()
 	Doc_PrintLines(nDocID,0,"According to the Bill of Scrapeland Size, small royal realmlots measure 16 paces in horizontal and 3 paces in vertical extension.");
 	Doc_PrintLines(nDocID,0,"The Prospector of the Realm is unbound by any duties of free access and protection of scraping cells.");
 	Doc_PrintLines(nDocID,0,"If the tenant is unable to pay the rent due, all rights to the land are returned to the Realm.");
-	Doc_PrintLine(nDocID,0,"                                Подпись:");
+	Doc_PrintLine(nDocID,0,"                                Signed:");
 	Doc_PrintLine(nDocID,0,"");
-	Doc_PrintLine(nDocID,0,"      Королевский проспектор,");
+	Doc_PrintLine(nDocID,0,"      Prospector of the King,");
 	Doc_PrintLine(nDocID,0,"                Salandril");
 	Doc_Show(nDocID);
 	if(SC_KnowsProspektorSalandril == FALSE)
 	{
 		if(!Npc_IsDead(Salandril))
 		{
-			B_LogEntry_Instant(TOPIC_MinenAnteileKDF,"Парня, продавшего акции шахт торговцам, зовут Саландрил. Вероятно, я смогу найти его в верхней части Хориниса, если он еще не начал прятаться от правосудия.");
+			B_LogEntry_Instant(TOPIC_MinenAnteileKDF,"The guy who sold the mine shares to the merchants is called Salandril. I'll probably find him in the upper quarter of Khorinis, unless he's already running away from justice.");
 		}
 		else
 		{
-			B_LogEntry_Instant(TOPIC_MinenAnteileKDF,"Парня, продавшего акции шахт торговцам, зовут Саландрил. Он мертв. Мне нужно сообщить это Серпентесу.");
+			B_LogEntry_Instant(TOPIC_MinenAnteileKDF,"The guy who sold the mine shares to the merchants is called Salandril. He is dead. I'm going to have to tell Serpentes.");
 			Log_SalandrilIsDead = TRUE;
 		};
 		SC_KnowsProspektorSalandril = TRUE;

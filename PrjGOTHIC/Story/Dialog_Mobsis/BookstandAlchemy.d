@@ -102,7 +102,7 @@ func void Use_BookstandALCHEMY3_S1()
 		Doc_SetFont(nDocID,-1,FONT_Book);
 		Doc_SetMargins(nDocID,0,275,20,30,20,1);
 		Doc_PrintLine(nDocID,0,"");
-		Doc_PrintLines(nDocID,0,"Зелья перманентного действия и ингредиенты");
+		Doc_PrintLines(nDocID,0,"Potions for Permanent Changes and Ingredients");
 		Doc_PrintLine(nDocID,0,"");
 		Doc_PrintLine(nDocID,0,NAME_DEX_Elixier);
 		Doc_PrintLine(nDocID,0,"1 goblin berry");
@@ -120,9 +120,9 @@ func void Use_BookstandALCHEMY3_S1()
 		Doc_SetMargins(nDocID,-1,30,20,275,20,1);
 		Doc_PrintLine(nDocID,1,"");
 		Doc_PrintLine(nDocID,1,NAME_Speed_Elixier);
-		Doc_PrintLines(nDocID,1,"1 снеппер-трава");
+		Doc_PrintLines(nDocID,1,"1 snapperweed");
 		Doc_PrintLine(nDocID,1,"");
-		Doc_PrintLines(nDocID,1,"Варить это зелье значительно легче, частично потому, что для него нужен не царский щавель, а луговой горец.");
+		Doc_PrintLines(nDocID,1,"A potion of speed is much easier to brew, partly because it does not require the use of king's sorrel. A basic knowledge of alchemy will enable you to apply the recipe.");
 		Doc_Show(nDocID);
 		if(ALchemy_3_permanent == FALSE)
 		{

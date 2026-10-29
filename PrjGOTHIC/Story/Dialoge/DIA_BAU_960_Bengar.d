@@ -673,7 +673,7 @@ func void DIA_Bengar_ALLEIN_Info()
 		}
 		else
 		{
-			B_LogEntries(TOPIC_BengarMALAK,"Бенгар остался совсем один на своей ферме. Малак ушел и увел с собой всех остальных.");
+			B_LogEntries(TOPIC_BengarMALAK,"Bengar's alone on his farm. His pal Malak has gone and taken all the others with him.");
 		};
 	}
 	else
@@ -688,7 +688,7 @@ func void DIA_Bengar_ALLEIN_Info()
 		MIS_BengarsHelpingSLD = LOG_RUNNING;
 		Log_CreateTopic(TOPIC_BengarALLEIN,LOG_MISSION);
 		Log_SetTopicStatus(TOPIC_BengarALLEIN,LOG_RUNNING);
-		B_LogNextEntry(TOPIC_BengarALLEIN,"Ферма Бенгара абсолютно беззащитна. Ему нужна помощь. Он говорит что-то о наемнике, которого зовут Вольф. Может быть, я знаю этого парня?!");
+		B_LogNextEntry(TOPIC_BengarALLEIN,"Bengar's farm is totally unprotected now. He needs help. He said something about a mercenary who goes by the name of Wolf. Don't I know that guy?!");
 	};
 };
 

@@ -960,7 +960,7 @@ instance PC_ItPo_Perm_AppleSTR(C_Info)
 	condition = PC_ItPo_Perm_AppleSTR_Condition;
 	information = PC_ItPo_Perm_AppleSTR_Info;
 	permanent = TRUE;
-	description = ConcatStrings(NAME_AppleSTR," (25 €блок, 1 лесна€ €года)");
+	description = ConcatStrings(NAME_AppleSTR," (25 apples, 1 woodland berry)");
 };
 
 

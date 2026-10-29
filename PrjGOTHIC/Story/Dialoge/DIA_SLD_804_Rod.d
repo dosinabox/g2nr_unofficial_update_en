@@ -103,7 +103,7 @@ func void DIA_Rod_WannaLearn_Info()
 			AI_Output(self,other,"DIA_Rod_WannaLearn_06_02");	//Still, I think I can show you the basics of two-handed combat anyway.
 			Rod_Teach2H = TRUE;
 			Log_CreateTopic(TOPIC_SoldierTeacher,LOG_NOTE);
-			B_LogEntry(TOPIC_SoldierTeacher,"Rod can show me how to fight with two haded weapons.");
+			B_LogEntry(TOPIC_SoldierTeacher,"Rod can show me how to fight with two-handed weapons.");
 		};
 	}
 	else

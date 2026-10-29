@@ -34,9 +34,9 @@ func void PC_Stomp_Start_Info()
 	Info_AddChoice(PC_Stomp_Start,Dialog_Back,PC_Stomp_BACK);
 	if(Green_Extrem == TRUE)
 	{
-		Info_AddChoice(PC_Stomp_Start,"Свернуть 'Зеленый послушник' (2 болотные травы, 1 луговой горец)",PC_Stomp_Joint);
+		Info_AddChoice(PC_Stomp_Start,"Make a 'Green Novice' (2 swampweeds, 1 meadow knotweed)",PC_Stomp_Joint);
 	};
-	Info_AddChoice(PC_Stomp_Start,"Свернуть косяк из болотной травы (1 болотная трава)",PC_Stomp_Swampherb);
+	Info_AddChoice(PC_Stomp_Start,"Make a stalk of Swampweed (1 swampweed)",PC_Stomp_Swampherb);
 };
 
 func void PC_Stomp_BACK()

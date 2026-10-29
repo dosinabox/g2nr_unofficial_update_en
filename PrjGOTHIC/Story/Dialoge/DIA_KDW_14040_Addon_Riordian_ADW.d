@@ -84,7 +84,7 @@ func void DIA_Addon_Riordian_WhatToFind_Info()
 				Log_CreateTopic(TOPIC_Addon_MissingPeople,LOG_MISSION);
 				Log_SetTopicStatus(TOPIC_Addon_MissingPeople,LOG_RUNNING);
 			};
-			B_LogEntry(TOPIC_Addon_MissingPeople,"Wiliam the fisherman is dead. I found his dead body in Jharkendar.");
+			B_LogEntry(TOPIC_Addon_MissingPeople,"William the fisherman is dead. I found his dead body in Jharkendar.");
 		};
 		FoundDeadWilliam = TRUE;
 	}

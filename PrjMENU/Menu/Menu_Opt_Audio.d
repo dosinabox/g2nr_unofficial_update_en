@@ -146,7 +146,7 @@ instance MENUITEM_AUDIO_SUB_TITLES(C_MENU_ITEM_DEF)
 {
 	backpic = MENU_ITEM_BACK_PIC;
 	text[0] = "Subtitles";
-	text[1] = "Toggle text display durning dialogs on/off";
+	text[1] = "Toggle text display during dialogs on/off";
 	posx = 1000;
 	posy = MENU_START_Y + (MENU_STEP_Y * 4);
 	dimx = 4000;

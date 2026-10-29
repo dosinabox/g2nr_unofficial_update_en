@@ -29,11 +29,12 @@ func void Use_XardasLetterToOpenBook()
 	Doc_PrintLine(nDocID,0,"");
 	Doc_PrintLines(nDocID,0,"I suspected one of the dragons in the Valley of Mines was the source of Evil.");
 	Doc_PrintLines(nDocID,0,"I was wrong.");
-	Doc_PrintLines(nDocID,0,"Если все прошло так, как я предполагаю, ты сейчас должен искать Чертоги Ирдората.");
-	Doc_PrintLines(nDocID,0,"В книге, что ты отдал Пирокару, содержатся все необходимые тебе подсказки.");
-	Doc_PrintLines(nDocID,0,"Я должен был догадаться, почему Ищущие так хотели заполучить ее.");
+	Doc_PrintLines(nDocID,0,"If everything has come to pass as I expect,");
+	Doc_PrintLines(nDocID,0,"you should now be seeking the Halls of Irdorath.");
+	Doc_PrintLines(nDocID,0,"The book you gave to Pyrokar contains all the clues you need.");
+	Doc_PrintLines(nDocID,0,"I should have known why the Seekers wanted it so badly.");
 	Doc_PrintLines(nDocID,0,"You must get it back!");
-	Doc_PrintLines(nDocID,0,"Эту книгу открывают слова 'ХАРАК БЕНДАРО'. Никому не говори об этом!");
+	Doc_PrintLines(nDocID,0,"The words 'XARAK BENDARDO' open it. Don't tell anyone about this!");
 	Doc_PrintLines(nDocID,0,"I will attend to more important things now.");
 	Doc_PrintLines(nDocID,0,"I can't help you with your last task. Only you can defeat the source of Evil.");
 	Doc_PrintLines(nDocID,0,"We shall meet again!");
@@ -130,14 +131,14 @@ func void Use_HallsOfIrdorath_Open()
 	Doc_PrintLine(nDocID,0,"");
 	Doc_PrintLine(nDocID,0,"");
 	Doc_PrintLines(nDocID,0,"... and so I concealed the entrance to the library behind a secret door, to protect my records of Beliar's temples.");
-	Doc_PrintLines(nDocID,0,"Если бы мои братья узнали об этих записях, эти идиоты, вероятно, уничтожили бы их.");
+	Doc_PrintLines(nDocID,0,"If my brothers had known of these records, those fools would probably have destroyed them all.");
 	Doc_SetMargins(nDocID,-1,30,20,275,20,1);
 	Doc_SetFont(nDocID,1,FONT_Book);
 	Doc_PrintLine(nDocID,1,"");
 	Doc_PrintLine(nDocID,1,"");
-	Doc_PrintLines(nDocID,1,"А теперь они знают только то, что эти храмы когда-то существовали.");
+	Doc_PrintLines(nDocID,1,"Now, all they know is that these temples used to exist.");
 	Doc_PrintLine(nDocID,1,"");
-	Doc_PrintLines(nDocID,1,"На всякий случай, я вызвал нескольких слуг охранять эту библиотеку.");
+	Doc_PrintLines(nDocID,1,"Just to be sure, I have sworn some servants to protect the library.");
 	Doc_PrintLine(nDocID,1,"");
 	Doc_PrintLine(nDocID,1,"");
 	Doc_PrintLines(nDocID,1,"The key opens the last door.");
@@ -186,10 +187,10 @@ func void Use_XardasSeamapBook_MIS()
 	}
 	else if(self.guild == GIL_KDF)
 	{
-		Doc_PrintLines(nDocID,0,"... В значении этих знамений невозможно ошибиться! Когда Избранный придет, ему понадобится вся помощь, которую мы сможем дать. Белиар уже очень силен. Мне удалось раздобыть несколько ценных артефактов, которые я схороню здесь, на всякий случай.");
+		Doc_PrintLines(nDocID,0,"... The signs are unmistakable! When the One comes, he will need all the help we can give him. Beliar is already too strong. If have succeeded in obtaining some valuable artifacts which I will keep down here just in case. I suspect the Chosen One will come from among our ranks,.");
 		Doc_SetMargins(nDocID,-1,30,20,275,20,1);
 		Doc_SetFont(nDocID,1,FONT_Book);
-		Doc_PrintLines(nDocID,1,"Я полагаю, что Избранный будет выходцем из наших рядов, поэтому я записал в этом альманахе инструкции для него.");
+		Doc_PrintLines(nDocID,1,"so I have written instructions in the almanac for him.");
 		Doc_PrintLine(nDocID,1,"");
 		Doc_PrintLines(nDocID,1,"... I am now certain. We cannot stay the hand of fate. As soon as Beliar feels strong enough, he will arise and seek to rule the world. I must find the One, else we are all doomed.");
 	}
@@ -200,7 +201,7 @@ func void Use_XardasSeamapBook_MIS()
 		Doc_SetFont(nDocID,1,FONT_Book);
 		Doc_PrintLines(nDocID,1,"I will not stand idly by and watch as others take the fate of the world into their hands.");
 		Doc_PrintLine(nDocID,1,"");
-		Doc_PrintLines(nDocID,1,"... Я изучал древние письмена и нашел в них, как создать легендарное оружие древних Повелителей Драконов. Однако, я понятия не имею, как раздобыть необходимые ингредиенты. Я записал рецепт в альманахе, так, на всякий случай. Кто знает, какие ужасы принесет с собой будущее - может быть, даже драконов.");
+		Doc_PrintLines(nDocID,1,"... I have studied the ancient writings and I have found out how to create the legendary weapons of the ancient Dragon Lords. However, I have no idea how to obtain the ingredients. I have entered the recipe in the almanac just in case. Who knows what terrors the future may bring - maybe even dragons.");
 	};
 	Doc_Show(nDocID);
 };
@@ -237,7 +238,7 @@ func void UseItWr_UseLampIdiot_MIS()
 	Doc_PrintLine(nDocID,0,"");
 	Doc_PrintLine(nDocID,0,"");
 	Doc_PrintLine(nDocID,0,"               The lamp carries light");
-	Doc_PrintLine(nDocID,0,"               нижним уровням.");
+	Doc_PrintLine(nDocID,0,"               into the lower regions.");
 	Doc_Show(nDocID);
 };
 
@@ -271,15 +272,15 @@ func void Use_Seamap_Irdorath()
 	{
 		Log_CreateTopic(TOPIC_Crew,LOG_MISSION);
 		Log_SetTopicStatus(TOPIC_Crew,LOG_RUNNING);
-		B_LogEntries_Instant(TOPIC_Crew,"Для путешествия на корабле и решающего сражения мне нужна команда.");
+		B_LogEntries_Instant(TOPIC_Crew,"For the voyage by ship and the decisive battle, I need a crew.");
 		Log_CreateTopic(TOPIC_Captain,LOG_MISSION);
 		Log_SetTopicStatus(TOPIC_Captain,LOG_RUNNING);
-		B_LogNextEntry_Instant(TOPIC_Captain,"Для управления кораблем мне нужен опытный капитан, готовый отправиться со мной в опасное путешествие.");
+		B_LogNextEntry_Instant(TOPIC_Captain,"To command the ship, I need an experienced captain willing to embark on a dangerous voyage with me.");
 		if(MIS_ShipIsFree == FALSE)
 		{
 			Log_CreateTopic(TOPIC_Ship,LOG_MISSION);
 			Log_SetTopicStatus(TOPIC_Ship,LOG_RUNNING);
-			B_LogNextEntry_Instant(TOPIC_Ship,"Похоже, я должен добраться до этого странного вражеского острова. Но для этого мне нужен корабль.");
+			B_LogNextEntry_Instant(TOPIC_Ship,"It appears I must reach the enemy's strange island. But for that I need a ship.");
 		};
 		if(Kapitel < 6)
 		{
@@ -322,7 +323,7 @@ func void UseItWr_ForgedShipLetter_MIS()
 	Doc_PrintLine(nDocID,0,"");
 	Doc_PrintLine(nDocID,0,"");
 	Doc_SetFont(nDocID,0,FONT_Book);
-	Doc_PrintLines(nDocID,0,"Этот документ наделяет предъявителя правом свободно распоряжаться королевской военной галерой лорда Хагена в течение неограниченного периода времени.");
+	Doc_PrintLines(nDocID,0,"This document entitles the bearer to move freely on Lord Hagen's royal war galley and to guide the ship for an unlimited time period.");
 	Doc_PrintLine(nDocID,0,"");
 	Doc_PrintLine(nDocID,0,"");
 	Doc_PrintLine(nDocID,0,"");

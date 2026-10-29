@@ -90,6 +90,6 @@ func void DIA_PAL_263_PERM_OTH_Info()
 {
 	AI_Output(other,self,"DIA_WACHE_PERM_15_00");	//Who's in charge here?
 	AI_Output(self,other,"DIA_WACHE_PERM_10_01");	//Our commander - Garond and his two advisors - the paladins Orik and Parcival.
-	AI_Output(self,other,"DIA_WACHE_PERM_10_02");	//Just walk on in. Durning the day you can find him in the throne room on the ground floor.
+	AI_Output(self,other,"DIA_WACHE_PERM_10_02");	//Just walk on in. During the day you can find him in the throne room on the ground floor.
 };
 

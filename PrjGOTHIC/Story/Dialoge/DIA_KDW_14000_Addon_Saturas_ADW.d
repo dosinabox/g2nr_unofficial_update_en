@@ -185,7 +185,7 @@ func void DIA_Addon_Saturas_MissingPeople_Info()
 				Log_CreateTopic(TOPIC_Addon_MissingPeople,LOG_MISSION);
 				Log_SetTopicStatus(TOPIC_Addon_MissingPeople,LOG_RUNNING);
 			};
-			B_LogEntry(TOPIC_Addon_MissingPeople,"Wiliam the fisherman from Khorinis is dead. I found his bodu om Jharkendar.");
+			B_LogEntry(TOPIC_Addon_MissingPeople,"William the fisherman from Khorinis is dead. I found his body in Jharkendar.");
 		};
 		FoundDeadWilliam = TRUE;
 	}
@@ -1276,7 +1276,7 @@ func int DIA_Addon_Saturas_ADW_CIRCLE_Condition()
 	{
 		circle = Npc_GetTalentSkill(other,NPC_TALENT_MAGE) + 1;
 		kosten = B_GetLearnCostTalent(other,NPC_TALENT_MAGE,circle);
-		DIA_Addon_Saturas_ADW_CIRCLE.description = B_BuildLearnString("Следующий Круг магии",kosten);
+		DIA_Addon_Saturas_ADW_CIRCLE.description = B_BuildLearnString("Next Circle of Magic",kosten);
 		return TRUE;
 	};
 };

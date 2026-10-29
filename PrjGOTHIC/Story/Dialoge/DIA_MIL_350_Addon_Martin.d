@@ -465,7 +465,7 @@ func void DIA_Addon_Martin_Fernando_Info()
 				AI_Output(self,other,"DIA_Addon_Martin_Fernando_07_17");	//It looks as though you'll have to follow the trail of the bandits and the weapons delivery farther until we find out who is behind it.
 				if((Martin_IrrlichtHint == FALSE) && (SC_GotWisp == FALSE))
 				{
-					AI_Output(self,other,"DIA_Addon_Martin_Fernando_07_18");	//Maybe you should talk to Vatras agian...
+					AI_Output(self,other,"DIA_Addon_Martin_Fernando_07_18");	//Maybe you should talk to Vatras again...
 					Martin_IrrlichtHint = TRUE;
 				};
 			};

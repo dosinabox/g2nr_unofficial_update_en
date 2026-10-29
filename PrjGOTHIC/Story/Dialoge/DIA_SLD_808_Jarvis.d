@@ -445,7 +445,7 @@ func void DIA_Jarvis_HowManyLeft_Info()
 			};
 			if(other.guild == GIL_NONE)
 			{
-				AI_Output(self,other,"DIA_Jarvis_HowManyLeft_04_17");	//I'm impressed - if Lee asks me, I can vote for you withou
+				AI_Output(self,other,"DIA_Jarvis_HowManyLeft_04_17");	//I'm impressed - if Lee asks me, I can vote for you without hesitation.
 				if(Torlof_GenugStimmen == FALSE)
 				{
 					Log_CreateTopic(TOPIC_SLDRespekt,LOG_MISSION);

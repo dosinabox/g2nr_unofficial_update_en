@@ -261,7 +261,7 @@ instance DIA_Lares_AboutGorn(C_Info)
 	nr = 98;
 	condition = DIA_Lares_AboutGorn_Condition;
 	information = DIA_Lares_AboutGorn_Info;
-	description = "Gorn told you about me? What happend to him?";
+	description = "Gorn told you about me? What happened to him?";
 };
 
 
@@ -275,7 +275,7 @@ func int DIA_Lares_AboutGorn_Condition()
 
 func void DIA_Lares_AboutGorn_Info()
 {
-	AI_Output(other,self,"DIA_Lee_AboutGorn_15_00");	//Gorn told you about me? What happend to him?
+	AI_Output(other,self,"DIA_Lee_AboutGorn_15_00");	//Gorn told you about me? What happened to him?
 	AI_Output(self,other,"DIA_Dexter_Wo_09_01");	//I think he's somewhere in the Valley of Mines.
 };
 

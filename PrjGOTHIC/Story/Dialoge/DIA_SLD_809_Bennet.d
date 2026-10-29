@@ -853,7 +853,7 @@ func void DIA_Bennet_WhatHappened_Info()
 	}
 	else
 	{
-		AI_Output(self,other,"DIA_Bennet_WhatHappened_06_01_add");	//Я пошел в нижнюю часть города, чтобы купить кое-что для наших парней.
+		AI_Output(self,other,"DIA_Bennet_WhatHappened_06_01_add");	//I went downtown to buy some supplies for our boys.
 	};
 	AI_Output(self,other,"DIA_Bennet_WhatHappened_06_02");	//Suddenly we heard a loud scream and the sound of running feet.
 	AI_Output(other,self,"DIA_Bennet_WhatHappened_15_03");	//Get to the point.

@@ -23,69 +23,69 @@ func void Use_StatsBook()
 	Doc_SetMargins(nDocID,0,270,20,30,20,1);
 	Doc_PrintLine(nDocID,0,B_GetStoryPointName(CurrentStoryPoint));
 	Doc_PrintLine(nDocID,0,"");
-	Doc_PrintLine(nDocID,0,"Убито:");
-	Doc_PrintLine(nDocID,0,ConcatStrings(IntToString(Stats_Killed_Draconian)," людей-ящеров"));
-	Doc_PrintLine(nDocID,0,ConcatStrings(IntToString(Stats_Killed_Dementor)," ищущих"));
-	Doc_PrintLine(nDocID,0,ConcatStrings(IntToString(Stats_Killed_OrcElite)," элитных орков"));
-	Doc_PrintLine(nDocID,0,ConcatStrings(IntToString(Stats_Killed_OrcCommander)," предводителей орков"));
-	Doc_PrintLine(nDocID,0,ConcatStrings(IntToString(MadKillerCount)," невинных людей"));
+	Doc_PrintLine(nDocID,0,"Killed:");
+	Doc_PrintLine(nDocID,0,ConcatStrings(IntToString(Stats_Killed_Draconian)," Lizard-Men"));
+	Doc_PrintLine(nDocID,0,ConcatStrings(IntToString(Stats_Killed_Dementor)," Seekers"));
+	Doc_PrintLine(nDocID,0,ConcatStrings(IntToString(Stats_Killed_OrcElite)," Orc-Elites"));
+	Doc_PrintLine(nDocID,0,ConcatStrings(IntToString(Stats_Killed_OrcCommander)," Orc-Commanders"));
+	Doc_PrintLine(nDocID,0,ConcatStrings(IntToString(MadKillerCount)," innocent people"));
 	Doc_PrintLine(nDocID,0,"");
-	Doc_PrintLine(nDocID,0,"Использовано:");
-	Doc_PrintLine(nDocID,0,ConcatStrings(IntToString(TotalApplesEaten)," яблок"));
-	Doc_PrintLine(nDocID,0,ConcatStrings(IntToString(TotalMushroomsEaten)," черных грибов"));
-	Doc_PrintLine(nDocID,0,ConcatStrings(IntToString(TotalDexEaten)," гоблинских ягод"));
-	Doc_PrintLine(nDocID,0,ConcatStrings(IntToString(TotalStrEaten)," драконьих корней"));
-	Doc_PrintLine(nDocID,0,ConcatStrings(IntToString(TotalPermEaten)," царских щавелей"));
+	Doc_PrintLine(nDocID,0,"Consumed:");
+	Doc_PrintLine(nDocID,0,ConcatStrings(IntToString(TotalApplesEaten)," Apples"));
+	Doc_PrintLine(nDocID,0,ConcatStrings(IntToString(TotalMushroomsEaten)," Dark Mushrooms"));
+	Doc_PrintLine(nDocID,0,ConcatStrings(IntToString(TotalDexEaten)," Goblin Berries"));
+	Doc_PrintLine(nDocID,0,ConcatStrings(IntToString(TotalStrEaten)," Dragonroots"));
+	Doc_PrintLine(nDocID,0,ConcatStrings(IntToString(TotalPermEaten)," King's Sorrels"));
 	Doc_PrintLine(nDocID,0,ConcatStrings(IntToString(Shell_Opener)," моллюсков"));
 	Doc_PrintLine(nDocID,0,"");
-	Doc_PrintLine(nDocID,0,"Отдано:");
+	Doc_PrintLine(nDocID,0,"Given:");
 	Doc_PrintLine(nDocID,0,ConcatStrings(IntToString(TotalStoneplatesForVatras)," табличек Ватрасу"));
-	Doc_PrintLine(nDocID,0,ConcatStrings(IntToString(OldCoinCounter)," монет Василию"));
+	Doc_PrintLine(nDocID,0,ConcatStrings(IntToString(OldCoinCounter)," coins to Vasili"));
 	Doc_PrintLine(nDocID,0,ConcatStrings(IntToString(TotalSwampHerbsForFortuno)," болотных трав Фортуно"));
 	Doc_PrintLine(nDocID,0,ConcatStrings(IntToString(TotalSilverForHalvor)," серебра Халвору"));
 	if((hero.guild == GIL_SLD) || (hero.guild == GIL_DJG))
 	{
-		Doc_PrintLine(nDocID,0,ConcatStrings(IntToString(BusterTrophyCounter)," рогов Бастеру"));
-		Doc_PrintLine(nDocID,0,ConcatStrings(IntToString(DragonEggCounter)," яиц Беннету"));
+		Doc_PrintLine(nDocID,0,ConcatStrings(IntToString(BusterTrophyCounter)," horns to Buster"));
+		Doc_PrintLine(nDocID,0,ConcatStrings(IntToString(DragonEggCounter)," eggs to Bennet"));
 	}
 	else if(hero.guild == GIL_KDF)
 	{
-		Doc_PrintLine(nDocID,0,ConcatStrings(IntToString(AlmanachCounter)," альманахов Пирокару"));
+		Doc_PrintLine(nDocID,0,ConcatStrings(IntToString(AlmanachCounter)," almanacs to Pyrokar"));
 	}
 	else if(hero.guild == GIL_PAL)
 	{
-		Doc_PrintLine(nDocID,0,ConcatStrings(IntToString(OrkRingCounter)," колец Хагену"));
+		Doc_PrintLine(nDocID,0,ConcatStrings(IntToString(OrkRingCounter)," rings to Hagen"));
 	};
 	Doc_PrintLine(nDocID,0,"");
 	if(Player_IsApprentice == APP_Constantino)
 	{
-		Doc_PrintLine(nDocID,0,"Ремесло (Константино):");
-		Doc_PrintLine(nDocID,0,ConcatStrings(IntToString(Constantino_DunkelpilzCounter)," черных грибов продано"));
-		Doc_PrintLine(nDocID,0,ConcatStrings(IntToString(Constantino_BigMushroomsCounter)," пищи рудокопа продано"));
+		Doc_PrintLine(nDocID,0,"Masters (Constantino):");
+		Doc_PrintLine(nDocID,0,ConcatStrings(IntToString(Constantino_DunkelpilzCounter)," Dark Mushrooms sold"));
+		Doc_PrintLine(nDocID,0,ConcatStrings(IntToString(Constantino_BigMushroomsCounter)," Digger Meats sold"));
 		Doc_PrintLine(nDocID,0,ConcatStrings(IntToString(ApprenticeGoldCounter),PRINT_GoldTaken));
 	}
 	else if(Player_IsApprentice == APP_Bosper)
 	{
-		Doc_PrintLine(nDocID,0,"Ремесло (Боспер):");
-		Doc_PrintLine(nDocID,0,ConcatStrings(IntToString(BosperFurCounter)," шкур продано"));
+		Doc_PrintLine(nDocID,0,"Masters (Bosper):");
+		Doc_PrintLine(nDocID,0,ConcatStrings(IntToString(BosperFurCounter)," skins sold"));
 		Doc_PrintLine(nDocID,0,ConcatStrings(IntToString(ApprenticeGoldCounter),PRINT_GoldTaken));
 	}
 	else if(Player_IsApprentice == APP_Harad)
 	{
-		Doc_PrintLine(nDocID,0,"Ремесло (Гарад):");
-		Doc_PrintLine(nDocID,0,ConcatStrings(IntToString(AnyAnvilUsed)," мечей выковано"));
-		Doc_PrintLine(nDocID,0,ConcatStrings(IntToString(HaradSwordsCounter)," мечей продано"));
+		Doc_PrintLine(nDocID,0,"Masters (Harad):");
+		Doc_PrintLine(nDocID,0,ConcatStrings(IntToString(AnyAnvilUsed)," swords crafted"));
+		Doc_PrintLine(nDocID,0,ConcatStrings(IntToString(HaradSwordsCounter)," swords sold"));
 		Doc_PrintLine(nDocID,0,ConcatStrings(IntToString(ApprenticeGoldCounter),PRINT_GoldTaken));
 	};
 	Doc_SetMargins(nDocID,-1,10,20,275,20,1);
-	Doc_PrintLine(nDocID,1,"Молитвы:");
+	Doc_PrintLine(nDocID,1,"Prayers:");
 	Doc_PrintLine(nDocID,1,ConcatStrings(IntToString(Stats_Blessings_GoldGiven),PRINT_GoldGiven));
 	Doc_PrintLine(nDocID,1,ConcatStrings(IntToString(Stats_Beliar_GoldTaken),PRINT_GoldTaken));
-	Doc_PrintLine(nDocID,1,ConcatStrings(IntToString(Stats_Blessings_Str)," силы получено"));
-	Doc_PrintLine(nDocID,1,ConcatStrings(IntToString(Stats_Blessings_Dex)," ловкости получено"));
-	Doc_PrintLine(nDocID,1,ConcatStrings(IntToString(Stats_Blessings_MaxHp)," макс. здоровья получено"));
+	Doc_PrintLine(nDocID,1,ConcatStrings(IntToString(Stats_Blessings_Str)," strength received"));
+	Doc_PrintLine(nDocID,1,ConcatStrings(IntToString(Stats_Blessings_Dex)," dexterity received"));
+	Doc_PrintLine(nDocID,1,ConcatStrings(IntToString(Stats_Blessings_MaxHp)," max health received"));
 	Doc_PrintLine(nDocID,1,ConcatStrings(IntToString(Stats_Beliar_HpGiven)," макс. здоровья отдано"));
-	Doc_PrintLine(nDocID,1,ConcatStrings(IntToString(Stats_Blessings_MaxMana)," макс. маны получено"));
+	Doc_PrintLine(nDocID,1,ConcatStrings(IntToString(Stats_Blessings_MaxMana)," max mana received"));
 	Doc_PrintLine(nDocID,1,ConcatStrings(IntToString(Stats_Beliar_ManaGiven)," макс. маны отдано"));
 	Doc_PrintLine(nDocID,1,"");
 	Doc_PrintLine(nDocID,1,"Улучшения Когтя:");
@@ -99,34 +99,34 @@ func void Use_StatsBook()
 		Doc_PrintLine(nDocID,1,ConcatStrings(IntToString(BeliarWeapCurrentLvL)," уровень (уничтожен)"));
 	};
 	Doc_PrintLine(nDocID,1,"");
-	Doc_PrintLine(nDocID,1,ConcatStrings(IntToString(TotalThefts)," успешных краж"));
-	Doc_PrintLine(nDocID,1,ConcatStrings(IntToString(TotalTheftXP)," опыта с краж"));
-	Doc_PrintLine(nDocID,1,ConcatStrings(IntToString(TotalTheftGold)," золотых украдено"));
+	Doc_PrintLine(nDocID,1,ConcatStrings(IntToString(TotalThefts)," successful thefts"));
+	Doc_PrintLine(nDocID,1,ConcatStrings(IntToString(TotalTheftXP)," experience gained"));
+	Doc_PrintLine(nDocID,1,ConcatStrings(IntToString(TotalTheftGold)," gold stolen"));
 	if(UnionActivated == TRUE)
 	{
 		Doc_PrintLine(nDocID,1,ConcatStrings(IntToString(TotalLocksPicked)," замков взломано"));
 	};
 	Doc_PrintLine(nDocID,1,ConcatStrings(IntToString(TotalOldCampCrimes + TotalCityCrimes + TotalMonasteryCrimes + TotalFarmCrimes)," штрафов назначено"));
 	Doc_PrintLine(nDocID,1,"");
-	Doc_PrintLine(nDocID,1,ConcatStrings("Сборка: ",B_BuildFullVersionString(FIX_VERSION,FIX_DATE_DAY,FIX_DATE_MONTH,FIX_DATE_YEAR)));
+	Doc_PrintLine(nDocID,1,ConcatStrings("Version: ",B_BuildFullVersionString(FIX_VERSION,FIX_DATE_DAY,FIX_DATE_MONTH,FIX_DATE_YEAR)));
 	if(FIX_VERSION_SAVE == FALSE)
 	{
 		if(Addon_zuerst == TRUE)
 		{
-			Doc_PrintLine(nDocID,1,"Игра начата в оригинале");
+			Doc_PrintLine(nDocID,1,"Game started in clean Vanilla");
 		}
 		else
 		{
-			Doc_PrintLine(nDocID,1,"Игра начата без аддона");
+			Doc_PrintLine(nDocID,1,"Game started without Addonа");
 		};
 	}
 	else
 	{
-		Doc_PrintLine(nDocID,1,ConcatStrings("Сохранение: ",B_BuildFullVersionString(FIX_VERSION_SAVE,FIX_DATE_DAY_SAVE,FIX_DATE_MONTH_SAVE,FIX_DATE_YEAR_SAVE)));
+		Doc_PrintLine(nDocID,1,ConcatStrings("Save: ",B_BuildFullVersionString(FIX_VERSION_SAVE,FIX_DATE_DAY_SAVE,FIX_DATE_MONTH_SAVE,FIX_DATE_YEAR_SAVE)));
 	};
 	if(UnionActivated == FALSE)
 	{
-		Doc_PrintLine(nDocID,1,"Union не активен");
+		Doc_PrintLine(nDocID,1,"Union not active");
 	};
 	if(Wasteland_Seeded == TRUE)
 	{

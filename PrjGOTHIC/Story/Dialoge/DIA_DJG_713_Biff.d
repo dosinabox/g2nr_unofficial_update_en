@@ -351,7 +351,7 @@ func void DIA_Biff_GELDEINTREIBEN_zuTeuer()
 	AI_Output(self,other,"DIA_Biff_GELDEINTREIBEN_zuTeuer_07_01");	//Stop whining at me. We agreed on half.
 	Info_ClearChoices(DIA_Biff_GELDEINTREIBEN);
 	Info_AddChoice(DIA_Biff_GELDEINTREIBEN,"We must part ways now, I'm afraid.",DIA_Biff_GELDEINTREIBEN_zuTeuer_trennen);
-	Info_AddChoice(DIA_Biff_GELDEINTREIBEN,"Хорошо, похоже, у меня нет выбора. Давай разделим пополам.",DIA_Biff_GELDEINTREIBEN_geben2);
+	Info_AddChoice(DIA_Biff_GELDEINTREIBEN,"All right, looks like I have no choice. I'll share half with you.",DIA_Biff_GELDEINTREIBEN_geben2);
 };
 
 func void DIA_Biff_GELDEINTREIBEN_zuTeuer_trennen()

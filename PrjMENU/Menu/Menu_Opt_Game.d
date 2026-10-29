@@ -352,7 +352,7 @@ instance MENUITEM_GAME_BLOOD_CHOICE(C_MENU_ITEM_DEF)
 instance MENUITEM_GAME_INV(C_MENU_ITEM_DEF)
 {
 	backpic = MENU_ITEM_BACK_PIC;
-	text[0] = "Inventrory width";
+	text[0] = "Inventory width";
 	text[1] = NEEDS_RESTART;
 	posx = 1000;
 	posy = MENU_START_Y + (MENU_STEP_Y * 11);

@@ -455,7 +455,7 @@ func void DIA_Keroloth_KAP4_GELDGEFUNDEN_DJG()
 	AI_Output(self,other,"DIA_Keroloth_KAP4_GELDGEFUNDEN_DJG_07_01");	//(angry) I knew it.
 	if(other.guild == GIL_DJG)
 	{
-		AI_Output(self,other,"DIA_Keroloth_KAP4_GELDGEFUNDEN_DJG_07_03");	//Ну, подожди, я покажу этой свинье...
+		AI_Output(self,other,"DIA_Keroloth_KAP4_GELDGEFUNDEN_DJG_07_03");	//Just wait, I'll give those swine what for.
 	}
 	else
 	{
