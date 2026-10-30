@@ -1001,7 +1001,7 @@ func void B_ChooseHaradOreBlade()
 	Info_ClearChoices(DIA_Harad_Erzklingen);
 	Info_AddChoice(DIA_Harad_Erzklingen,Dialog_Back,DIA_Harad_Erzklingen_Back);
 	Info_AddChoice(DIA_Harad_Erzklingen,B_BuildPriceString("Two-Hander",Value_Blessed_2H_1),DIA_Harad_Erzklingen_2H);
-	Info_AddChoice(DIA_Harad_Erzklingen,B_BuildPriceString("Одноручный меч",Value_Blessed_1H_1),DIA_Harad_Erzklingen_1H);
+	Info_AddChoice(DIA_Harad_Erzklingen,B_BuildPriceString("One-Hander",Value_Blessed_1H_1),DIA_Harad_Erzklingen_1H);
 };
 
 instance DIA_Harad_Erzklingen(C_Info)

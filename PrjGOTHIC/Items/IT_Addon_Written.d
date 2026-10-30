@@ -76,7 +76,7 @@ func void Use_Heilrezept_04()
 	{
 		if((PLAYER_TALENT_ALCHEMY[POTION_Health_03] == TRUE) && (PLAYER_TALENT_ALCHEMY[POTION_Health_04] == FALSE))
 		{
-			B_LogEntry_Instant(TOPIC_TalentAlchemy,"Ингредиенты для 'ЧИСТОГО ЗДОРОВЬЯ': 1 луговой горец и 3 лечебные эссенции.");
+			B_LogEntry_Instant(TOPIC_TalentAlchemy,"Ingredients for 'PURE HEALING': 1 meadow knotweed and 3 essences of healing.");
 			PLAYER_TALENT_ALCHEMY[POTION_Health_04] = TRUE;
 		};
 	};
@@ -122,7 +122,7 @@ func void Use_Manarezept_04()
 	{
 		if((PLAYER_TALENT_ALCHEMY[POTION_Mana_03] == TRUE) && (PLAYER_TALENT_ALCHEMY[POTION_Mana_04] == FALSE))
 		{
-			B_LogEntry_Instant(TOPIC_TalentAlchemy,"Ингредиенты для 'ЧИСТОЙ МАНЫ': 1 луговой горец и 3 эссенции маны.");
+			B_LogEntry_Instant(TOPIC_TalentAlchemy,"Ingredients for 'PURE MANA': 1 meadow knotweed and 3 mana essences.");
 			PLAYER_TALENT_ALCHEMY[POTION_Mana_04] = TRUE;
 		};
 	};
@@ -254,7 +254,7 @@ func void Use_MCELIXIER_01()
 		if(Knows_MCELIXIER == FALSE)
 		{
 			Log_CreateTopic(TOPIC_TalentAlchemy,LOG_NOTE);
-			B_LogEntry_Instant(TOPIC_TalentAlchemy,"Ингредиенты для 'ЭЛИКСИРА ИЗМЕНЕНИЯ СОЗНАНИЯ': 2 жала кровавой мухи, 1 экстракт маны, 1 лечебная эссенция и 1 красный жгучий перец.");
+			B_LogEntry_Instant(TOPIC_TalentAlchemy,"Ingredients for 'ELIXIR OF MENTAL ALTERATION': 2 bloodfly stingers, 1 extract of mana, 1 essence of healing and 1 red pepper.");
 			Knows_MCELIXIER = TRUE;
 		};
 	};
@@ -328,16 +328,16 @@ func void Use_Joint_Rezept_01()
 	Doc_PrintLine(nDocID,0,"");
 	Doc_PrintLines(nDocID,0,"(...) The reefers roll really well, but what we had in the Swamp Camp was of a whole different caliber.");
 	Doc_PrintLine(nDocID,0,"");
-	Doc_PrintLines(nDocID,0,"Если я возьму эссенцию двух болотных трав и добавлю луговой горец, получится косяк с эффектом 'Зеленого послушника'.");
+	Doc_PrintLines(nDocID,0,"If I use the essence of two swampweed plants and add a meadow knotweed, then I have a reefer with the effect of the 'Green Novice'.");
 	Doc_PrintLine(nDocID,0,"");
-	Doc_PrintLines(nDocID,0,"'Зеленый послушник' помогает от любой боли и просветляет разум.");
+	Doc_PrintLines(nDocID,0,"'The 'Green Novice' helps against all sorts of pain and clears the head.");
 	Doc_Show(nDocID);
 	if(Npc_IsPlayer(self))
 	{
 		if(Green_Extrem == FALSE)
 		{
 			Log_CreateTopic(TOPIC_TalentAlchemy,LOG_NOTE);
-			B_LogEntry_Instant(TOPIC_TalentAlchemy,"Ингредиенты для 'ЗЕЛЕНОГО ПОСЛУШНИКА': 2 болотные травы и 1 луговой горец.");
+			B_LogEntry_Instant(TOPIC_TalentAlchemy,"Ingredients for 'GREEN NOVICE': 2 swampweed plants and 1 meadow knotweed.");
 			Green_Extrem = TRUE;
 		};
 	};
@@ -377,16 +377,16 @@ func void UseLouRezept()
 	Doc_PrintLines(nDocID,0,"Add the ground teeth of a swampshark.");
 	Doc_PrintLines(nDocID,0,"Put it all in the bottle and boil with a shot of rum.");
 	Doc_PrintLine(nDocID,0,"");
-	Doc_PrintLine(nDocID,0,"Ваше здоровье.");
+	Doc_PrintLine(nDocID,0,"Cheers.");
 	Doc_PrintLine(nDocID,0,"");
 	Doc_PrintLine(nDocID,0,"");
-	Doc_PrintLines(nDocID,0,"Слепой старик, рассказавший мне этот рецепт, предупреждал, что лучше не дышать испарениями этого пойла!");
+	Doc_PrintLines(nDocID,0,"According to the old blind man, it is healthier not to breathe the steam!");
 	Doc_Show(nDocID);
 	if(Npc_IsPlayer(self))
 	{
 		if(Npc_GetTalentSkill(hero,NPC_TALENT_ALCHEMY) && (Knows_LousHammer == FALSE))
 		{
-			B_LogEntry_Instant(TOPIC_TalentAlchemy,"Ингредиенты для 'МОЛОТА ЛУ': 1 вода, 2 репы, 1 болотная трава, 1 зуб болотной акулы и 1 ром.");
+			B_LogEntry_Instant(TOPIC_TalentAlchemy,"Ingredients for 'LOU's HAMMER': 1 water, 2 turnips, 1 swampweed plant, 1 swampshark tooth and 1 rom.");
 			Knows_LousHammer = TRUE;
 		};
 		Opened_LousHammer = TRUE;
@@ -418,10 +418,10 @@ func void UseLouRezept2()
 	Doc_SetPage(nDocID,0,"letters.TGA",0);
 	Doc_SetFont(nDocID,0,FONT_BookHeadline);
 	Doc_SetMargins(nDocID,-1,50,50,50,50,1);
-	Doc_PrintLine(nDocID,0,"Двойной 'Молот Лу'");
+	Doc_PrintLine(nDocID,0,"Lou's 'Double Hammer'");
 	Doc_SetFont(nDocID,0,FONT_Book);
 	Doc_PrintLine(nDocID,0,"");
-	Doc_PrintLines(nDocID,0,"Возьмите старый добрый 'Молот Лу' и перегоните его еще раз.");
+	Doc_PrintLines(nDocID,0,"Take a good old Lou's Hammer and distill it again.");
 	Doc_PrintLine(nDocID,0,"");
 	Doc_PrintLines(nDocID,0,"This mixture should only be made by experienced boozemakers.");
 	Doc_PrintLine(nDocID,0,"");
@@ -431,7 +431,7 @@ func void UseLouRezept2()
 	{
 		if(Npc_GetTalentSkill(hero,NPC_TALENT_ALCHEMY) && (Knows_Schlafhammer == FALSE))
 		{
-			B_LogEntry_Instant(TOPIC_TalentAlchemy,"Ингредиенты для двойного 'МОЛОТА ЛУ': 1 'Молот Лу' и 1 ром.");
+			B_LogEntry_Instant(TOPIC_TalentAlchemy,"Ingredients for 'LOU's DOUBLE HAMMER': 1 'Lou's Hammeer' and 1 rum.");
 			Knows_Schlafhammer = TRUE;
 		};
 		Opened_Schlafhammer = TRUE;
@@ -469,7 +469,7 @@ func void UseRezeptPiratentod()
 	Doc_PrintLine(nDocID,0,"Small pick-me-up for real men");
 	Doc_PrintLine(nDocID,0,"");
 	Doc_PrintLines(nDocID,0,"As usual, you need a water bottle. Fill this with a measure of rum and add a fresh fish.");
-	Doc_PrintLines(nDocID,0,"Как только жидкость станет желтой, выньте рыбу и добавьте пучок свежесорванной снеппер-травы.");
+	Doc_PrintLines(nDocID,0,"As soon as the liquid begins to turn yellow, take out the fish and add a bundle of freshly picked snapperweed for flavor.");
 	Doc_PrintLine(nDocID,0,"");
 	Doc_PrintLines(nDocID,0,"Careful. The stuff has a powerful kick.");
 	Doc_Show(nDocID);
@@ -477,7 +477,7 @@ func void UseRezeptPiratentod()
 	{
 		if(Npc_GetTalentSkill(hero,NPC_TALENT_ALCHEMY) && (Knows_SchnellerHering == FALSE))
 		{
-			B_LogEntry_Instant(TOPIC_TalentAlchemy,"Ингредиенты для 'БЫСТРОЙ СЕЛЕДКИ': 1 вода, 1 ром, 1 рыба и 1 снеппер-трава.");
+			B_LogEntry_Instant(TOPIC_TalentAlchemy,"Ingredients for 'HASTY HERRING': 1 water, 1 rum, 1 fish and 1 snapperweed.");
 			Knows_SchnellerHering = TRUE;
 		};
 		Opened_SchnellerHering = TRUE;
@@ -511,19 +511,19 @@ func void UseMushroomManaRecipe()
 	Doc_SetMargins(nDocID,-1,50,50,50,50,1);
 	Doc_PrintLine(nDocID,0,"");
 	Doc_PrintLine(nDocID,0,"");
-	Doc_PrintLines(nDocID,0,"Создание грибного экстракта:");
+	Doc_PrintLines(nDocID,0,"Creating extract from mushrooms.");
 	Doc_PrintLine(nDocID,0,"");
-	Doc_PrintLines(nDocID,0,"Черные грибы полезны сами по себе, но нехитрая обработка позволит усилить их свойства и создать более эффективный жидкий концентрат.");
-	Doc_PrintLines(nDocID,0,"Необходимо 50 черных грибов и одна луговая ягода.");
-	Doc_PrintLines(nDocID,0,"Грибы очищаются от грязи и варятся около часа. Полученный отвар охлаждается и в него добавляется высушенная и измельченная луговая ягода.");
+	Doc_PrintLines(nDocID,0,"Dark mushrooms on their own are quite useful, but a much greater effect is achieved when processed and turned into a more effective liquid concentrate.");
+	Doc_PrintLines(nDocID,0,"For that you will need 50 dark mushrooms and one meadow berry.");
+	Doc_PrintLines(nDocID,0,"Mushrooms must be cleaned of the dirt and be boiled for about an hour. Once ready, the broth must be cooled and have dried, chopped meadow berries added to it.");
 	Doc_PrintLine(nDocID,0,"");
-	Doc_PrintLines(nDocID,0,"Если после добавления ягоды в емкости не выпал осадок, то все сделано правильно.");
+	Doc_PrintLines(nDocID,0,"After you added the berries, and no sediment has settled in your liquid container, then everything has been done correctly.");
 	Doc_Show(nDocID);
 	if(Npc_IsPlayer(self))
 	{
 		if(Npc_GetTalentSkill(hero,NPC_TALENT_ALCHEMY) && (Knows_MushroomMana == FALSE))
 		{
-			B_LogEntry_Instant(TOPIC_TalentAlchemy,"Ингредиенты для 'ГРИБНОГО ЭКСТРАКТА': 50 черных грибов и 1 луговая ягода.");
+			B_LogEntry_Instant(TOPIC_TalentAlchemy,"Ingredients for 'MUSHROOM EXTRACT': 50 dark mushrooms and 1 meadow berry.");
 			Knows_MushroomMana = TRUE;
 		};
 		Opened_MushroomMana = TRUE;
@@ -604,9 +604,9 @@ func void UseAxtAnleitung()
 	Doc_SetFont(nDocID,0,FONT_Book);
 	Doc_PrintLine(nDocID,0,"");
 	Doc_PrintLines(nDocID,0,"Anyone who knows the basics of forging can make a special axe.");
-	Doc_PrintLines(nDocID,0,"Необходимы два куска раскаленной сырой стали, один кусок руды и три зуба волка, снеппера или подобного им зверя.");
+	Doc_PrintLines(nDocID,0,"You need two pieces of hot raw iron, one lump of ore and three teeth from wolves, snappers or similar beasts.");
 	Doc_PrintLine(nDocID,0,"");
-	Doc_PrintLines(nDocID,0,"Перекуйте на наковальне руду и зубы вместе со сталью.");
+	Doc_PrintLines(nDocID,0,"Hammer the ore and teeth together with the iron on an anvil.");
 	Doc_PrintLine(nDocID,0,"");
 	Doc_PrintLine(nDocID,0,"");
 	Doc_PrintLines(nDocID,0,"An axe like this is very easy to use and does significant damage.");
@@ -615,7 +615,7 @@ func void UseAxtAnleitung()
 	{
 		if((Npc_GetTalentSkill(self,NPC_TALENT_SMITH) > 0) && (Knows_Banditenaxt == FALSE))
 		{
-			B_LogEntry_Instant(TOPIC_TalentSmith,"Для бандитского топора мне нужен 1 кусок руды, 3 зуба и 1 дополнительная стальная заготовка.");
+			B_LogEntry_Instant(TOPIC_TalentSmith,"To forge a 'Bandit AXE' I need 1 lump of ore, 3 teeth and 1 additional steel billet.");
 			Knows_Banditenaxt = TRUE;
 		};
 		Opened_Banditenaxt = TRUE;

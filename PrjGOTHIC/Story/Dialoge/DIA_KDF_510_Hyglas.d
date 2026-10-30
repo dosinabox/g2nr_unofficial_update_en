@@ -90,7 +90,7 @@ func void DIA_Hyglas_JOB_Info()
 		AI_Output(other,self,"DIA_Hyglas_JOB_15_03");	//Very enlightening. Can you teach me that?
 		AI_Output(self,other,"DIA_Hyglas_JOB_14_04");	//It is Innos who grants the magic. Only to his servants, the Magicians of Fire, is it given to learn how to wield this power.
 		Log_CreateTopic(TOPIC_KlosterTeacher,LOG_NOTE);
-		B_LogEntry(TOPIC_KlosterTeacher,"Мастер Хиглас может посвятить меня в тайны огня. Но для этого я должен быть магом Огня.");
+		B_LogEntry(TOPIC_KlosterTeacher,"Master Hyglas can teach me the mysteries of the fire. But I must become a mage first.");
 	}
 	else if(other.guild == GIL_KDF)
 	{

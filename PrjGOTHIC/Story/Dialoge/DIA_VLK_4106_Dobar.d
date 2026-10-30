@@ -120,7 +120,7 @@ instance DIA_Dobar_Teach(C_Info)
 	nr = 5;
 	condition = DIA_Dobar_Teach_Condition;
 	information = DIA_Dobar_Teach_Info;
-	description = B_BuildLearnString("Покажи мне, как выковать хороший меч",B_GetLearnCostTalent(other,NPC_TALENT_SMITH,WEAPON_1H_Special_01));
+	description = B_BuildLearnString("Show me how I can forge a good sword",B_GetLearnCostTalent(other,NPC_TALENT_SMITH,WEAPON_1H_Special_01));
 	permanent = TRUE;
 };
 

@@ -172,7 +172,7 @@ func void DIA_Opolos_beibringen_Info()
 		MIS_Opolos_Rezept = LOG_RUNNING;
 		Log_CreateTopic(TOPIC_OpolosRezept,LOG_MISSION);
 		Log_SetTopicStatus(TOPIC_OpolosRezept,LOG_RUNNING);
-		B_LogEntry(TOPIC_OpolosRezept,"Ополос хочет взглянуть на рецепт приготовления магических зелий. Возможно, мне удастся позаимствовать его, работая на Неораса.");
+		B_LogEntry(TOPIC_OpolosRezept,"Opolos wants to take a quick look at a recipe for brewing mana potions. Working for Neoras, I might be able to borrow it.");
 	};
 };
 
@@ -203,13 +203,13 @@ func void DIA_Opolos_rezept_Info()
 	{
 		AI_Output(other,self,"DIA_Opolos_rezept_15_00");	//I've got the recipe you wanted.
 		AI_Output(self,other,"DIA_Opolos_rezept_12_01");	//Good, then let me read it.
-		AI_PrintScreen("Рецепт магических зелий отдано",-1,YPOS_ItemGiven,FONT_ScreenSmall,2);
+		AI_PrintScreen("Given: Recipe for Magical Potions",-1,YPOS_ItemGiven,FONT_ScreenSmall,2);
 		B_ReadFakeItem(self,other,FakeScroll,1);
 		AI_Output(self,other,"DIA_Opolos_rezept_12_02");	//Aha... hm... yes... I see... well, well...
 		CreateInvItem(self,FakeScroll);
 		B_ReadFakeItem(self,other,FakeScroll,1);
 		AI_Output(self,other,"DIA_Opolos_rezept_12_03");	//Good, thanks a lot. If you want, you can train with me.
-		AI_PrintScreen("Рецепт магических зелий получено",-1,YPOS_ItemTaken,FONT_ScreenSmall,2);
+		AI_PrintScreen("Received: Recipe for Magical Potions",-1,YPOS_ItemTaken,FONT_ScreenSmall,2);
 		MIS_Opolos_Rezept = LOG_SUCCESS;
 		B_GivePlayerXP(XP_Ambient);
 		B_Opolos_TeachSTR();

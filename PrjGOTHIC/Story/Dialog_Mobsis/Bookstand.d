@@ -15,7 +15,7 @@ func void Use_Bookstand_01_S1()
 		Doc_SetMargins(nDocID,-1,30,20,275,20,1);
 		Doc_PrintLine(nDocID,1,"");
 		Doc_PrintLine(nDocID,1,"");
-		Doc_PrintLines(nDocID,1,"Это Испытание должно позволять дать оценку мудрости, силе и ловкости послушника. Следовательно, он должен пройти три испытания, каждое из которых дается ему одним из магов Высшего Совета, прежде чем ему будет позволено принять Клятву Огня и присоединиться к Соглашению Огня.");
+		Doc_PrintLines(nDocID,1,"The Test should challenge the wisdom, strength and dexterity of the novice. Therefore he must pass three trials, each of which is set before him by a magician of the High Council, before taking the Oath of the Fire to join the pact with the fire.");
 		Doc_PrintLine(nDocID,1,"");
 		Doc_PrintLine(nDocID,1,"");
 		Doc_PrintLines(nDocID,1,"Such is the will of Innos and so it shall be done.");
@@ -47,13 +47,13 @@ func void Use_FINALDRAGONEQUIPMENT_S1()
 		Doc_SetPage(nDocID,1,"Book_Mage_R.tga",0);
 		Doc_SetFont(nDocID,-1,FONT_Book);
 		Doc_SetMargins(nDocID,0,275,20,30,20,1);
-		Doc_PrintLines(nDocID,0,"... Я надеюсь, что этот купол защитит руду от коварства Белиара. Король настолько наивен, что верит, что мы строим этот купол для предотвращения побегов. Что ж, пока эта уловка позволяет нам следовать нашей высшей цели, пусть так и будет. Мне остается только надеяться, что у нас остается достаточно времени, чтобы подготовиться к битве. Как только купол вокруг Долины Рудников будет воздвигнут, я соберу все имеющиеся в моем распоряжении силы, чтобы принять участие в грядущей битве.");
+		Doc_PrintLines(nDocID,0,"... I hope the dome may protect the ore from the menace of Beliar. The King is naive enough to believe that we built the dome as protection against breakouts. Well, as long as such ruses enable us to fulfill our higher goals, let it be so. I can only hope we have enough time left to prepare for the fight. As soon as the dome around the Valley of Mines has been erected, I will use all the power at my disposal to intervene in the impeding fight.");
 		if(self.guild == GIL_KDF)
 		{
 			Doc_SetMargins(nDocID,-1,30,20,275,20,1);
-			Doc_PrintLines(nDocID,1,"... Я следовал инструкциям и просто окропил святой водой чистый рунный камень, лежащий на рунном столе. Рунный камень был уничтожен. Я подозреваю, что это заклинание подвластно только Избранному.");
-			Doc_PrintLines(nDocID,1,"Я оставил священную ауру Инноса под защитой монастыря. Настоятель позаботится о ней до тех пор, пока не объявится Избранный.");
-			Doc_PrintLines(nDocID,1,"Слезы Инноса, вероятно, будут играть важную роль в грядущей битве. Но слишком опасно оставлять их у всех на виду. Я лучше спрячу их здесь.");
+			Doc_PrintLines(nDocID,1,"... I followed the instructions and simply poured Innos' holy water over a blank runestone on a rune table. The runestone was destroyed. I suspect this spell really is accessible only to the One.");
+			Doc_PrintLines(nDocID,1,"I have left the holy aura of Innos in the protection of the monastery. The abbot will take care of it until the One reveals himself.");
+			Doc_PrintLines(nDocID,1,"The Tears of Innos may have a vital part to play in the fight ahead. But it's too dangerous to keep them where all can see. I'd better leave them here in the library.");
 			Doc_Show(nDocID);
 			PlayerGetsAmulettOfDeath = TRUE;
 			if(FinalDragonEquipment_Once == FALSE)
@@ -61,7 +61,7 @@ func void Use_FINALDRAGONEQUIPMENT_S1()
 				PLAYER_TALENT_RUNES[SPL_MasterOfDisaster] = TRUE;
 				PrintScreen(PRINT_LearnRunes,-1,-1,FONT_Screen,4);
 				Log_CreateTopic(TOPIC_TalentRunes,LOG_NOTE);
-				B_LogEntry_Instant(TOPIC_TalentRunes,"Ингредиенты для руны 'Святой удар': 1 святая вода. Свиток не нужен.");
+				B_LogEntry_Instant(TOPIC_TalentRunes,"Ingredients for the rune 'Holy Missile': 1 holy water. No scroll.");
 			};
 		}
 		else if(self.guild == GIL_PAL)

@@ -237,12 +237,12 @@ func void StoryHelper_Unlimfix()
 	if(Dont_Fix_Unlim == TRUE)
 	{
 		Dont_Fix_Unlim = FALSE;
-		PrintScreen("Сталь и мензурки ограничены",-1,-1,FONT_Screen,2);
+		PrintScreen("Limited steel and flasks from traders",-1,-1,FONT_Screen,2);
 	}
 	else
 	{
 		Dont_Fix_Unlim = TRUE;
-		PrintScreen("Сталь и мензурки бесконечны",-1,-1,FONT_Screen,2);
+		PrintScreen("Unlimited steel and flasks from traders",-1,-1,FONT_Screen,2);
 	};
 	B_Build_Settings_Diag();
 };
@@ -714,28 +714,28 @@ func void StoryHelper_IceDragonSpell()
 func void StoryHelper_IceDragonSpell_InstantFireball()
 {
 	IceDragonSpell = SPL_InstantFireball;
-	PrintScreen(ConcatStrings("Магия ледяного дракона: ",NAME_SPL_InstantFireball),-1,-1,FONT_Screen,3);
+	PrintScreen(ConcatStrings("Ice dragon magic: ",NAME_SPL_InstantFireball),-1,-1,FONT_Screen,3);
 	StoryHelper_IceDragonSpell();
 };
 
 func void StoryHelper_IceDragonSpell_IceLance()
 {
 	IceDragonSpell = SPL_IceLance;
-	PrintScreen(ConcatStrings("Магия ледяного дракона: ",NAME_SPL_IceLance),-1,-1,FONT_Screen,3);
+	PrintScreen(ConcatStrings("Ice dragon magic: ",NAME_SPL_IceLance),-1,-1,FONT_Screen,3);
 	StoryHelper_IceDragonSpell();
 };
 
 func void StoryHelper_IceDragonSpell_ChargeZap()
 {
 	IceDragonSpell = SPL_ChargeZap;
-	PrintScreen(ConcatStrings("Магия ледяного дракона: ",NAME_SPL_ChargeZap),-1,-1,FONT_Screen,3);
+	PrintScreen(ConcatStrings("Ice dragon magic: ",NAME_SPL_ChargeZap),-1,-1,FONT_Screen,3);
 	StoryHelper_IceDragonSpell();
 };
 
 func void StoryHelper_IceDragonSpell_Icebolt()
 {
 	IceDragonSpell = SPL_Icebolt;
-	PrintScreen(ConcatStrings("Магия ледяного дракона: ",NAME_SPL_Icebolt),-1,-1,FONT_Screen,3);
+	PrintScreen(ConcatStrings("Ice dragon magic: ",NAME_SPL_Icebolt),-1,-1,FONT_Screen,3);
 	StoryHelper_IceDragonSpell();
 };
 

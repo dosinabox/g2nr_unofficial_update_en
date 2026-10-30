@@ -270,7 +270,7 @@ func void Use_DementorObsessionBook()
 		{
 			if(Vino_isAlive_Kap3 == TRUE)
 			{
-				Doc_PrintLine(nDocID,1,"           Wine");
+				Doc_PrintLine(nDocID,1,"           VINO");
 			};
 			if(Fernando_isAlive_Kap3 == TRUE)
 			{
@@ -279,7 +279,7 @@ func void Use_DementorObsessionBook()
 			if(Malak_isAlive_Kap3 == TRUE)
 			{
 				Doc_PrintLine(nDocID,1,"");
-				Doc_PrintLine(nDocID,1,"        Malak");
+				Doc_PrintLine(nDocID,1,"        MALAK");
 			};
 			if(Bromor_isAlive_Kap3 == TRUE)
 			{
@@ -291,13 +291,13 @@ func void Use_DementorObsessionBook()
 		{
 			if(Engrom_isAlive_Kap4 == TRUE)
 			{
-				Doc_PrintLine(nDocID,1,"    Engrom");
+				Doc_PrintLine(nDocID,1,"    ENGROM");
 				Doc_PrintLine(nDocID,1,"");
 			};
 			if(Randolph_isAlive_preKap4 == TRUE)
 			{
 				Doc_PrintLine(nDocID,1,"");
-				Doc_PrintLine(nDocID,1,"        ÐÝÍÄÎËÜÔ");
+				Doc_PrintLine(nDocID,1,"        RANDOLPH");
 			};
 			Doc_PrintLine(nDocID,1,"");
 		};
@@ -314,14 +314,14 @@ func void Use_DementorObsessionBook()
 			if(Brutus_isAlive_preKap5 == TRUE)
 			{
 				Doc_PrintLine(nDocID,1,"");
-				Doc_PrintLine(nDocID,1,"            Brutus");
+				Doc_PrintLine(nDocID,1,"            BRUTUS");
 			};
 			Doc_PrintLine(nDocID,1,"");
 		};
 		if((Kapitel == 6) && (Mario_IsOnBoard == LOG_SUCCESS) && (OrkSturmDI == TRUE))
 		{
 			Doc_PrintLine(nDocID,1,"");
-			Doc_PrintLine(nDocID,1,"Mario");
+			Doc_PrintLine(nDocID,1,"MARIO");
 		};
 		Doc_Show(nDocID);
 	};
@@ -385,7 +385,7 @@ func void Use_PyrokarsObsessionList()
 		if(Randolph_isAlive_preKap4 == TRUE)
 		{
 			Doc_PrintLine(nDocID,0,"");
-			Doc_PrintLine(nDocID,0,"ÐÝÍÄÎËÜÔ");
+			Doc_PrintLine(nDocID,0,"RANDOLPH");
 		};
 	};
 	if(Kapitel >= 5)
@@ -404,7 +404,7 @@ func void Use_PyrokarsObsessionList()
 	if((Kapitel == 6) && (Mario_IsOnBoard == LOG_SUCCESS) && (OrkSturmDI == TRUE))
 	{
 		Doc_PrintLine(nDocID,0,"");
-		Doc_PrintLine(nDocID,0,"Mario");
+		Doc_PrintLine(nDocID,0,"MARIO");
 	};
 	Doc_Show(nDocID);
 };

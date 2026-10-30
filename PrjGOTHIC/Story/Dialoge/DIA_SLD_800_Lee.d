@@ -1728,7 +1728,7 @@ func void DIA_Lee_GetShip_Info()
 	{
 		AI_Output(self,other,"DIA_Lee_GetShip_04_04");	//After all, we have the judge in our power. You should go to him and squeeze a letter of authorization for the ship out of him.
 		MIS_RichtersPermissionForShip = LOG_RUNNING;
-		B_LogEntry(TOPIC_Ship,"Ли полагает, что лучший способ попасть на корабль паладинов - получить письмо о соответствующих полномочиях от судьи. Но вряд ли он даст такое письмо по своей доброй воле.");
+		B_LogEntry(TOPIC_Ship,"Lee reckons the best way to get aboard the paladins' ship is to obtain a letter of authorization from the judge. But he's not likely to give me one of his own free will.");
 	}
 	else if((other.guild == GIL_SLD) || (other.guild == GIL_DJG))
 	{
@@ -1768,7 +1768,7 @@ func void DIA_Lee_GetShip_crew()
 	}
 	else
 	{
-		B_LogEntry(TOPIC_Crew,"Что касается моей команды, здесь Ли мало чем может помочь мне. Но все же он дал совет - набирать только людей, которым я могу доверять.");
+		B_LogEntry(TOPIC_Crew,"As for my crew, there wasn't much Lee could do for me there. But he did say I should only take people I can trust.");
 	};
 };
 
@@ -1875,7 +1875,7 @@ func void DIA_Lee_KnowWhereEnemy_Info()
 	AI_Output(self,other,"DIA_Lee_KnowWhereEnemy_04_02");	//Besides, I can teach you one and two-handed combat. I could be very useful to you.
 	if(SCToldLeeHeKnowWhereEnemy == FALSE)
 	{
-		B_LogEntry(TOPIC_Crew,"Ли не терпится увидеть материк вновь. Он предложил мне свою поддержку. Мне будет сложно найти такого учителя боевых искусств где-либо еще.");
+		B_LogEntry(TOPIC_Crew,"Lee's eager to see the mainland again. He's offered to support me. I'd be hard put to find as good a combat trainer as he is anywhere else.");
 		SCToldLeeHeKnowWhereEnemy = TRUE;
 	};
 	if(Crewmember_Count >= Max_Crew)

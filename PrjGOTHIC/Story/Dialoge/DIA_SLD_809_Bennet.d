@@ -1393,7 +1393,7 @@ func void DIA_Bennet_DRACHENEIER_Info()
 		AI_Output(other,self,"DIA_Bennet_DRACHENEIER_15_02");	//I took them from some lizard people.
 		AI_Output(self,other,"DIA_Bennet_DRACHENEIER_06_03");	//Let me see.
 		Npc_RemoveInvItems(other,ItAt_DragonEgg_MIS,1);
-		AI_PrintScreen("ƒраконье €йцо отдано",-1,YPOS_ItemGiven,FONT_ScreenSmall,2);
+		AI_PrintScreen("Given: Dragon Egg",-1,YPOS_ItemGiven,FONT_ScreenSmall,2);
 		AI_Output(self,other,"DIA_Bennet_DRACHENEIER_06_04");	//Mmh. Very sturdy material. Ideal for finishing armor. If one can manage to get them open, that is.
 		AI_Output(other,self,"DIA_Bennet_DRACHENEIER_15_05");	//What about it, then? Do you want it?
 		AI_Output(self,other,"DIA_Bennet_DRACHENEIER_06_06");	//Sure! Give it here.
@@ -1409,7 +1409,7 @@ func void DIA_Bennet_DRACHENEIER_Info()
 	else
 	{
 		Npc_RemoveInvItems(other,ItAt_DragonEgg_MIS,1);
-		AI_PrintScreen("ƒраконье €йцо отдано",-1,YPOS_ItemGiven,FONT_ScreenSmall,2);
+		AI_PrintScreen("Given: Dragon Egg",-1,YPOS_ItemGiven,FONT_ScreenSmall,2);
 		AI_Output(self,other,"DIA_Bennet_DRACHENEIER_06_07");	//How many more times are you going to shove that blasted thing at me? Do you want me to buy it or not?
 	};
 	AI_Output(self,other,"DIA_Bennet_DRACHENEIER_06_08");	//I'll pay you, mmh, let's say 300 gold coins for each egg you can bring me.
@@ -1466,7 +1466,7 @@ func void DIA_Bennet_DRACHENEIER_nein()
 	AI_Output(other,self,"DIA_Bennet_DRACHENEIER_nein_15_00");	//Save your gold, then. I think I'll keep it.
 	AI_Output(self,other,"DIA_Bennet_DRACHENEIER_nein_06_01");	//Let me know when you change your mind.
 	CreateInvItems(other,ItAt_DragonEgg_MIS,1);
-	AI_PrintScreen("ƒраконье €йцо получено",-1,YPOS_ItemTaken,FONT_ScreenSmall,2);
+	AI_PrintScreen("Received: Dragon Egg",-1,YPOS_ItemTaken,FONT_ScreenSmall,2);
 	BennetsDragonEggOffer = 0;
 	Info_ClearChoices(DIA_Bennet_DRACHENEIER);
 };

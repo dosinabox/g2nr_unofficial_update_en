@@ -205,21 +205,21 @@ func void DIA_Addon_Bill_FoundFriends_Info()
 	MIS_Addon_Bill_SearchAngusMurder = LOG_RUNNING;
 	Log_CreateTopic(TOPIC_Addon_KillJuan,LOG_MISSION);
 	Log_SetTopicStatus(TOPIC_Addon_KillJuan,LOG_RUNNING);
-	B_LogEntry(TOPIC_Addon_KillJuan,"Juan is finished. Bill was very pleased.");
+	B_LogEntry(TOPIC_Addon_KillJuan,"Bill was completely done in when I told him about the death of Angus and Hank. He wants the names of the murderers.");
 	if(Npc_KnowsInfo(other,DIA_Addon_Fisk_Lieferung))
 	{
 		if(SC_Knows_JuanMurderedAngus == TRUE)
 		{
-			Log_AddEntry(TOPIC_Addon_KillJuan,"Фиск говорил, что парень по имени Хуан украл его посылку, сорвав сделку пиратов и бандитов. Он прячется где-то на болоте.");
+			Log_AddEntry(TOPIC_Addon_KillJuan,"A fellow named Juan stole the delivery (a package of lock picks) from Fisk, breaking the deal between bandits and pirates. He is hiding somewhere in the swamp.");
 		}
 		else
 		{
-			Log_AddEntry(TOPIC_Addon_KillJuan,"Фиск говорил, что парень по имени Хуан украл его посылку, сорвав сделку пиратов и бандитов. Он прячется где-то на болоте. Возможно, он причастен к убийству Ангуса и Хэнка.");
+			Log_AddEntry(TOPIC_Addon_KillJuan,"A fellow named Juan stole the delivery (a package of lock picks) from Fisk, breaking the deal between bandits and pirates. He is hiding somewhere in the swamp. He may be responsible for the death of Angus and Hank.");
 		};
 	};
 	if(SC_Knows_JuanMurderedAngus == TRUE)
 	{
-		Log_AddEntry(TOPIC_Addon_KillJuan,"Бандит Том торговал с Ангусом и Хэнком, когда на них напал Хуан.");
+		Log_AddEntry(TOPIC_Addon_KillJuan,"Tom the bandit was dealing with Angus and Hank, right before Juan attacked them.");
 	};
 };
 

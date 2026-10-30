@@ -379,8 +379,8 @@ func void DIA_Neoras_BrewForMe_Speed()
 		AI_Output(other,self,"DIA_Neoras_BrewForMe_Speed_15_02");	//Yes, here.
 		Npc_RemoveInvItems(other,ItPl_Speed_Herb_01,1);
 		Npc_RemoveInvItems(other,ItPl_Temp_Herb,1);
-		AI_PrintScreen("Снеппер-трава отдано",-1,31,FONT_ScreenSmall,2);
-		AI_PrintScreen("Луговой горец отдано",-1,28,FONT_ScreenSmall,2);
+		AI_PrintScreen("Given: Snapperweed",-1,31,FONT_ScreenSmall,2);
+		AI_PrintScreen("Given: Meadow Knotweed",-1,28,FONT_ScreenSmall,2);
 		B_GiveInvItems(other,self,ItMi_Gold,10);
 		AI_Output(self,other,"DIA_Neoras_BrewForMe_Speed_01_03");	//Good, thanks. I shall give you a potion now, then you won't have to wait so long.
 		B_GiveInvItems(self,other,ItPo_Speed,1);
@@ -412,8 +412,8 @@ func void DIA_Neoras_BrewForMe_Mana()
 		AI_Output(other,self,"DIA_Neoras_BrewForMe_Mana_15_02");	//Yes, here.
 		Npc_RemoveInvItems(other,ItPl_Mana_Herb_02,2);
 		Npc_RemoveInvItems(other,ItPl_Temp_Herb,1);
-		AI_PrintScreen("2 предметов отдано (Огненная трава)",-1,31,FONT_ScreenSmall,2);
-		AI_PrintScreen("Луговой горец отдано",-1,28,FONT_ScreenSmall,2);
+		AI_PrintScreen("Given: 2 fire weeds",-1,31,FONT_ScreenSmall,2);
+		AI_PrintScreen("Given: Meadow Knotweed",-1,28,FONT_ScreenSmall,2);
 		B_GiveInvItems(other,self,ItMi_Gold,10);
 		AI_Output(self,other,"DIA_Neoras_BrewForMe_Mana_01_03");	//Good. I shall give you a potion now, then you won't have to wait so long.
 		B_GiveInvItems(self,other,ItPo_Mana_02,1);
@@ -446,8 +446,8 @@ func void DIA_Neoras_BrewForMe_Health()
 		AI_Output(other,self,"DIA_Neoras_BrewForMe_Health_15_02");	//Yes, here.
 		Npc_RemoveInvItems(other,ItPl_Health_Herb_02,2);
 		Npc_RemoveInvItems(other,ItPl_Temp_Herb,1);
-		AI_PrintScreen("2 предметов отдано (Лечебное растение)",-1,31,FONT_ScreenSmall,2);
-		AI_PrintScreen("Луговой горец отдано",-1,28,FONT_ScreenSmall,2);
+		AI_PrintScreen("Given: 2 healing herbs",-1,31,FONT_ScreenSmall,2);
+		AI_PrintScreen("Given: Meadow Knotweed",-1,28,FONT_ScreenSmall,2);
 		B_GiveInvItems(other,self,ItMi_Gold,10);
 		AI_Output(self,other,"DIA_Neoras_BrewForMe_Health_01_03");	//Good. I shall give you a potion now, then you won't have to wait so long.
 		B_GiveInvItems(self,other,ItPo_Health_02,1);

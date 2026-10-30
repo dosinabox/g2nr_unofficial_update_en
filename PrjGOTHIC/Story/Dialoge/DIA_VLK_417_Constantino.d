@@ -413,7 +413,7 @@ func void DIA_Constantino_HerbsRunning_Success()
 {
 	AI_Output(other,self,"DIA_Constantino_HerbsRunning_Success_15_00");	//I've got all the plants I was supposed to bring you!
 	AI_Output(self,other,"DIA_Constantino_HerbsRunning_Success_10_01");	//What? You're pulling my leg, right?
-	AI_PrintScreen("11 растений отдано",-1,YPOS_ItemGiven,FONT_ScreenSmall,2);
+	AI_PrintScreen("11 plants given",-1,YPOS_ItemGiven,FONT_ScreenSmall,2);
 	Npc_RemoveInvItems(other,ItPl_Mana_Herb_01,1);
 	Npc_RemoveInvItems(other,ItPl_Mana_Herb_02,1);
 	Npc_RemoveInvItems(other,ItPl_Mana_Herb_03,1);

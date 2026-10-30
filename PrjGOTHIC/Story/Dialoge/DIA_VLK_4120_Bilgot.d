@@ -160,7 +160,7 @@ func void DIA_Bilgot_KNOWSLEADSNAPPER_Info()
 	AI_Output(self,other,"DIA_Bilgot_KNOWSLEADSNAPPER_05_09");	//Remember, you gave me your word!
 	Wld_InsertNpc(NewMine_LeadSnapper,"OW_ORC_LOOKOUT_2_01");
 	NewMine_LeadSnapper_Spawned = TRUE;
-	B_LogEntries(TOPIC_FajethKillSnapper,"Билгот рассказал мне о вожаке стаи снепперов. Он должен быть у старой сторожевой башни.");
+	B_LogEntries(TOPIC_FajethKillSnapper,"Bilgot told me about the leader of a snapper pack. It's supposed to be at the steps to the old watchtower.");
 	Log_CreateTopic(TOPIC_BilgotEscort,LOG_MISSION);
 	Log_SetTopicStatus(TOPIC_BilgotEscort,LOG_RUNNING);
 	B_LogNextEntry(TOPIC_BilgotEscort,"Bilgot wants me to get him out of the valley.");
