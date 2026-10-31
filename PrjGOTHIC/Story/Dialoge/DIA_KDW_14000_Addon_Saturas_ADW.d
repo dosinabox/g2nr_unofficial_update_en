@@ -414,7 +414,7 @@ func void DIA_Addon_Saturas_Tokens_Info()
 			AI_Output(self,other,"DIA_Addon_Saturas_Tokens_14_07");	//The tablets bear the sign of Quahodron, a great warrior.
 			AI_Output(self,other,"DIA_Addon_Saturas_Tokens_14_08");	//He is the commander whose son Rhademes caused the downfall of the entire city.
 			AI_Output(self,other,"DIA_Addon_Saturas_Tokens_14_09");	//(contemptuously) Tsk. I bet the bandits don't even know what it is they are trading there.
-			Log_AddEntry(TOPIC_Addon_Relicts,"Красная каменная табличка. Бандиты используют такие таблички в качестве денег. На ней нанесено имя великого воина Куарходрона.");
+			Log_AddEntry(TOPIC_Addon_Relicts,"A red stone tablet that the bandits use as currency. It bears the name of the great warrior Quarhodron.");
 		};
 		if(Npc_HasItems(other,ItMi_Addon_Stone_02) && (Saturas_SCFound_ItMi_Addon_Stone_02 == FALSE))
 		{
@@ -426,7 +426,7 @@ func void DIA_Addon_Saturas_Tokens_Info()
 			BroughtToken += 1;
 			AI_Output(self,other,"DIA_Addon_Saturas_Tokens_14_11");	//Ah! A tablet of the guardians of the dead. It was they who summoned the spirits of their dead.
 			AI_Output(self,other,"DIA_Addon_Saturas_Tokens_14_12");	//The builders' connection to their ancestors was very strong.
-			Log_AddEntry(TOPIC_Addon_Relicts,"Фиолетовая каменная табличка из дворца стражей мертвых на юге.");
+			Log_AddEntry(TOPIC_Addon_Relicts,"Purple stone tablet from the house of guardians of the dead.");
 		};
 		if(Npc_HasItems(other,ItMi_Addon_Stone_03) && (Saturas_SCFound_ItMi_Addon_Stone_03 == FALSE))
 		{
@@ -438,7 +438,7 @@ func void DIA_Addon_Saturas_Tokens_Info()
 			BroughtToken += 1;
 			AI_Output(self,other,"DIA_Addon_Saturas_Tokens_14_14");	//Judging from the tablet, it has something to do with the housing for the priests of the city.
 			AI_Output(self,other,"DIA_Addon_Saturas_Tokens_14_15");	//The name of the highest priest was KHARDIMON. We don't know much about him.
-			Log_AddEntry(TOPIC_Addon_Relicts,"Синяя каменная табличка из дворца жрецов на юго-западе.");
+			Log_AddEntry(TOPIC_Addon_Relicts,"Blue stone tablet from the house of the priests.");
 		};
 		if(Npc_HasItems(other,ItMi_Addon_Stone_04) && (Saturas_SCFound_ItMi_Addon_Stone_04 == FALSE))
 		{
@@ -450,7 +450,7 @@ func void DIA_Addon_Saturas_Tokens_Info()
 			BroughtToken += 1;
 			AI_Output(self,other,"DIA_Addon_Saturas_Tokens_14_16");	//That would have been the house of the healers.
 			AI_Output(self,other,"DIA_Addon_Saturas_Tokens_14_17");	//We don't know much about them. They seem to have been the first to disappear.
-			Log_AddEntry(TOPIC_Addon_Relicts,"Зеленая каменная табличка из дворца целителей в южной части болота.");
+			Log_AddEntry(TOPIC_Addon_Relicts,"Green stone tablet from the house of the healers.");
 		};
 		if(Npc_HasItems(other,ItMi_Addon_Stone_05) && (Saturas_SCFound_ItMi_Addon_Stone_05 == FALSE))
 		{
@@ -464,7 +464,7 @@ func void DIA_Addon_Saturas_Tokens_Info()
 			AI_Output(self,other,"DIA_Addon_Saturas_Tokens_14_20");	//Apparently a tablet of the scholars.
 			AI_Output(self,other,"DIA_Addon_Saturas_Tokens_14_80");	//Many of the scripts we have found can be traced to the leader of the 'Caste of Scholars'.
 			AI_Output(self,other,"DIA_Addon_Saturas_Tokens_14_81");	//Curiously enough, he did not leave his own name behind anywhere...
-			Log_AddEntry(TOPIC_Addon_Relicts,"Желтая каменная табличка из библиотеки ученых на севере.");
+			Log_AddEntry(TOPIC_Addon_Relicts,"Yellow stone tablet from the lirbary of the scholars.");
 		};
 		XP_BroughtTokens = XP_Addon_ForOneToken * BroughtToken;
 		B_GivePlayerXP(XP_BroughtTokens);

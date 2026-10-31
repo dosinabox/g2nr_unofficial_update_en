@@ -548,11 +548,11 @@ func void DIA_MiltenNW_KnowWhereEnemy_Info()
 		{
 			if(Npc_KnowsInfo(other,DIA_Lester_SEND_XARDAS))
 			{
-				B_LogEntry(TOPIC_Crew,"Лестер может обладать ценной информацией. Мне следует проведать его в башне Ксардаса.");
+				B_LogEntry(TOPIC_Crew,"Lester may have valuable information. I can find him in Xardas' tower.");
 			}
 			else
 			{
-				B_LogEntry(TOPIC_Crew,"Если я не возьму Лестера с собой, ему никогда не выбраться из той долины.");
+				B_LogEntry(TOPIC_Crew,"If I don't take Lester along, he'll probably never get out of his valley.");
 			};
 			SCToldLesterHeKnowWhereEnemy = TRUE;
 		};

@@ -609,11 +609,11 @@ func void B_Greg_RakePlaceBriefing()
 	if(B_Greg_RakePlaceBriefing_OneTime == FALSE)
 	{
 		B_LogEntry(TOPIC_Addon_Greg_NW,"There is more than one place where he buried something:");
-		Log_AddEntry(TOPIC_Addon_Greg_NW,"1) На маленьком острове на озере с двумя водопадами.");
-		Log_AddEntry(TOPIC_Addon_Greg_NW,"2) На верхнем пастбище за фермой.");
-		Log_AddEntry(TOPIC_Addon_Greg_NW,"3) У водопадов неподалеку от ворот Прохода.");
-		Log_AddEntry(TOPIC_Addon_Greg_NW,"4) В низине под лестницей, ведущей от верхних пастбищ к полям землевладельца.");
-		Log_AddEntry(TOPIC_Addon_Greg_NW,"Я должен найти все его закопанные вещи. Он будет ждать меня у перекрестка на полях.");
+		Log_AddEntry(TOPIC_Addon_Greg_NW,"1) On the small island in the lake with the two waterfalls.");
+		Log_AddEntry(TOPIC_Addon_Greg_NW,"2) Up on the high pastures behind the farm.");
+		Log_AddEntry(TOPIC_Addon_Greg_NW,"3) Next to the entrance to the pass by the waterfalls.");
+		Log_AddEntry(TOPIC_Addon_Greg_NW,"4) In the hollow below the stairs from that lead from the farmer's fields on the high pastures to those of the landowner.");
+		Log_AddEntry(TOPIC_Addon_Greg_NW,"I'm supposed to get the buried stuff for him. He will wait for me at the crossroads between the fields.");
 		B_Greg_RakePlaceBriefing_OneTime = TRUE;
 	};
 };

@@ -378,7 +378,7 @@ func void DIA_Addon_Greg_BanditArmor_Info()
 		AI_Output(self,other,"DIA_Addon_Greg_BanditArmor_01_07");	//Talk to Bones and let him give you the armor. Then put it on and go to the bandits' camp.
 		AI_Output(self,other,"DIA_Addon_Greg_BanditArmor_01_08");	//I need to know why those scumbags came to our valley in the first place.
 		AI_Output(other,self,"DIA_Addon_Greg_BanditArmor_15_09");	//Aye aye, Captain!
-		B_LogEntries(TOPIC_Addon_BDTRuestung,"я разобралс€ с бритвозубами дл€ √рега и теперь могу забрать доспехи у Ѕонеса.");
+		B_LogEntries(TOPIC_Addon_BDTRuestung,"Now that I got rid of the Razors in the canyon, I can get the armor from Bones.");
 		Log_CreateTopic(TOPIC_Addon_ScoutBandits,LOG_MISSION);
 		Log_SetTopicStatus(TOPIC_Addon_ScoutBandits,LOG_RUNNING);
 		B_LogNextEntry(TOPIC_Addon_ScoutBandits,"I'm supposed to find out for Greg why the bandits came to this valley in the first place.");

@@ -711,7 +711,7 @@ func void DIA_Xardas_FirstPal_Info()
 		AI_Teleport(Lester,"NW_XARDAS_TOWER_IN1_14");
 		B_StartOtherRoutine(Lester,"XARDAS");
 		LesterMovedToXardas = TRUE;
-		//сброс диалога, иначе DIA_Xardas_ABOUTLESTER становится доступным и ломает остальные опции
+		//reset the dialogue, otherwise DIA_Xardas_ABOUTLESTER becomes available and breaks other options
 		AI_StopProcessInfos(self);
 	};
 };

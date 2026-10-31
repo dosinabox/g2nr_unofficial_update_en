@@ -89,7 +89,7 @@ func void DIA_Addon_Fortuno_Hi_GREEN()
 	Info_ClearChoices(DIA_Addon_Fortuno_Hi);
 	Fortuno_Geheilt_01 = TRUE;
 	B_GivePlayerXP(XP_Addon_Fortuno_01);
-	B_LogEntry(TOPIC_Addon_Fortuno,"'Зеленый послушник' помог Фортуно прийти в себя.");
+	B_LogEntry(TOPIC_Addon_Fortuno,"The 'green novice' has helped Fortuno clear his head.");
 };
 
 

@@ -177,11 +177,11 @@ func void B_Build_Settings_Diag()
 		};
 		if(HonestLearnCostEnabled == FALSE)
 		{
-			Info_AddChoice(StoryHelper_PatchSettings,"Включить честный расчет стоимости обучения",StoryHelper_HonestLearnCost);
+			Info_AddChoice(StoryHelper_PatchSettings,"Enable honest learn cost calculation",StoryHelper_HonestLearnCost);
 		}
 		else
 		{
-			Info_AddChoice(StoryHelper_PatchSettings,"Выключить честный расчет стоимости обучения",StoryHelper_HonestLearnCost);
+			Info_AddChoice(StoryHelper_PatchSettings,"Disable honest learn cost calculation",StoryHelper_HonestLearnCost);
 		};
 		if(TradersHaveLimitedAmmo == FALSE)
 		{
@@ -193,11 +193,11 @@ func void B_Build_Settings_Diag()
 		};
 		if(PremiumTeachersEnabled == FALSE)
 		{
-			Info_AddChoice(StoryHelper_PatchSettings,"Включить платное обучение",StoryHelper_PremiumTeachers);
+			Info_AddChoice(StoryHelper_PatchSettings,"Enable paid teachers",StoryHelper_PremiumTeachers);
 		}
 		else
 		{
-			Info_AddChoice(StoryHelper_PatchSettings,"Выключить платное обучение",StoryHelper_PremiumTeachers);
+			Info_AddChoice(StoryHelper_PatchSettings,"Disable paid teachers",StoryHelper_PremiumTeachers);
 		};
 	};
 };
@@ -207,12 +207,12 @@ func void StoryHelper_LimitedAmmo()
 	if(TradersHaveLimitedAmmo == TRUE)
 	{
 		TradersHaveLimitedAmmo = FALSE;
-		PrintScreen("Лимит выключен",-1,-1,FONT_Screen,2);
+		PrintScreen("Limit disabled",-1,-1,FONT_Screen,2);
 	}
 	else
 	{
 		TradersHaveLimitedAmmo = TRUE;
-		PrintScreen("Лимит включен",-1,-1,FONT_Screen,2);
+		PrintScreen("Limit enabled",-1,-1,FONT_Screen,2);
 	};
 	B_Build_Settings_Diag();
 };
@@ -222,12 +222,12 @@ func void StoryHelper_Flee()
 	if(NpcWantToFlee == TRUE)
 	{
 		NpcWantToFlee = FALSE;
-		PrintScreen("Режим трусости выключен",-1,-1,FONT_Screen,2);
+		PrintScreen("Coward mode disabled",-1,-1,FONT_Screen,2);
 	}
 	else
 	{
 		NpcWantToFlee = TRUE;
-		PrintScreen("Режим трусости включен",-1,-1,FONT_Screen,2);
+		PrintScreen("Coward mode enabled",-1,-1,FONT_Screen,2);
 	};
 	B_Build_Settings_Diag();
 };
@@ -252,12 +252,12 @@ func void StoryHelper_Bonuses()
 	if(IgnorePermBonuses == TRUE)
 	{
 		IgnorePermBonuses = FALSE;
-		PrintScreen("Оригинал: бонусы нужно копить",-1,-1,FONT_Screen,2);
+		PrintScreen("Original bonuses enabled",-1,-1,FONT_Screen,2);
 	}
 	else
 	{
 		IgnorePermBonuses = TRUE;
-		PrintScreen("Теперь бонусы можно не копить",-1,-1,FONT_Screen,2);
+		PrintScreen("You can stop bonuses hoarding now",-1,-1,FONT_Screen,2);
 	};
 	B_Build_Settings_Diag();
 };
@@ -267,12 +267,12 @@ func void StoryHelper_GoblinBerries()
 	if(RandomGoblinBerries == TRUE)
 	{
 		RandomGoblinBerries = FALSE;
-		PrintScreen("Фиксированное количество ягод у продавцов",-1,-1,FONT_Screen,3);
+		PrintScreen("Traders have static berries amount now",-1,-1,FONT_Screen,3);
 	}
 	else
 	{
 		RandomGoblinBerries = TRUE;
-		PrintScreen("Рандомное количество ягод у паладинов",-1,-1,FONT_Screen,3);
+		PrintScreen("Paladins have random berries now",-1,-1,FONT_Screen,3);
 	};
 	B_Build_Settings_Diag();
 };
@@ -297,12 +297,12 @@ func void StoryHelper_Apples()
 	if(InfiniteApples == TRUE)
 	{
 		InfiniteApples = FALSE;
-		PrintScreen("Бесконечные яблоки исправлены",-1,-1,FONT_Screen,2);
+		PrintScreen("No more infinite apples",-1,-1,FONT_Screen,2);
 	}
 	else
 	{
 		InfiniteApples = TRUE;
-		PrintScreen("Яблоки бесконечны",-1,-1,FONT_Screen,2);
+		PrintScreen("Apples are infinite now",-1,-1,FONT_Screen,2);
 	};
 	B_Build_Settings_Diag();
 };
@@ -327,12 +327,12 @@ func void StoryHelper_ClassicAlchemy()
 	if(ClassicAlchemy == TRUE)
 	{
 		ClassicAlchemy = FALSE;
-		PrintScreen("Алхимия из Готики 2 без аддона выключена",-1,-1,FONT_Screen,3);
+		PrintScreen("Pre-addon G2 alchemy disabled",-1,-1,FONT_Screen,3);
 	}
 	else
 	{
 		ClassicAlchemy = TRUE;
-		PrintScreen("Алхимия из Готики 2 без аддона включена",-1,-1,FONT_Screen,3);
+		PrintScreen("Pre-addon G2 alchemy enabled",-1,-1,FONT_Screen,3);
 	};
 	B_Build_Settings_Diag();
 };
@@ -342,12 +342,12 @@ func void StoryHelper_AlternativeSmithing()
 	if(AlternativeSmithing == TRUE)
 	{
 		AlternativeSmithing = FALSE;
-		PrintScreen("Альтернативное обучение у Беннета выключено",-1,-1,FONT_Screen,3);
+		PrintScreen("Bennet's alternative smithing skills tree disabled",-1,-1,FONT_Screen,3);
 	}
 	else
 	{
 		AlternativeSmithing = TRUE;
-		PrintScreen("Альтернативное обучение у Беннета включено",-1,-1,FONT_Screen,3);
+		PrintScreen("Bennet's alternative smithing skills tree enabled",-1,-1,FONT_Screen,3);
 	};
 	B_Build_Settings_Diag();
 };
@@ -357,12 +357,12 @@ func void StoryHelper_Log()
 	if(NewLogDisabled == FALSE)
 	{
 		NewLogDisabled = TRUE;
-		PrintScreen("Показ заголовков выключен",-1,-1,FONT_Screen,3);
+		PrintScreen("Diary titles disabled",-1,-1,FONT_Screen,3);
 	}
 	else
 	{
 		NewLogDisabled = FALSE;
-		PrintScreen("Показ заголовков включен",-1,-1,FONT_Screen,3);
+		PrintScreen("Diary titles enabled",-1,-1,FONT_Screen,3);
 	};
 	B_Build_Settings_Diag();
 };
@@ -372,12 +372,12 @@ func void StoryHelper_Skeletons()
 	if(NoXPFromSummonedSkeletons == TRUE)
 	{
 		NoXPFromSummonedSkeletons = FALSE;
-		PrintScreen("Опыт за бесконечных скелетов включен",-1,-1,FONT_Screen,3);
+		PrintScreen("XP for infinite skeletons enabled",-1,-1,FONT_Screen,3);
 	}
 	else
 	{
 		NoXPFromSummonedSkeletons = TRUE;
-		PrintScreen("Опыт за бесконечных скелетов выключен",-1,-1,FONT_Screen,3);
+		PrintScreen("XP for infinite skeletons disabled",-1,-1,FONT_Screen,3);
 	};
 	B_Build_Settings_Diag();
 };
@@ -387,12 +387,12 @@ func void StoryHelper_PremiumTeachers()
 	if(PremiumTeachersEnabled == TRUE)
 	{
 		PremiumTeachersEnabled = FALSE;
-		PrintScreen("Платное обучение выключено",-1,-1,FONT_Screen,2);
+		PrintScreen("Paid teachers disabled",-1,-1,FONT_Screen,2);
 	}
 	else
 	{
 		PremiumTeachersEnabled = TRUE;
-		PrintScreen("Платное обучение включено",-1,-1,FONT_Screen,2);
+		PrintScreen("Paid teachers enabled",-1,-1,FONT_Screen,2);
 	};
 	B_Build_Settings_Diag();
 };
@@ -417,7 +417,7 @@ func void StoryHelper_HardMode()
 	if(HardModeXPModifier > 0)
 	{
 		HardModeXPModifier = 0;
-		PrintScreen("Повышенный уровень сложности выключен",-1,-1,FONT_Screen,3);
+		PrintScreen("Increased difficulty disabled",-1,-1,FONT_Screen,3);
 		B_Build_Settings_Diag();
 	}
 	else
@@ -435,8 +435,8 @@ func void StoryHelper_HardMode()
 func void B_SetHardMode(var int modifier)
 {
 	HardModeXPModifier = modifier;
-	PrintScreen("Повышенный уровень сложности включен",-1,YPOS_LOGENTRY,FONT_Screen,3);
-	PrintScreen(ConcatStrings(ConcatStrings("Получаемый опыт снижен на ",IntToString(modifier)),"%"),-1,-1,FONT_ScreenSmall,3);
+	PrintScreen("Increased difficulty enabled",-1,YPOS_LOGENTRY,FONT_Screen,3);
+	PrintScreen(ConcatStrings(ConcatStrings("XP decreased by ",IntToString(modifier)),"%"),-1,-1,FONT_ScreenSmall,3);
 	B_Build_Settings_Diag();
 };
 
@@ -490,12 +490,12 @@ func void StoryHelper_Guildless()
 	if(GuildlessMode == TRUE)
 	{
 		GuildlessMode = FALSE;
-		PrintScreen("Прохождение без гильдии выключено",-1,-1,FONT_Screen,3);
+		PrintScreen("Walkthrough without guild disabled",-1,-1,FONT_Screen,3);
 	}
 	else
 	{
 		GuildlessMode = TRUE;
-		PrintScreen("Прохождение без гильдии включено",-1,-1,FONT_Screen,3);
+		PrintScreen("Walkthrough without guild enabled",-1,-1,FONT_Screen,3);
 	};
 	B_Build_Settings_Diag();
 };
@@ -505,12 +505,12 @@ func void StoryHelper_Addon()
 	if(AddonDisabled == TRUE)
 	{
 		AddonDisabled = FALSE;
-		PrintScreen("Прохождение без аддона выключено",-1,-1,FONT_Screen,3);
+		PrintScreen("Walkthrough without addon disabled",-1,-1,FONT_Screen,3);
 	}
 	else
 	{
 		AddonDisabled = TRUE;
-		PrintScreen("Прохождение без аддона включено",-1,-1,FONT_Screen,3);
+		PrintScreen("Walkthrough without addon enabled",-1,-1,FONT_Screen,3);
 	};
 	B_Build_Settings_Diag();
 };
@@ -521,7 +521,7 @@ func void StoryHelper_XP()
 	{
 		B_SetAmbientXP();
 		XP_Static = FALSE;
-		PrintScreen("Оригинал: динамический опыт по главам",-1,-1,FONT_Screen,3);
+		PrintScreen("Original ambient dynamic XP enabled",-1,-1,FONT_Screen,3);
 		B_Build_Settings_Diag();
 	}
 	else

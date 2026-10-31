@@ -416,7 +416,7 @@ const string TXT_TALENTS[NPC_TALENT_MAX] =
 	"",
 	"Круг магии",
 	"Подкрадывание",
-	"Регенерация",
+	"Regeneration",
 	"",
 	"Acrobatics",
 	"Карманная кража",

@@ -692,7 +692,7 @@ func void B_AlligatorJack_CanLearn()
 {
 	AI_Output(self,other,"DIA_Addon_AlligatorJack_CanLearn_12_02");	//I'll teach you if you like.
 	Log_CreateTopic(TOPIC_Addon_PIR_Teacher,LOG_NOTE);
-	B_LogEntry(TOPIC_Addon_PIR_Teacher,"Аллигатор Джек может обучить меня снимать кожу с рептилий и выдирать зубы. Кроме того, он может научить меня лучше стрелять из лука.");
+	B_LogEntry(TOPIC_Addon_PIR_Teacher,"Alligator Jack can show me how to skin animals or how to remove their teeth. Besides that he can teach me archery.");
 	AlligatorJack_Addon_TeachPlayer = TRUE;
 };
 

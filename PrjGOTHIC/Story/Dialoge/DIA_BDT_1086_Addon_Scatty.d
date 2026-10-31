@@ -231,7 +231,7 @@ instance DIA_Addon_Scatty_teach(C_Info)
 	condition = DIA_Addon_Scatty_teach_Condition;
 	information = DIA_Addon_Scatty_teach_Info;
 	permanent = TRUE;
-//	description = "Расскажи мне еще что-нибудь о том, как копать золото. (1 LP/10 процентов)";
+//	description = "Tell me more about gold mining. (1 LP/10 процентов)";
 	description = "(learn to dig gold: + 10, 1 LP)";
 };
 

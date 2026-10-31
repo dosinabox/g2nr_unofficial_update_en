@@ -68,7 +68,7 @@ func void Use_FINALDRAGONEQUIPMENT_S1()
 		{
 			Doc_SetMargins(nDocID,-1,30,20,275,20,1);
 			Doc_PrintLines(nDocID,1,"You have to create a teleportation rune to reach the secret place. For that you need a blank runestone and a small bottle of holy water. You can use the rune to teleport into the room.");
-			Doc_PrintLines(nDocID,1,"Теперь я уверен, что это Слезы Инноса - то, что древние паладины использовали в давно забытом ритуале 'Освящение Меча'. Это значит, что при помощи обнаруженного мною флакона можно придать дополнительную силу освящаемому оружию.");
+			Doc_PrintLines(nDocID,1,"I am now reasonably certain that the Tears of Innos are what the paladins of old used in the long forgotten ritual Consecration of the Sword. That means I should be able to use the little bottle I found to give additional strength to a consecrated weapon.");
 			Doc_Show(nDocID);
 			PAL_KnowsAbout_FINAL_BLESSING = TRUE;
 			if(FinalDragonEquipment_Once == FALSE)
@@ -77,7 +77,7 @@ func void Use_FINALDRAGONEQUIPMENT_S1()
 				PrintScreen(PRINT_LearnPalTeleportSecret,-1,-1,FONT_Screen,4);
 				Log_CreateTopic(TOPIC_TalentRunes,LOG_NOTE);
 				B_LogEntry_Instant(TOPIC_TalentRunes,"To create a rune I need certain ingredients for each one. Using those ingredients and a blank runestone I can create the desired rune at a rune table.");
-				Log_AddEntry(TOPIC_TalentRunes,"Ингредиенты для руны 'Секретный телепорт': 1 святая вода.");
+				Log_AddEntry(TOPIC_TalentRunes,"Ingredients for the rune 'Secret teleport': 1 holy water. No scroll.");
 			};
 		}
 		else
@@ -86,7 +86,7 @@ func void Use_FINALDRAGONEQUIPMENT_S1()
 			Doc_PrintLines(nDocID,1,"From: Weapons of the dragon lord.");
 			Doc_PrintLines(nDocID,1,"To make an armor of dragon scales as hard as possible, the scales may be coated with the ore mined in the valley on the isle of Karynis.");
 			Doc_PrintLine(nDocID,1,"");
-			Doc_PrintLines(nDocID,1,"Чтобы изготовить меч, достойный повелителя драконов, этот меч должен быть закален в драконьей крови. 5 мензурок крови могут придать стали непревзойденную остроту и прочность.");
+			Doc_PrintLines(nDocID,1,"To make a blade worthy of a dragon lord, the blade should be steeped in dragon blood. Even 5 phials of the blood can give the steel unequalled sharpness and strength.");
 			Doc_PrintLine(nDocID,1,"");
 			Doc_PrintLines(nDocID,1,"Note: 'Karynis' probably refers to what is now known as Khorinis.");
 			Doc_Show(nDocID);
@@ -102,8 +102,8 @@ func void Use_FINALDRAGONEQUIPMENT_S1()
 				PLAYER_TALENT_SMITH[WEAPON_1H_Special_04] = TRUE;
 				PLAYER_TALENT_SMITH[WEAPON_2H_Special_04] = TRUE;
 				PrintScreen(PRINT_LearnSmith,-1,-1,FONT_Screen,4);
-				B_LogEntry_Instant(TOPIC_TalentSmith,"Если я добавлю 4 куска руды и 5 пробирок драконьей крови, то смогу выковать рудный клинок 'УБИЙЦА ДРАКОНОВ'.");
-				Log_AddEntry(TOPIC_TalentSmith,"Если я добавлю 5 кусков руды и 5 пробирок драконьей крови, то смогу выковать большой рудный клинок 'УБИЙЦА ДРАКОНОВ'.");
+				B_LogEntry_Instant(TOPIC_TalentSmith,"If I add 4 units of ore and 5 of dragon blood, I can forge an ORE DRAGON SLAYER.");
+				Log_AddEntry(TOPIC_TalentSmith,"If I add 5 units of ore and 5 of dragon blood, I can forge a LARGE ORE DRAGON SLAYER.");
 			};
 		};
 		if(FinalDragonEquipment_Once == FALSE)

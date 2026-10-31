@@ -193,7 +193,7 @@ func void DIA_Addon_Logan_Why_Info()
 	AI_Output(self,other,"DIA_Addon_Logan_Why_10_05");	//There are people out here who have been waiting a long time to get in.
 	AI_Output(self,other,"DIA_Addon_Logan_Why_10_06");	//And the next one who gets in is me... (growls)... it had better be...
 	Log_CreateTopic(TOPIC_Addon_BDT_Teacher,LOG_NOTE);
-	B_LogEntry(TOPIC_Addon_BDT_Teacher,"Логан может научить меня снимать кожу с рептилий и выдирать зубы и когти.");
+	B_LogEntry(TOPIC_Addon_BDT_Teacher,"Logan can teach me to get claws, teeth and reptile skin.");
 };
 
 

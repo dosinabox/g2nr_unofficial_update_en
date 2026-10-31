@@ -834,16 +834,16 @@ func void DIA_Parlan_MAGE_Info()
 	AI_Output(self,other,"DIA_Parlan_MAGE_05_02");	//Take this runestone as a token that the power now lies in your hands.
 	AI_WaitTillEnd(other,self);
 	CreateInvItem(other,ItMi_RuneBlank);
-	AI_PrintScreen("Рунный камень получено",-1,YPOS_ItemTaken,FONT_ScreenSmall,2);
+	AI_PrintScreen("Received: Blank Rune",-1,YPOS_ItemTaken,FONT_ScreenSmall,2);
 	if(!Npc_KnowsInfo(other,DIA_Pyrokar_Lernen))
 	{
 		Log_CreateTopic(TOPIC_KlosterTeacher,LOG_NOTE);
-		B_LogEntry(TOPIC_KlosterTeacher,"Брат Парлан посвятит меня в первые круги магии и обучит множеству различных формул.");
+		B_LogEntry(TOPIC_KlosterTeacher,"Brother Parlan will introduce me into the first circles of magic and teach me various magic formulas.");
 	};
 	if(!Npc_KnowsInfo(other,DIA_Parlan_LEARN))
 	{
 		Log_CreateTopic(TOPIC_KlosterTeacher,LOG_NOTE);
-		B_LogEntry(TOPIC_KlosterTeacher,"Брат Парлан может помочь мне повысить мою магическую энергию.");
+		B_LogEntry(TOPIC_KlosterTeacher,"Brother Parlan can increase my magic energy.");
 	};
 };
 
@@ -855,7 +855,7 @@ instance DIA_Parlan_CIRCLE1(C_Info)
 	condition = DIA_Parlan_CIRCLE1_Condition;
 	information = DIA_Parlan_CIRCLE1_Info;
 	permanent = TRUE;
-//	description = B_BuildLearnString("Научи меня первому Кругу магии",B_GetLearnCostTalent(other,NPC_TALENT_MAGE,1));
+//	description = B_BuildLearnString("Teach me the first Circle of Magic",B_GetLearnCostTalent(other,NPC_TALENT_MAGE,1));
 	description = B_BuildLearnString(NAME_Circle_1,B_GetLearnCostTalent(other,NPC_TALENT_MAGE,1));
 };
 
@@ -887,7 +887,7 @@ instance DIA_Parlan_CIRCLE2(C_Info)
 	condition = DIA_Parlan_CIRCLE2_Condition;
 	information = DIA_Parlan_CIRCLE2_Info;
 	permanent = TRUE;
-//	description = B_BuildLearnString("Научи меня второму Кругу магии",B_GetLearnCostTalent(other,NPC_TALENT_MAGE,2));
+//	description = B_BuildLearnString("Teach me the second Circle of Magic",B_GetLearnCostTalent(other,NPC_TALENT_MAGE,2));
 	description = B_BuildLearnString(NAME_Circle_2,B_GetLearnCostTalent(other,NPC_TALENT_MAGE,2));
 };
 
@@ -926,7 +926,7 @@ instance DIA_Parlan_CIRCLE3(C_Info)
 	condition = DIA_Parlan_CIRCLE3_Condition;
 	information = DIA_Parlan_CIRCLE3_Info;
 	permanent = TRUE;
-//	description = B_BuildLearnString("Научи меня третьему Кругу магии",B_GetLearnCostTalent(other,NPC_TALENT_MAGE,3));
+//	description = B_BuildLearnString("Teach me the third Circle of Magic",B_GetLearnCostTalent(other,NPC_TALENT_MAGE,3));
 	description = B_BuildLearnString(NAME_Circle_3,B_GetLearnCostTalent(other,NPC_TALENT_MAGE,3));
 };
 
