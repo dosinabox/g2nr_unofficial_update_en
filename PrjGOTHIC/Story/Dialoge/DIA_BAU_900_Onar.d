@@ -293,11 +293,11 @@ func void B_Onar_Payment_Log()
 	Log_CreateTopic(TOPIC_Bonus,LOG_NOTE);
 	if(other.guild == GIL_SLD)
 	{
-		B_LogEntry(TOPIC_Bonus,"я могу каждый день получать у ќнара жалование.");
+		B_LogEntry(TOPIC_Bonus,"I can collect my pay from Onar every day.");
 	}
 	else
 	{
-		B_LogEntry(TOPIC_Bonus,"≈сли € присоединюсь к наемникам, то смогу получать у ќнара жалование.");
+		B_LogEntry(TOPIC_Bonus,"If I join the mercenaries, I can collect my pay from Onar every day.");
 	};
 };
 

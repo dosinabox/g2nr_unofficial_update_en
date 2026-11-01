@@ -533,7 +533,7 @@ func void UseMushroomManaRecipe()
 
 instance ItWr_AppleSTR(C_Item)
 {
-	name = "–ецепт €блочного экстракта";
+	name = "Apple Extract Recipe";
 	mainflag = ITEM_KAT_DOCS;
 	flags = 0;
 	value = 50;
@@ -557,17 +557,17 @@ func void UseAppleSTRRecipe()
 	Doc_SetMargins(nDocID,-1,50,50,50,50,1);
 	Doc_PrintLine(nDocID,0,"");
 	Doc_PrintLine(nDocID,0,"");
-	Doc_PrintLines(nDocID,0,"—оздание €блочного экстракта:");
+	Doc_PrintLines(nDocID,0,"Creating extract from apples:");
 	Doc_PrintLine(nDocID,0,"");
-	Doc_PrintLines(nDocID,0," онечно, €блоки сами по себе полезны дл€ здоровь€, но алхимик или опытный повар могут усилить их свойства и создать на их основе особый экстракт.");
-	Doc_PrintLines(nDocID,0,"Ќеобходимо 25 €блок и одна лесна€ €года.");
-	Doc_PrintLines(nDocID,0,"яблоки очищаютс€ от кожуры и семечек, разрезаютс€ на мелкие дольки и вар€тс€ около получаса. «атем в отвар надо добавить сок свежесорванной лесной €годы.");
+	Doc_PrintLines(nDocID,0,"While apples are certainly healthy on their own, an alchemist or a skilled cook can enhance their properties to craft a special extract.");
+	Doc_PrintLines(nDocID,0,"You will need 25 apples and one woodland berry.");
+	Doc_PrintLines(nDocID,0,"Peel and core the apples, cut them into small slices, and boil them for about half an hour. Then, add the juice of a freshly picked wild berry to the decoction.");
 	Doc_Show(nDocID);
 	if(Npc_IsPlayer(self))
 	{
 		if(Npc_GetTalentSkill(hero,NPC_TALENT_ALCHEMY) && (Knows_AppleSTR == FALSE))
 		{
-			B_LogEntry_Instant(TOPIC_TalentAlchemy,"»нгредиенты дл€ 'яЅЋќ„Ќќ√ќ Ё —“–ј “ј': 25 €блок и 1 лесна€ €года.");
+			B_LogEntry_Instant(TOPIC_TalentAlchemy,"Ingredients for 'APPLE EXTRACT': 25 apples and 1 woodland berry.");
 			Knows_AppleSTR = TRUE;
 		};
 		Opened_AppleSTR = TRUE;

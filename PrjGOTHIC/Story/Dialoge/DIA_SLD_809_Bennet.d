@@ -94,7 +94,7 @@ func void DIA_Bennet_SmithComment2()
 
 func void DIA_Bennet_SmithComment3()
 {
-	AI_Output(self,other,"DIA_Bennet_TeachSmith_06_03_add");	//Мои новые магические клинки! Это лучшее, что я умею ковать сейчас.
+	AI_Output(self,other,"DIA_Bennet_TeachSmith_06_03_add");	//My new magic ore weapons! That's the best thing I've seen so far.
 };
 
 func void DIA_Bennet_SmithComment4()

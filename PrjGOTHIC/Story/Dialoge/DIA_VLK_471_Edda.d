@@ -158,7 +158,7 @@ func void DIA_Edda_Suppe_Info()
 			if(Edda_FirstSoupGiven == FALSE)
 			{
 				Log_CreateTopic(TOPIC_Bonus,LOG_NOTE);
-				B_LogEntry(TOPIC_Bonus,"Ёдда готова варить дл€ мен€ уху каждый день, если € буду приносить ей рыбу.");
+				B_LogEntry(TOPIC_Bonus,"Edda can cook a tasty soup for me every day if I bring her a fish.");
 				Edda_FirstSoupGiven = TRUE;
 			};
 		}

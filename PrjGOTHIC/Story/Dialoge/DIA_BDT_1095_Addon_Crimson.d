@@ -70,7 +70,7 @@ func void DIA_Addon_Crimson_How_Info()
 	AI_Output(self,other,"DIA_Addon_Crimson_How_10_01");	//Well, I don't know you at all, but I'll make you a special price. For one nugget I'll give you...
 	B_Say_Gold(self,other,CrimsonGoldNuggetOffer);
 	Log_CreateTopic(TOPIC_Bonus,LOG_NOTE);
-	B_LogEntry(TOPIC_Bonus,"Я могу продавать золотые самородки Кримсону по особой цене.");
+	B_LogEntry(TOPIC_Bonus,"I can sell gold nuggets to Crimson for a good price.");
 };
 
 
@@ -95,7 +95,7 @@ func int DIA_Addon_Crimson_Feilsch_Condition()
 func void DIA_Addon_Crimson_Feilsch_Info()
 {
 	AI_Output(other,self,"DIA_Addon_Crimson_Feilsch_15_00");	//Let's haggle!
-	AI_Output(self,other,"DIA_Addon_Crimson_Feilsch_10_01");	//Hmm...no. That's the standard price EVERYONE gets.
+	AI_Output(self,other,"DIA_Addon_Crimson_Feilsch_10_01");	//Hmm... No. That's the standard price EVERYONE gets.
 	AI_Output(other,self,"DIA_Addon_Crimson_Feilsch_15_02");	//I thought that was a special price.
 	AI_Output(self,other,"DIA_Addon_Crimson_Feilsch_10_03");	//It is. Everyone here is special to me.
 };

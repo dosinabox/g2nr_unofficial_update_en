@@ -482,7 +482,7 @@ instance ItRi_Prot_Total_03(C_Item)
 	on_unequip = UnEquip_ItRi_Prot_Total_03;
 	wear = WEAR_EFFECT;
 	effect = "SPELLFX_ITEMGLIMMER";
-	description = "Кольцо мореплавателя";
+	description = "Seaman's ring";
 	text[1] = NAME_Prot_Edge;
 	count[1] = 2;
 	text[2] = NAME_Prot_Point;

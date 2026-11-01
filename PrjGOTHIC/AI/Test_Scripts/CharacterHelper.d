@@ -500,12 +500,12 @@ func void CH_Guild_Info()
 	Info_ClearChoices(CH_Guild);
 	Info_AddChoice(CH_Guild,Dialog_Back,CH_Guild_BACK);
 	Info_AddChoice(CH_Guild,"Guildless",CH_Guild_NONE);
-	Info_AddChoice(CH_Guild,"Псевдопират",CH_Guild_PIR);
-	Info_AddChoice(CH_Guild,"Псевдобандит",CH_Guild_BDT);
+	Info_AddChoice(CH_Guild,"Fake pirate",CH_Guild_PIR);
+	Info_AddChoice(CH_Guild,"Fake bandit",CH_Guild_BDT);
 	Info_AddChoice(CH_Guild,"Dragon Hunter",CH_Guild_DJG);
 	Info_AddChoice(CH_Guild,"Mercenary",CH_Guild_SLD);
 	Info_AddChoice(CH_Guild,"Paladin",CH_Guild_PAL);
-	Info_AddChoice(CH_Guild,"Ополченец",CH_Guild_MIL);
+	Info_AddChoice(CH_Guild,"Militia",CH_Guild_MIL);
 	Info_AddChoice(CH_Guild,"Magician of Fire",CH_Guild_KDF);
 	Info_AddChoice(CH_Guild,"Novice",CH_Guild_NOV);
 };
@@ -619,11 +619,11 @@ func void CH_Apprentice_Info()
 	Info_AddChoice(CH_Apprentice,Dialog_Back,CH_Apprentice_BACK);
 	if(Player_IsApprentice != APP_NONE)
 	{
-		Info_AddChoice(CH_Apprentice,"Сброс",CH_Apprentice_None);
+		Info_AddChoice(CH_Apprentice,"Reset",CH_Apprentice_None);
 	};
-	Info_AddChoice(CH_Apprentice,B_BuildOptionString(ConcatStrings(NAME_TROPHY_Fur,": Боспер"),Player_IsApprentice,APP_Bosper),CH_Apprentice_Bosper);
-	Info_AddChoice(CH_Apprentice,B_BuildOptionString(ConcatStrings(NAME_Skill_Smith,": Гарад"),Player_IsApprentice,APP_Harad),CH_Apprentice_Harad);
-	Info_AddChoice(CH_Apprentice,B_BuildOptionString(ConcatStrings(NAME_Skill_Alchemy,": Константино"),Player_IsApprentice,APP_Constantino),CH_Apprentice_Constantino);
+	Info_AddChoice(CH_Apprentice,B_BuildOptionString(ConcatStrings(NAME_TROPHY_Fur,": Bosper"),Player_IsApprentice,APP_Bosper),CH_Apprentice_Bosper);
+	Info_AddChoice(CH_Apprentice,B_BuildOptionString(ConcatStrings(NAME_Skill_Smith,": Harad"),Player_IsApprentice,APP_Harad),CH_Apprentice_Harad);
+	Info_AddChoice(CH_Apprentice,B_BuildOptionString(ConcatStrings(NAME_Skill_Alchemy,": Constantino"),Player_IsApprentice,APP_Constantino),CH_Apprentice_Constantino);
 };
 
 func void CH_Apprentice_BACK()
@@ -634,7 +634,7 @@ func void CH_Apprentice_BACK()
 func void CH_Apprentice_Bosper()
 {
 	Player_IsApprentice = APP_Bosper;
-	PrintScreen("Мастер: Боспер",-1,-1,FONT_Screen,3);
+	PrintScreen("Master: Bosper",-1,-1,FONT_Screen,3);
 	MIS_Apprentice = LOG_SUCCESS;
 	B_CheckLog();
 	CH_Apprentice_Info();
@@ -643,7 +643,7 @@ func void CH_Apprentice_Bosper()
 func void CH_Apprentice_Harad()
 {
 	Player_IsApprentice = APP_Harad;
-	PrintScreen("Мастер: Гарад",-1,-1,FONT_Screen,3);
+	PrintScreen("Master: Harad",-1,-1,FONT_Screen,3);
 	MIS_Apprentice = LOG_SUCCESS;
 	B_CheckLog();
 	CH_Apprentice_Info();
@@ -652,7 +652,7 @@ func void CH_Apprentice_Harad()
 func void CH_Apprentice_Constantino()
 {
 	Player_IsApprentice = APP_Constantino;
-	PrintScreen("Мастер: Константино",-1,-1,FONT_Screen,3);
+	PrintScreen("Master: Constantino",-1,-1,FONT_Screen,3);
 	MIS_Apprentice = LOG_SUCCESS;
 	B_CheckLog();
 	CH_Apprentice_Info();
@@ -661,7 +661,7 @@ func void CH_Apprentice_Constantino()
 func void CH_Apprentice_None()
 {
 	Player_IsApprentice = APP_NONE;
-	PrintScreen("Мастер сброшен",-1,-1,FONT_Screen,3);
+	PrintScreen("No master",-1,-1,FONT_Screen,3);
 	CH_Apprentice_Info();
 };
 

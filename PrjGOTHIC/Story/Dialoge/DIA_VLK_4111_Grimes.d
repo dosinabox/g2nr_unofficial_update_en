@@ -89,7 +89,7 @@ func void DIA_Grimes_Weg_Info()
 	AI_Output(other,self,"DIA_Grimes_Weg_15_00");	//Do you know which way Marcos went?
 	AI_Output(self,other,"DIA_Grimes_Weg_05_01");	//He didn't take the direct route - instead he wanted to cross the river where it was frozen.
 	AI_Output(self,other,"DIA_Grimes_Weg_05_02");	//He wanted to cut around and approach the castle from the west.
-	B_LogEntry(TOPIC_ScoutMine,"Маркос со своей группой ушли через замерзшую реку, чтобы подойти к замку в обход.");
+	B_LogEntry(TOPIC_ScoutMine,"Marcos and his group crossed the frozen river and took a detour to approach the castle.");
 };
 
 

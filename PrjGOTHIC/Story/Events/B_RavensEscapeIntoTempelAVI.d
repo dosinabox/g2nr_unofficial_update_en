@@ -6,7 +6,7 @@ func void B_RavensEscapeIntoTempelAVI()
 		PlayVideoEx("PORTAL_RAVEN.BIK",TRUE,FALSE);
 		Log_CreateTopic(TOPIC_Addon_RavenKDW,LOG_MISSION);
 		Log_SetTopicStatus(TOPIC_Addon_RavenKDW,LOG_RUNNING);
-		B_LogEntry_Instant(TOPIC_Addon_RavenKDW,"я вошел в покои ¬орона, но он скрылс€ от мен€ за большими вратами. я не могу последовать за ним. ћне кажетс€, что эти врата ведут в храм јданоса. я должен доложить об этом —атурасу.");
+		B_LogEntry_Instant(TOPIC_Addon_RavenKDW,"I entered Raven's rooms, only to see him disappear behind a large door. I could not follow him. I assume that the door must lead to the temple of Adanos. I need to report this to Saturas.");
 		RavenIsInTempel = TRUE;
 	};
 };

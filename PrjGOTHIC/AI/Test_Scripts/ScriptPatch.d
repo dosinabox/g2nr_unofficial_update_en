@@ -8,11 +8,11 @@ func void B_Build_Settings_Diag()
 	{
 		if(ClassicMeleeWeaponsTraders == FALSE)
 		{
-			Info_AddChoice(StoryHelper_PatchSettings,"Включить оригинальный ассортимент оружия ближнего боя в продаже",StoryHelper_ClassicMeleeWeaponsTraders);
+			Info_AddChoice(StoryHelper_PatchSettings,"Enable the original assortment of melee weapons for sale",StoryHelper_ClassicMeleeWeaponsTraders);
 		}
 		else
 		{
-			Info_AddChoice(StoryHelper_PatchSettings,"Включить альтернативный ассортимент оружия ближнего боя в продаже",StoryHelper_ClassicMeleeWeaponsTraders);
+			Info_AddChoice(StoryHelper_PatchSettings,"Disable the original assortment of melee weapons for sale",StoryHelper_ClassicMeleeWeaponsTraders);
 		};
 	};
 	if(FullNPCRemoval == FALSE)
@@ -33,11 +33,11 @@ func void B_Build_Settings_Diag()
 	};
 	if(EasyLowDexPickpocketDisabled == FALSE)
 	{
-		Info_AddChoice(StoryHelper_PatchSettings,"Выключить пониженную сложность краж при низкой ловкости",StoryHelper_EasyLowDexPickpocket);
+		Info_AddChoice(StoryHelper_PatchSettings,"Disable the reduced difficulty for thievery with low agility",StoryHelper_EasyLowDexPickpocket);
 	}
 	else
 	{
-		Info_AddChoice(StoryHelper_PatchSettings,"Включить пониженную сложность краж при низкой ловкости",StoryHelper_EasyLowDexPickpocket);
+		Info_AddChoice(StoryHelper_PatchSettings,"Enable the reduced difficulty for thievery with low agility",StoryHelper_EasyLowDexPickpocket);
 	};
 	if(HardModeXPModifier == 0)
 	{
@@ -119,11 +119,11 @@ func void B_Build_Settings_Diag()
 	};
 	if(RandomPepper == FALSE)
 	{
-		Info_AddChoice(StoryHelper_PatchSettings,"Включить рандомные перцы у пиратов",StoryHelper_Pepper);
+		Info_AddChoice(StoryHelper_PatchSettings,"Enable random Peppers from dead pirates",StoryHelper_Pepper);
 	}
 	else
 	{
-		Info_AddChoice(StoryHelper_PatchSettings,"Выключить рандомные перцы у пиратов",StoryHelper_Pepper);
+		Info_AddChoice(StoryHelper_PatchSettings,"Disable random Peppers from dead pirates",StoryHelper_Pepper);
 	};
 	if(InfiniteApples == FALSE)
 	{
@@ -143,11 +143,11 @@ func void B_Build_Settings_Diag()
 	};
 	if(LP_Static == 0)
 	{
-		Info_AddChoice(StoryHelper_PatchSettings,"Включить фиксированную стоимость обучения",StoryHelper_LP);
+		Info_AddChoice(StoryHelper_PatchSettings,"Enable static learning costs",StoryHelper_LP);
 	}
 	else
 	{
-		Info_AddChoice(StoryHelper_PatchSettings,"Выключить фиксированную стоимость обучения",StoryHelper_LP);
+		Info_AddChoice(StoryHelper_PatchSettings,"Disable static learning costs",StoryHelper_LP);
 	};
 	if(NoXPFromSummonedSkeletons == FALSE)
 	{
@@ -282,12 +282,12 @@ func void StoryHelper_Pepper()
 	if(RandomPepper == TRUE)
 	{
 		RandomPepper = FALSE;
-		PrintScreen("Фиксированное количество перцев у продавцов",-1,-1,FONT_Screen,3);
+		PrintScreen("Traders have static peppers amount now",-1,-1,FONT_Screen,3);
 	}
 	else
 	{
 		RandomPepper = TRUE;
-		PrintScreen("Рандомное количество перцев у пиратов",-1,-1,FONT_Screen,3);
+		PrintScreen("Pirates have random peppers now",-1,-1,FONT_Screen,3);
 	};
 	B_Build_Settings_Diag();
 };
@@ -402,12 +402,12 @@ func void StoryHelper_EasyLowDexPickpocket()
 	if(EasyLowDexPickpocketDisabled == TRUE)
 	{
 		EasyLowDexPickpocketDisabled = FALSE;
-		PrintScreen("Пониженная сложность краж включена",-1,-1,FONT_Screen,2);
+		PrintScreen("Decreased thievery difficulty enabled",-1,-1,FONT_Screen,2);
 	}
 	else
 	{
 		EasyLowDexPickpocketDisabled = TRUE;
-		PrintScreen("Пониженная сложность краж выключена",-1,-1,FONT_Screen,2);
+		PrintScreen("Decreased thievery difficulty disabled",-1,-1,FONT_Screen,2);
 	};
 	B_Build_Settings_Diag();
 };
@@ -475,12 +475,12 @@ func void StoryHelper_LehmarBook()
 	if(ClassicLehmarBook == TRUE)
 	{
 		ClassicLehmarBook = FALSE;
-		PrintScreen("Выкуп гроссбуха выключен",-1,-1,FONT_Screen,3);
+		PrintScreen("Book buyback disabled",-1,-1,FONT_Screen,3);
 	}
 	else
 	{
 		ClassicLehmarBook = TRUE;
-		PrintScreen("Выкуп гроссбуха как в оригинале",-1,-1,FONT_Screen,3);
+		PrintScreen("Book buyback enabled",-1,-1,FONT_Screen,3);
 	};
 	B_Build_Settings_Diag();
 };
@@ -541,7 +541,7 @@ func void StoryHelper_XP_6()
 {
 	XP_Static = TRUE;
 	XP_Ambient = XP_AmbientKap6;
-	PrintScreen("Теперь квесты можно не откладывать",-1,40,FONT_Screen,3);
+	PrintScreen("Now you don't have to put off quests",-1,40,FONT_Screen,3);
 	PrintScreen("XP_Ambient = 300 (глава 6)",-1,45,FONT_Screen,3);
 	B_Build_Settings_Diag();
 };
@@ -550,7 +550,7 @@ func void StoryHelper_XP_5()
 {
 	XP_Static = TRUE;
 	XP_Ambient = XP_AmbientKap5;
-	PrintScreen("Теперь квесты можно не откладывать",-1,40,FONT_Screen,3);
+	PrintScreen("Now you don't have to put off quests",-1,40,FONT_Screen,3);
 	PrintScreen("XP_Ambient = 250 (глава 5)",-1,45,FONT_Screen,3);
 	B_Build_Settings_Diag();
 };
@@ -559,7 +559,7 @@ func void StoryHelper_XP_4()
 {
 	XP_Static = TRUE;
 	XP_Ambient = XP_AmbientKap4;
-	PrintScreen("Теперь квесты можно не откладывать",-1,40,FONT_Screen,3);
+	PrintScreen("Now you don't have to put off quests",-1,40,FONT_Screen,3);
 	PrintScreen("XP_Ambient = 200 (глава 4)",-1,45,FONT_Screen,3);
 	B_Build_Settings_Diag();
 };
@@ -568,7 +568,7 @@ func void StoryHelper_XP_3()
 {
 	XP_Static = TRUE;
 	XP_Ambient = XP_AmbientKap3;
-	PrintScreen("Теперь квесты можно не откладывать",-1,40,FONT_Screen,3);
+	PrintScreen("Now you don't have to put off quests",-1,40,FONT_Screen,3);
 	PrintScreen("XP_Ambient = 150 (глава 3)",-1,45,FONT_Screen,3);
 	B_Build_Settings_Diag();
 };
@@ -577,7 +577,7 @@ func void StoryHelper_XP_2()
 {
 	XP_Static = TRUE;
 	XP_Ambient = XP_AmbientKap2;
-	PrintScreen("Теперь квесты можно не откладывать",-1,40,FONT_Screen,3);
+	PrintScreen("Now you don't have to put off questsь",-1,40,FONT_Screen,3);
 	PrintScreen("XP_Ambient = 100 (глава 2)",-1,45,FONT_Screen,3);
 	B_Build_Settings_Diag();
 };
@@ -586,7 +586,7 @@ func void StoryHelper_XP_1()
 {
 	XP_Static = TRUE;
 	XP_Ambient = XP_AmbientKap1;
-	PrintScreen("Теперь квесты можно не откладывать",-1,40,FONT_Screen,3);
+	PrintScreen("Now you don't have to put off quests",-1,40,FONT_Screen,3);
 	PrintScreen("XP_Ambient = 50 (глава 1)",-1,45,FONT_Screen,3);
 	B_Build_Settings_Diag();
 };
@@ -601,53 +601,53 @@ func void StoryHelper_LP()
 	if(LP_Static > 0)
 	{
 		LP_Static = 0;
-		PrintScreen("Оригинал: динамическая стоимость обучения",-1,-1,FONT_Screen,3);
+		PrintScreen("Vanilla: dynamic learn costs",-1,-1,FONT_Screen,3);
 		B_Build_Settings_Diag();
 	}
 	else
 	{
 		Info_ClearChoices(StoryHelper_PatchSettings);
 		Info_AddChoice(StoryHelper_PatchSettings,Dialog_Back,StoryHelper_LP_Back);
-		Info_AddChoice(StoryHelper_PatchSettings,"5 очков обучения за единицу навыка",StoryHelper_LP_5);
-		Info_AddChoice(StoryHelper_PatchSettings,"4 очка обучения за единицу навыка",StoryHelper_LP_4);
-		Info_AddChoice(StoryHelper_PatchSettings,"3 очка обучения за единицу навыка",StoryHelper_LP_3);
-		Info_AddChoice(StoryHelper_PatchSettings,"2 очка обучения за единицу навыка",StoryHelper_LP_2);
-		Info_AddChoice(StoryHelper_PatchSettings,"1 очко обучения за единицу навыка",StoryHelper_LP_1);
+		Info_AddChoice(StoryHelper_PatchSettings,"5 LP per point",StoryHelper_LP_5);
+		Info_AddChoice(StoryHelper_PatchSettings,"4 LP per point",StoryHelper_LP_4);
+		Info_AddChoice(StoryHelper_PatchSettings,"3 LP per point",StoryHelper_LP_3);
+		Info_AddChoice(StoryHelper_PatchSettings,"2 LP per point",StoryHelper_LP_2);
+		Info_AddChoice(StoryHelper_PatchSettings,"1 LP per point",StoryHelper_LP_1);
 	};
 };
 
 func void StoryHelper_LP_1()
 {
 	LP_Static = 1;
-	PrintScreen("1 очко обучения за единицу навыка",-1,45,FONT_Screen,3);
+	PrintScreen("1 LP per point",-1,45,FONT_Screen,3);
 	B_Build_Settings_Diag();
 };
 
 func void StoryHelper_LP_2()
 {
 	LP_Static = 2;
-	PrintScreen("2 очка обучения за единицу навыка",-1,45,FONT_Screen,3);
+	PrintScreen("2 LP per point",-1,45,FONT_Screen,3);
 	B_Build_Settings_Diag();
 };
 
 func void StoryHelper_LP_3()
 {
 	LP_Static = 3;
-	PrintScreen("3 очка обучения за единицу навыка",-1,45,FONT_Screen,3);
+	PrintScreen("3 LP per point",-1,45,FONT_Screen,3);
 	B_Build_Settings_Diag();
 };
 
 func void StoryHelper_LP_4()
 {
 	LP_Static = 4;
-	PrintScreen("4 очка обучения за единицу навыка",-1,45,FONT_Screen,3);
+	PrintScreen("4 LP per point",-1,45,FONT_Screen,3);
 	B_Build_Settings_Diag();
 };
 
 func void StoryHelper_LP_5()
 {
 	LP_Static = 5;
-	PrintScreen("5 очков обучения за единицу навыка",-1,45,FONT_Screen,3);
+	PrintScreen("5 LP per point",-1,45,FONT_Screen,3);
 	B_Build_Settings_Diag();
 };
 
@@ -661,12 +661,12 @@ func void StoryHelper_HonestLearnCost()
 	if(HonestLearnCostEnabled == TRUE)
 	{
 		HonestLearnCostEnabled = FALSE;
-		PrintScreen("Расчет стоимости обучения как в оригинале",-1,-1,FONT_Screen,3);
+		PrintScreen("Original learn cost calculation enabled",-1,-1,FONT_Screen,3);
 	}
 	else
 	{
 		HonestLearnCostEnabled = TRUE;
-		PrintScreen("Честный расчет стоимости обучения включен",-1,-1,FONT_Screen,3);
+		PrintScreen("Honest learn cost calculation enabled",-1,-1,FONT_Screen,3);
 	};
 	B_Build_Settings_Diag();
 };
@@ -676,12 +676,12 @@ func void StoryHelper_FullNPCRemoval()
 	if(FullNPCRemoval == TRUE)
 	{
 		FullNPCRemoval = FALSE;
-		PrintScreen("Полное удаление NPC из мира выключено",-1,-1,FONT_Screen,3);
+		PrintScreen("Full NPCs removal disabled",-1,-1,FONT_Screen,3);
 	}
 	else
 	{
 		FullNPCRemoval = TRUE;
-		PrintScreen("Полное удаление NPC из мира включено",-1,-1,FONT_Screen,3);
+		PrintScreen("Full NPCs removal enabled",-1,-1,FONT_Screen,3);
 	};
 	B_Build_Settings_Diag();
 };
@@ -691,12 +691,12 @@ func void StoryHelper_ClassicMeleeWeaponsTraders()
 	if(ClassicMeleeWeaponsTraders == TRUE)
 	{
 		ClassicMeleeWeaponsTraders = FALSE;
-		PrintScreen("Альтернативный ассортимент включен",-1,-1,FONT_Screen,3);
+		PrintScreen("Alternative assortment enabled",-1,-1,FONT_Screen,3);
 	}
 	else
 	{
 		ClassicMeleeWeaponsTraders = TRUE;
-		PrintScreen("Оригинальный ассортимент включен",-1,-1,FONT_Screen,3);
+		PrintScreen("Original assortment enabled",-1,-1,FONT_Screen,3);
 	};
 	B_Build_Settings_Diag();
 };

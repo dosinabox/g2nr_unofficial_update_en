@@ -45,7 +45,7 @@ func void Use_SaturasFirstMessage()
 			Log_CreateTopic(TOPIC_Addon_RingOfWater,LOG_MISSION);
 			Log_SetTopicStatus(TOPIC_Addon_RingOfWater,LOG_RUNNING);
 			B_LogNextEntry_Instant(TOPIC_Addon_RingOfWater,"There is a community that calls itself the 'Ring of Water'. The Water Mages seem to be the commanders of this community.");
-			Log_AddEntry(TOPIC_Addon_RingOfWater,"Кавалорн принадлежит к 'Кольцу Воды'.");
+			Log_AddEntry(TOPIC_Addon_RingOfWater,"Cavalorn belongs to the 'Ring of Water'.");
 			SC_KnowsRanger = TRUE;
 		}
 		else
