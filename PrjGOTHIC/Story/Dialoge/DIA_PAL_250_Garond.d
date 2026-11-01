@@ -994,7 +994,7 @@ func void DIA_Garond_OricExperte_Info()
 	{
 		AI_Output(self,other,"DIA_Garond_DragonPlettBericht_10_08");	//I have other things to worry about. My strategic officer Oric can tell you more about that.
 		B_LogEntry(TOPIC_DRACHENJAGD,"Garond is bound to be interested how matters stand with the dragons, though he creates the impression he doesn't care two hoots.");
-		Log_AddEntry(TOPIC_DRACHENJAGD,"У офицера Орика, отвечающего за стратегию, возможно, есть полезная информация для меня.");
+		Log_AddEntry(TOPIC_DRACHENJAGD,"Garond's strategic officer Oric may have some useful information for me.");
 	}
 	else
 	{

@@ -337,8 +337,8 @@ func void B_Xardas_ClawIsLost()
 
 func void B_Xardas_ClawReaction()
 {
-	AI_Output(self,other,"DIA_Addon_Xardas_AddonSuccess_14_08");	//(жадно) Как интересно...
-	AI_Output(self,other,"DIA_Addon_Xardas_AddonSuccess_14_09");	//Это оружие может нам очень помочь. Но оно также и очень опасно.
+	AI_Output(self,other,"DIA_Addon_Xardas_AddonSuccess_14_08");	//(greedily) How very interesting.
+	AI_Output(self,other,"DIA_Addon_Xardas_AddonSuccess_14_09");	//This weapon can be of great use to us. But it is also extremely dangerous.
 	B_GivePlayerXP(XP_Ambient * 3);
 };
 

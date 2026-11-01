@@ -91,7 +91,7 @@ func void DIA_Opolos_HowLong_Info()
 		MIS_HelpOpolos = LOG_RUNNING;
 		Log_CreateTopic(TOPIC_OpolosStudy,LOG_MISSION);
 		Log_SetTopicStatus(TOPIC_OpolosStudy,LOG_RUNNING);
-		B_LogEntry(TOPIC_OpolosStudy,"Ополос пасет овец, а хотел бы изучать свитки в библиотеке.");
+		B_LogEntry(TOPIC_OpolosStudy,"Opolos guards the sheep. He'd like to study the writings in the library.");
 	};
 };
 

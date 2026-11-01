@@ -414,7 +414,7 @@ instance DIA_Igaraz_BabosBelongings(C_Info)
 	nr = 31;
 	condition = DIA_Igaraz_BabosBelongings_Condition;
 	information = DIA_Igaraz_BabosBelongings_Info;
-	description = "У тебя есть кое-что, принадлежащее Бабо.";
+	description = "You've got something which belongs to Babo.";
 };
 
 

@@ -60,7 +60,7 @@ func void DIA_Cipher_TradeWhat_Info()
 	AI_Output(self,other,"DIA_Cipher_TradeWhat_07_03");	//Many of the mercenaries like a little smoke now and then. I've earned a small fortune on the side.
 	AI_Output(self,other,"DIA_Cipher_TradeWhat_07_04");	//But some bastard stole all the weed from my chest!
 	Log_CreateTopic(TOPIC_SoldierTrader,LOG_NOTE);
-	B_LogEntries(TOPIC_SoldierTrader,"Сифер - торговец на ферме Онара.");
+	B_LogEntries(TOPIC_SoldierTrader,"Cipher is a merchant on Onar's farm.");
 	Log_CreateTopic(TOPIC_CipherPaket,LOG_MISSION);
 	Log_SetTopicStatus(TOPIC_CipherPaket,LOG_RUNNING);
 	B_LogNextEntry(TOPIC_CipherPaket,"The mercenary Cipher has lost a package of swampweed.");

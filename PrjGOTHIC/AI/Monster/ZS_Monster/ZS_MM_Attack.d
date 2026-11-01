@@ -61,7 +61,7 @@ func int ZS_MM_Attack_Loop()
 	if(self.guild == GIL_DRAGON)
 	{
 		B_DragonHeal(self);
-		//костыли для перехода из режима ближнего боя к магии: начало
+		//workaround for switching from melee mode to magic: start
 		if(Npc_IsInFightMode(self,FMODE_FIST) && (Npc_GetDistToNpc(self,other) > FIGHT_DIST_DRAGON_MAGIC))
 		{
 			AI_RemoveWeapon(self);
@@ -74,7 +74,7 @@ func int ZS_MM_Attack_Loop()
 			AI_RemoveWeapon(self);
 		};
 	}
-	//костыли для перехода из режима ближнего боя к магии: конец
+	//workaround for switching from melee mode to magic: end
 	else if((self.guild == GIL_STONEGUARDIAN) && (RavenIsDead == TRUE))
 	{
 		B_KillNpc(self);

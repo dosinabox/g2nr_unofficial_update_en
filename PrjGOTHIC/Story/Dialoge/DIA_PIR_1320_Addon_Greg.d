@@ -311,8 +311,8 @@ func void DIA_Addon_Greg_AboutCanyon_Compadres()
 
 func void DIA_Addon_Greg_AboutCanyon_Job()
 {
-	AI_Output(other,self,"DIA_Addon_Greg_AboutCanyon_Job_15_00");	//А что это за звери, которых я должен убить?
-	AI_Output(self,other,"DIA_Addon_Greg_AboutCanyon_Job_01_01");	//Избавься от бритвозубов! Другие существа не опасны.
+	AI_Output(other,self,"DIA_Addon_Greg_AboutCanyon_Job_15_00");	//What beasts am I supposed to kill?
+	AI_Output(self,other,"DIA_Addon_Greg_AboutCanyon_Job_01_01");	//Get rid of the razors! The other creatures are harmless.
 	B_GregHints_Razors();
 	Info_ClearChoices(DIA_Addon_Greg_AboutCanyon);
 };

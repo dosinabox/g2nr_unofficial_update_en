@@ -64,7 +64,7 @@ func string B_GetStoryPointName(var int mainStoryPoint)
 	}
 	else if(mainStoryPoint == SP_C4_P2)
 	{
-		text = ConcatStrings(text,"убиты все драконы");
+		text = ConcatStrings(text,"all dragons are dead");
 	}
 	else if(mainStoryPoint == SP_C5_P1)
 	{
@@ -76,7 +76,7 @@ func string B_GetStoryPointName(var int mainStoryPoint)
 	}
 	else if(mainStoryPoint == SP_C5_P3)
 	{
-		text = ConcatStrings(text,"готов к отплытию");
+		text = ConcatStrings(text,"ready for departure");
 	}
 	else if(mainStoryPoint == SP_C6_P1)
 	{
@@ -88,7 +88,7 @@ func string B_GetStoryPointName(var int mainStoryPoint)
 	}
 	else if(mainStoryPoint == SP_C6_P3)
 	{
-		text = ConcatStrings(text,"убит дракон-нежить");
+		text = ConcatStrings(text,"undead dragon is dead");
 	};
 	return text;
 };
@@ -102,7 +102,7 @@ func string B_GetAddonStoryPointName(var int addonStoryPoint)
 	}
 	else if(addonStoryPoint == SP_A2)
 	{
-		text = "2: вступление в Кольцо";
+		text = "2: joined the Ring";
 	}
 	else if(addonStoryPoint == SP_A3)
 	{
@@ -114,7 +114,7 @@ func string B_GetAddonStoryPointName(var int addonStoryPoint)
 	}
 	else if(addonStoryPoint == SP_A5)
 	{
-		text = "5: убит Ворон";
+		text = "5: Raven is dead";
 	};
 	return text;
 };

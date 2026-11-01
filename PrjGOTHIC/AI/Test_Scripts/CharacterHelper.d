@@ -158,7 +158,7 @@ func void B_UnEquipAllTempBonusItems()
 	B_UnEquipHeroItem(ItAm_Mana_Angar_MIS);
 	B_UnEquipHeroItem(ItAm_Hp_Regen);
 	B_UnEquipHeroItem(ItAm_Mana_Regen);
-	//костыли для исправления удаления экипированных колец и амулета жрецов
+	//workaround to fix the deletion of equipped rings and amulet of the Priests
 	if(MA_Amulett_Equipped == TRUE)
 	{
 		B_RemoveEveryInvItem(hero,ItAm_Addon_MANA);
@@ -3711,19 +3711,19 @@ func string B_BuildCurrentRegenerateValue(var int stats)
 	if(stats == ATR_REGENERATEMANA)
 	{
 		next = ATR_Training[ATR_REGENERATEMANA] - 1;
-		concatText = "Регенерация маны (1 ед. в ";
+		concatText = "Mana regeneration (1 per ";
 	}
 	else if(stats == ATR_REGENERATEHP)
 	{
 		next = ATR_Training[ATR_REGENERATEHP] - 1;
-		concatText = "Регенерация здоровья (1 ед. в ";
+		concatText = "Health regeneration (1 per ";
 	};
 	if(next < 0)
 	{
 		next = 30;
 	};
 	concatText = ConcatStrings(concatText,IntToString(next));
-	concatText = ConcatStrings(concatText," секунд, ");
+	concatText = ConcatStrings(concatText," seconds, ");
 	concatText = ConcatStrings(concatText,IntToString(cost));
 	if(cost >= 5)
 	{

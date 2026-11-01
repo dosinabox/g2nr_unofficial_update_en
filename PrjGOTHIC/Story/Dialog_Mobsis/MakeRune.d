@@ -6,7 +6,7 @@
 		if(!Npc_HasItems(self,ItMi_Pliers))
 		{
 			AI_PlayAni(self,"T_DONTKNOW");
-			AI_PrintScreen("Требуются щипцы!",-1,YPOS_GoldGiven,FONT_ScreenSmall,2);
+			AI_PrintScreen("Pliers are required!",-1,YPOS_GoldGiven,FONT_ScreenSmall,2);
 			return FALSE;
 		};
 	};

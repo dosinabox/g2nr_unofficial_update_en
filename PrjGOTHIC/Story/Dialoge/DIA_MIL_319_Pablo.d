@@ -146,7 +146,7 @@ func void DIA_Pablo_HakonBandits_Info()
 		AI_Output(self,other,"DIA_Pablo_Banditen_12_06");	//Yeah, we suspect they have a fence in the city. But we haven't been able to catch the guy yet.
 		AI_Output(self,other,"DIA_Pablo_Banditen_12_07");	//If you find out anything about the business, remember Lord Andre has posted a bounty for the fence.
 		SC_KnowsCitySmuggler = TRUE;
-		Log_AddEntry(TOPIC_HakonBanditen,"Эти бандиты, вероятно, состоят в сговоре с кем-то из городских дельцов. Лорд Андрэ назначил награду за голову этого дельца.");
+		Log_AddEntry(TOPIC_HakonBanditen,"The bandits are probably in cahoots with some dealer in the city. Lord Andre's got a reward out for the dealer.");
 	};
 };
 

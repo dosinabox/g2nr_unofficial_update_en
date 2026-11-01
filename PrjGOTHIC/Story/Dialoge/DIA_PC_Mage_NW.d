@@ -541,7 +541,7 @@ func void DIA_MiltenNW_KnowWhereEnemy_Info()
 		}
 		else
 		{
-			AI_Output(self,other,"DIA_MiltenNW_KnowWhereEnemy_03_04_add");	//И не забудь Лестера.
+			AI_Output(self,other,"DIA_MiltenNW_KnowWhereEnemy_03_04_add");	//And don't forget Lester.
 			B_MiltenTalkAboutLester();
 		};
 		if(SCToldLesterHeKnowWhereEnemy == FALSE)

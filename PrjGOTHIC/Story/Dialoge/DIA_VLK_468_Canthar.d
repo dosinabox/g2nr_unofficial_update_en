@@ -60,18 +60,18 @@ func int DIA_Canthar_PersonalCRIMES_Condition()
 		{
 			if(Canthar_Sperre == FALSE)
 			{
-				//не был в тюрьме, торговцы не игнорят
+				//no prison, not ignored by traders
 				return TRUE;
 			}
 			else
 			{
-				//не был в тюрьме, торговцы игнорят
+				//no prison, ignored by traders
 				return FALSE;
 			};
 		}
 		else if(Canthar_Sperre == FALSE)
 		{
-			//был в тюрьме, вышел, торговцы не игнорят
+			//was in prison, released, not ignored by traders
 			return TRUE;
 		};
 	};

@@ -10,7 +10,7 @@ var int Normalwaffen;
 		if(!Npc_HasItems(self,ItMw_1H_Mace_L_04))
 		{
 			AI_PlayAni(self,"T_DONTKNOW");
-			AI_PrintScreen("Требуется молот кузнеца!",-1,YPOS_GoldGiven,FONT_ScreenSmall,2);
+			AI_PrintScreen("Smith's Hammer is required!",-1,YPOS_GoldGiven,FONT_ScreenSmall,2);
 			return FALSE;
 		};
 	};
