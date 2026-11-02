@@ -1119,7 +1119,7 @@ func void DIA_Addon_Lares_RangerHelp_geld()
 	}
 	else
 	{
-		AI_Output(self,other,"DIA_Addon_Lares_RangerHelp_geld_09_01_add");	//А кому они не нужны? Извини, но я сам поиздержался.
+		AI_Output(self,other,"DIA_Addon_Lares_RangerHelp_geld_09_01_add");	//Don't we all? Sorry, but I have none to give you.
 	};
 	DIA_Addon_Lares_RangerHelp_gilde_OneTime_geld = TRUE;
 	RangerHelp_LehmarKohle = TRUE;
@@ -2575,7 +2575,7 @@ func void DIA_Lares_AnyNews_Info()
 				AI_Output(self,other,"DIA_Lares_AnyNews_09_08");	//If you want to learn more, you should ask Hodges, he was in the city with Bennet.
 				if(!Npc_KnowsInfo(other,DIA_Hodges_BennetsCrime))
 				{
-					Log_AddEntry(TOPIC_RescueBennet,"Чтобы узнать больше, мне надо поговорить с его учеником Ходжесом.");
+					Log_AddEntry(TOPIC_RescueBennet,"I can learn the details from Hodges, his apprentice.");
 				};
 			};
 		};

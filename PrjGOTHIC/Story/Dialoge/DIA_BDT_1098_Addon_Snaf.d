@@ -221,7 +221,7 @@ func void DIA_Addon_Snaf_Abrechnung_Info()
 		AI_Output(self,other,"DIA_Addon_Snaf_Abrechnung_01_03");	//You'll have to break off your connection with him, otherwise you'll never have a chance of finding the one responsible for the attack.
 		if(Snaf_Tip_Senyan == FALSE)
 		{
-			B_LogEntry(TOPIC_Addon_Senyan,"я должен порвать отношени€ с —ень€ном. Ќо нападать на него напр€мую было бы глупо, поэтому € должен сначала с ним поговорить.");
+			B_LogEntry(TOPIC_Addon_Senyan,"I should end my relationship with Senyan. It wouldn't be very smart to attack him directly though. I should talk to him before that..");
 			Snaf_Tip_Senyan = TRUE;
 		};
 	}

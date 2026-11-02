@@ -40,7 +40,7 @@ func void DIA_Khaled_Hallo_Info()
 		}
 		else
 		{
-			AI_Output(self,other,"DIA_Khaled_Hallo_11_01_add");	//А у тебя есть хотя бы приличное оружие?
+			AI_Output(self,other,"DIA_Khaled_Hallo_11_01_add");	//Do you even have a decent weapon?
 		};
 		if(!Npc_KnowsInfo(other,DIA_Bennet_HALLO))
 		{

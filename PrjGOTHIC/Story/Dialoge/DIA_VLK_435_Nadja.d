@@ -112,7 +112,7 @@ func int DIA_Addon_Nadja_LuciaInfo_Condition()
 		{
 			if(Nadja_LuciaInfo == TRUE)
 			{
-				DIA_Addon_Nadja_LuciaInfo.description = "Ну, а теперь мы можем поговорить?";
+				DIA_Addon_Nadja_LuciaInfo.description = "So can we talk NOW?";
 				return TRUE;
 			};
 			if((SC_HearedAboutMissingPeople == TRUE) && (SCKnowsMissingPeopleAreInAddonWorld == FALSE))

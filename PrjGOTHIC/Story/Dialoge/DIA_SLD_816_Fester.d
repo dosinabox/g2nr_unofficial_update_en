@@ -360,7 +360,7 @@ func int DIA_Fester_PERMPruegel_Condition()
 		}
 		else
 		{
-			DIA_Fester_PERMPruegel.description = "Я думаю, тебе не помешает трепка.";
+			DIA_Fester_PERMPruegel.description = "I think your hide could do with tanning.";
 		};
 		return TRUE;
 	};

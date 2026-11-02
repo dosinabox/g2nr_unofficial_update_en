@@ -511,7 +511,7 @@ func void DIA_Hakon_Kapitel2_Info()
 	}
 	else
 	{
-		AI_Output(self,other,"DIA_Hakon_Add_12_24_add");	//Я теперь могу предложить новое оружие. Тебе это интересно?
+		AI_Output(self,other,"DIA_Hakon_Add_12_24_add");	//I can now offer you some new weapons. Are you interested?
 	};
 };
 

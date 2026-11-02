@@ -265,7 +265,7 @@ instance DIA_Ramirez_Teach(C_Info)
 	condition = DIA_Ramirez_Teach_Condition;
 	information = DIA_Ramirez_Teach_Info;
 	permanent = TRUE;
-//	description = B_BuildLearnString("Научи меня пользоваться отмычками",B_GetLearnCostTalent(other,NPC_TALENT_PICKLOCK,1));
+//	description = B_BuildLearnString("Show me how to pick a lock",B_GetLearnCostTalent(other,NPC_TALENT_PICKLOCK,1));
 	description = B_BuildLearnString(NAME_Skill_PickLock,B_GetLearnCostTalent(other,NPC_TALENT_PICKLOCK,1));
 };
 

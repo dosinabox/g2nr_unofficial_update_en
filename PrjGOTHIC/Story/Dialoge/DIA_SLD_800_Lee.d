@@ -53,7 +53,7 @@ func void DIA_Lee_EXIT_Info()
 {
 	if(C_Lee_ReadyToGiveRune())
 	{
-		AI_Output(self,other,"DIA_Lee_DoAboutBennet_04_07_add");	//„уть не забыл...
+		AI_Output(self,other,"DIA_Lee_DoAboutBennet_04_07_add");	//Before I forget ...
 		B_Lee_Teleport();
 	}
 	else

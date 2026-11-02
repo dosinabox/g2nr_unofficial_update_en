@@ -840,7 +840,7 @@ instance DIA_Pyrokar_TEACH(C_Info)
 	condition = DIA_Pyrokar_TEACH_Condition;
 	information = DIA_Pyrokar_TEACH_Info;
 	permanent = TRUE;
-//	description = B_BuildLearnString("Обучи меня последнему Кругу магии",B_GetLearnCostTalent(other,NPC_TALENT_MAGE,6));
+//	description = B_BuildLearnString("Teach me the last Circle of Magic",B_GetLearnCostTalent(other,NPC_TALENT_MAGE,6));
 	description = B_BuildLearnString(NAME_Circle_6,B_GetLearnCostTalent(other,NPC_TALENT_MAGE,6));
 };
 

@@ -38,8 +38,8 @@ func void B_SetHeroExp(var int levels)
 		B_LevelUp(levels);
 	};
 	hero.exp = B_GetCurrentLevelExp(hero);
-	PrintScreen(ConcatStrings("Макс. здоровье: ",IntToString(hero.attribute[ATR_HITPOINTS_MAX])),-1,55,FONT_Screen,2);
-	PrintScreen(ConcatStrings("Очки обучения: ",IntToString(hero.lp)),-1,60,FONT_Screen,2);
+	PrintScreen(ConcatStrings("Max hit points: ",IntToString(hero.attribute[ATR_HITPOINTS_MAX])),-1,55,FONT_Screen,2);
+	PrintScreen(ConcatStrings("Learning Points: ",IntToString(hero.lp)),-1,60,FONT_Screen,2);
 };
 
 func void B_SetKDFRunes()
@@ -760,7 +760,7 @@ func void CH_Lernpunkte_BACK()
 func void CH_Lernpunkte_0()
 {
 	hero.lp = 0;
-	PrintScreen("Очки обучения обнулены",-1,-1,FONT_Screen,3);
+	PrintScreen("Learning Points reset",-1,-1,FONT_Screen,3);
 	CH_Lernpunkte_Info();
 };
 
@@ -3950,11 +3950,11 @@ func void CH_Skin_Info()
 {
 	Info_ClearChoices(CH_Skin);
 	Info_AddChoice(CH_Skin,Dialog_Back,CH_Skin_BACK);
-	Info_AddChoice(CH_Skin,B_BuildOptionString("Без одежды",NakedBodySkin,TRUE),CH_Skin_Naked);
-	Info_AddChoice(CH_Skin,B_BuildOptionString("Татуировки",TattoosBodySkin,TRUE),CH_Skin_Tattoos);
-	Info_AddChoice(CH_Skin,B_BuildOptionString("Сиквел",SequelBodySkin,TRUE),CH_Skin_Sequel);
-	Info_AddChoice(CH_Skin,B_BuildOptionString("Готика 2",G2BodySkin,TRUE),CH_Skin_G2);
-	Info_AddChoice(CH_Skin,B_BuildOptionString("Готика 1",G1BodySkin,TRUE),CH_Skin_G1);
+	Info_AddChoice(CH_Skin,B_BuildOptionString("Naked",NakedBodySkin,TRUE),CH_Skin_Naked);
+	Info_AddChoice(CH_Skin,B_BuildOptionString("Tattoos",TattoosBodySkin,TRUE),CH_Skin_Tattoos);
+	Info_AddChoice(CH_Skin,B_BuildOptionString("Sequel",SequelBodySkin,TRUE),CH_Skin_Sequel);
+	Info_AddChoice(CH_Skin,B_BuildOptionString("Gothic 2",G2BodySkin,TRUE),CH_Skin_G2);
+	Info_AddChoice(CH_Skin,B_BuildOptionString("Gothic 1",G1BodySkin,TRUE),CH_Skin_G1);
 };
 
 func void CH_Skin_BACK()
@@ -4009,7 +4009,7 @@ instance CH_Equipment(C_Info)
 	condition = CH_Equipment_Condition;
 	information = CH_Equipment_Info;
 	permanent = TRUE;
-	description = "Получить снаряжение";
+	description = "Get the basic equipment";
 };
 
 
@@ -4024,7 +4024,7 @@ func int CH_Equipment_Condition()
 func void CH_Equipment_Info()
 {
 	B_GiveBasicEquipment(hero);
-	PrintScreen("Снаряжение обновлено",-1,-1,FONT_Screen,3);
+	PrintScreen("Basic equipment updated",-1,-1,FONT_Screen,3);
 };
 
 

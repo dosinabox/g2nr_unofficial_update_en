@@ -357,7 +357,7 @@ instance DIA_Addon_Bill_LearnTalent(C_Info)
 	condition = DIA_Addon_Bill_LearnTalent_Condition;
 	information = DIA_Addon_Bill_LearnTalent_Info;
 	permanent = TRUE;
-//	description = B_BuildLearnString("Обучи меня карманным кражам",B_GetLearnCostTalent(other,NPC_TALENT_PICKPOCKET,1));
+//	description = B_BuildLearnString("Show me how to pick pockets",B_GetLearnCostTalent(other,NPC_TALENT_PICKPOCKET,1));
 	description = B_BuildLearnString(NAME_Skill_PickPocket,B_GetLearnCostTalent(other,NPC_TALENT_PICKPOCKET,1));
 };
 

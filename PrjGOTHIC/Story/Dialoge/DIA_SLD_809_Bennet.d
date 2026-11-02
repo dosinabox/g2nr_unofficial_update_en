@@ -420,7 +420,7 @@ instance DIA_Bennet_TeachCOMMON(C_Info)
 	condition = DIA_Bennet_TeachCOMMON_Condition;
 	information = DIA_Bennet_TeachCOMMON_Info;
 	permanent = TRUE;
-//	description = B_BuildLearnString("Научиться кузнечному делу",B_GetLearnCostTalent(other,NPC_TALENT_SMITH,WEAPON_Common));
+//	description = B_BuildLearnString("Teach me how to forge a sword",B_GetLearnCostTalent(other,NPC_TALENT_SMITH,WEAPON_Common));
 	description = B_BuildLearnString(NAME_Skill_Smith,B_GetLearnCostTalent(other,NPC_TALENT_SMITH,WEAPON_Common));
 };
 
