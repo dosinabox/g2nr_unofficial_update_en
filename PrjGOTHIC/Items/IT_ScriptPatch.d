@@ -168,53 +168,53 @@ func void UseAttributesBook()
 		Doc_SetFont(nDocID,0,FONT_Book);
 		Doc_PrintLine(nDocID,0,"");
 		Doc_PrintLine(nDocID,0,ConcatStrings("—ила: ",IntToString(hero.attribute[ATR_STRENGTH])));
-		Doc_PrintLine(nDocID,0,ConcatStrings(IntToString(ATR_Training[ATR_STRENGTH])," - учител€"));
-		Doc_PrintLine(nDocID,0,ConcatStrings(IntToString(ATR_PermBonus[ATR_STRENGTH])," - посто€нные бонусы"));
-		Doc_PrintLine(nDocID,0,ConcatStrings(IntToString(ATR_TempBonus[ATR_STRENGTH])," - временные бонусы"));
+		Doc_PrintLine(nDocID,0,ConcatStrings(IntToString(ATR_Training[ATR_STRENGTH])," - teachers"));
+		Doc_PrintLine(nDocID,0,ConcatStrings(IntToString(ATR_PermBonus[ATR_STRENGTH])," - permanent bonuses"));
+		Doc_PrintLine(nDocID,0,ConcatStrings(IntToString(ATR_TempBonus[ATR_STRENGTH])," - temp bonuses"));
 		Doc_PrintLine(nDocID,0,"");
 		Doc_PrintLine(nDocID,0,ConcatStrings("Ћовкость: ",IntToString(hero.attribute[ATR_DEXTERITY])));
-		Doc_PrintLine(nDocID,0,ConcatStrings(IntToString(ATR_Training[ATR_DEXTERITY])," - учител€"));
-		Doc_PrintLine(nDocID,0,ConcatStrings(IntToString(ATR_PermBonus[ATR_DEXTERITY])," - посто€нные бонусы"));
-		Doc_PrintLine(nDocID,0,ConcatStrings(IntToString(ATR_TempBonus[ATR_DEXTERITY])," - временные бонусы"));
+		Doc_PrintLine(nDocID,0,ConcatStrings(IntToString(ATR_Training[ATR_DEXTERITY])," - teachers"));
+		Doc_PrintLine(nDocID,0,ConcatStrings(IntToString(ATR_PermBonus[ATR_DEXTERITY])," - permanent bonuses"));
+		Doc_PrintLine(nDocID,0,ConcatStrings(IntToString(ATR_TempBonus[ATR_DEXTERITY])," - temp bonuses"));
 		Doc_PrintLine(nDocID,0,"");
 		Doc_PrintLine(nDocID,0,ConcatStrings("ћакс. мана: ",IntToString(hero.attribute[ATR_MANA_MAX])));
-		Doc_PrintLine(nDocID,0,ConcatStrings(IntToString(ATR_Training[ATR_MANA_MAX])," - учител€"));
-		Doc_PrintLine(nDocID,0,ConcatStrings(IntToString(ATR_PermBonus[ATR_MANA_MAX])," - посто€нные бонусы"));
-		Doc_PrintLine(nDocID,0,ConcatStrings(IntToString(ATR_TempBonus[ATR_MANA_MAX])," - временные бонусы"));
+		Doc_PrintLine(nDocID,0,ConcatStrings(IntToString(ATR_Training[ATR_MANA_MAX])," - teachers"));
+		Doc_PrintLine(nDocID,0,ConcatStrings(IntToString(ATR_PermBonus[ATR_MANA_MAX])," - permanent bonuses"));
+		Doc_PrintLine(nDocID,0,ConcatStrings(IntToString(ATR_TempBonus[ATR_MANA_MAX])," - temp bonuses"));
 		Doc_PrintLine(nDocID,0,"");
 		Doc_PrintLine(nDocID,0,ConcatStrings("ћакс. здоровье: ",IntToString(hero.attribute[ATR_HITPOINTS_MAX])));
-		Doc_PrintLine(nDocID,0,ConcatStrings(IntToString(ATR_Training[ATR_HITPOINTS_MAX])," - учител€"));
-		Doc_PrintLine(nDocID,0,ConcatStrings(IntToString(ATR_PermBonus[ATR_HITPOINTS_MAX])," - посто€нные бонусы"));
-		Doc_PrintLine(nDocID,0,ConcatStrings(IntToString(ATR_TempBonus[ATR_HITPOINTS_MAX])," - временные бонусы"));
+		Doc_PrintLine(nDocID,0,ConcatStrings(IntToString(ATR_Training[ATR_HITPOINTS_MAX])," - teachers"));
+		Doc_PrintLine(nDocID,0,ConcatStrings(IntToString(ATR_PermBonus[ATR_HITPOINTS_MAX])," - permanent bonuses"));
+		Doc_PrintLine(nDocID,0,ConcatStrings(IntToString(ATR_TempBonus[ATR_HITPOINTS_MAX])," - temp bonuses"));
 		Doc_SetMargins(nDocID,-1,30,20,275,20,1);
 		Doc_SetFont(nDocID,1,FONT_Book);
 		Doc_PrintLine(nDocID,1,"");
 		Doc_PrintLine(nDocID,1,ConcatStrings("ќдноручное оружие: ",IntToString(hero.HitChance[NPC_TALENT_1H])));
-		Doc_PrintLine(nDocID,1,ConcatStrings(IntToString(TAL_Training[NPC_TALENT_1H])," - учител€"));
-		Doc_PrintLine(nDocID,1,ConcatStrings(IntToString(TAL_PermBonus[NPC_TALENT_1H])," - посто€нные бонусы"));
-		Doc_PrintLine(nDocID,1,ConcatStrings(IntToString(TAL_TempBonus[NPC_TALENT_1H])," - временные бонусы"));
+		Doc_PrintLine(nDocID,1,ConcatStrings(IntToString(TAL_Training[NPC_TALENT_1H])," - teachers"));
+		Doc_PrintLine(nDocID,1,ConcatStrings(IntToString(TAL_PermBonus[NPC_TALENT_1H])," - permanent bonuses"));
+		Doc_PrintLine(nDocID,1,ConcatStrings(IntToString(TAL_TempBonus[NPC_TALENT_1H])," - temp bonuses"));
 		Doc_PrintLine(nDocID,1,"");
 		Doc_PrintLine(nDocID,1,ConcatStrings("ƒвуручное оружие: ",IntToString(hero.HitChance[NPC_TALENT_2H])));
-		Doc_PrintLine(nDocID,1,ConcatStrings(IntToString(TAL_Training[NPC_TALENT_2H])," - учител€"));
-		Doc_PrintLine(nDocID,1,ConcatStrings(IntToString(TAL_PermBonus[NPC_TALENT_2H])," - посто€нные бонусы"));
-		Doc_PrintLine(nDocID,1,ConcatStrings(IntToString(TAL_TempBonus[NPC_TALENT_2H])," - временные бонусы"));
+		Doc_PrintLine(nDocID,1,ConcatStrings(IntToString(TAL_Training[NPC_TALENT_2H])," - teachers"));
+		Doc_PrintLine(nDocID,1,ConcatStrings(IntToString(TAL_PermBonus[NPC_TALENT_2H])," - permanent bonuses"));
+		Doc_PrintLine(nDocID,1,ConcatStrings(IntToString(TAL_TempBonus[NPC_TALENT_2H])," - temp bonuses"));
 		Doc_PrintLine(nDocID,1,"");
-		Doc_PrintLine(nDocID,1,ConcatStrings("Ћуки: ",IntToString(hero.HitChance[NPC_TALENT_BOW])));
-		Doc_PrintLine(nDocID,1,ConcatStrings(IntToString(TAL_Training[NPC_TALENT_BOW])," - учител€"));
-		Doc_PrintLine(nDocID,1,ConcatStrings(IntToString(TAL_PermBonus[NPC_TALENT_BOW])," - посто€нные бонусы"));
-		Doc_PrintLine(nDocID,1,ConcatStrings(IntToString(TAL_TempBonus[NPC_TALENT_BOW])," - временные бонусы"));
+		Doc_PrintLine(nDocID,1,ConcatStrings("Bows: ",IntToString(hero.HitChance[NPC_TALENT_BOW])));
+		Doc_PrintLine(nDocID,1,ConcatStrings(IntToString(TAL_Training[NPC_TALENT_BOW])," - teachers"));
+		Doc_PrintLine(nDocID,1,ConcatStrings(IntToString(TAL_PermBonus[NPC_TALENT_BOW])," - permanent bonuses"));
+		Doc_PrintLine(nDocID,1,ConcatStrings(IntToString(TAL_TempBonus[NPC_TALENT_BOW])," - temp bonuses"));
 		Doc_PrintLine(nDocID,1,"");
-		Doc_PrintLine(nDocID,1,ConcatStrings("јрбалеты: ",IntToString(hero.HitChance[NPC_TALENT_CROSSBOW])));
-		Doc_PrintLine(nDocID,1,ConcatStrings(IntToString(TAL_Training[NPC_TALENT_CROSSBOW])," - учител€"));
-		Doc_PrintLine(nDocID,1,ConcatStrings(IntToString(TAL_PermBonus[NPC_TALENT_CROSSBOW])," - посто€нные бонусы"));
-		Doc_PrintLine(nDocID,1,ConcatStrings(IntToString(TAL_TempBonus[NPC_TALENT_CROSSBOW])," - временные бонусы"));
+		Doc_PrintLine(nDocID,1,ConcatStrings("Crossbows: ",IntToString(hero.HitChance[NPC_TALENT_CROSSBOW])));
+		Doc_PrintLine(nDocID,1,ConcatStrings(IntToString(TAL_Training[NPC_TALENT_CROSSBOW])," - teachers"));
+		Doc_PrintLine(nDocID,1,ConcatStrings(IntToString(TAL_PermBonus[NPC_TALENT_CROSSBOW])," - permanent bonuses"));
+		Doc_PrintLine(nDocID,1,ConcatStrings(IntToString(TAL_TempBonus[NPC_TALENT_CROSSBOW])," - temp bonuses"));
 		Doc_Show(nDocID);
 	};
 };
 
 instance PickPocketSyncer(C_Item)
 {
-	name = "–уна обновлени€";
+	name = "Update rune";
 	mainflag = ITEM_KAT_DOCS;
 	flags = ITEM_MISSION;
 	value = 0;
@@ -222,7 +222,7 @@ instance PickPocketSyncer(C_Item)
 	material = MAT_STONE;
 	scemeName = "MAP";
 	description = name;
-	text[0] = "ќбновить предметы дл€ кражи.";
+	text[0] = "Update items for stealing.";
 	on_state[0] = UsePickPocketSyncer;
 	inv_rotz = 180;
 	inv_rotx = 90;
@@ -233,7 +233,7 @@ instance PickPocketSyncer(C_Item)
 func void UsePickPocketSyncer()
 {
 	B_SyncItemsToSteal();
-	PrintScreen("ѕредметы дл€ кражи обновлены",-1,55,FONT_Screen,4);
+	PrintScreen("Items for stealing updated",-1,55,FONT_Screen,4);
 };
 
 instance MobsiBrief(C_Item)

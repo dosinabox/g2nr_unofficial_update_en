@@ -213,7 +213,7 @@ func void B_Sekob_Kassieren()
 
 func void DIA_Sekob_Defeated_hart()
 {
-	AI_Output(other,self,"DIA_Sekob_Kassieren_15_00_add");	//Заплати ренту, или я убью тебя.
+	AI_Output(other,self,"DIA_Sekob_Kassieren_15_00_add");	//Pay your rent, now, or I'll kill you.
 	B_Sekob_Kassieren();
 };
 

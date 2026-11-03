@@ -199,7 +199,7 @@ func void DIA_Baltram_Trick_Info()
 	Log_CreateTopic(TOPIC_Baltram,LOG_MISSION);
 	Log_SetTopicStatus(TOPIC_Baltram,LOG_RUNNING);
 	B_LogEntries(TOPIC_Baltram,"If I bring Baltram his delivery, he'll pay me 50 pieces of gold.");
-	B_LogNextEntry(TOPIC_Nagur,"Бальтрам нанял меня в качестве мальчика на побегушках. Теперь я должен доставить ему посылку с фермы Акила.");
+	B_LogNextEntry(TOPIC_Nagur,"Baltram has employed me as an errand-boy. Now I have to collect a delivery from Akil's farm.");
 };
 
 

@@ -315,7 +315,7 @@ func void DIA_Rod_StarkGenug_Info()
 	MIS_RodSword = LOG_RUNNING;
 	Log_CreateTopic(TOPIC_RodWette,LOG_MISSION);
 	Log_SetTopicStatus(TOPIC_RodWette,LOG_RUNNING);
-	B_LogEntry(TOPIC_RodWette,"Наемник Род думает, что я не смогу удержать его меч.");
+	B_LogEntry(TOPIC_RodWette,"The mercenary Rod doesn't think I can hold up his sword.");
 };
 
 
@@ -417,7 +417,7 @@ func void DIA_Rod_Wette_Yes()
 			AI_Output(self,other,"DIA_Rod_Wette_Yes_06_06");	//I never expected that. You really don't look like you have that much strength in you.
 			AI_Output(self,other,"DIA_Rod_Wette_Yes_06_07");	//Well - I guess I just lost 30 gold pieces. Here you are.
 			B_GiveInvItems(self,other,ItMi_Gold,60);
-			B_LogEntry(TOPIC_RodWette,"Я смог удержать меч Рода.");
+			B_LogEntry(TOPIC_RodWette,"I managed to handle Rod's weapon.");
 			MIS_RodSword = LOG_SUCCESS;
 			B_GivePlayerXP(XP_Rod);
 		}
@@ -425,7 +425,7 @@ func void DIA_Rod_Wette_Yes()
 		{
 			AI_Output(other,self,"DIA_Rod_Wette_Yes_15_08");	//I can't wield this weapon.
 			AI_Output(self,other,"DIA_Rod_Wette_Yes_06_09");	//(laughs) That's what I'm saying!
-			B_LogEntry(TOPIC_RodWette,"Я не смог удержать меч Рода.");
+			B_LogEntry(TOPIC_RodWette,"I couldn't handle Rod's weapon.");
 			MIS_RodSword = LOG_FAILED;
 			B_CheckLog();
 		};

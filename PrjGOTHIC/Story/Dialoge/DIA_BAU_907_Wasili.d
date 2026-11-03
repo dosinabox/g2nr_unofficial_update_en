@@ -140,7 +140,7 @@ func void DIA_Wasili_FirstOldCoin_Info()
 	Info_AddChoice(DIA_Wasili_FirstOldCoin,"It's a deal.",DIA_Wasili_FirstOldCoin_ok);
 	if(WasilisOldCoinOffer == 2)
 	{
-		AI_Output(self,other,"DIA_Wasili_FirstOldCoin_mehr_01_02_add");	//2 золотые монеты за каждую старинную монетку - это мое последнее предложение.
+		AI_Output(self,other,"DIA_Wasili_FirstOldCoin_mehr_01_02_add");	//2 gold coins for every old coin you can bring me, that's my final offer.
 		Info_AddChoice(DIA_Wasili_FirstOldCoin,"In that case, 3 doesn't sound bad.",DIA_Wasili_FirstOldCoin_ZumTeufel);
 	}
 	else

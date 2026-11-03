@@ -159,7 +159,7 @@ func void DIA_Addon_Garvell_MissingPeopleMore_Info()
 	}
 	else
 	{
-		B_LogEntries(TOPIC_Addon_WhoStolePeople,"Похоже, рыбак Фарим что-то знает об исчезновении своего друга Вильяма.");
+		B_LogEntries(TOPIC_Addon_WhoStolePeople,"Farim the fisherman seems to know a thing or two about the disappearance of his friend William.");
 		Log_CreateTopic(TOPIC_Addon_MissingPeople,LOG_MISSION);
 		Log_SetTopicStatus(TOPIC_Addon_MissingPeople,LOG_RUNNING);
 		B_LogNextEntry(TOPIC_Addon_MissingPeople,LogText_Addon_WilliamMissing);

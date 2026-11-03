@@ -182,7 +182,7 @@ func void DIA_Neoras_TEACH_Info()
 		if(Neoras_TeachAlchemy == FALSE)
 		{
 			Log_CreateTopic(TOPIC_KlosterTeacher,LOG_NOTE);
-			B_LogEntry(TOPIC_KlosterTeacher,"Ќеорас может обучить мен€ варить зель€.");
+			B_LogEntry(TOPIC_KlosterTeacher,"Neoras can teach me new potion recipies.");
 			Neoras_TeachAlchemy = TRUE;
 		};
 		Info_ClearChoices(DIA_Neoras_TEACH);

@@ -111,7 +111,7 @@ func void DIA_Jan_Dragons_Reward()
 	}
 	else
 	{
-		AI_Output(self,other,"DIA_Jan_SellWeapons_10_03_add");	//Я могу показать тебе, как ковать хорошее оружие.
+		AI_Output(self,other,"DIA_Jan_SellWeapons_10_03_add");	//I can show you how to forge your own weapon.
 	};
 	B_Jan_TeachPlayer();
 };

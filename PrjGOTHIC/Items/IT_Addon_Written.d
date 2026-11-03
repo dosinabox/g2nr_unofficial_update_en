@@ -201,7 +201,7 @@ func void Use_William_01()
 	Doc_PrintLines(nDocID,0,"From there it should be easy to get away with the boat.");
 	Doc_PrintLine(nDocID,0,"");
 	Doc_PrintLine(nDocID,0,"");
-	Doc_PrintLine(nDocID,0,"∆елаю удачи.");
+	Doc_PrintLine(nDocID,0,"A well-wisher.");
 	Doc_Show(nDocID);
 	if(FoundDeadWilliam == FALSE)
 	{
@@ -210,7 +210,7 @@ func void Use_William_01()
 			Log_CreateTopic(TOPIC_Addon_MissingPeople,LOG_MISSION);
 			Log_SetTopicStatus(TOPIC_Addon_MissingPeople,LOG_RUNNING);
 		};
-		B_LogEntry_Instant(TOPIC_Addon_MissingPeople,"–ыбак из ’ориниса ¬иль€м мертв. я нашел его тело в яркендаре.");
+		B_LogEntry_Instant(TOPIC_Addon_MissingPeople,"Wiliam the fisherman is dead. I found his dead body in Jharkendar.");
 		FoundDeadWilliam = TRUE;
 	};
 };

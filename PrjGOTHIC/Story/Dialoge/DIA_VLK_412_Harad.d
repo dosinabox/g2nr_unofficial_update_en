@@ -473,7 +473,7 @@ func void DIA_Harad_LEHRLING_OK()
 	}
 	else
 	{
-		B_LogEntries(TOPIC_Bonus,"Гарад принял меня в ученики.");
+		B_LogEntries(TOPIC_Bonus,"Harad has accepted me as his apprentice.");
 	};
 	Log_CreateTopic(TOPIC_CityTeacher,LOG_NOTE);
 	if(other.attribute[ATR_STRENGTH] < (T_MED - 30))
@@ -483,7 +483,7 @@ func void DIA_Harad_LEHRLING_OK()
 	}
 	else
 	{
-		B_LogNextEntry(TOPIC_CityTeacher,"Гарад может обучить меня кузнечному делу.");
+		B_LogNextEntry(TOPIC_CityTeacher,"Harad can teach me the art of smithery.");
 	};
 	Info_ClearChoices(DIA_Harad_LEHRLING);
 };

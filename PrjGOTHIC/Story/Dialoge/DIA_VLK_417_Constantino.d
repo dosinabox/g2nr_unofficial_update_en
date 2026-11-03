@@ -55,7 +55,7 @@ func void DIA_Constantino_Hallo_Info()
 	}
 	else
 	{
-		AI_Output(self,other,"DIA_Constantino_Hallo_10_00_add");	//Что тебе нужно?
+		AI_Output(self,other,"DIA_Constantino_Hallo_10_00_add");	//What do you want?
 	};
 	if(C_CanAskConstantinoAboutHerbs())
 	{
@@ -624,7 +624,7 @@ func void DIA_Constantino_LEHRLING_Yes()
 	}
 	else
 	{
-		B_LogEntry(TOPIC_Bonus,"Константино принял меня в ученики.");
+		B_LogEntry(TOPIC_Bonus,"Constantino has accepted me as his apprentice.");
 	};
 	Info_ClearChoices(DIA_Constantino_LEHRLING);
 };

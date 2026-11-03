@@ -69,7 +69,7 @@ func void B_Jergan_NewsForOric()
 		MIS_OricBruder = LOG_RUNNING;
 		Log_CreateTopic(TOPIC_OricBruder,LOG_MISSION);
 		Log_SetTopicStatus(TOPIC_OricBruder,LOG_RUNNING);
-		B_LogEntry(TOPIC_OricBruder,"Когда я окажусь в замке, то должен буду сказать Орику, что его брат погиб у Прохода.");
+		B_LogEntry(TOPIC_OricBruder,"When I'm in the castle, I'm to tell Oric that his brother fell up at the pass.");
 	};
 };
 

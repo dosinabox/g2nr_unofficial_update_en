@@ -709,7 +709,7 @@ func void DIA_Kardif_Crew_Info()
 			AI_Output(self,other,"DIA_Kardif_Crew_14_05");	//Go talk to Old Jack. He's been hanging around this harbor for as long as I can think. When it comes to seafaring, he's your man.
 			if(MIS_Jack_NewLighthouseOfficer == FALSE)
 			{
-				B_LogEntry(TOPIC_Captain,"Кардиф отправил меня к старому Джеку. Возможно, он сможет помочь мне.");
+				B_LogEntry(TOPIC_Captain,"Kardif sent me to old Jack. Apparently, he should be able to help me.");
 			};
 		};
 	};

@@ -280,7 +280,7 @@ func void B_GetBaltramPaket()
 {
 	CreateInvItems(self,ItMi_BaltramPaket,1);
 	B_GiveInvItems(self,other,ItMi_BaltramPaket,1);
-	B_LogEntries(TOPIC_Baltram,"Я получил посылку. Теперь я могу отнести ее Бальтраму...");
+	B_LogEntries(TOPIC_Baltram,"I've got the shipment. I could take it to Baltram now...");
 	B_LogNextEntry(TOPIC_Nagur,"I've got the shipment. I could take it to Nagur now ...");
 	Lieferung_Geholt = TRUE;
 };

@@ -192,7 +192,7 @@ func void DIA_Sergio_Babo_Info()
 	AI_Output(other,self,"DIA_Sergio_Babo_15_02");	//I think he's shy.
 	AI_Output(self,other,"DIA_Sergio_Babo_04_03");	//I see. Good, if it means so much to him, I shall train with him every morning for two hours. We begin at 5 o'clock. Tell him that.
 	Npc_ExchangeRoutine(self,"TRAIN");
-	B_LogEntry(TOPIC_BaboTrain,"Сержио согласился тренировать Бабо по два часа каждое утро.");
+	B_LogEntry(TOPIC_BaboTrain,"Sergio has agreed to train with Babo for two hours every morning from now on.");
 };
 
 

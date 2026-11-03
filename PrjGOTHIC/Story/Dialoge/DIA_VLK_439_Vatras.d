@@ -1352,7 +1352,7 @@ func void DIA_Addon_Vatras_Stoneplate_Info()
 		}
 		else
 		{
-			B_LogNextEntry(TOPIC_MyCrew,"¬атраса интересуют странные каменные таблички.");
+			B_LogNextEntry(TOPIC_MyCrew,"Vatras is interested in these stone tablets.");
 		};
 	}
 	else

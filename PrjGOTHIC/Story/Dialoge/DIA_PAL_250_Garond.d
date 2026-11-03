@@ -327,7 +327,7 @@ func void DIA_Garond_NeedProof_Info()
 	Log_AddEntry(TOPIC_ScoutMine,"I've got to find the three scraper troops and find out how much ore they've got stacked away.");
 	if((Silvestro_Ore == TRUE) && (Log_Silvestro_Ore == FALSE))
 	{
-		Log_AddEntry(TOPIC_ScoutMine,"Диего переправил в безопасное место руду, добытую старателями Сильвестро.");
+		Log_AddEntry(TOPIC_ScoutMine,"Diego transported FOUR crates of Silvestro's ore to safety.");
 		Log_Silvestro_Ore = TRUE;
 	};
 };
