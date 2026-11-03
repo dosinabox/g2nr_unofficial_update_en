@@ -332,7 +332,7 @@ func void DIA_Parlan_WELCOME_Info()
 	B_GrantAbsolution(LOC_ALL);
 	Log_CreateTopic(TOPIC_Gemeinschaft,LOG_MISSION);
 	Log_SetTopicStatus(TOPIC_Gemeinschaft,LOG_RUNNING);
-	B_LogEntry(TOPIC_Gemeinschaft,"В обязанности послушника входят работы на благо общины.");
+	B_LogEntry(TOPIC_Gemeinschaft,"It is my duty as a novice to perform tasks to serve the community.");
 	if(Pedro_NOV_Aufnahme_LostInnosStatue_Daron == FALSE)
 	{
 		if(Liesel_Giveaway == FALSE)

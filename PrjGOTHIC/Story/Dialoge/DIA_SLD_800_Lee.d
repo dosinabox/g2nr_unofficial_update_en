@@ -248,7 +248,7 @@ func void DIA_Lee_PETZMASTER_Info()
 		}
 		else
 		{
-			AI_Output(self,other,"DIA_Lee_Hallo_04_00_add");	// акого дь€вола теб€ позволили пустить сюда? (удивленно) „то ты делаешь здесь?
+			AI_Output(self,other,"DIA_Lee_Hallo_04_00_add");	//Who the devil let YOU in here - (surprised) - What are you doing here?
 		};
 		AI_Output(self,other,"DIA_Lee_PETZMASTER_04_01");	//I had heard from Gorn that you were still alive, but that you would come here ... anyway ...
 	};

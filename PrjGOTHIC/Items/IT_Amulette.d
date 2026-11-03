@@ -493,8 +493,8 @@ instance ItAm_Speed(C_Item)
 	material = MAT_METAL;
 	on_equip = Equip_ItAm_Speed;
 	on_unequip = UnEquip_ItAm_Speed;
-	description = "Амулет проворства";
-	text[2] = "Повышает скорость.";
+	description = "Amulet of Haste";
+	text[2] = "Increases speed.";
 	text[5] = NAME_Value;
 	count[5] = value;
 	inv_zbias = INVCAM_ENTF_AMULETTE_STANDARD;
@@ -525,8 +525,8 @@ instance ItAm_Fall(C_Item)
 	on_unequip = UnEquip_ItAm_Fall;
 	wear = WEAR_EFFECT;
 	effect = "SPELLFX_ITEMGLIMMER";
-	description = "Амулет невесомости";
-	text[2] = "Защита от падения.";
+	description = "Amulet of Weightlessness";
+	text[2] = "Fall damage protection.";
 	text[5] = NAME_Value;
 	count[5] = value;
 	inv_zbias = INVCAM_ENTF_AMULETTE_STANDARD;

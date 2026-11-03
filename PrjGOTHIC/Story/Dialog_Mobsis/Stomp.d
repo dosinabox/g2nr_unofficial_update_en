@@ -16,7 +16,7 @@ instance PC_Stomp_Start(C_Info)
 	condition = PC_Stomp_Start_Condition;
 	information = PC_Stomp_Start_Info;
 	permanent = TRUE;
-	description = "Обработать болотную траву";
+	description = "Process swampweed";
 };
 
 

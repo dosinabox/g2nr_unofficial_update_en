@@ -23,7 +23,7 @@ func int B_TeachPlayerTalentAlchemy(var C_Npc slf,var C_Npc oth,var int potion)
 	{
 		Npc_SetTalentSkill(oth,NPC_TALENT_ALCHEMY,1);
 		Log_CreateTopic(TOPIC_TalentAlchemy,LOG_NOTE);
-		Log_AddEntry(TOPIC_TalentAlchemy,"Чтобы сварить зелье, мне нужна пустая мензурка и необходимые для этого зелья ингредиенты. Из этих ингредиентов я могу приготовить зелье на алхимическом столе.");
+		Log_AddEntry(TOPIC_TalentAlchemy,"To brew a potion I need an empty laboratory flask and the ingredients required to make the potion. Using these ingredients on the alchemist's bench I can prepare the desired potion.");
 	};
 	if(potion == POTION_Health_01)
 	{

@@ -425,7 +425,7 @@ func void UseLouRezept2()
 	Doc_PrintLine(nDocID,0,"");
 	Doc_PrintLines(nDocID,0,"This mixture should only be made by experienced boozemakers.");
 	Doc_PrintLine(nDocID,0,"");
-	Doc_PrintLines(nDocID,0,"≈сли за это возьметс€ дилетант, он рискует ослепнуть и даже лишитьс€ жизни.");
+	Doc_PrintLines(nDocID,0,"If a layman tries it, he won't only be blind, but also dead.");
 	Doc_Show(nDocID);
 	if(Npc_IsPlayer(self))
 	{

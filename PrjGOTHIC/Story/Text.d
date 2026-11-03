@@ -27,7 +27,7 @@ const string MOBNAME_WATERPIPE = "Water Pipe";
 const string MOBNAME_SWITCH = "Switch";
 const string MOBNAME_ORE = "Lump of Ore";
 const string MOBNAME_WINEMAKER = "";
-const string MOBNAME_HERBSTOMPER = "Ступа";
+const string MOBNAME_HERBSTOMPER = "Mortar";
 const string MOBNAME_ORCDRUM = "";
 const string MOBNAME_STOVE = "Stove";
 const string MOBNAME_INNOS = "Statue of Innos";
@@ -248,7 +248,7 @@ const string TXT_SPELLS[MAX_SPELL] =
 	"Breath of Death",
 	"Wave of Death",
 	"Army of Darkness",
-	"Уменьшение монстра",
+	"Shrink Monster",
 	"Transform into Sheep",
 	"Transform into Scavenger",
 	"Transform into Giant Rat",
@@ -412,21 +412,21 @@ const string TXT_TALENTS[NPC_TALENT_MAX] =
 	"Two-Handed",
 	"Bow",
 	"Crossbow",
-	"Взлом замков",
+	"Pick Locks",
 	"",
-	"Круг магии",
-	"Подкрадывание",
+	"Magic Circle",
+	"Sneaking",
 	"Regeneration",
 	"",
 	"Acrobatics",
-	"Карманная кража",
+	"Pickpocket",
 	"Forging",
 	"Create Runes",
 	"Alchemy",
-	"Skinning",
-	"Языки зодчих",
-	"Способности огонька",
-	"Снятие трофеев",
+	"Take fur",
+	"Builders' language",
+	"Will-o'-the-wisp abilities",
+	"Take Trophies",
 	"",
 	""
 };
@@ -529,7 +529,7 @@ const string NAME_Trank = "Potion";
 const string NAME_Rune = "Rune";
 const string NAME_Spruchrolle = "Scroll";
 const string NAME_Key = "Key";
-const string NAME_InnosStatue = "Статуэтка Инноса";
+const string NAME_InnosStatue = "Statue of Innos";
 const string NAME_Addon_Belt = "Belt";
 const string NAME_Addon_BeltMage = "Sash";
 const string NAME_Addon_BeArSLD = "Together with mercenary armor +";
@@ -559,9 +559,9 @@ const string NAME_MaxMana_needed = "Max mana required:";
 const string NAME_Mana_needed = "Mana required:";
 const string NAME_Unknown_needed = "Requirements unknown";
 //const string NAME_Spell_Load = "Boostable spell";
-//const string NAME_Spell_Invest = "Заклинание покрова";
-//const string NAME_Dam_Edge = "Урон оружием:";
-//const string NAME_Dam_Point = "Урон стрелами:";
+//const string NAME_Spell_Invest = "Invest spell";
+//const string NAME_Dam_Edge = "Egde damage:";
+//const string NAME_Dam_Point = "Point damage:";
 const string NAME_Dam_Magic = "Magic damage:";
 const string NAME_Dam_MagicMin = "Magic damage (min.):";
 const string NAME_Dam_MagicMax = "Magic damage (max.):";

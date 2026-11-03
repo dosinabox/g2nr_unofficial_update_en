@@ -405,8 +405,8 @@ func void DIA_Addon_Skip_AngusHank_Info()
 	MIS_Addon_SkipsGrog = LOG_RUNNING;
 	Log_CreateTopic(TOPIC_Addon_SkipsGrog,LOG_MISSION);
 	Log_SetTopicStatus(TOPIC_Addon_SkipsGrog,LOG_RUNNING);
-	B_LogEntry(TOPIC_Addon_SkipsGrog,"Skip has his 20 bottles of grog back and is happy.");
-	Log_AddEntry(TOPIC_Addon_SkipsGrog,"Ангус и Хэнк должны были встретиться с бандитами. С тех пор их никто не видел. Поиски Моргана и Билла прошли безуспешно.");
+	B_LogEntry(TOPIC_Addon_SkipsGrog,"Skip has allegedly lost 20 bottles of grog to the bandits. He wants them back.");
+	Log_AddEntry(TOPIC_Addon_SkipsGrog,"Angus and Hank were supposed to meet with a couple of bandits. They were never seen again.");
 };
 
 

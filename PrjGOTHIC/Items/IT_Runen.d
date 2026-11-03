@@ -671,7 +671,7 @@ instance ItRu_LightningFlash(C_Item)
 	count[2] = SPL_Damage_LightningFlash;
 	//text[3] = NAME_PureDamagePerSec;
 	//count[3] = SPL_ZAPPED_DAMAGE_PER_SEC;
-	//text[4] = "Длительность шока (секунд):";
+	//text[4] = "Shock duration (sec):";
 	//count[4] = 1;
 	text[5] = NAME_Value;
 	count[5] = value;

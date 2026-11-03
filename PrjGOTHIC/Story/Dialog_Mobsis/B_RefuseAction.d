@@ -23,7 +23,7 @@ func void Player_Mob_Missing_Key()
 		}
 		else
 		{
-			Print("Здесь мне нужен ключ...");
+			Print("I need the key for that...");
 			B_Say_Overlay(self,self,"$NEEDKEY");
 		};
 	};
@@ -50,7 +50,7 @@ func void Player_Mob_Missing_Lockpick()
 			}
 			else
 			{
-				Print("У меня больше нет отмычек!");
+				Print("No more lock picks...");
 				B_Say_Overlay(self,self,"$NOMOREPICKS");
 			};
 		};

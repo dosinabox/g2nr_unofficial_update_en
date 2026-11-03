@@ -1221,7 +1221,7 @@ instance ITAR_Dementor(C_Item)
 
 instance ITAR_Fake_Dementor(C_Item)
 {
-	name = "Мантия ищущих";
+	name = "Dark Cloak";
 	mainflag = ITEM_KAT_ARMOR;
 	flags = 0;
 	protection[PROT_EDGE] = 0;

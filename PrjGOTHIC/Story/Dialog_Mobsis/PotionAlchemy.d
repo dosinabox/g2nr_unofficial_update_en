@@ -12,7 +12,7 @@ func int C_PlayerHasFlasks()
 	{
 		return TRUE;
 	};
-	AI_PrintScreen("Закончились чистые мензурки!",-1,YPOS_ItemGiven,FONT_ScreenSmall,2);
+	AI_PrintScreen("No more flasks!",-1,YPOS_ItemGiven,FONT_ScreenSmall,2);
 	return FALSE;
 };
 

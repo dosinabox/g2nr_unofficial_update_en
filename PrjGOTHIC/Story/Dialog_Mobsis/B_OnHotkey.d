@@ -247,7 +247,7 @@ func void Player_Hotkey_Lame_Potion()
 		}
 		else
 		{
-			Print("Мана уже максимальная!");
+			Print("Mana is already maxed!");
 		};
 	};
 };
@@ -321,7 +321,7 @@ func void Player_Hotkey_Lame_Heal()
 		}
 		else
 		{
-			Print("Здоровье уже максимальное!");
+			Print("Maximum Hitpoints already reached!");
 		};
 	};
 };

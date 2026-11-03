@@ -17,7 +17,7 @@ func void B_RosiTradeInfo()
 		else if(RosiLocation == LOC_NW_MONASTERY)
 		{
 			Log_CreateTopic(TOPIC_KlosterTrader,LOG_NOTE);
-			B_LogEntry(TOPIC_KlosterTrader,"У Рози можно купить различные товары.");
+			B_LogEntry(TOPIC_KlosterTrader,"Rosi trades various goods.");
 		}
 		else if(RosiLocation == LOC_NW_BIGFARM)
 		{

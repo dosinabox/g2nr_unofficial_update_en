@@ -938,7 +938,7 @@ func void Use_RichterKomproBrief()
 	Doc_Show(nDocID);
 	if(SCKnowsRichterKomproBrief == FALSE)
 	{
-		B_LogEntry_Instant(TOPIC_RichterLakai,"Интересно, поверит ли Лариус в то, что его ограбили по приказу судьи?");
+		B_LogEntry_Instant(TOPIC_RichterLakai,"Interesting, will Larius believe me if I tell him he was robbed on Judge's orders?");
 		SCKnowsRichterKomproBrief = TRUE;
 	};
 };

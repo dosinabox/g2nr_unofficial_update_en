@@ -319,7 +319,7 @@ func void B_ENTER_NEWWORLD_Kapitel_3()
 		Wld_InsertNpc(DMT_DementorAmbient,"FP_STAND_DEMENTOR_12");
 		Wld_InsertNpc(DMT_DementorAmbient,"FP_STAND_DEMENTOR_13");
 		Wld_InsertNpc(DMT_DementorAmbient,"FP_STAND_DEMENTOR_14");
-//		Wld_InsertNpc(DMT_DementorAmbient,"FP_STAND_DEMENTOR_15"); точка 15 не существует, замена на неиспользуемую 01
+//		Wld_InsertNpc(DMT_DementorAmbient,"FP_STAND_DEMENTOR_15"); point 15 does not exist, replacing with unused 01
 		Wld_InsertNpc(DMT_DementorAmbient,"FP_STAND_DEMENTOR_01");
 		Wld_InsertNpc(DMT_DementorAmbient,"FP_STAND_DEMENTOR_16");
 		Wld_InsertNpc(DMT_DementorAmbient,"FP_STAND_DEMENTOR_17");

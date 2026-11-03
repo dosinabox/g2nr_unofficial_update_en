@@ -201,20 +201,20 @@ func void DIA_Karras_JOB_Info()
 			Log_CreateTopic(TOPIC_KlosterTrader,LOG_NOTE);
 			B_LogEntries(TOPIC_KlosterTrader,"Master Karras can supply me with spell scrolls at the monastery. But for that I need to be a Magician of Fire.");
 			Log_CreateTopic(TOPIC_KlosterTeacher,LOG_NOTE);
-			B_LogNextEntry(TOPIC_KlosterTeacher,"Мастер Каррас обучает формулам вызова. Но для этого я должен быть магом Огня.");
+			B_LogNextEntry(TOPIC_KlosterTeacher,"Master Karras can teach me formulas for summoning spells, but for that I need to be a Magician of Fire.");
 		}
 		else
 		{
 			Log_CreateTopic(TOPIC_KlosterTrader,LOG_NOTE);
 			if(Npc_KnowsInfo(other,DIA_Pyrokar_Lernen))
 			{
-				B_LogEntry(TOPIC_KlosterTrader,"Брат Каррас из монастыря может продать мне свитки с заклинаниями.");
+				B_LogEntry(TOPIC_KlosterTrader,"Brother Karras can sell me spell scrolls.");
 			}
 			else
 			{
-				B_LogEntries(TOPIC_KlosterTrader,"Брат Каррас из монастыря может продать мне свитки с заклинаниями.");
+				B_LogEntries(TOPIC_KlosterTrader,"Brother Karras from the monastery can sell me some spell scrolls.");
 				Log_CreateTopic(TOPIC_KlosterTeacher,LOG_NOTE);
-				B_LogNextEntry(TOPIC_KlosterTeacher,"Brother Karras teaches formulas for invocations and summonings.");
+				B_LogNextEntry(TOPIC_KlosterTeacher,"Brother Karras can teach me formulas for summoning spells.");
 			};
 		};
 	};

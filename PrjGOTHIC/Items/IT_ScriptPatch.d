@@ -36,13 +36,13 @@ func void Use_StatsBook()
 	Doc_PrintLine(nDocID,0,ConcatStrings(IntToString(TotalDexEaten)," Goblin Berries"));
 	Doc_PrintLine(nDocID,0,ConcatStrings(IntToString(TotalStrEaten)," Dragonroots"));
 	Doc_PrintLine(nDocID,0,ConcatStrings(IntToString(TotalPermEaten)," King's Sorrels"));
-	Doc_PrintLine(nDocID,0,ConcatStrings(IntToString(Shell_Opener)," моллюсков"));
+	Doc_PrintLine(nDocID,0,ConcatStrings(IntToString(Shell_Opener)," clams"));
 	Doc_PrintLine(nDocID,0,"");
 	Doc_PrintLine(nDocID,0,"Given:");
-	Doc_PrintLine(nDocID,0,ConcatStrings(IntToString(TotalStoneplatesForVatras)," табличек Ватрасу"));
+	Doc_PrintLine(nDocID,0,ConcatStrings(IntToString(TotalStoneplatesForVatras)," tablets to Vatras"));
 	Doc_PrintLine(nDocID,0,ConcatStrings(IntToString(OldCoinCounter)," coins to Vasili"));
-	Doc_PrintLine(nDocID,0,ConcatStrings(IntToString(TotalSwampHerbsForFortuno)," болотных трав Фортуно"));
-	Doc_PrintLine(nDocID,0,ConcatStrings(IntToString(TotalSilverForHalvor)," серебра Халвору"));
+	Doc_PrintLine(nDocID,0,ConcatStrings(IntToString(TotalSwampHerbsForFortuno)," swampweed to Fortuno"));
+	Doc_PrintLine(nDocID,0,ConcatStrings(IntToString(TotalSilverForHalvor)," silver to Halvor"));
 	if((hero.guild == GIL_SLD) || (hero.guild == GIL_DJG))
 	{
 		Doc_PrintLine(nDocID,0,ConcatStrings(IntToString(BusterTrophyCounter)," horns to Buster"));
@@ -84,19 +84,19 @@ func void Use_StatsBook()
 	Doc_PrintLine(nDocID,1,ConcatStrings(IntToString(Stats_Blessings_Str)," strength received"));
 	Doc_PrintLine(nDocID,1,ConcatStrings(IntToString(Stats_Blessings_Dex)," dexterity received"));
 	Doc_PrintLine(nDocID,1,ConcatStrings(IntToString(Stats_Blessings_MaxHp)," max health received"));
-	Doc_PrintLine(nDocID,1,ConcatStrings(IntToString(Stats_Beliar_HpGiven)," макс. здоровья отдано"));
+	Doc_PrintLine(nDocID,1,ConcatStrings(IntToString(Stats_Beliar_HpGiven)," max health given"));
 	Doc_PrintLine(nDocID,1,ConcatStrings(IntToString(Stats_Blessings_MaxMana)," max mana received"));
-	Doc_PrintLine(nDocID,1,ConcatStrings(IntToString(Stats_Beliar_ManaGiven)," макс. маны отдано"));
+	Doc_PrintLine(nDocID,1,ConcatStrings(IntToString(Stats_Beliar_ManaGiven)," max mana given"));
 	Doc_PrintLine(nDocID,1,"");
-	Doc_PrintLine(nDocID,1,"Улучшения Когтя:");
-	Doc_PrintLine(nDocID,1,ConcatStrings(IntToString(Stats_Beliar_ClawMaxHp)," макс. здоровья отдано"));
+	Doc_PrintLine(nDocID,1,"Claw upgrades:");
+	Doc_PrintLine(nDocID,1,ConcatStrings(IntToString(Stats_Beliar_ClawMaxHp)," max health given"));
 	if(Saturas_KlaueInsMeer == FALSE)
 	{
-		Doc_PrintLine(nDocID,1,ConcatStrings(IntToString(BeliarWeapCurrentLvL)," уровень"));
+		Doc_PrintLine(nDocID,1,ConcatStrings(IntToString(BeliarWeapCurrentLvL)," level"));
 	}
 	else
 	{
-		Doc_PrintLine(nDocID,1,ConcatStrings(IntToString(BeliarWeapCurrentLvL)," уровень (уничтожен)"));
+		Doc_PrintLine(nDocID,1,ConcatStrings(IntToString(BeliarWeapCurrentLvL)," level (destroyed)"));
 	};
 	Doc_PrintLine(nDocID,1,"");
 	Doc_PrintLine(nDocID,1,ConcatStrings(IntToString(TotalThefts)," successful thefts"));
@@ -104,9 +104,9 @@ func void Use_StatsBook()
 	Doc_PrintLine(nDocID,1,ConcatStrings(IntToString(TotalTheftGold)," gold stolen"));
 	if(UnionActivated == TRUE)
 	{
-		Doc_PrintLine(nDocID,1,ConcatStrings(IntToString(TotalLocksPicked)," замков взломано"));
+		Doc_PrintLine(nDocID,1,ConcatStrings(IntToString(TotalLocksPicked)," locks broken"));
 	};
-	Doc_PrintLine(nDocID,1,ConcatStrings(IntToString(TotalOldCampCrimes + TotalCityCrimes + TotalMonasteryCrimes + TotalFarmCrimes)," штрафов назначено"));
+	Doc_PrintLine(nDocID,1,ConcatStrings(IntToString(TotalOldCampCrimes + TotalCityCrimes + TotalMonasteryCrimes + TotalFarmCrimes)," penalties set"));
 	Doc_PrintLine(nDocID,1,"");
 	Doc_PrintLine(nDocID,1,ConcatStrings("Version: ",B_BuildFullVersionString(FIX_VERSION,FIX_DATE_DAY,FIX_DATE_MONTH,FIX_DATE_YEAR)));
 	if(FIX_VERSION_SAVE == FALSE)
@@ -117,7 +117,7 @@ func void Use_StatsBook()
 		}
 		else
 		{
-			Doc_PrintLine(nDocID,1,"Game started without Addonа");
+			Doc_PrintLine(nDocID,1,"Game started without Addon");
 		};
 	}
 	else
@@ -167,34 +167,34 @@ func void UseAttributesBook()
 		Doc_SetMargins(nDocID,0,275,20,30,20,1);
 		Doc_SetFont(nDocID,0,FONT_Book);
 		Doc_PrintLine(nDocID,0,"");
-		Doc_PrintLine(nDocID,0,ConcatStrings("Сила: ",IntToString(hero.attribute[ATR_STRENGTH])));
+		Doc_PrintLine(nDocID,0,ConcatStrings("Strength: ",IntToString(hero.attribute[ATR_STRENGTH])));
 		Doc_PrintLine(nDocID,0,ConcatStrings(IntToString(ATR_Training[ATR_STRENGTH])," - teachers"));
 		Doc_PrintLine(nDocID,0,ConcatStrings(IntToString(ATR_PermBonus[ATR_STRENGTH])," - permanent bonuses"));
 		Doc_PrintLine(nDocID,0,ConcatStrings(IntToString(ATR_TempBonus[ATR_STRENGTH])," - temp bonuses"));
 		Doc_PrintLine(nDocID,0,"");
-		Doc_PrintLine(nDocID,0,ConcatStrings("Ловкость: ",IntToString(hero.attribute[ATR_DEXTERITY])));
+		Doc_PrintLine(nDocID,0,ConcatStrings("Dexterity: ",IntToString(hero.attribute[ATR_DEXTERITY])));
 		Doc_PrintLine(nDocID,0,ConcatStrings(IntToString(ATR_Training[ATR_DEXTERITY])," - teachers"));
 		Doc_PrintLine(nDocID,0,ConcatStrings(IntToString(ATR_PermBonus[ATR_DEXTERITY])," - permanent bonuses"));
 		Doc_PrintLine(nDocID,0,ConcatStrings(IntToString(ATR_TempBonus[ATR_DEXTERITY])," - temp bonuses"));
 		Doc_PrintLine(nDocID,0,"");
-		Doc_PrintLine(nDocID,0,ConcatStrings("Макс. мана: ",IntToString(hero.attribute[ATR_MANA_MAX])));
+		Doc_PrintLine(nDocID,0,ConcatStrings("Max mana: ",IntToString(hero.attribute[ATR_MANA_MAX])));
 		Doc_PrintLine(nDocID,0,ConcatStrings(IntToString(ATR_Training[ATR_MANA_MAX])," - teachers"));
 		Doc_PrintLine(nDocID,0,ConcatStrings(IntToString(ATR_PermBonus[ATR_MANA_MAX])," - permanent bonuses"));
 		Doc_PrintLine(nDocID,0,ConcatStrings(IntToString(ATR_TempBonus[ATR_MANA_MAX])," - temp bonuses"));
 		Doc_PrintLine(nDocID,0,"");
-		Doc_PrintLine(nDocID,0,ConcatStrings("Макс. здоровье: ",IntToString(hero.attribute[ATR_HITPOINTS_MAX])));
+		Doc_PrintLine(nDocID,0,ConcatStrings("Max hit points: ",IntToString(hero.attribute[ATR_HITPOINTS_MAX])));
 		Doc_PrintLine(nDocID,0,ConcatStrings(IntToString(ATR_Training[ATR_HITPOINTS_MAX])," - teachers"));
 		Doc_PrintLine(nDocID,0,ConcatStrings(IntToString(ATR_PermBonus[ATR_HITPOINTS_MAX])," - permanent bonuses"));
 		Doc_PrintLine(nDocID,0,ConcatStrings(IntToString(ATR_TempBonus[ATR_HITPOINTS_MAX])," - temp bonuses"));
 		Doc_SetMargins(nDocID,-1,30,20,275,20,1);
 		Doc_SetFont(nDocID,1,FONT_Book);
 		Doc_PrintLine(nDocID,1,"");
-		Doc_PrintLine(nDocID,1,ConcatStrings("Одноручное оружие: ",IntToString(hero.HitChance[NPC_TALENT_1H])));
+		Doc_PrintLine(nDocID,1,ConcatStrings("One-Handed Weapons: ",IntToString(hero.HitChance[NPC_TALENT_1H])));
 		Doc_PrintLine(nDocID,1,ConcatStrings(IntToString(TAL_Training[NPC_TALENT_1H])," - teachers"));
 		Doc_PrintLine(nDocID,1,ConcatStrings(IntToString(TAL_PermBonus[NPC_TALENT_1H])," - permanent bonuses"));
 		Doc_PrintLine(nDocID,1,ConcatStrings(IntToString(TAL_TempBonus[NPC_TALENT_1H])," - temp bonuses"));
 		Doc_PrintLine(nDocID,1,"");
-		Doc_PrintLine(nDocID,1,ConcatStrings("Двуручное оружие: ",IntToString(hero.HitChance[NPC_TALENT_2H])));
+		Doc_PrintLine(nDocID,1,ConcatStrings("Two-Handed Weapons: ",IntToString(hero.HitChance[NPC_TALENT_2H])));
 		Doc_PrintLine(nDocID,1,ConcatStrings(IntToString(TAL_Training[NPC_TALENT_2H])," - teachers"));
 		Doc_PrintLine(nDocID,1,ConcatStrings(IntToString(TAL_PermBonus[NPC_TALENT_2H])," - permanent bonuses"));
 		Doc_PrintLine(nDocID,1,ConcatStrings(IntToString(TAL_TempBonus[NPC_TALENT_2H])," - temp bonuses"));

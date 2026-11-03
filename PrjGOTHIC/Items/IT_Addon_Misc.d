@@ -291,8 +291,8 @@ instance ItMi_Addon_Fisk_Paket(C_Item)
 	on_state[0] = Use_FiskPaket;
 	material = MAT_LEATHER;
 	description = name;
-	text[0] = "Внутри находятся отмычки.";
-	text[1] = "Много отмычек.";
+	text[0] = "There are lock picks inside.";
+	text[1] = "Many lock picks.";
 	text[5] = NAME_Value;
 	count[5] = value;
 };

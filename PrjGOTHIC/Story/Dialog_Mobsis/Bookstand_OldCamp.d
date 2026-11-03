@@ -42,7 +42,7 @@ func void Bookstand_Milten_02_S1()
 		Doc_SetMargins(nDocID,0,275,20,30,20,1);
 		Doc_PrintLine(nDocID,0,"");
 		Doc_PrintLines(nDocID,0,"I've taken the liberty of making myself more comfortable. Who'd have thought I would someday be the only mage in the camp?");
-		Doc_PrintLines(nDocID,0,"Ќу, не могу сказать, что € рад возвращению. Ќа самом деле мне очень хочетс€ убратьс€ отсюда.");
+		Doc_PrintLines(nDocID,0,"Well, I can't really say I'm glad to be back. In fact, I should be seeing about clearing out of here.");
 		Doc_PrintLines(nDocID,0,"This expedition just isn't having any success.");
 		Doc_PrintLine(nDocID,0,"");
 		Doc_PrintLine(nDocID,0,"");

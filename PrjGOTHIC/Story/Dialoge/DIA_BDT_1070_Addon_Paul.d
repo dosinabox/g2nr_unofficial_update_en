@@ -195,7 +195,7 @@ func void DIA_Addon_Paul_MaulPaul_Info()
 	AI_Output(other,self,"DIA_Addon_Paul_MaulPaul_15_08");	//Exactly! You see. That wasn't so bad.
 	Npc_ExchangeRoutine(self,"START");
 	Paul_TellAll = TRUE;
-	B_LogEntry(TOPIC_Addon_Esteban,"ѕол сказал, что ’уно ненавидит Ёстебана, потому что он проворачивает свои дела.");
+	B_LogEntry(TOPIC_Addon_Esteban,"Paul says that Huno hates Esteban because he is ruining his business.");
 };
 
 

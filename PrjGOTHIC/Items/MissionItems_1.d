@@ -50,7 +50,7 @@ func void Use_Canthars_KomproBrief()
 	Doc_PrintLines(nDocID,0,"        I have already reminded you several");
 	Doc_PrintLines(nDocID,0,"        times in the friendliest");
 	Doc_PrintLines(nDocID,0,"        terms that I urgently require the");
-	Doc_PrintLines(nDocID,0,"        заказанное у тебя неделю назад.");
+	Doc_PrintLines(nDocID,0,"        weapons I ordered from you a week ago.");
 	Doc_PrintLines(nDocID,0,"        If I don't hear from you very soon,");
 	Doc_PrintLines(nDocID,0,"        Sarah, I will be forced to change my");
 	Doc_PrintLines(nDocID,0,"        attitude to you. I hope we understand");
@@ -218,7 +218,7 @@ func void Use_Kraeuterliste()
 	Doc_SetFont(nDocID,-1,FONT_Book);
 	Doc_SetMargins(nDocID,-1,50,50,50,50,1);
 	Doc_PrintLine(nDocID,0,"");
-	Doc_PrintLine(nDocID,0,"Алхимические травы:");
+	Doc_PrintLine(nDocID,0,"Alchemical Herbs:");
 	Doc_PrintLine(nDocID,0,"");
 	Doc_PrintLine(nDocID,0,"Healing Plant");
 	Doc_PrintLine(nDocID,0,"Healing Herb");
@@ -226,7 +226,7 @@ func void Use_Kraeuterliste()
 	Doc_PrintLine(nDocID,0,"Fire Nettle");
 	Doc_PrintLine(nDocID,0,"Fireweed");
 	Doc_PrintLine(nDocID,0,"Fire Root");
-	Doc_PrintLine(nDocID,0,"Гоблинская ягода");
+	Doc_PrintLine(nDocID,0,"Goblin Berry");
 	Doc_PrintLine(nDocID,0,"Dragonroot");
 	Doc_PrintLine(nDocID,0,"Snapperweed");
 	Doc_PrintLine(nDocID,0,"Meadow Knotweed");
@@ -234,7 +234,7 @@ func void Use_Kraeuterliste()
 	Doc_PrintLine(nDocID,0,"");
 	Doc_PrintLines(nDocID,0,"Note: Let a potential apprentice fetch the plants for you. That way you'll know if he's any good.");
 	Doc_PrintLine(nDocID,0,"");
-	Doc_PrintLine(nDocID,0,"С уважением, Зурис");
+	Doc_PrintLine(nDocID,0,"Regards, Zuris.");
 	Doc_Show(nDocID);
 };
 
@@ -270,7 +270,7 @@ func void Use_ManaRezept()
 	Doc_PrintLine(nDocID,0,"Fireweed");
 	Doc_PrintLine(nDocID,0,"Fire Root");
 	Doc_PrintLine(nDocID,0,"");
-	Doc_PrintLines(nDocID,0,"Также ему понадобится:");
+	Doc_PrintLines(nDocID,0,"He also requires a plant of:");
 	Doc_PrintLine(nDocID,0,"Meadow Knotweed");
 	Doc_PrintLine(nDocID,0,"");
 	Doc_PrintLine(nDocID,0,"Master Neoras");

@@ -70,7 +70,7 @@ func void DIA_NOV_3_Fegen_Info()
 				AI_Output(self,other,"DIA_NOV_3_Fegen_03_02");	//Am I the only one helping you?
 				AI_Output(other,self,"DIA_NOV_3_Fegen_15_03");	//No, I've already got some help.
 				AI_Output(self,other,"DIA_NOV_3_Fegen_03_04");	//Then I'm in.
-				B_LogEntry(TOPIC_ParlanFegen,"Послушник из погреба поможет мне подметать комнаты.");
+				B_LogEntry(TOPIC_ParlanFegen,"The novice from the cellar will help me sweep the chambers now.");
 				NOV_Helfer += 1;
 				Feger1_Permanent = TRUE;
 				B_GivePlayerXP(XP_Feger);

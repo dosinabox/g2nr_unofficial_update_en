@@ -27,7 +27,7 @@ func int ZS_Bandit_Loop()
 			if(Npc_GetStateTime(self) > self.aivar[AIV_StateTime])
 			{
 				AI_PlayAni(self,"T_HGUARD_LOOKAROUND");
-				self.aivar[AIV_StateTime] = Hlp_Random(100) % 8 + 10; // от 10 до 17 секунд.
+				self.aivar[AIV_StateTime] = Hlp_Random(100) % 8 + 10; //10-17 seconds.
 				Npc_SetStateTime(self,0);
 			};
 		};
@@ -51,7 +51,7 @@ func int ZS_Bandit_Loop()
 		self.aivar[AIV_TAPOSITION] = ISINPOS;
 		return LOOP_CONTINUE;
 	};
-	self.aivar[AIV_StateTime] = Hlp_Random(100) % 5 + 5; // от 5 до 9 секунд.
+	self.aivar[AIV_StateTime] = Hlp_Random(100) % 5 + 5; //5-9 seconds.
 	Npc_SetStateTime(self,0);
 	if(Wld_IsFPAvailable(self,"STAND"))
 	{

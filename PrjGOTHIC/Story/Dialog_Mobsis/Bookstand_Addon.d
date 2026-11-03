@@ -50,10 +50,10 @@ func void Use_BookstandMaya()
 	{
 		Doc_PrintLine(nDocID,0,"");
 		Doc_PrintLine(nDocID,0,"");
-		Doc_PrintLines(nDocID,0,"... так как только СТРАЖИ МЕРТВЫХ могут вызывать предков.");
+		Doc_PrintLines(nDocID,0,"...because only the GUARDIANS OF THE DEAD could call the ancestors.");
 		Doc_PrintLine(nDocID,0,"");
 		Doc_PrintLine(nDocID,0,"");
-		Doc_PrintLines(nDocID,0,"Их отсутствие - большая потеря для нас. Без совета предков нам придется полагаться только на себя.");
+		Doc_PrintLines(nDocID,0,"Their abscence hurts deeply. Without the counsel of the ancestors, we are at the mercy of our people.");
 		Doc_PrintLine(nDocID,0,"");
 		Doc_PrintLine(nDocID,0,"");
 		Doc_PrintLines(nDocID,0,"The HEALERS were sent to seal the portal and destroy the key. Only Adanos knows what happened to them or if they even achieved their goal.");
@@ -137,7 +137,7 @@ func void Use_BookstandMaya()
 	{
 		Doc_PrintLines(nDocID,0,"In these halls QUARHODRON, the high priest KHARDIMON and I myself discussed a way to defeat RHADEMES and the sword.");
 		Doc_PrintLines(nDocID,0,"");
-		Doc_PrintLines(nDocID,0,"КУАРХОДРОН и КАРДИМОН считали, что РАДЕМЕСА можно победить в бою, если объединить все оставшиеся силы. Но я слишком хорошо знал силу этого меча, и понимал, что это невозможно.");
+		Doc_PrintLines(nDocID,0,"QUARHODRON and KHARDIMON were of the opinion that RHADEMES could be defeated in battle with united strength. But I knew the power of the sword too well to believe that possible.");
 		Doc_PrintLines(nDocID,0,"");
 		Doc_PrintLines(nDocID,0,"So I made use of my right to veto the decision of the others. I decided instead to overcome RHADAMES with a ruse.");
 		Doc_SetMargins(nDocID,-1,30,20,275,20,1);
@@ -160,7 +160,7 @@ func void Use_BookstandMaya()
 		Doc_PrintLine(nDocID,1,"");
 		Doc_PrintLines(nDocID,1,"...");
 		Doc_PrintLine(nDocID,1,"");
-		Doc_PrintLines(nDocID,1,"... отправились в путь, чтобы навечно закрыть ...");
+		Doc_PrintLines(nDocID,1,"... to seal the only entrance to our valley forever ...");
 	};
 };
 

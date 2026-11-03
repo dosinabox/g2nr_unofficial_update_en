@@ -8,15 +8,15 @@
 			AI_PlayAni(self,"T_DONTKNOW");
 			if(!Npc_HasItems(self,ItMi_Pan) && !Npc_HasItems(self,ItFoMuttonRaw))
 			{
-				AI_PrintScreen("Требуется сковорода и сырое мясо!",-1,YPOS_GoldGiven,FONT_ScreenSmall,2);
+				AI_PrintScreen("I need a pan and some raw meat!",-1,YPOS_GoldGiven,FONT_ScreenSmall,2);
 			}
 			else if(!Npc_HasItems(self,ItMi_Pan))
 			{
-				AI_PrintScreen("Требуется сковорода!",-1,YPOS_GoldGiven,FONT_ScreenSmall,2);
+				AI_PrintScreen("I need a pan!",-1,YPOS_GoldGiven,FONT_ScreenSmall,2);
 			}
 			else if(!Npc_HasItems(self,ItFoMuttonRaw))
 			{
-				AI_PrintScreen("Требуется сырое мясо!",-1,YPOS_GoldGiven,FONT_ScreenSmall,2);
+				AI_PrintScreen("I need some raw meat!",-1,YPOS_GoldGiven,FONT_ScreenSmall,2);
 			};
 			return FALSE;
 		};
@@ -55,7 +55,7 @@ instance PC_Pan_1(C_Info)
 	condition = PC_Pan_1_condition;
 	information = PC_Pan_1_info;
 	permanent = TRUE;
-	description = "Пожарить все куски сырого мяса";
+	description = "Fry all the meat";
 };
 
 
@@ -89,7 +89,7 @@ func void PC_Pan_1_info()
 	};
 	Npc_RemoveInvItems(self,ItFoMuttonRaw,amount);
 	CreateInvItems(self,ItFoMutton,amount);
-	AI_PrintScreen("Мясо пожарено",-1,YPOS_GoldGiven,FONT_ScreenSmall,2);
+	AI_PrintScreen("Meat fried!",-1,YPOS_GoldGiven,FONT_ScreenSmall,2);
 	B_EndProductionDialog();
 };
 
