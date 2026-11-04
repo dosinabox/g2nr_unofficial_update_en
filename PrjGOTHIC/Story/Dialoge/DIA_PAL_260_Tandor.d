@@ -164,7 +164,7 @@ func void DIA_Tandor_Equipment_Bow()
 	CreateInvItems(self,ItRw_Bow_L_03,1);
 	B_GiveInvItems(self,other,ItRw_Bow_L_03,1);
 	CreateInvItems(other,ItMi_ArrowPack,1);
-	AI_PrintScreen("Колчан стрел получено",-1,43,FONT_ScreenSmall,2);
+	AI_PrintScreen("Quiver received",-1,43,FONT_ScreenSmall,2);
 	Info_ClearChoices(DIA_Tandor_Equipment);
 };
 
@@ -175,7 +175,7 @@ func void DIA_Tandor_Equipment_Crossbow()
 	CreateInvItems(self,ItRw_Crossbow_L_02,1);
 	B_GiveInvItems(self,other,ItRw_Crossbow_L_02,1);
 	CreateInvItems(other,ItRw_Bolt,50);
-	AI_PrintScreen("50 предметов получено (Болт)",-1,43,FONT_ScreenSmall,2);
+	AI_PrintScreen("50 items received (Bolt)",-1,43,FONT_ScreenSmall,2);
 	Info_ClearChoices(DIA_Tandor_Equipment);
 };
 

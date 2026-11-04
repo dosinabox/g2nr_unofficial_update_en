@@ -184,7 +184,7 @@ func void DIA_Addon_Fortuno_Herb_Info()
 	AI_Output(self,other,"DIA_Addon_Fortuno_Herb_13_01");	//Yeeesss, definitely. I will buy all the swampweed you can get your hands on.
 	AI_Output(self,other,"DIA_Addon_Fortuno_Herb_13_02");	//I'll even pay you more for it than Fisk.
 	Log_CreateTopic(TOPIC_Bonus,LOG_NOTE);
-	B_LogEntry(TOPIC_Bonus,"Фортуно хорошо заплатит за болотную траву.");
+	B_LogEntry(TOPIC_Bonus,"Fortuno will buy swampweed for a better price than any other merchant.");
 };
 
 func void B_Fortuno_InfoManager()

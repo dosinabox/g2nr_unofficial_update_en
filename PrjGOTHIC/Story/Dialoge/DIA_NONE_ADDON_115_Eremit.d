@@ -122,7 +122,7 @@ func void DIA_Addon_Eremit_Teach_Info()
 		if(Eremit_TeachPlayer == FALSE)
 		{
 			Log_CreateTopic(TOPIC_OutTeacher,LOG_NOTE);
-			B_LogEntry(TOPIC_OutTeacher,"Отшельник в Яркендаре может помочь мне с изучением языка зодчих.");
+			B_LogEntry(TOPIC_OutTeacher,"The hermit in Jharkendar can help me learn the language of the Builders.");
 			Eremit_TeachPlayer = TRUE;
 		};
 		Info_ClearChoices(DIA_Addon_Eremit_Teach);
@@ -256,7 +256,7 @@ func void B_Eremit_Tatsache()
 	AI_WaitTillEnd(other,self);
 	CreateInvItem(other,ItWr_DexStonePlate3_Addon);
 	CreateInvItem(other,ItWr_StonePlateCommon_Addon);
-	AI_PrintScreen("2 предмета получено (Каменная табличка)",-1,YPOS_ItemTaken,FONT_ScreenSmall,2);
+	AI_PrintScreen("2 items received (Stone Tablet)",-1,YPOS_ItemTaken,FONT_ScreenSmall,2);
 	MIS_Eremit_Klamotten = LOG_SUCCESS;
 	B_GivePlayerXP(200);
 	Info_ClearChoices(DIA_Addon_Eremit_Klamotten);

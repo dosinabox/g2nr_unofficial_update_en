@@ -205,7 +205,7 @@ func void DIA_Addon_Bones_WantArmor_Info()
 	};
 	if(DIA_Addon_Bones_WantArmor_Once == FALSE)
 	{
-		B_LogEntry(TOPIC_Addon_BDTRuestung,"The order from Greg seems to work wonders. I have the bandit armor!");
+		B_LogEntry(TOPIC_Addon_BDTRuestung,"Bones won't give me the armor without permission from Greg.");
 		DIA_Addon_Bones_WantArmor_Once = TRUE;
 	};
 };

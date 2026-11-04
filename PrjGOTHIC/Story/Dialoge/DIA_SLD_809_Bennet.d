@@ -1085,7 +1085,7 @@ instance DIA_Bennet_DJG_ARMOR_M(C_Info)
 	condition = DIA_Bennet_DJG_ARMOR_M_Condition;
 	information = DIA_Bennet_DJG_ARMOR_M_Info;
 	permanent = TRUE;
-	description = B_BuildPriceString("Купить средние доспехи охотника на драконов. Защита: 120/120/75/35.",VALUE_ITAR_DJG_M);
+	description = B_BuildPriceString("Buy Medium Dragon Hunter's Armor. Protection: 120/120/75/35.",VALUE_ITAR_DJG_M);
 };
 
 
@@ -1161,7 +1161,7 @@ instance DIA_Bennet_DJG_ARMOR_H(C_Info)
 	condition = DIA_Bennet_DJG_ARMOR_H_Condition;
 	information = DIA_Bennet_DJG_ARMOR_H_Info;
 	permanent = TRUE;
-	description = B_BuildPriceString("Купить тяжелые доспехи охотника на драконов. Защита: 150/150/100/50.",VALUE_ITAR_DJG_H);
+	description = B_BuildPriceString("Buy Heavy Dragon Hunter's Armor. Protection: 150/150/100/50.",VALUE_ITAR_DJG_H);
 };
 
 

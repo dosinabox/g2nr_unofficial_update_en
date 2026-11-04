@@ -336,7 +336,7 @@ func void DIA_Godar_Hunting_Info()
 		AI_Output(self,other,"DIA_Godar_Hunting_13_03");	//An animal has more than just meat. You can sell the pelts or the claws. That can bring a tidy little sum.
 		AI_Output(self,other,"DIA_Godar_Hunting_13_04");	//I can hardly wait to get my hands on a dragon.
 		Log_CreateTopic(TOPIC_OutTeacher,LOG_NOTE);
-		B_LogEntry(TOPIC_OutTeacher,"Годар из Долины Рудников может обучить меня добывать трофеи животных.");
+		B_LogEntry(TOPIC_OutTeacher,"Godar from Valley of Mines can teach me how to take animal trophies.");
 		Godar_TeachAnimalTrophy = TRUE;
 	};
 };
@@ -376,7 +376,7 @@ func void DIA_Godar_Dragonstuff_Info()
 	if(Godar_Teach_Log == FALSE)
 	{
 		Log_CreateTopic(TOPIC_OutTeacher,LOG_NOTE);
-		B_LogEntry(TOPIC_OutTeacher,"Годар из Долины Рудников может научить меня потрошить драконов.");
+		B_LogEntry(TOPIC_OutTeacher,"Godar from Valley of Mines can teach me how to take trophies from dragons.");
 		Godar_Teach_Log = TRUE;
 	};
 	Info_ClearChoices(DIA_Godar_Dragonstuff);

@@ -404,7 +404,7 @@ func void DIA_Babo_Fegen_Info()
 	AI_Output(self,other,"DIA_Babo_Fegen_03_01");	//You've saddled yourself with a lot of work there. You know what - I'll help you. You'll never finish that alone.
 	AI_Output(self,other,"DIA_Babo_Fegen_03_02");	//But I really need a 'Fist of Wind' spell scroll - you know, I got lucky and was allowed to read a book about it.
 	AI_Output(self,other,"DIA_Babo_Fegen_03_03");	//And now, naturally, I want to try the spell. So, get me the spell scroll and I'll help you.
-	B_LogEntry(TOPIC_ParlanFegen,"Бабо поможет мне подмести кельи послушников, если я принесу ему свиток с заклинанием 'Кулак ветра'.");
+	B_LogEntry(TOPIC_ParlanFegen,"Babo will help me sweep the novices' chambers if I bring him a Fist of Wind spell scroll.");
 };
 
 

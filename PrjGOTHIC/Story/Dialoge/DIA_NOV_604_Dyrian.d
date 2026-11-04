@@ -147,7 +147,7 @@ func void B_Dyrian_GiveSleepScroll()
 	MIS_HelpDyrian = LOG_RUNNING;
 	Log_CreateTopic(TOPIC_DyrianDrin,LOG_MISSION);
 	Log_SetTopicStatus(TOPIC_DyrianDrin,LOG_RUNNING);
-	B_LogEntry(TOPIC_DyrianDrin,"Дуриан дал мне свиток с заклинанием 'Сон'. Взамен он хочет, чтобы я замолвил за него словечко, если я стану магом. Тогда он сможет остаться в монастыре.");
+	B_LogEntry(TOPIC_DyrianDrin,"Dyrian gave me a Sleep spell scroll. In return, he wants me to see to it that he's allowed to stay in the monastery, if I become a magician.");
 };
 
 instance DIA_Dyrian_Scroll(C_Info)

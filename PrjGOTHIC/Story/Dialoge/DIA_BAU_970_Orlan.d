@@ -76,7 +76,7 @@ func void DIA_Orlan_Wein_Okay()
 	B_GiveInvItems(other,self,ItFo_Wine,12);
 	AI_Output(self,other,"DIA_Orlan_Wein_Okay_05_01");	//Here are the spell scrolls and the gold.
 	B_GiveInvItems(self,other,ItMi_Gold,100);
-	AI_PrintScreen("4 свитка получено",-1,YPOS_ItemTaken,FONT_ScreenSmall,2);
+	AI_PrintScreen("4 scrolls received",-1,YPOS_ItemTaken,FONT_ScreenSmall,2);
 	CreateInvItems(other,ItSc_Light,2);
 	CreateInvItems(other,ItSc_LightHeal,1);
 	CreateInvItems(other,ItSc_SumGobSkel,1);
@@ -360,7 +360,7 @@ func void DIA_Orlan_RUESTUNG_Info()
 	AI_Output(self,other,"DIA_Orlan_RUESTUNG_05_01");	//I have here a very nice piece that is sure to please you.
 	Info_ClearChoices(DIA_Orlan_RUESTUNG);
 	Info_AddChoice(DIA_Orlan_RUESTUNG,Dialog_Back,DIA_Orlan_RUESTUNG_BACK);
-	Info_AddChoice(DIA_Orlan_RUESTUNG,B_BuildPriceString("Купить кожаные доспехи. Защита: 25/20/5/0.",VALUE_ITAR_Leather_L),DIA_Orlan_RUESTUNG_Buy);
+	Info_AddChoice(DIA_Orlan_RUESTUNG,B_BuildPriceString("Buy Leather Armor. Protection: 25/20/5/0.",VALUE_ITAR_Leather_L),DIA_Orlan_RUESTUNG_Buy);
 };
 
 func void DIA_Orlan_RUESTUNG_Buy()

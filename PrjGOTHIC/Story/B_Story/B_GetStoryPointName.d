@@ -32,11 +32,11 @@ func string B_GetStoryPointName(var int mainStoryPoint)
 	}
 	else if(mainStoryPoint == SP_C1_P2)
 	{
-		text = ConcatStrings(text,"To Upper Quarter");
+		text = ConcatStrings(text,"upper quarter");
 	}
 	else if(mainStoryPoint == SP_C1_P3)
 	{
-		text = ConcatStrings(text,"ратуша");
+		text = ConcatStrings(text,"city hall");
 	}
 	else if(mainStoryPoint == SP_C2_P1)
 	{
@@ -44,7 +44,7 @@ func string B_GetStoryPointName(var int mainStoryPoint)
 	}
 	else if(mainStoryPoint == SP_C2_P2)
 	{
-		text = ConcatStrings(text,"письмо Гаронда");
+		text = ConcatStrings(text,"Garond's letter");
 	}
 	else if(mainStoryPoint == SP_C3_P1)
 	{
@@ -52,11 +52,11 @@ func string B_GetStoryPointName(var int mainStoryPoint)
 	}
 	else if(mainStoryPoint == SP_C3_P2)
 	{
-		text = ConcatStrings(text,"Беннет на свободе");
+		text = ConcatStrings(text,"Bennet is free");
 	}
 	else if(mainStoryPoint == SP_C3_P3)
 	{
-		text = ConcatStrings(text,"восстановлен Глаз");
+		text = ConcatStrings(text,"repaired Eye of Innos");
 	}
 	else if(mainStoryPoint == SP_C4_P1)
 	{
@@ -72,7 +72,7 @@ func string B_GetStoryPointName(var int mainStoryPoint)
 	}
 	else if(mainStoryPoint == SP_C5_P2)
 	{
-		text = ConcatStrings(text,"Map found");
+		text = ConcatStrings(text,"map found");
 	}
 	else if(mainStoryPoint == SP_C5_P3)
 	{
@@ -84,7 +84,7 @@ func string B_GetStoryPointName(var int mainStoryPoint)
 	}
 	else if(mainStoryPoint == SP_C6_P2)
 	{
-		text = ConcatStrings(text,"убит Феодарон");
+		text = ConcatStrings(text,"Feodaron is dead");
 	}
 	else if(mainStoryPoint == SP_C6_P3)
 	{
@@ -98,7 +98,7 @@ func string B_GetAddonStoryPointName(var int addonStoryPoint)
 	var string text;
 	if(addonStoryPoint == SP_A1)
 	{
-		text = "1: приказы Ворона";
+		text = "1: Raven's orders";
 	}
 	else if(addonStoryPoint == SP_A2)
 	{
@@ -106,11 +106,11 @@ func string B_GetAddonStoryPointName(var int addonStoryPoint)
 	}
 	else if(addonStoryPoint == SP_A3)
 	{
-		text = "3: получен орнамент";
+		text = "3: ornament assembled";
 	}
 	else if(addonStoryPoint == SP_A4)
 	{
-		text = "4: доступ в храм";
+		text = "4: Adanos temple";
 	}
 	else if(addonStoryPoint == SP_A5)
 	{

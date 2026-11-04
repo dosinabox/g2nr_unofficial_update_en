@@ -940,35 +940,35 @@ func void DIA_Addon_Saturas_RelictsBack_Info()
 		{
 			Npc_RemoveInvItems(self,ItMi_Addon_Stone_01,1);
 			CreateInvItems(other,ItMi_Addon_Stone_01,1);
-			AI_PrintScreen("Красная каменная табличка получено",-1,info_ypos,FONT_ScreenSmall,3);
+			AI_PrintScreen("Red Stone Tablet received",-1,info_ypos,FONT_ScreenSmall,3);
 			info_ypos += 3;
 		};
 		if(Npc_HasItems(self,ItMi_Addon_Stone_02) && (Saturas_SCFound_ItMi_Addon_Stone_02 == TRUE))
 		{
 			Npc_RemoveInvItems(self,ItMi_Addon_Stone_02,1);
 			CreateInvItems(other,ItMi_Addon_Stone_02,1);
-			AI_PrintScreen("Фиолетовая каменная табличка получено",-1,info_ypos,FONT_ScreenSmall,3);
+			AI_PrintScreen("Purple Stone Tablet received",-1,info_ypos,FONT_ScreenSmall,3);
 			info_ypos += 3;
 		};
 		if(Npc_HasItems(self,ItMi_Addon_Stone_03) && (Saturas_SCFound_ItMi_Addon_Stone_03 == TRUE))
 		{
 			Npc_RemoveInvItems(self,ItMi_Addon_Stone_03,1);
 			CreateInvItems(other,ItMi_Addon_Stone_03,1);
-			AI_PrintScreen("Синяя каменная табличка получено",-1,info_ypos,FONT_ScreenSmall,3);
+			AI_PrintScreen("Blue Stone Tablet received",-1,info_ypos,FONT_ScreenSmall,3);
 			info_ypos += 3;
 		};
 		if(Npc_HasItems(self,ItMi_Addon_Stone_04) && (Saturas_SCFound_ItMi_Addon_Stone_04 == TRUE))
 		{
 			Npc_RemoveInvItems(self,ItMi_Addon_Stone_04,1);
 			CreateInvItems(other,ItMi_Addon_Stone_04,1);
-			AI_PrintScreen("Зеленая каменная табличка получено",-1,info_ypos,FONT_ScreenSmall,3);
+			AI_PrintScreen("Green Stone Tablet received",-1,info_ypos,FONT_ScreenSmall,3);
 			info_ypos += 3;
 		};
 		if(Npc_HasItems(self,ItMi_Addon_Stone_05) && (Saturas_SCFound_ItMi_Addon_Stone_05 == TRUE))
 		{
 			Npc_RemoveInvItems(self,ItMi_Addon_Stone_05,1);
 			CreateInvItems(other,ItMi_Addon_Stone_05,1);
-			AI_PrintScreen("Желтая каменная табличка получено",-1,info_ypos,FONT_ScreenSmall,3);
+			AI_PrintScreen("Yellow Stone Tablet received",-1,info_ypos,FONT_ScreenSmall,3);
 		};
 	};
 	AI_Output(self,other,"DIA_Addon_Saturas_RelictsBack_14_07");	//May Adanos be merciful and protect us all.

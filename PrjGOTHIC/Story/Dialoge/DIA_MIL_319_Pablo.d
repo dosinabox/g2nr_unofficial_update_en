@@ -189,7 +189,7 @@ func void DIA_Pablo_MyBandits_Info()
 	AI_Output(other,self,"DIA_Pablo_Add_15_19");	//I'll remember that.
 	if(MIS_Steckbriefe == LOG_RUNNING)
 	{
-		B_LogEntry(TOPIC_Bandits,"ќполчение нашло бандитов с объ€влением о моем розыске неподалеку от поместь€ ќнара. ѕохоже, что они из банды, котора€ засела там в горах.");
+		B_LogEntry(TOPIC_Bandits,"The militia found some bandits near OnarТs farm who were carrying a СwantedТ notice with my name on it. It looks like they belong to the gang thatТs holed up in the mountains nearby.");
 	};
 };
 

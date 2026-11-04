@@ -143,7 +143,7 @@ instance DIA_Matteo_LEATHER(C_Info)
 	condition = DIA_Matteo_LEATHER_Condition;
 	information = DIA_Matteo_LEATHER_Info;
 	permanent = TRUE;
-	description = B_BuildPriceString("Купить кожаные доспехи. Защита: 25/20/5/0.",VALUE_ITAR_Leather_L);
+	description = B_BuildPriceString("Buy Leather Armor. Protection: 25/20/5/0.",VALUE_ITAR_Leather_L);
 };
 
 

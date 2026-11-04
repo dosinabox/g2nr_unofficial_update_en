@@ -122,13 +122,13 @@ func void DIA_Kati_ESSEN_Info()
 	AI_Output(self,other,"DIA_Kati_ESSEN_16_02");	//Here's a loaf of bread, a little meat and some water. That's all I can spare, I'm afraid.
 	Npc_RemoveInvItem(self,ItFo_Bread);
 	CreateInvItem(other,ItFo_Bread);
-	Npc_RemoveInvItem(self,ItFo_Milk);
-	CreateInvItem(other,ItFo_Milk);
+	Npc_RemoveInvItem(self,ItFoMutton);
+	CreateInvItem(other,ItFoMutton);
 	Npc_RemoveInvItem(self,ItFo_Water);
 	CreateInvItem(other,ItFo_Water);
-	AI_PrintScreen("Хлеб получено",-1,40,FONT_ScreenSmall,2);
-	AI_PrintScreen("Молоко получено",-1,43,FONT_ScreenSmall,2);
-	AI_PrintScreen("Вода получено",-1,46,FONT_ScreenSmall,2);
+	AI_PrintScreen("Bread received",-1,40,FONT_ScreenSmall,2);
+	AI_PrintScreen("Raw Meat received",-1,43,FONT_ScreenSmall,2);
+	AI_PrintScreen("Water received",-1,46,FONT_ScreenSmall,2);
 };
 
 

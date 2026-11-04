@@ -76,7 +76,7 @@ func void DIA_Addon_10008_Bandit_soup_Info()
 	AI_Output(self,other,"DIA_Addon_10008_Bandit_soup_01_03");	//It's always important to train your strength - there are many dangers lurking out there.
 	AI_Output(self,other,"DIA_Addon_10008_Bandit_soup_01_04");	//If you want, I can help you to get stronger.
 	Log_CreateTopic(TOPIC_Addon_BDT_Teacher,LOG_NOTE);
-	B_LogEntry(TOPIC_Addon_BDT_Teacher,"Бандит Марус может помочь мне стать сильнее.");
+	B_LogEntry(TOPIC_Addon_BDT_Teacher,"Marus the bandit can help me train my strength.");
 };
 
 

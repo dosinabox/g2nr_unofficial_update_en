@@ -440,8 +440,8 @@ func void DIA_Cipher_KrautPaket_Info()
 	AI_Output(self,other,"DIA_Cipher_KrautPaket_07_04");	//Here, take this as a reward. Have fun with it!
 	CreateInvItems(other,ItMi_Joint,10);
 	CreateInvItems(other,ItMi_Gold,200);
-	AI_PrintScreen("10 косяков получено",-1,43,FONT_ScreenSmall,3);
-	AI_PrintScreen("200 золотых получено",-1,40,FONT_ScreenSmall,3);
+	AI_PrintScreen("10 stalks of swampweed received",-1,43,FONT_ScreenSmall,3);
+	AI_PrintScreen("200 gold received",-1,40,FONT_ScreenSmall,3);
 	AI_Output(self,other,"DIA_Cipher_KrautPaket_07_05");	//First let me roll a few...
 	Npc_RemoveInvItem(self,ItMi_HerbPaket);
 	CreateInvItems(self,ItMi_Joint,30);

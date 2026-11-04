@@ -381,7 +381,7 @@ instance DIA_Addon_Baltram_SkipsRum_All(C_Info)
 	nr = 8;
 	condition = DIA_Addon_Baltram_SkipsRum_All_Condition;
 	information = DIA_Addon_Baltram_SkipsRum_All_Info;
-	description = "Я принес ром.";
+	description = "I've got the rum.";
 };
 
 
@@ -398,7 +398,7 @@ func int DIA_Addon_Baltram_SkipsRum_All_Condition()
 
 func void DIA_Addon_Baltram_SkipsRum_All_Info()
 {
-	AI_Output(other,self,"DIA_Addon_Baltram_SkipsRum_15_00_add");	//Я принес ром.
+	AI_Output(other,self,"DIA_Addon_Baltram_SkipsRum_15_00_add");	//I've got the rum.
 	B_Baltram_GetRum(3);
 };
 

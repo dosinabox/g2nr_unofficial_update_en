@@ -139,7 +139,7 @@ func void Use_StatsBook()
 	Doc_Show(nDocID);
 };
 
-instance AttBook(C_Item) //TODO перенести в StatsBook
+instance AttBook(C_Item) //TODO move to StatsBook
 {
 	name = "Book of attributes";
 	mainflag = ITEM_KAT_DOCS;

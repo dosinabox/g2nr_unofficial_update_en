@@ -438,7 +438,7 @@ func void DIA_Addon_Garett_ArmorM_Info()
 	{
 		Info_ClearChoices(DIA_Addon_Garett_ArmorM);
 		Info_AddChoice(DIA_Addon_Garett_ArmorM,Dialog_Back,DIA_Addon_Garett_ArmorM_Back);
-		Info_AddChoice(DIA_Addon_Garett_ArmorM,B_BuildPriceString("Купить доспехи пирата. Защита: 55/55/0/0.",VALUE_ITAR_PIR_M_Addon),DIA_Addon_Garett_ArmorM_Buy);
+		Info_AddChoice(DIA_Addon_Garett_ArmorM,B_BuildPriceString("Buy Pirate Armor. Protection: 55/55/0/0.",VALUE_ITAR_PIR_M_Addon),DIA_Addon_Garett_ArmorM_Buy);
 	};
 };
 

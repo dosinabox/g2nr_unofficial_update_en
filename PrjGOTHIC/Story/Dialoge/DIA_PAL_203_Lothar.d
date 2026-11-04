@@ -943,7 +943,7 @@ func int DIA_Lothar_OWRunningBrief_Condition()
 func void DIA_Lothar_OWRunningBrief_Info()
 {
 	AI_Output(other,self,"DIA_Lothar_Add_15_59");	//I have the proof! Here is the letter from Commander Garond!
-	AI_PrintScreen("Письмо Гаронда лорду Хагену отдано",-1,YPOS_ItemGiven,FONT_ScreenSmall,2);
+	AI_PrintScreen("A letter to Lord Hagen given",-1,YPOS_ItemGiven,FONT_ScreenSmall,2);
 	AI_Output(self,other,"DIA_Lothar_Add_01_60");	//So there really are dragons?
 	if(C_BodyStateContains(self,BS_SIT))
 	{
@@ -952,7 +952,7 @@ func void DIA_Lothar_OWRunningBrief_Info()
 	};
 	B_ReadFakeItem(self,other,FakeScroll,1);
 	AI_Output(self,other,"DIA_Lothar_Add_01_61");	//I have done you an injustice. I shall pray to Innos for forgiveness for my behavior.
-	AI_PrintScreen("Письмо Гаронда лорду Хагену получено",-1,YPOS_ItemTaken,FONT_ScreenSmall,2);
+	AI_PrintScreen("A letter to Lord Hagen received",-1,YPOS_ItemTaken,FONT_ScreenSmall,2);
 };
 
 

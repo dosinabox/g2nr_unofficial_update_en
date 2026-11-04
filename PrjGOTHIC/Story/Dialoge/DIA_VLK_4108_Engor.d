@@ -134,7 +134,7 @@ instance DIA_Engor_RSkaufen(C_Info)
 	condition = DIA_Engor_RSkaufen_Condition;
 	information = DIA_Engor_RSkaufen_Info;
 	permanent = TRUE;
-	description = B_BuildPriceString("Купить тяжелые доспехи ополчения. Защита: 70/70/10/10.",VALUE_ITAR_MIL_M);
+	description = B_BuildPriceString("Buy Heavy Militia Armor. Protection: 70/70/10/10.",VALUE_ITAR_MIL_M);
 };
 
 

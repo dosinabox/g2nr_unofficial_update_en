@@ -344,7 +344,7 @@ func void DIA_Addon_Bill_TeachPlayer_Info()
 	if(!Npc_GetTalentSkill(other,NPC_TALENT_PICKPOCKET))
 	{
 		Log_CreateTopic(TOPIC_Addon_PIR_Teacher,LOG_NOTE);
-		B_LogEntry(TOPIC_Addon_PIR_Teacher,"Билл может обучить меня карманным кражам.");
+		B_LogEntry(TOPIC_Addon_PIR_Teacher,"Bill can teach me how to pick pockets.");
 	};
 	Bill_Addon_TeachPickPocket = TRUE;
 };

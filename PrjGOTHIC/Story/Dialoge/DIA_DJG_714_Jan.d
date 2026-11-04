@@ -40,7 +40,7 @@ func void B_Jan_TeachPlayer()
 	if(Jan_TeachPlayer == FALSE)
 	{
 		Log_CreateTopic(TOPIC_Teacher_OC,LOG_NOTE);
-		B_LogEntry(TOPIC_Teacher_OC,"Ян может обучить меня кузнечному делу.");
+		B_LogEntry(TOPIC_Teacher_OC,"Jan can teach me to forge better weapons.");
 		Jan_TeachPlayer = TRUE;
 	};
 };
@@ -530,7 +530,7 @@ instance DIA_Jan_DJG_ARMOR_M(C_Info)
 	condition = DIA_Jan_DJG_ARMOR_M_Condition;
 	information = DIA_Jan_DJG_ARMOR_M_Info;
 	permanent = TRUE;
-	description = B_BuildPriceString("Купить средние доспехи охотника на драконов. Защита: 120/120/75/35.",VALUE_ITAR_DJG_M);
+	description = B_BuildPriceString("Buy Medium Dragon Hunter's Armor. Protection: 120/120/75/35.",VALUE_ITAR_DJG_M);
 };
 
 

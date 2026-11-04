@@ -614,7 +614,7 @@ func void DIA_Pyrokar_Lernen_Info()
 	if(!Npc_KnowsInfo(other,DIA_Parlan_MAGE))
 	{
 		Log_CreateTopic(TOPIC_KlosterTeacher,LOG_NOTE);
-		B_LogEntry(TOPIC_KlosterTeacher,"Брат Парлан посвятит меня в первые круги магии и обучит множеству различных формул.");
+		B_LogEntry(TOPIC_KlosterTeacher,"Brother Parlan will ordain me to the first Circles of Magic and show me new magic formulas.");
 	};
 	if(!Npc_KnowsInfo(other,DIA_Karras_JOB))
 	{

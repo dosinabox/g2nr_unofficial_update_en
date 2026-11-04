@@ -303,7 +303,7 @@ func void DIA_Lobart_BuyClothes_Info()
 	};
 	Info_ClearChoices(DIA_Lobart_BuyClothes);
 	Info_AddChoice(DIA_Lobart_BuyClothes,"That's still too expensive.",DIA_Lobart_BuyClothes_NotYet);
-	Info_AddChoice(DIA_Lobart_BuyClothes,B_BuildPriceString("Купить рабочую одежду. Защита: 15/10/0/0.",Wert_LobartsRuestung),DIA_Lobart_BuyClothes_BUY);
+	Info_AddChoice(DIA_Lobart_BuyClothes,B_BuildPriceString("Buy Worker's Clothing. Protection: 15/10/0/0.",Wert_LobartsRuestung),DIA_Lobart_BuyClothes_BUY);
 };
 
 func void DIA_Lobart_BuyClothes_BUY()

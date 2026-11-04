@@ -670,7 +670,7 @@ func void DIA_Hanna_PICKPOCKET_Book_DoIt()
 	{
 		Npc_RemoveInvItem(self,ItWr_Schuldenbuch);
 		CreateInvItem(other,ItWr_Schuldenbuch);
-		AI_PrintScreen("Долговая книга получено",-1,YPOS_ItemTaken,FONT_ScreenSmall,2);
+		AI_PrintScreen("Book of Debts received",-1,YPOS_ItemTaken,FONT_ScreenSmall,2);
 		B_GiveThiefXP();
 		B_LogEntry(TOPIC_PickPocket,ConcatStrings(self.name[0],ConcatStrings(PRINT_PickPocketSuccess,"Долговая книга.")));
 	}

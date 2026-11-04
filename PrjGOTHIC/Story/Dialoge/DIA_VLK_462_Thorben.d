@@ -833,7 +833,7 @@ func void DIA_Thorben_PICKPOCKET_Book_DoIt()
 	if(other.attribute[ATR_DEXTERITY] >= 30)
 	{
 		CreateInvItem(other,ItWr_Schuldenbuch);
-		AI_PrintScreen("Долговая книга получено",-1,YPOS_ItemTaken,FONT_ScreenSmall,2);
+		AI_PrintScreen("Book of Debts received",-1,YPOS_ItemTaken,FONT_ScreenSmall,2);
 		B_GiveThiefXP();
 		B_LogEntry(TOPIC_PickPocket,ConcatStrings(self.name[0],ConcatStrings(PRINT_PickPocketSuccess,"Долговая книга.")));
 		SchuldBuch_Stolen_Thorben = TRUE;

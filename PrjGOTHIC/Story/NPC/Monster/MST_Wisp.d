@@ -50,7 +50,7 @@ instance Wisp_Detector(Mst_Default_Wisp)
 	npcType = NPCTYPE_MAIN;
 	B_SetVisuals_Wisp();
 	damage[DAM_INDEX_MAGIC] = 20;
-	//было 50, но вроде это слишком
+	//previously 50, but it's too much
 	senses_range = 3000;
 	aivar[AIV_PARTYMEMBER] = TRUE;
 	B_SetAttitude(self,ATT_FRIENDLY);

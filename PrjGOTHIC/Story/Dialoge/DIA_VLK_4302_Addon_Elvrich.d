@@ -318,12 +318,12 @@ func void DIA_Addon_Elvrich_LuciaLetter_Info()
 {
 	AI_Output(other,self,"DIA_Addon_Elvrich_LuciaLetter_15_00");	//I found a letter from your Lucia.
 	AI_Output(self,other,"DIA_Addon_Elvrich_LuciaLetter_04_01");	//(excited) What? Give it here!
-	AI_PrintScreen("Прощальное письмо Люсии отдано",-1,YPOS_ItemGiven,FONT_ScreenSmall,2);
+	AI_PrintScreen("Lucia's farewell letter given",-1,YPOS_ItemGiven,FONT_ScreenSmall,2);
 	B_ReadFakeItem(self,other,FakeScroll,1);
 	AI_Output(self,other,"DIA_Addon_Elvrich_LuciaLetter_04_02");	//(desperate) NO! I don't believe this. No. I just can't believe it.
 	AI_Output(self,other,"DIA_Addon_Elvrich_LuciaLetter_04_03");	//(desperate) She can't just leave me behind like this.
 	AI_Output(self,other,"DIA_Addon_Elvrich_LuciaLetter_04_04");	//(desperate) Take this letter back. I don't want it. I firmly believe that she's going to come back to me some day.
-	AI_PrintScreen("Прощальное письмо Люсии получено",-1,YPOS_ItemTaken,FONT_ScreenSmall,2);
+	AI_PrintScreen("Lucia's farewell letter received",-1,YPOS_ItemTaken,FONT_ScreenSmall,2);
 	MIS_LuciasLetter = LOG_SUCCESS;
 	if(MIS_LookingForLucia == FALSE)
 	{

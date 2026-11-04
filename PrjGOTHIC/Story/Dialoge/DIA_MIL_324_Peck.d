@@ -334,7 +334,7 @@ func void DIA_Peck_ARMOR_Info()
 			};
 			Info_ClearChoices(DIA_Peck_ARMOR);
 			Info_AddChoice(DIA_Peck_ARMOR,Dialog_Back,DIA_Peck_ARMOR_Back);
-			Info_AddChoice(DIA_Peck_ARMOR,B_BuildPriceString("Купить тяжелые доспехи ополчения. Защита: 70/70/10/10.",B_GetPeckArmorPrice()),DIA_Peck_ARMOR_BUY);
+			Info_AddChoice(DIA_Peck_ARMOR,B_BuildPriceString("Buy Heavy Militia Armor. Protection: 70/70/10/10.",B_GetPeckArmorPrice()),DIA_Peck_ARMOR_BUY);
 		}
 		else
 		{

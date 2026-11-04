@@ -1051,7 +1051,7 @@ instance DIA_Lee_BuyArmorM(C_Info)
 	condition = DIA_Lee_BuyArmorM_Condition;
 	information = DIA_Lee_BuyArmorM_Info;
 	permanent = TRUE;
-	description = B_BuildPriceString("Купить средние доспехи наемника. Защита: 50/50/0/5.",VALUE_ITAR_SLD_M);
+	description = B_BuildPriceString("Buy Medium Mercenary Armor. Protection: 50/50/0/5.",VALUE_ITAR_SLD_M);
 };
 
 
@@ -1111,7 +1111,7 @@ instance DIA_Lee_BuyArmorH(C_Info)
 	condition = DIA_Lee_BuyArmorH_Condition;
 	information = DIA_Lee_BuyArmorH_Info;
 	permanent = TRUE;
-	description = B_BuildPriceString("Купить тяжелые доспехи наемника. Защита: 80/80/5/10.",VALUE_ITAR_SLD_H);
+	description = B_BuildPriceString("Buy Heavy Mercenary Armor. Protection: 80/80/5/10.",VALUE_ITAR_SLD_H);
 };
 
 

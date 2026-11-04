@@ -726,7 +726,7 @@ func void DIA_Karras_ResearchDMTEnd_Info()
 		AI_Output(self,other,"DIA_Karras_ResearchDMTEnd_10_11");	//I hope you know what you're getting involved in. Take care of yourself, my Brother.
 		AI_Output(self,other,"DIA_Karras_ResearchDMTEnd_10_12");	//But, of course. Here is your almanac. I don't need it any longer.
 		CreateInvItems(other,ItWr_DementorObsessionBook_MIS,1);
-		AI_PrintScreen("Альманах получено",-1,YPOS_ItemTaken,FONT_ScreenSmall,2);
+		AI_PrintScreen("Almanac of the Possessed received",-1,YPOS_ItemTaken,FONT_ScreenSmall,2);
 		SC_KnowsMadPsi = TRUE;
 		B_LogEntry(TOPIC_DEMENTOREN,"Karras gave me an amulet for protection against the black look of the Seekers.");
 		B_GivePlayerXP(XP_SC_KnowsMadPsi);
