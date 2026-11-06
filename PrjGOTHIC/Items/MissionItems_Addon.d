@@ -566,7 +566,7 @@ func void Use_ItWr_Addon_BanditTrader()
 	Doc_PrintLine(nDocID,0,"");
 	Doc_PrintLine(nDocID,0,"");
 	Doc_PrintLines(nDocID,0,"15 short swords");
-	Doc_PrintLines(nDocID,0,"20 шпаг");
+	Doc_PrintLines(nDocID,0,"20 rapiers");
 	Doc_PrintLines(nDocID,0,"25 loaves of bread");
 	Doc_PrintLines(nDocID,0,"15 bottles of wine");
 	Doc_PrintLine(nDocID,0,"");

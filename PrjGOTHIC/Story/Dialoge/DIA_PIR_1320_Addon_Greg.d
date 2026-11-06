@@ -790,7 +790,7 @@ func void DIA_Addon_Greg_BeMyCap_Info()
 	AI_Output(self,other,"DIA_Addon_Greg_NW_WasWillstDu_da_01_01");	//You had better not try to go there.
 	DIA_Common_SoWhatYouSay();
 	AI_Output(self,other,"DIA_Addon_Greg_NW_was_SLD_01_02");	//(laughs) Not too bad for a landlubber.
-	B_LogEntry(TOPIC_Captain,"Грега не заинтересовало мое предложение.");
+	B_LogEntry(TOPIC_Captain,"Greg wasn't interested in my proposal.");
 	AI_StopProcessInfos(self);
 };
 

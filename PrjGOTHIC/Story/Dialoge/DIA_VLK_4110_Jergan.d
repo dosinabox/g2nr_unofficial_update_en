@@ -280,7 +280,7 @@ func void DIA_Jergan_Diego_Info()
 	AI_Output(self,other,"DIA_Jergan_Diego_13_04");	//A path leads through the rocks to the right. That's where they went.
 	if((MIS_ScoutMine == LOG_RUNNING) && !Npc_KnowsInfo(other,DIA_Parcival_Diego) && (Silvestro_Ore == FALSE))
 	{
-		B_LogEntry(TOPIC_ScoutMine,"Диего был со старателями Сильвестро.");
+		B_LogEntry(TOPIC_ScoutMine,"Diego was with Silvestro's scrapers.");
 	};
 };
 

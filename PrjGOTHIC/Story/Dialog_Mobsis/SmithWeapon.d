@@ -652,7 +652,7 @@ instance PC_Helmets_On(C_Info)
 	condition = PC_Helmets_On_Condition;
 	information = PC_Helmets_On_Info;
 	permanent = TRUE;
-	description = "Отделить шлем от доспехов";
+	description = "Separate the helmet from the armor";
 };
 
 
@@ -694,7 +694,7 @@ instance PC_Helmets_Off(C_Info)
 	condition = PC_Helmets_Off_Condition;
 	information = PC_Helmets_Off_Info;
 	permanent = TRUE;
-	description = "Соединить шлем и доспехи";
+	description = "Attach the helmet to the armor";
 };
 
 

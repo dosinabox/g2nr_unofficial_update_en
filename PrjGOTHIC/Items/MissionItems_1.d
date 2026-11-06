@@ -460,7 +460,7 @@ instance ItWr_VatrasMessage(C_Item)
 	on_state[0] = UseVatrasMessageSealed;
 	scemeName = "MAPSEALED";
 	description = name;
-	text[0] = "Письмо Ватраса магам Огня.";
+	text[0] = "A message from Vatras for the Fire Mages.";
 };
 
 

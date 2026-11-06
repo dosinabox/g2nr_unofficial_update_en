@@ -9,7 +9,7 @@ func void Use_Bookstand_Addon_BL_S1()
 		Doc_SetPage(nDocID,1,"Book_Wood_R.tga",0);
 		Doc_SetFont(nDocID,-1,FONT_Book);
 		Doc_SetMargins(nDocID,0,275,20,30,20,1);
-		Doc_PrintLine(nDocID,0,"ÿ‡ıÚ‡:");
+		Doc_PrintLine(nDocID,0,"Mine:");
 		Doc_PrintLine(nDocID,0,"");
 		Doc_PrintLines(nDocID,0,"Crimson: 79 gold nuggets received and melted down");
 		Doc_PrintLine(nDocID,0,"");

@@ -675,7 +675,7 @@ func void DIA_Karras_HaveBook_Info()
 	AI_Output(other,self,"DIA_Karras_HaveBook_15_00");	//I've got an almanac of the Possessed here. Maybe you can find some use for it.
 	AI_Output(self,other,"DIA_Karras_HaveBook_10_01");	//Show me.
 	Npc_RemoveInvItems(other,ItWr_DementorObsessionBook_MIS,1);
-	AI_PrintScreen("Альманах отдано",-1,YPOS_ItemGiven,FONT_ScreenSmall,2);
+	AI_PrintScreen("Almanac of the Possessed given",-1,YPOS_ItemGiven,FONT_ScreenSmall,2);
 	AI_Output(self,other,"DIA_Karras_HaveBook_10_02");	//Yes, that may do. I will examine the book.
 	AI_Output(self,other,"DIA_Karras_HaveBook_10_03");	//But I'm already sure of one thing.
 	AI_Output(self,other,"DIA_Karras_HaveBook_10_04");	//In my opinion, the Seekers are an utterly perverted life form created by Beliar.

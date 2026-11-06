@@ -227,7 +227,7 @@ func void DIA_Addon_Lucia_Paladine_MURDER()
 
 func void B_Lucia_SoWhat()
 {
-	AI_Output(self,other,"DIA_Addon_Lucia_Paladine_MURDER_16_01_add");	//И что с того?
+	AI_Output(self,other,"DIA_Addon_Lucia_Paladine_MURDER_16_01_add");	//So?
 };
 
 instance DIA_Addon_Lucia_Attentat(C_Info)
@@ -253,7 +253,7 @@ func void DIA_Addon_Lucia_Attentat_Info()
 	B_Say(other,self,"$ATTENTAT_ADDON_DESCRIPTION");
 	AI_Output(self,other,"DIA_Addon_Lucia_Attentat_16_00");	//Nothing at all.
 	Info_ClearChoices(DIA_Addon_Lucia_Attentat);
-	Info_AddChoice(DIA_Addon_Lucia_Attentat,"(промолчать)",DIA_Addon_Lucia_Attentat_BACK);
+	Info_AddChoice(DIA_Addon_Lucia_Attentat,"(remain silent)",DIA_Addon_Lucia_Attentat_BACK);
 	Info_AddChoice(DIA_Addon_Lucia_Attentat,DIALOG_ADDON_ATTENTAT_CONTRA,DIA_Addon_Lucia_Attentat_CONTRA);
 	Info_AddChoice(DIA_Addon_Lucia_Attentat,DIALOG_ADDON_ATTENTAT_PRO,DIA_Addon_Lucia_Attentat_PRO);
 };

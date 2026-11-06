@@ -240,7 +240,7 @@ func int B_TeachPlayerTalentRunes(var C_Npc slf,var C_Npc oth,var int spell)
 	{
 		PLAYER_TALENT_RUNES[SPL_BreathOfDeath] = TRUE;
 		B_CreateScrollForTrading(ItSc_BreathOfDeath);
-		B_LogEntry(TOPIC_TalentRunes,B_BuildRunesIngredientsText(NAME_SPL_BreathOfDeath,"1 Coal è 1 Black Pearl."));
+		B_LogEntry(TOPIC_TalentRunes,B_BuildRunesIngredientsText(NAME_SPL_BreathOfDeath,"1 Coal and 1 Black Pearl."));
 	}
 	else if(spell == SPL_MassDeath)
 	{

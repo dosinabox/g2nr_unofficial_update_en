@@ -542,7 +542,7 @@ func void StoryHelper_XP_6()
 	XP_Static = TRUE;
 	XP_Ambient = XP_AmbientKap6;
 	PrintScreen("Now you don't have to put off quests",-1,40,FONT_Screen,3);
-	PrintScreen("XP_Ambient = 300 (глава 6)",-1,45,FONT_Screen,3);
+	PrintScreen("XP_Ambient = 300 (chapter 6)",-1,45,FONT_Screen,3);
 	B_Build_Settings_Diag();
 };
 
@@ -551,7 +551,7 @@ func void StoryHelper_XP_5()
 	XP_Static = TRUE;
 	XP_Ambient = XP_AmbientKap5;
 	PrintScreen("Now you don't have to put off quests",-1,40,FONT_Screen,3);
-	PrintScreen("XP_Ambient = 250 (глава 5)",-1,45,FONT_Screen,3);
+	PrintScreen("XP_Ambient = 250 (chapter 5)",-1,45,FONT_Screen,3);
 	B_Build_Settings_Diag();
 };
 
@@ -560,7 +560,7 @@ func void StoryHelper_XP_4()
 	XP_Static = TRUE;
 	XP_Ambient = XP_AmbientKap4;
 	PrintScreen("Now you don't have to put off quests",-1,40,FONT_Screen,3);
-	PrintScreen("XP_Ambient = 200 (глава 4)",-1,45,FONT_Screen,3);
+	PrintScreen("XP_Ambient = 200 (chapter 4)",-1,45,FONT_Screen,3);
 	B_Build_Settings_Diag();
 };
 
@@ -569,7 +569,7 @@ func void StoryHelper_XP_3()
 	XP_Static = TRUE;
 	XP_Ambient = XP_AmbientKap3;
 	PrintScreen("Now you don't have to put off quests",-1,40,FONT_Screen,3);
-	PrintScreen("XP_Ambient = 150 (глава 3)",-1,45,FONT_Screen,3);
+	PrintScreen("XP_Ambient = 150 (chapter 3)",-1,45,FONT_Screen,3);
 	B_Build_Settings_Diag();
 };
 
@@ -577,8 +577,8 @@ func void StoryHelper_XP_2()
 {
 	XP_Static = TRUE;
 	XP_Ambient = XP_AmbientKap2;
-	PrintScreen("Now you don't have to put off questsь",-1,40,FONT_Screen,3);
-	PrintScreen("XP_Ambient = 100 (глава 2)",-1,45,FONT_Screen,3);
+	PrintScreen("Now you don't have to put off quests",-1,40,FONT_Screen,3);
+	PrintScreen("XP_Ambient = 100 (chapter 2)",-1,45,FONT_Screen,3);
 	B_Build_Settings_Diag();
 };
 
@@ -587,7 +587,7 @@ func void StoryHelper_XP_1()
 	XP_Static = TRUE;
 	XP_Ambient = XP_AmbientKap1;
 	PrintScreen("Now you don't have to put off quests",-1,40,FONT_Screen,3);
-	PrintScreen("XP_Ambient = 50 (глава 1)",-1,45,FONT_Screen,3);
+	PrintScreen("XP_Ambient = 50 (chapter 1)",-1,45,FONT_Screen,3);
 	B_Build_Settings_Diag();
 };
 

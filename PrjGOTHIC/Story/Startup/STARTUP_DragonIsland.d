@@ -112,7 +112,7 @@ func void STARTUP_DragonIsland_Part_Undead_01()
 //	it needs to be restored, but there are no suitable locations (the points below conflict with Mario)
 //	Wld_InsertNpc(Skeleton,"WP_DRAGONISLAND_UNDEAD_04_01");
 //	Wld_InsertNpc(Skeleton,"WP_DRAGONISLAND_UNDEAD_04_02");
-//	the non-existent points have been corrected, but since they are occupied by Mario’s henchmen, we are replacing them with others
+//	the non-existent points have been corrected, but since they are occupied by Mario's henchmen, we are replacing them with others
 //	Wld_InsertNpc(Skeleton,"WP_DRAGONISLAND_UNDEAD_08_01");
 //	Wld_InsertNpc(Skeleton,"WP_DRAGONISLAND_UNDEAD_08_04");
 //	Wld_InsertNpc(Skeleton_Lord,"WP_DRAGONISLAND_UNDEAD_08_02");

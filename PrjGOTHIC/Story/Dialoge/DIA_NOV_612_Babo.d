@@ -76,7 +76,7 @@ func void DIA_Babo_Anliegen_Info()
 	else
 	{
 		DIA_Common_HeIsDead();
-		AI_Output(self,other,"DIA_Babo_Kap3_HaveYourDocs_KeepThem_03_01_add");	//(ошеломленно) Что?! Что это все значит?
+		AI_Output(self,other,"DIA_Babo_Kap3_HaveYourDocs_KeepThem_03_01_add");	//(stunned) What!? What is that supposed to mean?
 		DIA_Common_EverythingWillBeAlright();
 	};
 };
@@ -714,7 +714,7 @@ func void B_GiveBaboDocs()
 		B_GiveInvItems(other,self,ItWr_BabosPinUp_MIS,1);
 		Npc_RemoveInvItem(other,ItWr_BabosLetter_MIS);
 		CreateInvItem(self,ItWr_BabosLetter_MIS);
-		AI_PrintScreen("Письмо Бабо отдано",-1,43,FONT_ScreenSmall,2);
+		AI_PrintScreen("Letter to Babo given",-1,43,FONT_ScreenSmall,2);
 	};
 	B_ReadFakeItem(self,other,FakeScroll,1);
 	MIS_BabosDocs = LOG_SUCCESS;

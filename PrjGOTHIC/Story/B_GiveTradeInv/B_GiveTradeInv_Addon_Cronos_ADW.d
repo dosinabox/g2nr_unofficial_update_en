@@ -9,7 +9,7 @@ func void B_GiveTradeInv_Addon_Cronos_ADW(var C_Npc slf)
 {
 	if((Kapitel >= 1) && (Cronos_ADW_ItemsGiven_Chapter_1 == FALSE))
 	{
-		//перенос инвентаря из Хориниса
+		//NEWWORLD inventory transfer
 		if(Cronos_NW_ItMi_Flask_Count > 0)
 		{
 			CreateInvItems(slf,ItMi_Flask,Cronos_NW_ItMi_Flask_Count);

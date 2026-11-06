@@ -664,8 +664,8 @@ func void B_SetItemToSteal(var C_Npc slf,var int dex,var int itemInstance,var in
 	slf.aivar[AIV_AmountToSteal] = amount;
 };
 
-//amount == 1 - ןנוהלועû
-//amount > 1 - חמכמעמ
+//amount == 1 - items
+//amount > 1 - gold
 func void B_CreateItemToSteal(var C_Npc slf,var int dex,var int itemInstance,var int amount)
 {
 	if(amount == 1)

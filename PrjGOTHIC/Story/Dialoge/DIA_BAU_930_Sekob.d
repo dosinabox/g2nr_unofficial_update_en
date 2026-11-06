@@ -375,8 +375,7 @@ func void DIA_Sekob_DMTWEG_Info()
 	AI_Output(other,self,"DIA_Sekob_DMTWEG_15_00");	//Your house is empty. The black hoods have left.
 	if((other.guild == GIL_MIL) || (other.guild == GIL_PAL))
 	{
-//		AI_Output(self,other,"DIA_Sekob_DMTWEG_01_01");	//I knew that the guard could be counted on.
-		AI_Output(self,other,"DIA_Sekob_DMTWEG_01_01_add");	//Я знал! Огромное спасибо!
+		AI_Output(self,other,"DIA_Sekob_DMTWEG_01_01");	//I knew that the guard could be counted on.
 	}
 	else if((other.guild == GIL_SLD) || (other.guild == GIL_DJG))
 	{

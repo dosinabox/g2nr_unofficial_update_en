@@ -577,7 +577,7 @@ func int DIA_Bengar_BALTHASARDARFAUFWEIDE_Condition()
 		};
 		if(Npc_KnowsInfo(other,DIA_Bengar_SLDDA) || Npc_KnowsInfo(other,DIA_Bengar_MALAKWIEDERDA) || Npc_KnowsInfo(other,DIA_Addon_Bengar_ReturnPardos))
 		{
-			DIA_Bengar_BALTHASARDARFAUFWEIDE.description = "Бальтазар может опять использовать твои пастбища.";
+			DIA_Bengar_BALTHASARDARFAUFWEIDE.description = "Balthasar can use your land again.";
 			return TRUE;
 		};
 	};

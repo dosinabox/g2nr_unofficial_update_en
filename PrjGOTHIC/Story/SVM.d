@@ -320,7 +320,7 @@ instance SVM_1(C_SVM)
 	abs_commander = "SVM_1_ABS_COMMANDER";	//I hear you went to the commander and set matters right.
 	abs_monastery = "SVM_1_ABS_MONASTERY";	//I hear you went to Father Parlan and repented your sins.
 	abs_farm = "SVM_1_ABS_FARM";	//They say you went to see Lee and settled that matter.
-	abs_city = "SVM_1_ABS_CITY";	//Я слышал, ты все уладил.
+	abs_city = "SVM_1_ABS_CITY";	//I hear you set matters right.
 	abs_good = "SVM_1_ABS_GOOD";	//That's good.
 	sheepkiller_crime = "SVM_1_SHEEPKILLER_CRIME";	//Slaughtering our sheep just like that! Beat it, buster!
 	attack_crime = "SVM_1_ATTACK_CRIME";	//I don't talk to filthy thugs!
@@ -436,10 +436,10 @@ instance SVM_1(C_SVM)
 instance SVM_2(C_SVM)
 {
 	//no characters with voice 2
-	//Dead = "SVM_2_Dead";	//Аааааа!
-	//Aargh_1 = "SVM_2_Aargh_1";	//Аааааа!
-	//Aargh_2 = "SVM_2_Aargh_2";	//Аааааа!
-	//Aargh_3 = "SVM_2_Aargh_3";	//Аааааа!
+	//Dead = "SVM_2_Dead";	//Aaaaaa!
+	//Aargh_1 = "SVM_2_Aargh_1";	//Aaaaaa!
+	//Aargh_2 = "SVM_2_Aargh_2";	//Aaaaaa!
+	//Aargh_3 = "SVM_2_Aargh_3";	//Aaaaaa!
 };
 
 instance SVM_3(C_SVM)
@@ -517,7 +517,7 @@ instance SVM_3(C_SVM)
 	abs_commander = "SVM_3_ABS_COMMANDER";	//So you went to the commander and set matters right.
 	abs_monastery = "SVM_3_ABS_MONASTERY";	//So you went to Father Parlan to atone for your sins.
 	abs_farm = "SVM_3_ABS_FARM";	//So you went to see Lee and put the matter in order.
-	abs_city = "SVM_3_ABS_CITY";	//Говорят, ты все уладил.
+	abs_city = "SVM_3_ABS_CITY";	//So you put the matter in order.
 	abs_good = "SVM_3_ABS_GOOD";	//That's good.
 	sheepkiller_crime = "SVM_3_SHEEPKILLER_CRIME";	//Slaughtering our sheep just like that!
 	attack_crime = "SVM_3_ATTACK_CRIME";	//Leave me alone, you filthy brute!
@@ -705,7 +705,7 @@ instance SVM_4(C_SVM)
 	abs_commander = "SVM_4_ABS_COMMANDER";	//So the commander put matters right for you.
 	abs_monastery = "SVM_4_ABS_MONASTERY";	//So you have done penance for your deeds with Father Parlan.
 	abs_farm = "SVM_4_ABS_FARM";	//I heard that Lee managed to patch it up for you.
-	abs_city = "SVM_4_ABS_CITY";	//Я слышал, ты все уладил.
+	abs_city = "SVM_4_ABS_CITY";	//So you have done penance for your deeds.
 	abs_good = "SVM_4_ABS_GOOD";	//Good.
 	sheepkiller_crime = "SVM_4_SHEEPKILLER_CRIME";	//Slaughtering sheep is just too much! Get lost!
 	attack_crime = "SVM_4_ATTACK_CRIME";	//You're a thug - get lost!
@@ -893,7 +893,7 @@ instance SVM_5(C_SVM)
 	abs_commander = "SVM_5_ABS_COMMANDER";	//I hear you went to the commander and set matters right.
 	abs_monastery = "SVM_5_ABS_MONASTERY";	//I heard you went to Father Parlan and did penance.
 	abs_farm = "SVM_5_ABS_FARM";	//I heard you went to Lee and straightened things out.
-	abs_city = "SVM_5_ABS_CITY";	//Я слышал, ты все уладил.
+	abs_city = "SVM_5_ABS_CITY";	//I hear you set matters right.
 	abs_good = "SVM_5_ABS_GOOD";	//That's good.
 	sheepkiller_crime = "SVM_5_SHEEPKILLER_CRIME";	//Slaughtering our sheep just like that! Beat it, buster!
 	attack_crime = "SVM_5_ATTACK_CRIME";	//I don't talk to filthy thugs!
@@ -1081,7 +1081,7 @@ instance SVM_6(C_SVM)
 	abs_commander = "SVM_6_ABS_COMMANDER";	//So the commander patched up things with you.
 	abs_monastery = "SVM_6_ABS_MONASTERY";	//Father Parlan has relieved you of your guilt.
 	abs_farm = "SVM_6_ABS_FARM";	//So you went to see Lee and took care of that business.
-	abs_city = "SVM_6_ABS_CITY";	//Значит, ты утряс все проблемы.
+	abs_city = "SVM_6_ABS_CITY";	//So you took care of that business.
 	abs_good = "SVM_6_ABS_GOOD";	//Good.
 	sheepkiller_crime = "SVM_6_SHEEPKILLER_CRIME";	//You're assaulting sheep? I suppose you couldn't find a more defenseless victim?
 	attack_crime = "SVM_6_ATTACK_CRIME";	//I'll have nothing to do with nasty thugs!
@@ -1269,7 +1269,7 @@ instance SVM_7(C_SVM)
 	abs_commander = "SVM_7_ABS_COMMANDER";	//So the commander put matters right for you.
 	abs_monastery = "SVM_7_ABS_MONASTERY";	//So you have done penance for your deeds with Father Parlan.
 	abs_farm = "SVM_7_ABS_FARM";	//I heard that Lee managed to patch it up for you.
-	abs_city = "SVM_7_ABS_CITY";	//Я слышал, ты все уладил.
+	abs_city = "SVM_7_ABS_CITY";	//So you have done penance for your deeds.
 	abs_good = "SVM_7_ABS_GOOD";	//Good.
 	sheepkiller_crime = "SVM_7_SHEEPKILLER_CRIME";	//Slaughtering sheep is just too much! Get lost!
 	attack_crime = "SVM_7_ATTACK_CRIME";	//You're a thug - get lost!
@@ -1457,7 +1457,7 @@ instance SVM_8(C_SVM)
 	abs_commander = "SVM_8_ABS_COMMANDER";	//So you went to the commander and set matters right.
 	abs_monastery = "SVM_8_ABS_MONASTERY";	//So you went to Father Parlan to atone for your sins.
 	abs_farm = "SVM_8_ABS_FARM";	//So you went to see Lee and put the matter in order.
-	abs_city = "SVM_8_ABS_CITY";	//Говорят, ты все уладил.
+	abs_city = "SVM_8_ABS_CITY";	//So you put the matter in order.
 	abs_good = "SVM_8_ABS_GOOD";	//That's good.
 	sheepkiller_crime = "SVM_8_SHEEPKILLER_CRIME";	//Slaughtering our sheep just like that!
 	attack_crime = "SVM_8_ATTACK_CRIME";	//Leave me alone, you filthy brute!
@@ -1648,7 +1648,7 @@ instance SVM_9(C_SVM)
 	abs_commander = "SVM_9_ABS_COMMANDER";	//So the commander patched up things with you.
 	abs_monastery = "SVM_9_ABS_MONASTERY";	//Father Parlan has freed you of your guilt.
 	abs_farm = "SVM_9_ABS_FARM";	//So you saw Lee and took care of that business.
-	abs_city = "SVM_9_ABS_CITY";	//Так ты все уладил.
+	abs_city = "SVM_9_ABS_CITY";	//So you took care of that business.
 	abs_good = "SVM_9_ABS_GOOD";	//Good.
 	sheepkiller_crime = "SVM_9_SHEEPKILLER_CRIME";	//You're assaulting sheep? I suppose you couldn't find a more defenseless victim?
 	attack_crime = "SVM_9_ATTACK_CRIME";	//I'll have nothing to do with nasty thugs!
@@ -1759,7 +1759,7 @@ instance SVM_9(C_SVM)
 	addon_noarmor_bdt = "SVM_9_ADDON_ADDON_NOARMOR_BDT";	//You haven't even got any armor. Beat it!
 	addon_diebandit = "SVM_9_ADDON_DIEBANDIT";	//Now it's your turn, bandit!
 	addon_dirtypirate = "SVM_9_ADDON_DIRTYPIRATE";	//You shouldn't have shown up here, pirate.
-	ILikeIt = "SVM_9_MonsterKilled";	//Мне это даже нравится!
+	ILikeIt = "SVM_9_MonsterKilled";	//I love this shit!
 };
 
 instance SVM_10(C_SVM)
@@ -1837,7 +1837,7 @@ instance SVM_10(C_SVM)
 	abs_commander = "SVM_10_ABS_COMMANDER";	//So the commander put matters right for you.
 	abs_monastery = "SVM_10_ABS_MONASTERY";	//So you have done penance for your deeds with Father Parlan.
 	abs_farm = "SVM_10_ABS_FARM";	//I heard that Lee managed to patch it up for you.
-	abs_city = "SVM_10_ABS_CITY";	//Я слышал, ты все уладил.
+	abs_city = "SVM_10_ABS_CITY";	//So you have done penance for your deeds.
 	abs_good = "SVM_10_ABS_GOOD";	//Fair enough.
 	sheepkiller_crime = "SVM_10_SHEEPKILLER_CRIME";	//Slaughtering sheep is just too much! Get lost!
 	attack_crime = "SVM_10_ATTACK_CRIME";	//You're a thug - get lost!
@@ -2026,7 +2026,7 @@ instance SVM_11(C_SVM)
 	abs_commander = "SVM_11_ABS_COMMANDER";	//I hear you went to the commander and set matters right.
 	abs_monastery = "SVM_11_ABS_MONASTERY";	//I hear you went to Father Parlan and repented your sins.
 	abs_farm = "SVM_11_ABS_FARM";	//They say you went to see Lee and settled that matter.
-	abs_city = "SVM_11_ABS_CITY";	//Я слышал, ты все уладил.
+	abs_city = "SVM_11_ABS_CITY";	//They say you settled that matter.
 	abs_good = "SVM_11_ABS_GOOD";	//That's good.
 	sheepkiller_crime = "SVM_11_SHEEPKILLER_CRIME";	//Slaughtering our sheep just like that! Beat it, buster!
 	attack_crime = "SVM_11_ATTACK_CRIME";	//I don't talk to filthy thugs!
@@ -2215,7 +2215,7 @@ instance SVM_12(C_SVM)
 	abs_commander = "SVM_12_ABS_COMMANDER";	//So the commander patched up things with you.
 	abs_monastery = "SVM_12_ABS_MONASTERY";	//So Father Parlan has freed you of your guilt.
 	abs_farm = "SVM_12_ABS_FARM";	//So you saw Lee and took care of that business.
-	abs_city = "SVM_12_ABS_CITY";	//Так ты все уладил.
+	abs_city = "SVM_12_ABS_CITY";	//So you took care of that business.
 	abs_good = "SVM_12_ABS_GOOD";	//Good.
 	sheepkiller_crime = "SVM_12_SHEEPKILLER_CRIME";	//You're assaulting sheep? I suppose you couldn't find a more defenseless victim?
 	attack_crime = "SVM_12_ATTACK_CRIME";	//I'll have nothing to do with nasty thugs!
@@ -2403,7 +2403,7 @@ instance SVM_13(C_SVM)
 	abs_commander = "SVM_13_ABS_COMMANDER";	//So you went to the commander and set matters right.
 	abs_monastery = "SVM_13_ABS_MONASTERY";	//So you went to Father Parlan to atone for your sins.
 	abs_farm = "SVM_13_ABS_FARM";	//So you went to see Lee and put the matter in order.
-	abs_city = "SVM_13_ABS_CITY";	//Говорят, ты все уладил.
+	abs_city = "SVM_13_ABS_CITY";	//So you put the matter in order.
 	abs_good = "SVM_13_ABS_GOOD";	//That's good.
 	sheepkiller_crime = "SVM_13_SHEEPKILLER_CRIME";	//Slaughtering our sheep just like that!
 	attack_crime = "SVM_13_ATTACK_CRIME";	//Leave me alone, you filthy brute!
@@ -2591,7 +2591,7 @@ instance SVM_14(C_SVM)
 	abs_commander = "SVM_14_ABS_COMMANDER";	//I hear you went to the commander and set matters right.
 	abs_monastery = "SVM_14_ABS_MONASTERY";	//I hear you went to Father Parlan and repented your sins.
 	abs_farm = "SVM_14_ABS_FARM";	//They say you went to see Lee and settled that matter.
-	abs_city = "SVM_14_ABS_CITY";	//Я слышал, ты все уладил.
+	abs_city = "SVM_14_ABS_CITY";	//They say you settled that matter.
 	abs_good = "SVM_14_ABS_GOOD";	//That's good.
 	sheepkiller_crime = "SVM_14_SHEEPKILLER_CRIME";	//Slaughtering our sheep just like that! Beat it, buster!
 	attack_crime = "SVM_14_ATTACK_CRIME";	//I don't talk to filthy thugs!
@@ -2836,7 +2836,7 @@ instance SVM_16(C_SVM)
 	abs_commander = "SVM_16_ABS_COMMANDER";	//So you went to the commander and cleared your name.
 	abs_monastery = "SVM_16_ABS_MONASTERY";	//So you went to Father Parlan and atoned for your sins.
 	abs_farm = "SVM_16_ABS_FARM";	//Lee straightened out that matter for you.
-	abs_city = "SVM_16_ABS_CITY";	//Говорят, ты все уладил.
+	abs_city = "SVM_16_ABS_CITY";	//So you cleared your name.
 	abs_good = "SVM_16_ABS_GOOD";	//That's good.
 	sheepkiller_crime = "SVM_16_SHEEPKILLER_CRIME";	//You can't just kill our sheep like that! Go away!
 	attack_crime = "SVM_16_ATTACK_CRIME";	//You're a brutal thug, I want nothing to do with you.
@@ -3011,7 +3011,7 @@ instance SVM_17(C_SVM)
 	abs_commander = "SVM_17_ABS_COMMANDER";	//So you went to the commander and cleared your name.
 	abs_monastery = "SVM_17_ABS_MONASTERY";	//So you went to Father Parlan and atoned for your sins.
 	abs_farm = "SVM_17_ABS_FARM";	//Lee straightened out that matter for you.
-	abs_city = "SVM_17_ABS_CITY";	//Говорят, ты все уладил.
+	abs_city = "SVM_17_ABS_CITY";	//So you cleared your name.
 	abs_good = "SVM_17_ABS_GOOD";	//That's good.
 	sheepkiller_crime = "SVM_17_SHEEPKILLER_CRIME";	//You can't just kill our sheep like that! Go away!
 	attack_crime = "SVM_17_ATTACK_CRIME";	//You're a brutal thug, I want nothing to do with you.

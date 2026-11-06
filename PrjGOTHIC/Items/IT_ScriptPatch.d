@@ -130,11 +130,11 @@ func void Use_StatsBook()
 	};
 	if(Wasteland_Seeded == TRUE)
 	{
-		Doc_PrintLine(nDocID,1,"Мир Wasteland заселен");
+		Doc_PrintLine(nDocID,1,"Wasteland world seeded");
 	};
 	if(HardModeXPModifier > 0)
 	{
-		Doc_PrintLine(nDocID,1,ConcatStrings(ConcatStrings("Опыт снижен на ",IntToString(HardModeXPModifier)),"%"));
+		Doc_PrintLine(nDocID,1,ConcatStrings(ConcatStrings("Exp lowered by ",IntToString(HardModeXPModifier)),"%"));
 	};
 	Doc_Show(nDocID);
 };

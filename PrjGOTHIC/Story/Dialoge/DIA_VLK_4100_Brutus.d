@@ -191,7 +191,7 @@ func void DIA_Brutus_Den_Info()
 	AI_Output(self,other,"DIA_Brutus_Den_06_01");	//As far away from here as possible. I guess he may have tried to get through to the pass.
 	AI_Output(other,self,"DIA_Brutus_Den_15_02");	//Thanks, that's very helpful.
 	AI_Output(self,other,"DIA_Brutus_Den_06_03");	//Well, what can I say? I have no idea where he went.
-	B_LogEntry(TOPIC_BrutusKasse,"Ден мог попытаться пробраться через Проход.");
+	B_LogEntry(TOPIC_BrutusKasse,"Den wanted to try and cross the pass.");
 };
 
 

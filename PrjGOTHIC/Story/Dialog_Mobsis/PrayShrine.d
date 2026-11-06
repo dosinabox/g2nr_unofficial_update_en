@@ -453,7 +453,7 @@ instance PC_PrayShrine_BlessSword_Final(C_Info)
 	condition = PC_PrayShrine_BlessSword_Final_Condition;
 	information = PC_PrayShrine_BlessSword_Final_Info;
 	permanent = TRUE;
-	description = ConcatStrings(Bless_Sword," Слезами Инноса");
+	description = ConcatStrings(Bless_Sword," with Tears of Innos");
 };
 
 
