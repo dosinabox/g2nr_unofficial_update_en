@@ -217,11 +217,11 @@ func void DIA_Jarvis_MissionKO_Info()
 	Log_SetTopicStatus(TOPIC_JarvisSLDKo,LOG_RUNNING);
 	if(other.guild == GIL_NONE)
 	{
-		B_LogEntry(TOPIC_JarvisSLDKo,"It's quite enough if I just knock down three of Sylvio's men. I'd better not tackle Sylvio himself though.");
+		B_LogEntry(TOPIC_JarvisSLDKo,"Jarvis wants me to knock a couple of Sylvio's guys down, then he'll give me his vote.");
 	}
 	else
 	{
-		B_LogEntry(TOPIC_JarvisSLDKo,"It's quite enough if I just knock down three of Sylvio's men. I'd better not tackle Sylvio himself though.");
+		B_LogEntry(TOPIC_JarvisSLDKo,"Jarvis wants me to knock a couple of Sylvio's guys down.");
 	};
 };
 
@@ -266,7 +266,7 @@ func void DIA_Jarvis_DuellRegeln_Info()
 	{
 		AI_Output(self,other,"DIA_Jarvis_DuellRegeln_04_01");	//Go to Torlof and let him explain it, if you're interested.
 		AI_Output(self,other,"DIA_Jarvis_DuellRegeln_04_02");	//Just so we understand each other: I don't care if you stick to the rules or not. Just as long as the boys wind up out cold in the mud!
-		B_LogEntry(TOPIC_JarvisSLDKo,"It's quite enough if I just knock down three of Sylvio's men. I'd better not tackle Sylvio himself though.");
+		B_LogEntry(TOPIC_JarvisSLDKo,"And I don't even need to stick to the duelling rules...");
 	}
 	else
 	{
@@ -301,7 +301,7 @@ func void DIA_Jarvis_SylviosMen_Info()
 	AI_Output(self,other,"DIA_Jarvis_SylviosMen_04_03");	//The rest of the people are either neutral or on Lee's side.
 	if(MIS_ReadyforChapter4 == FALSE)
 	{
-		B_LogEntry(TOPIC_JarvisSLDKo,"It's quite enough if I just knock down three of Sylvio's men. I'd better not tackle Sylvio himself though.");
+		B_LogEntry(TOPIC_JarvisSLDKo,"Sylvio's men are Sylvio himself, his lieutenant Bullco, Rod, Sentenza, Fester and Raoul.");
 	}
 	else
 	{

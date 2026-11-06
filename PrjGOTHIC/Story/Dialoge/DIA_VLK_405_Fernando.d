@@ -123,7 +123,7 @@ func void DIA_Fernando_Minental_Info()
 	MIS_Fernando_Erz = LOG_RUNNING;
 	Log_CreateTopic(TOPIC_Fernando,LOG_MISSION);
 	Log_SetTopicStatus(TOPIC_Fernando,LOG_RUNNING);
-	B_LogEntry(TOPIC_Fernando,"Fernando no longer wants the information. And I'm not going to get paid, either.");
+	B_LogEntry(TOPIC_Fernando,"The merchant Fernando wants to know what's with the ore in the Valley of Mines.");
 };
 
 
@@ -191,7 +191,7 @@ func void DIA_Addon_Fernando_BanditTrader_Info()
 	else
 	{
 		AI_Output(other,self,"DIA_Addon_Fernando_BanditTrader_15_06");	//You can admit it now. I've blown your cover.
-		B_LogEntry(TOPIC_Addon_Bandittrader,"I decided not to give up Fernando to the militia, I gave up the evidence against him.");
+		B_LogEntry(TOPIC_Addon_Bandittrader,"Fernando the overseas trader admitted himself that he supplied weapons to the bandits.");
 		B_GivePlayerXP(XP_Addon_Fernando_HatsZugegeben);
 		FernandoBlame_noPerm = TRUE;
 		Fernando_HatsZugegeben = TRUE;

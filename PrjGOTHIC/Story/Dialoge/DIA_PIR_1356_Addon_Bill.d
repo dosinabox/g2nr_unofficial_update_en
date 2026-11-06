@@ -249,7 +249,7 @@ func void DIA_Addon_Bill_JuanMurder_Info()
 	AI_Output(other,self,"DIA_Addon_Bill_JuanMurder_15_02");	//His name is Juan, he's one of the bandits.
 	AI_Output(self,other,"DIA_Addon_Bill_JuanMurder_03_03");	//You've got to do that bastard in, do you hear me?
 	AI_Output(self,other,"DIA_Addon_Bill_JuanMurder_03_04");	//He must not get away with this.
-	B_LogEntry(TOPIC_Addon_KillJuan,"Juan is finished. Bill was very pleased.");
+	B_LogEntry(TOPIC_Addon_KillJuan,"I am supposed to kill Juan, as a revenge for Angus and Hank.");
 };
 
 

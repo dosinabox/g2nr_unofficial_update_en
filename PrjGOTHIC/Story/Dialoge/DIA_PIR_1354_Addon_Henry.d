@@ -512,7 +512,7 @@ func void DIA_Addon_Henry_Palisade_WhatFor_Info()
 	{
 		Log_CreateTopic(TOPIC_Addon_BanditsTower,LOG_MISSION);
 		Log_SetTopicStatus(TOPIC_Addon_BanditsTower,LOG_RUNNING);
-		B_LogEntry(TOPIC_Addon_BanditsTower,"Henry wants me to drive the bandits out of the tower. I am to take one of his boys with me.");
+		B_LogEntry(TOPIC_Addon_BanditsTower,"A few bandits have occupied the tower south of the pirate camp and fortified it.");
 	};
 };
 
@@ -561,7 +561,7 @@ func void DIA_Addon_Henry_Turmbanditen_Info()
 		};
 		B_ResetHenryPirates();
 		MIS_Henry_FreeBDTTower = LOG_SUCCESS;
-		B_LogEntry(TOPIC_Addon_BanditsTower,"Henry wants me to drive the bandits out of the tower. I am to take one of his boys with me.");
+		B_LogEntry(TOPIC_Addon_BanditsTower,"The bandits in the tower are dead.");
 		B_GivePlayerXP(XP_Addon_Henry_FreeBDTTower);
 	}
 	else if(MIS_Henry_FreeBDTTower == LOG_RUNNING)
@@ -657,7 +657,7 @@ func void DIA_Addon_Henry_Entercrew_Info()
 			if(Npc_IsDead(SawPirate) && Npc_IsDead(HammerPirate))
 			{
 				AI_Output(self,other,"DIA_Addon_Henry_Entercrew_Add_04_04");	//Well, my men are both dead. So you'll have to go it alone after all.
-				B_LogEntry(TOPIC_Addon_BanditsTower,"Henry wants me to drive the bandits out of the tower. I am to take one of his boys with me.");
+				B_LogEntry(TOPIC_Addon_BanditsTower,"Henry wants me to drive the bandits out of the tower. He can't give me any support.");
 			}
 			else
 			{
@@ -711,7 +711,7 @@ func void DIA_Addon_Henry_Owen_Info()
 	MIS_Henry_HolOwen = LOG_RUNNING;
 	Log_CreateTopic(TOPIC_Addon_HolOwen,LOG_MISSION);
 	Log_SetTopicStatus(TOPIC_Addon_HolOwen,LOG_RUNNING);
-	B_LogEntry(TOPIC_Addon_HolOwen,"Owen and Malcom are both dead.");
+	B_LogEntry(TOPIC_Addon_HolOwen,"Henry is waiting for the wood for the palisade. I'm supposed to inform Owen. He is together with Malcom by the hollow.");
 };
 
 func void B_Addon_Henry_MalcomsDead()

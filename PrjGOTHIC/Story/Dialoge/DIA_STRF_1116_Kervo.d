@@ -82,7 +82,7 @@ func void DIA_Kervo_HILFE_Problem()
 	if(other.guild == GIL_KDF)
 	{
 		AI_Output(self,other,"DIA_Kervo_HILFE_Problem_13_02");	//I found a blank runestone. Since you're a magician, I'm sure you can make use of it.
-		B_LogEntry(TOPIC_KervoLurkers,"Kervo the fugitive convict promised to give me a lump of ore if I kill all the lurkers surrounding his hideout.");
+		B_LogEntry(TOPIC_KervoLurkers,"Kervo the fugitive convict promised to give me a blank rune if I kill all the lurkers surrounding his hideout.");
 	}
 	else
 	{

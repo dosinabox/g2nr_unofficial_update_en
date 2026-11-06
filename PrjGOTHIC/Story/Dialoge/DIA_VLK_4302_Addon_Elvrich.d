@@ -155,7 +155,7 @@ func void DIA_Addon_Elvrich_WhatExactly_Pirates()
 		Log_CreateTopic(TOPIC_Addon_WhoStolePeople,LOG_MISSION);
 		Log_SetTopicStatus(TOPIC_Addon_WhoStolePeople,LOG_RUNNING);
 	};
-	B_LogEntry(TOPIC_Addon_WhoStolePeople,"To get to the pirates' mooring one has to go to the harbor of Khorinis. If you stand on the quay wall and look towards the sea, you have to swim to the right along the coast.");
+	B_LogEntry(TOPIC_Addon_WhoStolePeople,"Elvrich, the apprentice of Thorben the carpenter from Khorinis, was kidnapped by bandits. The pirates seem to be in cahoots with the bandits.");
 	Info_AddChoice(DIA_Addon_Elvrich_WhatExactly,"Pirates in Khorinis?",DIA_Addon_Elvrich_WhatExactly_Here);
 	Info_AddChoice(DIA_Addon_Elvrich_WhatExactly,"Where's the pirates' mooring place?",DIA_Addon_Elvrich_WhatExactly_pirat);
 };
@@ -259,7 +259,7 @@ func void DIA_Addon_Elvrich_WhereIsLucia_Info()
 	};
 	if(MIS_LookingForLucia == LOG_RUNNING)
 	{
-		B_LogEntry(TOPIC_Addon_Lucia,"Elvrich doesn't want to believe that Lucia went with the bandits voluntarily. He still hopes for her return, in spite of the farewell letter she wrote him..");
+		B_LogEntry(TOPIC_Addon_Lucia,"Lucia was dragged off by the bandits to the woods behind Sekob's farm somewhere in the north.");
 	};
 	SC_KnowsLuciaCaughtByBandits = TRUE;
 };
@@ -333,7 +333,7 @@ func void DIA_Addon_Elvrich_LuciaLetter_Info()
 	};
 	if((MIS_LookingForLucia == LOG_RUNNING) || (MIS_LookingForLucia == LOG_SUCCESS))
 	{
-		B_LogEntry(TOPIC_Addon_Lucia,"Elvrich doesn't want to believe that Lucia went with the bandits voluntarily. He still hopes for her return, in spite of the farewell letter she wrote him..");
+		B_LogEntry(TOPIC_Addon_Lucia,"Elvrich doesn't want to believe that Lucia went with the bandits voluntarily. He still hopes for her return, in spite of the farewell letter she wrote him.");
 	};
 	B_GivePlayerXP(XP_Addon_LuciasLetter);
 };

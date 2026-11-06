@@ -55,7 +55,7 @@ func void DIA_Addon_RoastPirate_GimmeGrog_DontHaveAny()
 	{
 		Log_CreateTopic(TOPIC_Addon_RoastGrog,LOG_MISSION);
 		Log_SetTopicStatus(TOPIC_Addon_RoastGrog,LOG_RUNNING);
-		B_LogEntry(TOPIC_Addon_RoastGrog,"The grog seems to have saved him from dying of thirst.");
+		B_LogEntry(TOPIC_Addon_RoastGrog,"The pirate at the fire needs a grog very badly.");
 		MIS_Addon_GrogForRoastPirate = LOG_RUNNING;
 	};
 	Info_ClearChoices(DIA_Addon_RoastPirate_GimmeGrog);

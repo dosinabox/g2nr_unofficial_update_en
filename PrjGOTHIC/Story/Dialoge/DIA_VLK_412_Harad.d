@@ -66,7 +66,7 @@ func void DIA_Harad_Arbeit_Info()
 	{
 		Log_CreateTopic(TOPIC_Lehrling,LOG_MISSION);
 		Log_SetTopicStatus(TOPIC_Lehrling,LOG_RUNNING);
-		B_LogEntry(TOPIC_Lehrling,"Harad will give his approval if I want to start as an apprentice somewhere.");
+		B_LogEntry(TOPIC_Lehrling,"If I can convince Harad that I'm not a good-for-nothing, he'll accept me as his apprentice.");
 	};
 };
 
@@ -149,11 +149,11 @@ func void DIA_Harad_OrcRunning_TooHard()
 		Log_SetTopicStatus(TOPIC_Lehrling,LOG_RUNNING);
 		if(MIS_HakonBandits == FALSE)
 		{
-			B_LogEntry(TOPIC_Lehrling,"Harad will give his approval if I want to start as an apprentice somewhere.");
+			B_LogEntry(TOPIC_Lehrling,"Harad told me bandits robbed the merchant Hakon outside the city. If I can hunt them down, he'll be convinced that I'm good. I should have a word with Hakon. Maybe he knows a bit more about where those bandits hang out.");
 		}
 		else
 		{
-			B_LogEntry(TOPIC_Lehrling,"Harad will give his approval if I want to start as an apprentice somewhere.");
+			B_LogEntry(TOPIC_Lehrling,"Harad told me bandits robbed the merchant Hakon outside the city. If I can hunt them down, he'll be convinced that I'm good.");
 		};
 	};
 	Info_ClearChoices(DIA_Harad_OrcRunning);
@@ -272,7 +272,7 @@ func void DIA_Harad_OrcSuccess_Info()
 	else if(Player_IsApprentice == APP_NONE)
 	{
 		AI_Output(self,other,"DIA_Harad_OrcSuccess_12_06");	//I didn't think you could do it. I'm impressed.
-		B_LogEntry(TOPIC_Lehrling,"Harad will give his approval if I want to start as an apprentice somewhere.");
+		B_LogEntry(TOPIC_Lehrling,"Harad will accept me as his apprentice if I can get the approval of the other masters.");
 	}
 	else
 	{

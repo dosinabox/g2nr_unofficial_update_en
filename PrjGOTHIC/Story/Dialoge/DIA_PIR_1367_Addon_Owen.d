@@ -170,7 +170,7 @@ func void DIA_Addon_Owen_MalcomStunt_Info()
 		AI_Output(self,other,"DIA_Addon_Owen_MalcomStunt_13_08");	//I've no idea whether he's still alive or not.
 		Log_CreateTopic(TOPIC_Addon_MalcomsStunt,LOG_MISSION);
 		Log_SetTopicStatus(TOPIC_Addon_MalcomsStunt,LOG_RUNNING);
-		B_LogEntry(TOPIC_Addon_MalcomsStunt,"I have given Owen the news about Malcom's death. He took it very calmly.");
+		B_LogEntry(TOPIC_Addon_MalcomsStunt,"Owen wants to know if his friend Malcom is still alive. He fell together with a lurker into the deep hole near the campfire.");
 		Log_AddEntry(TOPIC_Addon_MalcomsStunt,"Owen said that there is water down there and that Malcom was alive at first. But after a while everything was quiet.");
 	};
 	MIS_Owen_FindMalcom = LOG_RUNNING;

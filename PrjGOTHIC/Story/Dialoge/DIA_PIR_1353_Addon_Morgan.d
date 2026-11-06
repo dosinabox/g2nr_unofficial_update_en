@@ -259,7 +259,7 @@ func void DIA_Addon_Morgan_JoinMorgan_Info()
 	{
 		Log_CreateTopic(TOPIC_Addon_MorganBeach,LOG_MISSION);
 		Log_SetTopicStatus(TOPIC_Addon_MorganBeach,LOG_RUNNING);
-		B_LogEntry(TOPIC_Addon_MorganBeach,"Morgan also wants me to take care of the cave.");
+		B_LogEntry(TOPIC_Addon_MorganBeach,"Now that I am in Morgan's raiding troop, he wants me to clean the northern beach of beasts.");
 		MIS_Addon_MorganLurker = LOG_RUNNING;
 	};
 	AI_StopProcessInfos(self);
@@ -301,7 +301,7 @@ func void DIA_Addon_Morgan_LurkerPlatt_Info()
 		AI_Output(self,other,"DIA_Addon_Morgan_LurkerPlatt_07_04");	//Here's your reward.
 		CreateInvItems(self,ItMi_Gold,150);
 		B_GiveInvItems(self,other,ItMi_Gold,150);
-		B_LogEntry(TOPIC_Addon_MorganBeach,"Morgan also wants me to take care of the cave.");
+		B_LogEntry(TOPIC_Addon_MorganBeach,"The beach is clean. I have done in all the beasts.");
 		MIS_Addon_MorganLurker = LOG_SUCCESS;
 		B_GivePlayerXP(XP_Addon_Morgan_LurkerPlatt);
 	}

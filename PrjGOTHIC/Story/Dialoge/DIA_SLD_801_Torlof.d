@@ -135,7 +135,7 @@ func void DIA_Torlof_Respekt_Info()
 		Log_CreateTopic(TOPIC_SLDRespekt,LOG_MISSION);
 		Log_SetTopicStatus(TOPIC_SLDRespekt,LOG_RUNNING);
 	};
-	B_LogEntry(TOPIC_SLDRespekt,"Torlof thinks I'm capable of handling the responsibilities of a mercenary.");
+	B_LogEntry(TOPIC_SLDRespekt,"If I want the other mercenaries to respect me, I have to pass the test Torlof sets me. They'll also be convinced if I can beat them in a duel.");
 };
 
 
@@ -171,7 +171,7 @@ func void DIA_Torlof_Duellregeln_Info()
 			Log_CreateTopic(TOPIC_SLDRespekt,LOG_MISSION);
 			Log_SetTopicStatus(TOPIC_SLDRespekt,LOG_RUNNING);
 		};
-		B_LogEntry(TOPIC_SLDRespekt,"Torlof thinks I'm capable of handling the responsibilities of a mercenary.");
+		B_LogEntry(TOPIC_SLDRespekt,"The rules for a duel: A duel must be started with a challenge, that way no one else will get involved. There must be no killing in a duel.");
 	};
 };
 

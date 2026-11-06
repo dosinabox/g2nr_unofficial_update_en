@@ -112,7 +112,7 @@ func void DIA_Addon_Brandon_WannaLearn_Info()
 	MIS_Brandon_BringHering = LOG_RUNNING;
 	Log_CreateTopic(TOPIC_Addon_BrandonBooze,LOG_MISSION);
 	Log_SetTopicStatus(TOPIC_Addon_BrandonBooze,LOG_RUNNING);
-	B_LogEntry(TOPIC_Addon_BrandonBooze,"Grog isn't enough for Brandon. He wants a 'Hasty Herring'. Only Samuel has the stuff.");
+	B_LogEntry(TOPIC_Addon_BrandonBooze,"I am to buy Brandon a drink. Then he will be ready to teach me.");
 };
 
 

@@ -263,7 +263,7 @@ func void DIA_Addon_Skip_ArmorPrice_Info()
 	AI_Output(self,other,"DIA_Addon_Skip_ArmorPrice_08_03");	//(sighs) You don't give up easily, do you? All right. We used to have a suit.
 	AI_Output(self,other,"DIA_Addon_Skip_ArmorPrice_08_04");	//Greg's probably still got it somewhere up in his hut.
 	AI_Output(self,other,"DIA_Addon_Skip_ArmorPrice_08_05");	//Maybe you can buy it from him when he gets back ...
-	B_LogEntry(TOPIC_Addon_BDTRuestung,"I should talk to Samuel. Maybe he can help me.");
+	B_LogEntry(TOPIC_Addon_BDTRuestung,"Skip assumes that the armor is in Greg's hut.");
 };
 
 
@@ -293,7 +293,7 @@ func void DIA_Addon_Skip_GregsHut_Info()
 	AI_Output(self,other,"DIA_Addon_Skip_GregsHut_08_03");	//When he left, he gave the key to Francis and told him not to let ANYONE into his hut.
 	if(!C_SCHasBDTArmor())
 	{
-		B_LogEntry(TOPIC_Addon_BDTRuestung,"I should talk to Samuel. Maybe he can help me.");
+		B_LogEntry(TOPIC_Addon_BDTRuestung,"Francis has the key to Greg's hut. He has been ordered to let no one in there.");
 	};
 	Knows_GregsHut = TRUE;
 };

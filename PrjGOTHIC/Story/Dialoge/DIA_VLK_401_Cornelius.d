@@ -100,7 +100,7 @@ func void DIA_Cornelius_WhatYouSee_Info()
 	AI_Output(other,self,"DIA_Cornelius_WhatYouSee_15_00");	//What was it you saw?
 	AI_Output(self,other,"DIA_Cornelius_WhatYouSee_13_01");	//(hectically) Really, I haven't got any time now.
 	AI_Output(self,other,"DIA_Cornelius_WhatYouSee_13_02");	//(hectically) You need to go now, the office is closing.
-	B_LogEntry(TOPIC_RescueBennet,"Cornelius lied. He was paid to get Bennet into jail. But he won't tell me who bribed him. He's trembling with fear.");
+	B_LogEntry(TOPIC_RescueBennet,"Cornelius is refusing to speak to me.");
 	AI_StopProcessInfos(self);
 };
 
@@ -182,7 +182,7 @@ func void DIA_Cornelius_DontBelieveYou_WhatYouWant()
 	{
 		AI_Output(self,other,"DIA_Cornelius_DontBelieveYou_WhatYouWant_13_01");	//(arrogantly) You don't even have enough gold to pay me.
 		AI_Output(other,self,"DIA_Cornelius_DontBelieveYou_WhatYouWant_15_02");	//How much?
-		B_LogEntry(TOPIC_RescueBennet,"Cornelius lied. He was paid to get Bennet into jail. But he won't tell me who bribed him. He's trembling with fear.");
+		B_LogEntry(TOPIC_RescueBennet,"Cornelius would be prepared to speak to me for 2000 pieces of gold.");
 		Cornelius_PayForProof = TRUE;
 	};
 	AI_Output(self,other,"DIA_Cornelius_DontBelieveYou_WhatYouWant_13_03");	//2000 gold pieces. Well, that could make me rethink the matter.

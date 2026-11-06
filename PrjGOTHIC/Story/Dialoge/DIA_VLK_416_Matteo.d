@@ -533,7 +533,7 @@ func void DIA_Matteo_Zustimmung_Info()
 		AI_Output(self,other,"DIA_Matteo_Zustimmung_09_01");	//Don't worry. I'll keep my part of the bargain.
 		AI_Output(self,other,"DIA_Matteo_Zustimmung_09_02");	//The other masters will only hear the best about you from me.
 		B_GivePlayerXP(XP_Zustimmung);
-		B_LogEntry(TOPIC_Lehrling,"I can only get the masters' approval if I can prove myself to them.");
+		B_LogEntry(TOPIC_Lehrling,"Matteo will give his approval if I want to start as an apprentice somewhere.");
 		DIA_Matteo_Zustimmung_perm = TRUE;
 	}
 	else
@@ -571,7 +571,7 @@ func void DIA_Matteo_HowCanYouHelp_Info()
 	};
 	Log_CreateTopic(TOPIC_Lehrling,LOG_MISSION);
 	Log_SetTopicStatus(TOPIC_Lehrling,LOG_RUNNING);
-	B_LogEntry(TOPIC_Lehrling,"I can only get the masters' approval if I can prove myself to them.");
+	B_LogEntry(TOPIC_Lehrling,"Matteo can help me to be accepted as an apprentice by one of the master craftsmen.");
 };
 
 
@@ -602,7 +602,7 @@ func void DIA_Matteo_WoAlsLehrling_Info()
 	AI_Output(self,other,"DIA_Matteo_WoAlsLehrling_09_04");	//But it's important that the other masters agree. That's always been the custom here in Khorinis.
 	Log_CreateTopic(TOPIC_Lehrling,LOG_MISSION);
 	Log_SetTopicStatus(TOPIC_Lehrling,LOG_RUNNING);
-	B_LogEntry(TOPIC_Lehrling,"I can only get the masters' approval if I can prove myself to them.");
+	B_LogEntry(TOPIC_Lehrling,"I could start work as an apprentice for Bosper the bowmaker, Harad the smith, Thorben the carpenter or Constantino the alchemist.");
 	Log_AddEntry(TOPIC_Lehrling,"Before I can become an apprentice, I have to get the approval of the other masters.");
 };
 

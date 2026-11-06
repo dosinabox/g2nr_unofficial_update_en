@@ -505,7 +505,7 @@ func void DIA_Lee_ClearWhat_Info()
 	SLD_Aufnahme = LOG_RUNNING;
 	Log_CreateTopic(TOPIC_BecomeSLD,LOG_MISSION);
 	Log_SetTopicStatus(TOPIC_BecomeSLD,LOG_RUNNING);
-	B_LogEntry(TOPIC_BecomeSLD,"All I need now is Onar's approval.");
+	B_LogEntry(TOPIC_BecomeSLD,"To be accepted as a mercenary, I have to get Onar's approval once I've persuaded the mercenaries.");
 };
 
 
@@ -536,7 +536,7 @@ func void DIA_Lee_OtherSLD_Info()
 	AI_Output(self,other,"DIA_Lee_OtherSLD_04_04");	//He'll tell you everything else you need to know.
 	Log_CreateTopic(TOPIC_BecomeSLD,LOG_MISSION);
 	Log_SetTopicStatus(TOPIC_BecomeSLD,LOG_RUNNING);
-	B_LogEntry(TOPIC_BecomeSLD,"All I need now is Onar's approval.");
+	B_LogEntry(TOPIC_BecomeSLD,"To be accepted as a mercenary, I have to let Torlof put me to the test and earn the respect of the other mercenaries.");
 };
 
 

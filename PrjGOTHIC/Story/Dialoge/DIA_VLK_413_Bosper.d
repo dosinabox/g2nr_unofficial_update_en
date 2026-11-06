@@ -162,7 +162,7 @@ func void DIA_Bosper_SeekWork_Info()
 	{
 		Log_CreateTopic(TOPIC_Lehrling,LOG_MISSION);
 		Log_SetTopicStatus(TOPIC_Lehrling,LOG_RUNNING);
-		B_LogEntry(TOPIC_Lehrling,"Bosper will accept me as his apprentice if the other masters approve.");
+		B_LogEntry(TOPIC_Lehrling,"Bosper's looking for a new apprentice. I could start work with him.");
 	};
 };
 
@@ -444,7 +444,7 @@ func void DIA_Bosper_ZUSTIMMUNG_Info()
 		};
 		if(Bosper_Zustimmung_Once == FALSE)
 		{
-			B_LogEntry(TOPIC_Lehrling,"Bosper will accept me as his apprentice if the other masters approve.");
+			B_LogEntry(TOPIC_Lehrling,"Bosper will give me his approval to become apprentice of one of the other masters.");
 			B_GivePlayerXP(XP_Zustimmung);
 			Bosper_Zustimmung_Once = TRUE;
 		};

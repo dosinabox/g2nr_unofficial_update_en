@@ -490,7 +490,7 @@ func void DIA_Buster_PreTeach_Info()
 		AI_Output(self,other,"DIA_Buster_Teach_13_02");	//You're not nearly as dumb as you look. All right, I'll teach you what I know. Then maybe you'll even stand a fair chance against me ...
 	};
 	Log_CreateTopic(TOPIC_SoldierTeacher,LOG_NOTE);
-	B_LogEntry(TOPIC_SoldierTeacher,"Buster can teach me how to gut shadowbeasts");
+	B_LogEntry(TOPIC_SoldierTeacher,"Buster can teach me one-handed combat.");
 };
 
 
@@ -662,7 +662,7 @@ func void DIA_Buster_TeachTrophyShadowbeast_Info()
 	if(Buster_TrophyTeacher == FALSE)
 	{
 		Log_CreateTopic(TOPIC_SoldierTeacher,LOG_NOTE);
-		B_LogEntry(TOPIC_SoldierTeacher,"Buster can teach me how to gut shadowbeasts");
+		B_LogEntry(TOPIC_SoldierTeacher,"Buster can teach me how to gut shadowbeasts.");
 		Buster_TrophyTeacher = TRUE;
 	};
 	Info_ClearChoices(DIA_Buster_TeachTrophyShadowbeast);

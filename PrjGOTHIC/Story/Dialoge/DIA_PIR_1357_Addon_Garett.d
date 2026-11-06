@@ -233,7 +233,7 @@ func void DIA_Addon_Garett_Tips_Info()
 	MIS_Addon_Garett_BringKompass = LOG_RUNNING;
 	Log_CreateTopic(TOPIC_Addon_Kompass,LOG_MISSION);
 	Log_SetTopicStatus(TOPIC_Addon_Kompass,LOG_RUNNING);
-	B_LogEntry(TOPIC_Addon_Kompass,"Garret was very pleased that I brought his compass back.");
+	B_LogEntry(TOPIC_Addon_Kompass,"Greg has taken a valuable compass from Garret. Garret suspects that he buried it somewhere on the southern beach.");
 };
 
 

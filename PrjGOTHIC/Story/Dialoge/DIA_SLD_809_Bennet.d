@@ -225,7 +225,7 @@ func void DIA_Bennet_HALLO_Info()
 	if(Khaled_weiter == FALSE)
 	{
 		Log_CreateTopic(TOPIC_SoldierTrader,LOG_NOTE);
-		B_LogEntry(TOPIC_SoldierTrader,"Bennet sells smithery equipment.");
+		B_LogEntry(TOPIC_SoldierTrader,"Khaled is a weapons dealer.");
 	};
 };
 
@@ -506,7 +506,7 @@ func void DIA_Bennet_WannaSmithORE_Info()
 			MIS_Bennet_BringOre = LOG_RUNNING;
 			Log_CreateTopic(TOPIC_BennetOre,LOG_MISSION);
 			Log_SetTopicStatus(TOPIC_BennetOre,LOG_RUNNING);
-			B_LogEntry(TOPIC_BennetOre,"Bennet received his ore and shared some of it with me.");
+			B_LogEntry(TOPIC_BennetOre,"Bennet the blacksmith of the mercenaries needs 5 lumps of ore.");
 		};
 		AI_Output(self,other,"DIA_Bennet_WannaSmithORE_06_11");	//That's what I thought. I need at least 5 lumps of that ore - or you can forget it.
 	}
@@ -821,7 +821,7 @@ func void DIA_Bennet_WhyPrison_Info()
 		MIS_RescueBennet = LOG_RUNNING;
 		Log_CreateTopic(TOPIC_RescueBennet,LOG_MISSION);
 		Log_SetTopicStatus(TOPIC_RescueBennet,LOG_RUNNING);
-		B_LogEntry(TOPIC_RescueBennet,"There's a witness who claims to have seen Bennet. I'll have to find him if I want to discover the truth.");
+		B_LogEntry(TOPIC_RescueBennet,"Bennet's in a real fix. He'd do anything to get out of the slammer.");
 	};
 };
 
@@ -888,7 +888,7 @@ func void DIA_Bennet_Victim_Info()
 	AI_Output(other,self,"DIA_Bennet_Victim_15_02");	//Have you got a name?
 	AI_Output(self,other,"DIA_Bennet_Victim_06_03");	//Some Lothar, I think. Well, I don't know, I'm not really sure.
 	AI_Output(self,other,"DIA_Bennet_Victim_06_04");	//You had better ask Lord Hagen, he knows all the details.
-	B_LogEntry(TOPIC_RescueBennet,"There's a witness who claims to have seen Bennet. I'll have to find him if I want to discover the truth.");
+	B_LogEntry(TOPIC_RescueBennet,"Lothar, one of the paladins, was murdered. Lord Hagen should be able to tell me more, he's in charge of the investigations.");
 };
 
 
@@ -1276,7 +1276,7 @@ func void DIA_Bennet_ShowInnosEye_Info()
 		AI_Output(self,other,"DIA_Bennet_ShowInnosEye_06_07");	//And I won't even charge you for it. You got me out of the slammer, after all.
 	};
 	AI_PrintScreen(Print_InnosEyeGet,-1,YPOS_ItemTaken,FONT_ScreenSmall,2);
-	B_LogEntry(TOPIC_INNOSEYE,"The amulet's setting is whole again. Bennet's done a good job.");
+	B_LogEntry(TOPIC_INNOSEYE,"Bennet is the smith I need to repair the amulet.");
 	MIS_SCKnowsInnosEyeIsBroken = TRUE;
 };
 
@@ -1393,7 +1393,7 @@ func void DIA_Bennet_DRACHENEIER_Info()
 		AI_Output(other,self,"DIA_Bennet_DRACHENEIER_15_02");	//I took them from some lizard people.
 		AI_Output(self,other,"DIA_Bennet_DRACHENEIER_06_03");	//Let me see.
 		Npc_RemoveInvItems(other,ItAt_DragonEgg_MIS,1);
-		AI_PrintScreen("Given: Dragon Egg",-1,YPOS_ItemGiven,FONT_ScreenSmall,2);
+		AI_PrintScreen("Dragon Egg given",-1,YPOS_ItemGiven,FONT_ScreenSmall,2);
 		AI_Output(self,other,"DIA_Bennet_DRACHENEIER_06_04");	//Mmh. Very sturdy material. Ideal for finishing armor. If one can manage to get them open, that is.
 		AI_Output(other,self,"DIA_Bennet_DRACHENEIER_15_05");	//What about it, then? Do you want it?
 		AI_Output(self,other,"DIA_Bennet_DRACHENEIER_06_06");	//Sure! Give it here.
@@ -1402,14 +1402,14 @@ func void DIA_Bennet_DRACHENEIER_Info()
 			Log_CreateTopic(TOPIC_DRACHENEIER,LOG_MISSION);
 			Log_SetTopicStatus(TOPIC_DRACHENEIER,LOG_RUNNING);
 		};
-		B_LogEntry(TOPIC_DRACHENEIER,"Bennet thinks I should look for the eggs in the caves of Khorinis. There are supposed to be lizard people in many caves.");
+		B_LogEntry(TOPIC_DRACHENEIER,"Bennet is willing to buy all the dragon eggs I can find for a good price.");
 		B_GivePlayerXP(XP_DJG_BringDragonEgg);
 		DRACHENEIER_angebotenXP_OneTime = TRUE;
 	}
 	else
 	{
 		Npc_RemoveInvItems(other,ItAt_DragonEgg_MIS,1);
-		AI_PrintScreen("Given: Dragon Egg",-1,YPOS_ItemGiven,FONT_ScreenSmall,2);
+		AI_PrintScreen("Dragon Egg given",-1,YPOS_ItemGiven,FONT_ScreenSmall,2);
 		AI_Output(self,other,"DIA_Bennet_DRACHENEIER_06_07");	//How many more times are you going to shove that blasted thing at me? Do you want me to buy it or not?
 	};
 	AI_Output(self,other,"DIA_Bennet_DRACHENEIER_06_08");	//I'll pay you, mmh, let's say 300 gold coins for each egg you can bring me.

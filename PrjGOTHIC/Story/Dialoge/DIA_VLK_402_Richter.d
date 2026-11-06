@@ -119,7 +119,7 @@ func void DIA_Richter_RichtersLakai_Info()
 	AI_Output(other,self,"DIA_Richter_RichtersLakai_15_00");	//Put me to the test.
 	AI_Output(self,other,"DIA_Richter_RichtersLakai_10_01");	//Mmh. All right. Listen. Bring me the sacred hammer of the Magicians of Fire. They keep it somewhere in the basement of their monastery.
 	AI_Output(self,other,"DIA_Richter_RichtersLakai_10_02");	//If you pull that off, I might think about hiring you as a bodyguard.
-	B_LogEntry(TOPIC_RichterLakai,"The judge was visibly amused by the news of Morgahard's death. Oh well, let him be. I mustn't lose sight of Lee's assignment.");
+	B_LogEntry(TOPIC_RichterLakai,"The judge doesn't trust me. I've got to prove my loyalty to him. I'm to steal the sacred hammer from the cellar of the Fire Magicians' monastery and bring it to him.");
 	MIS_Richter_BringHolyHammer = LOG_RUNNING;
 	Info_ClearChoices(DIA_Richter_RichtersLakai);
 	Info_AddChoice(DIA_Richter_RichtersLakai,"I'm supposed to steal from the magicians? You're off your rocker.",DIA_Richter_RichtersLakai_nein);
@@ -184,7 +184,7 @@ func void DIA_Richter_KillMorgahard_Info()
 	};
 	MIS_Richter_BringHolyHammer = LOG_SUCCESS;
 	B_GivePlayerXP(XP_BringHolyHammer);
-	B_LogEntry(TOPIC_RichterLakai,"The judge was visibly amused by the news of Morgahard's death. Oh well, let him be. I mustn't lose sight of Lee's assignment.");
+	B_LogEntry(TOPIC_RichterLakai,"Some prisoners have escaped the judge. I'm to hunt them down and kill their leader MORGAHARD. They're supposedly hiding in the mountains, somewhere in the direction of Xardas' new tower.");
 	MIS_Richter_KillMorgahard = LOG_RUNNING;
 	AI_StopProcessInfos(self);
 	Wld_InsertNpc(BDT_1031_Fluechtling,"NW_XARDAS_BANDITS_LEFT");

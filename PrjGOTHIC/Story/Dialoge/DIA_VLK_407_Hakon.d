@@ -334,7 +334,7 @@ func void DIA_Hakon_Wieviel_Info()
 	MIS_HakonBandits = LOG_RUNNING;
 	Log_CreateTopic(TOPIC_HakonBanditen,LOG_MISSION);
 	Log_SetTopicStatus(TOPIC_HakonBanditen,LOG_RUNNING);
-	B_LogEntry(TOPIC_HakonBanditen,"Pablo, the city guardsman, was involved in the fruitless search for the bandits.");
+	B_LogEntry(TOPIC_HakonBanditen,"Hakon the weapons dealer was robbed by bandits outside the city.");
 };
 
 

@@ -289,7 +289,7 @@ func void DIA_Constantino_ZUSTIMMUNG_Info()
 	{
 		Log_CreateTopic(TOPIC_Lehrling,LOG_MISSION);
 		Log_SetTopicStatus(TOPIC_Lehrling,LOG_RUNNING);
-		B_LogEntry(TOPIC_Lehrling,"Constantino will accept me as his apprentice, as long as the other masters approve.");
+		B_LogEntry(TOPIC_Lehrling,"Constantino will give his approval to my becoming an apprentice as long as I'm not accused of any crime in town.");
 		Constantino_Logpatch2 = TRUE;
 	};
 };
