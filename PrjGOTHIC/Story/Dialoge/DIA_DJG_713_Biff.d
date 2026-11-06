@@ -762,7 +762,7 @@ func void DIA_Biff_HEILUNG_Info()
 		};
 		if(Npc_HasItems(other,ItPo_Health_01))
 		{
-			Info_AddChoice(DIA_Biff_HEILUNG,"(give essense of healing)",DIA_Biff_HEILUNG_HeilTrankLow);
+			Info_AddChoice(DIA_Biff_HEILUNG,"(give essence of healing)",DIA_Biff_HEILUNG_HeilTrankLow);
 		};
 	}
 	else

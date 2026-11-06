@@ -120,7 +120,7 @@ func void DIA_Addon_Myxir_GeistTafel_Info()
 	AI_Output(other,self,"DIA_Addon_Myxir_GeistTafel_15_00");	//Saturas sent me.
 	AI_Output(other,self,"DIA_Addon_Myxir_GeistTafel_15_01");	//Raven has made his way into the temple and blocked the portal from the inside.
 	AI_Output(other,self,"DIA_Addon_Myxir_GeistTafel_15_02");	//Saturas thinks he got his information about the temple from a ghost!
-	AI_Output(self,other,"DIA_Addon_Myxir_GeistTafel_12_03");	//(stunned) By Adanaos!
+	AI_Output(self,other,"DIA_Addon_Myxir_GeistTafel_12_03");	//(stunned) By Adanos!
 	AI_Output(self,other,"DIA_Addon_Myxir_GeistTafel_12_04");	//He must have summoned the high priest Khardimon to ask him about a way into the temple.
 	AI_Output(self,other,"DIA_Addon_Myxir_GeistTafel_12_05");	//According to the records, his grave was in the caves under the fortress!
 	AI_Output(self,other,"DIA_Addon_Myxir_GeistTafel_12_06");	//You will have to do the same.

@@ -53,3 +53,9 @@ instance Summoned_Gobbo_Skeleton(Mst_Default_Gobbo_Skeleton)
 	Npc_SetToFightMode(self,ItMw_1H_BAU_Mace);
 };
 
+instance Gobbo_SkeletonOWDemonTower(Mst_Default_Gobbo_Skeleton) //TODO: delete
+{
+	B_SetVisuals_Gobbo_Skeleton();
+	Npc_SetToFightMode(self,ItMw_1H_BAU_Mace);
+};
+

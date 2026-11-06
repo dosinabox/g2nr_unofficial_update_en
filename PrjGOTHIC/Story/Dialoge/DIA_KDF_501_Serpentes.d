@@ -529,7 +529,7 @@ func void DIA_Serpentes_MinenAnteileBringen_Info()
 	}
 	else
 	{
-		AI_Output(other,self,"DIA_Serpentes_MinenAnteileBringen_15_01");	//I've been able to retrieve a mining share.
+		AI_Output(other,self,"DIA_Serpentes_MinenAnteileBringen_15_01");	//I've been able to retrieve a few mining shares.
 	};
 	B_GiveInvItems(other,self,ItWr_MinenAnteil_MIS,SerpentesMinenAnteilCount);
 	Npc_RemoveInvItems(self,ItWr_MinenAnteil_MIS,SerpentesMinenAnteilCount);

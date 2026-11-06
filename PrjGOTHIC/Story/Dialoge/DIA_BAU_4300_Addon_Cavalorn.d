@@ -564,7 +564,7 @@ func void B_Addon_Cavalorn_VatrasBrief()
 	if(MIS_Addon_Cavalorn_Letter2Vatras != LOG_SUCCESS)
 	{
 		AI_Output(self,other,"DIA_Addon_Cavalorn_VatrasBrief_08_07");	//One of the bandits must have the letter in his pocket.
-		AI_Output(self,other,"DIA_Addon_Cavalorn_VatrasBrief_08_08");	//Take it to Vatras, the Water Mage in the city. You'll find him in the Tempel of Adanos. He preaches there all day.
+		AI_Output(self,other,"DIA_Addon_Cavalorn_VatrasBrief_08_08");	//Take it to Vatras, the Water Mage in the city. You'll find him in the Temple of Adanos. He preaches there all day.
 		AI_Output(self,other,"DIA_Addon_Cavalorn_VatrasBrief_08_09");	//Tell him that I wasn't able to get it done.
 		AI_Output(self,other,"DIA_Addon_Cavalorn_VatrasBrief_08_10");	//And if he asks where I am, just tell him I'm already on my way to the meeting point, ok?
 	};
@@ -810,7 +810,7 @@ func void DIA_Addon_Cavalorn_Ornament_Info()
 {
 	AI_Output(other,self,"DIA_Addon_Cavalorn_Ornament_15_00");	//Are you looking for something?
 	AI_Output(self,other,"DIA_Addon_Cavalorn_Ornament_08_01");	//Is it that obvious? Yes, I have an assignment from the Water Mages to look for some lost ornament.
-	AI_Output(other,self,"DIA_Addon_Cavalorn_Ornament_15_02");	//That's convenient. I have the same assignement from Nefarius.
+	AI_Output(other,self,"DIA_Addon_Cavalorn_Ornament_15_02");	//That's convenient. I have the same assignment from Nefarius.
 	if(SC_KnowsRanger == TRUE)
 	{
 		AI_Output(self,other,"DIA_Addon_Cavalorn_Ornament_08_03");	//So you belong to the 'Ring of Water'?

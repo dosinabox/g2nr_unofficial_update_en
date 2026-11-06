@@ -213,7 +213,7 @@ func void DIA_Addon_Esteban_Armor_Info()
 	AI_Output(self,other,"DIA_Addon_Esteban_Armor_07_01");	//Why? You already have some. That's good enough for you for now!
 	if(MIS_Judas == LOG_RUNNING)
 	{
-		AI_Output(self,other,"DIA_Addon_Esteban_Armor_07_02");	//If you complete your assignement, we'll talk about it again...
+		AI_Output(self,other,"DIA_Addon_Esteban_Armor_07_02");	//If you complete your assignment, we'll talk about it again...
 	};
 };
 

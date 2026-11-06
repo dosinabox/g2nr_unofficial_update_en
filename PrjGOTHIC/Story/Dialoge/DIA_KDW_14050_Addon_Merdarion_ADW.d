@@ -220,7 +220,7 @@ func void DIA_Addon_Merdarion_ActivateTeleports_Info()
 	}
 	else
 	{
-		AI_Output(self,other,"DIA_Addon_Merdarion_ActivateTeleports_06_08");	//You have done really well. I can only congraulate you on your work.
+		AI_Output(self,other,"DIA_Addon_Merdarion_ActivateTeleports_06_08");	//You have done really well. I can only congratulate you on your work.
 		AI_Output(self,other,"DIA_Addon_Merdarion_ActivateTeleports_06_09");	//They are all working again now. An impressive sight, don't you think?
 	};
 	if(DIA_Addon_Merdarion_ActivateTeleports_OneTime == FALSE)

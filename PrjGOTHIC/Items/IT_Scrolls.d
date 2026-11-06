@@ -98,6 +98,11 @@ instance ItSc_PalHeal_01(C_Item)
 	count[5] = value;
 };
 
+instance ItSc_PalLightHeal(C_Item)
+{
+	//TODO delete
+};
+
 instance ItSc_PalHolyBolt(C_Item)
 {
 	name = NAME_Spruchrolle;
@@ -144,6 +149,11 @@ instance ItSc_PalHeal_02(C_Item)
 	count[5] = value;
 };
 
+instance ItSc_PalMediumHeal(C_Item)
+{
+	//TODO delete
+};
+
 instance ItSc_PalRepelEvil(C_Item)
 {
 	name = NAME_Spruchrolle;
@@ -188,6 +198,11 @@ instance ItSc_PalHeal_03(C_Item)
 	count[2] = SPL_Heal_PalFullHeal;
 	text[5] = NAME_Value;
 	count[5] = value;
+};
+
+instance ItSc_PalFullHeal(C_Item)
+{
+	//TODO delete
 };
 
 instance ItSc_PalDestroyEvil(C_Item)

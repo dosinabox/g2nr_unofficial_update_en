@@ -117,7 +117,7 @@ instance MENUITEM_UNION_JUMPBACKNOTURN(C_MENU_ITEM_DEF)
 {
 	backpic = MENU_ITEM_BACK_PIC;
 	text[0] = "Backstep focus";
-	text[1] = "Switch target to closes one while backstepping";
+	text[1] = "Switch target to closest one while backstepping";
 	posx = 700;
 	posy = MENU_START_Y + (MENU_STEP_Y * 3);
 	dimx = 4400;

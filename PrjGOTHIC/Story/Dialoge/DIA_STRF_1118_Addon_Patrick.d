@@ -40,7 +40,7 @@ func void DIA_Addon_Patrick_Hi_Info()
 	{
 		Log_CreateTopic(TOPIC_Addon_MissingPeople,LOG_MISSION);
 		Log_SetTopicStatus(TOPIC_Addon_MissingPeople,LOG_RUNNING);
-		B_LogEntry(TOPIC_Addon_MissingPeople,"Patrick tole me that one of the slaves called William died while attempting to escape.");
+		B_LogEntry(TOPIC_Addon_MissingPeople,"Patrick told me that one of the slaves called William died while attempting to escape.");
 		FoundDeadWilliam = TRUE;
 	};
 	Info_ClearChoices(DIA_Addon_Patrick_Hi);

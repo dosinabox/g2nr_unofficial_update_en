@@ -141,7 +141,7 @@ func void Use_BookstandMaya()
 		Doc_PrintLines(nDocID,0,"");
 		Doc_PrintLines(nDocID,0,"So I made use of my right to veto the decision of the others. I decided instead to overcome RHADAMES with a ruse.");
 		Doc_SetMargins(nDocID,-1,30,20,275,20,1);
-		Doc_PrintLines(nDocID,1,"QUARHODRON obeyed the decison of the Council. He proceeded to the temple of Adanos and sent for his son.");
+		Doc_PrintLines(nDocID,1,"QUARHODRON obeyed the decision of the Council. He proceeded to the temple of Adanos and sent for his son.");
 		Doc_PrintLines(nDocID,1,"");
 		Doc_PrintLines(nDocID,1,"His son's hatred had taken such form that RHADEMES stormed the temple in a wild frenzy to execute his father.");
 		Doc_PrintLines(nDocID,1,"");

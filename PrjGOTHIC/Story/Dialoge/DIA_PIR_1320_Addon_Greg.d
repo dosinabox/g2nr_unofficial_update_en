@@ -801,7 +801,7 @@ instance DIA_Addon_Greg_GiveFrancisBook(C_Info)
 	nr = 700;
 	condition = DIA_Addon_Greg_GiveFrancisBook_Condition;
 	information = DIA_Addon_Greg_GiveFrancisBook_Info;
-	description = "The man seems to have finagled a lot of gold into his own pockets....";
+	description = "The man seems to have finagled a lot of gold into his own pockets...";
 };
 
 

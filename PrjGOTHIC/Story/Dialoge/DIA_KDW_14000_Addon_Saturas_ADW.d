@@ -48,7 +48,7 @@ func void DIA_Addon_Saturas_ADWStart_Info()
 	AI_Output(self,other,"DIA_Addon_Saturas_ADWStart_14_02");	//You went through the portal and we followed you. It did not take long before we arrived here.
 	AI_Output(self,other,"DIA_Addon_Saturas_ADWStart_14_03");	//However, you were not there. We have been here for several days.
 	AI_Output(other,self,"DIA_Addon_Saturas_ADWStart_15_04");	//(surprised) SEVERAL DAYS? How can that be?
-	AI_Output(self,other,"DIA_Addon_Saturas_ADWStart_14_05");	//After we could not find you anywhere, Nefarius sought to ascertain what might have gone wrong. He seemed to be thoroughly baffeled until now.
+	AI_Output(self,other,"DIA_Addon_Saturas_ADWStart_14_05");	//After we could not find you anywhere, Nefarius sought to ascertain what might have gone wrong. He seemed to be thoroughly baffled until now.
 	AI_Output(self,other,"DIA_Addon_Saturas_ADWStart_14_06");	//Well. Now you are here and can begin your work.
 	Wld_InsertNpc(Giant_Rat,"ADW_PORTALTEMPEL_11");
 	Wld_InsertNpc(Giant_Rat,"ADW_PORTALTEMPEL_11");
@@ -1240,7 +1240,7 @@ func void DIA_Addon_Saturas_ADW_PreTeachCircle_Info()
 	}
 	else
 	{
-		AI_Output(self,other,"DIA_Addon_Saturas_ADW_PreTeachCircle_14_01");	//You are a Magician of Fire. What would Pyrokar say abot that?
+		AI_Output(self,other,"DIA_Addon_Saturas_ADW_PreTeachCircle_14_01");	//You are a Magician of Fire. What would Pyrokar say about that?
 		AI_Output(other,self,"DIA_Addon_Saturas_ADW_PreTeachCircle_15_02");	//No one needs to know.
 		AI_Output(self,other,"DIA_Addon_Saturas_ADW_PreTeachCircle_14_03");	//(sighs) I see that you are serious, so I shall comply with your request.
 		if(RavenIsDead == FALSE)

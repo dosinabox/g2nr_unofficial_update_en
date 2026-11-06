@@ -299,7 +299,7 @@ instance DIA_MiltenOW_Versteck(C_Info)
 	nr = 1;
 	condition = DIA_MiltenOW_Versteck_Condition;
 	information = DIA_MiltenOW_Versteck_Info;
-	description = "I got an answer from Gorn ...";
+	description = "I got an answer from Gorn. He says the gold is at the south gate.";
 };
 
 
