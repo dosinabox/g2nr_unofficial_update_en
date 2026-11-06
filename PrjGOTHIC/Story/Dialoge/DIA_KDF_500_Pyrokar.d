@@ -1049,7 +1049,7 @@ func void B_Pyrokar_BLESSING()
 	other.attribute[ATR_MANA] = other.attribute[ATR_MANA_MAX];
 	if((MIS_Thorben_GetBlessings == LOG_RUNNING) && !C_GotAnyInnosBlessing())
 	{
-		B_LogEntry(TOPIC_Thorben,"Маг Огня Пирокар благословил меня.");
+		B_LogEntry(TOPIC_Thorben,"Pyrokar the Magician of Fire gave me his blessing.");
 	};
 	Pyrokar_Blessing = TRUE;
 };

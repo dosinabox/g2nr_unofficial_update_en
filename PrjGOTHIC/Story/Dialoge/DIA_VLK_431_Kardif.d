@@ -205,7 +205,7 @@ func void B_BuildInfoDialog_Kardif()
 	};
 	if(DIA_Kardif_Buerger_permanent == FALSE)
 	{
-		Info_AddChoice(DIA_Kardif_TradeInfo,"Кого считают влиятельными людьми в этом городе?",DIA_Kardif_Buerger_Info);
+		Info_AddChoice(DIA_Kardif_TradeInfo,"Who counts among the influential citizens in this town?",DIA_Kardif_Buerger_Info);
 	}
 	else if((DIA_Kardif_Lehmar_permanent == FALSE) && (SchuldBuchNamesKnown == FALSE))
 	{
@@ -367,7 +367,7 @@ func void DIA_Kardif_Lernen_Info()
 		}
 		else
 		{
-			AI_Output(self,other,"DIA_Kardif_Lernen_14_03_add");	//А Ларес - мошенник, каких свет не видывал. Он тоже заходит иногда в порт.
+			AI_Output(self,other,"DIA_Kardif_Lernen_14_03_add");	//And Lares is a cunning rogue. He's down here at the harbor sometimes as well.
 		};
 		if(Lares_TeachDEX == FALSE)
 		{

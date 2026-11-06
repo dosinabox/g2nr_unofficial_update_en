@@ -552,7 +552,7 @@ func void DIA_Karras_InnosEyeRetrieved_Info()
 		AI_Output(self,other,"DIA_Karras_Success_10_02");	//But now it is time that you devote yourself to your studies.
 		AI_Output(self,other,"DIA_Karras_JOB_10_05");	//Furthermore, I own some interesting spell scrolls which Gorax does not have.
 		Log_CreateTopic(TOPIC_KlosterTrader,LOG_NOTE);
-		B_LogEntry(TOPIC_KlosterTrader,"Мастер Каррас из монастыря может продать мне свитки с заклинаниями.");
+		B_LogEntry(TOPIC_KlosterTrader,"Master Karras can supply me with spell scrolls at the monastery.");
 	};
 	AI_Output(self,other,"DIA_Karras_InnosEyeRetrieved_10_02");	//But the danger has not been averted. Evil is making further plans and is proceeding with unusual aggression.
 	AI_Output(other,self,"DIA_Karras_InnosEyeRetrieved_15_03");	//I've already figured that out for myself.

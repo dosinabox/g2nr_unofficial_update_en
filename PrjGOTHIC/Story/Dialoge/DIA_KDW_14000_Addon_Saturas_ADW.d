@@ -1199,7 +1199,7 @@ func void DIA_Addon_Saturas_BeliarWeapGeben_Info()
 	{
 		B_ClearBeliarsItems();
 	};
-	AI_PrintScreen("Коготь Белиара отдано",-1,YPOS_ItemGiven,FONT_ScreenSmall,2);
+	AI_PrintScreen("Claw of Beliar given",-1,YPOS_ItemGiven,FONT_ScreenSmall,2);
 	AI_Output(self,other,"DIA_Addon_Saturas_BeliarWeapGeben_14_02");	//So that it can do no more harm, I shall sink it in the depths of the sea.
 	AI_Output(self,other,"DIA_Addon_Saturas_BeliarWeapGeben_14_03");	//Adanos' wisdom will watch over it.
 	Saturas_KlaueInsMeer = TRUE;

@@ -801,7 +801,7 @@ instance DIA_Addon_Greg_GiveFrancisBook(C_Info)
 	nr = 700;
 	condition = DIA_Addon_Greg_GiveFrancisBook_Condition;
 	information = DIA_Addon_Greg_GiveFrancisBook_Info;
-	description = "Похоже, этот парень прикарманил много золота...";
+	description = "The man seems to have finagled a lot of gold into his own pockets....";
 };
 
 
@@ -818,7 +818,7 @@ func int DIA_Addon_Greg_GiveFrancisBook_Condition()
 
 func void DIA_Addon_Greg_GiveFrancisBook_Info()
 {
-	AI_Output(other,self,"DIA_Addon_Greg_GiveFrancisBook_15_00_add");	//Похоже, этот парень прикарманил много золота...
+	AI_Output(other,self,"DIA_Addon_Greg_GiveFrancisBook_15_00_add");	//The man seems to have finagled a lot of gold into his own pockets...
 	AI_WaitTillEnd(self,other);
 	B_GiveInvItems(other,self,ItWr_Addon_FrancisAbrechnung_MIS,1);
 	Npc_RemoveInvItem(self,ItWr_Addon_FrancisAbrechnung_MIS);
@@ -828,7 +828,7 @@ func void DIA_Addon_Greg_GiveFrancisBook_Info()
 		B_TurnToNpc(self,other);
 	};
 	B_ReadFakeItem(self,other,OpenBook2,2);
-	AI_Output(self,other,"DIA_Addon_Greg_GiveFrancisBook_01_01_add");	//Не ожидал я этого...
+	AI_Output(self,other,"DIA_Addon_Greg_GiveFrancisBook_01_01_add");	//That's unexpected...
 	B_GivePlayerXP(200);
 	Greg_NoHelpInNW = 0;
 	if(!Npc_IsDead(Francis))

@@ -351,7 +351,7 @@ func void B_InitNpc_NW()
 	Malak = Hlp_GetNpc(BAU_963_Malak);
 	Rumbold = Hlp_GetNpc(MIL_335_Rumbold);
 	Rick = Hlp_GetNpc(MIL_336_Rick);
-	//ферма Секоба
+	//Sekob's farm
 	Sekob = Hlp_GetNpc(BAU_930_Sekob);
 	Till = Hlp_GetNpc(BAU_931_Till);
 	Bronko = Hlp_GetNpc(BAU_935_Bronko);

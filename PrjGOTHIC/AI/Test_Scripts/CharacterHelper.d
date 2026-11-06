@@ -1514,7 +1514,7 @@ instance DIA_CH_HP(C_Info)
 	condition = DIA_CH_HP_Condition;
 	information = DIA_CH_HP_Info;
 	permanent = TRUE;
-	description = "Повысить макс. здоровье";
+	description = "Increase max hitpoints";
 };
 
 

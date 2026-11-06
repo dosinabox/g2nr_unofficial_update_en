@@ -469,6 +469,11 @@ func void UnEquip_ItRi_Prot_Total_02()
 };
 
 
+instance ItRi_Prot_Total_00(C_Item)
+{
+	//TODO delete
+};
+
 instance ItRi_Prot_Total_03(C_Item)
 {
 	name = NAME_Ring;

@@ -1067,7 +1067,7 @@ instance ITAR_Xardas(C_Item)
 
 instance ITAR_PSI_M(C_Item)
 {
-	name = "—редн€€ роба сектанта";
+	name = "Medium Novice's Robe";
 	mainflag = ITEM_KAT_ARMOR;
 	flags = 0;
 	protection[PROT_EDGE] = 20;
@@ -1098,7 +1098,7 @@ instance ITAR_PSI_M(C_Item)
 
 instance ITAR_PSI_H(C_Item)
 {
-	name = "“€жела€ роба сектанта";
+	name = "Heavy Novice's Robe";
 	mainflag = ITEM_KAT_ARMOR;
 	flags = 0;
 	protection[PROT_EDGE] = 25;
@@ -1110,6 +1110,37 @@ instance ITAR_PSI_H(C_Item)
 	wear = WEAR_TORSO;
 	visual = "ItAr_Lester.3ds";
 	visual_change = "Armor_PSI_H.asc";
+	visual_skin = 0;
+	material = MAT_LEATHER;
+	on_equip = Equip_OpenArmor;
+	on_unequip = UnEquip_OpenArmor;
+	description = name;
+	text[1] = NAME_Prot_Edge;
+	count[1] = protection[PROT_EDGE];
+	text[2] = NAME_Prot_Point;
+	count[2] = protection[PROT_POINT];
+	text[3] = NAME_Prot_Fire;
+	count[3] = protection[PROT_FIRE];
+	text[4] = NAME_Prot_Magic;
+	count[4] = protection[PROT_MAGIC];
+	text[5] = NAME_Value;
+	count[5] = value;
+};
+
+instance ITAR_Lester(C_Item) //TODO delete
+{
+	name = "Heavy Novice's Robe";
+	mainflag = ITEM_KAT_ARMOR;
+	flags = 0;
+	protection[PROT_EDGE] = 25;
+	protection[PROT_BLUNT] = 25;
+	protection[PROT_POINT] = 25;
+	protection[PROT_FIRE] = 0;
+	protection[PROT_MAGIC] = 0;
+	value = VALUE_ITAR_PSI_H;
+	wear = WEAR_TORSO;
+	visual = "ItAr_Lester.3ds";
+	visual_change = "Armor_Lester.asc";
 	visual_skin = 0;
 	material = MAT_LEATHER;
 	on_equip = Equip_OpenArmor;

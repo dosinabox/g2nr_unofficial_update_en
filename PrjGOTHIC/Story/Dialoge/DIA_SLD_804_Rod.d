@@ -449,7 +449,7 @@ func void DIA_Rod_Wette_GiveBack()
 	B_GiveWeapon(other,self,ItMw_2H_Rod,1);
 	if(MIS_RodSword != LOG_SUCCESS)
 	{
-		AI_Output(self,other,"DIA_Rod_Wette_GiveBack_06_01_add");	//Да ты просто слабак!
+		AI_Output(self,other,"DIA_Rod_Wette_GiveBack_06_01_add");	//You're nothing but a wimp!
 	};
 	AI_EquipBestMeleeWeapon(self);
 	Info_ClearChoices(DIA_Rod_Wette);

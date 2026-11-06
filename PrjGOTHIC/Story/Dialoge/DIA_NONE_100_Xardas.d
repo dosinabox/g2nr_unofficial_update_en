@@ -53,7 +53,7 @@ func void DIA_Xardas_EXIT_Info()
 {
 	if((other.guild == GIL_NONE) && (other.level > 10) && (Xardas_GoodLevelComment == FALSE))
 	{
-		AI_Output(self,other,"DIA_Xardas_Hello_14_02_add");	//Ты скоро восстановишь свои силы.
+		AI_Output(self,other,"DIA_Xardas_Hello_14_02_add");	//You are bound to get all your strength back.
 		Xardas_GoodLevelComment = TRUE;
 	};
 	B_ClearFakeItems(other);

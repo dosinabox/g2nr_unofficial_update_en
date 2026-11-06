@@ -376,7 +376,7 @@ func void DIA_Babo_PlantLore_Info()
 	MIS_HelpBabo = LOG_RUNNING;
 	Log_CreateTopic(TOPIC_BaboGaertner,LOG_MISSION);
 	Log_SetTopicStatus(TOPIC_BaboGaertner,LOG_RUNNING);
-	B_LogEntry(TOPIC_BaboGaertner,"Бабо предпочел бы пропалывать травы, а не подметать двор.");
+	B_LogEntry(TOPIC_BaboGaertner,"Babo would rather work in the herb garden than sweep the yard.");
 };
 
 
@@ -874,7 +874,7 @@ func void DIA_Babo_Kap3_HaveYourDocs_IWantMore()
 
 func void DIA_Babo_Kap3_HaveYourDocs_IWantMore_NotEnough()
 {
-	AI_Output(other,self,"DIA_Babo_Kap3_HaveYourDocs_IWantMore_NotEnough_15_00");	//Этого недостаточно.
+	AI_Output(other,self,"DIA_Babo_Kap3_HaveYourDocs_IWantMore_NotEnough_15_00");	//That won't be enough.
 	AI_Output(self,other,"DIA_Babo_Kap3_HaveYourDocs_IWantMore_NotEnough_03_01");	//But I don't have any more money. If I had know that before, I never would have entered the monastery.
 	BabosDocsRejected = TRUE;
 	Info_ClearChoices(DIA_Babo_Kap3_HaveYourDocs);

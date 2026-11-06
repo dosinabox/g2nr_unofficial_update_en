@@ -61,7 +61,7 @@ instance OpenBook1(C_Item)
 
 instance OpenBook2(C_Item)
 {
-	name = "Открытая книга 2";
+	name = "Open Book 2";
 	mainflag = ITEM_KAT_DOCS;
 	flags = 0;
 	value = 0;

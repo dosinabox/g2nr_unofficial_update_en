@@ -582,7 +582,7 @@ func void UseGilbertLetter()
 	Doc_PrintLine(nDocID,0,"");
 	Doc_PrintLine(nDocID,0,"");
 	Doc_PrintLine(nDocID,0,"");
-	Doc_PrintLine(nDocID,0,"Гилберт");
+	Doc_PrintLine(nDocID,0,"Gilbert");
 	Doc_Show(nDocID);
 };
 

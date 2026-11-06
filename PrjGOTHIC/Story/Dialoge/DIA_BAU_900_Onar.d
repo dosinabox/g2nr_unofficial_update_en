@@ -351,10 +351,6 @@ func void DIA_Onar_HowMuch_Info()
 		};
 		AI_Output(self,other,"DIA_Onar_HowMuch_14_06");	//Let me think ...
 		B_Say_Gold(self,other,Onar_SOLD_Gold);
-		if(Onar_SOLD_Gold <= 30)
-		{
-			AI_Output(self,other,"DIA_Onar_HowMuch_14_06_add");	//Да и этого для тебя много.
-		};
 		Onar_SOLD_Day = Wld_GetDay();
 		Onar_SOLD_XP = other.exp;
 		AI_Output(self,other,"DIA_Onar_HowMuch_14_07");	//What do you say?
@@ -374,14 +370,7 @@ func void DIA_Onar_HowMuch_PerDay()
 func void DIA_Onar_HowMuch_More()
 {
 	AI_Output(other,self,"DIA_Onar_HowMuch_More_15_00");	//That's not a whole lot ...
-	if(Onar_SOLD_Gold >= 50)
-	{
-		AI_Output(self,other,"DIA_Onar_HowMuch_More_14_01_add");	//Кем ты себя возомнил?
-	}
-	else
-	{
-		AI_Output(self,other,"DIA_Onar_HowMuch_More_14_01");	//Of course, you're welcome to work for me for free instead.
-	};
+	AI_Output(self,other,"DIA_Onar_HowMuch_More_14_01");	//Of course, you're welcome to work for me for free instead.
 	AI_Output(self,other,"DIA_Onar_HowMuch_More_14_02");	//Anyway, this is all you'll get!
 	B_Onar_Payment_Log();
 	Info_ClearChoices(DIA_Onar_HowMuch);

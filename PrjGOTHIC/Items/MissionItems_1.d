@@ -740,7 +740,7 @@ func void UsePassage()
 	Doc_PrintLine(nDocID,0,"");
 	Doc_PrintLines(nDocID,0,"We are both aware of your situation. I therefore propose the following arrangement:");
 	Doc_PrintLines(nDocID,0,"Grant my men and myself total absolution before Innos and before the King.");
-	Doc_PrintLines(nDocID,0,"Взамен мы предлагаем вам свою помощь в обороне города и прилегающих земель.");
+	Doc_PrintLines(nDocID,0,"In return, we offer to assist you in the defense of the town and the surrounding lands.");
 	Doc_PrintLines(nDocID,0,"Moreover, I personally shall see to it that my men steer clear of the surrounding farms - except, of course, that of Onar, where we will continue to be stationed.");
 	Doc_PrintLines(nDocID,0,"I am aware that there is enough room for myself and some of my men on the ship aboard which you will depart to the mainland. When you set sail, I want to be on board.");
 	Doc_PrintLines(nDocID,0,"I beseech you: Make your decision with all the wisdom given to you.");

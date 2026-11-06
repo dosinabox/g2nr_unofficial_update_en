@@ -276,7 +276,7 @@ instance DIA_StoryHelper_StoryPoints(C_Info)
 	condition = DIA_StoryHelper_StoryPoints_Condition;
 	information = DIA_StoryHelper_StoryPoints_Info;
 	permanent = TRUE;
-	description = "Перемотка основного сюжета";
+	description = "Advance the main story";
 };
 
 
@@ -301,7 +301,7 @@ instance DIA_StoryHelper_AddonStoryPoints(C_Info)
 	condition = DIA_StoryHelper_AddonStoryPoints_Condition;
 	information = DIA_StoryHelper_AddonStoryPoints_Info;
 	permanent = TRUE;
-	description = "Перемотка сюжета аддона";
+	description = "Advance the addon story";
 };
 
 

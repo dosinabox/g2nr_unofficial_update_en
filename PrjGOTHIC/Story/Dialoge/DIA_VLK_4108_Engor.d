@@ -294,7 +294,7 @@ func void DIA_Engor_BRINGMEAT_Info()
 			Engor_Meat_Counter += Npc_HasItems(other,ItFoMuttonRaw);
 			B_RemoveEveryInvItem(other,ItFoMuttonRaw);
 		};
-		ConcatRaw = ConcatStrings(ConcatRaw," Raw Meat given");
+		ConcatRaw = ConcatStrings(ConcatRaw," raw meat given");
 		AI_PrintScreen(ConcatRaw,-1,info_ypos,FONT_ScreenSmall,3);
 		info_ypos += 3;
 	};
@@ -314,7 +314,7 @@ func void DIA_Engor_BRINGMEAT_Info()
 			Engor_Meat_Counter += Npc_HasItems(other,ItFoMutton);
 			B_RemoveEveryInvItem(other,ItFoMutton);
 		};
-		ConcatMutton = ConcatStrings(ConcatMutton," Fried Meat given");
+		ConcatMutton = ConcatStrings(ConcatMutton," fried meat given");
 		AI_PrintScreen(ConcatMutton,-1,info_ypos,FONT_ScreenSmall,3);
 		info_ypos += 3;
 	};
@@ -334,7 +334,7 @@ func void DIA_Engor_BRINGMEAT_Info()
 			Engor_Meat_Counter += Npc_HasItems(other,ItFo_Bacon);
 			B_RemoveEveryInvItem(other,ItFo_Bacon);
 		};
-		ConcatBacon = ConcatStrings(ConcatBacon," Ham given");
+		ConcatBacon = ConcatStrings(ConcatBacon," ham given");
 		AI_PrintScreen(ConcatBacon,-1,info_ypos,FONT_ScreenSmall,3);
 		info_ypos += 3;
 	};
@@ -354,7 +354,7 @@ func void DIA_Engor_BRINGMEAT_Info()
 			Engor_Meat_Counter += Npc_HasItems(other,ItFo_Sausage);
 			B_RemoveEveryInvItem(other,ItFo_Sausage);
 		};
-		ConcatSausage = ConcatStrings(ConcatSausage," Sausages given");
+		ConcatSausage = ConcatStrings(ConcatSausage," sausages given");
 		AI_PrintScreen(ConcatSausage,-1,info_ypos,FONT_ScreenSmall,3);
 		info_ypos += 3;
 	};
@@ -374,7 +374,7 @@ func void DIA_Engor_BRINGMEAT_Info()
 			Engor_Meat_Counter += Npc_HasItems(other,ItFo_Schafswurst);
 			B_RemoveEveryInvItem(other,ItFo_Schafswurst);
 		};
-		ConcatSchafswurst = ConcatStrings(ConcatSchafswurst," бараньих колбас отдано");
+		ConcatSchafswurst = ConcatStrings(ConcatSchafswurst," sheep sausages given");
 		AI_PrintScreen(ConcatSchafswurst,-1,info_ypos,FONT_ScreenSmall,3);
 		info_ypos += 3;
 	};
@@ -382,7 +382,7 @@ func void DIA_Engor_BRINGMEAT_Info()
 	{
 		Engor_Meat_Counter += 1;
 		Npc_RemoveInvItems(other,ItFo_NiclasBacon,1);
-		AI_PrintScreen("1 нога крысокрота отдано",-1,info_ypos,FONT_ScreenSmall,3);
+		AI_PrintScreen("1 molerat leg given",-1,info_ypos,FONT_ScreenSmall,3);
 		info_ypos += 3;
 	};
 	if(Engor_Meat_Counter < Engor_Meat_Amount)

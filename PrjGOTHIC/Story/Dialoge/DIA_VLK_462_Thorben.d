@@ -301,7 +301,7 @@ func void DIA_Thorben_GiveBook_Info()
 	DIA_Common_HereIsYourBook();
 	if(ClassicLehmarBook == FALSE)
 	{
-		AI_PrintScreen("Долговая книга отдано",-1,YPOS_ItemGiven,FONT_ScreenSmall,2);
+		AI_PrintScreen("Book of Debts given",-1,YPOS_ItemGiven,FONT_ScreenSmall,2);
 		Npc_RemoveInvItem(other,ItWr_Schuldenbuch);
 	}
 	else
@@ -835,7 +835,7 @@ func void DIA_Thorben_PICKPOCKET_Book_DoIt()
 		CreateInvItem(other,ItWr_Schuldenbuch);
 		AI_PrintScreen("Book of Debts received",-1,YPOS_ItemTaken,FONT_ScreenSmall,2);
 		B_GiveThiefXP();
-		B_LogEntry(TOPIC_PickPocket,ConcatStrings(self.name[0],ConcatStrings(PRINT_PickPocketSuccess,"Долговая книга.")));
+		B_LogEntry(TOPIC_PickPocket,ConcatStrings(self.name[0],ConcatStrings(PRINT_PickPocketSuccess,"Book of Debts.")));
 		SchuldBuch_Stolen_Thorben = TRUE;
 	}
 	else

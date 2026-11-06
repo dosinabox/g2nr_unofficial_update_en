@@ -157,8 +157,8 @@ func void B_GetGoldNugget(var int count)
 	}
 	else
 	{
-		text = ConcatStrings("Добыто ",IntToString(count));
-		AI_PrintScreen(ConcatStrings(text," золотых самородка!"),-1,-1,FONT_ScreenSmall,1);
+		text = ConcatStrings(IntToString(count)," gold nuggets mined!");
+		AI_PrintScreen(text,-1,-1,FONT_ScreenSmall,1);
 	};
 };
 

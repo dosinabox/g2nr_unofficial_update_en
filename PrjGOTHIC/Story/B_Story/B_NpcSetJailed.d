@@ -29,7 +29,7 @@ func void B_NpcSetReleased(var C_Npc slf)
 {
 	if(!Npc_IsDead(slf))
 	{
-		B_SetAttributesToChapter(slf,3);	//только Беннет и Кантар
+		B_SetAttributesToChapter(slf,3);	//Bennet and Canthar only
 		slf.aivar[AIV_IGNORE_Murder] = FALSE;
 		slf.aivar[AIV_IGNORE_Theft] = FALSE;
 		slf.aivar[AIV_IGNORE_Sheepkiller] = FALSE;

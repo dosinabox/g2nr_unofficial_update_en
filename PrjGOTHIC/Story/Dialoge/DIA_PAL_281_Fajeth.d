@@ -101,7 +101,7 @@ func void DIA_Fajeth_Hallo_Tun()
 	}
 	else
 	{
-		AI_Output(self,other,"DIA_Fajeth_Hallo_Tun_12_04_add");	//И кого мне послать?
+		AI_Output(self,other,"DIA_Fajeth_Hallo_Tun_12_04_add");	//So who should I send?
 	};
 	if(!Npc_IsDead(Tengron))
 	{

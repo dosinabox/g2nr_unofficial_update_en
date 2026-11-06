@@ -16,7 +16,7 @@ instance DIA_Angar_NW_HALLO(C_Info)
 	nr = 1;
 	condition = DIA_Angar_NW_HALLO_Condition;
 	information = DIA_Angar_NW_HALLO_Info;
-	description = "Я знаю тебя. Ты Кор Ангар. Ты был храмовником в болотном лагере.";
+	description = "Don't I know you? You are Cor Angar. You used to be a templar in the swamp camp.";
 };
 
 

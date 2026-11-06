@@ -31,7 +31,7 @@ func void Use_SaturasFirstMessage()
 	Doc_PrintLines(nDocID,0,"The ornament which we found has a far more important significance than we first thought. It seems to be a crucial key artifact. Alas, it is not complete. We must study it further.");
 	Doc_PrintLines(nDocID,0,"Dispatch one of our children from the 'Ring of Water' to bring it back to us. If possible, do not send Cavalorn.");
 	Doc_PrintLines(nDocID,0,"I have assigned him to deliver this letter to you. I think that is enough for him to do. ");
-	Doc_PrintLines(nDocID,0,"Надеюсь, то, что мы делаем - правильно.");
+	Doc_PrintLines(nDocID,0,"I hope we are doing the right thing.");
 	Doc_PrintLine(nDocID,0,"");
 	Doc_PrintLine(nDocID,0,"Saturas");
 	Doc_Show(nDocID);
