@@ -58,7 +58,7 @@ instance MENU_OPT_CONTROLS(C_MENU_DEF)
 
 instance MENU_OPT_CONTROLS_EXTKEYS(C_MENU_DEF)
 {
-	//чтобы не было ошибки в логе zSpy
+	//to avoid errors in zSpy logs
 	items[1] = "MENUITEM_CHG_KEYS_BACK";
 };
 

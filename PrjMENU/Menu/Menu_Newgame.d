@@ -12,7 +12,7 @@ instance MENU_NEW_GAME(C_MENU_DEF)
 
 instance MENUITEM_NEW_GAME_HEADLINE(C_MENU_ITEM_DEF)
 {
-	text[0] = "Начать новую игру?";
+	text[0] = "Start a new game?";
 	type = MENU_ITEM_TEXT;
 	posx = 0;
 	posy = 3000;
@@ -24,8 +24,8 @@ instance MENUITEM_NEW_GAME_HEADLINE(C_MENU_ITEM_DEF)
 instance MENUITEM_NEW_GAME_YES(C_MENU_ITEM_DEF)
 {
 	backpic = MENU_ITEM_BACK_PIC;
-	text[0] = "Да";
-	text[1] = "Да, вперед!";
+	text[0] = "Yes";
+	text[1] = "Yes, let's go!";
 	posx = 0;
 	posy = 4000;
 	dimx = MENU_MAIN_DX;
@@ -38,8 +38,8 @@ instance MENUITEM_NEW_GAME_YES(C_MENU_ITEM_DEF)
 instance MENUITEM_NEW_GAME_NO(C_MENU_ITEM_DEF)
 {
 	backpic = MENU_ITEM_BACK_PIC;
-	text[0] = "Нет";
-	text[1] = "Нет, не сейчас";
+	text[0] = "No";
+	text[1] = "No, not now";
 	posx = 0;
 	posy = 4600;
 	dimx = MENU_MAIN_DX;

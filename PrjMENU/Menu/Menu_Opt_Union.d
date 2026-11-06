@@ -174,8 +174,8 @@ instance MENUITEM_UNION_STRAFENOTURN_CHOICE(C_MENU_ITEM_DEF)
 instance MENUITEM_UNION_PREMIUMTEACHERS(C_MENU_ITEM_DEF)
 {
 	backpic = MENU_ITEM_BACK_PIC;
-	text[0] = "Платное обучение";
-	text[1] = "Требование золота для всех учителей";
+	text[0] = "Paid teachers";
+	text[1] = "All teachers require gold";
 	posx = 700;
 	posy = MENU_START_Y + (MENU_STEP_Y * 5);
 	dimx = 4400;
@@ -203,8 +203,8 @@ instance MENUITEM_UNION_PREMIUMTEACHERS_CHOICE(C_MENU_ITEM_DEF)
 instance MENUITEM_UNION_HONESTLEARNCOST(C_MENU_ITEM_DEF)
 {
 	backpic = MENU_ITEM_BACK_PIC;
-	text[0] = "Честное обучение";
-	text[1] = "Правильный расчет цены обучения при пороговых значениях";
+	text[0] = "Honest training";
+	text[1] = "Accurate training costs at threshold values";
 	posx = 700;
 	posy = MENU_START_Y + (MENU_STEP_Y * 6);
 	dimx = 4400;
@@ -232,8 +232,8 @@ instance MENUITEM_UNION_HONESTLEARNCOST_CHOICE(C_MENU_ITEM_DEF)
 instance MENUITEM_UNION_LIMITEDAMMO(C_MENU_ITEM_DEF)
 {
 	backpic = MENU_ITEM_BACK_PIC;
-	text[0] = "Лимит боеприпасов";
-	text[1] = "Лимит запаса стрел и болтов у торговцев";
+	text[0] = "Ammunition limit";
+	text[1] = "Stock limit for arrows and bolts at merchants";
 	posx = 700;
 	posy = MENU_START_Y + (MENU_STEP_Y * 7);
 	dimx = 4400;
@@ -261,8 +261,8 @@ instance MENUITEM_UNION_LIMITEDAMMO_CHOICE(C_MENU_ITEM_DEF)
 instance MENUITEM_UNION_IGNOREPERMBONUSES(C_MENU_ITEM_DEF)
 {
 	backpic = MENU_ITEM_BACK_PIC;
-	text[0] = "Свободные бонусы";
-	text[1] = "Игнорирование постоянных бонусов при обучении";
+	text[0] = "Free bonuses";
+	text[1] = "Ignore permanent bonuses during training";
 	posx = 700;
 	posy = MENU_START_Y + (MENU_STEP_Y * 8);
 	dimx = 4400;
@@ -290,8 +290,8 @@ instance MENUITEM_UNION_IGNOREPERMBONUSES_CHOICE(C_MENU_ITEM_DEF)
 instance MENUITEM_UNION_TELEPORTBETWEENWORLDS(C_MENU_ITEM_DEF)
 {
 	backpic = MENU_ITEM_BACK_PIC;
-	text[0] = "Свободные телепорты";
-	text[1] = "Разрешать телепортацию с загрузочными экранами";
+	text[0] = "Free teleports";
+	text[1] = "Allow teleportation with loading screens";
 	posx = 700;
 	posy = MENU_START_Y + (MENU_STEP_Y * 9);
 	dimx = 4400;
