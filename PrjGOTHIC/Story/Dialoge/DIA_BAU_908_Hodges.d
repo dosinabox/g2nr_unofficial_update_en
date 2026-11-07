@@ -170,7 +170,7 @@ func void DIA_Hodges_DontWork_Info()
 		MIS_RescueBennet = LOG_RUNNING;
 		Log_CreateTopic(TOPIC_RescueBennet,LOG_MISSION);
 		Log_SetTopicStatus(TOPIC_RescueBennet,LOG_RUNNING);
-		B_LogEntry(TOPIC_RescueBennet,"They say Bennet murdered a paladin. His apprentice Hodges says he's innocent, but he daren't enter the city.");
+		B_LogEntry(TOPIC_RescueBennet,"Bennet the smith has been arrested by the paladins in the city.");
 	};
 };
 

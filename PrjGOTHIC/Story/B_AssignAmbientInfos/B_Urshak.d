@@ -47,7 +47,7 @@ func void DIA_Urshak_HALLO_Info()
 	B_GivePlayerXP(XP_UrshakFound);
 	Log_CreateTopic(TOPIC_Urshak,LOG_MISSION);
 	Log_SetTopicStatus(TOPIC_Urshak,LOG_RUNNING);
-	B_LogEntry(TOPIC_Urshak,"Ur-Shak has been accepted back into the council of the orc shamans. He is on the side of the enemy now and a little tense. I'd better keep out of his way until I've settled matters with the orcs. He should have calmed down by then.");
+	B_LogEntry(TOPIC_Urshak,"I found my old orc friend Ur-Shak.");
 	Info_ClearChoices(DIA_Urshak_HALLO);
 	Info_AddChoice(DIA_Urshak_HALLO,"What are you doing here?",DIA_Urshak_HALLO_freund);
 	Info_AddChoice(DIA_Urshak_HALLO,"A talking orc?",DIA_Urshak_HALLO_wer);
@@ -93,7 +93,7 @@ func void DIA_Urshak_WASMACHENORKS_Info()
 	AI_Output(self,other,"DIA_Urshak_WASMACHENORKS_18_01");	//Ur-Shak always tell orc people that humans no evil and many good friends there.
 	AI_Output(self,other,"DIA_Urshak_WASMACHENORKS_18_02");	//But shaman no listen Ur-Shak. Ur-Shak still in disfavor with people.
 	AI_Output(self,other,"DIA_Urshak_WASMACHENORKS_18_03");	//So Ur-Shak no hear exactly what big plan of war against humans.
-	B_LogEntry(TOPIC_Urshak,"Ur-Shak has been accepted back into the council of the orc shamans. He is on the side of the enemy now and a little tense. I'd better keep out of his way until I've settled matters with the orcs. He should have calmed down by then.");
+	B_LogEntry(TOPIC_Urshak,"He still hasn't gotten his people to listen to him. He's still an exile.");
 };
 
 
@@ -172,7 +172,7 @@ func void DIA_Urshak_WASHASTDUVOR_Info()
 	AI_Output(self,other,"DIA_Urshak_WASHASTDUVOR_18_01");	//Ur-Shak wait for orc scouts bring Ur-Shak to Hosh-Pak.
 	AI_Output(other,self,"DIA_Urshak_WASHASTDUVOR_15_02");	//Who is Hosh-Pak?
 	AI_Output(self,other,"DIA_Urshak_WASHASTDUVOR_18_03");	//Be very great shaman. Have great influence on warriors and make big plans for orcs.
-	B_LogEntry(TOPIC_Urshak,"Ur-Shak has been accepted back into the council of the orc shamans. He is on the side of the enemy now and a little tense. I'd better keep out of his way until I've settled matters with the orcs. He should have calmed down by then.");
+	B_LogEntry(TOPIC_Urshak,"Ur-Shak's plan is to meet with the orcish shaman Hosh-Pak and persuade him to accept Ur-Shak back into the council of the shamans.");
 	Info_ClearChoices(DIA_Urshak_WASHASTDUVOR);
 	Info_AddChoice(DIA_Urshak_WASHASTDUVOR,Dialog_Back,DIA_Urshak_WASHASTDUVOR_weiter);
 	Info_AddChoice(DIA_Urshak_WASHASTDUVOR,"Where can I find this Hosh-Pak?",DIA_Urshak_WASHASTDUVOR_Urshak);
@@ -229,7 +229,7 @@ func void DIA_Urshak_HOSHPAKDEAD_Info()
 	AI_Output(self,other,"DIA_Urshak_HOSHPAKDEAD_18_04");	//Ur-Shak now must carry burden of grief, must give Hosh-Pak last rites. Ur-Shak must go.
 	AI_Output(self,other,"DIA_Urshak_HOSHPAKDEAD_18_05");	//Friend better go over pass. Too dangerous here.
 	AI_Output(self,other,"DIA_Urshak_HOSHPAKDEAD_18_06");	//Ur-Shak sad if friend human also die.
-	B_LogEntry(TOPIC_Urshak,"Ur-Shak has been accepted back into the council of the orc shamans. He is on the side of the enemy now and a little tense. I'd better keep out of his way until I've settled matters with the orcs. He should have calmed down by then.");
+	B_LogEntry(TOPIC_Urshak,"Hosh-Pak is dead. My orcish friend is headed for Hosh-Pak's tents. He grieves for his mentor. I should let him go.");
 	AI_StopProcessInfos(self);
 	Npc_SetRefuseTalk(self,20);
 	Npc_ExchangeRoutine(self,"START");

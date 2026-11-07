@@ -298,7 +298,7 @@ func void DIA_Malak_FLEEFROMPASS_Info()
 			Log_CreateTopic(TOPIC_BengarMALAK,LOG_MISSION);
 			Log_SetTopicStatus(TOPIC_BengarMALAK,LOG_RUNNING);
 		};
-		B_LogEntry(TOPIC_BengarMALAK,"Malak won't return to Bengar's farm while it's unprotected.");
+		B_LogEntry(TOPIC_BengarMALAK,"Malak's entrenched himself in the south because he's scared of the creatures that were coming up to the high pastures from the pass.");
 		B_GivePlayerXP(XP_FoundMalakFLEEFROMPASS);
 	};
 };
@@ -317,7 +317,7 @@ func void B_Malak_DementorComment()
 			Log_CreateTopic(TOPIC_BengarMALAK,LOG_MISSION);
 			Log_SetTopicStatus(TOPIC_BengarMALAK,LOG_RUNNING);
 		};
-		B_LogEntry(TOPIC_BengarMALAK,"Malak won't return to Bengar's farm while it's unprotected.");
+		B_LogEntry(TOPIC_BengarMALAK,"Those people in the black hoods are everywhere! Malak will not leave until that one found nearby is gone.");
 		Malak_DementorCommentLog = TRUE;
 	};
 };

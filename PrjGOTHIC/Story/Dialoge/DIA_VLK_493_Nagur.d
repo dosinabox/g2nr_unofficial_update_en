@@ -242,7 +242,7 @@ func void DIA_Nagur_Auftrag_Okay()
 	MIS_Nagur_Bote = LOG_RUNNING;
 	Log_CreateTopic(TOPIC_Nagur,LOG_MISSION);
 	Log_SetTopicStatus(TOPIC_Nagur,LOG_RUNNING);
-	B_LogEntry(TOPIC_Nagur,"Nagur has got the delivery. He'll pay me my gold tomorrow.");
+	B_LogEntry(TOPIC_Nagur,"I must get Baltram to take me on as his new errand-boy. Then I must collect the delivery from farmer Akil and bring it to Nagur.");
 	AI_StopProcessInfos(self);
 };
 

@@ -384,7 +384,7 @@ func void DIA_Addon_Vatras_TellMe_OtherKdW()
 	{
 		Log_CreateTopic(TOPIC_Addon_KDW,LOG_MISSION);
 		Log_SetTopicStatus(TOPIC_Addon_KDW,LOG_RUNNING);
-		B_LogEntry(TOPIC_Addon_KDW,"Vatras gave me a letter to take to Saturas. I am supposed to go through the portal with the other Water Mages and follow the trail of the former ore baron Raven.");
+		B_LogEntry(TOPIC_Addon_KDW,"The other Water Mages are exploring the ruins of an old culture north-east of Khorinis. There might be an entry to an uncharted part of Khorinis.");
 	};
 	Vatras_ToldAboutOtherKDW = TRUE;
 	Info_AddChoice(DIA_Addon_Vatras_TellMe,"Tell me more about that uncharted area.",DIA_Addon_Vatras_TellMe_Unexplored);
@@ -398,7 +398,7 @@ func void DIA_Addon_Vatras_TellMe_Unexplored()
 	AI_Output(other,self,"DIA_Addon_Vatras_TellMe_Unexplored_15_03");	//Of course.
 	if(Vatras_ToldAboutUnexplored == FALSE)
 	{
-		B_LogEntry(TOPIC_Addon_KDW,"Vatras gave me a letter to take to Saturas. I am supposed to go through the portal with the other Water Mages and follow the trail of the former ore baron Raven.");
+		B_LogEntry(TOPIC_Addon_KDW,"Vatras wants me to become a member of the 'Ring of Water' before I can join the Water Mages' expedition.");
 	};
 	Vatras_ToldAboutUnexplored = TRUE;
 };
@@ -741,7 +741,7 @@ func void DIA_Addon_Vatras_HowToJoin_WhatsGreat()
 	{
 		Log_AddEntry(TOPIC_Addon_RingOfWater,LogText_Addon_KDWRight);
 	};
-	B_LogEntry(TOPIC_Addon_RingOfWater,"I now belong to the 'Ring of Water', and I am to meet my brothers in the 'Dead Harpy' tavern.");
+	B_LogEntry(TOPIC_Addon_RingOfWater,"Vatras is only going to let me join the 'Ring of Water' if I find out first where the missing people are.");
 	if(SC_HearedAboutMissingPeople == FALSE)
 	{
 		Log_CreateTopic(TOPIC_Addon_WhoStolePeople,LOG_MISSION);
@@ -792,7 +792,7 @@ func void DIA_Addon_Vatras_GuildBypass_Info()
 		AI_Output(self,other,"DIA_Addon_Vatras_GuildBypass_05_02");	//The Ring has far-reaching connections.
 		AI_Output(self,other,"DIA_Addon_Vatras_GuildBypass_05_03");	//We shall assist you in conveying your message as soon as possible.
 		AI_Output(self,other,"DIA_Addon_Vatras_GuildBypass_05_04");	//You should talk about this to Lares, whom I trust. He will help you.
-		B_LogEntry(TOPIC_Addon_RingOfWater,"I now belong to the 'Ring of Water', and I am to meet my brothers in the 'Dead Harpy' tavern.");
+		B_LogEntry(TOPIC_Addon_RingOfWater,"In order to get through to see Lord Hagen, I must join one of the powerful communities in Khorinis.");
 		Info_ClearChoices(DIA_Addon_Vatras_GuildBypass);
 		Info_AddChoice(DIA_Addon_Vatras_GuildBypass,"I shall do that.",DIA_Addon_Vatras_GuildBypass_BACK);
 		Info_AddChoice(DIA_Addon_Vatras_GuildBypass,"What community should I join?",DIA_Addon_Vatras_GuildBypass_WhichGuild);
@@ -813,7 +813,7 @@ func void DIA_Addon_Vatras_GuildBypass_WhichGuild()
 	AI_Output(self,other,"DIA_Addon_Vatras_GuildBypass_WhichGuild_05_02");	//These are: the city militia, the monastery of the Fire Magicians, and the troop of mercenaries on the landowner's farm.
 	AI_Output(self,other,"DIA_Addon_Vatras_GuildBypass_WhichGuild_05_03");	//The choice is yours, son.
 	AI_Output(self,other,"DIA_Addon_Vatras_GuildBypass_WhichGuild_05_04");	//Lares can certainly assist you with this difficult decision. Talk to him about it.
-	B_LogEntry(TOPIC_Addon_RingOfWater,"I now belong to the 'Ring of Water', and I am to meet my brothers in the 'Dead Harpy' tavern.");
+	B_LogEntry(TOPIC_Addon_RingOfWater,"Powerful communities include the FIRE MAGICIANS, the MILITIA and the MERCENARIES on the landowner's farm.");
 	Info_ClearChoices(DIA_Addon_Vatras_GuildBypass);
 	Info_AddChoice(DIA_Addon_Vatras_GuildBypass,"I shall do that.",DIA_Addon_Vatras_GuildBypass_BACK);
 };
@@ -1197,7 +1197,7 @@ func void DIA_Addon_Vatras_Waffen_ToMartin()
 	AI_Output(self,other,"DIA_Addon_Vatras_Waffen_ToMartin_05_03");	//You can find Martin in the harbor district. If you see a heap of crates, provisions and paladins, Martin won't be far.
 	if(Vatras_ToMartin == FALSE)
 	{
-		B_LogEntry(TOPIC_Addon_Bandittrader,"My searching will-o'-the-wisp can do more than just find close-combat weapons. Riordian the Water Mage can teach it to look for other things as well.");
+		B_LogEntry(TOPIC_Addon_Bandittrader,"Martin, the paladins' provision master, is looking into the business with the weapons dealer. I can find him down by the harbor where the paladins store their supplies.");
 	};
 	Vatras_ToMartin = TRUE;
 };
@@ -2337,7 +2337,7 @@ func void DIA_Vatras_INNOSEYEKAPUTT_Auge_Stein_Wer_Xardas_weiter()
 	AI_Output(other,self,"DIA_Vatras_INNOSEYEKAPUTT_weiter_15_00");	//I've got to go.
 	AI_Output(self,other,"DIA_Vatras_INNOSEYEKAPUTT_weiter_05_01");	//I shall also set out and prepare the ceremony at the Circle of the Sun.
 	AI_Output(self,other,"DIA_Vatras_INNOSEYEKAPUTT_weiter_05_02");	//Send Xardas and Pyrokar there. And don't forget to bring the swampweed. I am counting on you.
-	B_LogEntry(TOPIC_INNOSEYE,"The Eye has been healed. Pyrokar will hand it to me, and then it's off dragon hunting.");
+	B_LogEntry(TOPIC_INNOSEYE,"Vatras wants to perform a ritual at the Circle of the Sun to heal the Eye. I have to persuade Xardas and Pyrokar to take part in it. Also, I have to find a smith who can repair the amulet's broken setting.");
 	MIS_RitualInnosEyeRepair = LOG_RUNNING;
 	Info_ClearChoices(DIA_Vatras_INNOSEYEKAPUTT);
 	Npc_ExchangeRoutine(self,"RITUALINNOSEYEREPAIR");

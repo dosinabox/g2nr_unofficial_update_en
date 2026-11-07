@@ -390,7 +390,7 @@ func void DIA_Maleth_PROBLEME_schafe_probleme_geldher_auftrag()
 	AI_Output(self,other,"DIA_Maleth_PROBLEME_schafe_probleme_geldher_auftrag_08_04");	//That's easy for you to say, it doesn't belong to you.
 	Log_CreateTopic(TOPIC_MalethsGehstock,LOG_MISSION);
 	Log_SetTopicStatus(TOPIC_MalethsGehstock,LOG_RUNNING);
-	B_LogEntry(TOPIC_MalethsGehstock,"Maleth told me there's a large camp of bandits in the woodlands west of Lobart's farm. I'll need to thoroughly search it.");
+	B_LogEntry(TOPIC_MalethsGehstock,"Maleth lost his walking stick. He was stone drunk. If I know him, he never went far from Lobart's farm. I should be able to find the thing somewhere round there.");
 	Info_ClearChoices(DIA_Maleth_PROBLEME);
 };
 
@@ -452,7 +452,7 @@ func void DIA_Maleth_GEHSTOCK_ok()
 	AI_Output(self,other,"DIA_Maleth_GEHSTOCK_ok_08_02");	//You should find something in the cave there.
 	if(!Npc_IsDead(MalethsBandit))
 	{
-		B_LogEntry(TOPIC_MalethsGehstock,"Maleth told me there's a large camp of bandits in the woodlands west of Lobart's farm. I'll need to thoroughly search it.");
+		B_LogEntry(TOPIC_MalethsGehstock,"Maleth told me there's a large camp of bandits in the woodlands west of Lobart's farm.");
 		CreateInvItems(MalethsBandit,ItMi_MalethsBanditGold,1);
 	}
 	else

@@ -297,7 +297,7 @@ func void DIA_Lobart_BuyClothes_Info()
 		AI_Output(self,other,"DIA_Lobart_GOLD_05_06");	//It's not going to get any cheaper.
 		if(DIA_Lobart_BuyClothes_Once == FALSE)
 		{
-			B_LogEntry(TOPIC_Kleidung,"Farmer Lobart is prepared to sell me work clothes. I can pay part of the price by working on his farm. The more work I do, the cheaper the clothes get.");
+			B_LogEntry(TOPIC_Kleidung,"But he won't sell them to me for less than 30 gold pieces.");
 			DIA_Lobart_BuyClothes_Once = TRUE;
 		};
 	};

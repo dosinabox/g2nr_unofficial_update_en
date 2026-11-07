@@ -162,7 +162,7 @@ func void DIA_Addon_Nadja_LuciaInfo_wo()
 	{
 		if(MIS_LookingForLucia == LOG_RUNNING)
 		{
-			B_LogEntry(TOPIC_Addon_Lucia,"Lucia the whore disappeared from Bromor's brothel overnight. They assume that she ran off with Elvrich, Thorben the carpenter's apprentice.");
+			B_LogEntry(TOPIC_Addon_Lucia,"Lucia the whore likely ran off with Elvrich, Thorben the carpenter's apprentice.");
 		}
 		else if(MIS_LookingForLucia == FALSE)
 		{

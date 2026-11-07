@@ -35,7 +35,7 @@ func void B_LaresTellAboutKDW2()
 		AI_Output(self,other,"DIA_Addon_Lares_ArrivedPortalInter2_09_04");	//But you will soon see for yourself.
 		Log_CreateTopic(TOPIC_Addon_KDW,LOG_MISSION);
 		Log_SetTopicStatus(TOPIC_Addon_KDW,LOG_RUNNING);
-		B_LogEntry(TOPIC_Addon_KDW,"Lares handed me this ornament. He wants me to give it to Saturas the Water Mage.");
+		B_LogEntry(TOPIC_Addon_KDW,"Lares told me about the Water Mages' excavation site. They are investigating some peculiar events. There have been mysterious earthquakes, and strange stone creatures emerging from the ground.");
 		LaresToldAboutKDW2 = TRUE;
 	};
 };
@@ -345,7 +345,7 @@ func void DIA_Addon_Lares_WhatAreYouGuys_Info()
 	AI_Output(self,other,"DIA_Addon_Lares_WhatAreYouGuys_09_07");	//You might have mentioned that right away.
 	Log_CreateTopic(TOPIC_Addon_RingOfWater,LOG_MISSION);
 	Log_SetTopicStatus(TOPIC_Addon_RingOfWater,LOG_RUNNING);
-	B_LogEntry(TOPIC_Addon_RingOfWater,"I was given my armor during the secret meeting in Orlan's tavern. Now I am supposed to go see Vatras who will set me my first task as a member of the 'Ring'.");
+	B_LogEntry(TOPIC_Addon_RingOfWater,"Lares belongs to the 'Ring of Water'.");
 };
 
 
@@ -376,7 +376,7 @@ func void DIA_Addon_Lares_Ranger_Info()
 	AI_Output(self,other,"DIA_Addon_Lares_Ranger_09_04");	//But this only works as long as we keep the identity of all those secret who belong to the 'Ring of Water'.
 	AI_Output(self,other,"DIA_Addon_Lares_Ranger_09_05");	//So keep this to yourself!
 	AI_Output(other,self,"DIA_Addon_Lares_Ranger_15_06");	//Sure.
-	B_LogEntry(TOPIC_Addon_RingOfWater,"I was given my armor during the secret meeting in Orlan's tavern. Now I am supposed to go see Vatras who will set me my first task as a member of the 'Ring'.");
+	B_LogEntry(TOPIC_Addon_RingOfWater,"The 'Ring' is to the Water Mages what the paladins are to the Fire Magicians. But the 'Ring' operates in the background. Nobody must know WHO belongs to it, so that its strength remains a secret.");
 };
 
 
@@ -488,7 +488,7 @@ func void DIA_Addon_Lares_RingBack_Info()
 	};
 	AI_Output(self,other,"DIA_Addon_Lares_RingBack_09_06");	//I guess you want your gear now. So pay attention.
 	B_Lares_Geheimtreffen();
-	B_LogEntry(TOPIC_Addon_RingOfWater,"I was given my armor during the secret meeting in Orlan's tavern. Now I am supposed to go see Vatras who will set me my first task as a member of the 'Ring'.");
+	B_LogEntry(TOPIC_Addon_RingOfWater,"Lares invited me to come to the secret meeting of the 'Ring' in Orlan's tavern.");
 	MIS_Addon_Lares_ComeToRangerMeeting = LOG_RUNNING;
 };
 
@@ -816,7 +816,7 @@ func void DIA_Addon_Lares_OrnamentBringJob_Info()
 	{
 		B_LaresCantGoToPlaces();
 	};
-	B_LogEntry(TOPIC_Addon_KDW,"Lares handed me this ornament. He wants me to give it to Saturas the Water Mage.");
+	B_LogEntry(TOPIC_Addon_KDW,"I brought Lares the ornament from Vatras. He wants to take it to the Water Mages himself. I should accompany him.");
 	MIS_Addon_Lares_Ornament2Saturas = LOG_RUNNING;
 };
 

@@ -96,7 +96,7 @@ func void DIA_Thorben_Arbeit_Info()
 	{
 		Log_CreateTopic(TOPIC_Lehrling,LOG_MISSION);
 		Log_SetTopicStatus(TOPIC_Lehrling,LOG_RUNNING);
-		B_LogEntry(TOPIC_Lehrling,"Thorben will give his approval if I want to start work as an apprentice.");
+		B_LogEntry(TOPIC_Lehrling,"Thorben won't have me as his apprentice.");
 	};
 };
 

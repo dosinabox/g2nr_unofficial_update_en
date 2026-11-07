@@ -269,13 +269,13 @@ func void DIA_Till_BRONKOZURARBEIT_ok()
 		MIS_Sekob_Bronko_eingeschuechtert = LOG_RUNNING;
 		Log_CreateTopic(TOPIC_Bronkoeingeschuechtert,LOG_MISSION);
 		Log_SetTopicStatus(TOPIC_Bronkoeingeschuechtert,LOG_RUNNING);
-		B_LogEntry(TOPIC_Bronkoeingeschuechtert,"Till is late with his assignment, because Bronko refuses to work.");
+		B_LogEntry(TOPIC_Bronkoeingeschuechtert,"Till can't get Bronko to work. Till wants me to give it a try.");
 	}
 	else
 	{
 		Log_CreateTopic(TOPIC_Bronkoeingeschuechtert,LOG_MISSION);
 		Log_SetTopicStatus(TOPIC_Bronkoeingeschuechtert,LOG_SUCCESS);
-		B_LogEntry(TOPIC_Bronkoeingeschuechtert,"Till is late with his assignment, because Bronko refuses to work.");
+		B_LogEntry(TOPIC_Bronkoeingeschuechtert,"Till was a bit late with his task, because Bronco is already working in the field.");
 	};
 	AI_StopProcessInfos(self);
 };

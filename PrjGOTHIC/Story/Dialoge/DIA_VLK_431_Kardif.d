@@ -45,7 +45,7 @@ func void DIA_Kardif_Hi_Info()
 		AI_Output(self,other,"DIA_Kardif_Hallo_14_01");	//So, what's that to you?
 	};
 	Log_CreateTopic(TOPIC_CityTrader,LOG_NOTE);
-	B_LogEntry(TOPIC_CityTrader,"Brahim draws and sells maps near the harbor.");
+	B_LogEntry(TOPIC_CityTrader,"Kardif sells drinks in the dockside pub.");
 };
 
 
@@ -77,7 +77,7 @@ func void DIA_Kardif_Hallo_Info()
 	if(!Npc_KnowsInfo(other,DIA_Meldor_Interessantes))
 	{
 		Log_CreateTopic(TOPIC_CityTrader,LOG_NOTE);
-		B_LogEntry(TOPIC_CityTrader,"Brahim draws and sells maps near the harbor.");
+		B_LogEntry(TOPIC_CityTrader,"Kardif, the landlord of the harbor pub, trades information.");
 	};
 	Info_ClearChoices(DIA_Kardif_Hallo);
 	Info_AddChoice(DIA_Kardif_Hallo,"I'll give you no more than 5 for your info.",DIA_Kardif_Hallo_Angebot);

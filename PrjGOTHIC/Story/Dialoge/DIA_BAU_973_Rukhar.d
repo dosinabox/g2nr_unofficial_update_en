@@ -74,7 +74,7 @@ func void DIA_Rukhar_WASMACHSTDU_Info()
 		{
 			Log_CreateTopic(TOPIC_Wettsaufen,LOG_MISSION);
 			Log_SetTopicStatus(TOPIC_Wettsaufen,LOG_RUNNING);
-			B_LogEntry(TOPIC_Wettsaufen,"Rukhar calls his little game BOTTOMS UP. No thanks, I'm not interested. I'll find someone else for him to make a fool of.");
+			B_LogEntry(TOPIC_Wettsaufen,"There are bets on at the tavern.");
 			TaverneTopicStarted = TRUE;
 		};
 	}

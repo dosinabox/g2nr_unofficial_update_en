@@ -36,7 +36,7 @@ func void DIA_Rupert_Hello_Info()
 	};
 	AI_Output(self,other,"DIA_Rupert_Hello_03_01");	//You must be hungry and thirsty - can I perhaps interest you in my wares?
 	Log_CreateTopic(TOPIC_CityTrader,LOG_NOTE);
-	B_LogEntry(TOPIC_CityTrader,"Matteo's shop is at the south gate of the city. He sells equipment, weapons and supplies.");
+	B_LogEntry(TOPIC_CityTrader,"Rupert the merchant near the southern gate is selling food.");
 };
 
 
@@ -98,7 +98,7 @@ func void DIA_Rupert_HelpMeIntoOV_Info()
 	AI_Output(self,other,"DIA_Rupert_HelpMeIntoOV_03_03");	//Matteo, my boss, is one of them. Maybe you should talk to him.
 	Log_CreateTopic(TOPIC_OV,LOG_MISSION);
 	Log_SetTopicStatus(TOPIC_OV,LOG_RUNNING);
-	B_LogEntry(TOPIC_OV,"I should try to start work as an apprentice for one of the master craftsmen.");
+	B_LogEntry(TOPIC_OV,"If I want to get in the upper quarter, I'll need the help of some influential citizens from the lower part of town.");
 	Log_AddEntry(TOPIC_OV,"The merchant Matteo is one of the influential citizens of the lower part of town.");
 };
 

@@ -28,67 +28,67 @@ func int B_TeachPlayerTalentSmith(var C_Npc slf,var C_Npc oth,var int waffe)
 	if(waffe == WEAPON_Common)
 	{
 		PLAYER_TALENT_SMITH[WEAPON_Common] = TRUE;
-		B_LogEntry(TOPIC_TalentSmith,"To forge a Bandit Axe I will need 1 lump of ore, 3 teeth and 1 additional steel billet.");
+		B_LogEntry(TOPIC_TalentSmith,"To forge a simple weapon, I don't need any special ingredients.");
 	}
 	else if(waffe == WEAPON_1H_Special_01)
 	{
 		PLAYER_TALENT_SMITH[WEAPON_1H_Special_01] = TRUE;
-		B_LogEntry(TOPIC_TalentSmith,"To forge a Bandit Axe I will need 1 lump of ore, 3 teeth and 1 additional steel billet.");
+		B_LogEntry(TOPIC_TalentSmith,"I need 1 ore nugget to forge an Ore Longsword.");
 	}
 	else if(waffe == WEAPON_2H_Special_01)
 	{
 		PLAYER_TALENT_SMITH[WEAPON_2H_Special_01] = TRUE;
-		B_LogEntry(TOPIC_TalentSmith,"To forge a Bandit Axe I will need 1 lump of ore, 3 teeth and 1 additional steel billet.");
+		B_LogEntry(TOPIC_TalentSmith,"I need 2 ore nuggets to forge an Ore Two-Hander.");
 	}
 	else if(waffe == WEAPON_1H_Special_02)
 	{
 		PLAYER_TALENT_SMITH[WEAPON_1H_Special_02] = TRUE;
-		B_LogEntry(TOPIC_TalentSmith,"To forge a Bandit Axe I will need 1 lump of ore, 3 teeth and 1 additional steel billet.");
+		B_LogEntry(TOPIC_TalentSmith,"I need 2 ore nuggets to forge an Ore Bastard Sword.");
 	}
 	else if(waffe == WEAPON_2H_Special_02)
 	{
 		PLAYER_TALENT_SMITH[WEAPON_2H_Special_02] = TRUE;
-		B_LogEntry(TOPIC_TalentSmith,"To forge a Bandit Axe I will need 1 lump of ore, 3 teeth and 1 additional steel billet.");
+		B_LogEntry(TOPIC_TalentSmith,"I need 3 ore nuggets to forge a Heavy Ore Two-Hander.");
 	}
 	else if(waffe == WEAPON_1H_Special_03)
 	{
 		PLAYER_TALENT_SMITH[WEAPON_1H_Special_03] = TRUE;
-		B_LogEntry(TOPIC_TalentSmith,"To forge a Bandit Axe I will need 1 lump of ore, 3 teeth and 1 additional steel billet.");
+		B_LogEntry(TOPIC_TalentSmith,"I need 3 ore nuggets to forge an Ore Battle Blade.");
 	}
 	else if(waffe == WEAPON_2H_Special_03)
 	{
 		PLAYER_TALENT_SMITH[WEAPON_2H_Special_03] = TRUE;
-		B_LogEntry(TOPIC_TalentSmith,"To forge a Bandit Axe I will need 1 lump of ore, 3 teeth and 1 additional steel billet.");
+		B_LogEntry(TOPIC_TalentSmith,"I need 4 ore nuggets to forge an Heavy Ore Battle Blade.");
 	}
 	else if(waffe == WEAPON_1H_Special_04)
 	{
 		PLAYER_TALENT_SMITH[WEAPON_1H_Special_04] = TRUE;
-		B_LogEntry(TOPIC_TalentSmith,"To forge a Bandit Axe I will need 1 lump of ore, 3 teeth and 1 additional steel billet.");
+		B_LogEntry(TOPIC_TalentSmith,"If I add 4 units of ore and 5 of dragon blood, I can forge an ORE DRAGON SLAYER.");
 	}
 	else if(waffe == WEAPON_2H_Special_04)
 	{
 		PLAYER_TALENT_SMITH[WEAPON_2H_Special_04] = TRUE;
-		B_LogEntry(TOPIC_TalentSmith,"To forge a Bandit Axe I will need 1 lump of ore, 3 teeth and 1 additional steel billet.");
+		B_LogEntry(TOPIC_TalentSmith,"If I add 5 units of ore and 5 of dragon blood, I can forge a LARGE ORE DRAGON SLAYER.");
 	}
 	else if(waffe == WEAPON_1H_Harad_01)
 	{
 		PLAYER_TALENT_SMITH[WEAPON_1H_Harad_01] = TRUE;
-		B_LogEntry(TOPIC_TalentSmith,"To forge a Bandit Axe I will need 1 lump of ore, 3 teeth and 1 additional steel billet.");
+		B_LogEntry(TOPIC_TalentSmith,"I can now forge a fine sword.");
 	}
 	else if(waffe == WEAPON_1H_Harad_02)
 	{
 		PLAYER_TALENT_SMITH[WEAPON_1H_Harad_02] = TRUE;
-		B_LogEntry(TOPIC_TalentSmith,"To forge a Bandit Axe I will need 1 lump of ore, 3 teeth and 1 additional steel billet.");
+		B_LogEntry(TOPIC_TalentSmith,"I can now forge a fine longsword.");
 	}
 	else if(waffe == WEAPON_1H_Harad_03)
 	{
 		PLAYER_TALENT_SMITH[WEAPON_1H_Harad_03] = TRUE;
-		B_LogEntry(TOPIC_TalentSmith,"To forge a Bandit Axe I will need 1 lump of ore, 3 teeth and 1 additional steel billet.");
+		B_LogEntry(TOPIC_TalentSmith,"I can now forge even a ruby blade.");
 	}
 	else if(waffe == WEAPON_1H_Harad_04)
 	{
 		PLAYER_TALENT_SMITH[WEAPON_1H_Harad_04] = TRUE;
-		B_LogEntry(TOPIC_TalentSmith,"To forge a Bandit Axe I will need 1 lump of ore, 3 teeth and 1 additional steel billet.");
+		B_LogEntry(TOPIC_TalentSmith,"Harad revealed me a secret of forging 'El Bastardo' - one of the finest blades in the world!");
 	};
 	if((Opened_Banditenaxt == TRUE) && (Knows_Banditenaxt == FALSE))
 	{

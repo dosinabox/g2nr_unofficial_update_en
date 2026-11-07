@@ -672,7 +672,7 @@ func void DIA_Addon_Cavalorn_JUNGS_Info()
 	{
 		Log_CreateTopic(TOPIC_Addon_RingOfWater,LOG_MISSION);
 		Log_SetTopicStatus(TOPIC_Addon_RingOfWater,LOG_RUNNING);
-		B_LogEntry(TOPIC_Addon_RingOfWater,"Vatras the Water Mage can tell me more about the 'Ring of Water'.");
+		B_LogEntry(TOPIC_Addon_RingOfWater,"Cavalorn told me that he belongs to a community that calls itself the 'Ring of Water'.");
 		SC_KnowsRanger = TRUE;
 	};
 };

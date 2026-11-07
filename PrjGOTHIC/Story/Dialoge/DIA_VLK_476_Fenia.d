@@ -175,7 +175,7 @@ func void DIA_Fenia_MoreTraders_Info()
 	if(Brahim_Trade == FALSE)
 	{
 		Log_CreateTopic(TOPIC_CityTrader,LOG_NOTE);
-		B_LogEntry(TOPIC_CityTrader,"Fenia sells food on the way to the harbor.");
+		B_LogEntry(TOPIC_CityTrader,"Brahim draws and sells maps near the harbor.");
 		Brahim_Trade = TRUE;
 	};
 };

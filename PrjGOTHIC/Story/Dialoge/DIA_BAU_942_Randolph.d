@@ -227,7 +227,7 @@ func void DIA_Randolph_WASISTINTAVERNE_Info()
 	{
 		Log_CreateTopic(TOPIC_Wettsaufen,LOG_MISSION);
 		Log_SetTopicStatus(TOPIC_Wettsaufen,LOG_RUNNING);
-		B_LogEntry(TOPIC_Wettsaufen,"The bet's on. I should watch this.");
+		B_LogEntry(TOPIC_Wettsaufen,"There are bets on at the tavern.");
 		TaverneTopicStarted = TRUE;
 	};
 };
@@ -259,7 +259,7 @@ func void DIA_Randolph_GEGENWEN_Info()
 	AI_Output(self,other,"DIA_Randolph_GEGENWEN_06_03");	//I suspect he keeps the gin hidden in that damn chest of his. That lousy scumbag!
 	AI_Output(self,other,"DIA_Randolph_GEGENWEN_06_04");	//Somebody ought to sneak some plain water into his chest. Then he could lace my beer all he wants.
 	AI_Output(self,other,"DIA_Randolph_GEGENWEN_06_05");	//If only I had enough money to compete against him one more time.
-	B_LogEntry(TOPIC_Wettsaufen,"The bet's on. I should watch this.");
+	B_LogEntry(TOPIC_Wettsaufen,"Randolph told me about Rukhar and the drinking contest. Randolph doesn't have enough money to compete against Rukhar again.");
 	Log_AddEntry(TOPIC_Wettsaufen,"Randolph suspects Rukhar of cheating in the drinking contest. Randolph would like to swap the gin bottle in Rukhar's chest for a bottle of water.");
 };
 
