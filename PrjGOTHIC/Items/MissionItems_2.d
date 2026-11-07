@@ -299,7 +299,7 @@ instance ItKe_Bromor(C_Item)
 	visual = "ItKe_Key_02.3ds";
 	material = MAT_METAL;
 	description = name;
-	text[0] = "The key to the hotel.";
+	text[0] = "Key to a room in a brothel.";
 	inv_rotz = -45;
 	inv_rotx = -25;
 	inv_roty = 0;

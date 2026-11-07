@@ -227,7 +227,7 @@ func void DIA_Addon_Martin_Rangerhelp_Info()
 	AI_Output(self,other,"DIA_Addon_Martin_Rangerhelp_07_11");	//You, on the other hand...
 	AI_Output(other,self,"DIA_Addon_Martin_Rangerhelp_15_12");	//I get it. I'm supposed to keep watch here while you hang around in the tavern.
 	AI_Output(self,other,"DIA_Addon_Martin_Rangerhelp_07_13");	//Take it or leave it.
-	B_LogEntry(TOPIC_Addon_RangerHelpMIL,"Martin gave me a letter of recommendation for Andre, the commanding paladin. Andre will let me into the militia with it. I can find Andre in the barracks.");
+	B_LogEntry(TOPIC_Addon_RangerHelpMIL,"I am supposed to keep an eye on the crates of Martin the provisions master. If I catch the fellow who is messing about with his crates, Martin will help me join the militia.");
 };
 
 
@@ -595,7 +595,7 @@ func void DIA_Addon_Martin_GetMiliz_Info()
 	if(other.guild == GIL_NONE)
 	{
 		AI_Output(self,other,"DIA_Addon_Martin_GetMiliz_07_05");	//You'll find him in the barracks. I'm sure he can use you.
-		B_LogEntry(TOPIC_Addon_RangerHelpMIL,"Martin gave me a letter of recommendation for Andre, the commanding paladin. Andre will let me into the militia with it. I can find Andre in the barracks.");
+		B_LogEntry(TOPIC_Addon_RangerHelpMIL,"Martin gave me a letter of recommendation for Andre, the commanding paladin.");
 	}
 	else
 	{

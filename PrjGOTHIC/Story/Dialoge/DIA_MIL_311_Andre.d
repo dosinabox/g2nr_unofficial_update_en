@@ -647,7 +647,7 @@ func void DIA_Andre_AskToJoin_Info()
 	MIL_Aufnahme = LOG_RUNNING;
 	Log_CreateTopic(TOPIC_BecomeMIL,LOG_MISSION);
 	Log_SetTopicStatus(TOPIC_BecomeMIL,LOG_RUNNING);
-	B_LogEntry(TOPIC_BecomeMIL,"If I catch a henchman of the thieves' guild, I should take him straight to Lord Andre. To eliminate the thieves' guild, I must find their hideout.");
+	B_LogEntry(TOPIC_BecomeMIL,"Before I can become a member of the city guard, I must be a citizen of the town.");
 };
 
 
@@ -783,7 +783,7 @@ func void DIA_Andre_GuildOfThieves_Info()
 	{
 		AI_Output(self,other,"DIA_Andre_GuildOfThieves_08_04");	//Then I shall see to it that you are accepted into the militia - regardless of whether or not you are a citizen.
 		AI_Output(self,other,"DIA_Andre_GuildOfThieves_08_05");	//But you must say nothing about our agreement!
-		B_LogEntry(TOPIC_BecomeMIL,"If I catch a henchman of the thieves' guild, I should take him straight to Lord Andre. To eliminate the thieves' guild, I must find their hideout.");
+		B_LogEntry(TOPIC_BecomeMIL,"There is another way to be accepted into the city guard, and that is to find and eliminate the thieves' guild in Khorinis.");
 	};
 };
 
@@ -816,7 +816,7 @@ func void DIA_Andre_WhereThieves_Info()
 	AI_Output(self,other,"DIA_Andre_WhereThieves_08_05");	//You could ask around the harbor first. But be careful. If the people there realize that you are working for the paladins, you will learn NOTHING!
 	if(other.guild == GIL_NONE)
 	{
-		B_LogEntry(TOPIC_BecomeMIL,"If I catch a henchman of the thieves' guild, I should take him straight to Lord Andre. To eliminate the thieves' guild, I must find their hideout.");
+		B_LogEntry(TOPIC_BecomeMIL,"If I'm going to find the thieves' guild, I'd better start listening around in the harbor district.");
 	};
 };
 

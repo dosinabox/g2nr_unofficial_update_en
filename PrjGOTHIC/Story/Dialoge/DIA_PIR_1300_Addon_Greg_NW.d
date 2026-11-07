@@ -65,7 +65,7 @@ func void DIA_Addon_Greg_NW_Hallo_ja()
 	Info_ClearChoices(DIA_Addon_Greg_NW_Hallo);
 	Log_CreateTopic(TOPIC_Addon_Greg_NW,LOG_MISSION);
 	Log_SetTopicStatus(TOPIC_Addon_Greg_NW,LOG_RUNNING);
-	B_LogEntry(TOPIC_Addon_Greg_NW,"There is more than one place where he buried something:");
+	B_LogEntry(TOPIC_Addon_Greg_NW,"The strange fellow with the eyepatch wants to get into the harbor city. I'm supposed to find a way for him to get past the city guards.");
 	MIS_Addon_Greg_BringMeToTheCity = LOG_RUNNING;
 };
 
@@ -170,7 +170,7 @@ func void DIA_Addon_Greg_NW_Stadtwachen_klamotten()
 	AI_Output(self,other,"DIA_Addon_Greg_NW_Stadtwachen_klamotten_01_07");	//And who knows? Maybe I'll return the favor. Look after yourself.
 	MIS_Addon_Greg_BringMeToTheCity = LOG_SUCCESS;
 	B_GivePlayerXP(XP_Greg_NW_GiveBauArmor);
-	B_LogEntry(TOPIC_Addon_Greg_NW,"There is more than one place where he buried something:");
+	B_LogEntry(TOPIC_Addon_Greg_NW,"I gave him some farmer's clothes. He can get past the city guards with those.");
 	AI_StopProcessInfos(self);
 	Npc_ExchangeRoutine(self,"MARKT");
 };
@@ -313,7 +313,7 @@ func void B_Greg_Search_Dexter()
 	AI_Output(self,other,"DIA_Addon_Greg_NW_Search_Dexter_01_02");	//As far as I know, he used to be a prisoner in the colony. I think his name starts with a 'D'.
 	Log_CreateTopic(TOPIC_Addon_Greg_NW,LOG_MISSION);
 	Log_SetTopicStatus(TOPIC_Addon_Greg_NW,LOG_RUNNING);
-	B_LogEntry(TOPIC_Addon_Greg_NW,"There is more than one place where he buried something:");
+	B_LogEntry(TOPIC_Addon_Greg_NW,"The man with the eyepatch is looking for someone whose name starts with 'D'.");
 	SC_KnowsGregsSearchsDexter = TRUE;
 };
 
@@ -434,7 +434,7 @@ func void DIA_Addon_Greg_NW_was_HierGold()
 	AI_Output(self,other,"DIA_Addon_Greg_NW_was_HierGold_01_01");	//(laughs) You poor sucker, you can keep your dough. I have a better idea.
 	AI_Output(self,other,"DIA_Addon_Greg_NW_was_HierGold_01_02");	//There's a cave not far from here! I've been around here before, and I buried my stuff in a few places.
 	AI_Output(self,other,"DIA_Addon_Greg_NW_was_HierGold_01_03");	//The cave is too dangerous for me alone. I want you to help me with it.
-	B_LogEntry(TOPIC_Addon_Greg_NW,"There is more than one place where he buried something:");
+	B_LogEntry(TOPIC_Addon_Greg_NW,"I offered gold to the man with the eyepatch but he doesn't want it. I'm supposed to follow him to his cave.");
 	MIS_Addon_Greg_RakeCave = LOG_RUNNING;
 	Info_ClearChoices(DIA_Addon_Greg_NW_was);
 };
@@ -542,7 +542,7 @@ func void DIA_Addon_Greg_NW_RakeCaveThere_Info()
 	B_Greg_GoNow();
 	AI_Output(other,self,"DIA_Addon_Greg_NW_RakeCaveThere_15_04");	//What about you, then?
 	AI_Output(self,other,"DIA_Addon_Greg_NW_RakeCaveThere_01_05");	//Someone has to guard our backs. And now, in you go.
-	B_LogEntry(TOPIC_Addon_Greg_NW,"There is more than one place where he buried something:");
+	B_LogEntry(TOPIC_Addon_Greg_NW,"The fellow wants me to search the cave for his stuff. He buried it and marked the spot with a cross. He gave me a pick for my search.");
 	MIS_Addon_Greg_RakeCave_Day = Wld_GetDay();
 };
 

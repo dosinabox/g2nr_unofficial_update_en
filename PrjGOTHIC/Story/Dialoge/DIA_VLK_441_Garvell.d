@@ -155,7 +155,7 @@ func void DIA_Addon_Garvell_MissingPeopleMore_Info()
 	Log_SetTopicStatus(TOPIC_Addon_WhoStolePeople,LOG_RUNNING);
 	if(Npc_KnowsInfo(other,DIA_Addon_Farim_William))
 	{
-		B_LogEntry(TOPIC_Addon_WhoStolePeople,"Farim's hut is situated near the paladins' provisions store.");
+		B_LogEntry(TOPIC_Addon_WhoStolePeople,"Farim the fisherman seems to know a thing or two about the disappearance of his friend William.");
 	}
 	else
 	{

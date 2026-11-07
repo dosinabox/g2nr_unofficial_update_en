@@ -716,7 +716,7 @@ func void DIA_Garond_Gorn_Info()
 	AI_Output(other,self,"DIA_Garond_Gorn_15_04");	//That's a lot of gold.
 	AI_Output(self,other,"DIA_Garond_Gorn_10_05");	//Gorn also has much to answer for. Bring me the gold and I'll set Gorn free.
 	MIS_RescueGorn = LOG_RUNNING;
-	B_LogEntry(TOPIC_RescueGorn,"I've paid Garond. Now I can get Gorn out of the slammer. The guard Gerold will let him go.");
+	B_LogEntry(TOPIC_RescueGorn,"Garond demands a thousand pieces of gold to set Gorn free.");
 };
 
 

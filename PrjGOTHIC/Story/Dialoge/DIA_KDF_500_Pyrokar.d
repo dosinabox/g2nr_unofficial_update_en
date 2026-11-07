@@ -98,7 +98,7 @@ func void DIA_Pyrokar_Auge_Info()
 	AI_Output(self,other,"DIA_Pyrokar_Auge_11_02");	//The amulet itself chooses its bearer - no one save the one who is destined for it, will be able to wear it.
 	AI_Output(other,self,"DIA_Pyrokar_Auge_15_03");	//I'd be willing to give it a try.
 	AI_Output(self,other,"DIA_Pyrokar_Auge_11_04");	//The duty of a novice is to show humility - not desire.
-	B_LogEntry(TOPIC_INNOSEYE,"Pyrokar has finally agreed to go to the Circle of the Sun.");
+	B_LogEntry(TOPIC_INNOSEYE,"I didn't think it would be quite so difficult, but Pyrokar won't hand over the Eye voluntarily and without the help of the paladins.");
 	if(Npc_KnowsInfo(other,DIA_Pyrokar_Hagen))
 	{
 		AI_Output(self,other,"DIA_Pyrokar_ALL_11_05");	//Well, we don't want to keep you from your work any longer - you may go now.
@@ -238,11 +238,11 @@ func void DIA_Pyrokar_TEST_Info()
 	if(!Npc_IsDead(Igaraz) && !Npc_IsDead(Agon) && !Npc_IsDead(Ulf))
 	{
 		AI_Output(self,other,"DIA_Pyrokar_TEST_11_04");	//Innos in his wisdom has chosen three novices who are also going to be put through this test: Agon, Igaraz and Ulf. They have already started the search.
-		B_LogEntry(TOPIC_Schnitzeljagd,"I'm to follow the signs of Innos and 'bring what the believer finds behind the path'. He gave me a key too.");
+		B_LogEntry(TOPIC_Schnitzeljagd,"Pyrokar is setting the Test of Magic for me. It's the same test that the chosen novices Ulf, Igaraz and Agon were set.");
 	}
 	else
 	{
-		B_LogEntry(TOPIC_Schnitzeljagd,"I'm to follow the signs of Innos and 'bring what the believer finds behind the path'. He gave me a key too.");
+		B_LogEntry(TOPIC_Schnitzeljagd,"Pyrokar is setting the Test of Magic for me.");
 	};
 	AI_Output(self,other,"DIA_Pyrokar_TEST_11_05");	//(curtly) But enough of that! Hear the words of the test: 'Follow the signs of Innos and bring us what the believer finds behind the path.'
 	AI_Output(self,other,"DIA_Pyrokar_TEST_11_06");	//You are going to need this key.
@@ -1150,7 +1150,7 @@ func void DIA_Pyrokar_BACKFROMOW_Info()
 			Log_SetTopicStatus(TOPIC_DEMENTOREN,LOG_RUNNING);
 			MIS_DementorsOrigins = LOG_RUNNING;
 		};
-		B_LogEntry(TOPIC_DEMENTOREN,"Pyrokar wants to render the Almanacs of the Possessed harmless. He has given me a list of all those the Seekers plan to possess. There may be more names on Pyrokar's list later on.");
+		B_LogEntry(TOPIC_DEMENTOREN,"Pyrokar told me about the Seekers, men in black robes who are henchmen of Beliar. He warned me that they can possess you. I'm to go straight back to the monastery if that should ever happen to me.");
 		if(!Npc_IsDead(Karras))
 		{
 			AI_Output(self,other,"DIA_Pyrokar_BACKFROMOW_11_09");	//I have asked Karras to look into this matter. He will certainly win some further insights soon which can make us see clearer.
@@ -1334,7 +1334,7 @@ func void DIA_Pyrokar_FOUNDINNOSEYE_was()
 	AI_Output(self,other,"DIA_Pyrokar_FOUNDINNOSEYE_was_11_02");	//We must heal the Eye and restore its old power. But time works against us.
 	AI_Output(self,other,"DIA_Pyrokar_FOUNDINNOSEYE_was_11_03");	//I cannot begin to imagine what is now going to become of us all. Without the protection of the Eye, we are helplessly at the mercy of the enemy.
 	AI_Output(self,other,"DIA_Pyrokar_FOUNDINNOSEYE_was_11_04");	//Go to Vatras, the Water Mage in town. In this terrible situation, only he will know what is to be done. Take the Eye to him, and hurry.
-	B_LogEntry(TOPIC_INNOSEYE,"Pyrokar has finally agreed to go to the Circle of the Sun.");
+	B_LogEntry(TOPIC_INNOSEYE,"Pyrokar wants me to ask the Water Mage Vatras in town for advice on what to do with the damaged Eye.");
 	MIS_Pyrokar_GoToVatrasInnoseye = LOG_RUNNING;
 	Info_AddChoice(DIA_Pyrokar_FOUNDINNOSEYE,Dialog_Back,DIA_Pyrokar_FOUNDINNOSEYE_weiter);
 	Info_AddChoice(DIA_Pyrokar_FOUNDINNOSEYE,"Why Vatras?",DIA_Pyrokar_FOUNDINNOSEYE_was_vatras);
@@ -1427,7 +1427,7 @@ func void DIA_Pyrokar_XARDASVERTRAUEN_Info()
 	AI_Output(other,self,"DIA_Pyrokar_XARDASVERTRAUEN_15_03");	//What if I could bring you some proof?
 	AI_Output(self,other,"DIA_Pyrokar_XARDASVERTRAUEN_11_04");	//That is impossible, I fear. It would really have to impress me.
 	AI_Output(self,other,"DIA_Pyrokar_XARDASVERTRAUEN_11_05");	//As far as Xardas is concerned, I have my doubts whether he can still impress me at all.
-	B_LogEntry(TOPIC_INNOSEYE,"Pyrokar has finally agreed to go to the Circle of the Sun.");
+	B_LogEntry(TOPIC_INNOSEYE,"Pyrokar gets cold feet when he thinks of Xardas. I'm going to have to discuss with Xardas how to get him to come to the ritual at the Circle of the Sun.");
 	Pyrokar_DeniesInnosEyeRitual = TRUE;
 };
 
@@ -1913,7 +1913,7 @@ func void DIA_Pyrokar_WASISTIRDORATH_Info()
 	AI_Output(self,other,"DIA_Pyrokar_WASISTIRDORATH_11_08");	//Do not mock me. The situation is serious. If the Halls of Irdorath have indeed regained their power, then it will not be easy to defeat the enemy.
 	AI_Output(self,other,"DIA_Pyrokar_WASISTIRDORATH_11_09");	//For that, you would have to find it first, and I think that this will be your next, and hardest, task.
 	AI_Output(other,self,"DIA_Pyrokar_WASISTIRDORATH_15_10");	//We shall see.
-	B_LogEntry(TOPIC_BuchHallenVonIrdorath,"Pyrokar doesn't know anything about the secret library. It seems only Xardas ever had access to it.");
+	B_LogEntry(TOPIC_BuchHallenVonIrdorath,"According to Pyrokar, the Halls of Irdorath are a lost invocation temple of the god Beliar. I must find that temple.");
 };
 
 
@@ -1944,7 +1944,7 @@ func void DIA_Pyrokar_BUCHIRDORATH_Info()
 	AI_Output(other,self,"DIA_Pyrokar_BUCHIRDORATH_15_04");	//Can I see the book?
 	AI_Output(self,other,"DIA_Pyrokar_BUCHIRDORATH_11_05");	//Be my guest. I cannot imagine you being successful where the greatest masters of our monastery have failed.
 	AI_Output(self,other,"DIA_Pyrokar_BUCHIRDORATH_11_06");	//But go ahead and give it a try, Talamon is not going to stop you.
-	B_LogEntry(TOPIC_BuchHallenVonIrdorath,"Pyrokar doesn't know anything about the secret library. It seems only Xardas ever had access to it.");
+	B_LogEntry(TOPIC_BuchHallenVonIrdorath,"Xardas' book THE HALLS OF IRDORATH is in the lower vaults of the monastery. Talamon is guarding it. The magicians could not open it. It's been magically sealed and Xardas is said to be responsible.");
 	Pyrokar_LetYouPassTalamon = TRUE;
 };
 

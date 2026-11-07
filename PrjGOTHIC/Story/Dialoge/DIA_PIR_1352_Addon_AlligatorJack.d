@@ -276,7 +276,7 @@ func void DIA_Addon_AlligatorJack_PIRLager_Info()
 	AI_Output(self,other,"DIA_Addon_AlligatorJack_PIRLager_12_07");	//I could use your help hunting. Interested?
 	Log_CreateTopic(TOPIC_Addon_RatHunt,LOG_MISSION);
 	Log_SetTopicStatus(TOPIC_Addon_RatHunt,LOG_RUNNING);
-	B_LogEntry(TOPIC_Addon_RatHunt,"The only thing that is remotely edible in the area is swamp rats.");
+	B_LogEntry(TOPIC_Addon_RatHunt,"Alligator Jack needs help with hunting.");
 };
 
 

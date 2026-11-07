@@ -68,11 +68,11 @@ func void DIA_Addon_Saturas_Nefarius_Info()
 		if(Kapitel < 3)
 		{
 			AI_Output(self,other,"DIA_ADDON_Saturas_Nefarius_14_07");	//Look for someone to accompany you in Khorinis.
-			B_LogEntry(TOPIC_Addon_Ornament,"Saturas won't give me the ring as long as he hasn't had a sign from Vatras that I can be trusted.");
+			B_LogEntry(TOPIC_Addon_Ornament,"Saturas says I shouldn't go alone when I search for one of the ornament fragments in the big woods. I should go to Khorinis and look for someone to accompany me.");
 		}
 		else
 		{
-			B_LogEntry(TOPIC_Addon_Ornament,"Saturas won't give me the ring as long as he hasn't had a sign from Vatras that I can be trusted.");
+			B_LogEntry(TOPIC_Addon_Ornament,"Saturas warned me that the forest in which I'm to find the ornament could be very dangerous.");
 		};
 		AI_Output(self,other,"DIA_ADDON_Saturas_Nefarius_14_08");	//I do not want you eaten by monsters - and the ornament with you.
 		AI_Output(self,other,"DIA_ADDON_Saturas_Nefarius_14_09");	//Here is your map back...
@@ -536,7 +536,7 @@ func void B_GivePortalRingToSC()
 	DIA_Addon_Saturas_OpenPortal_NoPerm = TRUE;
 	STORYPOINT_ADDON[SP_A3] = TRUE;
 	CurrentAddonStoryPoint = SP_A3;
-	B_LogEntry(TOPIC_Addon_Ornament,"Saturas won't give me the ring as long as he hasn't had a sign from Vatras that I can be trusted.");
+	B_LogEntry(TOPIC_Addon_Ornament,"Saturas gave me the ornamental ring. I'm now supposed to insert it into the mechanism in the portal and go through the portal.");
 	AI_StopProcessInfos(self);
 	Npc_ExchangeRoutine(self,"OPENPORTAL");
 	B_StartOtherRoutine(Cronos_NW,"OPENPORTAL");

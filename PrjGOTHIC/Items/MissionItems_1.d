@@ -165,7 +165,7 @@ instance ItRi_Prot_Edge_01_Valentino(C_Item)
 	on_unequip = UnEquip_ItRi_Prot_Edge_01;
 	wear = WEAR_EFFECT;
 	effect = "SPELLFX_ITEMGLIMMER";
-	description = "Valentino's Ring";
+	description = "Ring of Iron Skin";
 	text[0] = "It used to belong to Valentino.";
 	text[2] = NAME_Prot_Edge;
 	count[2] = Ri_ProtEdge;
@@ -1002,7 +1002,7 @@ instance ItKe_Buerger(C_Item)
 	visual = "ItKe_Key_04.3ds";
 	material = MAT_METAL;
 	description = name;
-	text[0] = "It was lying around on a windowsill.";
+	text[0] = "It was lying on the fireplace.";
 	inv_rotz = -45;
 	inv_rotx = -25;
 	inv_roty = 0;
@@ -1166,7 +1166,7 @@ instance ItKe_Orlan_HotelZimmer(C_Item)
 	visual = "ItKe_Key_01.3ds";
 	material = MAT_METAL;
 	description = name;
-	text[0] = "From the tavern 'The Dead Harpy";
+	text[0] = "Key to a room at the 'Dead Harpy' tavern.";
 	text[1] = "";
 	inv_rotz = -45;
 	inv_rotx = -25;

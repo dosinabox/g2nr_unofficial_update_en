@@ -123,7 +123,7 @@ func void DIA_NOV_3_Fegen_Ja()
 	AI_Output(other,self,"DIA_NOV_3_Fegen_Ja_15_00");	//All right. I'll pay.
 	B_GiveInvItems(other,self,ItMi_Gold,50);
 	AI_Output(self,other,"DIA_NOV_3_Fegen_Ja_03_01");	//Good, then I'll get started.
-	B_LogEntry(TOPIC_ParlanFegen,"The novice from the cellar will help me sweep the chambers now.");
+	B_LogEntry(TOPIC_ParlanFegen,"The novice outside the church will help me sweep the chambers now.");
 	NOV_Helfer += 1;
 	B_GivePlayerXP(XP_Feger);
 	Feger2_Permanent = TRUE;

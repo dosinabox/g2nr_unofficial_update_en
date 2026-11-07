@@ -37,7 +37,7 @@ func int DIA_AngarDJG_HALLO_Condition()
 func void DIA_AngarDJG_HALLO_Info()
 {
 	B_Angar_HALLO();
-	B_LogEntry(TOPIC_Dragonhunter,"I met Angar again, he's still stuck in the Valley of Mines.");
+	B_LogEntry(TOPIC_Dragonhunter,"I found Angar in the Valley of Mines.");
 };
 
 func void B_SCTellsAngarAboutMadPsi()
@@ -68,7 +68,7 @@ func void B_AngarTellsAboutAmulett()
 		AI_Output(self,other,"DIA_Angar_WIEKOMMSTDUHIERHER_04_03");	//To make matters worse, I have also lost the amulet which I have had for years. I shall go mad if I do not find it again.
 		Log_CreateTopic(TOPIC_AngarsAmulett,LOG_MISSION);
 		Log_SetTopicStatus(TOPIC_AngarsAmulett,LOG_RUNNING);
-		B_LogEntry(TOPIC_AngarsAmulett,"The amulet is near a rock tomb in the south of the Valley of Mines.");
+		B_LogEntry(TOPIC_AngarsAmulett,"Angar lost his amulet and is now desperately trying to find it.");
 		SC_KnowsAngarsAmulett = TRUE;
 	};
 };
@@ -121,11 +121,11 @@ func void DIA_Angar_WIEKOMMSTDUHIERHER_amulett()
 		AI_Output(self,other,"DIA_Angar_WIEKOMMSTDUHIERHER_amulett_04_01");	//Somewhere in the south, shortly before I awoke here in the castle.
 		if(CurrentLevel == OLDWORLD_ZEN)
 		{
-			B_LogEntry(TOPIC_AngarsAmulett,"The amulet is near a rock tomb in the south of the Valley of Mines.");
+			B_LogEntry(TOPIC_AngarsAmulett,"The amulet is supposed to be somewhere in the south. Angar's going to go looking for it.");
 		}
 		else
 		{
-			B_LogEntry(TOPIC_AngarsAmulett,"The amulet is near a rock tomb in the south of the Valley of Mines.");
+			B_LogEntry(TOPIC_AngarsAmulett,"The amulet is supposed to be somewhere in the south of the Valley of Mines.");
 		};
 	}
 	else
@@ -388,7 +388,7 @@ func void DIA_AngarDJG_WHATSINTHERE_Info()
 		AI_Output(self,other,"DIA_AngarDJG_WHATSINTHERE_04_02");	//It is guarded by a magical creature. I have seen it at night, searching the area. A disgusting thing.
 		AI_Output(self,other,"DIA_AngarDJG_WHATSINTHERE_04_03");	//It glides back and forth between the trees, and you get the impression that it sucks up all life in its surroundings like a sponge.
 	};
-	B_LogEntry(TOPIC_Dragonhunter,"I met Angar again, he's still stuck in the Valley of Mines.");
+	B_LogEntry(TOPIC_Dragonhunter,"In search of his amulet, Angar intended to descend into some eerie crypt, but he was too frightened to do so.");
 };
 
 
@@ -532,7 +532,7 @@ func void DIA_Angar_WASISTLOS_Info()
 	{
 		AI_Output(self,other,"DIA_Angar_WASISTLOS_04_05");	//Every time I face one of these... hellspawn, I have the feeling that I am fighting my own people.
 	};
-	B_LogEntry(TOPIC_Dragonhunter,"I met Angar again, he's still stuck in the Valley of Mines.");
+	B_LogEntry(TOPIC_Dragonhunter,"Angar just walked off. With all these undead he gets the feeling he's fighting his own people.");
 	self.aivar[AIV_PARTYMEMBER] = FALSE;
 	AI_StopProcessInfos(self);
 	Npc_ExchangeRoutine(self,"LEAVINGOW");

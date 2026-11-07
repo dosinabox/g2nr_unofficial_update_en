@@ -185,7 +185,7 @@ func void DIA_Daron_Spenden_Info()
 		AI_Output(self,other,"DIA_Daron_Spenden_10_03");	//Hm, you're a poor soul, aren't you? Keep the little you have.
 		if((MIS_Thorben_GetBlessings == LOG_RUNNING) && !C_GotAnyInnosBlessing())
 		{
-			B_LogEntry(TOPIC_Thorben,"Daron the Fire Magician has given me his blessing.");
+			B_LogEntry(TOPIC_Thorben,"Daron the Fire Magician hasn't blessed me. I guess that means I have to get some gold and donate it to him to get him to bless me after all.");
 		};
 	}
 	else

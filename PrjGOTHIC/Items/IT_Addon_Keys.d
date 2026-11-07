@@ -139,7 +139,7 @@ instance ItKe_Addon_Thorus(C_Item)
 	visual = "ItKe_Key_02.3ds";
 	material = MAT_METAL;
 	description = "Thorus' key";
-	text[0] = "Fits a chest";
+	text[0] = "Opens his chest.";
 	inv_rotz = -45;
 	inv_rotx = -25;
 	inv_roty = 0;

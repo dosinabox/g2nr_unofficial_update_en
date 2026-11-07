@@ -147,7 +147,7 @@ func void DIA_Gerold_Deal_Info()
 	AI_Output(self,other,"DIA_Gerold_Deal_12_05");	//Our food rations are being reduced steadily. I want something decent to eat for a change.
 	AI_Output(self,other,"DIA_Gerold_Deal_12_06");	//Get me a tasty sausage and a fresh loaf of bread - and some sweet honey.
 	AI_Output(self,other,"DIA_Gerold_Deal_12_07");	//And a bottle of wine to go with it ... Yeah, that should do. You should be able to manage that. So, come back when you have the stuff.
-	B_LogEntry(TOPIC_RescueGorn,"Gerold gave me the key for the jail.");
+	B_LogEntry(TOPIC_RescueGorn,"If I bring Gerold a sausage, bread, wine and honey, he'll pass the message on to Gorn.");
 };
 
 
@@ -194,7 +194,7 @@ func void DIA_Gerold_Stuff_Info()
 		AI_Output(self,other,"DIA_Gerold_Stuff_12_03");	//Come back tomorrow, he'll have received the message by then.
 		DayContactGorn = Wld_GetDay();
 		DIA_Gerold_Stuff_permanent = TRUE;
-		B_LogEntry(TOPIC_RescueGorn,"Gerold gave me the key for the jail.");
+		B_LogEntry(TOPIC_RescueGorn,"Gerold's gotten what he wanted and will take care of the message.");
 	}
 	else
 	{
@@ -244,7 +244,7 @@ func void DIA_Gerold_Antwort_Info()
 		AI_Output(self,other,"DIA_Gerold_Antwort_12_07");	//Yes, that may be better.
 		GornsTreasure = TRUE;
 		DIA_Gerold_Antwort_permanent = TRUE;
-		B_LogEntry(TOPIC_RescueGorn,"Gerold gave me the key for the jail.");
+		B_LogEntry(TOPIC_RescueGorn,"Gorn says his gold is at the south gate.");
 	}
 	else
 	{

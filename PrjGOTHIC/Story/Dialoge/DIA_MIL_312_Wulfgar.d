@@ -150,7 +150,7 @@ func void DIA_Wulfgar_CanYouTrain_Info()
 			AI_Output(self,other,"DIA_Wulfgar_CanYouTrain_04_06");	//(sighs) All right - you can start when you're ready.
 		};
 		Log_CreateTopic(TOPIC_CityTeacher,LOG_NOTE);
-		B_LogEntry(TOPIC_CityTeacher,"Mortis, the city guardsman, can help me train my strength.");
+		B_LogEntry(TOPIC_CityTeacher,"Wulfgar, the city guardsman, can teach me one-handed and two-handed fighting.");
 		Wulfgar_Teach1H = TRUE;
 	};
 };
@@ -364,12 +364,12 @@ func void B_Ruga_Teach_Log()
 		if((other.guild == GIL_MIL) || (other.guild == GIL_PAL) || (other.guild == GIL_KDF))
 		{
 			Log_CreateTopic(TOPIC_CityTeacher,LOG_NOTE);
-			B_LogEntry(TOPIC_CityTeacher,"Mortis, the city guardsman, can help me train my strength.");
+			B_LogEntry(TOPIC_CityTeacher,"Ruga, the city guardsman, can help me improve my dexterity and teach me to use a crossbow.");
 		}
 		else if((other.guild == GIL_NONE) || (other.guild == GIL_NOV))
 		{
 			Log_CreateTopic(TOPIC_CityTeacher,LOG_NOTE);
-			B_LogEntry(TOPIC_CityTeacher,"Mortis, the city guardsman, can help me train my strength.");
+			B_LogEntry(TOPIC_CityTeacher,"Ruga, the city guardsman, can help me improve my dexterity and teach me to use a crossbow. But for that I have to serve the King or become a magician.");
 		};
 		Ruga_Teach_Log = TRUE;
 	};

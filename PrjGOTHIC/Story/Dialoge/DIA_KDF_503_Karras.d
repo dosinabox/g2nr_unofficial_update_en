@@ -594,7 +594,7 @@ func void DIA_Karras_KAP3_Perm_Info()
 		AI_Output(self,other,"DIA_Karras_KAP3_Perm_10_06");	//I'm sorry, but I don't have enough material to make a more precise statement.
 		AI_Output(self,other,"DIA_Karras_KAP3_Perm_10_07");	//But if you could manage to bring me something of theirs to examine ...
 		MIS_KarrasResearchDMT = LOG_RUNNING;
-		B_LogEntry(TOPIC_DEMENTOREN,"Karras gave me an amulet for protection against the black look of the Seekers.");
+		B_LogEntry(TOPIC_DEMENTOREN,"Karras needs something that has been in direct contact with the Seekers in order to continue his investigations.");
 		Info_ClearChoices(DIA_Karras_KAP3_Perm);
 		Info_AddChoice(DIA_Karras_KAP3_Perm,Dialog_Back,DIA_Karras_KAP3_Perm_Back);
 		Info_AddChoice(DIA_Karras_KAP3_Perm,"I shall see what I can do.",DIA_Karras_KAP3_Perm_WillSee);
@@ -682,7 +682,7 @@ func void DIA_Karras_HaveBook_Info()
 	AI_Output(self,other,"DIA_Karras_HaveBook_10_05");	//These beings are of partly demonic and partly human origin.
 	AI_Output(self,other,"DIA_Karras_HaveBook_10_06");	//However, I am still unable to tell at this point whether we are looking at a type of spiritual possession, or a purely physical mutation.
 	AI_Output(self,other,"DIA_Karras_HaveBook_10_07");	//Come back later. Then I will certainly know more.
-	B_LogEntry(TOPIC_DEMENTOREN,"Karras gave me an amulet for protection against the black look of the Seekers.");
+	B_LogEntry(TOPIC_DEMENTOREN,"Karras has been able to use an Almanac of the Possessed for further research. I'm to return to him later.");
 	KarrasGotResearchDMTBook_Day = Wld_GetDay();
 	MIS_KarrasResearchDMT = LOG_SUCCESS;
 	B_GivePlayerXP(XP_KarrasResearchDMT);
@@ -728,7 +728,7 @@ func void DIA_Karras_ResearchDMTEnd_Info()
 		CreateInvItems(other,ItWr_DementorObsessionBook_MIS,1);
 		AI_PrintScreen("Almanac of the Possessed received",-1,YPOS_ItemTaken,FONT_ScreenSmall,2);
 		SC_KnowsMadPsi = TRUE;
-		B_LogEntry(TOPIC_DEMENTOREN,"Karras gave me an amulet for protection against the black look of the Seekers.");
+		B_LogEntry(TOPIC_DEMENTOREN,"Karras' studies have been successful. There seems to be some sort of link between the Seekers and the Brotherhood of the Sleeper.");
 		B_GivePlayerXP(XP_SC_KnowsMadPsi);
 	}
 	else
@@ -767,7 +767,7 @@ func void DIA_Karras_Prot_BlackEye_Info()
 		AI_Output(self,other,"DIA_Karras_Prot_BlackEye_10_03");	//Some of our prayer shrines which we have erected are composed of them.
 		AI_Output(other,self,"DIA_Karras_Prot_BlackEye_15_04");	//All right. I shall scare up some of that.
 		AI_Output(self,other,"DIA_Karras_Prot_BlackEye_10_05");	//Yes, do that. But don't even think of damaging the shrines, do you hear me?
-		B_LogEntry(TOPIC_DEMENTOREN,"Karras gave me an amulet for protection against the black look of the Seekers.");
+		B_LogEntry(TOPIC_DEMENTOREN,"Karras can get me some protection against the mental attacks of the Seekers. He needs stone from blessed soil. Some shrines are made of such stones.");
 		MIS_Karras_FindBlessedStone = LOG_RUNNING;
 	}
 	else
@@ -809,7 +809,7 @@ func void DIA_Karras_KarrasBlessedStone_Info()
 	AI_Output(self,other,"DIA_Karras_KarrasBlessedStone_10_02");	//All right. I shall make you a protective amulet against the black look of the Seekers.
 	AI_Output(self,other,"DIA_Karras_KarrasBlessedStone_10_03");	//Give me some time. I shall get right to work.
 	KarrasMakesBlessedStone_Day = Wld_GetDay();
-	B_LogEntry(TOPIC_DEMENTOREN,"Karras gave me an amulet for protection against the black look of the Seekers.");
+	B_LogEntry(TOPIC_DEMENTOREN,"Karras will give me a protective amulet against the mental attacks of the Seekers. That will simplify matters.");
 	MIS_Karras_FindBlessedStone = LOG_SUCCESS;
 	B_GivePlayerXP(XP_Karras_FoundBlessedStone);
 	AI_StopProcessInfos(self);

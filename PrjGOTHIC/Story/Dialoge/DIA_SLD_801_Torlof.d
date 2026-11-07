@@ -93,7 +93,7 @@ func void DIA_Torlof_Probe_Info()
 		Npc_ExchangeRoutine(self,"START");
 		Log_CreateTopic(TOPIC_BecomeSLD,LOG_MISSION);
 		Log_SetTopicStatus(TOPIC_BecomeSLD,LOG_RUNNING);
-		B_LogEntry(TOPIC_BecomeSLD,"I have completed the task Torlof gave me.");
+		B_LogEntry(TOPIC_BecomeSLD,"To be accepted as a mercenary, I have to let Torlof put me to the test and earn the respect of the other mercenaries.");
 	}
 	else
 	{
@@ -409,7 +409,7 @@ func void DIA_Torlof_RUF_Info()
 	{
 		AI_Output(self,other,"DIA_Torlof_RUF_01_30");	//Most of the mercenaries are for you - as far as we're concerned, you can start with us any time.
 		AI_Output(self,other,"DIA_Torlof_RUF_01_31");	//Go to Lee. He'll explain everything else to you.
-		B_LogEntry(TOPIC_BecomeSLD,"I have completed the task Torlof gave me.");
+		B_LogEntry(TOPIC_BecomeSLD,"I've earned enough respect from the mercenaries. Now I should have a word with Lee.");
 		Torlof_GenugStimmen = TRUE;
 		B_CheckLog();
 	}

@@ -139,7 +139,7 @@ func void DIA_Addon_Nefarius_SCbringOrnaments_Info()
 	MIS_Addon_Nefarius_BringMissingOrnaments = LOG_RUNNING;
 	Log_CreateTopic(TOPIC_Addon_Ornament,LOG_MISSION);
 	Log_SetTopicStatus(TOPIC_Addon_Ornament,LOG_RUNNING);
-	B_LogEntry(TOPIC_Addon_Ornament,"The ornamental ring has been put back together. I am to get it from Saturas.");
+	B_LogEntry(TOPIC_Addon_Ornament,"The Water Mages have found a portal that is supposed to lead to an unexplored part of Khorinis.");
 	Log_AddEntry(TOPIC_Addon_Ornament,"Nefarius wants to activate the portal mechanism using an ornamental ring. He is still missing three fragments of the ring. I am supposed to get them for him. He gave me a map with the places where I should look for the fragments marked.");
 	SC_KnowsPortal = TRUE;
 	if((Kapitel >= 3) && (other.guild == GIL_KDF) && (Vino_isAlive_Kap3 == TRUE) && !C_VinoDementorsDead())
@@ -247,7 +247,7 @@ func void DIA_Addon_Nefarius_MissingOrnaments_Info()
 			AI_Output(self,other,"DIA_Addon_Nefarius_MissingOrnaments_05_07");	//Now I have them all. Now all we have to do is put them together.
 			AI_Output(self,other,"DIA_Addon_Nefarius_MissingOrnaments_05_08");	//We will have to use our combined powers to fit the ornament back into a ring.
 			AI_Output(self,other,"DIA_Addon_Nefarius_MissingOrnaments_05_10");	//Follow me!
-			B_LogEntry(TOPIC_Addon_Ornament,"The ornamental ring has been put back together. I am to get it from Saturas.");
+			B_LogEntry(TOPIC_Addon_Ornament,"I brought all the ornaments to Nefarius. Now the Water Mages will be able to assemble the ring.");
 			MIS_Addon_Nefarius_BringMissingOrnaments = LOG_SUCCESS;
 			AI_StopProcessInfos(self);
 			Npc_ExchangeRoutine(self,"PRERINGRITUAL");

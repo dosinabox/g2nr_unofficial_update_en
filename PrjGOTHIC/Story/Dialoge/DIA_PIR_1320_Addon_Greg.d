@@ -150,7 +150,7 @@ func void B_GregHints_Followers()
 {
 	if(GregHints_Followers == FALSE)
 	{
-		B_LogEntry(TOPIC_Addon_ClearCanyon,"Greg even seemed to be a bit impressed that I killed all the razors in the canyon.");
+		B_LogEntry(TOPIC_Addon_ClearCanyon,"Greg says I can take a couple of the boys with me.");
 		GregHints_Followers = TRUE;
 	};
 };
@@ -159,7 +159,7 @@ func void B_GregHints_Razors()
 {
 	if(GregHints_Razors == FALSE)
 	{
-		B_LogEntry(TOPIC_Addon_ClearCanyon,"Greg even seemed to be a bit impressed that I killed all the razors in the canyon.");
+		B_LogEntry(TOPIC_Addon_ClearCanyon,"It seems to be all about razors.");
 		GregHints_Razors = TRUE;
 	};
 };
@@ -196,11 +196,11 @@ func void DIA_Addon_Greg_JoinPirates_Info()
 	Log_SetTopicStatus(TOPIC_Addon_ClearCanyon,LOG_RUNNING);
 	if(Greg_NoHelpInNW < 2)
 	{
-		B_LogEntry(TOPIC_Addon_ClearCanyon,"Greg even seemed to be a bit impressed that I killed all the razors in the canyon.");
+		B_LogEntry(TOPIC_Addon_ClearCanyon,"Greg would like me to take over Morgan's job and clear the canyon of beasts.");
 	}
 	else
 	{
-		B_LogEntry(TOPIC_Addon_ClearCanyon,"Greg even seemed to be a bit impressed that I killed all the razors in the canyon.");
+		B_LogEntry(TOPIC_Addon_ClearCanyon,"Greg would like me to take over Morgan's job and clear the canyon of beasts. It looks like he still remembers me refusing to help him in Khorinis.");
 	};
 	Info_ClearChoices(DIA_Addon_Greg_JoinPirates);
 	Info_AddChoice(DIA_Addon_Greg_JoinPirates,"I guess I'll get going then.",DIA_Addon_Greg_JoinPirates_Leave);

@@ -792,7 +792,7 @@ func void DIA_Addon_Saturas_TuerZu_Info()
 	AI_Output(self,other,"DIA_Addon_Saturas_TuerZu_14_15");	//You must go to Myxir and tell him about this!
 	Log_CreateTopic(TOPIC_Addon_Quarhodron,LOG_MISSION);
 	Log_SetTopicStatus(TOPIC_Addon_Quarhodron,LOG_RUNNING);
-	B_LogEntry(TOPIC_Addon_Quarhodron,"Saturas suspects that I can find the answers to Quarhodron's questions in the library of the scholars. The library is far to the north.");
+	B_LogEntry(TOPIC_Addon_Quarhodron,"Raven has gained the power of the guardians of the dead. He got his knowledge of the temple of Adanos from a ghost. I must go to Myxir and tell him about it.");
 	Saturas_RiesenPlan = TRUE;
 };
 
@@ -883,7 +883,7 @@ func void DIA_Addon_Saturas_TalkedToGhost_wasistdas()
 	AI_Output(self,other,"DIA_Addon_Saturas_TalkedToGhost_wasistdas_14_14");	//He must not get the weapon or we shall all be lost.
 	Log_CreateTopic(TOPIC_Addon_Klaue,LOG_MISSION);
 	Log_SetTopicStatus(TOPIC_Addon_Klaue,LOG_RUNNING);
-	B_LogEntry(TOPIC_Addon_Klaue,"In order to subjugate the Claw to my will, I must pray to Beliar.");
+	B_LogEntry(TOPIC_Addon_Klaue,"There is a powerful weapon in the temple of Adanos. It is called the 'Claw of Beliar'. Raven cannot be allowed to get his hands on this weapon.");
 };
 
 func void DIA_Addon_Saturas_TalkedToGhost_kammern()
@@ -1102,7 +1102,7 @@ func void DIA_Addon_Saturas_BeliarsWeapon_geben()
 	AI_Output(self,other,"DIA_Addon_Saturas_BeliarsWeapon_geben_14_04");	//So consider well what you will do.
 	Log_CreateTopic(TOPIC_Addon_Klaue,LOG_MISSION);
 	Log_SetTopicStatus(TOPIC_Addon_Klaue,LOG_RUNNING);
-	B_LogEntry(TOPIC_Addon_Klaue,"In order to subjugate the Claw to my will, I must pray to Beliar.");
+	B_LogEntry(TOPIC_Addon_Klaue,"I can give the Claw of Beliar to Saturas, or keep it for myself.");
 };
 
 func void DIA_Addon_Saturas_BeliarsWeapon_besser()

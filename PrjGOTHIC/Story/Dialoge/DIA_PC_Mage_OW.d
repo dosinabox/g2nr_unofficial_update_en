@@ -207,7 +207,7 @@ func void DIA_MiltenOW_Gorn_Info()
 	AI_Output(self,other,"DIA_MiltenOW_Gorn_03_04");	//Keep me in the picture.
 	Log_CreateTopic(TOPIC_RescueGorn,LOG_MISSION);
 	Log_SetTopicStatus(TOPIC_RescueGorn,LOG_RUNNING);
-	B_LogEntry(TOPIC_RescueGorn,"The former south gate is to the right of the orc's ram. Gorn's gold is somewhere around there.");
+	B_LogEntry(TOPIC_RescueGorn,"Commander Garond has had Gorn locked up. Maybe he'll enter into a little arrangement, so we can bail him out.");
 };
 
 
@@ -234,7 +234,7 @@ func void DIA_MiltenOW_Preis_Info()
 	AI_Output(other,self,"DIA_MiltenOW_Preis_15_00");	//Garond wants 1000 gold pieces for Gorn.
 	AI_Output(self,other,"DIA_MiltenOW_Preis_03_01");	//A nice sum. I can chip in 250 gold pieces.
 	B_GiveInvItems(self,other,ItMi_Gold,250);
-	B_LogEntry(TOPIC_RescueGorn,"The former south gate is to the right of the orc's ram. Gorn's gold is somewhere around there.");
+	B_LogEntry(TOPIC_RescueGorn,"Milten gave me 250 pieces of gold to pay for Gorn's release.");
 };
 
 
@@ -263,7 +263,7 @@ func void DIA_MiltenOW_Mehr_Info()
 	AI_Output(self,other,"DIA_MiltenOW_Mehr_03_02");	//Maybe Gorn has some gold hidden somewhere himself - we should find out.
 	AI_Output(self,other,"DIA_MiltenOW_Mehr_03_03");	//I'll write him a note - here, try to smuggle it into the dungeon.
 	B_GiveInvItems(self,other,ItWr_LetterForGorn_MIS,1);
-	B_LogEntry(TOPIC_RescueGorn,"The former south gate is to the right of the orc's ram. Gorn's gold is somewhere around there.");
+	B_LogEntry(TOPIC_RescueGorn,"Milten has given me a message for Gorn. If I can just smuggle it into the jail, he may be able to tell us whether he's got any gold stashed away somewhere.");
 };
 
 

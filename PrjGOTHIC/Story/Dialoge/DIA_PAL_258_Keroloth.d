@@ -88,7 +88,7 @@ func void DIA_Keroloth_WantTeach_Info()
 			if(!Npc_KnowsInfo(other,DIA_Sengrath_Perm))
 			{
 				Log_CreateTopic(TOPIC_Teacher_OC,LOG_NOTE);
-				B_LogEntry(TOPIC_Teacher_OC,"Udar, from the castle in the Valley of Mines, knows all about crossbows.");
+				B_LogEntry(TOPIC_Teacher_OC,"Keroloth trains swordfighters at the castle.");
 			};
 			if(!Npc_KnowsInfo(other,DIA_Garond_Equipment) && !Npc_KnowsInfo(other,DIA_Tandor_Hallo) && !Npc_KnowsInfo(other,DIA_Dobar_Waffe))
 			{

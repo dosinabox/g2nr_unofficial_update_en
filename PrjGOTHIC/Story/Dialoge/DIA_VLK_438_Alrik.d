@@ -222,11 +222,11 @@ func void DIA_Alrik_WannaFight_Info()
 			Log_SetTopicStatus(TOPIC_AlrikSchwert,LOG_RUNNING);
 			if(Npc_KnowsInfo(other,DIA_Alrik_WerSchwert))
 			{
-				B_LogEntry(TOPIC_AlrikSchwert,"Alrik sold his sword to the merchant Jora.");
+				B_LogEntry(TOPIC_AlrikSchwert,"Alrik sold his sword to the merchant Jora. He'll only fight me if I bring it back to him.");
 			}
 			else
 			{
-				B_LogEntry(TOPIC_AlrikSchwert,"Alrik sold his sword to the merchant Jora.");
+				B_LogEntry(TOPIC_AlrikSchwert,"Alrik will only fight me if I bring it back to him.");
 			};
 			Alrik_VomSchwertErzaehlt = TRUE;
 			Alrik_Sword_Once = TRUE;

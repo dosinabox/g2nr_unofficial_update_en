@@ -243,7 +243,7 @@ func void Use_Sting()
 
 instance ItAt_LurkerSkin(C_Item)
 {
-	name = "Reptile Skin";
+	name = "Lurker Skin";
 	mainflag = ITEM_KAT_NONE;
 	flags = ITEM_MULTI;
 	value = Value_ReptileSkin;
@@ -584,7 +584,7 @@ instance ItAt_DemonHeart(C_Item)
 
 instance ItAt_UndeadDragonSoulStone(C_Item)
 {
-	name = "Heart of an Ice Dragon";
+	name = "Undead Dragon's Soul Stone";
 	mainflag = ITEM_KAT_NONE;
 	flags = ITEM_MULTI | ITEM_MISSION;
 	value = Value_UndeadDragonSoulStone;

@@ -231,7 +231,7 @@ func void DIA_Xardas_TODO_Info()
 	};
 	Log_CreateTopic(TOPIC_INNOSEYE,LOG_MISSION);
 	Log_SetTopicStatus(TOPIC_INNOSEYE,LOG_RUNNING);
-	B_LogEntry(TOPIC_INNOSEYE,"Xardas thinks I'm not ready to face the dragons yet.");
+	B_LogEntry(TOPIC_INNOSEYE,"There's a group of paladins camping out in the city of Khorinis. They have a powerful artifact with them: The Eye of Innos. Its power should help us fend off the dragon threat. I'm going to have to persuade the paladins to rally to our cause.");
 };
 
 
@@ -857,7 +857,7 @@ func void DIA_Xardas_DMTSINDDA_Info()
 	AI_Output(self,other,"DIA_Xardas_DMTSINDDA_14_02");	//The enemy has learned who you really are and that you are planning to get hold of the Eye of Innos.
 	AI_Output(self,other,"DIA_Xardas_DMTSINDDA_14_03");	//He has recognized the threat. It has forced him to leave his cover and openly attack.
 	AI_Output(self,other,"DIA_Xardas_DMTSINDDA_14_04");	//The game of hide-and-seek is over. Yesterday nobody knew what the enemy's attack would look like. Now it has become only too obvious.
-	B_LogEntry(TOPIC_INNOSEYE,"Xardas thinks I'm not ready to face the dragons yet.");
+	B_LogEntry(TOPIC_INNOSEYE,"The enemy's found it I'm looking for the Eye of Innos. It's time I found it, before it's too late.");
 	Info_ClearChoices(DIA_Xardas_DMTSINDDA);
 	if((Lester_SentToXardas == TRUE) && !Npc_KnowsInfo(other,DIA_Xardas_ABOUTLESTER))
 	{
@@ -906,7 +906,7 @@ func void DIA_Xardas_DMTSINDDA_DMT_WhatToDo()
 	AI_Output(self,other,"DIA_Xardas_DMTSINDDA_DMT_WhatToDo_14_02");	//Then go to the monastery and talk to Pyrokar. He must give you the Eye.
 	AI_Output(self,other,"DIA_Xardas_DMTSINDDA_DMT_WhatToDo_14_03");	//Nothing is more important than getting this artifact away to safety.
 	AI_Output(self,other,"DIA_Xardas_DMTSINDDA_DMT_WhatToDo_14_04");	//Go now before it is too late. The enemy will also try to lay his hands on it.
-	B_LogEntry(TOPIC_INNOSEYE,"Xardas thinks I'm not ready to face the dragons yet.");
+	B_LogEntry(TOPIC_INNOSEYE,"The Eye is in the monastery of the Fire Magicians. Hopefully, Lord Hagen will grant me access to it when I give him Lord Garond's message. The head Fire Magician Pyrokar won't let me near the amulet without Hagen's approval.");
 };
 
 
@@ -952,7 +952,7 @@ func void DIA_Xardas_INNOSEYEBROKEN_wasnun()
 	AI_Output(other,self,"DIA_Xardas_INNOSEYEBROKEN_wasnun_15_00");	//What now?
 	AI_Output(self,other,"DIA_Xardas_INNOSEYEBROKEN_wasnun_14_01");	//This is a painful blow. We have to reorient ourselves. I shall retreat and ponder the matter.
 	AI_Output(self,other,"DIA_Xardas_INNOSEYEBROKEN_wasnun_14_02");	//In the meantime, you should go to town and talk to Vatras the Water Mage. I could imagine that maybe he knows what is to be done.
-	B_LogEntry(TOPIC_INNOSEYE,"Xardas thinks I'm not ready to face the dragons yet.");
+	B_LogEntry(TOPIC_INNOSEYE,"Xardas wasn't exactly pleased over the destruction of the Eye of Innos. The Water Mage Vatras in the city of Khorinis seems to be our only hope now.");
 	MIS_Xardas_GoToVatrasInnoseye = LOG_RUNNING;
 };
 
@@ -980,7 +980,7 @@ func void B_XardasGivesProofForPyrokar()
 	B_GiveInvItems(self,other,ItKe_CHEST_SEKOB_XARDASBOOK_MIS,1);
 	AI_Output(self,other,"DIA_Xardas_PYROWILLNICHT_14_12");	//There's a very old book among those things. When Pyrokar sees that book, he'll know it came from me.
 	AI_Output(self,other,"DIA_Xardas_PYROWILLNICHT_14_13");	//It is of no further use to me. So I guess it can at least fulfill this purpose.
-	B_LogEntry(TOPIC_INNOSEYE,"Xardas thinks I'm not ready to face the dragons yet.");
+	B_LogEntry(TOPIC_INNOSEYE,"Xardas gave me a key to a chest on Sekob's farm. I'm to take the book that's inside it to Pyrokar.");
 };
 
 func void B_XardasGoesToRitual()
@@ -989,7 +989,7 @@ func void B_XardasGoesToRitual()
 	{
 		B_XardasGivesProofForPyrokar();
 	};
-	B_LogEntry(TOPIC_INNOSEYE,"Xardas thinks I'm not ready to face the dragons yet.");
+	B_LogEntry(TOPIC_INNOSEYE,"Xardas has agreed to appear for the ritual at the Circle of the Sun.");
 	Xardas_GoesToRitualInnosEye = TRUE;
 	if(C_BodyStateContains(self,BS_SIT))
 	{

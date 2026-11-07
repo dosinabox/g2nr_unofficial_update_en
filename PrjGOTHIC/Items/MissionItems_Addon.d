@@ -1228,8 +1228,8 @@ instance ItKe_Addon_Heiler(C_Item)
 	visual = "ItKe_Key_05.3ds";
 	material = MAT_METAL;
 	description = "A stone sentinel's key";
-	text[0] = "Fits a chest";
-	text[1] = "In a strange old building in the swamp.";
+	text[0] = "Fits a chest in a strange";
+	text[1] = "old building in the swamp.";
 	inv_rotz = -45;
 	inv_rotx = -25;
 	inv_roty = 0;

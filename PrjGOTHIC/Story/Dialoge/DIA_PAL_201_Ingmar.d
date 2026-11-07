@@ -226,7 +226,7 @@ func void DIA_Ingmar_ORKELITE_Info()
 		Log_CreateTopic(TOPIC_OrcElite,LOG_MISSION);
 		Log_SetTopicStatus(TOPIC_OrcElite,LOG_RUNNING);
 	};
-	B_LogEntry(TOPIC_OrcElite,"According to Ingmar, I should find the orcish colonel in a cave somewhere near Lobart's farm. Ingmar wants me to find him and eliminate him.");
+	B_LogEntry(TOPIC_OrcElite,"Ingmar was deeply interested in the story of the orcish elite warriors.");
 	MIS_KillOrkOberst = LOG_RUNNING;
 	Info_ClearChoices(DIA_Ingmar_ORKELITE);
 	Info_AddChoice(DIA_Ingmar_ORKELITE,"You had better come up with a way to get rid of them.",DIA_Ingmar_ORKELITE_loswerden);
@@ -248,7 +248,7 @@ func void DIA_Ingmar_ORKELITE_wieso()
 	AI_Output(self,other,"DIA_Ingmar_ORKELITE_wieso_06_02");	//Usually, there is one warlord leading each horde of orc fighters. You rarely see two or more of them together.
 	AI_Output(self,other,"DIA_Ingmar_ORKELITE_wieso_06_03");	//They do this for a reason. Their leaders form the core of their attack strategy and are usually surrounded by the orc warriors.
 	AI_Output(self,other,"DIA_Ingmar_ORKELITE_wieso_06_04");	//Thus, it is really hard to get close to any of them without having to fight your way through a horde of at least 30 warriors.
-	B_LogEntry(TOPIC_OrcElite,"According to Ingmar, I should find the orcish colonel in a cave somewhere near Lobart's farm. Ingmar wants me to find him and eliminate him.");
+	B_LogEntry(TOPIC_OrcElite,"Ingmar said something about a leader of the orcish warlords.");
 };
 
 func void DIA_Ingmar_ORKELITE_wasTun()

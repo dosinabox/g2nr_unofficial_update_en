@@ -73,7 +73,7 @@ func void DIA_Addon_Merdarion_Aufgabe_Info()
 		AI_Output(self,other,"DIA_Addon_Merdarion_Aufgabe_06_02");	//Besides that, I help Nefarius look for the missing ornament.
 		if(!Npc_KnowsInfo(other,DIA_Addon_Nefarius_SCbringOrnaments))
 		{
-			B_LogEntry(TOPIC_Addon_KDW,"The Water Mages have found a portal that is supposed to lead to an unexplored part of Khorinis.");
+			B_LogEntry(TOPIC_Addon_KDW,"Nefarius is looking for a missing ornament.");
 		};
 	};
 	AI_Output(self,other,"DIA_Addon_Merdarion_Aufgabe_06_03");	//It is certain that this portal leads to another part of the island that we do not yet know.
@@ -266,7 +266,7 @@ func void DIA_Addon_Merdarion_Teleportstein_key()
 	SC_GotPortalTempelWalkthroughKey = TRUE;
 	Log_CreateTopic(TOPIC_Addon_TeleportsNW,LOG_MISSION);
 	Log_SetTopicStatus(TOPIC_Addon_TeleportsNW,LOG_RUNNING);
-	B_LogEntry(TOPIC_Addon_TeleportsNW,"There should be another teleporter stone near the Dead Harpy tavern.");
+	B_LogEntry(TOPIC_Addon_TeleportsNW,"Merdarion gave me the key to a locked door in the vaults of the portal. Behind it is a teleporter stone that should take me back to the seaport.");
 	Info_ClearChoices(DIA_Addon_Merdarion_Teleportstein);
 };
 

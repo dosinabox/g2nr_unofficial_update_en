@@ -160,7 +160,6 @@ func void DIA_Oric_IAmBack_Info()
 	}
 	else if(other.guild == GIL_KDF)
 	{
-//		AI_Output(self,other,"DIA_Oric_IAmBack_11_03");	//I can see that you have been made a magician. My respects.
 		AI_Output(self,other,"DIA_Oric_IAmBack_11_03");	//I can see that you have been made a magician. My respects.
 	};
 	AI_Output(self,other,"DIA_Oric_IAmBack_11_04");	//Maybe your appearance is a good omen.

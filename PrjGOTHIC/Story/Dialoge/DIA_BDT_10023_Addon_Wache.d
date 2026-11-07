@@ -56,7 +56,7 @@ func void DIA_Addon_10023_Wache_Hi_Info()
 			Pardos.attribute[ATR_HITPOINTS] = 70;
 		};
 	};
-	B_LogEntry(TOPIC_Addon_Sklaven,"Bloodwyn and Thorus have the sole right to set the slaves free.");
+	B_LogEntry(TOPIC_Addon_Sklaven,"Raven has no more use for the slaves. They now belong to Bloodwyn.");
 };
 
 

@@ -100,9 +100,9 @@ func void DIA_GornDJG_WHATSUP_Info()
 {
 	AI_Output(other,self,"DIA_GornDJG_WHATSUP_15_00");	//Have you caught anything yet?
 	AI_Output(self,other,"DIA_GornDJG_WHATSUP_12_01");	//I'm still waiting. I think there may be something to be had up there in the old rock ruins. There are lights up there at night, and I can hear screams.
-	B_LogEntry(TOPIC_Dragonhunter,"Gorn went back to his lookout post. He wants to keep watching the orcs.");
+	B_LogEntry(TOPIC_Dragonhunter,"Gorn is at the foot of the high plain to the old rock fortress. That way he can watch the high plain and the orc barrier.");
 	Info_ClearChoices(DIA_GornDJG_WHATSUP);
-	Info_AddChoice(DIA_GornDJG_WHATSUP,"Maybe Lester?",DIA_GornDJG_WHATSUP_Lester);
+	Info_AddChoice(DIA_GornDJG_WHATSUP,"Maybe it's Lester who has returned to his old ruin on the rock?",DIA_GornDJG_WHATSUP_Lester);
 	Info_AddChoice(DIA_GornDJG_WHATSUP,"A dragon?",DIA_GornDJG_WHATSUP_A_Dragon);
 };
 
@@ -123,7 +123,7 @@ func void DIA_GornDJG_WHATSUP_A_Dragon()
 	AI_Output(self,other,"DIA_GornDJG_WHATSUP_A_Dragon_12_01");	//Very likely. The high plain up there is guarded like the King's damn treasury. Alas, it's the only way to the fortress.
 	AI_Output(self,other,"DIA_GornDJG_WHATSUP_A_Dragon_12_02");	//As if the dragons weren't bad enough already. They seem to have a few more monsters in tow.
 	GornDJG_WhatMonsters = TRUE;
-	B_LogEntry(TOPIC_Dragonhunter,"Gorn went back to his lookout post. He wants to keep watching the orcs.");
+	B_LogEntry(TOPIC_Dragonhunter,"According to Gorn, there's a dragon in the old rock fortress.");
 	Info_ClearChoices(DIA_GornDJG_WHATSUP);
 };
 
@@ -212,7 +212,7 @@ func void DIA_GornDJG_HELPKILLDRACONIANS_Info()
 	AI_Output(self,other,"DIA_GornDJG_HELPKILLDRACONIANS_12_04");	//Whatever! Why else am I here? Let's charge the plain and fight our way clear to the fortress.
 	AI_Output(self,other,"DIA_GornDJG_HELPKILLDRACONIANS_12_05");	//A little exercise can't hurt. Besides, I want to get a closer look at those beasts up there.
 	AI_Output(self,other,"DIA_GornDJG_HELPKILLDRACONIANS_12_06");	//Let me know when you're ready!
-	B_LogEntry(TOPIC_Dragonhunter,"Gorn went back to his lookout post. He wants to keep watching the orcs.");
+	B_LogEntry(TOPIC_Dragonhunter,"Gorn wants to help me to get to the rock fortress over the high plain.");
 };
 
 

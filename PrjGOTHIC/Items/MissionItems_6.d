@@ -206,7 +206,7 @@ instance ItKe_ChestMasterDementor_MIS(C_Item)
 
 instance ItWr_Rezept_MegaDrink_MIS(C_Item)
 {
-	name = "Recipe 'Embarla Figastro'";
+	name = "Recipe for 'Embarla Figastro'";
 	mainflag = ITEM_KAT_DOCS;
 	flags = ITEM_MISSION;
 	value = 0;

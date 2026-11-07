@@ -36,7 +36,7 @@ func void DIA_Parcival_Schurfer_Info()
 	AI_Output(self,other,"DIA_Parcival_Schurfer_13_03");	//Marcos' group set out in the direction of an old mine - led by an old digger named Grimes.
 	AI_Output(self,other,"DIA_Parcival_Schurfer_13_04");	//The other two groups set out together.
 	AI_Output(self,other,"DIA_Parcival_Schurfer_13_05");	//Jergan, one of our scouts, has reported that they set up camp near a large tower.
-	B_LogEntry(TOPIC_ScoutMine,"It would seem wiser not to take a direct route to the scrapers. I should avoid woods and orcs in particular.");
+	B_LogEntry(TOPIC_ScoutMine,"The scraper troops are each led by a paladin. Marcos, Fajeth and Silvestro.");
 	Log_AddEntry(TOPIC_ScoutMine,"Marcos' group went towards what used to be the old mine. Their scout is the digger Grimes.");
 	Log_AddEntry(TOPIC_ScoutMine,"The other two groups set out together. They've set up camp near a large tower.");
 };
@@ -66,7 +66,7 @@ func void DIA_Parcival_Diego_Info()
 	AI_Output(self,other,"DIA_Parcival_Diego_13_01");	//This convict - Diego? He's with paladin Silvestro's group.
 	if((MIS_ScoutMine == LOG_RUNNING) && !Npc_KnowsInfo(other,DIA_Jergan_Diego) && (Silvestro_Ore == FALSE))
 	{
-		B_LogEntry(TOPIC_ScoutMine,"It would seem wiser not to take a direct route to the scrapers. I should avoid woods and orcs in particular.");
+		B_LogEntry(TOPIC_ScoutMine,"Diego's with the scrapers who are being led by the paladin Silvestro.");
 	};
 };
 

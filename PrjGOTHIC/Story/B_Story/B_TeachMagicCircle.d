@@ -33,31 +33,31 @@ func int B_TeachMagicCircle(var C_Npc slf,var C_Npc oth,var int circle)
 	if(circle == 1)
 	{
 		PrintScreen(PRINT_LearnCircle_1,-1,-1,FONT_Screen,2);
-		B_LogEntry(TOPIC_TalentMagicCircle,"The spells of the 6th Circle are: Rain of Fire, Breath of Death, Wave of Death, Army of Darkness and Shrink Monster.");
+		B_LogEntry(TOPIC_TalentMagicCircle,"The spells of the 1st Circle are: Light, Fire Arrow, Small Lightning, Heal Light Wounds and Summon Goblin Skeleton.");
 		return TRUE;
 	};
 	if(circle == 2)
 	{
 		PrintScreen(PRINT_LearnCircle_2,-1,-1,FONT_Screen,2);
-		B_LogEntry(TOPIC_TalentMagicCircle,"The spells of the 6th Circle are: Rain of Fire, Breath of Death, Wave of Death, Army of Darkness and Shrink Monster.");
+		B_LogEntry(TOPIC_TalentMagicCircle,"The spells of the 2nd Circle are: Fireball, Ice Arrow, Summon Wolf, Wind Fist and Sleep.");
 		return TRUE;
 	};
 	if(circle == 3)
 	{
 		PrintScreen(PRINT_LearnCircle_3,-1,-1,FONT_Screen,2);
-		B_LogEntry(TOPIC_TalentMagicCircle,"The spells of the 6th Circle are: Rain of Fire, Breath of Death, Wave of Death, Army of Darkness and Shrink Monster.");
+		B_LogEntry(TOPIC_TalentMagicCircle,"The spells of the 3rd Circle are: Heal Medium Wounds, Ball Lightning, Small Fire Storm, Create Skeleton, Fear and Ice Block.");
 		return TRUE;
 	};
 	if(circle == 4)
 	{
 		PrintScreen(PRINT_LearnCircle_4,-1,-1,FONT_Screen,2);
-		B_LogEntry(TOPIC_TalentMagicCircle,"The spells of the 6th Circle are: Rain of Fire, Breath of Death, Wave of Death, Army of Darkness and Shrink Monster.");
+		B_LogEntry(TOPIC_TalentMagicCircle,"The spells of the 4th Circle are: Lightning, Create Stone Golem, Destroy Undead and Large Fireball.");
 		return TRUE;
 	};
 	if(circle == 5)
 	{
 		PrintScreen(PRINT_LearnCircle_5,-1,-1,FONT_Screen,2);
-		B_LogEntry(TOPIC_TalentMagicCircle,"The spells of the 6th Circle are: Rain of Fire, Breath of Death, Wave of Death, Army of Darkness and Shrink Monster.");
+		B_LogEntry(TOPIC_TalentMagicCircle,"The spells of the 5th Circle are: Large Fire Storm, Ice Wave, Summon Demon and Heal Heavy Wounds.");
 		return TRUE;
 	};
 	if(circle == 6)
