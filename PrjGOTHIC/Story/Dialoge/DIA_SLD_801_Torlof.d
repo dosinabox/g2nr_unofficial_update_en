@@ -874,7 +874,7 @@ func void DIA_Torlof_Teach_Info()
 		if(Log_TorlofTeach == FALSE)
 		{
 			Log_CreateTopic(TOPIC_SoldierTeacher,LOG_NOTE);
-			B_LogEntry(TOPIC_SoldierTeacher,"Torlof can increase my strength and dexterity, but only when I decide to join the mercenaries.");
+			B_LogEntry(TOPIC_SoldierTeacher,"Torlof can increase my strength and dexterity.");
 			Log_TorlofTeach = TRUE;
 		};
 		Torlof_Merke_STR = ATR_Training[ATR_STRENGTH];

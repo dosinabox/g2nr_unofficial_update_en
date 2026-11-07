@@ -95,7 +95,7 @@ func void DIA_Jan_Dragons_HelpYou()
 	}
 	else
 	{
-		B_LogEntry(TOPIC_JanBecomesSmith,"Jan, the Dragon Hunter in the castle in the Valley of Mines, wants to work at the smithy. But Parcival forbids it.");
+		B_LogEntry(TOPIC_JanBecomesSmith,"Jan, the Dragon Hunter in the castle in the Valley of Mines, wants to work at the smithy. But paladins forbid it.");
 	};
 	MIS_JanBecomesSmith = LOG_RUNNING;
 	Info_ClearChoices(DIA_Jan_Dragons);

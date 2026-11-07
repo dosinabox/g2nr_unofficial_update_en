@@ -140,7 +140,7 @@ func void B_Skip_GiveRumForBaltram()
 	B_GiveInvItems(self,other,ItFo_Addon_Rum,2);
 	if(MIS_Addon_Baltram_Paket4Skip == LOG_RUNNING)
 	{
-		B_LogEntry(TOPIC_Addon_BaltramSkipTrade,"The pirate Skip told me that the city trader Baltram has done business with the pirates.");
+		B_LogEntry(TOPIC_Addon_BaltramSkipTrade,"Skip gave me some rum that I'm supposed to take to Baltram.");
 	};
 	Skip_Rum4Baltram = TRUE;
 	B_GivePlayerXP(XP_Addon_Skip_BaltramPaket);

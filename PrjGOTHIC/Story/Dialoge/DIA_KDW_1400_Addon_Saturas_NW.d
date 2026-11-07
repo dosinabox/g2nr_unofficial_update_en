@@ -181,7 +181,7 @@ func void DIA_Addon_Saturas_keineAhnung_Info()
 	AI_Output(self,other,"DIA_Addon_Saturas_keineAhnung_14_02");	//(to himself) I shall deal with you later.
 	Log_CreateTopic(TOPIC_Addon_KDW,LOG_MISSION);
 	Log_SetTopicStatus(TOPIC_Addon_KDW,LOG_RUNNING);
-	B_LogEntry(TOPIC_Addon_KDW,"Mages of Water think there's an ancient city behind the portal.");
+	B_LogEntry(TOPIC_Addon_KDW,"I have found the Water Mages at their excavation site. First I have to find out what the boys are actually doing here. Saturas was not prepared to tell me. He is still really uptight about the old stories from the penal colony.");
 	AI_StopProcessInfos(self);
 };
 
@@ -347,7 +347,7 @@ func void DIA_Addon_Saturas_geheimbund_Info()
 	};
 	Log_CreateTopic(TOPIC_Addon_RingOfWater,LOG_MISSION);
 	Log_SetTopicStatus(TOPIC_Addon_RingOfWater,LOG_RUNNING);
-	B_LogEntry(TOPIC_Addon_RingOfWater,"Saturas has accepted my joining the 'Ring of Water'.");
+	B_LogEntry(TOPIC_Addon_RingOfWater,"Saturas is not prepared to let me into the 'Ring of Water'.");
 };
 
 

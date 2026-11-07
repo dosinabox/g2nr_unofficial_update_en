@@ -421,7 +421,7 @@ func void DIA_Addon_Greg_Auftraege2_Info()
 		AI_Output(self,other,"DIA_Addon_Greg_Auftraege2_01_02");	//Looks like Morgan hasn't done a thing.
 		Log_CreateTopic(TOPIC_Addon_MorganBeach,LOG_MISSION);
 		Log_SetTopicStatus(TOPIC_Addon_MorganBeach,LOG_RUNNING);
-		B_LogEntry(TOPIC_Addon_MorganBeach,"I have reported to Greg that the beach in the north is clean.");
+		B_LogEntry(TOPIC_Addon_MorganBeach,"Greg wants me to take care of the beach. It is full of beasts and needs to be cleaned up.");
 		MIS_Addon_MorganLurker = LOG_RUNNING;
 	};
 	if(!C_TowerBanditsDead())
@@ -430,7 +430,7 @@ func void DIA_Addon_Greg_Auftraege2_Info()
 		AI_Output(self,other,"DIA_Addon_Greg_Auftraege2_01_04");	//Francis should have dealt with them.
 		Log_CreateTopic(TOPIC_Addon_BanditsTower,LOG_MISSION);
 		Log_SetTopicStatus(TOPIC_Addon_BanditsTower,LOG_RUNNING);
-		B_LogEntry(TOPIC_Addon_BanditsTower,"The bandits in the tower are dead.");
+		B_LogEntry(TOPIC_Addon_BanditsTower,"Greg wants me to drive the bandits out of the tower south of the camp.");
 		MIS_Henry_FreeBDTTower = LOG_RUNNING;
 	};
 	AI_Output(self,other,"DIA_Addon_Greg_Auftraege2_01_05");	//You can handle that as well if you like.

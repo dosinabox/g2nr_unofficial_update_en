@@ -597,7 +597,7 @@ func void DIA_Bengar_BALTHASARDARFAUFWEIDE_Info()
 	AI_Output(other,self,"DIA_Bengar_BALTHASARDARFAUFWEIDE_15_02");	//(threatening) Because I said so.
 	AI_Output(self,other,"DIA_Bengar_BALTHASARDARFAUFWEIDE_10_03");	//Mmh. All right, whatever you say.
 	AI_Output(self,other,"DIA_Bengar_BALTHASARDARFAUFWEIDE_10_04");	//Let him find a place for his beasts somewhere behind the field.
-	B_LogEntry(TOPIC_BalthasarsSchafe,"If I want to persuade Bengar to let Balthasar back on his pastures, I'm going to have to do him a favor. I'm sure an opportunity will present itself.");
+	B_LogEntry(TOPIC_BalthasarsSchafe,"I convinced Bengar to allow Balthasar to graze his sheep on his pastures once again.");
 	B_GivePlayerXP(XP_Ambient);
 };
 

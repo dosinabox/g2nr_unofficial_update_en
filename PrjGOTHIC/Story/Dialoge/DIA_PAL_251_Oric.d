@@ -477,20 +477,20 @@ func void DIA_Oric_DragonPlettBericht_Info()
 		if(!Npc_IsDead(SwampDragon) && (Oric_SwampdragonInfo_OneTime == FALSE))
 		{
 			AI_Output(self,other,"DIA_Oric_DragonPlettBericht_11_03");	//A rather large swamp has developed in the last couple of days to the west of the old castle. That's rather suspicious, wouldn't you say?
-			B_LogEntry(TOPIC_DRACHENJAGD,"According to Oric, the ice region in the west could be the home of a dragon.");
+			B_LogEntry(TOPIC_DRACHENJAGD,"Oric gave me a clue: A pretty large swamp has formed west of the castle in the past few days. He thinks it's very suspicious.");
 			Oric_SwampdragonInfo_OneTime = TRUE;
 		}
 		else if(!Npc_IsDead(RockDragon) && (Oric_RockdragonInfo_OneTime == FALSE))
 		{
 			AI_Output(self,other,"DIA_Oric_DragonPlettBericht_11_04");	//There is a rock fortress to the south, far behind the volcano.
 			AI_Output(self,other,"DIA_Oric_DragonPlettBericht_11_05");	//Our spies have reported that the fortress is heavily guarded. Maybe one of them is hiding out there.
-			B_LogEntry(TOPIC_DRACHENJAGD,"According to Oric, the ice region in the west could be the home of a dragon.");
+			B_LogEntry(TOPIC_DRACHENJAGD,"The paladins' scouts told Oric that the rock fortress beyond the volcano in the south is heavily guarded. Oric suspects there's a dragon there.");
 			Oric_RockdragonInfo_OneTime = TRUE;
 		}
 		else if(!Npc_IsDead(FireDragon) && (Oric_FiredragonInfo_OneTime == FALSE))
 		{
 			AI_Output(self,other,"DIA_Oric_DragonPlettBericht_11_06");	//Following the last attack by the dragons, one of them is said to have disappeared near the volcano in the south. You should look for it there.
-			B_LogEntry(TOPIC_DRACHENJAGD,"According to Oric, the ice region in the west could be the home of a dragon.");
+			B_LogEntry(TOPIC_DRACHENJAGD,"Apparently, the last dragon that attacked the castle in the Valley of Mines was seen near the volcano afterwards.");
 			Oric_FiredragonInfo_OneTime = TRUE;
 		}
 		else if(!Npc_IsDead(IceDragon) && (Oric_IcedragonInfo_OneTime == FALSE))

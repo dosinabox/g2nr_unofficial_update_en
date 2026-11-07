@@ -46,7 +46,7 @@ func void DIA_Addon_10019_Wache_Hi_Info()
 	}
 	else
 	{
-		Info_AddChoice(DIA_Addon_BDT_10019_Wache_Hi,"Actually, I want to see Raven.",DIA_Addon_BDT_10019_Wache_Hi_Raven);
+		Info_AddChoice(DIA_Addon_BDT_10019_Wache_Hi,"Maybe.",DIA_Addon_BDT_10019_Wache_Hi_Raven);
 	};
 	Info_AddChoice(DIA_Addon_BDT_10019_Wache_Hi,"Yes.",DIA_Addon_BDT_10019_Wache_Hi_Ja);
 };

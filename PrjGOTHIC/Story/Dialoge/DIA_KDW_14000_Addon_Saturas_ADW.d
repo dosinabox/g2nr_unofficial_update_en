@@ -143,7 +143,7 @@ func void DIA_Addon_Saturas_ADWStart_back()
 		{
 			Log_CreateTopic(TOPIC_Addon_BDTRuestung,LOG_MISSION);
 			Log_SetTopicStatus(TOPIC_Addon_BDTRuestung,LOG_RUNNING);
-			B_LogEntry(TOPIC_Addon_BDTRuestung,"Saturas says that the pirates could help me in my hunt for the armor.");
+			B_LogEntry(TOPIC_Addon_BDTRuestung,"The bandits shoot at anything that doesn't look like they do. I need some bandit armor if I want to get close to them.");
 		};
 	};
 	AI_StopProcessInfos(self);

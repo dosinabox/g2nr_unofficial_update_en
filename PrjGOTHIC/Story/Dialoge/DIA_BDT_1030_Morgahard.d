@@ -35,7 +35,7 @@ func void DIA_Morgahard_HALLO_Info()
 	AI_Output(self,other,"DIA_Morgahard_HALLO_07_05");	//After we attacked the governor, he didn't want to share the booty with us and had us arrested.
 	AI_Output(self,other,"DIA_Morgahard_HALLO_07_06");	//We didn't want to wind up on the gallows, so we fled.
 	AI_Output(self,other,"DIA_Morgahard_HALLO_07_07");	//We thought they'd never catch us that way. That seems to have been a mistake.
-	B_LogEntry(TOPIC_RichterLakai,"Morgahard gave me the judge's assignment. This piece of paper definitely proves that the judge had Governor Larius robbed. I think this is just the kind of thing Lee wanted me to find.");
+	B_LogEntry(TOPIC_RichterLakai,"I've found Morgahard, the leader of the fugitives.");
 	SCFoundMorgahard = TRUE;
 	B_GivePlayerXP(XP_FoundMorgahard);
 	Info_ClearChoices(DIA_Morgahard_HALLO);

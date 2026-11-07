@@ -172,7 +172,7 @@ func void DIA_Addon_Myxir_GeistTafel_wie()
 	B_GiveInvItems(self,other,ItWr_Addon_SUMMONANCIENTGHOST,1);
 	AI_Output(self,other,"DIA_Addon_Myxir_GeistTafel_wie_12_03");	//That's all. Now you just have to find the grave.
 	AI_Output(self,other,"DIA_Addon_Myxir_GeistTafel_wie_12_04");	//Good luck, my son!
-	B_LogEntry(TOPIC_Addon_Quarhodron,"I should report to Saturas that I have woken Quarhodron.");
+	B_LogEntry(TOPIC_Addon_Quarhodron,"Myxir wants me to waken the ghost of the old warrior prince Quarhodron and ask him for advice. He gave me a document with a formula that I am supposed to read aloud at Quarhodron's grave in the west.");
 	Info_ClearChoices(DIA_Addon_Myxir_GeistTafel);
 };
 

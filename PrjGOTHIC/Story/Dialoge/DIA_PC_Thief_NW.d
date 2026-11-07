@@ -192,7 +192,7 @@ func void DIA_DiegoNW_NeedHelp_Problem_WillHelpYou_WhereGold()
 	AI_Output(other,self,"DIA_DiegoNW_NeedHelp_Problem_WillHelpYou_WhereGold_15_03");	//How can I recognize it?
 	AI_Output(self,other,"DIA_DiegoNW_NeedHelp_Problem_WillHelpYou_WhereGold_11_04");	//It's full of gold. A whole lot of gold!
 	Info_AddChoice(DIA_DiegoNW_NeedHelp,"I will try to find your gold.",DIA_DiegoNW_NeedHelp_Problem_WillHelpYou_WhereGold_End_TryIt);
-	B_LogEntry(TOPIC_HelpDiegoNW,"Diego's gold is in the Valley of Mines. He needs it to get to the upper quarter and has sent me to get it.");
+	B_LogEntry(TOPIC_HelpDiegoNW,"Diego's gold is somewhere at the old trading square, where goods used to be sent into the colony by cable railway, above the abandoned mine.");
 };
 
 func void DIA_DiegoNW_NeedHelp_Problem_WillHelpYou_WhereGold_End_TryIt()

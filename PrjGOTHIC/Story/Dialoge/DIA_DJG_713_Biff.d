@@ -181,7 +181,7 @@ func void DIA_Biff_WASHIERIMTAL_Info()
 	}
 	else
 	{
-		B_LogEntry(TOPIC_Dragonhunter,"The prospect of rich pickings has persuaded Biff to accompany me. As long as he gets enough gold, I can count on him.");
+		B_LogEntry(TOPIC_Dragonhunter,"The Dragon Hunter Biff is a typical mercenary. If I pay him, he'll fight for me.");
 	};
 	Info_AddChoice(DIA_Biff_WASHIERIMTAL,"Well, then, I wish you luck.",DIA_Biff_WASHIERIMTAL_vielglueck);
 	Info_AddChoice(DIA_Biff_WASHIERIMTAL,"Either that, or you'll be dead!",DIA_Biff_WASHIERIMTAL_ihrtot);

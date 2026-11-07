@@ -65,7 +65,7 @@ func void DIA_CipherDJG_HELLOAGAIN_Info()
 	AI_Output(self,other,"DIA_CipherDJG_HELLOAGAIN_07_07");	//What about you? You didn't just come here for the pleasure of it, did you? Let's go in there together.
 	if(!Npc_IsDead(SwampDragon))
 	{
-		B_LogEntry(TOPIC_Dragonhunter,"When the swamp dragon was dead, Cipher said he'd now make big bucks as the great 'hero'. Yeah right. We'll see.");
+		B_LogEntry(TOPIC_Dragonhunter,"Cipher told me there's a dragon in the swamp of the Valley of Mines.");
 		Info_ClearChoices(DIA_CipherDJG_HELLOAGAIN);
 		Info_AddChoice(DIA_CipherDJG_HELLOAGAIN,"I prefer to stay alone.",DIA_CipherDJG_HELLOAGAIN_GoAlone);
 		Info_AddChoice(DIA_CipherDJG_HELLOAGAIN,"Why not - I could use some help.",DIA_CipherDJG_HELLOAGAIN_GoTogether);

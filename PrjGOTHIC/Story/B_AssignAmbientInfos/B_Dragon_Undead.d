@@ -80,7 +80,7 @@ func void DIA_Dragon_Undead_Hello_Info()
 		};
 	};
 	B_LogEntry(TOPIC_HallenVonIrdorath,"The enemy is an undead dragon. I have to kill him before I can leave this damned island.");
-	Info_AddChoice(DIA_Dragon_Undead_Hello,"Enough said.",DIA_Dragon_Undead_Hello_attack);
+	Info_AddChoice(DIA_Dragon_Undead_Hello,"Enough said. I shall chase you back under the rock from whence you crept, you monster.",DIA_Dragon_Undead_Hello_attack);
 	Info_AddChoice(DIA_Dragon_Undead_Hello,"On whose behalf are you leading your minions to war against humankind?",DIA_Dragon_Undead_Hello_Auftraggeber);
 	Info_AddChoice(DIA_Dragon_Undead_Hello,"Why are you here?",DIA_Dragon_Undead_Hello_warum);
 	Info_AddChoice(DIA_Dragon_Undead_Hello,"Who are you?",DIA_Dragon_Undead_Hello_wer);

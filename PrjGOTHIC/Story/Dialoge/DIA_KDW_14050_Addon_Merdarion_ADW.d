@@ -147,7 +147,7 @@ func void DIA_Addon_Merdarion_FokusGeben_Info()
 	B_GiveInvItems(self,other,ItMi_Focus,1);
 	Log_CreateTopic(TOPIC_Addon_TeleportsADW,LOG_MISSION);
 	Log_SetTopicStatus(TOPIC_Addon_TeleportsADW,LOG_RUNNING);
-	B_LogEntry(TOPIC_Addon_TeleportsADW,"Merdarion gave me another focus stone. I am supposed to try and get all the teleporter stone working. He will give me another focus stone as soon as the next teleporter stone is working.");
+	B_LogEntry(TOPIC_Addon_TeleportsADW,"The Water Mage Merdarion gave me one of the old focus stones that was used to create the Barrier in the Valley of Mines. I am to try and activate one of the teleporter stones.");
 };
 
 

@@ -494,7 +494,7 @@ func void DIA_Bosper_Job_Info()
 	else
 	{
 		AI_Output(self,other,"DIA_Bosper_Job_11_02");	//Bring me half a dozen wolf skins.
-		B_LogEntry(TOPIC_BosperWolf,"Bosper has taught me to skin animals.");
+		B_LogEntry(TOPIC_BosperWolf,"I'm to bring Bosper six wolf skins. Then I can either work for him, or he'll give his approval so I can work for one of the other masters.");
 	};
 	AI_Output(self,other,"DIA_Bosper_Job_11_03");	//Then I'll know that you have learned your trade.
 	AI_Output(self,other,"DIA_Bosper_Job_11_04");	//If it doesn't take you forever and if the skins are in acceptable condition, I will take you on if you like.

@@ -331,7 +331,7 @@ func void DIA_Addon_Martin_TellAll_Info()
 	AI_Output(self,other,"DIA_Addon_Martin_TellAll_07_02");	//And some of the weapons are even supposed to have come from the militia's supplies.
 	AI_Output(self,other,"DIA_Addon_Martin_TellAll_07_03");	//But we still don't know exactly who is behind it.
 	AI_Output(self,other,"DIA_Addon_Martin_TellAll_07_04");	//If you have enough guts to take on a group of at least five bandits, maybe you can find out...
-	B_LogEntry(TOPIC_Addon_Bandittrader,"Martin will see to it that Fernando serves his punishment. I should tell Vatras about it.");
+	B_LogEntry(TOPIC_Addon_Bandittrader,"According to Martin, the weapons dealer is an influential citizen of the upper quarter.");
 };
 
 
@@ -360,7 +360,7 @@ func void DIA_Addon_Martin_AboutBandits_Info()
 	AI_Output(self,other,"DIA_Addon_Martin_AboutBandits_07_02");	//Besides that, I know that there must have been a weapons delivery in the last few days.
 	AI_Output(self,other,"DIA_Addon_Martin_AboutBandits_07_03");	//Maybe some clues to uncover the weapons dealer can be found with the bandits.
 	MIS_Martin_FindTheBanditTrader = LOG_RUNNING;
-	B_LogEntry(TOPIC_Addon_Bandittrader,"Martin will see to it that Fernando serves his punishment. I should tell Vatras about it.");
+	B_LogEntry(TOPIC_Addon_Bandittrader,"The bandits are blockading the roads between the seaport and the farms. Maybe there I can find a clue that will expose the weapons dealer.");
 };
 
 
