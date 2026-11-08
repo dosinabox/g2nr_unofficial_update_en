@@ -494,13 +494,13 @@ func void B_Torlof_BengarMilizKlatschen()
 		DIA_Common_No();
 	};
 	MIS_Torlof_BengarMilizKlatschen = LOG_RUNNING;
+	Log_CreateTopic(TOPIC_TorlofMiliz,LOG_MISSION);
+	Log_SetTopicStatus(TOPIC_TorlofMiliz,LOG_RUNNING);
+	B_LogEntry(TOPIC_TorlofMiliz,"Torlof has tasked me to drive away the militia from farmer Bengar's farm. It's on the high plain.");
 	B_SetMortal(Bengar);
 	Wld_InsertNpc(MIL_335_Rumbold,"FARM3");
 	Wld_InsertNpc(MIL_336_Rick,"FARM3");
 	B_InitNpcGlobals();
-	Log_CreateTopic(TOPIC_TorlofMiliz,LOG_MISSION);
-	Log_SetTopicStatus(TOPIC_TorlofMiliz,LOG_RUNNING);
-	B_LogEntry(TOPIC_TorlofMiliz,"Torlof has tasked me to drive away the militia from farmer Bengar's farm. It's on the high plain.");
 };
 
 func void DIA_Torlof_Aufgaben_Pacht()

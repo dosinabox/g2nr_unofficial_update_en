@@ -134,12 +134,12 @@ func void DIA_Serpentes_TEST_Info()
 	AI_Output(self,other,"DIA_Serpentes_TEST_10_03");	//If not, you will pay for it with your life.
 	AI_Output(self,other,"DIA_Serpentes_TEST_10_04");	//And now hear your test: In the Place of Stones, seek the one who was never born - find him who once was summoned.
 	AI_Output(self,other,"DIA_Serpentes_TEST_10_05");	//Overcome the one who cannot be overcome - measure yourself against the living rock, fight with the undying stone - and destroy it.
-	Wld_InsertNpc(MagicGolem,"FP_MAGICGOLEM");
-	B_InitNpcGlobals();
 	MIS_Golem = LOG_RUNNING;
 	Log_CreateTopic(TOPIC_Golem,LOG_MISSION);
 	Log_SetTopicStatus(TOPIC_Golem,LOG_RUNNING);
 	B_LogEntry(TOPIC_Golem,"Serpentes has put me to the test. He wants me to 'find him who once was summoned', the living rock, and defeat it.");
+	Wld_InsertNpc(MagicGolem,"FP_MAGICGOLEM");
+	B_InitNpcGlobals();
 };
 
 
@@ -503,17 +503,18 @@ instance DIA_Serpentes_MinenAnteileBringen(C_Info)
 
 func int DIA_Serpentes_MinenAnteileBringen_Condition()
 {
-	if((MIS_Serpentes_MinenAnteil_KDF == LOG_RUNNING) && Npc_HasItems(other,ItWr_MinenAnteil_MIS) && (other.guild == GIL_KDF))
+	if((MIS_Serpentes_MinenAnteil_KDF == LOG_RUNNING) && (other.guild == GIL_KDF))
 	{
 		if(Npc_HasItems(other,ItWr_MinenAnteil_MIS) > 1)
 		{
 			DIA_Serpentes_MinenAnteileBringen.description = "I've been able to retrieve a few mining shares.";
-		}
-		else
+			return TRUE;
+		};
+		if(Npc_HasItems(other,ItWr_MinenAnteil_MIS) == 1)
 		{
 			DIA_Serpentes_MinenAnteileBringen.description = "I've been able to retrieve a mining share.";
+			return TRUE;
 		};
-		return TRUE;
 	};
 };
 

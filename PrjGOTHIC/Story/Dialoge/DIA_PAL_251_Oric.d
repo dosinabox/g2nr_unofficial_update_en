@@ -435,10 +435,10 @@ func void DIA_Oric_AnyNews_Info()
 };
 
 
-var int Oric_SwampdragonInfo_OneTime;
-var int Oric_RockdragonInfo_OneTime;
-var int Oric_FiredragonInfo_OneTime;
-var int Oric_IcedragonInfo_OneTime;
+var int Oric_SwampDragonInfo_OneTime;
+var int Oric_RockDragonInfo_OneTime;
+var int Oric_FireDragonInfo_OneTime;
+var int Oric_IceDragonInfo_OneTime;
 var int Oric_DragonCounter;
 var int Oric_FirstQuestion;
 
@@ -472,32 +472,32 @@ func void DIA_Oric_DragonPlettBericht_Info()
 	{
 		AI_Output(other,self,"DIA_Oric_DragonPlettBericht_15_02");	//I have this feeling that I didn't get to all the dragons yet. Maybe I overlooked something?
 	};
-	if(((Oric_DragonCounter < MIS_KilledDragons) || (Oric_FirstQuestion == FALSE)) && ((Oric_SwampdragonInfo_OneTime == FALSE) || (Oric_RockdragonInfo_OneTime == FALSE) || (Oric_FiredragonInfo_OneTime == FALSE) || (Oric_IcedragonInfo_OneTime == FALSE)))
+	if(((Oric_DragonCounter < MIS_KilledDragons) || (Oric_FirstQuestion == FALSE)) && ((Oric_SwampDragonInfo_OneTime == FALSE) || (Oric_RockDragonInfo_OneTime == FALSE) || (Oric_FireDragonInfo_OneTime == FALSE) || (Oric_IceDragonInfo_OneTime == FALSE)))
 	{
-		if(!Npc_IsDead(SwampDragon) && (Oric_SwampdragonInfo_OneTime == FALSE))
+		if(!Npc_IsDead(SwampDragon) && (Oric_SwampDragonInfo_OneTime == FALSE))
 		{
 			AI_Output(self,other,"DIA_Oric_DragonPlettBericht_11_03");	//A rather large swamp has developed in the last couple of days to the west of the old castle. That's rather suspicious, wouldn't you say?
 			B_LogEntry(TOPIC_DRACHENJAGD,"Oric gave me a clue: A pretty large swamp has formed west of the castle in the past few days. He thinks it's very suspicious.");
-			Oric_SwampdragonInfo_OneTime = TRUE;
+			Oric_SwampDragonInfo_OneTime = TRUE;
 		}
-		else if(!Npc_IsDead(RockDragon) && (Oric_RockdragonInfo_OneTime == FALSE))
+		else if(!Npc_IsDead(RockDragon) && (Oric_RockDragonInfo_OneTime == FALSE))
 		{
 			AI_Output(self,other,"DIA_Oric_DragonPlettBericht_11_04");	//There is a rock fortress to the south, far behind the volcano.
 			AI_Output(self,other,"DIA_Oric_DragonPlettBericht_11_05");	//Our spies have reported that the fortress is heavily guarded. Maybe one of them is hiding out there.
 			B_LogEntry(TOPIC_DRACHENJAGD,"The paladins' scouts told Oric that the rock fortress beyond the volcano in the south is heavily guarded. Oric suspects there's a dragon there.");
-			Oric_RockdragonInfo_OneTime = TRUE;
+			Oric_RockDragonInfo_OneTime = TRUE;
 		}
-		else if(!Npc_IsDead(FireDragon) && (Oric_FiredragonInfo_OneTime == FALSE))
+		else if(!Npc_IsDead(FireDragon) && (Oric_FireDragonInfo_OneTime == FALSE))
 		{
 			AI_Output(self,other,"DIA_Oric_DragonPlettBericht_11_06");	//Following the last attack by the dragons, one of them is said to have disappeared near the volcano in the south. You should look for it there.
 			B_LogEntry(TOPIC_DRACHENJAGD,"Apparently, the last dragon that attacked the castle in the Valley of Mines was seen near the volcano afterwards.");
-			Oric_FiredragonInfo_OneTime = TRUE;
+			Oric_FireDragonInfo_OneTime = TRUE;
 		}
-		else if(!Npc_IsDead(IceDragon) && (Oric_IcedragonInfo_OneTime == FALSE))
+		else if(!Npc_IsDead(IceDragon) && (Oric_IceDragonInfo_OneTime == FALSE))
 		{
 			AI_Output(self,other,"DIA_Oric_DragonPlettBericht_11_07");	//There is a vast region of ice to the west. It wouldn't surprise me if one of the dragons were hiding out there.
 			B_LogEntry(TOPIC_DRACHENJAGD,"According to Oric, the ice region in the west could be the home of a dragon.");
-			Oric_IcedragonInfo_OneTime = TRUE;
+			Oric_IceDragonInfo_OneTime = TRUE;
 		};
 		Oric_DragonCounter = MIS_KilledDragons;
 		Oric_FirstQuestion = TRUE;

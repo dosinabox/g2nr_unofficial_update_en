@@ -3,21 +3,10 @@ instance DIA_Bilgot_EXIT(C_Info)
 {
 	npc = VLK_4120_Bilgot;
 	nr = 999;
-	condition = DIA_Bilgot_EXIT_Condition;
-	information = DIA_Bilgot_EXIT_Info;
+	condition = DIA_Common_EXIT_Condition;
+	information = DIA_Common_EXIT_Info;
 	permanent = TRUE;
 	description = Dialog_Ende;
-};
-
-
-func int DIA_Bilgot_EXIT_Condition()
-{
-	return TRUE;
-};
-
-func void DIA_Bilgot_EXIT_Info()
-{
-	AI_StopProcessInfos(self);
 };
 
 
@@ -158,12 +147,12 @@ func void DIA_Bilgot_KNOWSLEADSNAPPER_Info()
 	AI_Output(self,other,"DIA_Bilgot_KNOWSLEADSNAPPER_05_07");	//I saw it by the steps to the old watchtower.
 	AI_Output(other,self,"DIA_Bilgot_KNOWSLEADSNAPPER_15_08");	//Fine. I think I understand. Thank you!
 	AI_Output(self,other,"DIA_Bilgot_KNOWSLEADSNAPPER_05_09");	//Remember, you gave me your word!
-	Wld_InsertNpc(NewMine_LeadSnapper,"OW_ORC_LOOKOUT_2_01");
 	NewMine_LeadSnapper_Spawned = TRUE;
 	B_LogEntries(TOPIC_FajethKillSnapper,"Bilgot told me about the leader of a snapper pack. It's supposed to be at the steps to the old watchtower.");
 	Log_CreateTopic(TOPIC_BilgotEscort,LOG_MISSION);
 	Log_SetTopicStatus(TOPIC_BilgotEscort,LOG_RUNNING);
 	B_LogNextEntry(TOPIC_BilgotEscort,"Bilgot wants me to get him out of the valley.");
+	Wld_InsertNpc(NewMine_LeadSnapper,"OW_ORC_LOOKOUT_2_01");
 };
 
 

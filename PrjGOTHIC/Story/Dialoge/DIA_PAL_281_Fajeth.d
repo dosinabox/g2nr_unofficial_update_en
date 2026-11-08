@@ -108,13 +108,13 @@ func void DIA_Fajeth_Hallo_Tun()
 		AI_Output(self,other,"DIA_Fajeth_Hallo_Tun_12_05");	//And Tengron? Sure he can fight, but he lacks the necessary guile.
 	};
 	AI_Output(self,other,"DIA_Fajeth_Hallo_Tun_12_06");	//The only one who can do it is you. I want you to hunt down those damn beasts and kill them.
-	Wld_InsertNpc(NewMine_Snapper7,"OW_PATH_333");
-	Wld_InsertNpc(NewMine_Snapper8,"OW_PATH_333");
-	Wld_InsertNpc(NewMine_Snapper3,"SPAWN_OW_BLOCKGOBBO_CAVE_DM6");
 	MIS_Fajeth_Kill_Snapper = LOG_RUNNING;
 	Log_CreateTopic(TOPIC_FajethKillSnapper,LOG_MISSION);
 	Log_SetTopicStatus(TOPIC_FajethKillSnapper,LOG_RUNNING);
 	B_LogEntry(TOPIC_FajethKillSnapper,"Fajeth has instructed me to hunt the snappers that have been roaming around the camp for days.");
+	Wld_InsertNpc(NewMine_Snapper7,"OW_PATH_333");
+	Wld_InsertNpc(NewMine_Snapper8,"OW_PATH_333");
+	Wld_InsertNpc(NewMine_Snapper3,"SPAWN_OW_BLOCKGOBBO_CAVE_DM6");
 	Info_ClearChoices(DIA_Fajeth_Hallo);
 };
 

@@ -92,9 +92,25 @@ instance ItRu_PalHeal_01(C_Item)
 	count[5] = value;
 };
 
-instance ItRu_PalLightHeal(C_Item)
+instance ItRu_PalLightHeal(C_Item) //TODO delete
 {
-	//TODO delete
+	name = NAME_Rune;
+	mainflag = ITEM_KAT_RUNE;
+	flags = 0;
+	value = Value_Ru_PalLightHeal;
+	visual = "ItRu_PalLightHeal.3ds";
+	material = MAT_STONE;
+	spell = SPL_PalLightHeal;
+	wear = WEAR_EFFECT;
+	effect = "SPELLFX_WEAKGLIMMER";
+	description = NAME_SPL_PalLightHeal;
+	text[0] = Name_PaladinSpell;
+	text[1] = NAME_Manakosten;
+	count[1] = SPL_Cost_PalLightHeal;
+	text[2] = NAME_HealingPerCast;
+	count[2] = SPL_Heal_PalLightHeal;
+	text[5] = NAME_Value;
+	count[5] = value;
 };
 
 instance ItRu_PalHeal_02(C_Item)
@@ -118,9 +134,25 @@ instance ItRu_PalHeal_02(C_Item)
 	count[5] = value;
 };
 
-instance ItRu_PalMediumHeal(C_Item)
+instance ItRu_PalMediumHeal(C_Item) //TODO delete
 {
-	//TODO delete
+	name = NAME_Rune;
+	mainflag = ITEM_KAT_RUNE;
+	flags = 0;
+	value = Value_Ru_PalMediumHeal;
+	visual = "ItRu_PalMediumHeal.3ds";
+	material = MAT_STONE;
+	spell = SPL_PalMediumHeal;
+	wear = WEAR_EFFECT;
+	effect = "SPELLFX_WEAKGLIMMER";
+	description = NAME_SPL_PalMediumHeal;
+	text[0] = Name_PaladinSpell;
+	text[1] = NAME_Manakosten;
+	count[1] = SPL_Cost_PalMediumHeal;
+	text[2] = NAME_HealingPerCast;
+	count[2] = SPL_Heal_PalMediumHeal;
+	text[5] = NAME_Value;
+	count[5] = value;
 };
 
 instance ItRu_PalHeal_03(C_Item)
@@ -144,9 +176,25 @@ instance ItRu_PalHeal_03(C_Item)
 	count[5] = value;
 };
 
-instance ItRu_PalFullHeal(C_Item)
+instance ItRu_PalFullHeal(C_Item) //TODO delete
 {
-	//TODO delete
+	name = NAME_Rune;
+	mainflag = ITEM_KAT_RUNE;
+	flags = 0;
+	value = Value_Ru_PalFullHeal;
+	visual = "ItRu_PalFullHeal.3ds";
+	material = MAT_STONE;
+	spell = SPL_PalFullHeal;
+	wear = WEAR_EFFECT;
+	effect = "SPELLFX_WEAKGLIMMER";
+	description = NAME_SPL_PalFullHeal;
+	text[0] = Name_PaladinSpell;
+	text[1] = NAME_Manakosten;
+	count[1] = SPL_Cost_PalFullHeal;
+	text[2] = NAME_HealingPerCast;
+	count[2] = SPL_Heal_PalFullHeal;
+	text[5] = NAME_Value;
+	count[5] = value;
 };
 
 instance ItRu_PalHolyBolt(C_Item)
