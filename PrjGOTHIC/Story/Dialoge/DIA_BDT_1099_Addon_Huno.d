@@ -123,7 +123,7 @@ func void DIA_Addon_Huno_Blitz_Info()
 	AI_Output(self,other,"DIA_Addon_Huno_Blitz_06_01");	//Chaos broke out the day the Barrier fell.
 	AI_Output(self,other,"DIA_Addon_Huno_Blitz_06_02");	//Some hid - others fled, and there was plundering everywhere.
 	AI_Output(other,self,"DIA_Addon_Huno_Blitz_15_03");	//What did you do?
-	AI_Output(self,other,"DIA_Addon_Huno_Blitz_06_04");	//I was about to to leave the camp when it turned bright very suddenly and a scorching pain ate through my skin.
+	AI_Output(self,other,"DIA_Addon_Huno_Blitz_06_04");	//I was about to leave the camp when it turned bright very suddenly and a scorching pain ate through my skin.
 	AI_Output(self,other,"DIA_Addon_Huno_Blitz_06_05");	//I'd been struck by damn lightning! It feels like I can still hear it...
 	AI_Output(self,other,"DIA_Addon_Huno_Blitz_06_06");	//Later someone told me that Thorus found me and took me with him.
 };

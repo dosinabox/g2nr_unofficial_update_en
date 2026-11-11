@@ -205,7 +205,7 @@ func void UseCorneliusTagebuch()
 	Doc_PrintLines(nDocID,0,"Something strange happened to me last night. I was visited in my home by one of those guys in black hoods we hear so much about lately. I wasn't really nervous, even though they're supposed to be so evil. You could almost feel the power those men have. But the voice was calm and kind of made you want to trust the guy.");
 	Doc_SetMargins(nDocID,-1,30,20,275,20,1);
 	Doc_PrintLine(nDocID,1,"");
-	Doc_PrintLines(nDocID,1,"He offered me 20,000 pieces of gold to make sure one of the mercenary's gets convicted. He said I'd know what he meant when it happened.");
+	Doc_PrintLines(nDocID,1,"He offered me 20,000 pieces of gold to make sure one of the mercenaries gets convicted. He said I'd know what he meant when it happened.");
 	Doc_PrintLines(nDocID,1,"Of course I agreed right away, those mercenaries don't deserve any better anyway. If it weren't for them everything would be just fine for me here. And the gold will let me settle down to a comfortable retirement.");
 	Doc_PrintLine(nDocID,1,"");
 	Doc_PrintLines(nDocID,1,"It's happened, they've arrested one of those mercenaries. It should be easy to keep my word.");

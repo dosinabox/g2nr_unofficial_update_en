@@ -2242,7 +2242,7 @@ instance DIA_CH_Kampf_Start(C_Info)
 	condition = DIA_CH_Kampf_Start_Condition;
 	information = DIA_CH_Kampf_Start_Info;
 	permanent = TRUE;
-	description = "Battle Skills (Melee and and Distance)";
+	description = "Battle Skills (Melee and Ranged)";
 };
 
 

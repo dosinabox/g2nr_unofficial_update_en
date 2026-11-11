@@ -218,7 +218,7 @@ func void DIA_Gestath_TEACHHUNTING_Info()
 		{
 			AI_Output(self,other,"DIA_Gestath_TEACHHUNTING_09_01");	//Why not? I've got enough at the moment.
 			Log_CreateTopic(TOPIC_OutTeacher,LOG_NOTE);
-			B_LogEntry(TOPIC_OutTeacher,"Gestath from the Valley of Mines can teach me how to take trophies grom Fire Lizards, Minecrawlers and Dragon Snappers.");
+			B_LogEntry(TOPIC_OutTeacher,"Gestath from the Valley of Mines can teach me how to take trophies from Fire Lizards, Minecrawlers and Dragon Snappers.");
 			DIA_Gestath_TEACHHUNTING_OneTime = TRUE;
 		}
 		else

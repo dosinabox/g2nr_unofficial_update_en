@@ -3,21 +3,10 @@ instance DIA_Pepe_EXIT(C_Info)
 {
 	npc = BAU_912_Pepe;
 	nr = 999;
-	condition = DIA_Pepe_EXIT_Condition;
-	information = DIA_Pepe_EXIT_Info;
+	condition = DIA_Common_EXIT_Condition;
+	information = DIA_Common_EXIT_Info;
 	permanent = TRUE;
 	description = Dialog_Ende;
-};
-
-
-func int DIA_Pepe_EXIT_Condition()
-{
-	return TRUE;
-};
-
-func void DIA_Pepe_EXIT_Info()
-{
-	AI_StopProcessInfos(self);
 };
 
 

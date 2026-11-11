@@ -115,7 +115,7 @@ instance ItSe_Addon_CavalornsBeutel(C_Item)
 	description = name;
 	text[0] = PRINT_Pocket_MIS;
 	text[1] = "with the name 'Cavalorn'.";
-	text[2] = "There is 1 lump of ore inside.";
+	text[2] = "There is one lump of ore inside.";
 	text[5] = NAME_Value;
 	count[5] = value;
 };
@@ -278,6 +278,23 @@ instance ItMi_IELaute(C_Item)
 	inv_rotz = 45;
 	inv_rotx = 270;
 	inv_roty = 295;
+};
+
+instance ItMi_Addon_Lennar_Paket(C_Item) //TODO delete
+{
+	name = "Jingling package";
+	mainflag = ITEM_KAT_NONE;
+	flags = ITEM_MISSION;
+	value = 300;
+	visual = "ItMi_Packet.3ds";
+	scemeName = "MAPSEALED";
+	on_state[0] = Use_FiskPaket;
+	material = MAT_LEATHER;
+	description = name;
+	text[0] = "There are lock picks inside.";
+	text[1] = "Many lock picks.";
+	text[5] = NAME_Value;
+	count[5] = value;
 };
 
 instance ItMi_Addon_Fisk_Paket(C_Item)

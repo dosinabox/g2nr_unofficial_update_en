@@ -458,6 +458,7 @@ var int Logan_Inside;
 //var int Edgor_Teach;
 //var int Sumpfi_Counter;
 var int FiskPaket_Open;
+var int LennarPaket_Open; //TODO delete
 var int Emilio_TellAll;
 var int Paul_TellAll;
 var int Finn_TellAll;

@@ -248,6 +248,10 @@ func int DIA_Addon_Fisk_GivePaket_Condition()
 {
 	if(MIS_Fisk_Lockpicks == LOG_RUNNING)
 	{
+		if(Npc_HasItems(other,ItMi_Addon_Lennar_Paket))
+		{
+			return TRUE;
+		};
 		if(Npc_HasItems(other,ItMi_Addon_Fisk_Paket))
 		{
 			return TRUE;
@@ -258,6 +262,8 @@ func int DIA_Addon_Fisk_GivePaket_Condition()
 func void DIA_Addon_Fisk_GivePaket_Info()
 {
 	AI_Output(other,self,"DIA_Addon_Fisk_GivePaket_15_00");	//I have your package.
+	B_GiveInvItems(other,self,ItMi_Addon_Lennar_Paket,1);
+	Npc_RemoveInvItems(self,ItMi_Addon_Lennar_Paket,1);
 	B_GiveInvItems(other,self,ItMi_Addon_Fisk_Paket,1);
 	Npc_RemoveInvItems(self,ItMi_Addon_Fisk_Paket,1);
 	CreateInvItems(self,ItKe_Lockpick,Fisk_Lockpicks_amount);
@@ -279,9 +285,16 @@ instance DIA_Addon_Fisk_PaketOpen(C_Info)
 
 func int DIA_Addon_Fisk_PaketOpen_Condition()
 {
-	if((MIS_Fisk_Lockpicks == LOG_RUNNING) && (FiskPaket_Open == TRUE))
+	if(MIS_Fisk_Lockpicks == LOG_RUNNING)
 	{
-		return TRUE;
+		if(LennarPaket_Open == TRUE)
+		{
+			return TRUE;
+		};
+		if(FiskPaket_Open == TRUE)
+		{
+			return TRUE;
+		};
 	};
 };
 

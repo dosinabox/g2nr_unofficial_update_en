@@ -58,7 +58,7 @@ func int B_TeachPlayerTalentSmith(var C_Npc slf,var C_Npc oth,var int waffe)
 	else if(waffe == WEAPON_2H_Special_03)
 	{
 		PLAYER_TALENT_SMITH[WEAPON_2H_Special_03] = TRUE;
-		B_LogEntry(TOPIC_TalentSmith,"I need 4 ore nuggets to forge an Heavy Ore Battle Blade.");
+		B_LogEntry(TOPIC_TalentSmith,"I need 4 ore nuggets to forge a Heavy Ore Battle Blade.");
 	}
 	else if(waffe == WEAPON_1H_Special_04)
 	{
