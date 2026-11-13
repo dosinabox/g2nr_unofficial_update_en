@@ -187,7 +187,7 @@ func void Use_XardasSeamapBook_MIS()
 	}
 	else if(self.guild == GIL_KDF)
 	{
-		Doc_PrintLines(nDocID,0,"... The signs are unmistakable! When the One comes, he will need all the help we can give him. Beliar is already too strong. If have succeeded in obtaining some valuable artifacts which I will keep down here just in case. I suspect the Chosen One will come from among our ranks,.");
+		Doc_PrintLines(nDocID,0,"... The signs are unmistakable! When the One comes, he will need all the help we can give him. Beliar is already too strong. I have succeeded in obtaining some valuable artifacts which I will keep down here just in case. I suspect the Chosen One will come from among our ranks,");
 		Doc_SetMargins(nDocID,-1,30,20,275,20,1);
 		Doc_SetFont(nDocID,1,FONT_Book);
 		Doc_PrintLines(nDocID,1,"so I have written instructions in the almanac for him.");

@@ -88,7 +88,7 @@ func void Bookstand_Engor_01_S1()
 		Doc_PrintLine(nDocID,0,"");
 		Doc_PrintLine(nDocID,0,"Stock");
 		Doc_PrintLine(nDocID,0,"");
-		Doc_PrintLines(nDocID,0,"We found some stuff - nothing much useable. Remainder as follows:");
+		Doc_PrintLines(nDocID,0,"We found some stuff - nothing much usable. Remainder as follows:");
 		Doc_PrintLine(nDocID,0,"");
 		Doc_PrintLines(nDocID,0,"3 crates of old rags");
 		Doc_PrintLine(nDocID,0,"");

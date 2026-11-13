@@ -53,7 +53,7 @@ func void Use_BookstandMaya()
 		Doc_PrintLines(nDocID,0,"...because only the GUARDIANS OF THE DEAD could call the ancestors.");
 		Doc_PrintLine(nDocID,0,"");
 		Doc_PrintLine(nDocID,0,"");
-		Doc_PrintLines(nDocID,0,"Their abscence hurts deeply. Without the counsel of the ancestors, we are at the mercy of our people.");
+		Doc_PrintLines(nDocID,0,"Their absence hurts deeply. Without the counsel of the ancestors, we are at the mercy of our people.");
 		Doc_PrintLine(nDocID,0,"");
 		Doc_PrintLine(nDocID,0,"");
 		Doc_PrintLines(nDocID,0,"The HEALERS were sent to seal the portal and destroy the key. Only Adanos knows what happened to them or if they even achieved their goal.");

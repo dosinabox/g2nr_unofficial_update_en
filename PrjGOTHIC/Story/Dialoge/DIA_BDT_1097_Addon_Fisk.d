@@ -228,7 +228,7 @@ func void B_Addon_Fisk_Belohnung()
 			B_GiveInvItems(self,other,ItMw_Bartaxt,1);
 		};
 	};
-	AI_Output(self,other,"DIA_Addon_Fisk_Belohnung_12_06");	//(mischieviously) One hand washes the other - that hasn't changed since back then.
+	AI_Output(self,other,"DIA_Addon_Fisk_Belohnung_12_06");	//(mischievously) One hand washes the other - that hasn't changed since back then.
 	MIS_Fisk_Lockpicks = LOG_SUCCESS;
 	B_GivePlayerXP(XP_Addon_FiskPaket);
 };

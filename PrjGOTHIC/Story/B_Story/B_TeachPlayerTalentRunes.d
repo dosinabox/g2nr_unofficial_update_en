@@ -252,7 +252,7 @@ func int B_TeachPlayerTalentRunes(var C_Npc slf,var C_Npc oth,var int spell)
 	{
 		PLAYER_TALENT_RUNES[SPL_ArmyOfDarkness] = TRUE;
 		B_CreateScrollForTrading(ItSc_ArmyOfDarkness);
-		B_LogEntry(TOPIC_TalentRunes,B_BuildRunesIngredientsText(NAME_SPL_ArmyOfDarkness,"1 Skeletonbone and 1 Black Pearl, 1 Heart of a Stone Golem and 1 Demon Hear."));
+		B_LogEntry(TOPIC_TalentRunes,B_BuildRunesIngredientsText(NAME_SPL_ArmyOfDarkness,"1 Skeletonbone and 1 Black Pearl, 1 Heart of a Stone Golem and 1 Demon Heart."));
 	}
 	else if(spell == SPL_Shrink)
 	{

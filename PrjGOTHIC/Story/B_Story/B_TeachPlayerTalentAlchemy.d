@@ -122,7 +122,7 @@ func int B_TeachPlayerTalentAlchemy(var C_Npc slf,var C_Npc oth,var int potion)
 	};
 	if((Opened_MegaDrink == TRUE) && (PLAYER_TALENT_ALCHEMY[POTION_MegaDrink] == FALSE))
 	{
-		B_LogEntry(TOPIC_TalentAlchemy,"Ingredients for 'EMBARLA FIGASTRO': 10 Dragon Eggs, 1 Black Peark and 1 Sulfur.");
+		B_LogEntry(TOPIC_TalentAlchemy,"Ingredients for 'EMBARLA FIGASTRO': 10 Dragon Eggs, 1 Black Pearl and 1 Sulfur.");
 		PLAYER_TALENT_ALCHEMY[POTION_MegaDrink] = TRUE;
 	};
 	PrintScreen(PRINT_LearnAlchemy,-1,-1,FONT_Screen,2);

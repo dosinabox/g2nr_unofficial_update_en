@@ -25,12 +25,12 @@ func void Use_BookstandAnimals1_S1()
 		Doc_PrintLine(nDocID,1,"");
 		Doc_PrintLine(nDocID,1,"");
 		Doc_PrintLine(nDocID,1,"Skinning");
-		Doc_PrintLines(nDocID,1,"A talent experienced hunters value greatly, for many animals have pelts - sheep, wolves and shadowbeats, for example.");
+		Doc_PrintLines(nDocID,1,"A talent experienced hunters value greatly, for many animals have pelts - sheep, wolves and shadowbeasts, for example.");
 		Doc_PrintLines(nDocID,1,"A hunter with this skill can also skin swampsharks and lurkers.");
 		Doc_PrintLine(nDocID,1,"");
 		Doc_PrintLine(nDocID,1,"");
 		Doc_PrintLine(nDocID,1,"Extract Claws");
-		Doc_PrintLines(nDocID,1,"An art to be used on all kinds of lizards, snappers, lurkers and shadowbeats.");
+		Doc_PrintLines(nDocID,1,"An art to be used on all kinds of lizards, snappers, lurkers and shadowbeasts.");
 		Doc_Show(nDocID);
 		if(Animals_1_permanent == FALSE)
 		{

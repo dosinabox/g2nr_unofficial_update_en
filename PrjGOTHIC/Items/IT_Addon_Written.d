@@ -431,7 +431,7 @@ func void UseLouRezept2()
 	{
 		if(Npc_GetTalentSkill(hero,NPC_TALENT_ALCHEMY) && (Knows_Schlafhammer == FALSE))
 		{
-			B_LogEntry_Instant(TOPIC_TalentAlchemy,"Ingredients for 'LOU's DOUBLE HAMMER': 1 'Lou's Hammeer' and 1 rum.");
+			B_LogEntry_Instant(TOPIC_TalentAlchemy,"Ingredients for 'LOU's DOUBLE HAMMER': 1 'Lou's Hammer' and 1 rum.");
 			Knows_Schlafhammer = TRUE;
 		};
 		Opened_Schlafhammer = TRUE;

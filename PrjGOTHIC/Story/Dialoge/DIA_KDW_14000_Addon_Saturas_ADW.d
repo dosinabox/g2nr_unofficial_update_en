@@ -132,7 +132,7 @@ func void DIA_Addon_Saturas_ADWStart_back()
 {
 	AI_Output(other,self,"DIA_Addon_Saturas_ADWStart_back_15_00");	//I'll get going then.
 	AI_Output(self,other,"DIA_Addon_Saturas_ADWStart_back_14_01");	//One more thing... Raven has gathered a large number of bandits about him.
-	AI_Output(self,other,"DIA_Addon_Saturas_ADWStart_back_14_02");	//In your abscence, we have fetched another member of the Ring of Water here.
+	AI_Output(self,other,"DIA_Addon_Saturas_ADWStart_back_14_02");	//In your absence, we have fetched another member of the Ring of Water here.
 	AI_Output(self,other,"DIA_Addon_Saturas_ADWStart_back_14_03");	//We sent him into the swamp. He did not come back.
 	AI_Output(self,other,"DIA_Addon_Saturas_ADWStart_back_14_04");	//We suspect that the bandits attack everyone who does not look as they do.
 	if(!C_BanditArmorEquipped(other))
@@ -464,7 +464,7 @@ func void DIA_Addon_Saturas_Tokens_Info()
 			AI_Output(self,other,"DIA_Addon_Saturas_Tokens_14_20");	//Apparently a tablet of the scholars.
 			AI_Output(self,other,"DIA_Addon_Saturas_Tokens_14_80");	//Many of the scripts we have found can be traced to the leader of the 'Caste of Scholars'.
 			AI_Output(self,other,"DIA_Addon_Saturas_Tokens_14_81");	//Curiously enough, he did not leave his own name behind anywhere...
-			Log_AddEntry(TOPIC_Addon_Relicts,"Yellow stone tablet from the lirbary of the scholars.");
+			Log_AddEntry(TOPIC_Addon_Relicts,"Yellow stone tablet from the library of the scholars.");
 		};
 		XP_BroughtTokens = XP_Addon_ForOneToken * BroughtToken;
 		B_GivePlayerXP(XP_BroughtTokens);
