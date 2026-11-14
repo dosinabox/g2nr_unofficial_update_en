@@ -237,7 +237,7 @@ func void DIA_Cassia_Lernen_Info()
 		}
 		else
 		{
-			B_LogEntry(TOPIC_CityTeacher,"Cassia can teach me pickpocketing and help me to become more dexterous.");
+			B_LogEntry(TOPIC_CityTeacher,"Cassia can help me to become more dexterous.");
 		};
 		if(!Npc_GetTalentSkill(other,NPC_TALENT_PICKLOCK))
 		{

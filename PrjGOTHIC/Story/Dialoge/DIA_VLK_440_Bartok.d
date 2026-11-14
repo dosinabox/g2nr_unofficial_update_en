@@ -179,7 +179,7 @@ func void DIA_Bartok_WannaLearn_Info()
 	else
 	{
 		Log_CreateTopic(TOPIC_CityTeacher,LOG_NOTE);
-		B_LogEntry(TOPIC_CityTeacher,"Bartok can teach me archery and how to sneak.");
+		B_LogEntry(TOPIC_CityTeacher,"Bartok can teach me archery.");
 	};
 	Bartok_TeachPlayer = TRUE;
 };

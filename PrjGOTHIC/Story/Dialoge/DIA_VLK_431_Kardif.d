@@ -323,7 +323,7 @@ func void DIA_Addon_Kardif_MissingPeople_Info()
 		if((Halvor_Ausgeliefert == FALSE) && !Npc_IsDead(Halvor))
 		{
 			AI_Output(self,other,"DIA_Addon_Kardif_MissingPeople_14_06");	//Halvor, the fish merchant down by the quay, might know something, too. Many people frequent him.
-			B_LogEntry(TOPIC_Addon_WhoStolePeople,"Kardif says I should ask Coragon, the tavern landlord from the lower part of town.");
+			B_LogEntry(TOPIC_Addon_WhoStolePeople,"Kardif says I should ask Coragon, the tavern landlord from the lower part of town, and Halvor the fishmonger at the harbor about the missing citizens.");
 		}
 		else
 		{

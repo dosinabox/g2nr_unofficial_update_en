@@ -71,7 +71,7 @@ func void DIA_Wirt_Hallo_Info()
 	}
 	else if(randy == 2)
 	{
-		AI_Output(self,other,"DIA_Wirt_Hallo_14_04");	//You can say what you want about Khorinis, but our 'Dark Paladine' is simply the best in all of Myrtana.
+		AI_Output(self,other,"DIA_Wirt_Hallo_14_04");	//You can say what you want about Khorinis, but our 'Dark Paladin' is simply the best in all of Myrtana.
 	}
 	else if(randy == 3)
 	{

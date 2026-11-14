@@ -545,7 +545,7 @@ func void DIA_Lobart_WorkNOW_Ok()
 	Log_SetTopicStatus(TOPIC_Rueben,LOG_RUNNING);
 	if((Lobart_Kleidung_Verkauft == FALSE) && (other.guild == GIL_NONE) && (LobartGotGoldForStolenClothes == FALSE) && !Npc_KnowsInfo(other,DIA_Lobart_STOLENCLOTHS))
 	{
-		B_LogEntry(TOPIC_Rueben,"Farmer Lobart wants me to harvest the turnip field.");
+		B_LogEntry(TOPIC_Rueben,"Farmer Lobart wants me to harvest the turnip field. In return, he'll give me gold or drop the price of the clothes.");
 	}
 	else
 	{
@@ -571,7 +571,7 @@ func void DIA_Lobart_WorkNOW_WannaFoolMe()
 	Log_SetTopicStatus(TOPIC_Rueben,LOG_RUNNING);
 	if(Lobart_Kleidung_Verkauft == FALSE)
 	{
-		B_LogEntry(TOPIC_Rueben,"Farmer Lobart wants me to harvest the turnip field.");
+		B_LogEntry(TOPIC_Rueben,"Farmer Lobart wants me to harvest the turnip field. In return, he'll give me gold or drop the price of the clothes.");
 	}
 	else
 	{

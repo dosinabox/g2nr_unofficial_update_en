@@ -29,7 +29,7 @@ func void B_RosiTradeInfo()
 			Log_CreateTopic(TOPIC_OutTrader,LOG_NOTE);
 			if(Rosi_FleeFromSekob_Kap5 == FALSE)
 			{
-				B_LogEntry(TOPIC_OutTrader,"Rosi trades various goods.");
+				B_LogEntry(TOPIC_OutTrader,"Rosi trades various goods on Sekob's farm.");
 			}
 			else
 			{

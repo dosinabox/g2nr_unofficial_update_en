@@ -274,7 +274,7 @@ func void DIA_Buster_WannaJoin_Info()
 		if(self.aivar[AIV_LastFightAgainstPlayer] == FIGHT_LOST)
 		{
 			AI_Output(self,other,"DIA_Buster_WannaJoin_13_01");	//Anyone who can whack as hard as you shouldn't have too much trouble around here.
-			B_LogEntry(TOPIC_SLDRespekt,"Buster doesn't mind me joining the mercenaries.");
+			B_LogEntry(TOPIC_SLDRespekt,"Since I've defeated Buster, he doesn't mind my joining the mercenaries.");
 		}
 		else
 		{

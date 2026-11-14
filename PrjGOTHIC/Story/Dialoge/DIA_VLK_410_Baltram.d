@@ -137,7 +137,7 @@ func void DIA_Addon_Baltram_LaresAbloese_Info()
 	}
 	else
 	{
-		B_LogEntry(TOPIC_Addon_BringRangerToLares,"Baltram, the trader in the marketplace, will see to it that Lares gets relieved. Maybe Lares can leave the harbor NOW.");
+		B_LogEntry(TOPIC_Addon_BringRangerToLares,"Baltram, the trader in the marketplace, will see to it that Lares gets relieved.");
 	};
 	Baltram_Exchange4Lares = TRUE;
 };

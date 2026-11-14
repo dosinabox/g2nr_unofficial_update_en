@@ -60,7 +60,7 @@ func void DIA_Fed_Snapper_Info()
 	AI_Output(other,self,"DIA_Fed_Snapper_15_00");	//What do you know about the snappers?
 	AI_Output(self,other,"DIA_Fed_Snapper_08_01");	//Bilgot watches them at night. A few of them are down at the pool at the base of the dark tower.
 	AI_Output(self,other,"DIA_Fed_Snapper_08_02");	//Others are right above us - on top of the cliff. They're just waiting until we're all exhausted.
-	AI_Output(self,other,"DIA_Fed_Snapper_08_03");	//We managd to trap ourselves here. Soon they'll attack the camp - and have their bloody feast ...
+	AI_Output(self,other,"DIA_Fed_Snapper_08_03");	//We managed to trap ourselves here. Soon they'll attack the camp - and have their bloody feast ...
 	AI_Output(other,self,"DIA_Fed_Snapper_15_04");	//I see.
 };
 

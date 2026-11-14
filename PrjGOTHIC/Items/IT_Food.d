@@ -508,7 +508,7 @@ instance ItFo_Beer(C_Item)
 	scemeName = "BEER";
 	on_state[0] = Use_Beer;
 	description = name;
-	text[0] = "Dark paladin.";
+	text[0] = "Dark Paladin.";
 	text[1] = NAME_Bonus_HP;
 	count[1] = HP_Beer;
 	text[2] = NAME_Bonus_Mana;
