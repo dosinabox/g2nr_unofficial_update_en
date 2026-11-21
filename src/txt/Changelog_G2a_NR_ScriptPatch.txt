@@ -1,4 +1,4 @@
-Unofficial Update (aka Script Patch) for Gothic II: Night of the Raven (version 33, 13 November 2026)
+Unofficial Update (aka Script Patch) for Gothic II: Night of the Raven (version 33, 21 November 2026)
 ===============================================
 Comrade Efectivo (aka Nepharius) translated Fizzban's patch into Russian and made several additional fixes (so the result was not a mere localization, but a standalone project based on it).
 In this unofficial update, comrade Dimus significantly expanded the list of fixes and added several improvements. Further work on the update was continued by D36, as well as this English translation.
@@ -45,7 +45,7 @@ Complete list of changes and fixes:
 - Fixed Biff's transition from the Valley of Mines and the slaves' transition from Jharkendar to Khorinis.
 - Diego can no longer be taken to the Stone Dragon.
 - The correct protection values are now displayed when purchasing armour.
-- Rosie and Till can now remain at Onar's farm without any issues.
+- Rosi and Till can now remain at Onar's farm without any issues.
 - Samuel now sells a Ring of Fire Protection.
 - Fixed typos and other localization errors.
 - Fixed an error that occurred when Pardos received a Healing Potion.
@@ -55,7 +55,7 @@ Complete list of changes and fixes:
 - Igaraz sells the Hero the key to his chest only if he has it in his inventory.
 - The Hero gives Lemar's debt book to Coragon only after informing him that he has it.
 - Alligator Jack no longer teaches Skinning Reptiles or Removing Teeth if the Hero already knows these skills.
-- When trading with Miguel, Huno, Fisk, Juan, Skatty and Crimson, the text in the trading menu now matches the spoken dialogue.
+- When trading with Miguel, Huno, Fisk, Juan, Scatty and Crimson, the text in the trading menu now matches the spoken dialogue.
 - It is no longer possible to ask a guard to release the slaves after he has left his post.
 - If the Hero has not met Diego in the Valley of Mines, he can now ask him 'Who are you?' in Khorinis.
 - If the Hero learns that Cord belongs to the 'Ring of Water', he can demand that Cord pay for his silence or leave Onar's farm.
@@ -63,7 +63,7 @@ Complete list of changes and fixes:
 - Tonak and Pardos can now be asked about their affairs only once after returning home.
 - Fixed errors in the fire and magic protection values provided by the Crawler Belt, as well as in the mana bonus provided by the Ring of Enlightenment.
 - Slightly reduced the level of the Young Giant Rat and increased the level of the Young Field Raider.
-- Fixed errors in the descriptions of the training costs for Gold Mining taught by Skatty and Bloodfly Trophy Removal taught by Edgor.
+- Fixed errors in the descriptions of the training costs for Gold Mining taught by Scatty and Bloodfly Trophy Removal taught by Edgor.
 - The Gold Mining skill can no longer be increased above 100%.
 - Fixed a bug that could cause current health to exceed maximum health after upgrading the Claw of Beliar.
 - Juan now has a trading inventory.
@@ -86,7 +86,7 @@ Complete list of changes and fixes:
 - Cassia, Jesper and Ramirez now display the training costs for Thief skills, while Jergan displays the training cost for removing claws (taken from MiniMod Balance).
 - Engor's meat deliveries are no longer calculated incorrectly when different types of meat are handed in (taken from MiniMod Balance, with fixes by Zorres).
 - After receiving the medicine for the fever, Hilda resumes working in the following chapter (taken from MiniMod Balance).
-- Rosie no longer sells high-quality bows and crossbows (taken from MiniMod Balance).
+- Rosi no longer sells high-quality bows and crossbows (taken from MiniMod Balance).
 - Instead of returning to Talbin, Engrom now runs to the Pass if the Hero tells him that he is possessed (taken from MiniMod Balance).
 - Thorben no longer demands 200 gold pieces for teaching lockpicking if the Hero has given him Lemar's debt book (taken from MiniMod Balance).
 - In the following chapter, Salandril returns from the monastery but no longer trades with the Hero.
@@ -163,8 +163,8 @@ Complete list of changes and fixes:
 - The Hero can give Babo or Pedro an extra sheep sausage only if he has one in his inventory.
 - If the Hero and Ignaz do not have enough 'Oblivion' scrolls after starting Karras's quest, additional scrolls of this spell become available from Ignaz.
 - During the 'Trial by Fire' quest, Igaraz always initiates the conversation with the Hero.
-- Higlas now displays the training cost for creating the 'Fire Arrow' rune, while Raul displays the cost for skinning.
-- If the Hero does not have a scroll of 'Fire Arrow' before learning to create the rune from Higlas, he can buy one from Gorax or find one in the monastery storeroom.
+- Hyglas now displays the training cost for creating the 'Fire Arrow' rune, while Raul displays the cost for skinning.
+- If the Hero does not have a scroll of 'Fire Arrow' before learning to create the rune from Hyglas, he can buy one from Gorax or find one in the monastery storeroom.
 - Expanded the range of drinks that NPCs can consume. Most drink water, wine, beer and gin, while pirates prefer gin and rum.
 - Fixed the translation of several lines in the Hero's dialogues with Bennet in Khorinis and Kardif (subtitles only).
 - Fixed a discrepancy between text and voice-over in the Hero's question about the attempted assassination of Esteban.
@@ -188,13 +188,13 @@ Complete list of changes and fixes:
 - Fixed a situation in which the dialogue with Baltram requiring the Hero to give him 10 hams and 10 bottles of wine to resume trading might not appear (taken from PowerGamer's patch).
 - Alrik, if wounded in the arena fight, now drinks a 'Pure Health' potion instead of a Healing Elixir (taken from PowerGamer's patch).
 - Bloodwyn's corpse remains in the temple if the Hero kills him before killing the crawlers in the gold mine (taken from PowerGamer's patch).
-- Added separate descriptions for Carolot's full and empty leather purses (taken from PowerGamer's patch).
+- Added separate descriptions for Keroloth's full and empty leather purses (taken from PowerGamer's patch).
 - Training with Cord now works if the Hero's one-handed or two-handed weapon skill is below 30% and he has asked Cord to train him on behalf of Lares or Lee (taken from PowerGamer's patch).
 - Removed the slave from the gold mine who was supposed to work at a non-existent ore vein (taken from PowerGamer's patch).
 - After the slaves are freed, all four ore miners in the gold mine start working (taken from PowerGamer's patch).
-- Failed quests for Alvin, Babo, Gorax, Greg, Durian, Opolos, Sekob, Hannah and the candidates for the ship's crew (except captains) are now immediately moved to the failed quests list.
+- Failed quests for Alvin, Babo, Gorax, Greg, Dyrian, Opolos, Sekob, Hannah and the candidates for the ship's crew (except captains) are now immediately moved to the failed quests list.
 - Lester, Lee and Mario can refuse to travel to Irdorath if the Hero has dismissed them from the ship's crew twice.
-- Fixed a discrepancy between the amount of gold generated in Rosie's inventory and the amount she gives the Hero after successfully escaping from Sekob's farm.
+- Fixed a discrepancy between the amount of gold generated in Rosi's inventory and the amount she gives the Hero after successfully escaping from Sekob's farm.
 - Changed the description of the pickpocketing difficulty level for Carlos and Sylvio in the Valley of Mines.
 - Fixed errors that prevented NPCs from picking up ranged weapons.
 - Henry no longer refuses to speak to the Hero when he turns away after granting permission to enter the pirates' camp (taken from PowerGamer's patch).
@@ -259,7 +259,7 @@ Complete list of changes and fixes:
 - When buying swords from the Hero, Harad now always takes the correct number of items (thanks to Dimmell).
 - Restored missing voice-over for the Hero's lines in dialogues with the following NPCs:
 	'I have to go!': Serpentes;
-	'I have to go.': Bolton, Jora, Lennar, Maleth;
+	'I have to go.': Boltan, Jora, Lennar, Maleth;
 	'See you later.': Carlos, Senyan;
 	'I'll be back later...': Fortuno;
 	'Everything all right?': possessed NPCs;
@@ -276,7 +276,7 @@ Complete list of changes and fixes:
 	Vatras on Irdorath — Water Mage;
 	Marcos, Tengron, Fajeth and the two unnamed knights at Marcos's mine — Paladin.
 - Changed the combat tactics of the following NPCs:
-	Agon, Akil, a bandit from Brago's gang, Bilgot, Wino, Igaraz, Rick, Rumbold, Salandril, Sekob, Ulf, Egill, Engardo and Ehnim.
+	Agon, Akil, a bandit from Brago's gang, Bilgot, Vino, Igaraz, Rick, Rumbold, Salandril, Sekob, Ulf, Egill, Engardo and Ehnim.
 - The combat behaviour of young goblins and wolves, meatbugs, various types of rats and scavengers has also been changed.
 - NPCs no longer sell quest items:
 	Sagitta — Sun Aloe and Thekla's package;
@@ -293,7 +293,7 @@ Complete list of changes and fixes:
 	Lord Hagen — Cornelius's diary.
 - The following NPCs no longer keep items received from the Hero in their inventories:
 	Buster — Shadowbeast horns (taken from DNdR Script Patch);
-	Basilio — old coins;
+	Wasili — old coins;
 	Jan — Dragon Blood and Dragon Scales;
 	Abuyin — Honey Tobacco;
 	Francis — book of accounts;
@@ -329,7 +329,7 @@ Complete list of changes and fixes:
 	trading with Cronos in Khorinis;
 	offering to make Jorgen the captain;
 	speaking to the guard at the city's south gate if the Hero has not arranged passage with him;
-	speaking to Akil, Katie, Randolph and Alvarez while the Mercenaries are threatening Akil;
+	speaking to Akil, Kati, Randolph and Alvarez while the Mercenaries are threatening Akil;
 	offering to fight Alrik if the Hero has not yet brought him his sword;
 	asking Saturas for the ring that activates the portal before receiving Vatras's letter;
 	asking Bones and Greg to give the Hero bandit armour before receiving Greg's permission;
@@ -378,7 +378,7 @@ Complete list of changes and fixes:
 	rough broadsword ('Broadsword').
 - The following messages no longer overlap:
 	about handing wine and ham to Baltram (taken from the PowerGamer patch);
-	about receiving bread, milk and water from Katie;
+	about receiving bread, milk and water from Kati;
 	about handing milk, bread and ham to Grom;
 	about receiving the key to the entrance of the Monastery of Innos from Milten;
 	about receiving stone tablets from the hermit;
@@ -386,9 +386,9 @@ Complete list of changes and fixes:
 	when handing the Eye of Innos to Vatras;
 	when handing plants to Neoras.
 - Daily routines have been changed for the following NPCs:
-	Khorinis: Alrik, Attila, Balthazar, Bengar, Bolton, Borka, Bromor, Bronko, Vanja, Greg, Grimbald, Grom, Dexter and the bandits in his camp, Diego, Dragomir, Elena, Zuris, Jorgen, Cavalorn, Carl, Karras, Constantino, Coragon, Cornelius, Xardas, Lester, Malak, Mika, Milten, Moe, Monty, Nagur, Neoras, Niklas, Opolos, Orlan, Parlan, Patrick, Pepe, Raul, Regis, Rosi, Rukhar, Randolph, Cedric, Sentenza, Sergio, Skip, Sonja, Talamon, Talbin, Telbor, Till, Tonak, Farim, Hanna, Higlas, Edda, Elvrich, town guard, knight in the Upper Quarter and a couple of mercenaries on Onar's farm;
+	Khorinis: Alrik, Attila, Balthazar, Bengar, Boltan, Borka, Bromor, Bronko, Vanja, Greg, Grimbald, Grom, Dexter and the bandits in his camp, Diego, Dragomir, Elena, Zuris, Jorgen, Cavalorn, Carl, Karras, Constantino, Coragon, Cornelius, Xardas, Lester, Malak, Mika, Milten, Moe, Monty, Nagur, Neoras, Niklas, Opolos, Orlan, Parlan, Patrick, Pepe, Raul, Regis, Rosi, Rukhar, Randolph, Cedric, Sentenza, Sergio, Skip, Sonja, Talamon, Talbin, Telbor, Till, Tonak, Farim, Hanna, Hyglas, Edda, Elvrich, town guard, knight in the Upper Quarter and a couple of mercenaries on Onar's farm;
 	Jharkendar: Greg, Logan, Morgan, Sancho, Tom, Fisk, Francis, Edgor, Emilio, Esteban and his bodyguards, several guards and bandits;
-	Valley of Mines: Angar, Bullco, Godar, Gorn, Kjor, Kurgan, Oric, Parcival, Rethon, Sengrath, Ferros, Hokurn, several convicts in the castle;
+	Valley of Mines: Angar, Bullco, Godar, Gorn, Kjorn, Kurgan, Oric, Parcival, Rethon, Sengrath, Ferros, Hokurn, several convicts in the castle;
 	Irdorath: Angar, Girion, Diego, Lares, Lester, Mario, Milten.
 - Fixed a non-existent waypoint in Garwig's daily routine.
 - NPCs watching a fight are now less likely to get stuck in a loop when they encounter an obstacle (thanks to ElderGamer).
@@ -409,7 +409,7 @@ Complete list of changes and fixes:
 - NPCs now sleep with their eyes closed (thanks to ElderGamer). After waking up, they always open their eyes (thanks to Desomorphine).
 - After the Hero answers the question 'Have you found out anything new?', Igaraz moves closer to the magic golem.
 - The Hero can ask Daron 'So, the goblins have it now?' only if the precious statuette is in the possession of the black goblin.
-- Fixed a bug that prevented the Hero from telling Higlas about creating the 'Fire Arrow' rune.
+- Fixed a bug that prevented the Hero from telling Hyglas about creating the 'Fire Arrow' rune.
 - Garwig always starts the conversation about the missing Sacred Hammer if the Hero has that hammer in his inventory.
 - Praying for the Paladins no longer interrupts Sergio's and Babo's training.
 - After receiving Pyrokar's permission to take Xardas's book from Talamon, the daily routine changes.
@@ -450,8 +450,8 @@ Complete list of changes and fixes:
 - The quest 'The Power of the Guardians of the Dead' will now be completed successfully after the Hero learns about the Halls of Adanos from Saturas.
 - The list of facial expressions available to NPCs has been expanded (taken from Gothic Mod Fix).
 - If the Hero beats an NPC, that NPC will admit being weaker regardless of level. If the Hero is in beast form, the level of the beast he has transformed into is taken into account (taken from Gothic Mod Fix).
-- The possibility of Akil and Katie dying in the fight with the Mercenaries has been unlocked.
-- Fixed errors that prevented the quest 'Farmer in Need' from being completed successfully if Katie or Randolph becomes the farm's owner.
+- The possibility of Akil and Kati dying in the fight with the Mercenaries has been unlocked.
+- Fixed errors that prevented the quest 'Farmer in Need' from being completed successfully if Kati or Randolph becomes the farm's owner.
 - Peasants flee from Malak after he becomes possessed, rather than from the Hero.
 - Malak will not return to Bengar's farm while a Seeker is near his hiding place.
 - If, after Lares gives the Hero a hint on how to get good armor, neither the Hero nor Zuris has any 'Sleep' scrolls, an additional scroll of this spell will become available from Zuris.
@@ -501,7 +501,7 @@ Complete list of changes and fixes:
 - The translations of Cavalorn's line when the Hero finds his ore pouch (thanks to Zorres) and the Hero's question to Owen after Malcolm's disappearance have been corrected.
 - Instead of being closed in Chapter 6, the quest 'Snapper Claws for Buster' will be completed successfully after Buster is told that the merchant who bought the claws from him has died.
 - Baltram's errand boy and his death after the appropriate conversation with Nagur have been implemented.
-- The Hero can ask Katie to feed him or give him the package for Baltram only after asking her 'Are you all right?'.
+- The Hero can ask Kati to feed him or give him the package for Baltram only after asking her 'Are you all right?'.
 - After receiving the frying pan, Hilda always ends the conversation with the Hero.
 - The Hero can tell Onar or Pepe that he wants to buy a sheep only after learning the requirements for joining the Monastery from Pedro or Ulf.
 - Bengar can be asked about Onar only after asking 'How do you make a living?'.
@@ -533,7 +533,7 @@ Complete list of changes and fixes:
 - Ur-Shak is armed with an axe, like the other Orc Shamans.
 - After Hosh-Pak's death, Ur-Shak replies 'Friend better go pass.' only if the Hero speaks to him.
 - One of the lizards on the island with the hidden cache no longer appears inside a rock or underwater.
-- Garad has been removed from the list of merchants, and Kjor's trade inventory has been changed to account for his appearance in Chapter 4.
+- Garad has been removed from the list of merchants, and Kjorn's trade inventory has been changed to account for his appearance in Chapter 4.
 - The 'Breath of Death' spell deals half damage to dragons and the Hero (thanks to retej).
 - All teachers who increase the Hero's attributes or combat skills now work only with the actual values of those parameters.
 - The Hero can no longer buy another sheep from Pepe or Onar if he has already taken it to Opolos (taken from Gothic 2 Classic Mod Fix).
@@ -932,9 +932,9 @@ Complete list of changes and fixes:
 - The gardener, Rengaru, Nagur, Moe, Attila, Kardif, and Halvor no longer accuse the player of theft.
 - People held in prison no longer accuse the player of murder or theft.
 - During the Trial, Agon, Ulf, and Igaraz no longer refuse to fight the player if the Novice is wearing different clothes.
-- Dorian's Sleep scroll can no longer be obtained twice.
-- Fixed a bug that prevented the player from asking Dorian, 'What's wrong with you?'
-- Dorian now becomes neutral after being expelled from the monastery.
+- Dyrian's Sleep scroll can no longer be obtained twice.
+- Fixed a bug that prevented the player from asking Dyrian, 'What's wrong with you?'
+- Dyrian now becomes neutral after being expelled from the monastery.
 - Added an effect for eating weeds and removed the empty price field.
 - The gardener can only be shown the thieves' guild sign after asking, 'What are you doing here?'
 - After seeing the thieves' guild sign, the gardener can sell several lockpicks.
@@ -986,13 +986,13 @@ Complete list of changes and fixes:
 - Put the unused crossbow firing sound into use.
 - Changed the journal entries, item, and quest title for 'Bromor's Golden Bowl', since the voice-over mentions only a dish.
 - Corrected the sorting of dialogue options with Elvrich.
-- Rosie no longer loses her melee weapon each time the player trades with her.
+- Rosi no longer loses her melee weapon each time the player trades with her.
 - If the Hero was not acquainted with Till, he can no longer be teased in Chapter Five.
 - Baltazar's sheep now correctly move to Bengar's farm after the 'Forbidden Pastures' quest and are no longer duplicated.
 - When Baltazar hides from the Seekers, he no longer loses track of his sheep or says that they have disappeared.
 - The blacksmith's hammer is now removed from the Hero's belt when forging, rather than being duplicated in his hand.
-- Fixed a bug that prevented the player from telling Sekob that Rosie would not return to him.
-- Rosie cannot be handed over to Sekob if she is dead but still at his farm.
+- Fixed a bug that prevented the player from telling Sekob that Rosi would not return to him.
+- Rosi cannot be handed over to Sekob if she is dead but still at his farm.
 - Neither of the two possible endings of the 'Sekob's Missing Wife' quest is blocked for a Fire Mage.
 - Fixed the endlessly repeated journal entries for the 'Sekob's Missing Wife' quest.
 - Fixed an issue that allowed the dialogue option with Sekob about the reward for driving the Seekers off his farm to be skipped.
@@ -1005,11 +1005,11 @@ Complete list of changes and fixes:
 - Added new clothes for Onar and Governor Larius (thanks to Ingeborg).
 - Restored the inactive gold vein in the bandits' mine in Jharkendar.
 - Fixed errors in Diego's movement and clothing changes when he boards the ship.
-- Kerwo's reward for killing lurkers is now a rune stone or ore, rather than being created during the dialogue with Geppert.
-- Kerwo's lurker-hunting quest is now recorded in the journal and marked as failed if he dies.
-- Kerwo's unfinished quest is cancelled in Chapter Four, and Kerwo and Geppert die instead of being removed from the world.
+- Kervo's reward for killing lurkers is now a rune stone or ore, rather than being created during the dialogue with Geppert.
+- Kervo's lurker-hunting quest is now recorded in the journal and marked as failed if he dies.
+- Kervo's unfinished quest is cancelled in Chapter Four, and Kervo and Geppert die instead of being removed from the world.
 - Garwig is expelled from the monastery after the player gives the Holy Hammer to the Judge.
-- Dorian is not expelled from the monastery only if the player, as a Mage, asks Pyrokar to let him stay.
+- Dyrian is not expelled from the monastery only if the player, as a Mage, asks Pyrokar to let him stay.
 - Removed the redundant 'Training' category from the journal and moved its entries to more appropriate categories.
 - The journal entry for training with Ferros is added to the 'Training in the Castle' category.
 - Matteo no longer says that he sells leather armor when it is no longer available for purchase.
@@ -1060,7 +1060,7 @@ Complete list of changes and fixes:
 - Farmers on farms now flee from orcs instead of fighting them.
 - Fixed a bug that prevented the 'Pedro the Traitor' quest from appearing in the journal.
 - Gorax now waits for the player-Mercenary at the church exit to offer him the task of killing Pedro.
-- Fixed mismatches between subtitles and voice-over for Abuyn, Malak, Fortuno, Milten, Wolf, the Hermit, and Babo.
+- Fixed mismatches between subtitles and voice-over for Abuyin, Malak, Fortuno, Milten, Wolf, the Hermit, and Babo.
 - The option to finish the forging dialogue now matches the corresponding alchemy and rune-creation dialogues.
 - Owen now takes Raven's Guard armor into account when saying that the Hero looks like a bandit.
 - Current mana now increases along with maximum mana when training.
@@ -1085,7 +1085,7 @@ Complete list of changes and fixes:
 - Corrected the displayed text on some signs and signposts.
 - Corrected the display coordinates of the cauldron's focus name.
 - Xardas' Sleep spell always works on a Paladin or Mage player who attacks him.
-- Replaced 'chests' with 'crates' in the text of Sylvestro's note.
+- Replaced 'chests' with 'crates' in the text of Silvestro's note.
 - Corrected the category of Skinner's sword (Betty) from axe to sword.
 - Corrected the descriptions of the Crawler Plate Belt, Canthar's letter to Sarah, and Neoras' recipe.
 - Canthar's incorrectly translated line 'Don't you have any work for me?' has been moved to another dialogue.
@@ -1160,8 +1160,8 @@ Complete list of changes and fixes:
 - Malcolm's corpse will no longer disappear from the cave if the stone tablet is taken from him before his death.
 - Fixed a bug that allowed the Hero to tell Owen about Malcolm's death without going down into the cave.
 - Fixed the missing Hero dialogue line when handing more than one stone tablet to Vatras.
-- Fixed a bug that prevented the journal entry about Sylvestro's ore chests from being added.
-- The Hero no longer tells Garond about the death of Sylvestro's paladins if he does not know they are dead.
+- Fixed a bug that prevented the journal entry about Silvestro's ore chests from being added.
+- The Hero no longer tells Garond about the death of Silvestro's paladins if he does not know they are dead.
 - The option to tell Oric 'I'm heading to the mines' is no longer lost after visiting one of them.
 - Fixed the simultaneous handing over and receiving of Hagen's letter in the dialogue with Milten near the monastery.
 - Fixed problems when reading stone tablets while wearing items that provide bonuses.
@@ -1201,8 +1201,8 @@ Complete list of changes and fixes:
 - If Halvor is in prison, he now responds to the Hero with a threatening line instead of remaining silent.
 - Randolph no longer loses the contest if there is more than one bottle of water in Rukhar's chest.
 - The Hero's guild changes from Mercenary to Dragon Hunter only after receiving the armour from Bennet.
-- Bolton now takes into account whether Halvor, Cornelius and Borka are in prison when he says that all the cells are empty.
-- Bolton now takes Canthar's release into account when he says that all the cells are empty.
+- Boltan now takes into account whether Halvor, Cornelius and Borka are in prison when he says that all the cells are empty.
+- Boltan now takes Canthar's release into account when he says that all the cells are empty.
 - When Halvor is handed over to the Militia, Andre takes and reads his letter to the bandits.
 - Prisoners' inventories no longer generate an infinite supply of weapons.
 - Canthar no longer tries to occupy a non-existent bench in the prison.
@@ -1242,7 +1242,7 @@ Complete list of changes and fixes:
 - Samuel sells a small number of lockpicks and torches in the pirate camp.
 - Milten sells several Speed Potions and vials on Irdorath.
 - Jorgen on Irdorath is equipped with a Light Sabre instead of a sickle.
-- Fixed a bug that prevented the journal entry about Diego and Sylvestro's group from being added.
+- Fixed a bug that prevented the journal entry about Diego and Silvestro's group from being added.
 - The Hero can ask Parcival about Diego only after asking about the prospectors.
 - The Hero can no longer talk to Onar and Sekob about the rent after completing Torlof's quest to collect it.
 - Fixed the weapons of the dead Angus and Hank being impossible to loot.
@@ -1259,8 +1259,8 @@ Complete list of changes and fixes:
 - Fixed the missing animation of the secret Thieves' Guild sign used by Cassia.
 - The option to join Henry's group and receive training is no longer lost if the tower is cleared before meeting him.
 - Each reptile now has its own type of hide with a different price, instead of all reptiles dropping one generic trophy.
-- Wino will no longer tell the Hero twice that the Militia discovered his hideout.
-- Experience for discovering Wino's hideout is now awarded in every chapter, not just Chapter Three.
+- Vino will no longer tell the Hero twice that the Militia discovered his hideout.
+- Experience for discovering Vino's hideout is now awarded in every chapter, not just Chapter Three.
 - Fixed an issue with the first dialogue with the bandit near the bridge.
 - Fixed a bug that could cause Lares to appear in the tavern without clothes.
 - Rengaru can now be released without having to tell him 'I have to turn you in to the Militia'.
@@ -1275,7 +1275,7 @@ Complete list of changes and fixes:
 - The Water Mages at the underground excavation site in Khorinis no longer comment on the weather on the surface.
 - Lehmar's debt book is now treated as a quest item.
 - Fixed the need to choose both reply options when the Judge asks about the meeting.
-- If the bandit leader is already dead, the bag of gold will appear in the cave after Malet's hint.
+- If the bandit leader is already dead, the bag of gold will appear in the cave after Maleth's hint.
 - Activated all lines from Dexter's unused dialogue from the original game without the add-on.
 - Fixed the ability to give all the mutton sausages to a single novice.
 - Fixed ambient dialogues with the novices getting mixed up.
@@ -1285,8 +1285,8 @@ Complete list of changes and fixes:
 - All the slaves who escaped from the mine can be found in the swamp cave (before they move to Khorinis).
 - Restored the torch lighting at night in the castle in the Valley of Mines.
 - Fixed missing journal entries for trading with and receiving training from Sagitta.
-- Malet no longer says 'Well, now you look like a human being' if the Hero is visiting Lobart's farm for the first time.
-- Malet now correctly checks the Hero's movement before saying 'I saw you coming down from the mountains'.
+- Maleth no longer says 'Well, now you look like a human being' if the Hero is visiting Lobart's farm for the first time.
+- Maleth now correctly checks the Hero's movement before saying 'I saw you coming down from the mountains'.
 - Fixed two stone tablets in the Jharkendar library having text that extended beyond their borders.
 - The quest 'Field Raiders' no longer disappears from the journal after completion; it is moved to the completed quests section.
 - Niklas's meat is now a separate item with an increased health bonus.
@@ -1300,7 +1300,7 @@ Complete list of changes and fixes:
 - The dialogue with Raul that starts the quest 'Black Hide' is now also available to a novice.
 - The book stand at Lobart's farm is now a dynamic object with text rather than an ordinary model.
 - Added the missing texts for two book stands in the Khorinis barracks.
-- The appearance of the young wolf near Malet is no longer limited to Chapters One and Two.
+- The appearance of the young wolf near Maleth is no longer limited to Chapters One and Two.
 - The Hero can now learn that Diego was sent with the prospectors from Milten or from Diego's journal.
 - Edda can be given Daron's statuette even if it is still needed to join the monastery.
 - The Hero's incorrectly translated question to Canthar, 'And what exactly did you mean?', has been moved to another dialogue.
@@ -1334,7 +1334,7 @@ Complete list of changes and fixes:
 - Added Randolph's missing daily routine for the period when he is possessed.
 - The residents of Akil's farm now take the mercenaries' departure in Chapter Four into account and return to their usual activities.
 - Fixed a bug that caused Akil never to say one of his lines.
-- Katie now correctly lists the items she gives to the Hero: roasted meat has been replaced with milk.
+- Kati now correctly lists the items she gives to the Hero: roasted meat has been replaced with milk.
 - The name Rangar has been changed to Ragnar to match the Hero's voice-over.
 - Skip's incorrectly translated line has been moved to a more appropriate dialogue with him.
 - The medicine for possession now affects only the possessed Hero.
@@ -1397,11 +1397,11 @@ Complete list of changes and fixes:
 - Added the option to pay Lobart for the stolen clothes if they can no longer be returned.
 - The journal is now updated not only when quest experience is awarded, but also after sleeping.
 - Fixed a journal entry error in the dialogue with Pyrokar about the missing residents of Khorinis.
-- Rosie now runs at the same speed as the Hero and Till, making them easier to escort.
+- Rosi now runs at the same speed as the Hero and Till, making them easier to escort.
 - Fixed Angar's endless, uninterruptible dialogue on Irdorath.
 - After crossing the bridge on Irdorath, Angar now heads to the point where he will meet the Hero again, rather than to the ship.
 - Gorn, Diego, Milten, Lester, Angar and Xardas now consider Seekers enemies and attack them to protect the Hero.
-- After Chapter Three, the option to receive a package from Randolph is no longer lost if Akil and Katie are dead.
+- After Chapter Three, the option to receive a package from Randolph is no longer lost if Akil and Kati are dead.
 - The Hero can no longer tell Greg that he needs Dexter if Greg has already arrived at Dexter's camp.
 - Fixed a bug that prevented one of the Orc leaders from speaking to the Hero.
 - Activated a previously unused line from one of the Orc leaders.
@@ -1414,7 +1414,7 @@ Complete list of changes and fixes:
 - Fixed the dagger of dead Den that could not be looted.
 - The townsman who was permanently floating in the air in Coragon's tavern has been moved to another chair.
 - Added lines to the backup dialogue with Lares about handing over the ornament in Chapter Three.
-- Reton now equips the best weapon in his inventory and no longer sells the Rough Sword and other junk.
+- Rethon now equips the best weapon in his inventory and no longer sells the Rough Sword and other junk.
 - Rod, Cipher and Bullco no longer get stuck in the bench when their daily routines change.
 - Girion will appear in the harbour even if the Hero has opened the gate in the Valley of Mines and the ship's guards have left.
 - Two Shadowbeasts in the Valley of Mines have been moved to avoid conflicts with orcs in Chapter Four.
@@ -1540,7 +1540,7 @@ Complete list of changes and fixes:
 - If the Hero knows about Bullco's problems with Lee or Onar, he can tell Bullco about them and prevent the attack.
 - Fixed a possible blockage of the dialogue with Jan about dragon blood in Chapter Five.
 - Fixed a bug that prevented Coragon from ever saying two of his lines.
-- The quest 'Rosie's Escape' now correctly appears in the journal if the Hero asks Babera about Rosie.
+- The quest 'Rosi's Flight' now correctly appears in the journal if the Hero asks Babera about Rosi.
 - Fixed the inability to threaten Bronko with the Mercenaries if the Hero is not a neutral character.
 - Fixed Moe's lines about Lothar's murder being mixed up in the dialogue 'What rumours have been going around lately?'.
 - The quest 'Respect' now appears in the journal when votes are received from the Mercenaries before speaking to Torlof.
@@ -1565,7 +1565,7 @@ Complete list of changes and fixes:
 - If Gaan is paid for training, he now takes that amount into account when saying 'That's all I've got'.
 - The quest 'Diego's Gold' no longer remains stuck until Chapter Six if Gerbrandt is dead when it is turned in.
 - Pickpocketing Sentenza no longer prevents him from voting for the Hero when Torlof lists the votes.
-- If Diego dies before telling the Hero about the ore, Sylvestro's note is required to report to Garond.
+- If Diego dies before telling the Hero about the ore, Silvestro's note is required to report to Garond.
 - Pablo now shows the wanted poster to a Militia member Hero as well.
 - Fixed problems with animations and effects when casting 'Energy Theft' with less than 30 mana.
 - Animals are no longer distracted by eating corpses if they are already in an attack state.
@@ -1631,7 +1631,7 @@ Complete list of changes and fixes:
 - Pickpocketing Engor's map is now possible without having to start trading with him.
 - The quest 'Evidence' will be marked as completed when Garond's letter is handed to Hagen.
 - The quest 'Evidence' will no longer disappear from the journal at the start of Chapter Three.
-- Accounted for the possibility that the Hero killed Silvio's Ice Golems before Chapter Four.
+- Accounted for the possibility that the Hero killed Sylvio's Ice Golems before Chapter Four.
 - Fixed missing journal entries for training with Neoras and Thorben.
 - If Elvrich has returned from captivity, Thorben will agree to teach the Hero how to pick locks.
 - The Hero can tell Garvell about the Orcs after returning from the Valley of Mines without speaking to Ragnar.
@@ -1715,7 +1715,7 @@ Complete list of changes and fixes:
 - Added the missing Hero line to the dialogue with the pirate from Henry's group about clearing the tower.
 - If the Hero did not vouch for Jan to Garond, the story about the former blacksmith will not be repeated in the subsequent dialogue.
 - Andre can only be handed living criminals.
-- Bolton will not mention visitors to Canthar immediately after his arrest.
+- Boltan will not mention visitors to Canthar immediately after his arrest.
 - Canthar will tell the Hero himself when the time to frame Sarah has run out, and will no longer repeat that the Hero is wasting time.
 - The Hero will receive the same reward for killing Sarah as for framing her.
 - The quest 'A Favour for Canthar' will no longer be blocked if Sarah dies in prison.
@@ -1738,7 +1738,7 @@ Complete list of changes and fixes:
 - Fixed journal entries for the quest 'A Farmer in Need' becoming blocked after the dialogue with Engardo.
 - The quest 'A Farmer in Need' will now also start after Sarah tells the Hero about Akil's problem with the Mercenaries.
 - Sarah will not mention the Mercenaries at Akil's farm if they left in Chapter Four or are dead.
-- Akil, Katie and Randolph will not stop asking for help if only one of Alvarez or Engardo has died.
+- Akil, Kati and Randolph will not stop asking for help if only one of Alvarez or Engardo has died.
 - Francis, Brandon and Matt now correctly check whether Greg is present in the pirate camp.
 - Once the Water Mages begin to trust the Hero, they will no longer perceive his weapons and magic as a threat.
 - Fixed the possibility of skipping Greg's opening dialogue after he returns to the pirate camp.
@@ -1903,7 +1903,7 @@ Complete list of changes and fixes:
 - Rumbold will call the Hero a dirty Mercenary only if he is a Mercenary or Dragon Hunter wearing the corresponding armour.
 - Accounted for the situation in which the Hero first met Lothar after already gaining access to the Upper Quarter.
 - Lothar will report to Hagen only one day after the Hero asks about meeting him.
-- The journal entry about Jarvis supporting the Hero for beating up Silvio's men will be added only for a neutral Hero.
+- The journal entry about Jarvis supporting the Hero for beating up Sylvio's men will be added only for a neutral Hero.
 - Fixed errors that prevented some journal entries from opening the 'Miscellaneous' section.
 - Accounted for the situation in which the Hero found William's body before first meeting Farim.
 - If the Hero does not know that a replacement is needed for Vatras, he will say 'I'm back' instead of 'I've found you a replacement'.
@@ -1952,7 +1952,7 @@ Complete list of changes and fixes:
 - The quest 'How to Get into Khorinis' will be completed if the Hero swims into the city.
 - Fixed the translation of Pyrokar's line about the hidden passage in the dialogue about completing his task.
 - Fixed the translation of the Hero's line 'And what lies behind that locked door over there?'.
-- When telling the story about Silvio, Raul will mention the possibility of joining the Mercenaries only to a neutral Hero.
+- When telling the story about Sylvio, Raul will mention the possibility of joining the Mercenaries only to a neutral Hero.
 - From Chapter Three onward, Alrik will not talk about fighting the Hero again if he has never fought him.
 - The Hero will not receive the Ruby Blade from Peck if he failed the quest 'Where Is Peck?' in Chapter Three.
 - The option 'I want to look around the farm' can now be said to Raul by non-neutral Heroes as well.
@@ -1977,7 +1977,7 @@ Complete list of changes and fixes:
 - Bennet will now approach the Hero himself and tell him about the new swords he can learn to forge.
 - If Salandril is dead, Serpentes will not start the quest to find him for a Mercenary or Dragon Hunter.
 - The quest 'Fake Shares' for a Mercenary or Dragon Hunter has been renamed 'Unknown Sins'.
-- If Canthar is dead, Bolton will not report in Chapter Three that he has been released from prison.
+- If Canthar is dead, Boltan will not report in Chapter Three that he has been released from prison.
 - If the Hero has created a rune from the Claw of Beliar, he will tell Xardas about it using the appropriate line.
 - Bennet, Diego, Milten and Vatras sell some belts on Irdorath.
 - Edda will not cook fish soup for the Hero while she is at home at night.
@@ -2105,8 +2105,8 @@ Complete list of changes and fixes:
 - Lizards, boars, and rats above Lester's valley no longer fall off the cliffs.
 - Joe is considered an ordinary port resident: nobody comes to his aid, and he does not react aggressively to fights.
 - Fixed a bug that prevented Salandril from going to the monastery immediately after the fight and dialogue with the Hero.
-- Bullco's lines reacting to a fight with the Hero no longer override the dialogue about Silvio's death.
-- Fixed Hockern's illogical lines when being given various alcoholic drinks.
+- Bullco's lines reacting to a fight with the Hero no longer override the dialogue about Sylvio's death.
+- Fixed Hokurn's illogical lines when being given various alcoholic drinks.
 - No journal entry about Jora will be added if Alrik has not yet mentioned his name while talking about his sword.
 - After the Undead Dragon dies, Undead Orcs will no longer spawn in its cave.
 - Vino and the two peasants on Lobart's farm no longer work in the fields at night.
@@ -2118,13 +2118,13 @@ Complete list of changes and fixes:
 - Sagitta will teach alchemy if the Hero sold her Sun Aloe (the quest and experience are skipped in this case).
 - The Hero can hand over the scrolls of Forgetfulness to Karras only after learning that Ignaz is the one who makes them.
 - Fixed the ability to kill Thorlof, Jack, Talbin, and the ship's crew members after they had been made immortal.
-- Rosie and Till are no longer considered farm residents after escaping from Sekob in Chapter Five.
-- Fixed the missing journal entry about trading with Rosie if she is first encountered in Chapter Five.
-- The entry about trading with Rosie will be added to the appropriate journal category, taking her hiding place after the escape into account.
-- Rosie and Till can be escorted not only to Khorinis's East Gate but also to the South Gate.
+- Rosi and Till are no longer considered farm residents after escaping from Sekob in Chapter Five.
+- Fixed the missing journal entry about trading with Rosi if she is first encountered in Chapter Five.
+- The entry about trading with Rosi will be added to the appropriate journal category, taking her hiding place after the escape into account.
+- Rosi and Till can be escorted not only to Khorinis's East Gate but also to the South Gate.
 - All unused lines in which people comment on paying fines to Lee, Garond, and Parlan have been put to use.
-- The deaths of Durian, Opolos, and Babo cause their active quests to fail.
-- If Durian, Opolos, or Babo is dead, Pyrokar cannot be asked to help them as the first step.
+- The deaths of Dyrian, Opolos, and Babo cause their active quests to fail.
+- If Dyrian, Opolos, or Babo is dead, Pyrokar cannot be asked to help them as the first step.
 - Fixed dragons freezing after the spells 'Rain of Fire' and 'Ice Wave' are cast on them.
 - Fixed a possible crash caused by dragons exiting the frozen state incorrectly (thanks to killer-m).
 - Xardas will no longer run to the Circle of the Sun to restore the Eye of Innos.
@@ -2158,11 +2158,11 @@ Complete list of changes and fixes:
 - The Hero's body texture can be changed through the character helper (G1 / G2 / Sequel / tattoos / nude).
 - Fixed errors in the training dialogues with Sagitta and Riordian.
 - Vatras will grant his blessing not only for a single donation of 100 gold, but also for two donations of 50 on the same day.
-- Akil will not send the Hero to Katja for food if she is dead.
+- Akil will not send the Hero to Kati for food if she is dead.
 - Lester will not report Mario's betrayal if Mario died before the orcs attacked the ship.
 - Fixed cases in which it became impossible to comment on Lester's suspicions about Mario.
 - The quest 'Crawler Plate Armor' will not appear in the journal if Chapter Four has already begun.
-- Hockern and Lee will not charge for training if the Hero has already reached their respective maximums.
+- Hokurn and Lee will not charge for training if the Hero has already reached their respective maximums.
 - Edgor will not keep taking the Hero's money for learning trophy-taking skills if the Hero does not have enough learning points.
 - Fixed possible errors involving temporary bonuses when fully resetting a character's attributes.
 - Fixed a possible situation in which equipped scrolls could become stuck after the maximum mana was reduced.
@@ -2244,14 +2244,14 @@ Complete list of changes and fixes:
 - The journal entry about the letter for Vatras will not appear if Cavalorn has not asked the Hero to deliver it.
 - Bennet will teach smithing on Irdorath regardless of whether the Hero brought him ore in Khorinis.
 - Female merchants and alchemists will no longer equip bows sold to them by the Hero.
-- Fixed Rosie's illogical lines if she is first encountered in the forest in Chapter Five.
-- Rosie and Till stop being the Hero's companions immediately after returning to Sekob's farm.
-- The quest 'Sekob's Missing Wife' will not restart if it has been started and Rosie has been brought to safety.
+- Fixed Rosi's illogical lines if she is first encountered in the forest in Chapter Five.
+- Rosi and Till stop being the Hero's companions immediately after returning to Sekob's farm.
+- The quest 'Sekob's Missing Wife' will not restart if it has been started and Rosi has been brought to safety.
 - Expanded the list of plants that can be shown to the guard to gain entry to the city following Lester's tip.
 - Journal entries about training with Diego in Khorinis and the Valley of Mines are now added.
 - Fixed Sekob's corrupted line about completing the quest 'The Expelled Farmer' for a Militia member and a Paladin.
 - If all of Balthazar's sheep are dead, the quest 'Forbidden Pastures' will not start, and an active one will be cancelled.
-- If Balthazar has gone to the pastures, Rosie will not suggest asking him where Bengar's farm is.
+- If Balthazar has gone to the pastures, Rosi will not suggest asking him where Bengar's farm is.
 - If Balthazar has gone to the pastures, he cannot be asked where Bengar's farm is.
 - Stone guardians now deal blunt rather than slashing damage.
 - A young field raider will no longer fall out of the cave beneath Xardas's tower.
@@ -2309,7 +2309,7 @@ Complete list of changes and fixes:
 - Only living pirates are counted when calculating the number of pirates in the Hero's party.
 - Morgan's comment about the cave with the Shadowbeast adds a journal entry only once.
 - Fixed a bug that caused the Khorinis barracks music theme to play only once.
-- Erasing Bullco's or Silvio's memory does not cancel Thekla's stew reward for fighting them.
+- Erasing Bullco's or Sylvio's memory does not cancel Thekla's stew reward for fighting them.
 - Thorlof, Jorgen, and Jack no longer reset their daily routines every time they talk to the Hero after the orc attack.
 - Agon, Ulf, and Igaraz will return to the monastery after the Trial by Fire only if they did not try to kill the Hero.
 - Activating the trigger in the Trial by Fire cave teleports Agon only once.
@@ -2359,8 +2359,8 @@ Complete list of changes and fixes:
 - Dialogues with Seekers that lead to an attack now end automatically.
 - Illegally entering the Upper Quarter no longer blocks all dialogues with Lothar.
 - After learning all the swords from Bennet, he will say the appropriate line instead of displaying an empty dialogue.
-- Silvio will comment on fights with his men regardless of Jarvis's quest, and will also take their deaths into account.
-- Fixed situations in which Silvio's men, killed long ago, were not counted when reporting to Jarvis.
+- Sylvio will comment on fights with his men regardless of Jarvis's quest, and will also take their deaths into account.
+- Fixed situations in which Sylvio's men, killed long ago, were not counted when reporting to Jarvis.
 - When meeting Lee for the first time, he will not call a Hero who has violated a guild's rules a novice.
 - Lee will not comment on the Hero joining a guild if he has not previously met him as a neutral.
 - The journal entry about trading with Ibrahim is also added when he is mentioned by Fenia and the townspeople.
@@ -2387,9 +2387,9 @@ Complete list of changes and fixes:
 - Activated two unused Hero lines about searching for Esteban's traitors.
 - Dexter can no longer be provoked into a fight by picking up an item behind him.
 - Fixed the inability to complete the quest 'Deliver Hilda's Turnips' if fewer than 20 turnips are given to Hilda.
-- Fixed the conflict between Mo's dialogues about entering the harbor tavern and Lehmar's debt.
+- Fixed the conflict between Moe's dialogues about entering the harbor tavern and Lehmar's debt.
 - Fixed the blocking of one of Lehmar's dialogues if the Hero settles his debt with Lares's help.
-- If Vasiley agreed to pay 2 gold for old coins, the repeated bargaining dialogue will no longer start at 1 gold.
+- If Wasili agreed to pay 2 gold for old coins, the repeated bargaining dialogue will no longer start at 1 gold.
 - Nagur cannot be asked about his employers if he has not given the Hero a job or mentioned them after the sale of goods.
 - Fixed the blocking of pickpocketing Nagur in prison.
 - The journal entry about Huno's tip concerning Snaf is added only once.
@@ -2399,7 +2399,7 @@ Complete list of changes and fixes:
 - If the Hero has not spoken to Senyan, Emilio will not say that he overheard their conversation.
 - The dialogue with Emilio about Senyan's murder will not add an entry to the inactive quest 'Attempted Murder'.
 - The quest 'Opolos and the Library' will not restart in the dialogue with Opolos if the Hero has already expressed his wish to Pyrokar.
-- The Hero can ask Durian for details about his expulsion from the monastery if he did not do so before the dialogue about the Sleep Scroll.
+- The Hero can ask Dyrian for details about his expulsion from the monastery if he did not do so before the dialogue about the Sleep Scroll.
 - Diego will correctly move to his waiting waypoints near Xardas's tower and Silvestro's mine.
 - When new entries are added to the journal, the names of the updated quests and categories are now displayed on screen.
 - The quest 'How to Get into the Monastery' is cancelled when joining the Militia or the Mercenaries.
@@ -2440,7 +2440,7 @@ Complete list of changes and fixes:
 - Activated several unused animations for guards.
 - Slaves and convicts no longer react to the Hero's weapons or magic.
 - Fixed equipped runes freezing after a full reset through the character helper.
-- After a dialogue with Akil or Katja, Randolph will not return to the farm if he is at the tavern for the competition.
+- After a dialogue with Akil or Kati, Randolph will not return to the farm if he is at the tavern for the competition.
 - Fixed the aspect ratio of Babo's drawing.
 - Fixed a situation in which Gaan did not give the promised reward for killing the snorting Snapper.
 - Fixed the translation of Lou's Hammer recipe (thanks to Єгорд).
@@ -2561,7 +2561,7 @@ Complete list of changes and fixes:
 - The Hero will not die when leaving a creature's form with low health (Union only, thanks to Slavemaster).
 - Biff will no longer reset to his starting position after the Hero talks to each dragon.
 - Fixed rare cases in which people could take gold from the Hero instead of their intended victim.
-- If Rosie and Till lose track of the Hero, they will wait for him at their starting position.
+- If Rosi and Till lose track of the Hero, they will wait for him at their starting position.
 - The 'Drive Away the Militia' and 'Collect the Rent' quests are only available until Chapter Three.
 - The 'Collect the Rent' quest will fail upon joining the Mages or the Militia.
 - The gold stolen from Sekob can be given to Torlof as collected rent.
@@ -2583,7 +2583,7 @@ Complete list of changes and fixes:
 - Fixed a bug that allowed the Hero to give Beliar's Claw to Saturas while keeping it in his inventory.
 - The votes of dead masters are no longer counted when applying to become an apprentice.
 - Mika will check whether monsters and bandits are actually nearby when the Hero asks for help.
-- Fixed Abuyn's illogical lines if spoken to for the first time after Chapter One.
+- Fixed Abuyin's illogical lines if spoken to for the first time after Chapter One.
 - Bronko will not say that he is giving the Hero all his gold if he has no gold.
 - Fixed the Hero potentially getting stuck in the running state during his first conversation with Gorn in prison.
 - Disabled focus for hidden service objects in the world.

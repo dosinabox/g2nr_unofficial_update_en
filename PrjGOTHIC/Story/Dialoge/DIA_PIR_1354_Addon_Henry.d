@@ -323,7 +323,7 @@ func int DIA_Addon_Henry_Malcom_Condition()
 
 func void DIA_Addon_Henry_Malcom_Info()
 {
-	AI_Output(other,self,"DIA_Addon_Henry_Malcom_15_00");	//Malcolm sent me. He says the wood may take a while.
+	AI_Output(other,self,"DIA_Addon_Henry_Malcom_15_00");	//Malcom sent me. He says the wood may take a while.
 	AI_Output(self,other,"DIA_Addon_Henry_Malcom_04_01");	//(griping) Oh great. I might have known. It's taking forever again.
 	B_MalcomExident();
 };
@@ -696,17 +696,17 @@ func void DIA_Addon_Henry_Owen_Info()
 {
 	AI_Output(other,self,"DIA_Addon_Henry_Owen_15_01");	//Is there anything else for me to do?
 	AI_Output(self,other,"DIA_Addon_Henry_Owen_04_01");	//We've been waiting for wood for our palisade for days now.
-	AI_Output(self,other,"DIA_Addon_Henry_Owen_04_05");	//Malcolm and Owen should have been back some time ago.
+	AI_Output(self,other,"DIA_Addon_Henry_Owen_04_05");	//Malcom and Owen should have been back some time ago.
 	if(!Npc_KnowsInfo(other,DIA_Addon_Henry_Malcom))
 	{
 		AI_Output(self,other,"DIA_Addon_Henry_Owen_04_06");	//Their woodcutters' camp isn't far from here, by the hollow to the south-east.
 	}
 	else
 	{
-		AI_Output(self,other,"DIA_Addon_Henry_Owen_04_07");	//Malcolm said it would take a WHILE - not half an ETERNITY!
+		AI_Output(self,other,"DIA_Addon_Henry_Owen_04_07");	//Malcom said it would take a WHILE - not half an ETERNITY!
 	};
 	AI_Output(self,other,"DIA_Addon_Henry_Owen_04_08");	//Tell them we're waiting for that wood!
-	AI_Output(self,other,"DIA_Addon_Henry_Owen_04_09");	//No, wait! Tell OWEN. Malcolm is too unreliable.
+	AI_Output(self,other,"DIA_Addon_Henry_Owen_04_09");	//No, wait! Tell OWEN. Malcom is too unreliable.
 	B_MalcomExident();
 	MIS_Henry_HolOwen = LOG_RUNNING;
 	Log_CreateTopic(TOPIC_Addon_HolOwen,LOG_MISSION);
@@ -716,7 +716,7 @@ func void DIA_Addon_Henry_Owen_Info()
 
 func void B_Addon_Henry_MalcomsDead()
 {
-	AI_Output(self,other,"DIA_Addon_Henry_Owen2_Add_04_00");	//What about Malcolm?
+	AI_Output(self,other,"DIA_Addon_Henry_Owen2_Add_04_00");	//What about Malcom?
 	AI_Output(other,self,"DIA_Addon_Henry_Owen2_Add_15_01");	//He's dead.
 	AI_Output(self,other,"DIA_Addon_Henry_Owen2_Add_04_02");	//Well, looks like he ran out of luck, then.
 };

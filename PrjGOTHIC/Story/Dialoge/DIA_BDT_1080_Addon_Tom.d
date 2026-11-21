@@ -57,7 +57,7 @@ func int DIA_Addon_Tom_Juan_Condition()
 
 func void DIA_Addon_Tom_Juan_Info()
 {
-	AI_Output(other,self,"DIA_Addon_Tom_Juan_15_00");	//What happened?
+	DIA_Common_WhatHappened();
 	AI_Output(self,other,"DIA_Addon_Tom_Juan_11_01");	//Esteban sent Juan - one of his boys. The bastard waylaid us.
 	AI_Output(self,other,"DIA_Addon_Tom_Juan_11_02");	//I was just about to make a deal with the pirates when he came out of the dark and knocked me down with two blows!
 	AI_Output(self,other,"DIA_Addon_Tom_Juan_11_03");	//Man, that guy is fast! But not fast enough. I was able to get away from him.

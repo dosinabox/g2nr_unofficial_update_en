@@ -124,7 +124,7 @@ func void DIA_Addon_Owen_Henry_Info()
 	AI_Output(other,self,"DIA_Addon_Owen_Henry_15_00");	//Henry is waiting for the wood he needs for the palisade.
 	if(MIS_Owen_FindMalcom != LOG_SUCCESS)
 	{
-		AI_Output(self,other,"DIA_Addon_Owen_Henry_13_01");	//First I want to find out what has happened to my buddy Malcolm.
+		AI_Output(self,other,"DIA_Addon_Owen_Henry_13_01");	//First I want to find out what has happened to my buddy Malcom.
 	}
 	else
 	{
@@ -143,7 +143,7 @@ instance DIA_Addon_Owen_MalcomStunt(C_Info)
 	nr = 1;
 	condition = DIA_Addon_Owen_MalcomStunt_Condition;
 	information = DIA_Addon_Owen_MalcomStunt_Info;
-	description = "What's up?";
+	description = "What happened?";
 };
 
 
@@ -157,16 +157,16 @@ func int DIA_Addon_Owen_MalcomStunt_Condition()
 
 func void DIA_Addon_Owen_MalcomStunt_Info()
 {
-	AI_Output(other,self,"DIA_Addon_Tom_Juan_15_00");		//What's up?
-	AI_Output(self,other,"DIA_Addon_Owen_MalcomStunt_13_01");	//My buddy Malcolm has disappeared.
+	DIA_Common_WhatHappened();
+	AI_Output(self,other,"DIA_Addon_Owen_MalcomStunt_13_01");	//My buddy Malcom has disappeared.
 	if(Malcom_Accident_Deadly == TRUE)
 	{
 		AI_Output(self,other,"DIA_Addon_Owen_MalcomStunt_13_02");	//One of those filthy lurkers attacked us.
 		AI_Output(self,other,"DIA_Addon_Owen_MalcomStunt_13_03");	//So we fled into this cave.
 		AI_Output(self,other,"DIA_Addon_Owen_MalcomStunt_13_04");	//But that lurker came after us.
-		AI_Output(self,other,"DIA_Addon_Owen_MalcomStunt_13_05");	//Malcolm fought with it, and then they both fell into that hole over there.
+		AI_Output(self,other,"DIA_Addon_Owen_MalcomStunt_13_05");	//Malcom fought with it, and then they both fell into that hole over there.
 		AI_Output(self,other,"DIA_Addon_Owen_MalcomStunt_13_06");	//Seems to be full of water.
-		AI_Output(self,other,"DIA_Addon_Owen_MalcomStunt_13_07");	//The lurker and Malcolm continued to fight down there for a while. Then it went quiet.
+		AI_Output(self,other,"DIA_Addon_Owen_MalcomStunt_13_07");	//The lurker and Malcom continued to fight down there for a while. Then it went quiet.
 		AI_Output(self,other,"DIA_Addon_Owen_MalcomStunt_13_08");	//I've no idea whether he's still alive or not.
 		Log_CreateTopic(TOPIC_Addon_MalcomsStunt,LOG_MISSION);
 		Log_SetTopicStatus(TOPIC_Addon_MalcomsStunt,LOG_RUNNING);
@@ -211,7 +211,7 @@ instance DIA_Addon_Owen_MalcomDead(C_Info)
 	nr = 3;
 	condition = DIA_Addon_Owen_MalcomDead_Condition;
 	information = DIA_Addon_Owen_MalcomDead_Info;
-	description = "Your pal Malcolm is dead.";
+	description = "Your pal Malcom is dead.";
 };
 
 
@@ -219,7 +219,15 @@ func int DIA_Addon_Owen_MalcomDead_Condition()
 {
 	if(Npc_KnowsInfo(other,DIA_Addon_Owen_MalcomStunt) && (MIS_Owen_FindMalcom == LOG_RUNNING) && (Malcom_Accident_Deadly == TRUE))
 	{
-		if(!Npc_HasItems(Malcom,ItMi_OldCoin) || Npc_IsDead(Lurker_SecretCave1) || Npc_IsDead(Lurker_SecretCave2))
+		if(Npc_IsDead(Lurker_SecretCave1))
+		{
+			return TRUE;
+		};
+		if(Npc_IsDead(Lurker_SecretCave2))
+		{
+			return TRUE;
+		};
+		if(!Npc_HasItems(Malcom,ItMi_OldCoin))
 		{
 			return TRUE;
 		};
@@ -228,7 +236,7 @@ func int DIA_Addon_Owen_MalcomDead_Condition()
 
 func void DIA_Addon_Owen_MalcomDead_Info()
 {
-	AI_Output(other,self,"DIA_Addon_Owen_MalcomDead_15_00");	//Your pal Malcolm is dead.
+	AI_Output(other,self,"DIA_Addon_Owen_MalcomDead_15_00");	//Your pal Malcom is dead.
 	AI_Output(self,other,"DIA_Addon_Owen_MalcomDead_13_01");	//I thought as much. Poor devil. I should have helped him after all.
 	if(Malcom_Accident_Deadly == TRUE)
 	{

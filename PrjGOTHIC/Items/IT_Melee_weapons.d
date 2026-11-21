@@ -1102,7 +1102,7 @@ instance ItMw_Piratensaebel(C_Item)
 
 instance ItMw_Lightsaebel(C_Item)
 {
-	name = "Light Saebel";
+	name = "Light Cutlass";
 	mainflag = ITEM_KAT_NF;
 	flags = ITEM_SWD;
 	material = MAT_METAL;
