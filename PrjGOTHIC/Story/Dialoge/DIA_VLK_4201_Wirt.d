@@ -3,21 +3,10 @@ instance DIA_Wirt_EXIT(C_Info)
 {
 	npc = VLK_4201_Wirt;
 	nr = 999;
-	condition = DIA_Wirt_EXIT_Condition;
-	information = DIA_Wirt_EXIT_Info;
+	condition = DIA_Common_EXIT_Condition;
+	information = DIA_Common_EXIT_Info;
 	permanent = TRUE;
 	description = Dialog_Ende;
-};
-
-
-func int DIA_Wirt_EXIT_Condition()
-{
-	return TRUE;
-};
-
-func void DIA_Wirt_EXIT_Info()
-{
-	AI_StopProcessInfos(self);
 };
 
 
@@ -45,14 +34,14 @@ func int DIA_Wirt_Hallo_Condition()
 
 func void DIA_Wirt_Hallo_Info()
 {
-	var int randy;
+	var int random;
 	if(other.guild == GIL_PAL)
 	{
-		randy = Hlp_Random(3);
+		random = Hlp_Random(3);
 	}
 	else
 	{
-		randy = Hlp_Random(4);
+		random = Hlp_Random(4);
 	};
 	if((Wirt_GiveBeer == FALSE) || (Wirt_GiveBeer_Day < Wld_GetDay()))
 	{
@@ -61,19 +50,19 @@ func void DIA_Wirt_Hallo_Info()
 		Wirt_GiveBeer_Day = B_GetDayPlus();
 		Wirt_GiveBeer = TRUE;
 	};
-	if(randy == 0)
+	if(random == 0)
 	{
 		AI_Output(self,other,"DIA_Wirt_Hallo_14_02");	//Nothing hits the spot like a cool pint after work.
 	}
-	else if(randy == 1)
+	else if(random == 1)
 	{
 		AI_Output(self,other,"DIA_Wirt_Hallo_14_01");	//Lord Andre is springing for a few barrels of free beer.
 	}
-	else if(randy == 2)
+	else if(random == 2)
 	{
 		AI_Output(self,other,"DIA_Wirt_Hallo_14_04");	//You can say what you want about Khorinis, but our 'Dark Paladin' is simply the best in all of Myrtana.
 	}
-	else if(randy == 3)
+	else if(random == 3)
 	{
 		AI_Output(self,other,"DIA_Wirt_Hallo_14_03");	//The paladins will set everything right. So take another draught and have a good time.
 	};

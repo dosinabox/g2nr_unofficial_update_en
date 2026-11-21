@@ -845,7 +845,7 @@ const int UnionActivated = 0;
 
 const int FIX_DATE_YEAR = 2026;
 const int FIX_DATE_MONTH = 11;
-const int FIX_DATE_DAY = 13;
+const int FIX_DATE_DAY = 21;
 
 var int FIX_DATE_YEAR_SAVE;
 var int FIX_DATE_MONTH_SAVE;
@@ -854,4 +854,4 @@ var int FIX_DATE_DAY_SAVE;
 const int FIX_VERSION = 33;
 var int FIX_VERSION_SAVE;
 
-const int LEAST_SUPPORTED = 26;
+const int LEAST_SUPPORTED = 33;

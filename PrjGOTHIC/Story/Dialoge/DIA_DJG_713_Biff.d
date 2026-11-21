@@ -240,11 +240,11 @@ func void DIA_Biff_ARBEITEN_Info()
 	else
 	{
 		AI_Output(self,other,"DIA_Biff_ARBEITEN_07_02");	//Mmh. Why not? What are you paying?
+		Info_ClearChoices(DIA_Biff_ARBEITEN);
+		Info_AddChoice(DIA_Biff_ARBEITEN,"Count yourself lucky if I spare your life.",DIA_Biff_ARBEITEN_lebenlassen);
+		Info_AddChoice(DIA_Biff_ARBEITEN,"You'll get half of the booty.",DIA_Biff_ARBEITEN_HalbeHalbe);
+		Info_AddChoice(DIA_Biff_ARBEITEN,"I'll pay you 100 gold coins for now.",DIA_Biff_ARBEITEN_100);
 	};
-	Info_ClearChoices(DIA_Biff_ARBEITEN);
-	Info_AddChoice(DIA_Biff_ARBEITEN,"Count yourself lucky if I spare your life.",DIA_Biff_ARBEITEN_lebenlassen);
-	Info_AddChoice(DIA_Biff_ARBEITEN,"You'll get half of the booty.",DIA_Biff_ARBEITEN_HalbeHalbe);
-	Info_AddChoice(DIA_Biff_ARBEITEN,"I'll pay you 100 gold coins for now.",DIA_Biff_ARBEITEN_100);
 };
 
 func void DIA_Biff_ARBEITEN_100()
