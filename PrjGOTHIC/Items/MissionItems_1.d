@@ -551,7 +551,7 @@ instance ItKe_Innos_MIS(C_Item)
 	visual = "ItKe_Key_02.3ds";
 	material = MAT_METAL;
 	description = name;
-	text[0] = "The key to the portal of the";
+	text[0] = "The key to the monastery's entrance.";
 	inv_rotz = -45;
 	inv_rotx = -25;
 	inv_roty = 0;

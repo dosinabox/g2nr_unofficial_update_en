@@ -34,7 +34,7 @@ instance MENUITEM_GAME_WINANI(C_MENU_ITEM_DEF)
 {
 	backpic = MENU_ITEM_BACK_PIC;
 	text[0] = "Animated windows";
-	text[1] = "Animated dialog windows";
+	text[1] = "Animated dialogue windows";
 	posx = 1000;
 	posy = MENU_START_Y;
 	dimx = 4000;

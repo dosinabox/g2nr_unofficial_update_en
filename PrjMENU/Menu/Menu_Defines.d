@@ -40,8 +40,8 @@ const int MENU_MAIN_DX = 8192;
 const int MENU_MAIN_DY = 750;
 
 const string MENU_TEXT_BACK = "Back";
-const string MENU_TEXT_OFFON = "on|off";
-const string MENU_TEXT_ONOFF = "off|on";
+const string MENU_TEXT_OFFON = "off|on";
+const string MENU_TEXT_ONOFF = "on|off";
 const string MENU_TEXT_UNKNOWN = "unknown";
 const string MENU_TEXT_KEYS_HINT = "Up/Down - select, ENTER - define a key, DELETE - clear";
 const string MENU_TEXT_CHAPTER = "Chapter:";

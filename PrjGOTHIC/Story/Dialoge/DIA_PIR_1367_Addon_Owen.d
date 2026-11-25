@@ -149,7 +149,7 @@ instance DIA_Addon_Owen_MalcomStunt(C_Info)
 
 func int DIA_Addon_Owen_MalcomStunt_Condition()
 {
-	if(Malcom_Accident == TRUE)
+	if(Malcom_Accident_Deadly == TRUE)
 	{
 		return TRUE;
 	};
@@ -159,21 +159,18 @@ func void DIA_Addon_Owen_MalcomStunt_Info()
 {
 	DIA_Common_WhatHappened();
 	AI_Output(self,other,"DIA_Addon_Owen_MalcomStunt_13_01");	//My buddy Malcom has disappeared.
-	if(Malcom_Accident_Deadly == TRUE)
-	{
-		AI_Output(self,other,"DIA_Addon_Owen_MalcomStunt_13_02");	//One of those filthy lurkers attacked us.
-		AI_Output(self,other,"DIA_Addon_Owen_MalcomStunt_13_03");	//So we fled into this cave.
-		AI_Output(self,other,"DIA_Addon_Owen_MalcomStunt_13_04");	//But that lurker came after us.
-		AI_Output(self,other,"DIA_Addon_Owen_MalcomStunt_13_05");	//Malcom fought with it, and then they both fell into that hole over there.
-		AI_Output(self,other,"DIA_Addon_Owen_MalcomStunt_13_06");	//Seems to be full of water.
-		AI_Output(self,other,"DIA_Addon_Owen_MalcomStunt_13_07");	//The lurker and Malcom continued to fight down there for a while. Then it went quiet.
-		AI_Output(self,other,"DIA_Addon_Owen_MalcomStunt_13_08");	//I've no idea whether he's still alive or not.
-		Log_CreateTopic(TOPIC_Addon_MalcomsStunt,LOG_MISSION);
-		Log_SetTopicStatus(TOPIC_Addon_MalcomsStunt,LOG_RUNNING);
-		B_LogEntry(TOPIC_Addon_MalcomsStunt,"Owen wants to know if his friend Malcom is still alive. He fell together with a lurker into the deep hole near the campfire.");
-		Log_AddEntry(TOPIC_Addon_MalcomsStunt,"Owen said that there is water down there and that Malcom was alive at first. But after a while everything was quiet.");
-	};
+	AI_Output(self,other,"DIA_Addon_Owen_MalcomStunt_13_02");	//One of those filthy lurkers attacked us.
+	AI_Output(self,other,"DIA_Addon_Owen_MalcomStunt_13_03");	//So we fled into this cave.
+	AI_Output(self,other,"DIA_Addon_Owen_MalcomStunt_13_04");	//But that lurker came after us.
+	AI_Output(self,other,"DIA_Addon_Owen_MalcomStunt_13_05");	//Malcom fought with it, and then they both fell into that hole over there.
+	AI_Output(self,other,"DIA_Addon_Owen_MalcomStunt_13_06");	//Seems to be full of water.
+	AI_Output(self,other,"DIA_Addon_Owen_MalcomStunt_13_07");	//The lurker and Malcom continued to fight down there for a while. Then it went quiet.
+	AI_Output(self,other,"DIA_Addon_Owen_MalcomStunt_13_08");	//I've no idea whether he's still alive or not.
 	MIS_Owen_FindMalcom = LOG_RUNNING;
+	Log_CreateTopic(TOPIC_Addon_MalcomsStunt,LOG_MISSION);
+	Log_SetTopicStatus(TOPIC_Addon_MalcomsStunt,LOG_RUNNING);
+	B_LogEntry(TOPIC_Addon_MalcomsStunt,"Owen wants to know if his friend Malcom is still alive. He fell together with a lurker into the deep hole near the campfire.");
+	Log_AddEntry(TOPIC_Addon_MalcomsStunt,"Owen said that there is water down there and that Malcom was alive at first. But after a while everything was quiet.");
 };
 
 
@@ -189,12 +186,9 @@ instance DIA_Addon_Owen_runter(C_Info)
 
 func int DIA_Addon_Owen_runter_Condition()
 {
-	if(Npc_KnowsInfo(other,DIA_Addon_Owen_MalcomStunt) && (MIS_Owen_FindMalcom == LOG_RUNNING) && (Malcom_Accident_Deadly == TRUE))
+	if((MIS_Owen_FindMalcom == LOG_RUNNING) && (SC_MadeStunt == FALSE))
 	{
-		if(Npc_HasItems(Malcom,ItMi_OldCoin) && !C_SecretCaveLurkersDead())
-		{
-			return TRUE;
-		};
+		return TRUE;
 	};
 };
 
@@ -217,16 +211,8 @@ instance DIA_Addon_Owen_MalcomDead(C_Info)
 
 func int DIA_Addon_Owen_MalcomDead_Condition()
 {
-	if(Npc_KnowsInfo(other,DIA_Addon_Owen_MalcomStunt) && (MIS_Owen_FindMalcom == LOG_RUNNING) && (Malcom_Accident_Deadly == TRUE))
+	if((MIS_Owen_FindMalcom == LOG_RUNNING) && (SC_MadeStunt == TRUE))
 	{
-		if(Npc_IsDead(Lurker_SecretCave1))
-		{
-			return TRUE;
-		};
-		if(Npc_IsDead(Lurker_SecretCave2))
-		{
-			return TRUE;
-		};
 		if(!Npc_HasItems(Malcom,ItMi_OldCoin))
 		{
 			return TRUE;
@@ -238,15 +224,9 @@ func void DIA_Addon_Owen_MalcomDead_Info()
 {
 	AI_Output(other,self,"DIA_Addon_Owen_MalcomDead_15_00");	//Your pal Malcom is dead.
 	AI_Output(self,other,"DIA_Addon_Owen_MalcomDead_13_01");	//I thought as much. Poor devil. I should have helped him after all.
-	if(Malcom_Accident_Deadly == TRUE)
-	{
-		if(StuntBonus_Once == TRUE)
-		{
-			AI_Output(self,other,"DIA_Addon_Owen_MalcomDead_13_02");	//You're really brave, you know that?
-			AI_Output(self,other,"DIA_Addon_Owen_MalcomDead_13_03");	//I couldn't have done that with the crevice.
-		};
-		B_LogEntry(TOPIC_Addon_MalcomsStunt,"I have given Owen the news about Malcom's death. He took it very calmly.");
-	};
+	AI_Output(self,other,"DIA_Addon_Owen_MalcomDead_13_02");	//You're really brave, you know that?
+	AI_Output(self,other,"DIA_Addon_Owen_MalcomDead_13_03");	//I couldn't have done that with the crevice.
+	B_LogEntry(TOPIC_Addon_MalcomsStunt,"I have given Owen the news about Malcom's death. He took it very calmly.");
 	MIS_Owen_FindMalcom = LOG_SUCCESS;
 	B_GivePlayerXP(XP_Addon_Owen_MalcomDead);
 };
