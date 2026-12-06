@@ -1002,7 +1002,7 @@ const string PRINT_BookstandRunes2 = "The user must know the formula for the spe
 const string PRINT_BookstandRunes3 = "Only when these prerequisites are fulfilled can he set to work on the rune table.";
 
 const string PRINT_OldSave1 = "Save file not supported!";
-const string PRINT_OldSave2 = "Please, start a new game.";
+const string PRINT_OldSave2 = "Please start a new game or revert the scripts to the previous version.";
 
 const string PRINT_WrongParameter = "*** Error: Wrong parameter ***";
 const string PRINT_Error = "*** ERROR ***";
