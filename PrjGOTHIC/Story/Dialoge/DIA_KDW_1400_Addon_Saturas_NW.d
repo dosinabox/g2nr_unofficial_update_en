@@ -337,7 +337,7 @@ func void DIA_Addon_Saturas_geheimbund_Info()
 	if(Npc_KnowsInfo(other,DIA_Addon_Vatras_WannaBeRanger) || (Vatras_ToldAboutDuty == TRUE))
 	{
 		AI_Output(other,self,"DIA_Addon_Saturas_geheimbund_15_04");	//It was Vatras who told me about the Ring.
-		AI_Output(self,other,"DIA_Addon_Saturas_geheimbund_14_05");	//(resigned) What? Vatras? (sarcastically) Wonderful! Of all the Water Mages on the island, you run into the who DOESN'T know you.
+		AI_Output(self,other,"DIA_Addon_Saturas_geheimbund_14_05");	//(resigned) What? Vatras? (sarcastically) Wonderful! Of all the Water Mages on the island, you run into the one who DOESN'T know you.
 		if(Lares_Angekommen == FALSE)
 		{
 			AI_Output(self,other,"DIA_Addon_Saturas_geheimbund_14_02");	//He has broken our first rule. Speak to no one about the 'Ring of Water'.

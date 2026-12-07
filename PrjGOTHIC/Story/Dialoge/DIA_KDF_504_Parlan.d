@@ -1207,7 +1207,7 @@ func int DIA_Parlan_DontDisturb_Condition()
 
 func void DIA_Parlan_DontDisturb_Info()
 {
-	AI_Output(self,other,"DIA_Parlan_DontDisturb_05_00");	//(threatening) I do not like to repeat my self. Leave the novices alone.
+	AI_Output(self,other,"DIA_Parlan_DontDisturb_05_00");	//(threatening) I do not like to repeat myself. Leave the novices alone.
 	AI_Output(self,other,"DIA_Parlan_DontDisturb_05_01");	//They are supposed to purify their spirits with physical labor and prepare themselves for life in the monastery.
 	AI_Output(self,other,"DIA_Parlan_DontDisturb_05_02");	//(energetic) I will not tolerate further distractions!
 	Parlan_DontTalkToNovice = LOG_RUNNING;

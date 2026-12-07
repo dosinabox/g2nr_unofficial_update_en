@@ -234,7 +234,7 @@ func int DIA_Addon_Greg_NW_PERM_Condition()
 func void DIA_Addon_Greg_NW_PERM_Info()
 {
 	AI_Output(other,self,"DIA_Addon_Greg_NW_PERM_15_00");	//One more thing ...
-	AI_Output(self,other,"DIA_Addon_Greg_NW_PERM_01_01");	//arrogantly) Listen, kid. I've got important things to do right now.
+	AI_Output(self,other,"DIA_Addon_Greg_NW_PERM_01_01");	//(arrogantly) Listen, kid. I've got important things to do right now.
 	AI_Output(self,other,"DIA_Addon_Greg_NW_PERM_01_02");	//(threatening) We'll talk again later. Got it?
 	AI_StopProcessInfos(self);
 };
@@ -901,7 +901,7 @@ func void DIA_Addon_Greg_NW_DexterFound_wo()
 	else
 	{
 		AI_Output(other,self,"DIA_Rosi_HILFE_15_02");	//I'll bring you to the landowner's farm.
-		AI_Output(self,other,"DIA_Addon_Greg_NW_PERM_01_01");	//arrogantly) Listen, kid. I've got important things to do right now.
+		AI_Output(self,other,"DIA_Addon_Greg_NW_PERM_01_01");	//(arrogantly) Listen, kid. I've got important things to do right now.
 	};
 	AI_Output(other,self,"DIA_Addon_Greg_NW_DexterFound_wo_15_03");	//He seems to be the leader of an evil gang of bandits.
 	AI_Output(self,other,"DIA_Addon_Greg_NW_DexterFound_wo_01_04");	//(sneering) HAH. Yep. That's him.

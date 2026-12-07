@@ -109,7 +109,7 @@ func void DIA_Rukhar_WETTKAMPF_Info()
 	AI_Output(self,other,"DIA_Rukhar_WETTKAMPF_12_01");	//I call it BOTTOM'S UP.
 	AI_Output(self,other,"DIA_Rukhar_WETTKAMPF_12_02");	//The rules are quite simple.
 	AI_Output(self,other,"DIA_Rukhar_WETTKAMPF_12_03");	//We take turns ordering a tankard of the best beer the old geezer has to offer.
-	AI_Output(self,other,"DIA_Rukhar_WETTKAMPF_12_04");	//Every tankard has to be drunk dry, so that it doesn't even leave a ring if you set it on the table upside down .
+	AI_Output(self,other,"DIA_Rukhar_WETTKAMPF_12_04");	//Every tankard has to be drunk dry, so that it doesn't even leave a ring if you set it on the table upside down.
 	AI_Output(self,other,"DIA_Rukhar_WETTKAMPF_12_05");	//The last man standing wins. The loser pays the tab and a stake. Well? How about it?
 	AI_Output(other,self,"DIA_Rukhar_WETTKAMPF_15_06");	//Maybe some other time, when I'm not in a hurry.
 };

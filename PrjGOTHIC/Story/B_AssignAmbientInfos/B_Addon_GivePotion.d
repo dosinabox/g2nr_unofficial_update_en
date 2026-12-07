@@ -30,7 +30,7 @@ func void DIA_Addon_GivePotion_Info()
 	};
 	if(Npc_HasItems(other,ItPo_Health_03))
 	{
-		Info_AddChoice(DIA_Addon_GivePotion,"(give elixir of healing))",DIA_Addon_GivePotion_ItPo_Health_03);
+		Info_AddChoice(DIA_Addon_GivePotion,"(give elixir of healing)",DIA_Addon_GivePotion_ItPo_Health_03);
 	};
 	if(Npc_HasItems(other,ItPo_Health_02))
 	{

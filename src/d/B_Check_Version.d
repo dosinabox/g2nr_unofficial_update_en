@@ -2,7 +2,6 @@ func void B_Check_Version()
 {
 	if(C_SaveFileIsOutdated())
 	{
-		B_SyncItemsToSteal();
 		if(FIX_VERSION_SAVE < LEAST_SUPPORTED)
 		{
 			Hlp_MessageBox("Save file not supported!

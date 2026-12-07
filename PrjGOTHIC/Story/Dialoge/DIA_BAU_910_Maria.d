@@ -315,7 +315,7 @@ func void DIA_Maria_PERM_Info()
 	if(Kapitel <= 2)
 	{
 		AI_Output(self,other,"DIA_Maria_PERM_17_01");	//The paladins passed by here.
-		AI_Output(self,other,"DIA_Maria_PERM_17_02");	//At first we thought they were going to attack the farm, but the were headed for the Valley of Mines.
+		AI_Output(self,other,"DIA_Maria_PERM_17_02");	//At first we thought they were going to attack the farm, but they were headed for the Valley of Mines.
 	}
 	else if(Kapitel == 3)
 	{
