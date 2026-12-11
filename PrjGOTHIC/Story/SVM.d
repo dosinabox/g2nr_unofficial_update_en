@@ -1595,7 +1595,7 @@ instance SVM_9(C_SVM)
 	EnemyKilled = "SVM_9_EnemyKilled";	//That's it for you...
 	Addon_MonsterKilled = "SVM_9_Addon_MonsterKilled";	//So much for you, filthy beast!
 	Addon_MonsterKilled2 = "SVM_9_Addon_MonsterKilled2";	//ONE less monster around!
-	ThiefDown = "SVM_9_ThiefDown";	//I'm warning you! Don' try that again, you dirty thief!
+	ThiefDown = "SVM_9_ThiefDown";	//I'm warning you! Don't try that again, you dirty thief!
 	RumfummlerDown = "SVM_9_rumfummlerDown";	//From now on, keep your paws off stuff that isn't yours!
 	SheepAttackerDown = "SVM_9_SheepAttackerDown";	//And stay away from our sheep from now on!
 	KillMurderer = "SVM_9_KillMurderer";	//Die, murderer!
@@ -2162,7 +2162,7 @@ instance SVM_12(C_SVM)
 	EnemyKilled = "SVM_12_EnemyKilled";	//That's it for you...
 	MonsterKilled = "SVM_12_MonsterKilled";	//I love this shit!
 	Addon_MonsterKilled = "SVM_12_Addon_MonsterKilled";	//ONE less monster around!
-	ThiefDown = "SVM_12_ThiefDown";	//I'm warning you! Don' try that again, you dirty thief!
+	ThiefDown = "SVM_12_ThiefDown";	//I'm warning you! Don't try that again, you dirty thief!
 	RumfummlerDown = "SVM_12_rumfummlerDown";	//From now on, keep your paws off stuff that isn't yours!
 	SheepAttackerDown = "SVM_12_SheepAttackerDown";	//And stay away from our sheep from now on!
 	KillMurderer = "SVM_12_KillMurderer";	//Die, murderer!

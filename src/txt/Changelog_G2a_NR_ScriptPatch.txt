@@ -1,4 +1,4 @@
-Unofficial Update (aka Script Patch) for Gothic II: Night of the Raven (version 33, 7 December 2026)
+Unofficial Update (aka Script Patch) for Gothic II: Night of the Raven (version 33, 11 December 2026)
 ===============================================
 Comrade Efectivo (aka Nepharius) translated Fizzban's patch into Russian and made several additional fixes (so the result was not a mere localization, but a standalone project based on it).
 In this unofficial update, comrade Dimus significantly expanded the list of fixes and added several improvements. Further work on the update was continued by D36, as well as this English translation.

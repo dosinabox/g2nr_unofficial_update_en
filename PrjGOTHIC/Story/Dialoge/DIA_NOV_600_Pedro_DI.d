@@ -166,7 +166,7 @@ func void DIA_Pedro_DI_ArrivedAtShip_Innere()
 	AI_Output(self,other,"DIA_Pedro_DI_ArrivedAtShip_Innere_09_01");	//There is a secret passage in the orcish colonel's throne room.
 	AI_Output(self,other,"DIA_Pedro_DI_ArrivedAtShip_Innere_09_02");	//They dragged me there every time he wanted to question me. I saw it there.
 	AI_Output(self,other,"DIA_Pedro_DI_ArrivedAtShip_Innere_09_03");	//One of the shamans started a mechanism by pulling on the torches that hang on the walls of the hall.
-	AI_Output(self,other,"DIA_Pedro_DI_ArrivedAtShip_Innere_09_04");	//Mmh. I think he first pulled on the left torch and then the right, but I can' remember it exactly.
+	AI_Output(self,other,"DIA_Pedro_DI_ArrivedAtShip_Innere_09_04");	//Mmh. I think he first pulled on the left torch and then the right, but I can't remember it exactly.
 	AI_Output(self,other,"DIA_Pedro_DI_ArrivedAtShip_Innere_09_05");	//In the rear area, a secret passage suddenly opened that led deep into the mountain.
 	AI_Output(self,other,"DIA_Pedro_DI_ArrivedAtShip_Innere_09_06");	//Where this passage ends, I don't know.
 	B_LogEntry(TOPIC_HallenVonIrdorath,"Pedro told me about the secret passage leading into the island, I need to pull the two torches in Orc Colonel's throne room.");

@@ -126,7 +126,7 @@ func void DIA_CityGuide_Unterstadt()
 
 func void DIA_CityGuide_Oberstadt()
 {
-	AI_Output(other,self,"DIA_CityGuide_OBERSTADT_15_00");	//How to I get to the upper quarter?
+	AI_Output(other,self,"DIA_CityGuide_OBERSTADT_15_00");	//How do I get to the upper quarter?
 	if(C_NpcIsInQuarter(self) == Q_UNTERSTADT)
 	{
 		B_Say(self,other,"$UNTERSTADT_2_OBERSTADT");

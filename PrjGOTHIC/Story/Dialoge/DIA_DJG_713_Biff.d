@@ -108,7 +108,7 @@ func void DIA_Biff_HALLO_doof()
 func void DIA_Biff_HALLO_spott()
 {
 	AI_Output(other,self,"DIA_Biff_HALLO_spott_15_00");	//I can't tell anything from that idiotic face you're making. That's why I have to ask.
-	AI_Output(self,other,"DIA_Biff_HALLO_spott_07_01");	//You're mouth is too big for my taste. It's time somebody shut it for you.
+	AI_Output(self,other,"DIA_Biff_HALLO_spott_07_01");	//Your mouth is too big for my taste. It's time somebody shut it for you.
 	AI_StopProcessInfos(self);
 	B_Attack(self,other,AR_NONE,1);
 	DJG_BiffParty_nomore += 1;
@@ -266,7 +266,7 @@ func void DIA_Biff_ARBEITEN_100()
 func void DIA_Biff_ARBEITEN_HalbeHalbe()
 {
 	AI_Output(other,self,"DIA_Biff_ARBEITEN_HalbeHalbe_15_00");	//You'll get half of the booty.
-	AI_Output(self,other,"DIA_Biff_ARBEITEN_HalbeHalbe_07_01");	//That sounds good. But I'm warning you, don't try ticking me, or you'll regret it.
+	AI_Output(self,other,"DIA_Biff_ARBEITEN_HalbeHalbe_07_01");	//That sounds good. But I'm warning you, don't try tricking me, or you'll regret it.
 	AI_Output(self,other,"DIA_Biff_ARBEITEN_HalbeHalbe_07_02");	//And one more thing, I don't want any weapons or other junk you collect here. I'm only interested in gold, got it?
 	if(DJG_Biff_HalbeHalbe_again == FALSE)
 	{
@@ -885,7 +885,7 @@ func void DIA_Biff_KnowWhereEnemy_Info()
 func void DIA_Biff_KnowWhereEnemy_Yes()
 {
 	AI_Output(other,self,"DIA_Biff_KnowWhereEnemy_Yes_15_00");	//Won't you come along?
-	AI_Output(self,other,"DIA_Biff_KnowWhereEnemy_Yes_07_01");	//I don' t care about more opponents. I want ...
+	AI_Output(self,other,"DIA_Biff_KnowWhereEnemy_Yes_07_01");	//I don't care about more opponents. I want ...
 	AI_Output(other,self,"DIA_Biff_KnowWhereEnemy_Yes_15_02");	//Where we're going, there will be more gold than you can carry.
 	AI_Output(self,other,"DIA_Biff_KnowWhereEnemy_Yes_07_03");	//If that's the case, I'm in. Where are we going?
 	AI_Output(other,self,"DIA_Biff_KnowWhereEnemy_Yes_15_04");	//But first we need to get you out of the Valley of Mines.
