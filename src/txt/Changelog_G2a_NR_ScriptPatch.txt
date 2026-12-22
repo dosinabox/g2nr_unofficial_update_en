@@ -8,7 +8,7 @@ This update does not add any new quests or make any major balance changes. It is
 Warning: Starting a new game is absolutely essential for all changes and fixes to take effect! Installing the game in the Program Files folder is not recommended, as this may prevent the mod launcher from working.
 
 Suggestions and feedback are welcome in the authors' thread on the World of Players forum:
-https://worldofplayers.ru/threads/36817
+https://forum.worldofplayers.de/forum/threads/1583819-Release-Gothic-II-Script-Patch
 
 Complete list of changes and fixes:
 

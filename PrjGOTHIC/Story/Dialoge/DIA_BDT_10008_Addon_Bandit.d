@@ -3,21 +3,10 @@ instance DIA_Addon_10008_Bandit_EXIT(C_Info)
 {
 	npc = BDT_10008_Addon_Bandit;
 	nr = 999;
-	condition = DIA_Addon_10008_Bandit_EXIT_Condition;
-	information = DIA_Addon_10008_Bandit_EXIT_Info;
+	condition = DIA_Common_EXIT_Condition;
+	information = DIA_Common_EXIT_Info;
 	permanent = TRUE;
 	description = Dialog_Ende;
-};
-
-
-func int DIA_Addon_10008_Bandit_EXIT_Condition()
-{
-	return TRUE;
-};
-
-func void DIA_Addon_10008_Bandit_EXIT_Info()
-{
-	AI_StopProcessInfos(self);
 };
 
 
@@ -33,11 +22,14 @@ instance DIA_Addon_10008_Bandit_Hi(C_Info)
 
 func int DIA_Addon_10008_Bandit_Hi_Condition()
 {
-	if(!Npc_IsDead(Skinner) && !Npc_KnowsInfo(other,DIA_Addon_Skinner_Hi))
+	if(!Npc_KnowsInfo(other,DIA_Addon_Skinner_Hi))
 	{
-		if((Npc_GetDistToNpc(other,Skinner) <= 700) && (Skinner.aivar[AIV_TalkedToPlayer] == FALSE) && !Npc_IsInState(Skinner,ZS_Attack))
+		if(!Npc_IsDead(Skinner))
 		{
-			return TRUE;
+			if((Npc_GetDistToNpc(other,Skinner) <= 700) && (Skinner.aivar[AIV_TalkedToPlayer] == FALSE) && Npc_IsInState(Skinner,ZS_Sleep))
+			{
+				return TRUE;
+			};
 		};
 	};
 };

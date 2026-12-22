@@ -78,7 +78,7 @@ instance ItMi_Packet_Baltram4Skip_Addon(C_Item)
 	mainflag = ITEM_KAT_NONE;
 	flags = ITEM_MISSION;
 	value = 200;
-	visual = "ItMi_Packet.3ds";
+	visual = "ItMi_BaltramPacket.3ds";
 	material = MAT_LEATHER;
 	description = name;
 	text[0] = "Heavy package";
@@ -303,7 +303,7 @@ instance ItMi_Addon_Fisk_Paket(C_Item)
 	mainflag = ITEM_KAT_NONE;
 	flags = ITEM_MISSION;
 	value = 300;
-	visual = "ItMi_Packet.3ds";
+	visual = "ItMi_FiskPacket.3ds";
 	scemeName = "MAPSEALED";
 	on_state[0] = Use_FiskPaket;
 	material = MAT_LEATHER;

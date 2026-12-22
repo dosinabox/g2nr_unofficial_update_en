@@ -284,36 +284,3 @@ func void UseGold()
 	B_GivePlayerXP(XP_EXPLOITBONUS);
 };
 
-instance Helmets(C_Item)
-{
-	name = NAME_Bag;
-	mainflag = ITEM_KAT_NONE;
-	flags = ITEM_MISSION;
-	value = 0;
-	visual = "ItMi_Bag.3ds";
-	scemeName = "MAPSEALED";
-	material = MAT_LEATHER;
-	on_state[0] = UseHelmets;
-	description = name;
-	text[0] = "Bag filled with experimental";
-	text[1] = "armors and helmets!";
-};
-
-
-func void UseHelmets()
-{
-	CreateInvItem(self,ITAR_DJGN_M);
-	CreateInvItem(self,ITAR_DJGN_H);
-	CreateInvItem(self,ITAR_PALN_M);
-	CreateInvItem(self,ITAR_PALN_H);
-	CreateInvItem(self,ITAR_OHT);
-	CreateInvItem(self,ITAR_DHT);
-	CreateInvItem(self,ItHe_DJG_M);
-	CreateInvItem(self,ItHe_DJG_H);
-	CreateInvItem(self,ItHe_PAL_M);
-	CreateInvItem(self,ItHe_PAL_H);
-	CreateInvItem(self,ItHe_OHT);
-	CreateInvItem(self,ItHe_DHT);
-	Print("I've got a bunch of armors and helmets!");
-};
-

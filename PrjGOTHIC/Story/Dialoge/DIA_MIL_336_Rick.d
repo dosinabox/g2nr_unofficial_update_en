@@ -3,21 +3,10 @@ instance DIA_Rick_EXIT(C_Info)
 {
 	npc = MIL_336_Rick;
 	nr = 999;
-	condition = DIA_Rick_EXIT_Condition;
-	information = DIA_Rick_EXIT_Info;
+	condition = DIA_Common_EXIT_Condition;
+	information = DIA_Common_EXIT_Info;
 	permanent = TRUE;
 	description = Dialog_Ende;
-};
-
-
-func int DIA_Rick_EXIT_Condition()
-{
-	return TRUE;
-};
-
-func void DIA_Rick_EXIT_Info()
-{
-	AI_StopProcessInfos(self);
 };
 
 
@@ -40,7 +29,7 @@ func int DIA_Rick_HALLO_Condition()
 func void DIA_Rick_HALLO_Info()
 {
 	AI_Output(other,self,"DIA_Rick_HALLO_15_00");	//How's it going?
-	if(!Npc_IsDead(Rumbold) && (MIS_Torlof_BengarMilizKlatschen == LOG_RUNNING) && (ScaredRick == FALSE) && (Kapitel < 3))
+	if(!C_NpcIsDown(Rumbold) && (MIS_Torlof_BengarMilizKlatschen == LOG_RUNNING) && (ScaredRick == FALSE) && (Kapitel < 3))
 	{
 		AI_Output(self,other,"DIA_Rick_HALLO_10_01");	//If you want to talk, talk to Rumbold. I'm just here in case anyone makes trouble.
 	}

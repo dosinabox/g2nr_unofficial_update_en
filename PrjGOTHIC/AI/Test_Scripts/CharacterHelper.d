@@ -536,7 +536,14 @@ func void CH_Guild_NOV()
 
 func void CH_Guild_KDF()
 {
-	B_EquipArmor(hero,ITAR_KDF_L);
+	if(MIS_RitualInnosEyeRepair == LOG_SUCCESS)
+	{
+		B_EquipArmor(hero,ITAR_KDF_H);
+	}
+	else
+	{
+		B_EquipArmor(hero,ITAR_KDF_L);
+	};
 	B_SetGuild(hero,GIL_KDF);
 	Info_ClearChoices(CH_Guild);
 };

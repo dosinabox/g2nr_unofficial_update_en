@@ -115,7 +115,7 @@ instance ItMi_TheklasPaket(C_Item)
 	mainflag = ITEM_KAT_NONE;
 	flags = ITEM_MISSION | ITEM_MULTI;
 	value = 100;
-	visual = "ItMi_Packet.3ds";
+	visual = "ItMi_TheklasPaket.3ds";
 	scemeName = "MAPSEALED";
 	material = MAT_LEATHER;
 	on_state[0] = Use_TheklasPacket;
@@ -356,7 +356,6 @@ instance ItKe_Storage(C_Item)
 	inv_roty = 0;
 	inv_zbias = 145;
 };
-
 
 instance ItFo_HalvorFish_MIS(C_Item)
 {
